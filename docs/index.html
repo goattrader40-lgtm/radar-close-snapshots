@@ -4995,7 +4995,7 @@ defCalc('industry_perf', {
     return on('setups3') ? 'W' : 'L';
   };
   /* the alert boxes (the user, Nov 4 2026), by what the alert is for; each alert in one box, set when it fires */
-  const BOXES = [['m', '⏰', 'Pre-market'], ['o', '📈', 'Morning breakouts'], ['n', '📊', 'Breakouts, not in trend'], ['t', '🔥', 'Themes moving up'], ['l', '🚀', 'Launching now'], ['p', '🎯', 'Pattern breakouts'], ['e', '⚡', 'Episodic pivots'], ['d', '🔻', 'Shorts'],      /* one box for the shorts: the earnings breakdowns and the parabolic shorts (the user, Nov 28 2026: "lets do shared box") */
+  const BOXES = [['m', '⏰', 'Pre-market'], ['o', '📈', 'Morning breakouts'], ['n', '📊', 'Breakouts, not in trend'], ['t', '🔥', 'Themes moving up'], ['l', '🚀', 'Launching now'], ['p', '🎯', 'Pattern breakouts'], ['e', '⚡', 'Episodic pivots'], ['d', '🔻', 'Shorts: earnings / parabolic'],      /* one box for the shorts: the earnings breakdowns and the parabolic shorts (the user, Nov 28 2026: "lets do shared box") */
    
     ['b', '↩️', 'Pullback entries'], ['h', '👀', 'Heads-ups'], ['g', '👥', 'Groups & news']];
   const BOX_OF = { power: 'e', catalyst: 'l', launch: 'l', stars: 'l', reversal: 'l', laggard: 'l',
