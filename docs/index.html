@@ -5028,7 +5028,8 @@ defCalc('industry_perf', {
   /* the alert boxes (the user, Nov 4 2026), by what the alert is for; each alert in one box, set when it fires */
   const BOXES = [['m', '⏰', 'Pre-market'], ['o', '📈', 'Morning breakouts'], ['n', '📊', 'Breakouts, not in trend'], ['t', '🔥', 'Themes moving up'], ['l', '🚀', 'Launching now'], ['p', '🎯', 'Pattern breakouts'], ['e', '⚡', 'Episodic pivots'], ['d', '🔻', 'Shorts: earnings / parabolic'],      /* one box for the shorts: the earnings breakdowns and the parabolic shorts (the user, Nov 28 2026: "lets do shared box") */
    
-    ['b', '↩️', 'Pullback entries'], ['h', '👀', 'Heads-ups'], ['g', '👥', 'Groups & news']];
+    ['b', '↩️', 'Pullback entries'], ['h', '👀', 'Heads-ups'], ['g', '👥', 'Groups & news'],
+    ['z', '↓', 'Dropped out']];     /* what left its trigger box (the user, Nov 30 2026: "if they dropped out of box, we need get either in log, or another box ... headsup is headsup not failure"): silent, no mute button; back in its own box when it holds again */
   const BOX_OF = { power: 'e', catalyst: 'l', launch: 'l', stars: 'l', reversal: 'l', laggard: 'l',
     breakout: 'p', confirm: 'p', gapbase: 'p', gob1: 'p', gob5: 'p', gob950: 'p', gob2x: 'p', basebreak: 'p', pop: 'p', s3: 'p', trend: 'p',
     ep: 'e', epr10: 'e', epb10: 'e', epr21: 'e', epb21: 'e',     /* EP pullbacks in the ⚡ box (the user, Nov 23 2026: "same box") */
@@ -5349,7 +5350,7 @@ defCalc('industry_perf', {
     /* the ladder (the user, Nov 5 2026: "it's like a ladder"): a Launches stock's power day / EP (⚡) that stops meeting its
        rules steps down to 🚀 Launching now while it still meets a launch's rules (EPAM Nov 5: volume pace 3.6x, under the
        power day's 4x; still an A launch), else to 👀; a launch, a pattern breakout or a pullback entry that stops holding
-       steps down to 👀 Heads-ups; each goes back up when it meets its rules again; a stock up in ⚡ shows only there */
+       steps down to ↓ Dropped out; each goes back up when it meets its rules again; a stock up in ⚡ shows only there */
     const LNOW = new Set(((SRVd && SRVd.hold && SRVd.hold.now) || []).concat(loadDay('pnow', '[]')));
     const LAUNCHK = ['launch', 'catalyst', 'stars', 'reversal', 'laggard'];
     const launchNow = (sym) => LAUNCHK.some((k) => LNOW.has(sym + ':' + k));
@@ -5381,12 +5382,12 @@ defCalc('industry_perf', {
       if (b === 'd' && /:para/.test(lineKey(x))) {
         const k = lineKey(x);
         if (!x.startsWith('🔔 ')) return /:parag$/.test(k) && HOLD.jk.has(symK(x) + ':paras') ? ['', ''] : ['h', ''];
-        return lostOf(k) ? ['h', 'down-h'] : ['d', ''];
+        return lostOf(k) ? ['z', 'down-h'] : ['d', ''];
       }
       if (!b || !'lepbond'.includes(b)) return [b, ''];
       if (!x.startsWith('🔔 ')) return /:epr(10|21)$/.test(lineKey(x)) ? ['e', ''] : ['h', ''];     /* a heads-up: 👀 (an EP pullback READY: ⚡, the user's "same box") */
       const k = lineKey(x), sym = symK(x), lost = !!lostOf(k);
-      if (b === 'e' && /:epb(10|21)$/.test(k)) return lost ? ['h', 'down-h'] : ['e', ''];      /* an EP pullback BUY: out of ⚡ once its stop is hit */
+      if (b === 'e' && /:epb(10|21)$/.test(k)) return lost ? ['z', 'down-h'] : ['e', ''];      /* an EP pullback BUY: out of ⚡ once its stop is hit */
       if (b === 'e') {
         if (!lost) return ['e', ''];
         if (downOne.get(sym) !== x) return ['', 'down-l'];
@@ -5394,10 +5395,10 @@ defCalc('industry_perf', {
            day's 4x, over the EP's 3x): it stays in ⚡ */
         if (LNOW.has(sym + ':ep') || LNOW.has(sym + ':power')) return ['e', 'ep'];
         if (lSyms.has(sym)) return ['', 'down-l'];                   /* its 🚀 line stands for it */
-        return launchNow(sym) ? ['l', 'down-l'] : ['h', 'down-h'];
+        return launchNow(sym) ? ['l', 'down-l'] : ['z', 'down-h'];
       }
       if (b === 'l' && upSyms.has(sym)) return ['', 'up'];
-      return lost ? ['h', 'down-h'] : [b, ''];
+      return lost ? ['z', 'down-h'] : [b, ''];
     };
     const boxOf = (x) => place(x)[0];
     const hm12 = (hm) => { const [H, M] = String(hm).split(':').map(Number); return ((H % 12) || 12) + ':' + String(M).padStart(2, '0') + ' ' + (H < 12 ? 'AM' : 'PM'); };
@@ -5408,16 +5409,16 @@ defCalc('industry_perf', {
         : l.why === 'skip' ? ' · ✖ it broke the low and was back at the candle\'s high before a check saw it (' + hm12(l.at) + '): no short today'
         : l.why === 'corrected' ? ' · the candle\'s prices were corrected at ' + hm12(l.at) + ': see the newer READY line' : ' · no first alert from 3:00 PM: off';
       if (st === 'up') return ' · ↑ now in ⚡ Episodic pivots';
-      if (l && /:epb(10|21)$/.test(k)) return ' · ↓ its stop (today\'s low at the buy) was hit at ' + when(l) + ': down to 👀 Heads-ups';
+      if (l && /:epb(10|21)$/.test(k)) return ' · ↓ its stop (today\'s low at the buy) was hit at ' + when(l) + ': down to ↓ Dropped out';
       if (l && st === 'ep') return ' · no longer meets the power day rules since ' + when(l) + ', still meets an episodic pivot\'s (volume pace 3x+): stays in ⚡';
       if (l && st === 'down-l') return ' · ↓ no longer meets the power day / EP rules since ' + when(l) + ': down to 🚀 Launching now (still meets a launch\'s rules)';
-      if (l && boxOf0(x) === 'o') return ' · ↓ no longer meets your morning breakout settings since ' + when(l) + ': down to 👀 Heads-ups';
-      if (l && boxOf0(x) === 'n') return ' · ↓ no longer meets your not-in-trend breakout settings since ' + when(l) + ': down to 👀 Heads-ups';
-      if (l && /:para/.test(k)) return ' · ✖ its stop (the day\'s high at the short) was traded by ' + when(l) + ': out of 🔻, down to 👀 Heads-ups';
-      if (l && boxOf0(x) === 'd') return l.why === 'stop' ? ' · ✖ its stop (the first candle\'s high) was hit at ' + when(l) + ': out for the day, down to 👀 Heads-ups'
-        : ' · ↑ back over its first candle\'s low since ' + when(l) + ': down to 👀 Heads-ups (back in 🔻 when it is under it again)';
+      if (l && boxOf0(x) === 'o') return ' · ↓ no longer meets your morning breakout settings since ' + when(l) + (l.why ? ' (' + l.why + ')' : '') + ': down to ↓ Dropped out';
+      if (l && boxOf0(x) === 'n') return ' · ↓ no longer meets your not-in-trend breakout settings since ' + when(l) + (l.why ? ' (' + l.why + ')' : '') + ': down to ↓ Dropped out';
+      if (l && /:para/.test(k)) return ' · ✖ its stop (the day\'s high at the short) was traded by ' + when(l) + ': out of 🔻, down to ↓ Dropped out';
+      if (l && boxOf0(x) === 'd') return l.why === 'stop' ? ' · ✖ its stop (the first candle\'s high) was hit at ' + when(l) + ': out for the day, down to ↓ Dropped out'
+        : ' · ↑ back over its first candle\'s low since ' + when(l) + ': down to ↓ Dropped out (back in 🔻 when it is under it again)';
       if (bk && boxOf0(x) === 'd') return ' · ↓ under its first candle\'s low again since ' + when(bk) + ': back in 🔻';
-      if (l) return ' · ↓ no longer holding since ' + when(l) + ': down to 👀 Heads-ups';
+      if (l) return ' · ↓ no longer holding since ' + when(l) + ': down to ↓ Dropped out';
       return bk ? ' · ↑ holding again since ' + when(bk) + ': back in its box' : '';
     };
     /* the short tag on a stepped line in its box */
@@ -5632,13 +5633,16 @@ defCalc('industry_perf', {
           try { localStorage.setItem('radar-alerts-muted', [...MUTED].join('')); } catch (e) { /* private window */ }
           drawAlog(loadDay('log', '[]'));
         });
-        if (mt) box.classList.add('al-muted');
-        rt.append(sp, h('span', 'al-n', String(lines.length))); hd.append(rt);
+        if (mt && code !== 'z') box.classList.add('al-muted');
+        if (code === 'z') rt.append(h('span', 'al-n', String(lines.length))); else rt.append(sp, h('span', 'al-n', String(lines.length)));
+        hd.append(rt);
         const list = h('ul', '');
         /* 🔻: the box's name says "Earnings breakdown"; the line says the rest whole ("KEYS READY -11.2% · SHORT UNDER $244.46 · TIGHT STOP"), not cut after the name */
         const isEbd = (o) => / EARNINGS BREAKDOWN /.test(o.head);       /* also a READY line or a stepped-down short in 👀 */
-        lines.forEach((o) => list.append(lineEl(code === 'm' ? Object.assign({}, o, { tab: '' }) : o, code === 'd' ? (boxTag(o.x) + o.head).replace(' EARNINGS BREAKDOWN', '') : boxTag(o.x) + o.head,
-          (o.star ? 'al-star' : '') + (isEbd(o) ? ' al-wrap' : ''), code === 'm')));
+        const outNote = (x) => { const l = lostOf(lineKey(x)); return l ? ' · out ' + hm12(l.at) + (l.price ? ' at ' + fPrice(l.price) : '') + ' · ' + (typeof l.why === 'string' && / /.test(l.why) ? l.why : /:para/.test(lineKey(x)) ? 'its stop (the day\'s high at the short) was traded' : /:epb(10|21)$/.test(lineKey(x)) ? 'its stop (today\'s low at the buy) was hit'
+          : boxOf0(x) === 'd' ? (l.why === 'stop' ? 'its stop (the first candle\'s high) was hit: out for the day' : 'back over its first candle\'s low') : 'on'.includes(boxOf0(x)) ? 'no longer meets your settings for this box' : 'no longer meets its box\'s rule') : ''; };
+        lines.forEach((o) => list.append(lineEl(code === 'm' ? Object.assign({}, o, { tab: '' }) : o, code === 'z' ? o.head.replace(' EARNINGS BREAKDOWN', '') + outNote(o.x) : code === 'd' ? (boxTag(o.x) + o.head).replace(' EARNINGS BREAKDOWN', '') : boxTag(o.x) + o.head,
+          (o.star ? 'al-star' : '') + (isEbd(o) || code === 'z' ? ' al-wrap' : ''), code === 'm')));
         if (!lines.length) list.append(h('li', 'al-none', 'None yet'));
         box.append(hd, list); bx.append(box);
       });

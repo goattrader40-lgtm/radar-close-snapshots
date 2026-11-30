@@ -1696,6 +1696,16 @@ def morning_alert(sym, st, q, lv, M, kind="mbo"):
     return f"{sym} {MORNING_NAME[kind]} {chg:+.1f}%{above}", msg
 
 
+def morning_level_why(q, lv, M):
+    """the level a morning breakout is back under, in words (morning_alert's own tests, in its order)"""
+    price = q[0]
+    if M.get("over_pdh") and not (lv and lv.get("pdh") and price > lv["pdh"]):
+        return f"back under yesterday's high ${lv['pdh']:.2f}" if lv and lv.get("pdh") else "no yesterday's high to check"
+    if M.get("over_orh") and not (lv and lv.get("orh") and price > lv["orh"]):
+        return f"back under its {M.get('orh_min') or 5}-min opening range high ${lv['orh']:.2f}" if lv and lv.get("orh") else "no opening range high to check"
+    return "no longer over one of your ticked levels or + Filters"
+
+
 def morning_holding(state, M, live, S, now, kind="mbo"):
     """today's morning breakouts that still meet the user's settings (the user, Nov 17 2026: the box "was supposed to be in
     true state, meaning when it gets out it takes out of box, when it gets back in it just alerts that its back in"; TSCO
@@ -1716,7 +1726,8 @@ def morning_holding(state, M, live, S, now, kind="mbo"):
         q, st, lv = (live.get("rows") or {}).get(sym), S.get(sym), lvs.get(sym)
         if not q or not q[0] or q[1] is None or not st or not lv:
             continue
-        a = None if morning_why_not(st, q, M) else morning_alert(sym, st, q, lv, M, kind)
+        why = morning_why_not(st, q, M)
+        a = None if why else morning_alert(sym, st, q, lv, M, kind)
         px = round(q[0], 2)
         if a and key in lost:
             back[key] = {"at": t, "price": px}
@@ -1731,7 +1742,8 @@ def morning_holding(state, M, live, S, now, kind="mbo"):
                             f"meets your {'morning breakout' if kind == 'mbo' else 'not-in-trend breakout'} settings again (first alert {it.get('time', '')}) · " + a[1],
                             "high", st.get("tv_symbol") or sym))
         elif not a and key not in lost:
-            lost[key] = {"at": t, "price": px}
+            # why it went out, for the portal's ↓ Dropped out box (the user, Nov 30 2026: "so i know")
+            lost[key] = {"at": t, "price": px, "why": why or morning_level_why(q, lv, M)}
     return out
 
 
