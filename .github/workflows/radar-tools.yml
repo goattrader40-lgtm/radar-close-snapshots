@@ -242,3 +242,8 @@ jobs:
           fi
           if [ "${{ inputs.cmd }}" = "alpaca" ]; then python3 radar/probe_alpaca.py /tmp/probe_alpaca.json AAPL,NVDA,CRWD,CIEN,TSLA,BE,AAOI,MU,AMD,PLTR && python3 radar/publish.py "alpaca probe" /tmp/probe_alpaca.json; fi
           if [ "${{ inputs.cmd }}" = "rvol" ]; then python3 radar/probe_rvol.py /tmp/probe_rvol.json CRWD TSLA CIEN BE AAOI NVDA && python3 radar/publish.py "rvol probe" /tmp/probe_rvol.json; fi
+          if [ "${{ inputs.cmd }}" = "spikestudy" ]; then   # a study only: sudden 1-3 minute jumps on volume, last ~60 sessions -> radar-data probe_spike.json.gz
+            git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data
+            git show origin/radar-data:stocks.json > /tmp/stocks.json
+            python3 radar/probe_spike.py /tmp/stocks.json /tmp/probe_spike.json.gz && python3 radar/publish.py "spike study" /tmp/probe_spike.json.gz
+          fi
