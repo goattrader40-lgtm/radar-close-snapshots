@@ -49,6 +49,21 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: short box question (Nov 29)" (Sun Nov 29 2026 ~9:55 AM ET -; session_01PkbDaj8d6spUrzcjcedkgZ; in progress)
+
+- **LIVE (the user's "Go live", Mon Nov 30 2026; branch ccr-01b20dbd-7pxsl0 merged with main): the short box's title reads
+  "🔻 Shorts: earnings / parabolic"** (was "Shorts"). The user: "If its only earnings and parabolic then change box name
+  earn.short/parabolic does it make sense?", then "Agree with your wording". docs/index.html BOXES only (code d): no rule,
+  sound, filter, alert text or mute key changed; the legend and the rules workbook keep "🔻 Shorts box" as the short name.
+  Tested in Chromium at phone width before and after the merge with main: one line like the other 10 boxes, 0 page errors;
+  tools/gapdown/test_ebd.py "all passed". No `--regress`, no 2-year check, no Launches rebuild (a title).
+- **Answered, no change**: what goes into 🔻 (only triggered earnings breakdowns and parabolic SHORT / RE-ENTRY / COVER;
+  READY and GAP UP sit in 👀). The grade in the short alert = the Earnings tab's read ("Bearish: revenue miss ..."), in the
+  READY line and the SHORT alert; the 8:45 A/B/C letter is only on the Pre-market tab's gap-downs list. Volume: in the
+  SHORT alert and its voice, not in the READY line.
+- **Offered, no answer**: the 8:45 A/B/C letter in the short alert's text too (and the volume in the READY line: not
+  offered, just told it is missing).
+
 ## Status of the session "Radar: work session (Nov 28)" (Sat Nov 28 2026 ~7:35 AM ET -; session_01PkbDaki6mxjCDEeS8czxNh; in progress)
 
 - **LIVE (the user's "Go live", Sat Nov 28 2026; branch ccr-3bb3f559-7bra97 merged with main): a speaker on every alert box
