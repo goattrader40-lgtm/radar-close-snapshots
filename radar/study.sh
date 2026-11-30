@@ -12,9 +12,17 @@
 #   gapnews       why each gap-down happened: the SEC's 8-Ks (item 2.02 = earnings) and the morning's headlines
 #                 (history/gapdown_news_request.json) -> radar-study, gapdown_news.json.gz
 #   gapdaily      the same stock-days' daily bars from Alpaca, to check Yahoo's (the gap, the close before) -> radar-study, gapdown_daily.json.gz
+#   startvol      start days on under 1x volume vs the live rule (COHR Nov 27 2026) -> radar-data probe_startvol.json
 set -e
 CMD="$1"
 case "$CMD" in
+  startvol)
+    pip install --quiet numba numpy pandas
+    python3 scanner/fetch.py /tmp/bars.json.gz
+    git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data
+    mkdir -p /tmp/rd && git show origin/radar-data:stocks.json > /tmp/rd/stocks.json && git show origin/radar-data:themes.json > /tmp/rd/themes.json
+    python3 scanner/probe_startvol.py --bars /tmp/bars.json.gz --stocks /tmp/rd/stocks.json --out /tmp/probe_startvol.json || true
+    python3 radar/publish.py "start day volume study" /tmp/probe_startvol.json;;
   bars6y)
     python3 radar/probe_bars.py /tmp/bars_6y.json.gz 2020-12-01
     python3 radar/publish.py --branch radar-study "daily bars since Dec 2020 (study)" /tmp/bars_6y.json.gz;;
