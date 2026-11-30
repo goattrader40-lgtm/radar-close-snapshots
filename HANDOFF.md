@@ -49,6 +49,27 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: OKTA breakout range question (Nov 30)" (Mon Nov 30 2026 ~1 PM ET -; session_01PkbDai782dZ8JgqWUX2UsL; in progress)
+
+- **LIVE (the user's "1#go live", Mon Nov 30 2026; branch test/range-line merged with main): a long falling range's line runs
+  through its latest lower swing high.** The user: "okta breakout range reading is wrong number", "exactly my line is around
+  210-211 range". OKTA's 12:15 :rangebo said the line $217.21: the bull flag's line (flag_line) from Oct 12's 235.00 redrawn
+  through the Oct 27-28 pokes (228.00 / 228.72, both closed back under the user's line; only 0.34 ADR, the failed-try rule
+  wants 0.75). Now scanner/launch.py range_line (range_break and range_watch_of only; the bull flag's line is untouched, the
+  user's PGY 0.57 ADR flag read stays): from the top through its latest lower swing high (a high over the 2 sessions before
+  and after it) whose line no close since the top went over; none = flag_line as before. OKTA: through Nov 19's 214.89 (Nov
+  23's 213.10 touches it), 210.58 on Nov 30. Agreed falling-range examples all on the same day (INTC Apr 1 line 47.36 -> 47.07,
+  AMD Apr 8, COHR Apr 8, MRVL Aug 4, FDS Oct 8 276.91 -> 276.27, SONO Nov 11); `--regress`: RPD Oct 22 / VEEV Oct 9 only the
+  line number in the note, **AMD Sep 8 2026 now reads "Breakout of the falling range"** (line 486.72 from Jun 30's 584.73;
+  shown to the user before the go; expected_reads.txt rewritten). 2-year check (radar-tools catalyst, test vs main, both on
+  data to Nov 27): falling range 136 vs 119 signals, ran 10%+ 46% vs 45%, 20%+ 23% vs 24%, failed in 5 days 43% vs 41%;
+  31 other signals identical, the 21 EMA undercut 1-7 cases moved. Rules workbook: the "Long falling range" row. Launches
+  rebuilt (picks.yml). Note: `long OKTA` replaced long_bars.json with OKTA only; refetched with the example stocks + OKTA.
+- **Found, not fixed, the user said not to raise it again ("told you dont recommend me 2# anymore")**: the morning BACK ON
+  alert's "stop under the day's low" reuses the low saved at 9:36 (OKTA 9:54: $210.99, the day's low was $210.76).
+- **How it went**: my first answer was too long ("i dont understand ... i asked you simple questions"): give the one
+  number, where it comes from and the user's number, nothing else.
+
 ## Status at the end of the session "Radar: DIP list empty question (Nov 30)" (Mon Nov 30 2026 ~9:20 AM - ~1 PM ET; session_01PkbDaj8PTUdwjaRd6z742a)
 
 - **LIVE (the user's "go live", Mon Nov 30 2026 ~9:55 AM ET; branch test/theme-wording merged with main): the 🔥 THEME / GROUP
