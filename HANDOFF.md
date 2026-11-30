@@ -175,8 +175,17 @@ alone.
     rebuild. Rules workbook: the same row.
 - **Answered, no change (Nov 30)**: "at its 21 EMA in the base", "pulling back to its breakout level" (from 9:35, in 👀)
   and "back over its breakout level" are the warnings before the ↩️ entries (from 3:45 PM "... holding into the close");
-  the gap out of base alerts are in 🎯, only its 9:50 volume line is in 👀. **Offered, no answer**: the 9:50 line that says
-  OUT into ↓ Dropped out.
+  the gap out of base alerts are in 🎯, only its 9:50 volume line is in 👀.
+- **LIVE (the user's "1-2 go live", Mon Nov 30 2026 evening; the same branch merged with main). NOT SEEN ON A LIVE SESSION.**
+  1. The 9:50 gap-out-of-base line that says OUT (volume under 2x) is filed in ↓ Dropped out (its 🎯 Pattern tab); "keep
+     it" stays in 👀 (docs/index.html place(): `:gob950` + " gap out of base: OUT"). Tested: Nov 30's real WWW "keep it"
+     line stays in 👀, the same line as an OUT stand-in lands in ↓ Dropped out, 0 page errors.
+  2. The earnings short alert (READY and SHORT) adds "· 8:45 pre-market grade B" inside its earnings words when the 8:45
+     grading graded this gap-down (radar/alerts.py main(): doc["_pm_grade"] from --premarket, direction down, today's;
+     find_ebd). The grading covers only the morning's biggest gappers (Nov 30: 8 rows, 3 down), so most alerts have no
+     letter and read as before. Tested: a stand-in stock with and without a grade; test_ebd.py "all passed".
+  Rules workbook: the 🔻 Earnings breakdown row and the "Alert boxes hold what holds" row. No `--regress`, no 2-year
+  check, no Launches rebuild. **Check on the next earnings gap-down the 8:45 grading graded**: the alert's text.
 - **Decided by the user (Nov 30), don't raise again**: Rel vol stays part of holding in 📈 / 📊 ("fix2- no ... dont recommend
   it to me again"). I had proposed that Rel vol only decides the first alert: on Nov 30 at 1:00 PM 77 of 82 dropped 📊 names
   were out on Rel vol under 1x, 68 of them still over their opening range high (CIEN $278.13 over $274.42, 0.70x).
