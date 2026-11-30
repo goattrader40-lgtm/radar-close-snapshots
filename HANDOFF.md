@@ -76,6 +76,28 @@ alone.
   unchanged. Tested with the real settings files (Memory & Storage, a mixed Cybersecurity case, and without the settings). No
   `--regress` (numba not installed in this session; nothing under scanner/), no 2-year check, no Launches rebuild (no launch
   rule). Rules workbook: the 🔥 Theme moving up row.
+- **LIVE (the user's "go live", Mon Nov 30 2026; branch test/voice onto main): the voice. NOT HEARD LIVE YET: first real check
+  Tue Dec 1 from 9:35.** The user: PANW at 9:36 was a 🎯 base-top breakout ($390.00) AND a 📊 breakout on 2.0x and the voice
+  never named it ("whats your recommendation to cathc this so this kind of stocks reads out loud"; "nuance its was over 1x
+  volume as well"; "agree with your recommendation"); "fix that bug"; "do it as others like morning ... just once back on then
+  quiet", "i want log line for those 2 boxes back on"; the voice stays at 3 ("d agreed").
+  1. **Confluence first** (docs/index.html confOf / announce, CHECK = this check's new alerts, the batched ones too): a stock
+     with trigger alerts in 2+ boxes in the same check and a volume pace of 1x+ is read right after the ⚡ EPs, as one line,
+     the highest volume first: "P A N W, not-in-trend breakout and pattern breakout, Base top, 390.00, volume 2.0 times, base
+     20 days" (its own lines not read again; all back-ons: ", back on").
+  2. **"Group move, Cybersecurity"**: the voice said only "Group move" (the title starts with GROUP MOVE, the pattern wanted a
+     space before it).
+  3. **⚡ / 🎯 BACK ON: only the first of the day per stock per box is loud** (radar/alerts.py update_holding, state
+     trig_back1); the later ones (still at most every 15 minutes) are a log line only, "grouped" (no pop-up, sound or voice),
+     ending "quiet: its BACK ON today was at 09:41". 📈 / 📊 / 🔻 unchanged (once a day already).
+  Tested: the real page in Chromium on Nov 30's own 9:36 / 9:40 / 9:41 alerts, the old page vs the new (9:36 before: two
+  themes and a batch, PANW in "and 3 more"; after: PANW, then ZS "morning breakout and pattern breakout, Inner base, 250.00,
+  volume 1.5 times", then Quantum Computing; 9:40 "Group move, Apparel and Mall Retail. Group move, Cybersecurity"; 9:41 PANW
+  back on first); 0 page errors; update_holding stepped with PANW / LIND out and back (9:41 loud, 9:58 / 10:20 quiet). Not
+  watched: a quiet line arriving in the browser's log (the existing grouped path). No `--regress` (numba missing; nothing under
+  scanner/), no 2-year check, no Launches rebuild. Rules workbook: "The voice" row, the ⚡ / 🎯 back-on row.
+  Explained to the user (no change): the order the voice reads (⚡, START DAY, stars, then 🔥 🔻 📈 📊 🚀 🎯 ↩️ 👥 👀 ⏰);
+  which boxes move in and out and why 🔥 / 👥 / 👀 / ⏰ don't (events, warnings, snapshots); EP pullbacks are in ⚡, no BACK ON.
 - **Offered, no answer yet**: the same wrong "over yesterday's high and the opening range high" in the 📈 and 📊 settings legends
   (docs/index.html, the Alerts settings boxes) and the 📊 row of the rules workbook: to say "over the opening range high you
   pick (and yesterday's high, if ticked)".
