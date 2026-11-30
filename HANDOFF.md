@@ -49,6 +49,27 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: OKTA breakout range question (Nov 30)" (Mon Nov 30 2026 ~1 PM ET -; session_01PkbDai782dZ8JgqWUX2UsL; in progress)
+
+- **LIVE (the user's "1#go live", Mon Nov 30 2026; branch test/range-line merged with main): a long falling range's line runs
+  through its latest lower swing high.** The user: "okta breakout range reading is wrong number", "exactly my line is around
+  210-211 range". OKTA's 12:15 :rangebo said the line $217.21: the bull flag's line (flag_line) from Oct 12's 235.00 redrawn
+  through the Oct 27-28 pokes (228.00 / 228.72, both closed back under the user's line; only 0.34 ADR, the failed-try rule
+  wants 0.75). Now scanner/launch.py range_line (range_break and range_watch_of only; the bull flag's line is untouched, the
+  user's PGY 0.57 ADR flag read stays): from the top through its latest lower swing high (a high over the 2 sessions before
+  and after it) whose line no close since the top went over; none = flag_line as before. OKTA: through Nov 19's 214.89 (Nov
+  23's 213.10 touches it), 210.58 on Nov 30. Agreed falling-range examples all on the same day (INTC Apr 1 line 47.36 -> 47.07,
+  AMD Apr 8, COHR Apr 8, MRVL Aug 4, FDS Oct 8 276.91 -> 276.27, SONO Nov 11); `--regress`: RPD Oct 22 / VEEV Oct 9 only the
+  line number in the note, **AMD Sep 8 2026 now reads "Breakout of the falling range"** (line 486.72 from Jun 30's 584.73;
+  shown to the user before the go; expected_reads.txt rewritten). 2-year check (radar-tools catalyst, test vs main, both on
+  data to Nov 27): falling range 136 vs 119 signals, ran 10%+ 46% vs 45%, 20%+ 23% vs 24%, failed in 5 days 43% vs 41%;
+  31 other signals identical, the 21 EMA undercut 1-7 cases moved. Rules workbook: the "Long falling range" row. Launches
+  rebuilt (picks.yml). Note: `long OKTA` replaced long_bars.json with OKTA only; refetched with the example stocks + OKTA.
+- **Found, not fixed, the user said not to raise it again ("told you dont recommend me 2# anymore")**: the morning BACK ON
+  alert's "stop under the day's low" reuses the low saved at 9:36 (OKTA 9:54: $210.99, the day's low was $210.76).
+- **How it went**: my first answer was too long ("i dont understand ... i asked you simple questions"): give the one
+  number, where it comes from and the user's number, nothing else.
+
 ## Status at the end of the session "Radar: DIP list empty question (Nov 30)" (Mon Nov 30 2026 ~9:20 AM - ~1 PM ET; session_01PkbDaj8PTUdwjaRd6z742a)
 
 - **LIVE (the user's "go live", Mon Nov 30 2026 ~9:55 AM ET; branch test/theme-wording merged with main): the 🔥 THEME / GROUP
@@ -137,6 +158,25 @@ alone.
     `--regress` (nothing under scanner/), no 2-year check, no Launches rebuild. Rules workbook: the "Alert boxes hold what
     holds" row.
   - **Check Tue Dec 1**: alerts.json lost entries of :mbo / :mbo2 keys carry `why`, and the box shows it.
+- **LIVE (the user's "1-2-3 go live", Mon Nov 30 2026 evening; the same branch merged with main): type tabs in ↓ Dropped
+  out and 👀 Heads-ups, and "touched its buy point, back under" filed in ↓ Dropped out.** The user: "you can move it under
+  dropped out but you can have tab for this name when i click it, it shows only those ones, same for morning breakouts,
+  (any type)"; "do same style for heads up box, so it has types inside box".
+  - docs/index.html only (the box loop of drawAlog, place(), CSS .al-types): a row of tabs under the box's title, each with
+    its count, only the types that have lines; a click shows only that type (the other lines hidden), kept per box in the
+    browser (`radar-alerts-droptype`, `radar-alerts-headtype`). ↓ Dropped out's types = the box the line fell out of (📈
+    Morning, 📊 Not in trend, 🎯 Pattern, 🚀 Launch, ⚡ EP, ↩️ Pullback, 🔻 Short) plus Touched buy point; 👀's = the key's
+    kind (HK: Start day, Early gap, 21 EMA, Retest zone, Back over level, Falling range, Gap out of base, Short ready,
+    Other).
+  - A `:touch` line is placed in `z`; its sound / pop-up is unchanged (fireBox still 'h': the 👀 mute silences it).
+  - Tested on Nov 30's alerts.json, desktop and phone, before and after the merge with main: 👀 68 -> 37 lines, ↓ Dropped
+    out 170 (Touched 33); each tab shows its own count of lines, the two boxes filter separately; 0 page errors;
+    test_ebd.py "all passed". No `--regress` (nothing under scanner/ from this session), no 2-year check, no Launches
+    rebuild. Rules workbook: the same row.
+- **Answered, no change (Nov 30)**: "at its 21 EMA in the base", "pulling back to its breakout level" (from 9:35, in 👀)
+  and "back over its breakout level" are the warnings before the ↩️ entries (from 3:45 PM "... holding into the close");
+  the gap out of base alerts are in 🎯, only its 9:50 volume line is in 👀. **Offered, no answer**: the 9:50 line that says
+  OUT into ↓ Dropped out.
 - **Decided by the user (Nov 30), don't raise again**: Rel vol stays part of holding in 📈 / 📊 ("fix2- no ... dont recommend
   it to me again"). I had proposed that Rel vol only decides the first alert: on Nov 30 at 1:00 PM 77 of 82 dropped 📊 names
   were out on Rel vol under 1x, 68 of them still over their opening range high (CIEN $278.13 over $274.42, 0.70x).
