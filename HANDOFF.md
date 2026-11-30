@@ -117,6 +117,33 @@ alone.
   SHORT alert and its voice, not in the READY line.
 - **Offered, no answer**: the 8:45 A/B/C letter in the short alert's text too (and the volume in the READY line: not
   offered, just told it is missing).
+- **LIVE (the user's "go live on dropped out box", Mon Nov 30 2026 afternoon; the same branch merged with main): the box
+  "↓ Dropped out", the last box of the Alerts tab. NOT SEEN ON A LIVE SESSION WITH THE NEW JOB: first one Tue Dec 1.** The
+  user, on a screenshot of 👀 full of "↓ ... BREAKOUT" lines: "why in the world morning breakouts shows in heads up box?";
+  "if they dropped out of box, we need get either in log, or another box, so i know bcs headsup is headsup not failure";
+  "fix1 # agreed"; "dropped out make in a way that i can minimize that box if i want to".
+  - docs/index.html: BOXES code `z`; place() sends every 'down-h' step (a morning breakout / not-in-trend breakout, a launch,
+    a pattern breakout, a pullback entry, an EP or EP pullback BUY, a short that no longer holds) to `z` instead of `h`; the
+    box's line = the alert's title + "out 9:55 AM at $275.93" + why (outNote); no mute button (it never sounds: a line fires
+    in its own box); ▾ / ▸ or a click on its title minimizes it (localStorage `radar-alerts-dropmin`). Back in its own box
+    when it holds again (the BACK ON rules unchanged). The step down to 🚀 ('down-l') is unchanged.
+  - radar/alerts.py morning_holding: lost[key] gets `why` (the first setting it fails, "Rel vol 0.7x, under 1x", or
+    morning_level_why: "back under its 3-min opening range high $93.59"). The other boxes' lines say a fixed reason (the
+    stop hit / "no longer meets its box's rule"). Lines saved by the old job have no why: "no longer meets your settings
+    for this box".
+  - Tested on Nov 30's real alerts.json, desktop and phone, before and after the merge with main: 👀 198 -> 68 lines, none
+    of them stepped down; ↓ Dropped out 130; every other box the same count as main's page; minimize / reload / reopen;
+    0 page errors; morning_holding on the live files (21 + 82 dropped, each with its why); test_ebd.py "all passed". No
+    `--regress` (nothing under scanner/), no 2-year check, no Launches rebuild. Rules workbook: the "Alert boxes hold what
+    holds" row.
+  - **Check Tue Dec 1**: alerts.json lost entries of :mbo / :mbo2 keys carry `why`, and the box shows it.
+- **Decided by the user (Nov 30), don't raise again**: Rel vol stays part of holding in 📈 / 📊 ("fix2- no ... dont recommend
+  it to me again"). I had proposed that Rel vol only decides the first alert: on Nov 30 at 1:00 PM 77 of 82 dropped 📊 names
+  were out on Rel vol under 1x, 68 of them still over their opening range high (CIEN $278.13 over $274.42, 0.70x).
+- **Explained, no answer (SKHY, Nov 30)**: no START DAY alert because every alert needs 30%+ over the 52-week low (main():
+  over_low52): SKHY 9:36-9:38 $128.53-128.60 met the start rule (21 EMA $128.22, +7.6%, 4.0x), but its low since listing is
+  $101.91 (30% over = $132.48; about 56 sessions listed). Offered: START DAY alerts skip that rule, or only young listings.
+  START DAY alerts sit in 👀 Heads-ups.
 
 ## The user's ground rules
 
