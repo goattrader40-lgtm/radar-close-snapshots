@@ -1,6 +1,6 @@
 {
- "date": "2026-11-27",
- "made_at": "2026-11-27T21:50:12-05:00",
+ "date": "2026-11-30",
+ "made_at": "2026-11-30T16:34:43-05:00",
  "rules": {
   "up_days": 3,
   "gain3_pct": 50.0,
@@ -14,19 +14,92 @@
   "max_gap_need_pct": 150.0
  },
  "rows": {
+  "BNAI": {
+   "tv": "NASDAQ:BNAI",
+   "name": "Brand Engagement Network Inc. Common Stock",
+   "close": 10.73,
+   "gain3": 61.4,
+   "up_days": 3,
+   "dvol_m": 50.5,
+   "lo20": 2.57,
+   "run20": 317.5,
+   "need_open": 11.06,
+   "gap_need": 3.0
+  },
+  "RETO": {
+   "tv": "NASDAQ:RETO",
+   "name": "ReTo Eco-Solutions, Inc. Class A Shares",
+   "close": 11.85,
+   "gain3": 212.7,
+   "up_days": 3,
+   "dvol_m": 364.2,
+   "lo20": 3.3,
+   "run20": 259.1,
+   "need_open": 12.21,
+   "gap_need": 3.0
+  },
   "AEHL": {
    "tv": "NASDAQ:AEHL",
    "name": "Antelope Enterprise Holdings Limited Class A Ordinary Shares",
-   "close": 12.9,
-   "gain3": 90.5,
-   "up_days": 4,
-   "dvol_m": 66.1,
+   "close": 13,
+   "gain3": 88.4,
+   "up_days": 5,
+   "dvol_m": 115.6,
    "lo20": 6.27,
-   "run20": 105.7,
+   "run20": 107.3,
    "need_open": 14.43,
-   "gap_need": 11.8
+   "gap_need": 10.9
+  },
+  "SMMT": {
+   "tv": "NASDAQ:SMMT",
+   "name": "Summit Therapeutics Inc. Common Stock",
+   "close": 20.41,
+   "gain3": 94.4,
+   "up_days": 5,
+   "dvol_m": 1284.9,
+   "lo20": 9.95,
+   "run20": 105.1,
+   "need_open": 22.89,
+   "gap_need": 12.1
+  },
+  "ARQQ": {
+   "tv": "NASDAQ:ARQQ",
+   "name": "Arqit Quantum Inc. Ordinary Shares",
+   "close": 16.34,
+   "gain3": 64.2,
+   "up_days": 3,
+   "dvol_m": 35.0,
+   "lo20": 9.95,
+   "run20": 64.2,
+   "need_open": 22.89,
+   "gap_need": 40.1
+  },
+  "AGLT": {
+   "tv": "NASDAQ:AGLT",
+   "name": "Agility Robotics, Inc. Common Stock",
+   "close": 8.12,
+   "gain3": 50.6,
+   "up_days": 3,
+   "dvol_m": 42.9,
+   "lo20": 5.39,
+   "run20": 50.6,
+   "need_open": 12.4,
+   "gap_need": 52.7
   }
  },
- "shorts": [],
- "stocks": 5299
+ "shorts": [
+  {
+   "symbol": "AEHL",
+   "tv": "NASDAQ:AEHL",
+   "date": "2026-11-30",
+   "time": "12:01",
+   "kind": "opening low",
+   "entry": 18.51,
+   "stop": 25.42,
+   "status": "open",
+   "close": 13,
+   "pct_now": 29.8
+  }
+ ],
+ "stocks": 5361
 }
