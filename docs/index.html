@@ -346,6 +346,9 @@
   .al-box h3 .al-mute:hover { background: var(--color-bg); }
   .al-box.al-muted h3 { color: var(--color-fg-muted); }
   .al-box.al-muted { border-style: dashed; }
+  .al-box.al-min ul { display: none; }                                    /* ↓ Dropped out, minimized: the header and its count only */
+  .al-box.al-min h3 { margin-bottom: 0; }
+  .al-box h3.al-fold { cursor: pointer; }
   .al-box ul { margin: 0; padding: 0; list-style: none; font-size: var(--cds-font-size-body); min-height: 10.5rem; max-height: 21rem; overflow: auto; }
   .al-box li { padding: 3px 0; border-top: 1px solid var(--color-border-line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .al-box li:first-child { border-top: 0; }
@@ -5634,7 +5637,18 @@ defCalc('industry_perf', {
           drawAlog(loadDay('log', '[]'));
         });
         if (mt && code !== 'z') box.classList.add('al-muted');
-        if (code === 'z') rt.append(h('span', 'al-n', String(lines.length))); else rt.append(sp, h('span', 'al-n', String(lines.length)));
+        if (code === 'z') {
+          /* minimize / open (the user, Nov 30 2026: "make in a way that i can minimize that box if i want to"): kept in this browser */
+          let mn = false; try { mn = localStorage.getItem('radar-alerts-dropmin') === '1'; } catch (e) { /* private window */ }
+          const fd = h('button', 'al-mute', mn ? '▸' : '▾');
+          fd.type = 'button'; fd.setAttribute('aria-expanded', String(!mn)); fd.setAttribute('aria-label', name + ': ' + (mn ? 'minimized, click to open' : 'open, click to minimize'));
+          fd.title = mn ? 'Minimized. Click to open' : 'Click to minimize this box';
+          const flip = () => { try { localStorage.setItem('radar-alerts-dropmin', mn ? '0' : '1'); } catch (e) { /* private window */ } drawAlog(loadDay('log', '[]')); };
+          fd.addEventListener('click', (e) => { e.stopPropagation(); flip(); });
+          hd.classList.add('al-fold'); hd.addEventListener('click', flip);
+          if (mn) box.classList.add('al-min');
+          rt.append(fd, h('span', 'al-n', String(lines.length)));
+        } else rt.append(sp, h('span', 'al-n', String(lines.length)));
         hd.append(rt);
         const list = h('ul', '');
         /* 🔻: the box's name says "Earnings breakdown"; the line says the rest whole ("KEYS READY -11.2% · SHORT UNDER $244.46 · TIGHT STOP"), not cut after the name */
