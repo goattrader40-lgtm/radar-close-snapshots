@@ -1289,6 +1289,24 @@ def base_months(a, i):
     return n // 21, not over.size
 
 
+def range_line(a, t, upto):
+    """slope of a long falling range's line (TEST, the user, Nov 30 2026: OKTA, "my line is around 210-211"): from the top t
+    through its latest lower swing high (a high over the 2 sessions before and after it) whose line no close since the top
+    went over; highs that poked over and closed back under don't move it. OKTA: top Oct 12 2026 235.00, through Nov 19's
+    214.89 (Nov 23's 213.10 touches it too), 210.40 on Nov 30; the bull flag's line (flag_line) ran through the Oct 28 poke
+    228.72 to 217.21. No such high: the flag's line, as before"""
+    st = a.st
+    h, c = st.h, st.c
+    for k in range(upto - 2, t + 2, -1):
+        if not (h[k] < h[t] and h[k] >= h[k - 2:k].max() and h[k] >= h[k + 1:k + 3].max()):
+            continue
+        s = (h[k] - h[t]) / (k - t)
+        m = np.arange(t + 1, upto + 1)
+        if s < 0 and np.all(c[t + 1:upto + 1] <= h[t] + s * (m - t) + 1e-9):
+            return s
+    return flag_line(a, t, upto)
+
+
 def range_break(a, j):
     """a long falling range broken (the user's INTC chart, Apr 1 2026: "breakout of the 4-month falling range"): the highest
     high of the last 90 sessions is 35+ sessions old (longer than a flag), the line from it through the lower highs falls,
@@ -1309,7 +1327,7 @@ def range_break(a, j):
     t = j - L["range_max"] + int(np.argmax(h[j - L["range_max"]:j]))
     if j - t < L["range_min"]:
         return None
-    s1, s0 = flag_line(a, t, j - 1), flag_line(a, t, j - 2)
+    s1, s0 = range_line(a, t, j - 1), range_line(a, t, j - 2)
     if s1 is None or s0 is None or s1 >= 0:
         return None
     line, prev = h[t] + s1 * (j - t), h[t] + s0 * (j - 1 - t)
@@ -1333,7 +1351,7 @@ def range_watch_of(a, i):
     t = j - L["range_max"] + int(np.argmax(h[j - L["range_max"]:j]))
     if j - t < L["range_min"]:
         return None
-    s1, s0 = flag_line(a, t, j - 1), flag_line(a, t, j - 2)
+    s1, s0 = range_line(a, t, j - 1), range_line(a, t, j - 2)
     if s1 is None or s0 is None or s1 >= 0:
         return None
     line, prev = h[t] + s1 * (j - t), h[t] + s0 * (j - 1 - t)
