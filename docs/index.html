@@ -4876,7 +4876,7 @@ defCalc('industry_perf', {
     /* "Theme moving up, Cybersecurity, 3 breakouts" (the user, Nov 18 2026) */
     if (b.box === 't') { const m = /(THEME|GROUP) MOVING UP: ([^(:]+)(?: \([^)]*\))?: (\d+) morning breakouts/.exec(b.title); return (m && m[1] === 'GROUP' ? 'Group' : 'Theme') + ' moving up' + (m ? ', ' + m[2].trim().replace(/&/g, 'and') + ', ' + m[3] + ' breakouts' : ''); }
     if (/^BREAKOUTS, NOT IN TREND \(/.test(b.title)) { const m = /\((\d+)\)/.exec(b.title); return 'Breakouts, not in trend, ' + (m ? m[1] : 'several') + ' stocks'; }
-    if (b.box === 'g') { const m = / GROUP MOVE: ([^(]+)/.exec(b.title); return 'Group move' + (m ? ', ' + m[1].trim().replace(/&/g, 'and') : ''); }
+    if (b.box === 'g') { const m = /(?:^| )GROUP MOVE: ([^(:]+)/.exec(b.title); return 'Group move' + (m ? ', ' + m[1].trim().replace(/&/g, 'and') : ''); }   /* the title starts with it (Nov 30 2026: it said only "Group move") */
     if (/^MORNING BREAKOUTS \(/.test(b.title)) { const m = /\((\d+)\)/.exec(b.title); return 'Morning breakouts, ' + (m ? m[1] : 'several') + ' stocks'; }   /* the batch (the user, Nov 9 2026) */
     { const tt = String(b.title || ''), sp = b.sym ? ', ' + b.sym.split('').join(' ') : '';       /* "Parabolic short, C A R, opening low broken" (Nov 28 2026) */
       if (/ PARABOLIC SHORT - opening low broken/.test(tt)) return 'Parabolic short' + sp + ', opening low broken';
@@ -4902,7 +4902,35 @@ defCalc('industry_perf', {
   };
   /* the triggers of one check go together: each kind's sound once (EP first, then launching now, pattern, pullback, group;
      at most 3), then the voice for the first three alerts (the EPs first, then the most stars, then by box) and "and N more" */
-  let BELLS = null;
+  let BELLS = null, CHECK = [];
+  /* confluence first (the user, Nov 30 2026: PANW at 9:36 was a 🎯 pattern breakout AND a 📊 breakout on 2.0x and the voice
+     never said it, "whats your recommendation to catch this so this kind of stocks reads out loud", "nuance its was over 1x
+     volume as well", "agree with your recommendation"): a stock with 2+ trigger alerts in the same check (CHECK: every new
+     alert of this check, the grouped ones in a batch too) and a volume pace of 1x+ is read right after the EPs, as one line
+     that names them: "P A N W, pattern breakout and not-in-trend breakout, Base top, 390.00, volume 2.0 times, base 20
+     days"; several: the highest volume first. Its own lines are not read again */
+  const CONF_NAME = { e: 'episodic pivot', l: 'launch', p: 'pattern breakout', o: 'morning breakout', n: 'not-in-trend breakout', b: 'pullback entry', d: 'earnings breakdown' };
+  const confOf = (list) => {
+    const by = new Map();
+    (CHECK || []).forEach((it) => {
+      const key = String(it.key || ''), sym = key.split(':')[0];
+      if (!sym || /^(grp|thm|summary|mbatch)/.test(sym) || !isTrigger(key, it.title) || mutedKey(key, it.title)) return;
+      const box = boxOfKey(key, it.title);
+      if (!CONF_NAME[box] || isStart({ title: it.title })) return;
+      const a = by.get(sym) || []; if (!a.some((x) => x.key === key)) a.push({ key, box, title: String(it.title || ''), body: String(it.msg || it.body || ''), sym }); by.set(sym, a);
+    });
+    const out = [];
+    by.forEach((a, sym) => {
+      if (new Set(a.map((x) => x.box)).size < 2 || !list.some((b) => b.sym === sym)) return;     /* 2 boxes; one of them rang here */
+      const vs = a.map((x) => Number((/\bvol ([\d.]+)\s?[x×]/.exec(x.body) || [])[1])).filter(isFinite), v = vs.length ? Math.max(...vs) : NaN;
+      if (!(v >= 1)) return;
+      const back = a.every((x) => / BACK ON/.test(x.title)), boxes = [...new Set(a.map((x) => x.box))].sort((x, y) => BOX_RANK[x] - BOX_RANK[y]);
+      const p = a.find((x) => x.box === 'p' && !/ BACK ON/.test(x.title));
+      const tail = p ? patternSay(p) : volSay('vol ' + v + 'x');
+      out.push({ sym, v, say: sym.split('').join(' ') + ', ' + boxes.map((x) => CONF_NAME[x]).join(' and ') + (back ? ', back on' : '') + tail });
+    });
+    return out.sort((x, y) => y.v - x.v);
+  };
   const announce = (list) => {
     if (!list || !list.length) return;
     const nst = (b) => (/^★+/.exec(b.title) || [''])[0].length;
@@ -4910,7 +4938,10 @@ defCalc('industry_perf', {
     list.sort((a, c) => (top(a) - top(c)) || (nst(c) - nst(a)) || (BOX_RANK[sndOf(a)] - BOX_RANK[sndOf(c)]));
     const kinds = [...new Set(list.map(sndOf))].sort((a, c) => BOX_RANK[a] - BOX_RANK[c]).slice(0, 3);
     kinds.forEach((k, i) => setTimeout(() => chime(k), i * 800));
-    const words = list.slice(0, 3).map(sayOf).join('. ') + (list.length > 3 ? '. And ' + (list.length - 3) + ' more.' : '.');   /* the parts end without a period */
+    let conf = []; try { conf = confOf(list); } catch (e) { conf = []; }
+    const cs = new Set(conf.map((x) => x.sym)), eps = list.filter((b) => b.box === 'e' && !cs.has(b.sym));
+    const parts = eps.map(sayOf).concat(conf.map((x) => x.say), list.filter((b) => !(b.box === 'e' && !cs.has(b.sym)) && !cs.has(b.sym)).map(sayOf));
+    const words = parts.slice(0, 3).join('. ') + (parts.length > 3 ? '. And ' + (parts.length - 3) + ' more.' : '.');   /* the parts end without a period */
     setTimeout(() => say(words), 700 + 800 * (kinds.length - 1));
   };
   document.addEventListener('click', () => { if (actx && actx.state === 'suspended') actx.resume(); });
@@ -5022,7 +5053,7 @@ defCalc('industry_perf', {
   const TABMARK = '\u2063';    /* an invisible separator, then the tab's code (L / W / G) and the box's (BOXES) at the end of a log line */
   const logLine = (when, title, body, key, doc, launched) => (isTrigger(key, title) ? '🔔 ' : '') + when + ' · ' + title + ' — ' + body + TABMARK + (() => { try { return tabOfKey(key, doc, launched) + boxOfKey(key, title); } catch (e) { return 'Lh'; } })() + String(key || '');
   function runAlerts() {
-    BELLS = [];
+    BELLS = []; CHECK = [];
     const sent = new Set(loadDay('sent', '[]')), log = loadDay('log', '[]');
     const ldocA = st('launch').status === 'ok' ? st('launch').data : null;
     if (alertsOn && marketOpen()) {
@@ -5087,6 +5118,7 @@ defCalc('industry_perf', {
         sent.add(it0.key);
         const it = hcItem(it0, lrow.get(it0.key.split(':')[0]));
         const [H, M] = it.time.split(':').map(Number);
+        if (nm - (H * 60 + M) <= 10) CHECK.push(it);                                        /* this check's alerts, for "confluence first" */
         if (nm - (H * 60 + M) <= 10 && !it.grouped) notify(it.title, it.msg, it.tv, it.key, /^mbatch/.test(String(it.key)) ? mbatchSay((SRV && SRV.items) || [], it.time, /^mbatch2/.test(String(it.key))) : '');
         if (String(it.key).startsWith('summary:') && it.kind === 'summary') return;      /* its names are in the log line by line */
         if (/^mbatch/.test(String(it.key))) return;                                      /* a morning breakouts batch: each stock has its line */
@@ -5218,7 +5250,7 @@ defCalc('industry_perf', {
       });
       saveDay('sent', [...sent]); saveDay('log', log.slice(0, LOG_MAX));
     }
-    const bells = BELLS; BELLS = null; safe('Sounds', () => announce(bells));
+    const bells = BELLS; BELLS = null; safe('Sounds', () => announce(bells)); CHECK = [];
     drawAlog(log);
     $('#ln-alert-btn').textContent = alertsOn ? 'Turn off' : 'Turn on';
     $('#ln-alert-voice').textContent = 'Voice: ' + (VOICE ? 'on' : 'off');

@@ -124,9 +124,12 @@ TRIGGERS = {"power", "catalyst", "basebreak", "launch", "reversal", "laggard", "
 
 
 # a trigger back in its box after it stopped holding (the user, Nov 18 2026: "i need sounds for episodic pivots as well for
-# back on.... and pattern breakouts with 1.5 volume"): one BACK ON alert, on the portal only, at most one every 15 minutes
+# back on.... and pattern breakouts with 1.5 volume"): a BACK ON line, on the portal only, at most one every 15 minutes
 # a stock; ⚡ power days and EPs always, 🎯 pattern breakouts only with a volume pace of 1.5x+ for the time of day (under
-# it they come back silently, as before). 🚀 launches and ↩️ pullback entries still come back silently
+# it they come back silently, as before). 🚀 launches and ↩️ pullback entries still come back silently.
+# Only the FIRST BACK ON of the day of a stock in a box (⚡ or 🎯) pops up, sounds and is read out; the later ones are a
+# line in the log only, quiet (the user, Nov 30 2026: "do it as others like morning ... just once back on then quiet",
+# "i want log line for those 2 boxes back on"; PANW Nov 30 2026 came back in 🎯 at 9:41 and could have rung again)
 BACK_EP = ("power", "ep")
 BACK_PATTERN = ("breakout", "confirm", "gapbase", "gob1", "gob5", "basebreak", "pop", "s3")
 BACK_PATTERN_RV = 1.5
@@ -1197,6 +1200,7 @@ def update_holding(state, found, live, doc, now):
     found_keys, t, memo = {a[0] for a in found}, f"{now:%H:%M}", {}
     lost, back, held, seen = state.setdefault("lost", {}), state.setdefault("back", {}), [], set()
     last, out = state.setdefault("trig_back", {}), []
+    first = state.setdefault("trig_back1", {})          # "SYM:e" / "SYM:p" -> the time of its first (loud) BACK ON today
     mins = lambda x: int(x[:2]) * 60 + int(x[3:5])
     for it in state.get("items", []):
         key = it.get("key", "")
@@ -1217,10 +1221,14 @@ def update_holding(state, found, live, doc, now):
                 if (kind in BACK_EP or (kind in BACK_PATTERN and rv is not None and rv >= BACK_PATTERN_RV)) \
                         and (sym not in last or mins(t) - mins(last[sym]) >= BACK_EVERY):
                     last[sym] = t
+                    bx = f"{sym}:{'e' if kind in BACK_EP else 'p'}"
+                    quiet = bx in first
+                    first.setdefault(bx, t)
                     what = "POWER DAY" if kind == "power" else "EPISODIC PIVOT" if kind == "ep" else "PATTERN BREAKOUT"
                     out.append((f"{sym}:{kind}back{now:%H%M}", f"{sym} {what} BACK ON" + (f" {q[1]:+.1f}%" if q[1] is not None else ""),
                                 (f"{kind_words(key, it.get('title', ''))}: " if kind in BACK_PATTERN else "") + f"meets its rules again (first alert {it.get('time', '')})"
-                                + f" · ${q[0]:.2f}" + (f" · {q[1]:+.1f}%" if q[1] is not None else "") + (f" · vol {rv:.1f}x for the time of day" if rv is not None else ""), it.get("tv") or sym))
+                                + f" · ${q[0]:.2f}" + (f" · {q[1]:+.1f}%" if q[1] is not None else "") + (f" · vol {rv:.1f}x for the time of day" if rv is not None else "")
+                                + (f" · quiet: its BACK ON today was at {first[bx]}" if quiet else ""), it.get("tv") or sym, quiet))
         elif key not in lost:
             lost[key] = {"at": t, "price": px}
     # and every trigger its rules find right now, sent or not: a power day / EP that stops holding steps down to a launch
@@ -2755,9 +2763,12 @@ def main():
     # which of today's triggers still hold (from 9:35, when find() runs): the portal moves the others out of their box
     if not early:
         try:
-            for key, title, msg, tvs in update_holding(state, found, live, doc, now):     # back in its box: the portal only
-                state.setdefault("items", []).append({"key": key, "time": f"{now:%H:%M}", "title": title, "msg": msg, "tv": tvs,
-                                                      "kind": "trigger", "groups": _GROUPS.get(key.split(":")[0], [])})
+            for key, title, msg, tvs, quiet in update_holding(state, found, live, doc, now):     # back in its box: the portal only
+                it_ = {"key": key, "time": f"{now:%H:%M}", "title": title, "msg": msg, "tv": tvs,
+                       "kind": "trigger", "groups": _GROUPS.get(key.split(":")[0], [])}
+                if quiet:
+                    it_["grouped"] = True                   # a later BACK ON of the day: a log line, no pop-up, sound or voice
+                state.setdefault("items", []).append(it_)
                 state.setdefault("log", []).append(f"{now:%H:%M} {title}: {msg}")
                 state["sent"] = sorted(set(state["sent"]) | {key})
                 print(f"{now:%H:%M} {title}: {msg}")
