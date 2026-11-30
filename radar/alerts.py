@@ -2137,7 +2137,10 @@ def find_ebd(live, S, E, doc, now):
             continue
         why = ebd_earnings(sym, q, E, today, doc["date"], after_close, now.timestamp())
         if why:
-            out[sym] = why
+            # the 8:45 pre-market grading's letter too, when it graded this gap-down (the user, Nov 30 2026: "2# agreed"; it grades
+            # only the morning's biggest gappers, so most alerts have none)
+            pg = (doc.get("_pm_grade") or {}).get(sym)
+            out[sym] = why + (f" · 8:45 pre-market grade {pg}" if pg else "")
     return out
 
 
@@ -2395,6 +2398,9 @@ def main():
             pm = json.load(open(sys.argv[sys.argv.index("--premarket") + 1]))
             doc["_news_today"] = {r["symbol"]: r["grade"] + ": " + (r.get("catalyst") or "") for r in pm
                                   if r.get("scan_date") == now.date().isoformat() and r.get("grade") in ("A", "B") and r.get("direction") == "up"}
+            # every graded gap-down of this morning, any letter: the earnings breakdown alert says it
+            doc["_pm_grade"] = {r["symbol"]: r["grade"] for r in pm if r.get("scan_date") == now.date().isoformat()
+                                and r.get("grade") and r.get("direction") == "down"}
         except Exception as e:
             print(f"no pre-market grades: {e}", file=sys.stderr)
     today = now.date().isoformat()

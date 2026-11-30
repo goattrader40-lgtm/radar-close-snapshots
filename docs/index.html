@@ -5394,6 +5394,8 @@ defCalc('industry_perf', {
       }
       /* "touched its buy point, back under" is a failed try, not a heads-up (the user, Nov 30 2026: "you can move it under dropped out") */
       if (/:touch$/.test(lineKey(x))) return ['z', ''];
+      /* the 9:50 volume check of a gap out of base that says OUT (volume under 2x) is a failure too; "keep it" stays a heads-up (the user, Nov 30 2026: "1# agreed") */
+      if (/:gob950$/.test(lineKey(x)) && / gap out of base: OUT/.test(x)) return ['z', ''];
       if (!b || !'lepbond'.includes(b)) return [b, ''];
       if (!x.startsWith('🔔 ')) return /:epr(10|21)$/.test(lineKey(x)) ? ['e', ''] : ['h', ''];     /* a heads-up: 👀 (an EP pullback READY: ⚡, the user's "same box") */
       const k = lineKey(x), sym = symK(x), lost = !!lostOf(k);
