@@ -349,7 +349,7 @@
   .al-box.al-min ul { display: none; }                                    /* ↓ Dropped out, minimized: the header and its count only */
   .al-box.al-min h3 { margin-bottom: 0; }
   .al-box h3.al-fold { cursor: pointer; }
-  .al-box .al-types { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 6px; }      /* ↓ Dropped out: one tab a type */
+  .al-box .al-types { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 6px; }      /* ↓ Dropped out and 👀 Heads-ups: one tab a type */
   .al-box .al-types button { appearance: none; font: inherit; font-size: var(--cds-font-size-small, 12px); line-height: 1.3; padding: 2px 8px; border-radius: 999px; cursor: pointer;
     border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg-muted); }
   .al-box .al-types button[aria-pressed="true"] { background: var(--color-fg); color: var(--color-panel); border-color: var(--color-fg); }
@@ -5665,18 +5665,22 @@ defCalc('industry_perf', {
         lines.forEach((o) => list.append(lineEl(code === 'm' ? Object.assign({}, o, { tab: '' }) : o, code === 'z' ? o.head.replace(' EARNINGS BREAKDOWN', '') + outNote(o.x) : code === 'd' ? (boxTag(o.x) + o.head).replace(' EARNINGS BREAKDOWN', '') : boxTag(o.x) + o.head,
           (o.star ? 'al-star' : '') + (isEbd(o) || code === 'z' ? ' al-wrap' : ''), code === 'm')));
         if (!lines.length) list.append(h('li', 'al-none', 'None yet'));
-        if (code === 'z' && lines.length) {
+        if ((code === 'z' || code === 'h') && lines.length) {
           /* a tab a type: a click shows only that type (the user, Nov 30 2026: "you can have tab for this name when i click it, it shows only those ones,
              same for morning breakouts, (any type)"); the type = the box the line fell out of; kept in this browser */
-          const TY = [['touch', 'Touched buy point'], ['o', '📈 Morning'], ['n', '📊 Not in trend'], ['p', '🎯 Pattern'], ['l', '🚀 Launch'], ['e', '⚡ EP'], ['b', '↩️ Pullback'], ['d', '🔻 Short']];
-          const tyOf = (x) => (/:touch$/.test(lineKey(x)) ? 'touch' : boxOf0(x));
+          /* 👀 Heads-ups the same way (the user, Nov 30 2026: "do same style for heads up box, so it has types inside box"): the type = the alert's kind */
+          const HK = { start: 'start', early: 'early', near: 'early', ema21zone: 'e21', zone: 'zone', reclaimbo: 'back', rangebo: 'range', gob950: 'gob', gob2x: 'gob', ebdr: 'short', ebdr2: 'short', parag: 'short' };
+          const TY = code === 'z' ? [['touch', 'Touched buy point'], ['o', '📈 Morning'], ['n', '📊 Not in trend'], ['p', '🎯 Pattern'], ['l', '🚀 Launch'], ['e', '⚡ EP'], ['b', '↩️ Pullback'], ['d', '🔻 Short']]
+            : [['start', 'Start day'], ['early', 'Early gap'], ['e21', '21 EMA'], ['zone', 'Retest zone'], ['back', 'Back over level'], ['range', 'Falling range'], ['gob', 'Gap out of base'], ['short', 'Short ready'], ['other', 'Other']];
+          const tyOf = code === 'z' ? (x) => (/:touch$/.test(lineKey(x)) ? 'touch' : boxOf0(x)) : (x) => HK[lineKey(x).split(':')[1] || ''] || 'other';
+          const TKEY = code === 'z' ? 'radar-alerts-droptype' : 'radar-alerts-headtype';
           const n = {}; lines.forEach((o) => { const t = tyOf(o.x); n[t] = (n[t] || 0) + 1; });
-          let cur = 'all'; try { cur = localStorage.getItem('radar-alerts-droptype') || 'all'; } catch (e) { /* private window */ }
+          let cur = 'all'; try { cur = localStorage.getItem(TKEY) || 'all'; } catch (e) { /* private window */ }
           if (cur !== 'all' && !n[cur]) cur = 'all';
-          const bar = h('div', 'al-types'); bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Dropped out: which type');
+          const bar = h('div', 'al-types'); bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', name + ': which type');
           [['all', 'All']].concat(TY.filter(([t]) => n[t])).forEach(([t, nm]) => {
             const bt = h('button', '', nm + ' ' + (t === 'all' ? lines.length : n[t])); bt.type = 'button'; bt.setAttribute('aria-pressed', String(t === cur));
-            bt.addEventListener('click', () => { try { localStorage.setItem('radar-alerts-droptype', t); } catch (e) { /* private window */ } drawAlog(loadDay('log', '[]')); });
+            bt.addEventListener('click', () => { try { localStorage.setItem(TKEY, t); } catch (e) { /* private window */ } drawAlog(loadDay('log', '[]')); });
             bar.append(bt);
           });
           if (cur !== 'all') [...list.children].forEach((li, i) => { if (tyOf(lines[i].x) !== cur) li.hidden = true; });
