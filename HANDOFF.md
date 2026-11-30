@@ -64,6 +64,33 @@ alone.
 - **Offered, no answer**: the 8:45 A/B/C letter in the short alert's text too (and the volume in the READY line: not
   offered, just told it is missing).
 
+## Status of the session "Radar: DIP list empty question (Nov 30)" (Mon Nov 30 2026 ~9:20 AM ET -; session_01PkbDaj8PTUdwjaRd6z742a; in progress)
+
+- **LIVE (the user's "go live", Mon Nov 30 2026 ~9:55 AM ET; branch test/theme-wording merged with main): the 🔥 THEME / GROUP
+  MOVING UP text says what each breakout really cleared, box by box.** The user: "if wording wrong then fix it...!!!". It ended
+  "broke out this morning (over yesterday's high and the opening range high)" for every stock, but neither morning box had
+  yesterday's high ticked (Nov 30: 📈 ORH-5min, 📊 ORH-3min, over_pdh off in both). Now (radar/alerts.py theme_how, from each
+  box's own saved settings): "5 of the 5 stocks of Memory & Storage broke out this morning (📊 MU, SNDK, WDC, STX, SIMO: over the
+  3-min opening range high; each passed all of its box's settings)"; both boxes: "(📈 CRWD, S: over the 5-min opening range high
+  · 📊 PANW: over the 3-min opening range high; ...)". Only the text: which stocks count, the timing, the push, the sound are
+  unchanged. Tested with the real settings files (Memory & Storage, a mixed Cybersecurity case, and without the settings). No
+  `--regress` (numba not installed in this session; nothing under scanner/), no 2-year check, no Launches rebuild (no launch
+  rule). Rules workbook: the 🔥 Theme moving up row.
+- **Offered, no answer yet**: the same wrong "over yesterday's high and the opening range high" in the 📈 and 📊 settings legends
+  (docs/index.html, the Alerts settings boxes) and the 📊 row of the rules workbook: to say "over the opening range high you
+  pick (and yesterday's high, if ticked)".
+- **Answered, no change (Nov 30)**:
+  1. DIP list empty after the Nov 27 close: only 5 stocks of 2,874 had the dip shape (OGN, SJM, WMG, RWAYL, VLYPP), all fail
+     ADR 4% / the 21 EMA or are preferreds. The whole-market / my-lists switch is the "Only my lists" tick box (the user missed
+     it; offered a clearer "Whole market | My lists" switch, no answer).
+  2. COHR not on START DAYS: Nov 27 +14.07% to 223.79 over its 21 EMA, but volume 0.65x (6.97M vs 10.62M; the half day after
+     Thanksgiving) and a start day needs 1x+. Offered a half-day volume exception (would need the 2-year check, asked first):
+     no answer.
+  3. SNDK: rang 9:35 in 📊 ($93.83, ORH-3 $93.59, 10.8x), no EARLY (under its 50 EMA $183 / 200 SMA $161), not 📈 (no trend).
+     Out of 📊 ~9:36-9:37 under $93.59, BACK ON 9:38. 📊 starts 9:35 by the user's saved From time; ORH-3min allows 9:33: told
+     the user they can set it (a setting, not code).
+  4. Each stock counted by THEME MOVING UP passed every setting of the box it rang in; the other members need nothing.
+
 ## Status of the session "Radar: work session (Nov 28)" (Sat Nov 28 2026 ~7:35 AM ET -; session_01PkbDaki6mxjCDEeS8czxNh; in progress)
 
 - **LIVE (the user's "Go live", Sat Nov 28 2026; branch ccr-3bb3f559-7bra97 merged with main): a speaker on every alert box
