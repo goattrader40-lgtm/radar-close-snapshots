@@ -254,15 +254,16 @@ def theme_members(themes, stocks, fit=0.7):
     return out
 
 
-def theme_breakouts(state, new, members, live, now, doc=None):
+def theme_breakouts(state, new, members, live, now, doc=None, boxes=None):
     """the THEME MOVING UP alerts of this check: [(key, title, msg, prio, tvs)]. `new` = this check's morning breakouts
     [(key, title, msg, ...)] of both boxes; the earlier ones are in state items. A theme and an industry group with the
     same stocks are one alert (the theme names it); a name whose stocks all are in an alert already sent counts as sent"""
     rows, sent, t = live.get("rows") or {}, set(state.get("sent") or []), f"{now:%H:%M}"
-    when = {}
+    when, box = {}, {}
     for key, tm in [(it.get("key", ""), it.get("time", "")) for it in state.get("items", [])] + [(a[0], t) for a in new]:
         if key.endswith((":mbo", ":mbo2")) and not key.startswith("mbatch"):
             when.setdefault(key.split(":")[0], tm)
+            box.setdefault(key.split(":")[0], key.rsplit(":", 1)[1])
     if len(when) < THEME_MIN:
         return []
     hit = {k: sorted((s for s in syms if s in when), key=lambda s: when[s]) for k, syms in members.items()}
@@ -283,9 +284,25 @@ def theme_breakouts(state, new, members, live, now, doc=None):
         title = f"{'THEME' if kind == 'theme' else 'GROUP'} MOVING UP: {name}{tier}: {len(v)} morning breakouts: " + ", ".join(v)
         msg = " · ".join(f"{s} {when[s]}" + (f" {rows[s][1]:+.1f}%" if rows.get(s) and rows[s][1] is not None else "")
                          + (f" vol {rows[s][4]:.1f}x" if rows.get(s) and len(rows[s]) > 4 and rows[s][4] else "") for s in v)
-        msg += f" · {len(v)} of the {len(members[(kind, name)])} stocks of {name} broke out this morning (over yesterday's high and the opening range high)"
+        msg += f" · {len(v)} of the {len(members[(kind, name)])} stocks of {name} broke out this morning" + theme_how(v, box, boxes)
         out.append((key, title, msg, "high", ""))
     return out
+
+
+def theme_how(syms, box, boxes):
+    """what the theme's breakouts really cleared, box by box, from each box's own settings (the user, Nov 30 2026: the text
+    said "over yesterday's high and the opening range high" for every stock, but the 📊 box had no yesterday's-high test
+    ticked; "if wording wrong then fix it"): " (📈 MU, WDC: over yesterday's high and the 5-min opening range high · 📊
+    SNDK: over the 3-min opening range high; each passed all of its box's settings)" """
+    parts = []
+    for k, icon in (("mbo", "📈"), ("mbo2", "📊")):
+        s_ = [s for s in syms if box.get(s) == k]
+        if not s_:
+            continue
+        M = (boxes or {}).get(k) or {}
+        lv = (["yesterday's high"] if M.get("over_pdh") else []) + ([f"the {M.get('orh_min', 5)}-min opening range high"] if M.get("over_orh") else [])
+        parts.append(f"{icon} {', '.join(s_)}" + (f": over {' and '.join(lv)}" if lv else ""))
+    return f" ({' · '.join(parts)}; each passed all of its box's settings)" if parts else ""
 
 
 # the context of a group / theme move (the user, Nov 20 2026: IT services up 2-5% together the morning after Globant's
@@ -2673,7 +2690,7 @@ def main():
             d_ = os.path.dirname(os.path.abspath(launch_p))
             tp_ = next((os.path.join(d_, n) for n in ("base_themes.json", "themes.json") if os.path.exists(os.path.join(d_, n))), None)
             mem_ = theme_members(json.load(open(tp_)) if tp_ else [], list(S_all.values()), THEME_FIT)
-            out_ += [(a, False) for a in theme_breakouts(state, mb + mb2, mem_, live, now, doc)]
+            out_ += [(a, False) for a in theme_breakouts(state, mb + mb2, mem_, live, now, doc, {"mbo": M, "mbo2": M2})]
         except Exception as e:                      # never at the cost of the other alerts
             print(f"theme moving up: {e!r}", file=sys.stderr)
     if grouped:
