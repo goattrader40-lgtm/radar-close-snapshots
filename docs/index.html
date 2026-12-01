@@ -4973,8 +4973,8 @@ defCalc('industry_perf', {
   const isNewsGap = (b) => /(^NEWS GAPS \(| NEWS GAP | GAP [+\d.]+% pre-market, NO NEWS)/.test(String((b && b.title) || ''));
   const newsGapSay = (b) => {
     /* several in one scan: one alert that names them all (the user: "all at once ... no need one by one") */
-    const bm = /^NEWS GAPS \((\d+)\): (.+)$/.exec(String(b.title || ''));
-    if (bm) return 'News gaps, ' + bm[1] + ' stocks. ' + bm[2].split(', ').map((x) => x.split('').join(' ')).join(', ');
+    const bm = /^NEWS GAPS \((\d+)\): (.+?)(?: \+ (\d+) low priority)?$/.exec(String(b.title || ''));
+    if (bm) return 'News gaps, ' + bm[1] + (bm[1] === '1' ? ' stock. ' : ' stocks. ') + bm[2].split(', ').map((x) => x.split('').join(' ')).join(', ') + (bm[3] ? '. And ' + bm[3] + ' low priority' : '');
     const none = /, NO NEWS$/.test(String(b.title || ''));
     const m = / GAP \+?([\d.]+)%/.exec(String(b.title || '')), t = /up 5%\+: ([^·]+)/.exec(String(b.body || ''));
     const n = t ? t[1].split(', ').filter((x) => /%/.test(x)).length + Number((/ and (\d+) more/.exec(t[1]) || [0, 0])[1]) : 0;
@@ -5338,7 +5338,7 @@ defCalc('industry_perf', {
         /* several in one scan: the one alert that names them all pops up and is read out; each stock has its line, no pop-up of its own */
         if (nw.m - (H * 60 + M) <= 10 && !it.grouped) {
           notify(it.title, it.msg, it.tv, it.key);
-          if (all && !MUTED.has('h')) safe('Sounds', () => { const b = { box: 'h', title: String(it.title), sym: '', body: String(it.msg), key: String(it.key) }; if (BELLS) BELLS.push(b); else announce([b]); });
+          if (all && isNewsGap({ title: it.title }) && !MUTED.has('h')) safe('Sounds', () => { const b = { box: 'h', title: String(it.title), sym: '', body: String(it.msg), key: String(it.key) }; if (BELLS) BELLS.push(b); else announce([b]); });
         }
         if (all) return;
         log.unshift(logLine(((H % 12) || 12) + ':' + String(M).padStart(2, '0') + ' ' + (H < 12 ? 'AM' : 'PM'), it.title, it.msg, it.key, ldocA, new Set()));
