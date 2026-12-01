@@ -106,6 +106,9 @@ def why(a, i):
                 closes_under_21_of_last=int(sum(1 for k in range(i - n, i) if c[k] < a.e21[k])), closes_under_needed=L["start_down"],
                 ema21_falling=bool(a.e21[i - 1] < a.e21[i - 1 - n]), red_candle_inside=bool(a.red_inside(i)), liquid=bool(a.liquid[i]),
                 over_low52_pct=round(100 * (float(c[i]) / float(st.low52[i]) - 1), 1), low52_ok=bool(c[i] >= st.low52[i] * (1 + L["min_above_low52"] / 100)),
+                vol_avg20_before=round(float(st.v[i - 20:i].mean())), vol_avg20_with_today=round(float(st.v[i - 19:i + 1].mean())),
+                vol_avg50_before=round(float(st.v[i - 50:i].mean())), vol_avg50_with_today=round(float(st.v[i - 49:i + 1].mean())),
+                rel_vol_50_before=round(float(st.v[i] / st.v[i - 50:i].mean()), 2), rel_vol_50_with_today=round(float(st.v[i] / st.v[i - 49:i + 1].mean()), 2),
                 start_raw=bool(a.start_raw(i)), start_day=bool(a.start_day(i)), rsi=round(float(a._rsi[i]), 1), divergence=divergence(a, i))
 
 
@@ -155,6 +158,23 @@ def main():
                        gained_outcome=summ(A, half - cur), half_days_now=summ(A, {x for x in cur if date(*x) in HALF}))
     for a in A.values():
         a.rv[:] = a._rv0
+
+    # the volume vs the 50-day average (the user's TradingView line, Dec 1 2026) in place of the 20-day one
+    def roll50(v):
+        o = np.full(v.size, np.nan)
+        cs = np.concatenate([[0.0], np.cumsum(v)])
+        o[50:] = (cs[50:-1] - cs[:-51]) / 50          # the 50 sessions before the day
+        return o
+    for a in A.values():
+        a._sr = {}
+        a.rv_start = np.array([(a.st.v[i] / x if x and x > 0 else np.nan) * (launch.HALF_DAY_X if launch.half_day(a.st.dates[i]) else 1) for i, x in enumerate(roll50(a.st.v))])
+    v50 = days(A)
+    for a in A.values():
+        a.rv_start = np.array([a._rv0[i] * launch.HALF_DAY_X if launch.half_day(a.st.dates[i]) else a._rv0[i] for i in range(a._rv0.size)])
+        a._sr = {}
+    live = days(A)
+    out["vol50"] = dict(live_20day=summ(A, live), with_50day=summ(A, v50), only_50day=summ(A, v50 - live), only_20day=summ(A, live - v50),
+                        has_50=[f"{s} {d}" for s, d in ASK if s in A and d in A[s].st.pos and (s, A[s].st.pos[d]) in v50])
 
     # early: all tests but volume / move, by floors
     out["early"] = {}
