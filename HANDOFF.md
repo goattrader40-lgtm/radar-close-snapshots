@@ -130,6 +130,40 @@ alone.
   alerts' news line after the open); headline picks of after-the-move pieces (BE: "Bloom Energy Rockets On Huge SpaceX AI Data
   Center Order" at 8:24 AM, not the 4:19 AM "Market Chatter: SpaceX to Deploy Bloom Energy Systems ...", which has no deal
   word); Yahoo refusing GitHub's servers some day (the job's print "yahoo headlines: ... not answered").
+- **LIVE (the user's "1#agreed.. 2#agreed..think deeply figure it out correctly...combine them come up something
+  dependable", then "gp live", Tue Dec 1 2026 ~9:40 AM ET; branch test/news-grade merged with main): one evidence ladder for
+  the news grade, and the code's news handed to the 8:45 grading.** Asked by the user: "these updated news and sources would
+  it help premarket grading?".
+  1. **The ladder** (radar/codegrade.py; each row carries `evidence`): filing (an SEC filing or its release) / release (the
+     company's own release on a newswire: is_wire = Yahoo's publisher Business Wire, PR Newswire, GlobeNewswire, ACCESS
+     Newswire, Newsfile, or a feed item whose link is an article on those sites; own_title = the company's name or ticker
+     starts within the first 25 characters, OWN_WITHIN) / headline (a report: news C at most, as before) / none. The safety
+     lock on Claude's A / B (Nov 4) already accepts the same newswires as a primary source. A company release is read by
+     classify() on its title only (release_news, in use_headlines, weak rows only): an offering F, "to be acquired by ... for
+     $ / per share / in cash" (no talks / report words) or an FDA approval A, positive trial data B, a customer contract by
+     its amount; a results / product title stays a headline. The graded rows are graded again after it (`_cmb`, combine).
+  2. **The contract reader** (contract_read; filings and releases): the first dollar figure; NOT_SALE words around it (credit
+     agreement / facility, loan, notes, offering, repurchase, buyback, dividend, settlement, a securities / asset purchase,
+     to acquire, merger, invest...) = "Financing / other agreement", news C; NOT_FIRM before it ("up to", potential, IDIQ) =
+     B at most.
+  3. **The 8:45 grading's input** (radar/premarket_build.py code_news, in prepare): each to_grade.json row gets `code_news`
+     from radar-data codegrade.json / pmnews.json of the day (what the code found, its words, what it rests on, the links,
+     the earliest headline and its time, warnings, a note that it is a lead, not a fact or a grade). **The scheduled task's
+     prompt (trig_01EhkhyMeC5yC4H4sFxsqUVQ) got one paragraph in step 5** ("CODE LEADS: ..."): open the links first and
+     confirm, still run searches a and b, read the code's filing / release before writing "No company news found", go by what
+     you read. First real use: Wed Dec 2, 8:45 (not test-run: a daytime run would publish grades).
+  Tested: radar-tools `newsgrade` (tools/newsgrade.sh, radar/probe_newsgrade.py -> probe_newsgrade.json), the code-grade log
+  Nov 4 - Dec 1 (650 gappers, 18 days, the feed's history only: Yahoo keeps none): 84 with a company release, 1 news grade
+  changed (SMMT Nov 30 "Positive Topline Results from Phase III HARMONi-3": C -> B; Claude C; not eligible, grade "—"), no
+  new A; no SEC contract with a dollar figure in the month. `codelive` on the test branch vs the live run (Dec 1): no grade
+  changed (AEHR / FAC / OPTX releases name no amount: C). Made-up titles through the real step: a $300M order on $1B = A, a
+  priced offering = F, a $500M credit agreement = C, a "sources say" report = C. The first test run failed on my bug (the
+  article variable overwrote a counter): fixed, re-run passed. No `--regress`, no 2-year check, no Launches rebuild.
+  Told the user: of 17 code / Claude disagreements on gap-ups in the log, 13 are earnings reads, 4 headline-only (TLN, SITE,
+  CGON, INSM: the new rule lifts none): the earnings reader is where agreement would be gained.
+- **Asked by the user (Dec 1), being studied, nothing changed**: "Isnt offering should be A for gao downs?" (today: B, the
+  user's own gap-down definitions in the 8:45 prompt); "buybacks, settlements should be some kind of grading or investment,
+  u can run to see how it holds".
 - **First checks**: Wed Dec 2's 8:05 news run: pmnews.json rows with a headline from a wire (Business Wire, PR Newswire,
   GlobeNewswire, MT Newswires); a contract row's text and amount; "Sector move: <theme family>" rows.
 
