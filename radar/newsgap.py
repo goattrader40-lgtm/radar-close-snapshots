@@ -18,7 +18,7 @@ with no news of its own is alerted too and says so ("even with 8% has to have ne
 8+, no news!!!"; $10+ only); several in one scan come as ONE alert that names them all ("would it be shown like this all at
 once? then great.. no need one by one"), each stock keeping its own line in 👀 (key summary:newsgapHHMM).
 """
-import datetime, json, os, sys
+import datetime, json, os, sys, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import alerts  # noqa: E402
 
@@ -28,6 +28,7 @@ SYMP_MAX = 8              # names a line
 NONEWS_GAP = 8.0          # a gap this big with no news of its own is alerted too, and says so ($10+)
 LOW_PRICE_VOL = 10.0      # a leader under $10: its news and a pre-market volume of this % of its average day
 FROM, TO = (9, 20), (9, 30)
+PORTAL = "https://goattrader40-lgtm.github.io/radar-close-snapshots/"
 BRIEF_NEWS = 90           # characters of a stock's headline in the combined alert
 _BRIEF = {}               # symbol -> its line in the combined alert (find_newsgap fills it)
 LOW_GAP, LOW_VOL = 8.0, 3.0       # low priority: a gap under LOW_GAP% on a pre-market volume under LOW_VOL% of its average day
@@ -164,7 +165,12 @@ def main():
     for (key, title, msg, prio, tvs), grouped in out:
         if topic and not grouped:
             try:
-                alerts.send(topic, title, msg, prio, tvs or "SPY")
+                if key.startswith("summary:"):          # the combined alert: a tap opens the portal (its Alerts tab has each stock's line), not a chart
+                    req = urllib.request.Request(f"https://ntfy.sh/{topic}", data=msg.encode(), method="POST", headers={
+                        "Title": title.encode("ascii", "replace").decode(), "Priority": prio, "Tags": "newspaper", "Click": PORTAL})
+                    urllib.request.urlopen(req, timeout=20).close()
+                else:
+                    alerts.send(topic, title, msg, prio, tvs)
             except Exception as e:
                 print("alert not sent:", e, file=sys.stderr)
                 if not key.startswith("summary:"):
