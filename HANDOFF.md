@@ -81,6 +81,40 @@ alone.
 - **Seen, not fixed**: the 1-EP/GAP row of the rules workbook does not name the 50 EMA and 30%-over-the-low rules the code
   applies (offered). My note text with an apostrophe broke the page's script on the test branch: caught before the go live.
 
+## Status of the session "Radar: HUT contract news missing in pre-market table (Dec 1)" (Tue Dec 1 2026 ~8:15 AM ET -; session_01PkbDakeBNt5wzkBVxXsZho; in progress)
+
+- **LIVE (the user's "1#go live", Tue Dec 1 2026 ~8:50 AM ET; branch test/pmnews-deal merged with main): the pre-market News
+  text for contracts, and the Sector move label.** The user: "hut had a news this morning for new contract deal its not sowing
+  her"; "infq shows as software gapping up, howver infq had nvda deal....and infq is quantum its not software". radar/codegrade.py
+  only (the news part: classify, best_headline, sector_moves); no grade rule, no Launches, no alert rule.
+  1. **Contract / agreement** (HUT Dec 1: the row read "IN THE UNITED STATES DISTRICT COURT ... ($35,400M = 524% of the market
+     cap)", the 📰 link a court notice): the text, the link and the amount come from the release that holds the deal; the amount
+     is that release's first dollar figure, the title's (money_first: "Hut 8 Signs 18-Year, $7.2 Billion Lease ..." = $7,200M,
+     107% of the market cap; $35.4 billion was all of Hut 8's leases together, further down the same release), not the biggest
+     figure of every filing. A court paper filed as an exhibit (LEGAL: a settlement notice, a stipulation) is never the text.
+     This can change a contract's A / B / C on other stocks (the amount vs the market cap); HUT stays A.
+  2. **Headlines**: a deal with a dollar amount comes before sale talk; a "master ... agreement" is a deal, not sale talk (HUT:
+     "Hut 8 Signs $7.2 Billion Data Center Lease Agreement", not "... Master Buyout Agreement with American Bitcoin ...").
+  3. **Sector move, the order**: 3+ gappers of its theme, then 3+ of its group (stocks.json `group`), then 5+ of its themes'
+     family (themes.json `category`: AI & Semis, AI Infrastructure ...; FAMILY_MIN); the old industry tag only for a stock with
+     no theme and no group, counting only such stocks. INFQ (alone in Quantum Computing) reads "No company news", not "Sector
+     move: Software" (the crypto miners MSTR, CLSK, BTDR, SHAZ carry the Software tag; HUT's tag is "Consumer Lending").
+  Tested: radar-tools `pmnews 2026-12-01T08:06` and `codelive` on the test branch vs the live files (56 gappers): HUT and INFQ
+  as above; 11 labels change, no news grade changes (AEHR / ICHR "AI & Semis", BE / STRL "AI Infrastructure", SBET "Crypto
+  Treasuries"; BRUN, RELY, SECZ lose a junk industry label). **Known loss, told to the user, who went live as it is**: the
+  miners USAS / EMAT lose "Sector move: Mining & Metals" (their themes and groups had under 3 gappers); offered: allow the
+  industry tag when a stock's whole group shares it. No `--regress` (nothing under scanner/), no 2-year check, no Launches
+  rebuild. Rules workbook: the "News for every 5%+ gapper" row.
+- **New test tool**: radar-tools `newsraw [--find=Word] SYM ...` (tools/newsraw.sh, radar/probe_newsraw.py -> radar-data
+  probe_newsraw.json): what the news code sees for a stock (each filing's documents, the one picked, their first words and
+  dollar figures; every headline the feed tags with it and how it was read); `--find` searches every headline of the window.
+  The tools job's step is at GitHub's size limit: new commands go in their own script under tools/.
+- **INFQ's NVDA news (Dec 1): not in our feed.** None of the 926 headlines Alpaca carried from the Nov 30 close to 8:35 AM names
+  Infleqtion or INFQ, and there is no SEC filing; the user's screenshot: "Infleqtion $INFQ plans to install the first
+  neutral-atom quantum computer at NVIDIA's quantum research center ...". **Agreed ("2b#yes cand be as 2nd source"): Yahoo as a
+  second headline source** (the open item from the AZTA session, Nov 16-17: Yahoo's publish times have to be captured first).
+  Being looked at; nothing built.
+
 ## Status of the session "Radar: SNDK 1W/3M display + TradingView export in Groups (Dec 1)" (Tue Dec 1 2026 ~8 AM ET -; session_01PkbDakCN74XTGXSU338Tw2; in progress)
 
 - **LIVE (the user's "2#go live", Tue Dec 1 2026): Download for TradingView in Groups & Themes.** The user: "i want
