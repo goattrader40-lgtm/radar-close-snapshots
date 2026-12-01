@@ -156,9 +156,31 @@ alone.
   tonight's launch.json carry `gob_watch` dated Dec 1 with rows (list stocks, `sw` start-day candidates, `gap_base_flat`).
   And, asked by the user after the wrap-up ("schedule claude tomorrow to check all things we have changed today at yesterday
   in new sessiosn to audit it ... the ones from last week you can now audit"): a one-time AUDIT in a new session, Wed Dec 2
-  5:30 PM ET (trig_01KhMXvRSqgo2y57M23pLaPH, "Radar: audit of the Nov 23 - Dec 1 changes"): read only, every Nov 23 - Dec 1
+  5:30 PM ET (trig_01KhMXvRSqgo2y57M23pLaPH, now "Radar: audit of the Dec 1 changes": the user, "change tomororw audit to
+  only check todays changes"): read only, every Dec 1
   change against the Dec 2 session's data (PASS / FAIL / NO CASE TODAY / CANNOT CHECK), fixes nothing, writes one status
   section here and a table for the user. It stores no connectors (told to the user): it may not be able to tag / title itself.
+- **AUDIT of the Nov 21 - Nov 30 changes against Tue Dec 1's alerts.json (452 items) and the Nov 30 scan's files, asked by the
+  user ("yes audit last week right now"); read only, nothing changed. The Dec 2 audit task now covers the Dec 1 changes only.**
+  PASS: the 🔥 theme wording (14 of 14 lines end "... over the 3-min opening range high; each passed all of its box's
+  settings", none with the old text); ⚡ / 🎯 BACK ON loud once, then quiet (13 BACK ONs, 8 of them quiet log lines, trig_back1
+  TRVI / CHYM / GRND 🎯, CBRS / NEO ⚡); 📈 / 📊 BACK ON once a stock a day inside the window (81 stocks, 1 each at most, 9:38 -
+  10:14, the boxes end 10:15); ↓ Dropped out: `why` on all 107 lost :mbo / :mbo2 entries ("back under its 3-min opening
+  range high $56.73"); the type tabs of ↓ and 👀 and the :touch / gob950 placement (the page on Dec 1's alerts, desktop and
+  phone, 0 errors; AZTA's "keep it" stayed in 👀); the 8:45 grade in the earnings short alert (RBRK 9:35 READY "... · 8:45
+  pre-market grade C"); PARABOLIC SHORTS (RETO GAP UP 9:31, SHORT 9:45 at the opening low 12.48 traded 9:44; AEHL COVER at
+  the close 15:45, +33.4%; setups/parabolic.json dated Nov 30 from the scan); EP pullbacks (DLTR / ENR READY 10 EMA, ENR BUY
+  12:15 at 27.74; ep_pullback.json dated Nov 30); the EP / power day alert on the new rules (BE and CBRS POWER DAY, NEO
+  EPISODIC PIVOT 10:37, each with "over its 21-day closing high"); START DAY alerts (31); the falling range alert (NEO 9:41,
+  VIRT 10:55, ALMR 13:30); the resistance levels in the morning boxes (158 of 186 📈 / 📊 alerts carry "also cleared" /
+  "next:"; resistance.json Nov 30 with its report: SMMT, NET ...); the DIP file (dip.json Nov 30, 2,891 rows); the Watchlist
+  fields (pre_close on 1-EP/GAP, first_day on 1-UPDAY); the short box title; "GROUP MOVE: <name>" titles (9).
+  SEEN LIVE EARLY (a Dec 1 change): AZTA "NOT a gap out of base: opened $50.00" at 12:46, state gob_open / gob_bad filled.
+  TO LOOK AT: the earnings breakdown READY line came 9:35, the handoff says 9:33-9:34 (RBRK; one case, the cause not looked
+  for). NO CASE: an earnings breakdown SHORT (RBRK never broke 98.00), a gap-out-of-base OUT line, a theme event (events.json
+  had none), the confluence voice line (candidates AZTA 9:37 and ELVN 9:45, 📈 + 🎯 on 1x+). CANNOT CHECK from a session: how
+  any voice line sounded, the mute speakers being clicked, the line prices of the three falling ranges against a chart,
+  anything that needs an earlier day's alerts (only the newest day's file can be read).
 - **How it went**: the user lost the thread several times ("very messy here", "confused really...", "i asked you questions
   need asnwer"): my answers were too long, I asked abstract a/b/c/d/e questions, and the wrap-up reminder line after each
   reply hid the real answer. What worked: one small table, one decision, their own words quoted back. Don't ask lettered
