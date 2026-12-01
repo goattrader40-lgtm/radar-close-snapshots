@@ -49,6 +49,20 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: SNDK 1W/3M display + TradingView export in Groups (Dec 1)" (Tue Dec 1 2026 ~8 AM ET -; session_01PkbDakCN74XTGXSU338Tw2; in progress)
+
+- **LIVE (the user's "2#go live", Tue Dec 1 2026): Download for TradingView in Groups & Themes.** The user: "i want
+  tradingview download option in 'groups&themes' when i click to themes or industry names", "its exactly like other optiosn".
+  docs/index.html only: button `drill-dl` on the right of the picked theme / industry list's header (under the filter on a
+  phone); saves the rows on screen (the filter box, the column filters, the sort) as one `###<theme or industry name>`
+  section of EXCHANGE:SYMBOL lines, file "<name> <date>.txt" (S.drShown, set by drawDrill). Tested in Chromium on
+  Neoclouds & AI Hosting (15 rows, table order), with a filter, and an empty filter ("No rows to save."), desktop and phone,
+  0 page errors. No rule: no workbook change, no `--regress`, no 2-year check, no Launches rebuild.
+- **Agreed, being tested ("1#simple fix")**: SNDK showed -4.84% 1D for Nov 30, really +5.24% (89.83 vs Nov 27's 85.36).
+  Yahoo's daily history for SNDK has no bars since Nov 20, so the close snapshot's prev_close is Nov 19's 94.395, and
+  radar/pipeline.py preferred that over our own saved previous close. Fix: use ours when the two disagree. Nov 27: 4 stocks
+  affected (SNDK, VABK, PRHIZ, WLYB). Alpaca isn't the source of these % columns (asked by the user).
+
 ## Status of the session "Radar: OKTA breakout range question (Nov 30)" (Mon Nov 30 2026 ~1 PM ET -; session_01PkbDai782dZ8JgqWUX2UsL; in progress)
 
 - **LIVE (the user's "1#go live", Mon Nov 30 2026; branch test/range-line merged with main): a long falling range's line runs
