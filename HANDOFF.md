@@ -49,39 +49,7 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
-## Status of the session "Radar: EP watchlist & alert box rules (Dec 1)" (Tue Dec 1 2026 ~8 AM ET -; session_01PkbDaivJS1WpWZc7thMQmh; in progress)
-
-- **LIVE (the user's "1#go live", Tue Dec 1 2026 ~8:45 AM ET; branch test/start-early merged with main): a half day's volume
-  counts for a full day in the start day's 1x volume test.** The user: "fix it for half days so we dont miss stuff like
-  cohr!!!!" (COHR Nov 27 2026, +14.07% over its 21 EMA on 0.67x, the 1:00 PM close after Thanksgiving). scanner/launch.py
-  half_day() (the day after Thanksgiving, Dec 24 on a weekday, Jul 3 when Jul 4 is Tue-Fri), Arr.rv_start = rv x 6.5 / 3.5 on
-  those days, used by start_raw only: launches, power days and every other volume rule keep the plain number; the row's Rel
-  vol stays the plain one (COHR 0.7). 2 years: +7 start days, none lost (COHR, PLTR, QCOM, NXPI, HYMC Nov 27 2026; RIOT,
-  STNE Nov 28 2025, both failed). `--regress`: every agreed example the same. Launches rebuilt (picks.yml): START DAYS 66 ->
-  71, the 5 names of Nov 27 on it. No 2-year check (a threshold on 3 days a year; the study below is its test). Rules
-  workbook: the row "Start day: a half day's volume"; the note under the START DAYS table says it.
-- **Studies (test only, scanner/probe_start2.py, radar-tools `start2` -> radar-data probe_start2.json; Dec 2024 - Nov 2026,
-  2,900 stocks). Nothing built from them: the user to decide.**
-  - Why not a start day: **WULF Nov 30** only the volume, 0.94x of the 20 sessions before (50.2M vs 53.2M; vs the 50
-    sessions before 1.16x: the user's TradingView line is the 50-day average, screenshot "Simple Volume": Volume Average
-    Lookback 50, Relative Volume Lookback 20); its live START DAY alert rang 9:57 at $11.79 (pace 1.0x). **NET Nov 27**: the
-    move +4.76% = 0.69 ADR (0.8 needed = +5.49%) and the volume 0.35x (0.65x as a full day); a start day Nov 30 (331.75).
-  - Volume 0.8-1x start days: 496 in the period, ran 20%+ in 10 / 20 days 12% / 25% (live 13% / 25%), failed in 10 days 50%
-    (46%). The 50-day average in place of the 20-day one: 1,833 start days vs 1,978, +157 / -302; the ones only the 20-day
-    rule has ran 20%+ in 20 days 30%, the ones only the 50-day has 27%: no gain.
-  - EARLY START tag (the user: "3# good option", "ok"; not built, the floor not chosen): every start test passed but the
-    volume and / or the move. Move 4%+ and 0.6 ADR, any volume: ~575 rows a year, ran 20%+ in 20 days 28%, failed in 5 days
-    39% (live start days 25% / 34%), catches NET, COHR, WULF; 1 in 10 becomes a real start day within 5 sessions, a median
-    5.8% higher.
-  - RSI divergence (RSI 14, a lower low in price with a higher RSI low within 40 sessions): no edge on the live start days
-    (350 with: ran 20%+ in 10 / 20 days 14% / 25%, without 13% / 25%); RSI under 30 at the low is worse (19% in 20 days).
-- **Answered, no change**: the 1-EP/GAP list vs the ⚡ EP alert side by side; ZS Nov 23 - 30 (no ⚡: it opened 238.01 under
-  its 21-day closing high 260.45 and peaked 247.90; CrowdStrike's all-stock deal); where the Nov 30 start-day studies were
-  (the OKTA session: volume; the short box session: the 30% rule).
-- **Seen, not fixed**: the 1-EP/GAP row of the rules workbook does not name the 50 EMA and 30%-over-the-low rules the code
-  applies (offered). My note text with an apostrophe broke the page's script on the test branch: caught before the go live.
-
-## Status of the session "Radar: HUT contract news missing in pre-market table (Dec 1)" (Tue Dec 1 2026 ~8:15 AM ET -; session_01PkbDakeBNt5wzkBVxXsZho; in progress)
+## Status at the end of the session "Radar: HUT contract news missing in pre-market table (Dec 1)" (Tue Dec 1 2026 ~8:15 AM - ~11:30 AM ET; session_01PkbDakeBNt5wzkBVxXsZho)
 
 - **LIVE (the user's "1#go live", Tue Dec 1 2026 ~8:50 AM ET; branch test/pmnews-deal merged with main): the pre-market News
   text for contracts, and the Sector move label.** The user: "hut had a news this morning for new contract deal its not sowing
@@ -214,6 +182,59 @@ alone.
   to ask that chat to save it in the task's own instructions.
 - **First checks**: Wed Dec 2's 8:05 news run: pmnews.json rows with a headline from a wire (Business Wire, PR Newswire,
   GlobeNewswire, MT Newswires); a contract row's text and amount; "Sector move: <theme family>" rows.
+- **Test only (never meant for main)**: branch test/news-kinds: the study tool (scanner/probe_newskinds.py, tools/newskinds.sh,
+  the radar-tools `newskinds` line) and its result on radar-data (probe_newskinds.json). The five other branches of this
+  session (test/pmnews-deal, test/yahoo-news, test/news-grade, test/news-labels, test/news-seen) are all merged into main.
+- **Known gaps, told to the user, no go asked**: the miners (USAS, EMAT) lose "Sector move: Mining & Metals" when under 3 of
+  their own theme / group gap (offered: allow the industry tag when a stock's whole group shares it); the contract reader
+  can't tell which side of a lease or deal the company is on; a results or product release title is never graded (AEHR / FAC /
+  OPTX Dec 1: orders with no dollar figure stay C); an index addition (SITE Nov 17, Claude B) has no code rule.
+- **Open for the user**: one message to the 8:45 chat ("Add that CODE LEADS paragraph to this scheduled task's own stored
+  instructions, at the start of step 5, and confirm when it is saved"): until then the rule lives only in that
+  conversation's memory. Not raised again unless asked: offering = A on gap-downs (the study: keep B, accepted).
+- **First things to check (Wed Dec 2)**: 8:05 AM: radar-data news_seen.json exists, day 2026-12-02, and pmnews.json came out
+  as usual (codegrade.yml never ran with the file: if the news run failed, the two `news_seen` lines in codegrade.yml are
+  the first suspects); pmnews.json / codegrade.json rows carry `evidence`, a wire headline (Business Wire, PR Newswire,
+  GlobeNewswire, MT Newswires) where the feed had none, a "Buyback" / "Settlement" / "Investment in the company" label if
+  one gaps, a company-release grade (`evidence`: release) if a deal with a dollar figure gaps; 8:45: the grading's
+  to_grade.json rows carry `code_news` and its reply shows it opened the code's links (get_trigger: whether "CODE LEADS" is
+  now in the stored prompt).
+- **How it went**: two test runs caught my own mistakes before main (my new probe had overwritten the older
+  radar/probe_news.py: restored; the release step reused a counter's name: the full run failed, fixed). The user asked "?"
+  after a long silence and "why $hut still shows old": say when a push lands between two runs and when the page will show
+  it. A plain "Ok" / "Do it" after "say test it" was taken as the go to test, never to go live.
+
+## Status of the session "Radar: EP watchlist & alert box rules (Dec 1)" (Tue Dec 1 2026 ~8 AM ET -; session_01PkbDaivJS1WpWZc7thMQmh; in progress)
+
+- **LIVE (the user's "1#go live", Tue Dec 1 2026 ~8:45 AM ET; branch test/start-early merged with main): a half day's volume
+  counts for a full day in the start day's 1x volume test.** The user: "fix it for half days so we dont miss stuff like
+  cohr!!!!" (COHR Nov 27 2026, +14.07% over its 21 EMA on 0.67x, the 1:00 PM close after Thanksgiving). scanner/launch.py
+  half_day() (the day after Thanksgiving, Dec 24 on a weekday, Jul 3 when Jul 4 is Tue-Fri), Arr.rv_start = rv x 6.5 / 3.5 on
+  those days, used by start_raw only: launches, power days and every other volume rule keep the plain number; the row's Rel
+  vol stays the plain one (COHR 0.7). 2 years: +7 start days, none lost (COHR, PLTR, QCOM, NXPI, HYMC Nov 27 2026; RIOT,
+  STNE Nov 28 2025, both failed). `--regress`: every agreed example the same. Launches rebuilt (picks.yml): START DAYS 66 ->
+  71, the 5 names of Nov 27 on it. No 2-year check (a threshold on 3 days a year; the study below is its test). Rules
+  workbook: the row "Start day: a half day's volume"; the note under the START DAYS table says it.
+- **Studies (test only, scanner/probe_start2.py, radar-tools `start2` -> radar-data probe_start2.json; Dec 2024 - Nov 2026,
+  2,900 stocks). Nothing built from them: the user to decide.**
+  - Why not a start day: **WULF Nov 30** only the volume, 0.94x of the 20 sessions before (50.2M vs 53.2M; vs the 50
+    sessions before 1.16x: the user's TradingView line is the 50-day average, screenshot "Simple Volume": Volume Average
+    Lookback 50, Relative Volume Lookback 20); its live START DAY alert rang 9:57 at $11.79 (pace 1.0x). **NET Nov 27**: the
+    move +4.76% = 0.69 ADR (0.8 needed = +5.49%) and the volume 0.35x (0.65x as a full day); a start day Nov 30 (331.75).
+  - Volume 0.8-1x start days: 496 in the period, ran 20%+ in 10 / 20 days 12% / 25% (live 13% / 25%), failed in 10 days 50%
+    (46%). The 50-day average in place of the 20-day one: 1,833 start days vs 1,978, +157 / -302; the ones only the 20-day
+    rule has ran 20%+ in 20 days 30%, the ones only the 50-day has 27%: no gain.
+  - EARLY START tag (the user: "3# good option", "ok"; not built, the floor not chosen): every start test passed but the
+    volume and / or the move. Move 4%+ and 0.6 ADR, any volume: ~575 rows a year, ran 20%+ in 20 days 28%, failed in 5 days
+    39% (live start days 25% / 34%), catches NET, COHR, WULF; 1 in 10 becomes a real start day within 5 sessions, a median
+    5.8% higher.
+  - RSI divergence (RSI 14, a lower low in price with a higher RSI low within 40 sessions): no edge on the live start days
+    (350 with: ran 20%+ in 10 / 20 days 14% / 25%, without 13% / 25%); RSI under 30 at the low is worse (19% in 20 days).
+- **Answered, no change**: the 1-EP/GAP list vs the ⚡ EP alert side by side; ZS Nov 23 - 30 (no ⚡: it opened 238.01 under
+  its 21-day closing high 260.45 and peaked 247.90; CrowdStrike's all-stock deal); where the Nov 30 start-day studies were
+  (the OKTA session: volume; the short box session: the 30% rule).
+- **Seen, not fixed**: the 1-EP/GAP row of the rules workbook does not name the 50 EMA and 30%-over-the-low rules the code
+  applies (offered). My note text with an apostrophe broke the page's script on the test branch: caught before the go live.
 
 ## Status of the session "Radar: SNDK 1W/3M display + TradingView export in Groups (Dec 1)" (Tue Dec 1 2026 ~8 AM ET -; session_01PkbDakCN74XTGXSU338Tw2; in progress)
 
