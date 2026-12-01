@@ -333,6 +333,38 @@ alone.
   state read back on the next run); the merged page in Chromium with a COHR flat-base line and an AZTA correction line
   added to Dec 1's alerts, desktop and phone, 0 page errors. Not tested: the Alpaca read from inside the live job; the voice
   heard. No 2-year check (a tag and a correction). Rules workbook: the "Gap out of base" row.
+- **LIVE (the user's "go live...", Tue Dec 1 2026 ~2:30 PM ET; branch test/list-breakout merged with main). NOT SEEN ON A LIVE
+  SESSION: the base highs are built by tonight's evening scan, first check Wed Dec 2 from 9:35.** The user: "$hut i meant
+  breakout base breakout alert..why not?!!!!im talking about patterns engine breakout why not???" (HUT Dec 1: START DAY 9:36
+  at 63.26, on no list the night before, 23% under its 200 SMA; through its base high 64.58 later with no 🎯 alert: the
+  breakout alert reads Launches, laggards and 3-SETUPS rows only). "agree a +b"; "only new a+b stocks and lets see how does it".
+  1. **The 🎯 breakout alert for more stocks** (radar/alerts.py find_list_breakout, key `:breakout`, title "HUT breakout:
+     Base top"): **A** a stock on 1-EP/GAP, 1-UPDAY, 2-POOL or START DAYS without a Launches / 3-SETUPS row; **B** a stock
+     whose START DAY alert fired today (launch.json gob_watch rows marked `sw`: scanner/launch.py gob_watch now also reads
+     every start_watch_of candidate, 357 on Nov 30; the alerts read an sw row only once `SYM:start` is in sent:
+     doc["_started"]; such a stock can then get the gap out of base alerts too). The level = the same gob_watch base high.
+  2. **Its own three rules, for these stocks only** (Launches / 3-SETUPS breakouts unchanged): the price over the base high
+     AND over the 5-minute opening range high (opening_range_high, kept in state lb_orh), a volume pace of 1x+ (LB_RV; under
+     it no alert: "we need volume 1x+ so it gets to alerts we dont want everything get there"), read out loud all day ("i
+     need it loud read out even after 945 am..if volume low the. Quiet"; a first build was silent after 9:45 under 2x:
+     dropped). No 50 EMA and no 200 SMA rule ("no need 50 ema here!!!"): the text says "still under its 200 SMA / 50 EMA".
+     Not on a gap-out-of-base day.
+  3. **A bigger high right above is the level** (the user, ARXS: "been range bound and 3mon 1month hgih too clsoe,it
+     shouldnt haev triggered"): in gob_watch a 3-, 6- or 12-month high within half an ADR over the level lifts it (ARXS
+     54.99, its 20-day inner base, -> 56.00); 56 of 541 rows on Nov 30. gob_watch rows only: it moves their gap-out-of-base
+     level too (told to the user before the go); Launches rows untouched (the engine still rings an inner base there: ZS
+     Nov 30 "Inner base, 250.00").
+  Tested: `--regress` the same; radar-tools setupsdry on the test branch (Nov 30's close) + Dec 1's live file at 1:55 PM: HUT
+  (65.82, 1.3x) and BE (229.42 over 220.50, 2.5x) ring, ARXS not (56.00), RIOT / FIGR / EQPT / SOLS not (0.5-0.8x). The page
+  after the merge with main: 0 errors (the alert reuses the breakout line; not seen with a list breakout line in it). Not
+  tested: the minute each would have fired; opening_range_high inside the live job for these. No 2-year check (offered
+  three times, the user went live). Rules workbook: the "Base breakout of a list stock" row.
+  **If the same three rules applied to every 🎯 breakout** (shown to the user, no decision): of Dec 1's 30 Launches / 3-SETUPS
+  breakout alerts 20 were under 1x when they rang, 3 not yet over the 5-minute range high (GRND, TRVI, EL).
+- **Answered, no change**: the engine's "Flat base" pattern (25+ sessions, 15% deep at most) does not read COHR / POWL as
+  one, on a list or not; the user's flat base = the new touch tag. Offered: the engine's pattern following the user's
+  definition (a main pattern change, the 2-year check first). C (the base breakout for all 902 launch-watch stocks): 44 were
+  over their 1-month high on Dec 1; the count with the engine's base rule not run.
 - **Offered, no answer**: the 9:50 line read out as "Gap out of base, C O H R, out, volume 0.6 times" (today "Heads up, C O H
   R"; an OUT line is filed in the silent ↓ box); Launch laggards and the 50 EMA undercut tab
   are not checked for gap out of base.

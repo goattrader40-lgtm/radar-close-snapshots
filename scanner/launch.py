@@ -2629,6 +2629,18 @@ def gob_watch(A, today, wl, removed_starts=None):
         x["lists"].append("Start days")
         if x["added"] is None or a.st.dates[k] < x["added"]:
             x["added"] = a.st.dates[k]
+    # + the stocks that can become a start day tomorrow (start_watch_of, the START DAY alert's own list): rows marked sw,
+    # which the alerts read only once that stock's START DAY alert has fired (the user, Dec 1 2026, HUT: a START DAY at
+    # 9:36, on no list the night before, then through its base high 64.58 with no breakout alert: "agree a +b")
+    for sym, a in A.items():
+        i = len(a.st.dates) - 1
+        if sym in seen or a.st.dates[i] != today or i < 61:
+            continue
+        try:
+            if start_watch_of(a, i):
+                seen[sym] = dict(lists=[], added=None, tv=None, sw=True)
+        except Exception:
+            pass
     out = []
     for sym, x in sorted(seen.items()):
         a = A.get(sym)
@@ -2649,9 +2661,19 @@ def gob_watch(A, today, wl, removed_starts=None):
         gl, c = f.get("gap_base_level"), float(st.c[last])
         if not (gl and g.get("gap_base_ok") and c <= gl):
             continue
+        # a bigger high right above is the same level, the higher one (the engine's rule for two base tops, CAI Oct 2026;
+        # here for every level of these rows: the user, Dec 1 2026, ARXS: "been range bound and 3mon 1month hgih too
+        # clsoe, it shouldnt haev triggered": its 20-day inner base high 54.99 under the 3-month high 56.00, 0.3 ADR
+        # above): the 3-, 6- and 12-month highs within half an ADR over the level lift it
+        was = gl
+        for span in (63, 126, 252):
+            h = float(st.h[max(0, last - span + 1):last + 1].max())
+            if gl < h <= gl * (1 + 0.5 * float(st.adr[last]) / 100):
+                gl = fnum(h)
         s200, e50 = st.sma200[last], a.e50[last]
-        out.append(dict(symbol=sym, tv=x["tv"] or run.tv_symbol(sym, st.exchange), gw=True, lists=x["lists"],
-                        gap_base_level=gl, gap_base_pattern=f.get("gap_base_pattern"), gap_base_flat=f.get("gap_base_flat"), gap_base_ok=True, price=fnum(c),
+        out.append(dict(symbol=sym, tv=x["tv"] or run.tv_symbol(sym, st.exchange), gw=True, lists=x["lists"], sw=bool(x.get("sw")),
+                        gap_base_level=gl, gap_base_pattern=f.get("gap_base_pattern") if gl == was else "Base top",
+                        gap_base_flat=f.get("gap_base_flat") if gl == was else flat_touches(a, last, gl), gap_base_ok=True, price=fnum(c),
                         adr_pct=fnum(float(f.get("adr_pct") or st.adr[last]), 2), ema50=fnum(e50),
                         sma200=None if np.isnan(s200) else fnum(s200)))
     return out
@@ -3688,7 +3710,7 @@ def main():
     if a.watchlist:
         try:
             gobw = gob_watch(A, cal[-1], wl, removed_starts_of(a.picks) if a.picks else {})
-            print("gap out of base, the other lists:", len(gobw), "stocks with a base high over the close")
+            print("base highs of the other lists:", sum(1 for r in gobw if not r["sw"]), "list stocks,", sum(1 for r in gobw if r["sw"]), "start-day candidates")
         except Exception as e:                   # never at the cost of the launch list
             print("gob watch failed:", repr(e))
     grank, gbest, ghist = None, None, None
