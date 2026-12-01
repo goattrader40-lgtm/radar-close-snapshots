@@ -189,6 +189,7 @@ jobs:
           esac
           case "$CMD" in newsraw*) bash tools/newsraw.sh ${CMD#newsraw };; esac
           case "$CMD" in newsgrade*) bash tools/newsgrade.sh;; esac
+          case "$CMD" in pmvolhist*) bash tools/pmvolhist.sh;; esac
           case "$CMD" in opencheck*) bash tools/opencheck.sh ${CMD#opencheck };; esac
           case "$CMD" in seentest*) A=${CMD#seentest}; bash tools/seentest.sh ${A# };; esac
           case "$CMD" in codelive*)   # the code grader on today's whole pre-market list as of a time ("codelive 2026-11-04T08:57") -> codegrade_test.json
