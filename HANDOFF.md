@@ -230,16 +230,37 @@ alone.
   the merged page in Chromium on Dec 1's alerts, desktop and phone (tabs, a click, 0 page errors). Not seen: the page's own
   desktop pop-up for a list stock's gap. No 2-year check (offered twice, the user went live). No Launches rebuild (picks.yml
   does not build gob_watch). Rules workbook: the "Gap out of base" row, the "Alert boxes hold what holds" row.
-- **Found, not fixed (AZTA Dec 1)**: the job's open was 50.42 (Yahoo's quote; fill_opens takes the 1-minute chart's open only
-  for stocks moving 3%+), the user's chart 50.00, under the base high 50.06: "azta isnt gap ut of base". Its GAP OUT OF BASE
-  alerts 9:31-9:37 were wrong. Offered a test run comparing the open sources; the "official open from Alpaca" was dropped for
-  good on Nov 10 (told to the user). No answer yet.
+- **LIVE (the user's "go live", Tue Dec 1 2026 ~1 PM ET; branch test/gob-flat merged with main). NOT SEEN ON A LIVE SESSION:
+  first check Wed Dec 2 (the flat-base tag needs tonight's evening scan).**
+  1. **The exchange's opening print corrects a wrong gap** (AZTA Dec 1: the job's open 50.42 = Yahoo's, an early small trade;
+     Nasdaq's opening auction 50.00, 6,853 shares at 9:30:01, the user's chart; base high 50.06: "azta isnt gap ut of base",
+     then "but i still want to see alert at 931 am so i dont miss them"; radar-tools `opencheck SYM ...`, tools/opencheck.sh,
+     radar/probe_open.py -> probe_open.json: COHR's official open 250.00 vs the job's 250.16, POWL 169.75 both). Alpaca's free
+     plan is 15 minutes late, so the 9:31 alert still goes by Yahoo's open; from 9:47 radar/alerts.py gob_open_check reads the
+     opening print once a stock (official_open: the biggest trade of 9:30-9:31 with condition O or Q, 100+ shares; state
+     gob_open / gob_bad) and an open at or under the base high sends "AZTA NOT a gap out of base: opened $50.00" (key
+     `:gobopen`, filed in ↓ Dropped out, its 🎯 Pattern tab; the voice "Gap out of base cancelled, A Z T A, it opened under
+     its base high"); gob_of then returns nothing for it: the gap lines leave 🎯, the plain breakout alert is free again.
+     The user had dropped "the official open from Alpaca" on Nov 10: told twice, they agreed to this narrow use.
+  2. **Flat base in the gap alert** ("both cohr and powl is flat base", "cohrs 29th 11th and yesterdya was the touch same
+     range high zone", "cohr base is since ocotber 16th", "powl is aorudn 18-19 bars"): scanner/launch.py flat_touches: the
+     highs of the last 45 sessions within 1.5% of the base high, 3+ separate times, none trading through the zone, the way
+     down through it no touch -> follow()'s `gap_base_flat` {n, lo, hi, since} (Launches rows, 3-SETUPS live, gob_watch). COHR
+     4 (Oct 21 243.64, Oct 29 246.90, Nov 11 245.73, Nov 30 247.36; the user named the last 3, asked whether Oct 21 counts:
+     no answer), POWL 4 (Nov 3, 19, 23, 30), AZTA 3. The title "COHR GAP OUT OF BASE · FLAT BASE, 4 touches", the text
+     "flat base: 4 touches of $243.64-$247.36 since 2026-10-21", the voice "..., gap out of base, flat base, 4 touches, ...".
+     A tag only: no buy point, list or pattern name changes (the engine's own "Flat base" pattern, 25+ sessions and 15% deep
+     at most, is untouched). About 3% of the example stocks' days with a base top over the close carry it.
+  Tested: `--regress` the same; gob_open_check with Dec 1's real prints fed in (AZTA cancelled at 9:48, COHR / POWL kept, the
+  state read back on the next run); the merged page in Chromium with a COHR flat-base line and an AZTA correction line
+  added to Dec 1's alerts, desktop and phone, 0 page errors. Not tested: the Alpaca read from inside the live job; the voice
+  heard. No 2-year check (a tag and a correction). Rules workbook: the "Gap out of base" row.
 - **Offered, no answer**: the 9:50 line read out as "Gap out of base, C O H R, out, volume 0.6 times" (today "Heads up, C O H
-  R"; an OUT line is filed in the silent ↓ box); the alert naming a flat base (it says "Base top": the user, "powl and cohr
-  was storng ones and its flat base!!which is more improtant,does it say it?"); Launch laggards and the 50 EMA undercut tab
+  R"; an OUT line is filed in the silent ↓ box); Launch laggards and the 50 EMA undercut tab
   are not checked for gap out of base.
 - **First checks (Wed Dec 2)**: launch.json `gob_watch` dated Dec 1 after tonight's scan; a `:gapbase` alert of a list stock
-  at 9:31 in 🎯 under its "Gap out of base" tab, read out; a low-volume one moving to ↓ Dropped out at 9:50.
+  at 9:31 in 🎯 under its "Gap out of base" tab, read out; a low-volume one moving to ↓ Dropped out at 9:50; `gap_base_flat` on
+  launch.json rows after tonight's scan; alerts.json state `gob_open` filled about 9:47 for each stock with a `:gapbase`.
 
 ## Status of the session "Radar: EP watchlist & alert box rules (Dec 1)" (Tue Dec 1 2026 ~8 AM ET -; session_01PkbDaivJS1WpWZc7thMQmh; in progress)
 
