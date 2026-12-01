@@ -917,7 +917,8 @@ def find_start(live, doc, now, sent=()):
 # pace is rough in the first minutes (told the user). A stock listed under a year whose pace is over its record without its
 # first day (the IPO day): HVIPO. No alert for HV1 (the user: tag only). A projection, not a fact: the close confirms it on the
 # HVE list. In the ⚡ box, in true state like an EP: out when the pace no longer projects a record, the stock is under +4% or
-# back under its opening range high; back in when it meets them again (no BACK ON alert). Any liquid stock; the
+# back under its opening range high; back in when it meets them again (no BACK ON alert). No stop in the text (the user: "no
+# need for todays low ... my bot does low of day"). Any liquid stock; the
 # 30%-over-the-52-week-low rule of every alert applies. Each stock once a day.
 HVE = {"date": None, "watch": {}, "orh": {}}
 HVE_FROM = (9, 35)
@@ -935,7 +936,7 @@ def hve_orh(sym):
     return HVE["orh"][sym]
 
 
-def find_hve(live, now, sent=(), orh_of=None, low_of=None):
+def find_hve(live, now, sent=(), orh_of=None):
     out = []
     if (now.hour, now.minute) < HVE_FROM or (HVE.get("date") or "") >= now.date().isoformat():     # (a list made after today's close: its records include today)
         return out
@@ -954,13 +955,12 @@ def find_hve(live, now, sent=(), orh_of=None, low_of=None):
         orh = (orh_of or hve_orh)(sym)
         if not orh or not q[0] > orh:                   # the entry: over the 5-minute opening range high
             continue
-        low = None if f"{sym}:hve" in sent else (low_of or chart_low_today)(sym)
         day = datetime.date.fromisoformat(d_).strftime("%b %-d %Y") if d_ else ""
         done = len(q) > 2 and q[2] and q[2] > r_
         out.append((f"{sym}:hve", f"{sym} ON PACE FOR {tag} {q[1]:+.1f}%",
                     f"{name}: vol {q[4]:.1f}x for the time of day = about {vol_words(proj)} shares by the close vs the record {vol_words(r_)}"
                     + (f" ({day})" if day else "") + (f" · already over it: {vol_words(q[2])} traded" if done else "")
-                    + f" · ${q[0]:.2f} over the 5-min opening range high ${orh:.2f}" + (f" · stop: today's low ${low:.2f}" if low else "")
+                    + f" · ${q[0]:.2f} over the 5-min opening range high ${orh:.2f}"
                     + f" · {q[1]:+.1f}% · a projection: the close confirms it on the HVE list", "high", tvs))
     return out
 
