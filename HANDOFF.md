@@ -258,151 +258,6 @@ alone.
   files + the Yahoo close snapshot). No rule: no workbook change, no `--regress`, no 2-year check, no Launches rebuild.
   **Check after tonight's build**: SNDK's 1D / 1W in Groups & Themes.
 
-## Status of the session "Radar: OKTA breakout range question (Nov 30)" (Mon Nov 30 2026 ~1 PM ET -; session_01PkbDai782dZ8JgqWUX2UsL; in progress)
-
-- **LIVE (the user's "1#go live", Mon Nov 30 2026; branch test/range-line merged with main): a long falling range's line runs
-  through its latest lower swing high.** The user: "okta breakout range reading is wrong number", "exactly my line is around
-  210-211 range". OKTA's 12:15 :rangebo said the line $217.21: the bull flag's line (flag_line) from Oct 12's 235.00 redrawn
-  through the Oct 27-28 pokes (228.00 / 228.72, both closed back under the user's line; only 0.34 ADR, the failed-try rule
-  wants 0.75). Now scanner/launch.py range_line (range_break and range_watch_of only; the bull flag's line is untouched, the
-  user's PGY 0.57 ADR flag read stays): from the top through its latest lower swing high (a high over the 2 sessions before
-  and after it) whose line no close since the top went over; none = flag_line as before. OKTA: through Nov 19's 214.89 (Nov
-  23's 213.10 touches it), 210.58 on Nov 30. Agreed falling-range examples all on the same day (INTC Apr 1 line 47.36 -> 47.07,
-  AMD Apr 8, COHR Apr 8, MRVL Aug 4, FDS Oct 8 276.91 -> 276.27, SONO Nov 11); `--regress`: RPD Oct 22 / VEEV Oct 9 only the
-  line number in the note, **AMD Sep 8 2026 now reads "Breakout of the falling range"** (line 486.72 from Jun 30's 584.73;
-  shown to the user before the go; expected_reads.txt rewritten). 2-year check (radar-tools catalyst, test vs main, both on
-  data to Nov 27): falling range 136 vs 119 signals, ran 10%+ 46% vs 45%, 20%+ 23% vs 24%, failed in 5 days 43% vs 41%;
-  31 other signals identical, the 21 EMA undercut 1-7 cases moved. Rules workbook: the "Long falling range" row. Launches
-  rebuilt (picks.yml). Note: `long OKTA` replaced long_bars.json with OKTA only; refetched with the example stocks + OKTA.
-- **Found, not fixed, the user said not to raise it again ("told you dont recommend me 2# anymore")**: the morning BACK ON
-  alert's "stop under the day's low" reuses the low saved at 9:36 (OKTA 9:54: $210.99, the day's low was $210.76).
-- **How it went**: my first answer was too long ("i dont understand ... i asked you simple questions"): give the one
-  number, where it comes from and the user's number, nothing else.
-
-## Status at the end of the session "Radar: DIP list empty question (Nov 30)" (Mon Nov 30 2026 ~9:20 AM - ~1 PM ET; session_01PkbDaj8PTUdwjaRd6z742a)
-
-- **LIVE (the user's "go live", Mon Nov 30 2026 ~9:55 AM ET; branch test/theme-wording merged with main): the 🔥 THEME / GROUP
-  MOVING UP text says what each breakout really cleared, box by box.** The user: "if wording wrong then fix it...!!!". It ended
-  "broke out this morning (over yesterday's high and the opening range high)" for every stock, but neither morning box had
-  yesterday's high ticked (Nov 30: 📈 ORH-5min, 📊 ORH-3min, over_pdh off in both). Now (radar/alerts.py theme_how, from each
-  box's own saved settings): "5 of the 5 stocks of Memory & Storage broke out this morning (📊 MU, SNDK, WDC, STX, SIMO: over the
-  3-min opening range high; each passed all of its box's settings)"; both boxes: "(📈 CRWD, S: over the 5-min opening range high
-  · 📊 PANW: over the 3-min opening range high; ...)". Only the text: which stocks count, the timing, the push, the sound are
-  unchanged. Tested with the real settings files (Memory & Storage, a mixed Cybersecurity case, and without the settings). No
-  `--regress` (numba not installed in this session; nothing under scanner/), no 2-year check, no Launches rebuild (no launch
-  rule). Rules workbook: the 🔥 Theme moving up row.
-- **LIVE (the user's "go live", Mon Nov 30 2026; branch test/voice onto main): the voice. NOT HEARD LIVE YET: first real check
-  Tue Dec 1 from 9:35.** The user: PANW at 9:36 was a 🎯 base-top breakout ($390.00) AND a 📊 breakout on 2.0x and the voice
-  never named it ("whats your recommendation to cathc this so this kind of stocks reads out loud"; "nuance its was over 1x
-  volume as well"; "agree with your recommendation"); "fix that bug"; "do it as others like morning ... just once back on then
-  quiet", "i want log line for those 2 boxes back on"; the voice stays at 3 ("d agreed").
-  1. **Confluence first** (docs/index.html confOf / announce, CHECK = this check's new alerts, the batched ones too): a stock
-     with trigger alerts in 2+ boxes in the same check and a volume pace of 1x+ is read right after the ⚡ EPs, as one line,
-     the highest volume first: "P A N W, not-in-trend breakout and pattern breakout, Base top, 390.00, volume 2.0 times, base
-     20 days" (its own lines not read again; all back-ons: ", back on").
-  2. **"Group move, Cybersecurity"**: the voice said only "Group move" (the title starts with GROUP MOVE, the pattern wanted a
-     space before it).
-  3. **⚡ / 🎯 BACK ON: only the first of the day per stock per box is loud** (radar/alerts.py update_holding, state
-     trig_back1); the later ones (still at most every 15 minutes) are a log line only, "grouped" (no pop-up, sound or voice),
-     ending "quiet: its BACK ON today was at 09:41". 📈 / 📊 / 🔻 unchanged (once a day already).
-  Tested: the real page in Chromium on Nov 30's own 9:36 / 9:40 / 9:41 alerts, the old page vs the new (9:36 before: two
-  themes and a batch, PANW in "and 3 more"; after: PANW, then ZS "morning breakout and pattern breakout, Inner base, 250.00,
-  volume 1.5 times", then Quantum Computing; 9:40 "Group move, Apparel and Mall Retail. Group move, Cybersecurity"; 9:41 PANW
-  back on first); 0 page errors; update_holding stepped with PANW / LIND out and back (9:41 loud, 9:58 / 10:20 quiet). Not
-  watched: a quiet line arriving in the browser's log (the existing grouped path). No `--regress` (numba missing; nothing under
-  scanner/), no 2-year check, no Launches rebuild. Rules workbook: "The voice" row, the ⚡ / 🎯 back-on row.
-  Explained to the user (no change): the order the voice reads (⚡, START DAY, stars, then 🔥 🔻 📈 📊 🚀 🎯 ↩️ 👥 👀 ⏰);
-  which boxes move in and out and why 🔥 / 👥 / 👀 / ⏰ don't (events, warnings, snapshots); EP pullbacks are in ⚡, no BACK ON.
-- **Offered, no answer yet**: the same wrong "over yesterday's high and the opening range high" in the 📈 and 📊 settings legends
-  (docs/index.html, the Alerts settings boxes) and the 📊 row of the rules workbook: to say "over the opening range high you
-  pick (and yesterday's high, if ticked)".
-- **Answered, no change (Nov 30)**:
-  1. DIP list empty after the Nov 27 close: only 5 stocks of 2,874 had the dip shape (OGN, SJM, WMG, RWAYL, VLYPP), all fail
-     ADR 4% / the 21 EMA or are preferreds. The whole-market / my-lists switch is the "Only my lists" tick box (the user missed
-     it; offered a clearer "Whole market | My lists" switch, no answer).
-  2. COHR not on START DAYS: Nov 27 +14.07% to 223.79 over its 21 EMA, but volume 0.65x (6.97M vs 10.62M; the half day after
-     Thanksgiving) and a start day needs 1x+. Offered a half-day volume exception (would need the 2-year check, asked first):
-     no answer.
-  3. SNDK: rang 9:35 in 📊 ($93.83, ORH-3 $93.59, 10.8x), no EARLY (under its 50 EMA $183 / 200 SMA $161), not 📈 (no trend).
-     Out of 📊 ~9:36-9:37 under $93.59, BACK ON 9:38. 📊 starts 9:35 by the user's saved From time; ORH-3min allows 9:33: told
-     the user they can set it (a setting, not code).
-  4. Each stock counted by THEME MOVING UP passed every setting of the box it rang in; the other members need nothing.
-- **Test only: none** (test/theme-wording and test/voice are both merged into main).
-- **First things to check (Tue Dec 1 from 9:35)**: the voice on a busy minute: a stock in 2+ boxes on 1x+ read first as one
-  line (none such today = nothing new); "Group move, <name>"; a 🔥 line ending "(📊 ...: over the 3-min opening range high;
-  each passed all of its box's settings)"; a second ⚡ / 🎯 BACK ON of a stock arriving as a quiet log line (alerts.json
-  item with "grouped": true and "quiet: its BACK ON today was at ..."). Ask the user how the voice sounded.
-
-## Status of the session "Radar: short box question (Nov 29)" (Sun Nov 29 2026 ~9:55 AM ET -; session_01PkbDaj8d6spUrzcjcedkgZ; in progress)
-
-- **LIVE (the user's "Go live", Mon Nov 30 2026; branch ccr-01b20dbd-7pxsl0 merged with main): the short box's title reads
-  "🔻 Shorts: earnings / parabolic"** (was "Shorts"). The user: "If its only earnings and parabolic then change box name
-  earn.short/parabolic does it make sense?", then "Agree with your wording". docs/index.html BOXES only (code d): no rule,
-  sound, filter, alert text or mute key changed; the legend and the rules workbook keep "🔻 Shorts box" as the short name.
-  Tested in Chromium at phone width before and after the merge with main: one line like the other 10 boxes, 0 page errors;
-  tools/gapdown/test_ebd.py "all passed". No `--regress`, no 2-year check, no Launches rebuild (a title).
-- **Answered, no change**: what goes into 🔻 (only triggered earnings breakdowns and parabolic SHORT / RE-ENTRY / COVER;
-  READY and GAP UP sit in 👀). The grade in the short alert = the Earnings tab's read ("Bearish: revenue miss ..."), in the
-  READY line and the SHORT alert; the 8:45 A/B/C letter is only on the Pre-market tab's gap-downs list. Volume: in the
-  SHORT alert and its voice, not in the READY line.
-- **Offered, no answer**: the 8:45 A/B/C letter in the short alert's text too (and the volume in the READY line: not
-  offered, just told it is missing).
-- **LIVE (the user's "go live on dropped out box", Mon Nov 30 2026 afternoon; the same branch merged with main): the box
-  "↓ Dropped out", the last box of the Alerts tab. NOT SEEN ON A LIVE SESSION WITH THE NEW JOB: first one Tue Dec 1.** The
-  user, on a screenshot of 👀 full of "↓ ... BREAKOUT" lines: "why in the world morning breakouts shows in heads up box?";
-  "if they dropped out of box, we need get either in log, or another box, so i know bcs headsup is headsup not failure";
-  "fix1 # agreed"; "dropped out make in a way that i can minimize that box if i want to".
-  - docs/index.html: BOXES code `z`; place() sends every 'down-h' step (a morning breakout / not-in-trend breakout, a launch,
-    a pattern breakout, a pullback entry, an EP or EP pullback BUY, a short that no longer holds) to `z` instead of `h`; the
-    box's line = the alert's title + "out 9:55 AM at $275.93" + why (outNote); no mute button (it never sounds: a line fires
-    in its own box); ▾ / ▸ or a click on its title minimizes it (localStorage `radar-alerts-dropmin`). Back in its own box
-    when it holds again (the BACK ON rules unchanged). The step down to 🚀 ('down-l') is unchanged.
-  - radar/alerts.py morning_holding: lost[key] gets `why` (the first setting it fails, "Rel vol 0.7x, under 1x", or
-    morning_level_why: "back under its 3-min opening range high $93.59"). The other boxes' lines say a fixed reason (the
-    stop hit / "no longer meets its box's rule"). Lines saved by the old job have no why: "no longer meets your settings
-    for this box".
-  - Tested on Nov 30's real alerts.json, desktop and phone, before and after the merge with main: 👀 198 -> 68 lines, none
-    of them stepped down; ↓ Dropped out 130; every other box the same count as main's page; minimize / reload / reopen;
-    0 page errors; morning_holding on the live files (21 + 82 dropped, each with its why); test_ebd.py "all passed". No
-    `--regress` (nothing under scanner/), no 2-year check, no Launches rebuild. Rules workbook: the "Alert boxes hold what
-    holds" row.
-  - **Check Tue Dec 1**: alerts.json lost entries of :mbo / :mbo2 keys carry `why`, and the box shows it.
-- **LIVE (the user's "1-2-3 go live", Mon Nov 30 2026 evening; the same branch merged with main): type tabs in ↓ Dropped
-  out and 👀 Heads-ups, and "touched its buy point, back under" filed in ↓ Dropped out.** The user: "you can move it under
-  dropped out but you can have tab for this name when i click it, it shows only those ones, same for morning breakouts,
-  (any type)"; "do same style for heads up box, so it has types inside box".
-  - docs/index.html only (the box loop of drawAlog, place(), CSS .al-types): a row of tabs under the box's title, each with
-    its count, only the types that have lines; a click shows only that type (the other lines hidden), kept per box in the
-    browser (`radar-alerts-droptype`, `radar-alerts-headtype`). ↓ Dropped out's types = the box the line fell out of (📈
-    Morning, 📊 Not in trend, 🎯 Pattern, 🚀 Launch, ⚡ EP, ↩️ Pullback, 🔻 Short) plus Touched buy point; 👀's = the key's
-    kind (HK: Start day, Early gap, 21 EMA, Retest zone, Back over level, Falling range, Gap out of base, Short ready,
-    Other).
-  - A `:touch` line is placed in `z`; its sound / pop-up is unchanged (fireBox still 'h': the 👀 mute silences it).
-  - Tested on Nov 30's alerts.json, desktop and phone, before and after the merge with main: 👀 68 -> 37 lines, ↓ Dropped
-    out 170 (Touched 33); each tab shows its own count of lines, the two boxes filter separately; 0 page errors;
-    test_ebd.py "all passed". No `--regress` (nothing under scanner/ from this session), no 2-year check, no Launches
-    rebuild. Rules workbook: the same row.
-- **Answered, no change (Nov 30)**: "at its 21 EMA in the base", "pulling back to its breakout level" (from 9:35, in 👀)
-  and "back over its breakout level" are the warnings before the ↩️ entries (from 3:45 PM "... holding into the close");
-  the gap out of base alerts are in 🎯, only its 9:50 volume line is in 👀.
-- **LIVE (the user's "1-2 go live", Mon Nov 30 2026 evening; the same branch merged with main). NOT SEEN ON A LIVE SESSION.**
-  1. The 9:50 gap-out-of-base line that says OUT (volume under 2x) is filed in ↓ Dropped out (its 🎯 Pattern tab); "keep
-     it" stays in 👀 (docs/index.html place(): `:gob950` + " gap out of base: OUT"). Tested: Nov 30's real WWW "keep it"
-     line stays in 👀, the same line as an OUT stand-in lands in ↓ Dropped out, 0 page errors.
-  2. The earnings short alert (READY and SHORT) adds "· 8:45 pre-market grade B" inside its earnings words when the 8:45
-     grading graded this gap-down (radar/alerts.py main(): doc["_pm_grade"] from --premarket, direction down, today's;
-     find_ebd). The grading covers only the morning's biggest gappers (Nov 30: 8 rows, 3 down), so most alerts have no
-     letter and read as before. Tested: a stand-in stock with and without a grade; test_ebd.py "all passed".
-  Rules workbook: the 🔻 Earnings breakdown row and the "Alert boxes hold what holds" row. No `--regress`, no 2-year
-  check, no Launches rebuild. **Check on the next earnings gap-down the 8:45 grading graded**: the alert's text.
-- **Decided by the user (Nov 30), don't raise again**: Rel vol stays part of holding in 📈 / 📊 ("fix2- no ... dont recommend
-  it to me again"). I had proposed that Rel vol only decides the first alert: on Nov 30 at 1:00 PM 77 of 82 dropped 📊 names
-  were out on Rel vol under 1x, 68 of them still over their opening range high (CIEN $278.13 over $274.42, 0.70x).
-- **Explained, no answer (SKHY, Nov 30)**: no START DAY alert because every alert needs 30%+ over the 52-week low (main():
-  over_low52): SKHY 9:36-9:38 $128.53-128.60 met the start rule (21 EMA $128.22, +7.6%, 4.0x), but its low since listing is
-  $101.91 (30% over = $132.48; about 56 sessions listed). Offered: START DAY alerts skip that rule, or only young listings.
-  START DAY alerts sit in 👀 Heads-ups.
-
 ## The user's ground rules
 
 1. **No change without an explicit go.** Explain the reasoning first and get it agreed ("dont do anything without
@@ -628,6 +483,19 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- Moved to the archive on Dec 1 (check there before raising one):
+  - First checks of Tue Dec 1 not confirmed with the user: the voice on a busy minute (a stock in 2+ boxes read first as one
+    line, "Group move, <name>", the 🔥 line's "(📊 ...: over the 3-min opening range high; ...)" ending, a second ⚡ / 🎯 BACK
+    ON as a quiet log line); ask how the voice sounded ["Radar: DIP list empty question (Nov 30)"]. The ↓ Dropped out box on
+    a live session with the new job (alerts.json lost entries of :mbo / :mbo2 keys carry `why`), the 9:50 gap-out-of-base OUT
+    line in it, the 8:45 grade in an earnings short alert's text ["Radar: short box question (Nov 29)"].
+  - Offered, no answer: the wrong "over yesterday's high and the opening range high" in the 📈 / 📊 settings legends and the
+    📊 workbook row; a clearer "Whole market | My lists" switch on DIP; a half-day volume exception for start days (COHR Nov
+    27; see the Dec 1 "EP watchlist & alert box rules" section before raising it) ["Radar: DIP list empty question (Nov 30)"].
+    START DAY alerts skipping the 30%-over-the-52-week-low rule, or only for young listings (SKHY Nov 30); the volume in the
+    short READY line ["Radar: short box question (Nov 29)"].
+  - Decided by the user, don't raise again: Rel vol stays part of holding in 📈 / 📊 ["Radar: short box question (Nov 29)"];
+    the morning BACK ON alert's stop reusing the low saved at 9:36 (OKTA Nov 30) ["Radar: OKTA breakout range question (Nov 30)"].
 - Moved to the archive on Nov 30 (check there before raising one):
   - First live checks of Mon Nov 30 not confirmed with the user: the 🔇 speaker on each box ["Radar: work session (Nov 28)"];
     PARABOLIC SHORTS (alerts.json `para`, AEHL's GAP UP 9:31, :paras / :parac keys, setups/parabolic.json dated Nov 30 from
