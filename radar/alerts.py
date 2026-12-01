@@ -477,7 +477,8 @@ def find_early(live, doc, now=None):
     from 9:35 if the volume confirms. Big gaps only, 5%+ (smaller ones are noise this early), with the shapes the
     9:35 alerts judge, minus the volume: a power-day gap (10%+), a catalyst gap (from under the 50 EMA or 200 SMA to
     over both), a launch gap (through the base high, up 5%+); above the 200 SMA, and the day before at most 28% over
-    it (50% for a power-day gap)."""
+    it (50% for a power-day gap). And, with no shape at all, a gap of EARLY_UNDER50_GAP%+ on a $10+ stock still under its
+    50 EMA: "big gap under its 50 EMA", a start-day candidate (the user, Dec 1 2026)."""
     R, rows, out = doc["rules"], live["rows"], []
     now = now or datetime.datetime.now(NY)
     d0 = datetime.date.fromisoformat(doc["date"])
@@ -501,27 +502,35 @@ def find_early(live, doc, now=None):
         under = [n for n, m in (("50 EMA", s50), ("200 SMA", s200)) if m and close0 < m]
         catalyst = not only_ep and over200 and bool(under) and bool(s50) and price > s50
         launch = not only_ep and over200 and price > pivot and chg >= R["min_chg"]
-        if not (epgap or catalyst or launch):
+        # a big gap still under the 50 EMA (the user, Dec 1 2026: "why it only shows $be as a heads up today.. there were so
+        # many names out there such as $hut, $cbrs"; CBRS gapped 17.0% to $114.90 under its 50 EMA $124.84, VICR 11.9%, AEHR
+        # 9.1%: their first alert came 9:35-9:46 as a 📊 breakout / START DAY): a heads-up only, no shape, no volume
+        under50 = not (epgap or catalyst or launch) and bool(s50) and price <= s50 and price >= EP_MIN_PRICE and gap >= EARLY_UNDER50_GAP
+        if not (epgap or catalyst or launch or under50):
             continue
         ern = q[6] if len(q) > 6 else None
         earn = bool(ern and after_close <= ern <= now.timestamp() + 3600)
         group, gstat = w[8], w[9]
         theme = gtext(w)
-        what, need = (("power-day gap", f"{R.get('power_rv', 3):g}x+ and up {R.get('power_chg', 10):g}%+") if power else ("catalyst gap", "3x+") if catalyst
+        what, need = (("big gap under its 50 EMA", "") if under50
+                      else ("power-day gap", f"{R.get('power_rv', 3):g}x+ and up {R.get('power_chg', 10):g}%+") if power else ("catalyst gap", "3x+") if catalyst
                       else ("launch gap", "3x+") if launch else ("EP gap", f"{EP_RV:g}x+"))
-        lvl = "" if not hc21 or not (power or not (catalyst or launch)) else (
+        lvl = "" if not hc21 or under50 or not (power or not (catalyst or launch)) else (
             f" · opened over its 21-day closing high ${hc21:.2f}" if op > hc21
             else f" · opened {100 * (1 - op / hc21):.1f}% under its 21-day closing high ${hc21:.2f}: the alert needs the {EP_ORH_MIN}-minute opening range high and that level")
         out.append((f"{sym}:early", f"{sym} EARLY: {what} " + ("on earnings" if earn else "(news? no earnings)"),
                     f"gap {gap:+.1f}% · ${price:.2f} ({chg:+.1f}%)"
                     + (f" · was under its {' & '.join(under)}, now above the 50 EMA & 200 SMA" if under and price > s50 and over200 else "")
+                    + (f" · under its 50 EMA ${s50:.2f}: a start-day candidate" if under50 else "")
                     + (f" · under its 200 SMA ${s200:.2f}" if s200 and not over200 else "") + lvl
                     + f" · base high ${pivot:.2f} " + ("cleared" if price > pivot else "not cleared")
                     + (f" · vol {rv:.1f}x so far (rough: the opening auction)" if rv else "")
-                    + f" · the full alert from 9:35 if the volume confirms ({need}) · theme {theme}", "default", w[10]))
+                    + (" · a heads-up only: its own alerts (START DAY, a breakout, a power day once over the 50 EMA) follow from 9:35 if it meets them"
+                       if under50 else f" · the full alert from 9:35 if the volume confirms ({need})") + f" · theme {theme}", "default", w[10]))
     return out
 
 
+EARLY_UNDER50_GAP = 8.0       # the gap a stock still under its 50 EMA needs for its early heads-up ($10+; the user, Dec 1 2026)
 EARLY_LIST_GAP = 5.0          # the gap a followed name needs for its early heads-up
 
 
