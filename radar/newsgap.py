@@ -18,7 +18,7 @@ with no news of its own is alerted too and says so ("even with 8% has to have ne
 8+, no news!!!"; $10+ only); several in one scan come as ONE alert that names them all ("would it be shown like this all at
 once? then great.. no need one by one"), each stock keeping its own line in 👀 (key summary:newsgapHHMM).
 """
-import datetime, json, os, sys
+import datetime, json, os, sys, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import alerts  # noqa: E402
 
@@ -28,8 +28,11 @@ SYMP_MAX = 8              # names a line
 NONEWS_GAP = 8.0          # a gap this big with no news of its own is alerted too, and says so ($10+)
 LOW_PRICE_VOL = 10.0      # a leader under $10: its news and a pre-market volume of this % of its average day
 FROM, TO = (9, 20), (9, 30)
+PORTAL = "https://goattrader40-lgtm.github.io/radar-close-snapshots/"
 BRIEF_NEWS = 90           # characters of a stock's headline in the combined alert
 _BRIEF = {}               # symbol -> its line in the combined alert (find_newsgap fills it)
+LOW_GAP, LOW_VOL = 8.0, 3.0       # low priority: a gap under LOW_GAP% on a pre-market volume under LOW_VOL% of its average day
+_LOW = set()              # the low-priority symbols of this scan (find_newsgap fills it)
 
 
 def vol_pct(q, avg):
@@ -101,15 +104,29 @@ def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None):
         kind = label.replace(" (headline)", "")
         _BRIEF[sym] = (f"{sym} {chg:+.1f}%" + (f" · {cgr}" if cgr else "") + ": " + ((kind + (": " + head if head else "")) if nw else "NO NEWS" + (f" ({label})" if label else ""))
                        + (" · theme up 5%+: " + ", ".join(sy5[:SYMP_MAX]) if sy5 else "") + (" · theme up 3-5%: " + ", ".join(sy3[:SYMP_MAX]) if sy3 else ""))
+        # low priority (the user, Dec 1 2026: "with no premarket volume and small gap as fivn and adea, you can list at bottom of
+        # this whole message, meaning low priority!!!"; ADEA +6.3% on 2% of its average day, FIVN +5.2% on 0.3%)
+        if nw and chg < LOW_GAP and vp is not None and vp < LOW_VOL:
+            _LOW.add(sym)
+            msg += " · LOW PRIORITY: a small gap on almost no pre-market volume"
         out.append((f"{sym}:newsgap", f"{sym} NEWS GAP {chg:+.1f}% pre-market" if nw else f"{sym} GAP {chg:+.1f}% pre-market, NO NEWS",
                     msg, "high", w[10] if len(w) > 10 and w[10] else sym))
     return out
 
 
 def batch(found, now):
-    """one alert for the several gaps of one scan: (key, title, msg), a line a stock: its gap, its news, its theme's tickers"""
-    return (f"summary:newsgap{now:%H%M}", f"NEWS GAPS ({len(found)}): " + ", ".join(a[0].split(":")[0] for a in found),
-            "\n".join(_BRIEF.get(a[0].split(":")[0]) or a[1] for a in found))
+    """one alert for the several gaps of one scan: (key, title, msg, prio), a line a stock: its gap, its grading, its news,
+    its theme's tickers; the low-priority ones (a small gap on almost no pre-market volume) at the bottom. Only low-priority
+    ones: a quiet alert of its own title"""
+    sym = lambda a: a[0].split(":")[0]
+    top, low = [a for a in found if sym(a) not in _LOW], [a for a in found if sym(a) in _LOW]
+    line = lambda a: _BRIEF.get(sym(a)) or a[1]
+    if not top:
+        return (f"summary:newsgap{now:%H%M}", f"LOW-PRIORITY NEWS GAPS ({len(low)}): " + ", ".join(sym(a) for a in low),
+                "\n".join(line(a) for a in low) + "\n(a small gap on almost no pre-market volume)", "default")
+    return (f"summary:newsgap{now:%H%M}", f"NEWS GAPS ({len(top)}): " + ", ".join(sym(a) for a in top) + (f" + {len(low)} low priority" if low else ""),
+            "\n".join(line(a) for a in top)
+            + ("\nLOW PRIORITY (a small gap on almost no pre-market volume):\n" + "\n".join(line(a) for a in low) if low else ""), "high")
 
 
 def main():
@@ -139,15 +156,24 @@ def main():
             print(f"newsgap: no average volumes: {e!r}", file=sys.stderr)
     found = find_newsgap(pm.get("rows") or {}, doc, alerts.code_news(cg), th, set(state["sent"]), avg)
     topic = os.environ.get("NTFY_TOPIC", "").strip()
-    many = len(found) > 1                               # several: one alert names them all, each keeps its line (grouped: no pop-up)
-    out = [(a, many) for a in found]
+    # several, or only low-priority ones: one alert names them all, each keeps its line (grouped: no pop-up)
+    many = len(found) > 1 or (len(found) == 1 and found[0][0].split(":")[0] in _LOW)
+    # saved smallest first, the low-priority ones before the rest: the page puts each new line on top of its box, so the biggest
+    # gap ends up first and the low-priority ones at the bottom
+    lo_ = lambda a: a[0].split(":")[0] in _LOW
+    out = [(a, many) for a in [x for x in reversed(found) if lo_(x)] + [x for x in reversed(found) if not lo_(x)]]
     if many:
-        k_, t_, m_ = batch(found, now)
-        out.append(((k_, t_, m_, "high", ""), False))
+        k_, t_, m_, p_ = batch(found, now)
+        out.append(((k_, t_, m_, p_, ""), False))
     for (key, title, msg, prio, tvs), grouped in out:
         if topic and not grouped:
             try:
-                alerts.send(topic, title, msg, prio, tvs or "SPY")
+                if key.startswith("summary:"):          # the combined alert: a tap opens the portal (its Alerts tab has each stock's line), not a chart
+                    req = urllib.request.Request(f"https://ntfy.sh/{topic}", data=msg.encode(), method="POST", headers={
+                        "Title": title.encode("ascii", "replace").decode(), "Priority": prio, "Tags": "newspaper", "Click": PORTAL})
+                    urllib.request.urlopen(req, timeout=20).close()
+                else:
+                    alerts.send(topic, title, msg, prio, tvs)
             except Exception as e:
                 print("alert not sent:", e, file=sys.stderr)
                 if not key.startswith("summary:"):

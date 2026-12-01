@@ -4973,8 +4973,8 @@ defCalc('industry_perf', {
   const isNewsGap = (b) => /(^NEWS GAPS \(| NEWS GAP | GAP [+\d.]+% pre-market, NO NEWS)/.test(String((b && b.title) || ''));
   const newsGapSay = (b) => {
     /* several in one scan: one alert that names them all (the user: "all at once ... no need one by one") */
-    const bm = /^NEWS GAPS \((\d+)\): (.+)$/.exec(String(b.title || ''));
-    if (bm) return 'News gaps, ' + bm[1] + ' stocks. ' + bm[2].split(', ').map((x) => x.split('').join(' ')).join(', ');
+    const bm = /^NEWS GAPS \((\d+)\): (.+?)(?: \+ (\d+) low priority)?$/.exec(String(b.title || ''));
+    if (bm) return 'News gaps, ' + bm[1] + (bm[1] === '1' ? ' stock. ' : ' stocks. ') + bm[2].split(', ').map((x) => x.split('').join(' ')).join(', ') + (bm[3] ? '. And ' + bm[3] + ' low priority' : '');
     const none = /, NO NEWS$/.test(String(b.title || ''));
     const m = / GAP \+?([\d.]+)%/.exec(String(b.title || '')), t = /up 5%\+: ([^·]+)/.exec(String(b.body || ''));
     const n = t ? t[1].split(', ').filter((x) => /%/.test(x)).length + Number((/ and (\d+) more/.exec(t[1]) || [0, 0])[1]) : 0;
@@ -5338,7 +5338,7 @@ defCalc('industry_perf', {
         /* several in one scan: the one alert that names them all pops up and is read out; each stock has its line, no pop-up of its own */
         if (nw.m - (H * 60 + M) <= 10 && !it.grouped) {
           notify(it.title, it.msg, it.tv, it.key);
-          if (all && !MUTED.has('h')) safe('Sounds', () => { const b = { box: 'h', title: String(it.title), sym: '', body: String(it.msg), key: String(it.key) }; if (BELLS) BELLS.push(b); else announce([b]); });
+          if (all && isNewsGap({ title: it.title }) && !MUTED.has('h')) safe('Sounds', () => { const b = { box: 'h', title: String(it.title), sym: '', body: String(it.msg), key: String(it.key) }; if (BELLS) BELLS.push(b); else announce([b]); });
         }
         if (all) return;
         log.unshift(logLine(((H % 12) || 12) + ':' + String(M).padStart(2, '0') + ' ' + (H < 12 ? 'AM' : 'PM'), it.title, it.msg, it.key, ldocA, new Set()));
@@ -5780,6 +5780,18 @@ defCalc('industry_perf', {
         if (o.sym) { li.append(' '); li.append(chartBtn()); }
         li.classList.remove('al-click');
         return li;
+      }
+      /* a NEWS GAP line shows its news without a click (the user, Dec 1 2026: "when i click it would show all in one place right
+         with their news?"): the pop-up's click opens this tab, and every stock of the scan has its news, the code's grading and its
+         theme's gappers under its title; a low-priority one says so */
+      if (!more && /( NEWS GAP | GAP [+\d.]+% pre-market, NO NEWS)/.test(text)) {
+        const bd = o.full.split(' — ').slice(1).join(' — '), pick = bd.split(' · ').map((x) => x.trim());
+        const nwI = pick.findIndex((x) => /^(news: |NO NEWS)/.test(x)), thI = pick.findIndex((x) => /^same theme /.test(x));
+        const d0 = h('div', 'al-why');
+        if (nwI >= 0) d0.append(h('div', '', pick[nwI].replace(/^news: /, '') + (pick[nwI + 1] && /^code (news|grade) /.test(pick[nwI + 1]) ? ' · ' + pick[nwI + 1] : '')));
+        if (thI >= 0) d0.append(h('div', 'al-weak', pick.slice(thI).filter((x) => /^(same theme |up \d)/.test(x)).join(' · ')));
+        if (/LOW PRIORITY/.test(bd)) d0.append(h('div', 'al-weak', 'Low priority: a small gap on almost no pre-market volume'));
+        if (d0.children.length) li.append(d0);
       }
       if (!more && o.sym) { const st0 = strengthEl(strengthParts(o.sym)); if (st0) li.append(st0); }
       if (more) {                                                       /* the Pre-market box: already open */
