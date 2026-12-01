@@ -332,7 +332,8 @@ def newsgap_once():
         open(os.path.join(OUT, n), "w").write(txt)
     load_alert_state()
     r = sh(sys.executable, os.path.join(HERE, "newsgap.py"), os.path.join(OUT, "premarket_live.json"), os.path.join(OUT, "launch.json"),
-           os.path.join(OUT, "alerts.json"), os.path.join(OUT, "codenews.json"), os.path.join(OUT, "pm_themes.json"), check=False)
+           os.path.join(OUT, "alerts.json"), os.path.join(OUT, "codenews.json"), os.path.join(OUT, "pm_themes.json"),
+           os.path.join(OUT, "pm_stocks.json"), check=False)
     txt = (r.stdout or r.stderr).strip()
     log("news gap:", txt[-600:])
     if r.returncode == 0 and " 0 new" not in txt and "newsgap: no " not in txt and os.path.exists(os.path.join(OUT, "alerts.json")):

@@ -4970,11 +4970,15 @@ defCalc('industry_perf', {
   /* the NEWS GAP heads-up before the open (the user, Dec 1 2026: "these main heads up with news need alert even at 9:28 and read
      out"; radar/newsgap.py, key SYM:newsgap): in 👀 like a START DAY, with its chime, and read out "News gap, H U T, up 7.6
      percent, 5 more in its theme" */
-  const isNewsGap = (b) => / NEWS GAP /.test(String((b && b.title) || ''));
+  const isNewsGap = (b) => /(^NEWS GAPS \(| NEWS GAP | GAP [+\d.]+% pre-market, NO NEWS)/.test(String((b && b.title) || ''));
   const newsGapSay = (b) => {
-    const m = / NEWS GAP \+?([\d.]+)%/.exec(String(b.title || '')), t = /up 5%\+: ([^·]+)/.exec(String(b.body || ''));
+    /* several in one scan: one alert that names them all (the user: "all at once ... no need one by one") */
+    const bm = /^NEWS GAPS \((\d+)\): (.+)$/.exec(String(b.title || ''));
+    if (bm) return 'News gaps, ' + bm[1] + ' stocks. ' + bm[2].split(', ').map((x) => x.split('').join(' ')).join(', ');
+    const none = /, NO NEWS$/.test(String(b.title || ''));
+    const m = / GAP \+?([\d.]+)%/.exec(String(b.title || '')), t = /up 5%\+: ([^·]+)/.exec(String(b.body || ''));
     const n = t ? t[1].split(', ').filter((x) => /%/.test(x)).length + Number((/ and (\d+) more/.exec(t[1]) || [0, 0])[1]) : 0;
-    return 'News gap' + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + (m ? ', up ' + m[1] + ' percent' : '') + (n ? ', ' + n + ' more in its theme' : '');
+    return (none ? 'Gap, no news' : 'News gap') + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + (m ? ', up ' + m[1] + ' percent' : '') + (n ? ', ' + n + ' more in its theme' : '');
   };
   const isPara = (b) => / PARABOLIC /.test(String((b && b.title) || ''));       /* a parabolic short keeps its own sound in the shared 🔻 box */
   const sndOf = (b) => (isStart(b) || isNewsGap(b) ? 's' : isPara(b) ? 'x' : b.box);
@@ -5327,10 +5331,16 @@ defCalc('industry_perf', {
       if (!alertsOn || ['Sat', 'Sun'].includes(nw.wd) || nw.m < 555 || nw.m >= 570) return;
       let any = false;
       ((SRV && SRV.date === todayNY() && SRV.items) || []).forEach((it) => {
-        if (!/:newsgap$/.test(String(it.key)) || sent.has(it.key)) return;
+        const one = /:newsgap$/.test(String(it.key)), all = /^summary:newsgap/.test(String(it.key));
+        if (!(one || all) || sent.has(it.key)) return;
         sent.add(it.key); any = true;
         const [H, M] = it.time.split(':').map(Number);
-        if (nw.m - (H * 60 + M) <= 10) notify(it.title, it.msg, it.tv, it.key);
+        /* several in one scan: the one alert that names them all pops up and is read out; each stock has its line, no pop-up of its own */
+        if (nw.m - (H * 60 + M) <= 10 && !it.grouped) {
+          notify(it.title, it.msg, it.tv, it.key);
+          if (all && !MUTED.has('h')) safe('Sounds', () => { const b = { box: 'h', title: String(it.title), sym: '', body: String(it.msg), key: String(it.key) }; if (BELLS) BELLS.push(b); else announce([b]); });
+        }
+        if (all) return;
         log.unshift(logLine(((H % 12) || 12) + ':' + String(M).padStart(2, '0') + ' ' + (H < 12 ? 'AM' : 'PM'), it.title, it.msg, it.key, ldocA, new Set()));
       });
       if (any) { saveDay('sent', [...sent]); saveDay('log', log.slice(0, LOG_MAX)); }

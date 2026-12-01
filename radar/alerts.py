@@ -535,17 +535,18 @@ def find_early(live, doc, now=None):
         earn = bool(ern and after_close <= ern <= now.timestamp() + 3600)
         group, gstat = w[8], w[9]
         theme = gtext(w)
-        what, need = (("big gap under its 50 EMA", "") if under50
+        what, need = (("big gap under its 50 EMA" + ("" if nw else ", NO NEWS"), "") if under50
                       else ("power-day gap", f"{R.get('power_rv', 3):g}x+ and up {R.get('power_chg', 10):g}%+") if power else ("catalyst gap", "3x+") if catalyst
                       else ("launch gap", "3x+") if launch else ("EP gap", f"{EP_RV:g}x+"))
         lvl = "" if not hc21 or under50 or not (power or not (catalyst or launch)) else (
             f" · opened over its 21-day closing high ${hc21:.2f}" if op > hc21
             else f" · opened {100 * (1 - op / hc21):.1f}% under its 21-day closing high ${hc21:.2f}: the alert needs the {EP_ORH_MIN}-minute opening range high and that level")
-        out.append((f"{sym}:early", f"{sym} EARLY: {what} " + ("on earnings" if earn else "(news? no earnings)"),
+        out.append((f"{sym}:early", f"{sym} EARLY: {what}" + ("" if under50 else " on earnings" if earn else " (news? no earnings)"),
                     f"gap {gap:+.1f}% · ${price:.2f} ({chg:+.1f}%)"
                     + (f" · was under its {' & '.join(under)}, now above the 50 EMA & 200 SMA" if under and price > s50 and over200 else "")
                     + (f" · under its 50 EMA ${s50:.2f}: a start-day candidate" if under50 else "")
-                    + (f" · news: {nw}" if under50 and nw else " · no company news found" if under50 else "")
+                    + ("" if not under50 else " · its news: in its NEWS GAP alert before the open" if nw and sym in (doc.get("_newsgap") or ())
+                       else f" · news: {nw}" if nw else " · NO NEWS of its own found")
                     + (f" · under its 200 SMA ${s200:.2f}" if s200 and not over200 else "") + lvl
                     + f" · base high ${pivot:.2f} " + ("cleared" if price > pivot else "not cleared")
                     + (f" · vol {rv:.1f}x so far (rough: the opening auction)" if rv else "")
@@ -2661,6 +2662,7 @@ def main():
         state = {}
     if state.get("date") != today:
         state = {"date": today, "sent": []}
+    doc["_newsgap"] = {k.split(":")[0] for k in state.get("sent", []) if k.endswith(":newsgap")}     # alerted before the open (radar/newsgap.py)
     early = (now.hour, now.minute) < (9, 35)            # 9:31-9:34: the early heads-ups only (the 1-minute check)
     if live.get("session") != today or (now.hour, now.minute) < (9, 31) or (early and not fast):
         print("alerts: not in today's session yet")
