@@ -109,7 +109,7 @@ earnings breakdowns (from 9:33, the price under a candle's low: no volume pace i
 before 9:35 ET (the volume pace is rough in the first minutes). ntfy is a free phone app:
 subscribe to the topic in the NTFY_TOPIC secret.
 """
-import datetime, json, os, re, sys, urllib.request, zoneinfo
+import datetime, json, os, re, sys, urllib.parse, urllib.request, zoneinfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import epp  # noqa: E402  (the EP pullback rule, shared with the tests)
 import para  # noqa: E402  (the parabolic short rule, shared with the evening list and the tests)
@@ -168,7 +168,7 @@ KIND_WORDS = {"ebd": "earnings breakdown (short)", "ebdr": "earnings breakdown r
               "power": "power day", "catalyst": "catalyst gap", "basebreak": "base high cleared", "launch": "launch",
               "reversal": "reversal launch", "laggard": "laggard launch", "reclaimbo": "back over its breakout level",
               "reclaimbo2": "breakout undercut & reclaim", "ema50back": "back over the 50 EMA", "ema50": "50 EMA undercut & reclaim",
-              "push": "push", "pop": "pop", "gapbase": "gap out of base", "gob1": "gap out of base", "gob5": "gap out of base",
+              "push": "push", "pop": "pop", "gapbase": "gap out of base", "gob1": "gap out of base", "gob5": "gap out of base", "gobopen": "not a gap out of base",
               "s3": "3-SETUPS trigger", "early": "early gap", "near": "gapping to the buy point", "ep": "episodic pivot",
               "mbo": "morning breakout", "mbo2": "breakout, not in trend",
               "parag": "parabolic gap up (short watch)", "paras": "parabolic short", "parar": "parabolic short re-entry",
@@ -943,11 +943,84 @@ def gob_of(r, q):
     op = q[5] if q and len(q) > 5 else None
     if not (gl and r.get("gap_base_ok") and op and (r.get("price") or 0) <= gl < op):
         return None
+    if r.get("symbol") in _GOB_BAD:         # the exchange's opening print was at or under the base high (gob_open_check)
+        return None
     # the open over the 50 EMA (the user, Dec 1 2026: "gap out of base add 50 ema rule. it has to be above 50 ema"): last
     # night's 50 EMA, for every stock the alert checks; no 50 EMA on the row = not held back
     if r.get("ema50") and op <= r["ema50"]:
         return None
     return gl, op
+
+
+_GOB_BAD = set()              # today's stocks whose official open was no gap over the base high (state gob_bad)
+
+
+def flat_text(r):
+    """" · flat base: 3 touches of $245.73-$247.36 since 2026-10-29" when the base high is a ceiling the stock kept coming
+    back to (scanner/launch.py flat_touches; the user, Dec 1 2026, COHR / POWL), else "" """
+    ft = r.get("gap_base_flat")
+    return f" · flat base: {ft['n']} touches of ${ft['lo']:.2f}-${ft['hi']:.2f} since {ft['since']}" if ft and ft.get("n") else ""
+
+
+def official_open(sym, day):
+    """the exchange's opening print of the day (Alpaca's consolidated tape: the trades of 9:30:00-9:31:00 with condition O,
+    the opening trade, or Q, the official open; the biggest one, an exchange that is not the stock's own prints a few
+    shares too), or None. The free plan serves it 15 minutes late. AZTA Dec 1 2026: Yahoo's open 50.42 (an early small
+    trade), Nasdaq's opening auction 50.00 (6,853 shares at 9:30:01), the user's chart 50.00"""
+    key, sec = os.environ.get("ALPACA_KEY_ID"), os.environ.get("ALPACA_SECRET")
+    if not key or not sec:
+        return None
+    utc = lambda h, m: datetime.datetime(day.year, day.month, day.day, h, m, tzinfo=NY).astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:
+        url = (f"https://data.alpaca.markets/v2/stocks/{urllib.request.quote(sym.replace('/', '.'))}/trades?"
+               + urllib.parse.urlencode({"start": utc(9, 30), "end": utc(9, 31), "limit": 10000, "feed": "sip"}))
+        req = urllib.request.Request(url, headers={"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": sec, "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            tr = json.load(r).get("trades") or []
+        best = max((t for t in tr if set(t.get("c") or []) & {"O", "Q"}), key=lambda t: t.get("s") or 0, default=None)
+        return float(best["p"]) if best and (best.get("s") or 0) >= 100 else None
+    except Exception as e:
+        print(f"official open {sym}: {e!r}", file=sys.stderr)
+        return None
+
+
+def gob_open_check(doc, live, state, now, get=official_open):
+    """a gap out of base alerted today is checked against the exchange's opening print once Alpaca serves it, from 9:47
+    (the user, Dec 1 2026: "azta isnt gap ut of base. it opened not above high poitn of base", and "i still want to see
+    alert at 931 am so i dont miss them": the 9:31 alert stays on Yahoo's open, this corrects it). An official open at
+    or under the base high: the stock is no gap out of base today (state gob_bad -> _GOB_BAD: its gap lines stop
+    holding and leave 🎯, its plain breakout alert is free again) and one line says so. Each stock is read once (state
+    gob_open; tried again until 10:15 when no print came). Returns the alerts to add"""
+    out = []
+    bad, seen = state.setdefault("gob_bad", {}), state.setdefault("gob_open", {})
+    _GOB_BAD.update(bad)
+    m = now.hour * 60 + now.minute
+    if m < 9 * 60 + 47:
+        return out
+    sent = set(state.get("sent") or [])
+    for r in gob_rows(doc):
+        sym = r["symbol"]
+        if f"{sym}:gapbase" not in sent or sym in seen:
+            continue
+        q = (live.get("rows") or {}).get(sym)
+        gl, used = r.get("gap_base_level"), (q[5] if q and len(q) > 5 else None)
+        if not gl or not used:
+            continue
+        op = get(sym, now.date())
+        if op is None:
+            if m >= 10 * 60 + 15:
+                seen[sym] = 0                           # no opening print to be had: the 9:31 read stands
+            continue
+        seen[sym] = op
+        if op <= gl:
+            bad[sym] = [op, used, gl]
+            _GOB_BAD.add(sym)
+    for sym, (op, used, gl) in bad.items():
+        out.append((f"{sym}:gobopen", f"{sym} NOT a gap out of base: opened ${op:.2f}",
+                    f"the exchange's opening print ${op:.2f} is at or under its base high ${gl:.2f} · the 9:31 alert went by an early trade at ${used:.2f}"
+                    " · its gap out of base lines no longer count today; a move over the base high is a plain breakout",
+                    "default", next((r.get("tv") for r in gob_rows(doc) if r["symbol"] == sym), None) or sym))
+    return out
 
 
 def gob_rows(doc):
@@ -982,7 +1055,7 @@ def find_gob(live, doc, now=None):
         gl, op = g
         price, chg, rv = q[0], q[1], q[4]
         pat = r.get("gap_base_pattern") or "Base top"
-        base = f"opened ${op:.2f}, {100 * (op / gl - 1):+.1f}% over its base high ${gl:.2f} ({pat})"
+        base = f"opened ${op:.2f}, {100 * (op / gl - 1):+.1f}% over its base high ${gl:.2f} ({pat})" + flat_text(r)
         tail = f" · vol {rv:.1f}x for the time of day" + since(r)
         # the volume pace your rule needs (the user, Nov 16 2026: "I want to drop 2x to 1x, and when it gets to 2x it can
         # alert me"; KVYO that day: 1.1x at 9:50, over its opening range high $22.72 later in the morning, and the 1- / 5-min
@@ -1001,7 +1074,7 @@ def find_gob(live, doc, now=None):
         # only: from then on your rule holds it to 1x (under it = OUT, and the gap's line leaves the 🎯 box, as before)
         if rv < need and m >= 20:
             continue
-        out.append((f"{sym}:gapbase", f"{sym} GAP OUT OF BASE", f"{base} · now ${price:.2f} ({chg:+.1f}%)" + tail
+        out.append((f"{sym}:gapbase", f"{sym} GAP OUT OF BASE" + (f" · FLAT BASE, {r['gap_base_flat']['n']} touches" if flat_text(r) else ""), f"{base} · now ${price:.2f} ({chg:+.1f}%)" + tail
                     + (f" · volume under {need:g}x: the 1- / 5-minute entry alerts wait for {need:g}x" if rv < need else "")
                     + f" · the entry: over the 1-minute or the 5-minute opening range high, the stop its low; out at 9:50 if the volume pace isn't {need:g}x",
                     "default", tvs))
@@ -2488,7 +2561,12 @@ def main():
         # the second box: the stocks not in trend (they fail a trend box the first box has ticked) that didn't fire there
         mb2_cands = [s_ for s_ in (find_morning(live, S_all, M2, now) if M2.get("on") else [])
                      if f"{s_}:mbo" not in sent and not morning_trend_ok(S_all[s_], live["rows"][s_][0], M)]
-    found = (find_early(live, doc, now) if early else find(live, doc, now)) + find_gob(live, doc, now)
+    try:                                                # before find(): a gap the official open cancels frees the plain breakout
+        gob_fix = gob_open_check(doc, live, state, now)
+    except Exception as e:                              # never at the cost of the other alerts
+        gob_fix = []
+        print(f"gap out of base, the official open: {e!r}", file=sys.stderr)
+    found = (find_early(live, doc, now) if early else find(live, doc, now)) + find_gob(live, doc, now) + gob_fix
     if early:                                           # + the followed names the watch list leaves out (Launches, the Watchlist's lists)
         try:
             lists_doc = json.load(open(sys.argv[sys.argv.index("--lists") + 1])) if "--lists" in sys.argv else None
