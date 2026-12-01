@@ -541,7 +541,9 @@ GR_SAME = 0.75      # a theme and an industry group sharing three-quarters+ of t
 GR_WIDE = ("Aerospace & Defense",)   # broad industries also shown whole, as one loose list "<industry> (all)" (see group_rank)
 GR_WIDE_TAG = " (all)"
 GR_LAG = 10.0       # a laggard inside its group (the user, Dec 1 2026; see group_rank): under its 21 EMA, or 10%+ under its
-                    # 50 EMA while in the bottom half of the group's order
+                    # 50 EMA unless its 1-month and 1-week advance make it a leader or a follower
+GR_SMALL_B = 2.0    # a "small dog" (the user, Dec 1 2026: BW $0.7B next to POWL $6.7B): a market cap under $2B with a leader's
+                    # advance is a follower (high beta), never a leader
 GR_HOT, GR_HOT_BREADTH = 90, 60   # "Heating up": heat 90+ (the top 10% of its kind on the last week) with 60%+ of its stocks up
 
 
@@ -654,42 +656,64 @@ def group_rank(A, cal, stocks_rows, back=5):
                 P[k][rows] = _pct_rank(avg)
     # each group's stocks in order, the leader first. From Dec 1 2026 (the user, Optics & CPO: "some really making very
     # similar moves, charts look alike and some laggard ... it should be able to differentiate them", "COHR is leader: it has
-    # to detect top dog for the theme", "AAOI really laggard", "tag laggard or tag leaders and with the group so when i trade
-    # i only trade the leaders and with the group: cohr, fn, viav, mtsi"; the fit score only says the stocks move on the same
-    # days, AAOI 0.82 next to COHR 0.91). The measure (the user, on Neoclouds where SHAZ, HUT and WULF were the strong ones:
-    # "21 ema is better indicator plus movement and strength of the stock and chart look", "21 ema as an important factor,
-    # alongside the way chart movement is.. 50 ema is a helper.. obviously stock above all is the one leading"): each stock's
-    # 1-week, 1-month and 3-month return and its % over / under its 21 EMA and its 50 EMA, each ranked as a percentile among
-    # the group's stocks, averaged (was the 1-, 3- and 6-month return, the 2-year leader test of Nov 2 2026: the 6 months
-    # kept an old leader on top, LITE -31% on the month). Three tags:
-    #   Laggard = closed under its 21 EMA, or 10%+ under its 50 EMA (GR_LAG) while in the bottom half of the order;
-    #   Leader  = the first of the stocks the group is ranked on, when it is over its 10, 21 and 50 EMA ("above all") and
-    #             no laggard (else the group has no leader);
-    #   the rest = with the group.
-    # Dec 1 2026. Optics & CPO: COHR the leader (+20% over its 21 EMA, +10% over its 50); FN, VIAV, CIEN, MTSI, GLW, TSEM with
-    # the group; POET, SMTC, TTMI, AXTI, LITE, MXL, AAOI laggards. Neoclouds & AI Hosting: RIOT the leader; HUT, WULF, SHAZ,
-    # APLD, CRWV with the group; CORZ, MARA, CIFR, KEEL, GLXY, NBIS, BTDR, IREN, CLSK laggards.
-    order, lead, lag, order_all = {}, {}, {}, {}
-    def placed(ms, R):                            # (the stocks best first, {stock: its moves})
-        X = np.array([[R[s][cols[0]][h] for h in (3, 0, 1, 5, 4)] for s in ms], dtype=float).reshape(len(ms), 5)
-        sc = np.nanmean([_pct_rank_need(X[:, h], 3) for h in range(5)], axis=0)
-        ok = sorted((j for j in range(len(ms)) if not np.isnan(sc[j])), key=lambda j: -sc[j])
-        return [ms[j] for j in ok]
+    # to detect top dog for the theme", "AAOI really laggard", "i need you identify leaders and group movers, and laggards";
+    # the fit score only says the stocks move on the same days, AAOI 0.82 next to COHR 0.91). The measure, in the user's
+    # words: "when you choose them 1m/1w advance is the right approach to identify leaders and the followers", "21 ema as an
+    # important factor, alongside the way chart movement is.. 50 ema is a helper.. obviously stock above all is the one
+    # leading"; Neoclouds: "you putting crwv apld into same category as hut wulf not right.. hut wulf, shaz already been at
+    # 21 ema yesterday, or very close to it" (Nov 30: HUT 0.0%, WULF +2.9%, SHAZ -2.1% vs their 21 EMA; CRWV -4.4%, APLD -8.5%).
+    # Then: "1 month advance, then 7 day advance, then their market cap to decide leaders then followers and mid level and
+    # laggards"; "when you compare bw and powl, obviously powl needs to be leaders, bcs bw is very small dog.. 10 times bigger
+    # market cap.. bw would be high beta kind of name and leader followers" (BW $0.7B, +18% / +22%; POWL $6.7B, +17% / +13%).
+    # Five tags:
+    #   (a stock's advance = its 1-month return + its 1-week return: the month weighs most, it is the bigger number)
+    #   Leader      = up on the month and on the week, over its 21 EMA, its advance in the top half of the group, a market
+    #                 cap of $2B+ (GR_SMALL_B); the 50 EMA is not asked;
+    #   Top leader  = the first leader (by its advance) among the stocks the group is ranked on, when it is also over
+    #                 its 10, 21 and 50 EMA ("above all"); else the group has none;
+    #   Follower    = a leader's advance with a market cap under $2B: the small, high-beta name (SHAZ $1.0B, +15% / +34%);
+    #   Laggard     = closed under its 21 EMA, or 10%+ under its 50 EMA (GR_LAG), without a leader's advance;
+    #   Mid level   = the rest: over its 21 EMA, no leader's advance.
+    # The order: the leaders, the followers, the mid level, the laggards, each by advance
+    # (was the 1-, 3- and 6-month return, the 2-year leader test of Nov 2 2026: the 6 months kept an old leader on top, LITE
+    # -31% on the month).
+    # Dec 1 2026. Optics & CPO: COHR top leader; FN, VIAV, MTSI leaders; GLW, CIEN mid level; POET, TSEM, TTMI, SMTC, AXTI,
+    # AAOI, LITE, MXL laggards. Neoclouds & AI Hosting: RIOT top leader; HUT, WULF leaders; SHAZ follower; CIFR, MARA, CRWV,
+    # CORZ, APLD, KEEL, GLXY, BTDR, IREN, NBIS, CLSK laggards.
+    order, lead, leaders, followers, lag, order_all = {}, {}, {}, {}, {}, {}
+    capb = {r["symbol"]: r.get("mcap_b") for r in stocks_rows}
+    def tiers(ms, R):                 # the stocks best first, and {stock: 0 leader, 1 follower, 2 mid level, 3 laggard}
+        v = {s: R[s][cols[0]] for s in ms}        # (1M, 3M, 6M, 1W, vs the 50 EMA, vs the 21 EMA, vs the 10 EMA)
+        adv = {s: v[s][0] + v[s][3] for s in ms}  # the advance: the 1-month return + the 1-week return
+        key = lambda s: (-(adv[s] if not np.isnan(adv[s]) else -1e9),)
+        have = sorted((s for s in ms if not np.isnan(adv[s])), key=key)
+        half = set(have[:(len(have) + 1) // 2])
+        tier = {}
+        for s in ms:
+            if s in half and v[s][0] > 0 and v[s][3] > 0 and v[s][5] >= 0:
+                tier[s] = 1 if (capb.get(s) is not None and capb[s] < GR_SMALL_B) else 0
+            elif not (v[s][5] >= 0) or v[s][4] <= -GR_LAG:
+                tier[s] = 3
+            else:
+                tier[s] = 2
+        return sorted(ms, key=lambda s: (tier[s],) + key(s)), tier
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
         for g in names:
             ms = [s for s in mem[g] if s in ret and cols[0] in ret[s]]
             if len(ms) < 3:
                 continue
-            order[g] = placed(ms, ret)            # the place "#2 of 14": among the stocks the group is ranked on
             # the tags: every stock of the group, the ones under the liquidity floors too (the user, Dec 1 2026, asked for
-            # CIFR and KEEL in Neoclouds); the leader is one of the stocks the group is ranked on
-            al = placed([s for s in full[g] if s in ret_all and cols[0] in ret_all[s]], ret_all)
+            # CIFR and KEEL in Neoclouds); the top leader is one of the stocks the group is ranked on
+            al, tier = tiers([s for s in full[g] if s in ret_all and cols[0] in ret_all[s]], ret_all)
             order_all[g] = al
-            v = lambda s, h: ret_all[s][cols[0]][h]                      # 4 = vs the 50 EMA, 5 = the 21 EMA, 6 = the 10 EMA
-            lag[g] = [s for n, s in enumerate(al) if v(s, 5) < 0 or (v(s, 4) <= -GR_LAG and n >= len(al) / 2)]
-            top = next((s for s in al if s in ms), "")
-            lead[g] = top if top and top not in lag[g] and min(v(top, 4), v(top, 5), v(top, 6)) > 0 else ""
+            order[g] = [s for s in al if s in ms]  # the place "#2 of 14": among the stocks the group is ranked on
+            leaders[g] = [s for s in al if tier[s] == 0]
+            followers[g] = [s for s in al if tier[s] == 1]
+            lag[g] = [s for s in al if tier[s] == 3]
+            top = order[g][0] if order[g] else ""
+            x = ret_all[top][cols[0]] if top else None
+            lead[g] = top if top and tier[top] == 0 and min(x[4], x[5], x[6]) > 0 else ""
     # each stock's rank against the whole market (the user, Nov 3 2026; like IBD's RS rating): its own 1-, 3- and 6-month
     # return, each ranked as a percentile among all these stocks, averaged and ranked again; RS = 1-99 (99 = the best)
     ss = [s for s in ret if cols[0] in ret[s]]
@@ -727,7 +751,7 @@ def group_rank(A, cal, stocks_rows, back=5):
             pw = _pct_rank_need(np.nanmean([_pct_rank_need(X[:, h], 5) for h in range(2)], axis=0), 5)
             rsw = {s: int(min(99, max(1, math.floor(100 * pw[j])))) for j, s in enumerate(ss) if not np.isnan(pw[j])}
     out = {"asof": cal[-1], "back_sessions": back, "top_pct": round(100 * (1 - GR_TOP)), "strong_pct": round(100 * (1 - GR_STRONG)),
-           "leader_min_stocks": 5, "lag_pct": GR_LAG, "rows": [], "_rs": rs, "_rsw": rsw, "tier_min_tradable": GR_TIER_MIN, "same_share": GR_SAME,
+           "leader_min_stocks": 5, "lag_pct": GR_LAG, "small_cap_b": GR_SMALL_B, "rows": [], "_rs": rs, "_rsw": rsw, "tier_min_tradable": GR_TIER_MIN, "same_share": GR_SAME,
            "hot_heat": GR_HOT, "hot_breadth": GR_HOT_BREADTH}
     for kind, label in (("theme:", "themes"), ("ind:", "industries")):
         rows = [j for j, g in enumerate(names) if g.startswith(kind)]
@@ -752,7 +776,9 @@ def group_rank(A, cal, stocks_rows, back=5):
                                     hot=bool(heat.get(names[j], 0) >= GR_HOT and (br.get(names[j]) or 0) >= GR_HOT_BREADTH),
                                     median_1m=fnum(m[0], 1), median_3m=fnum(m[1], 1), median_6m=fnum(m[2], 1),
                                     order=" ".join(order.get(names[j], [])),
-                                    lead=lead.get(names[j], ""), lag=" ".join(lag.get(names[j], [])),
+                                    lead=lead.get(names[j], ""), leaders=" ".join(leaders.get(names[j], [])),
+                                    followers=" ".join(followers.get(names[j], [])),
+                                    lag=" ".join(lag.get(names[j], [])),
                                     order_all=" ".join(order_all.get(names[j], []))))
     # wide lists (the user, Nov 12 2026: aerospace & defense stocks "popping up, not even in your theme / industry list": 40 of
     # the 60 have no theme and 45 no tight group, and they do not move together: KRMN 0.45, AVEX 0.41, BETA 0.32 vs the 0.6 a
