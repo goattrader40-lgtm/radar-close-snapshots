@@ -104,7 +104,7 @@ Alerts, each stock and kind once a day (alerts.json keeps what was sent, on the 
   on pace for HVE  from 9:35, any liquid stock up 4%+ and over its 5-minute opening range high whose volume pace projects a full day over the record volume of its whole
               history (setups/hve.json watch, the evening scan; HVIPO for a stock under a year: the record without its first
               day). A projection; the close confirms it on the Watchlist's HVE list. In the ⚡ box, in true state (the user,
-              Dec 1 2026)
+              Dec 1 2026). At 9:50 a stock alerted before that gets one more line: CONFIRMED (loud) or pace faded: OUT (quiet)
 Triggers (the buys, TRIGGERS) always get their own push, up to MAX_TRIGGERS a run, after today's 1-minute chart checks;
 heads-ups fill the rest of MAX_PER_RUN and the others are grouped into one push naming each. Every alert's full text
 is saved in alerts.json items (kind trigger / heads-up / summary, grouped) for the portal's log.
@@ -152,6 +152,8 @@ def is_trigger(key, title=""):
     kind = key.split(":", 1)[1] if ":" in key else ""
     if kind == "ema21":                                  # the 21 EMA undercut & reclaim (2 closes under: strong) is one
         return "UNDERCUT" in (title or "")
+    if kind == "hve950":                                 # the 9:50 check of an ON PACE alert: confirmed = loud, faded = quiet
+        return " CONFIRMED" in (title or "")
     return kind in TRIGGERS
 
 
@@ -177,7 +179,7 @@ KIND_WORDS = {"ebd": "earnings breakdown (short)", "ebdr": "earnings breakdown r
               "s3": "3-SETUPS trigger", "early": "early gap", "near": "gapping to the buy point", "ep": "episodic pivot",
               "mbo": "morning breakout", "mbo2": "breakout, not in trend",
               "parag": "parabolic gap up (short watch)", "paras": "parabolic short", "parar": "parabolic short re-entry",
-              "parac": "parabolic short: cover", "hve": "on pace for its highest volume ever"}
+              "parac": "parabolic short: cover", "hve": "on pace for its highest volume ever", "hve950": "highest volume ever: the 9:50 check"}
 
 
 def kind_words(key, title=""):
@@ -920,9 +922,15 @@ def find_start(live, doc, now, sent=()):
 # back under its opening range high; back in when it meets them again (no BACK ON alert). No stop in the text (the user: "no
 # need for todays low ... my bot does low of day"). Any liquid stock; the
 # 30%-over-the-52-week-low rule of every alert applies. Each stock once a day.
+# The 9:50 check (the user, Dec 1 2026: "you can have another confirmaiton lets say around 945-950 to verify that todays it hve
+# day", "agreed do it"; like the gap out of base's 9:50 volume check): every stock whose ON PACE alert came before 9:50 gets one
+# second line at the first check from 9:50 that has its quote (key SYM:hve950): its pace still projects a record = "HVE
+# CONFIRMED at 9:50" (a trigger: loud, read out, stays in ⚡); not = "HVE pace faded at 9:50 ... OUT" (quiet, in ↓ Dropped out).
+# Only the volume pace is read again (not the +4% or the opening range). An alert that first fires from 9:50 on gets none.
 HVE = {"date": None, "watch": {}, "orh": {}}
 HVE_FROM = (9, 35)
 HVE_CHG = 4.0
+HVE_CHECK = (9, 50)
 
 
 def vol_words(v):
@@ -936,10 +944,42 @@ def hve_orh(sym):
     return HVE["orh"][sym]
 
 
-def find_hve(live, now, sent=(), orh_of=None):
+def hve_check(live, now, sent, items):
+    """the 9:50 line of each stock alerted before 9:50 (see above)"""
+    out, cut = [], f"{HVE_CHECK[0]:02d}:{HVE_CHECK[1]:02d}"
+    if (now.hour, now.minute) < HVE_CHECK:
+        return out
+    for it in items or []:
+        key = it.get("key", "")
+        sym = key.split(":")[0]
+        if not key.endswith(":hve") or it.get("time", "99:99") >= cut or f"{sym}:hve950" in sent:
+            continue
+        q, w = live["rows"].get(sym), (HVE.get("watch") or {}).get(sym)
+        if not q or not w or len(q) < 5 or q[0] is None or q[4] is None:
+            continue                                    # no quote in this check (the 1-minute one): the next full check
+        rec, _, ipo, _, avg20, tvs = w[:6]
+        tag = "HVIPO" if "FOR HVIPO" in (it.get("title") or "") else "HVE"
+        r_ = ipo if tag == "HVIPO" and ipo else rec
+        if not r_:
+            continue
+        proj = q[4] * (avg20 or 0)
+        chg = f" · ${q[0]:.2f}" + (f" · {q[1]:+.1f}%" if q[1] is not None else "")
+        if proj > r_:
+            out.append((f"{sym}:hve950", f"{sym} {tag} CONFIRMED at {cut[1:]}" + (f" {q[1]:+.1f}%" if q[1] is not None else ""),
+                        f"still on pace: vol {q[4]:.1f}x for the time of day = about {vol_words(proj)} shares by the close vs the record {vol_words(r_)}"
+                        + chg + f" · first alert {it.get('time', '')}", "high", tvs))
+        else:
+            out.append((f"{sym}:hve950", f"{sym} {tag} pace faded at {cut[1:]}: OUT",
+                        f"vol {q[4]:.1f}x for the time of day = about {vol_words(proj)} shares by the close, under the record {vol_words(r_)}"
+                        + chg + f" · first alert {it.get('time', '')}", "default", tvs))
+    return out
+
+
+def find_hve(live, now, sent=(), orh_of=None, items=None):
     out = []
     if (now.hour, now.minute) < HVE_FROM or (HVE.get("date") or "") >= now.date().isoformat():     # (a list made after today's close: its records include today)
         return out
+    out += hve_check(live, now, sent, items)
     for sym, w in (HVE.get("watch") or {}).items():
         q = live["rows"].get(sym)
         if not q or len(q) < 5 or q[0] is None or q[1] is None or q[4] is None or q[1] < HVE_CHG:
@@ -1370,7 +1410,7 @@ def update_holding(state, found, live, doc, now):
     mins = lambda x: int(x[:2]) * 60 + int(x[3:5])
     for it in state.get("items", []):
         key = it.get("key", "")
-        if it.get("kind") != "trigger" or key in seen or key.startswith(("grp:", "thm:", "summary:")) or key.endswith((":mbo", ":mbo2", ":ebd")) \
+        if it.get("kind") != "trigger" or key in seen or key.startswith(("grp:", "thm:", "summary:")) or key.endswith((":mbo", ":mbo2", ":ebd", ":hve950")) \
                 or BACK_RE.match(key.split(":", 1)[-1]) or re.match(r"^ebdback\d{4}$", key.split(":", 1)[-1]):
             continue                                    # (the morning breakouts: morning_holding, on the user's settings; the
                                                         # earnings breakdowns: ebd_holding)
@@ -2652,7 +2692,7 @@ def main():
         except Exception as e:
             print(f"start-day alerts: {e}", file=sys.stderr)
         try:
-            found += find_hve(live, now, sent)
+            found += find_hve(live, now, sent, items=state.get("items"))
         except Exception as e:                          # never at the cost of the other alerts
             print(f"HVE alerts: {e!r}", file=sys.stderr)
         try:
@@ -2669,7 +2709,7 @@ def main():
     low52_of(launch_p)
     s3syms = {x["symbol"] for x in s3_rows(doc)}
     found = [a for a in found if not (a[0].endswith(":s3") or a[0].split(":")[0] in s3syms) or over_sma200(a[0].split(":")[0], live)
-             or a[0].split(":")[-1][:3] in ("epr", "epb") or a[0].split(":")[-1].startswith("para") or a[0].endswith(":hve")]     # an EP pullback / a parabolic short / a record-volume day keeps its own rules
+             or a[0].split(":")[-1][:3] in ("epr", "epb") or a[0].split(":")[-1].startswith("para") or a[0].endswith((":hve", ":hve950"))]     # an EP pullback / a parabolic short / a record-volume day keeps its own rules
     gbars = {}
     cat_before = {k.split(":")[0] for k in sent if k.endswith(":catalyst")}
     cat_now = {a[0].split(":")[0] for a in found if a[0].endswith(":catalyst") and a[0] not in sent}
