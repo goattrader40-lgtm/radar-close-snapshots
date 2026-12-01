@@ -176,6 +176,20 @@ def main():
     out["vol50"] = dict(live_20day=summ(A, live), with_50day=summ(A, v50), only_50day=summ(A, v50 - live), only_20day=summ(A, live - v50),
                         has_50=[f"{s} {d}" for s, d in ASK if s in A and d in A[s].st.pos and (s, A[s].st.pos[d]) in v50])
 
+    # the start days a 0.8x volume rule adds (the move as live), the last 6 sessions, one by one (the user, Dec 1 2026)
+    L["start_rv"] = 0.8
+    r08 = days(A) - live
+    L.update(base)
+    for a in A.values():
+        a._sr = {}
+    cal = sorted({d for a in A.values() for d in a.st.dates[-8:]})[-6:]
+    row = lambda s, i: dict(symbol=s, date=date(s, i), close=float(A[s].st.c[i]), chg_pct=round(float(A[s].chg[i]), 1), move_adrs=round(float(A[s].chg[i] / A[s].st.adr[i]), 2),
+                            rel_vol=round(float(A[s].rv_start[i]), 2), ema21=round(float(A[s].e21[i]), 2), over_50ema=bool(A[s].st.c[i] > A[s].e50[i]),
+                            under_200=bool(A[s].st.c[i] <= A[s].s200[i]), last=float(A[s].st.c[-1]), since_pct=round(100 * (float(A[s].st.c[-1]) / float(A[s].st.c[i]) - 1), 1),
+                            low_since=float(A[s].st.l[i:].min()), day_low=float(A[s].st.l[i]), dollar_vol_m=round(float(A[s].st.c[i] * A[s].st.v[i - 20:i].mean() / 1e6)))
+    out["recent08"] = dict(sessions=cal, added=sorted((row(s, i) for s, i in r08 if date(s, i) in cal), key=lambda r: (r["date"], -r["rel_vol"])),
+                           live_per_day={d: sum(1 for x in live if date(*x) == d) for d in cal})
+
     # early: all tests but volume / move, by floors
     out["early"] = {}
     for mv_name, mv in (("move 0.5 ADR+", (99, 0, 0.5)), ("move 3%+ and 0.5 ADR+", (99, 3, 0.5)), ("move 4%+ and 0.6 ADR+", (99, 4, 0.6)), ("move as live", None)):
