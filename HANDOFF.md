@@ -49,6 +49,49 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: why only BE as a heads up (Dec 1)" (Tue Dec 1 2026 ~1:25 PM ET -; session_01PkbDahhbBXmScmCcHeQjQA; in progress)
+
+- **LIVE (the user's "looks good ..go live", Tue Dec 1 2026 afternoon; branch test/early-under50 merged with main). NOT SEEN ON
+  A LIVE SESSION: first run Wed Dec 2, 9:20-9:29 (the NEWS GAP alert) and 9:31 (the EARLY under the 50 EMA).** The user: "why
+  it only shows $be as a heads up today.. there were so many names out there such as $hut, $cbrs" (Dec 1: the 9:31 EARLY
+  heads-up needs the price over the 50 EMA, the Nov 21 rule; only BE was; CBRS, HUT, VICR, AEHR first alerted 9:35-9:46 as a
+  📊 breakout / START DAY).
+  1. **NEWS GAP before the open** (new: radar/newsgap.py, called by radar/day.py newsgap_once after each pre-market scan from
+     9:20, so about 9:21 and 9:26; "these main heads up with news need alert even at 9:28 and read out"): a stock of launch.json
+     watch / ep_watch up 5%+ pre-market (premarket_live.json pm_chg) with company news of its own today in the code's news
+     (radar-data codegrade.json news + rows; alerts.own_news: not "No company news", "Sector move", "Earlier news"; "it will
+     pull the news from premarket correct?": yes), over or under its 50 EMA. Under $10 only with its news and a pre-market
+     volume of 10%+ of its average day (LOW_PRICE_VOL, my number; "$10 min, if news real we should see it as well.. and volume
+     high"; INFQ $8.15, 28%). A $10+ gap of 8%+ with no news of its own is alerted too, titled "GAP +9.2% pre-market, NO NEWS"
+     ("even with 8% has to have news, if no news, need to stated it"). Each line: the news, the code's grading ("code news A";
+     "code grade B (news A)" for the few graded in full; "can you add their code grading as well there.. its kind of summary of
+     premarket gappers.. one spot for all"), the pre-market volume vs its average day, the 50 EMA / 200 SMA / base high, and the
+     stocks of its theme (themes.json members, any price) gapping with it, "up 5%+" and "up 3-5%" (the user: sympathy names
+     tagged inside the leader's alert, "show which ones above 5 which ones above 3"). Several in one scan = ONE alert, key
+     summary:newsgapHHMM, "NEWS GAPS (8): VICR, CBRS, ...", a line a stock with its grading, news and theme tickers ("all at
+     once ... no need one by one"; "i want it to show news ... and theme up would have tickers name there"): one phone push, one
+     pop-up (it fades; a single stock's own alert stays), the START DAY chime, the voice "News gaps, 8 stocks. V I C R, ...";
+     each stock keeps its own line (key SYM:newsgap, grouped) in 👀 Heads-ups, type tab "News gap". The page picks them up
+     9:15-9:30 in its own block (runAlerts; the job-alert block starts at 9:30).
+  2. **The 9:31 EARLY for a gap under the 50 EMA** (radar/alerts.py find_early, under50): $10+, a gap of 5%+ with its own news
+     or 8%+ without (title ends ", NO NEWS"); "CBRS EARLY: big gap under its 50 EMA", "a start-day candidate"; quiet; the
+     confirmation at the real open, the news not repeated after a NEWS GAP alert. day.py passes --codenews (codenews_args).
+     The EP / power-day / catalyst / launch EARLY heads-ups, every 9:35 alert and gap out of base are unchanged (COHR: "it
+     would still be alerted 9:31 gap out of base correct?": yes).
+  Tested: Dec 1's real 9:25 pre-market scan, 9:21 news file and themes: 8 (VICR +18.3%, CBRS +16.6%, INFQ +11.8%, AEHR
+  +10.3%, HUT +8.9% code news A with GLXY, KEEL, BTDR, MARA, CIFR 5%+, BE +7.5% with PLUG, FCEL, ADEA +6.3%, FIVN +5.2%);
+  a made-up 8%+ no-news stock; the 9:31 line on Dec 1's 9:31 prices (CBRS, VICR, AEHR, ADEA, HUT); the merged page in
+  Chromium at 9:26 with those alerts, desktop and phone (one pop-up, the voice line, 8 lines in 👀 under News gap, 0 page
+  errors); `--regress` the same. No 2-year check (heads-ups), no Launches rebuild (no Launches change). Rules workbook: the
+  rows "NEWS GAP heads-up before the open" and "EARLY gap heads-up for a big gap under the 50 EMA".
+- **Not tested**: day.py's new pre-open step on GitHub (the files it needs: pm_themes.json, pm_stocks.json, codegrade.json),
+  the phone push (a multi-line body), the chime and voice on a real device.
+- **Told to the user, no answer**: ADEA (2% of its average day pre-market) and FIVN (0.3%, an insider purchase of Nov 30 after
+  the close) come in on news alone: a volume minimum for $10+ stocks too? The estimate for the no-news 9:31 line at 8%+: 109
+  in 60 sessions, none on 38 days (daily bars, Aug 28 - Nov 20).
+- **First checks (Wed Dec 2)**: alerts.json items with keys ending :newsgap (and summary:newsgap09xx) timed 09:2x; the day
+  job's log line "news gap: newsgap: N new"; at 9:31 an :early item titled "... EARLY: big gap under its 50 EMA".
+
 ## Status at the end of the session "Radar: EP list HVE sub-tab and alert (Dec 1)" (Tue Dec 1 2026 ~10:20 AM - ~2 PM ET; session_01PkbDamA6hmyGhP93HkCjcZ)
 
 - **LIVE (the user's "go live", Tue Dec 1 2026 ~12:30 PM ET; branch test/hve merged with main): the HVE list (Watchlist tab) and the
