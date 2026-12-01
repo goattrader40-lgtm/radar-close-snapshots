@@ -133,285 +133,6 @@ alone.
   ATRC AXTI AZTA CAI COHR DOCU GMAB LIFE NBIS NTSK RPD SMCI SPOT TTAN VEEV ZS). The 0.8x study on test/start-early belongs to
   the session "Radar: EP watchlist & alert box rules (Dec 1)": its question is answered by this go live.
 
-## Status at the end of the session "Radar: COHR gap out of base — no alert (Dec 1)" (Tue Dec 1 2026 ~10 AM - ~3:30 PM ET; session_01PkbDanPyQUWFp8Dzxw4eZW)
-
-- **LIVE (the user's "go live", Tue Dec 1 2026 midday; branch test/gob-lists merged with main). NOT SEEN ON A LIVE SESSION: the
-  list of base highs is first built by tonight's evening scan, first real check Wed Dec 2 at 9:31.** The user: "why cohr didnt
-  alert as gap out of base improtant one" (COHR Dec 1: opened 250.16 over its Nov 11 base top 245.73, the user's blue line; on
-  1-UPDAY, 2-POOL and START DAYS, 18% under its 200 SMA 296.22, so no 3-SETUPS row; find_gob read Launches and 3-SETUPS only).
-  1. **Gap out of base checks every list** ("make sure it checks all of my wl not only launches and seutps"): scanner/launch.py
-     gob_watch (the evening scan only, --watchlist; a Follow-button rebuild keeps it) reads every stock on 1-EP/GAP, 1-UPDAY,
-     2-POOL and START DAYS with the Launches engine, like a pick from the day it came on its list, for its base high only
-     (gap_base_level, with gap_base_ok: ADR 4%+, 600K+ shares, $30M+ a day, market cap $700M+) -> launch.json
-     `gob_watch` {date, rows}. No 200 SMA rule (the alert says "closed under its 200 SMA $..."). radar/alerts.py gob_rows /
-     find_gob / row_of / since and the page's own check read it. Nov 30's close (radar-tools setupsdry on the test branch):
-     185 rows, 83 stocks not already covered by a Launches / 3-SETUPS row (31 under their 200 SMA). Dec 1 would have added COHR
-     and POWL (Start days: opened 169.75 over 166.44).
-  2. **The open over the 50 EMA** ("gap out of base add 50 ema rule.it has to be above 50 ema"; "as long as today alert day
-     its above 50 ema thats all matters"): gob_of, for every stock (Launches and 3-SETUPS rows too), last night's 50 EMA. The
-     Launches row's "gap out of base" tag and the scan's gap_out_today do NOT use it (told to the user, no answer).
-  3. **The gap alert at any volume until 9:50** ("agree with a and b"; COHR 0.58x at 9:55): the :gapbase alert rings at 9:31
-     with the pace and "volume under 1x: the 1- / 5-minute entry alerts wait for 1x"; the 1- / 5-minute entries and the 9:50
-     check keep 1x (Nov 16); from 9:50 the gap line holds in 🎯 only at 1x+ (else ↓ Dropped out, as before).
-  4. **Type tabs in 🎯 Pattern breakouts** ("we have added types for heds up and dropped out, i wan tyou do same for patterns
-     box"): Breakout, Breakout confirmed, Gap out of base, Pop, 3-SETUPS, TREND, Other (docs/index.html PK, `radar-alerts-pattype`).
-  Tested: `--regress` every agreed example the same; find_gob on Dec 1's live file with the dry build (COHR, POWL, AZTA);
-  the merged page in Chromium on Dec 1's alerts, desktop and phone (tabs, a click, 0 page errors). Not seen: the page's own
-  desktop pop-up for a list stock's gap. No 2-year check (offered twice, the user went live). No Launches rebuild (picks.yml
-  does not build gob_watch). Rules workbook: the "Gap out of base" row, the "Alert boxes hold what holds" row.
-- **LIVE (the user's "go live", Tue Dec 1 2026 ~1 PM ET; branch test/gob-flat merged with main). NOT SEEN ON A LIVE SESSION:
-  first check Wed Dec 2 (the flat-base tag needs tonight's evening scan).**
-  1. **The exchange's opening print corrects a wrong gap** (AZTA Dec 1: the job's open 50.42 = Yahoo's, an early small trade;
-     Nasdaq's opening auction 50.00, 6,853 shares at 9:30:01, the user's chart; base high 50.06: "azta isnt gap ut of base",
-     then "but i still want to see alert at 931 am so i dont miss them"; radar-tools `opencheck SYM ...`, tools/opencheck.sh,
-     radar/probe_open.py -> probe_open.json: COHR's official open 250.00 vs the job's 250.16, POWL 169.75 both). Alpaca's free
-     plan is 15 minutes late, so the 9:31 alert still goes by Yahoo's open; from 9:47 radar/alerts.py gob_open_check reads the
-     opening print once a stock (official_open: the biggest trade of 9:30-9:31 with condition O or Q, 100+ shares; state
-     gob_open / gob_bad) and an open at or under the base high sends "AZTA NOT a gap out of base: opened $50.00" (key
-     `:gobopen`, filed in ↓ Dropped out, its 🎯 Pattern tab; the voice "Gap out of base cancelled, A Z T A, it opened under
-     its base high"); gob_of then returns nothing for it: the gap lines leave 🎯, the plain breakout alert is free again.
-     The user had dropped "the official open from Alpaca" on Nov 10: told twice, they agreed to this narrow use.
-  2. **Flat base in the gap alert** ("both cohr and powl is flat base", "cohrs 29th 11th and yesterdya was the touch same
-     range high zone", "cohr base is since ocotber 16th", "powl is aorudn 18-19 bars"): scanner/launch.py flat_touches: the
-     highs of the last 45 sessions within 1.5% of the base high, 3+ separate times, none trading through the zone, the way
-     down through it no touch -> follow()'s `gap_base_flat` {n, lo, hi, since} (Launches rows, 3-SETUPS live, gob_watch). COHR
-     4 (Oct 21 243.64, Oct 29 246.90, Nov 11 245.73, Nov 30 247.36; the user named the last 3, asked whether Oct 21 counts:
-     no answer), POWL 4 (Nov 3, 19, 23, 30), AZTA 3. The title "COHR GAP OUT OF BASE · FLAT BASE, 4 touches", the text
-     "flat base: 4 touches of $243.64-$247.36 since 2026-10-21", the voice "..., gap out of base, flat base, 4 touches, ...".
-     A tag only: no buy point, list or pattern name changes (the engine's own "Flat base" pattern, 25+ sessions and 15% deep
-     at most, is untouched). About 3% of the example stocks' days with a base top over the close carry it.
-  Tested: `--regress` the same; gob_open_check with Dec 1's real prints fed in (AZTA cancelled at 9:48, COHR / POWL kept, the
-  state read back on the next run); the merged page in Chromium with a COHR flat-base line and an AZTA correction line
-  added to Dec 1's alerts, desktop and phone, 0 page errors. Not tested: the Alpaca read from inside the live job; the voice
-  heard. No 2-year check (a tag and a correction). Rules workbook: the "Gap out of base" row.
-- **LIVE (the user's "go live...", Tue Dec 1 2026 ~2:30 PM ET; branch test/list-breakout merged with main). NOT SEEN ON A LIVE
-  SESSION: the base highs are built by tonight's evening scan, first check Wed Dec 2 from 9:35.** The user: "$hut i meant
-  breakout base breakout alert..why not?!!!!im talking about patterns engine breakout why not???" (HUT Dec 1: START DAY 9:36
-  at 63.26, on no list the night before, 23% under its 200 SMA; through its base high 64.58 later with no 🎯 alert: the
-  breakout alert reads Launches, laggards and 3-SETUPS rows only). "agree a +b"; "only new a+b stocks and lets see how does it".
-  1. **The 🎯 breakout alert for more stocks** (radar/alerts.py find_list_breakout, key `:breakout`, title "HUT breakout:
-     Base top"): **A** a stock on 1-EP/GAP, 1-UPDAY, 2-POOL or START DAYS without a Launches / 3-SETUPS row; **B** a stock
-     whose START DAY alert fired today (launch.json gob_watch rows marked `sw`: scanner/launch.py gob_watch now also reads
-     every start_watch_of candidate, 357 on Nov 30; the alerts read an sw row only once `SYM:start` is in sent:
-     doc["_started"]; such a stock can then get the gap out of base alerts too). The level = the same gob_watch base high.
-  2. **Its own three rules, for these stocks only** (Launches / 3-SETUPS breakouts unchanged): the price over the base high
-     AND over the 5-minute opening range high (opening_range_high, kept in state lb_orh), a volume pace of 1x+ (LB_RV; under
-     it no alert: "we need volume 1x+ so it gets to alerts we dont want everything get there"), read out loud all day ("i
-     need it loud read out even after 945 am..if volume low the. Quiet"; a first build was silent after 9:45 under 2x:
-     dropped). No 50 EMA and no 200 SMA rule ("no need 50 ema here!!!"): the text says "still under its 200 SMA / 50 EMA".
-     Not on a gap-out-of-base day.
-  3. **A bigger high right above is the level** (the user, ARXS: "been range bound and 3mon 1month hgih too clsoe,it
-     shouldnt haev triggered"): in gob_watch a 3-, 6- or 12-month high within half an ADR over the level lifts it (ARXS
-     54.99, its 20-day inner base, -> 56.00); 56 of 541 rows on Nov 30. gob_watch rows only: it moves their gap-out-of-base
-     level too (told to the user before the go); Launches rows untouched (the engine still rings an inner base there: ZS
-     Nov 30 "Inner base, 250.00").
-  Tested: `--regress` the same; radar-tools setupsdry on the test branch (Nov 30's close) + Dec 1's live file at 1:55 PM: HUT
-  (65.82, 1.3x) and BE (229.42 over 220.50, 2.5x) ring, ARXS not (56.00), RIOT / FIGR / EQPT / SOLS not (0.5-0.8x). The page
-  after the merge with main: 0 errors (the alert reuses the breakout line; not seen with a list breakout line in it). Not
-  tested: the minute each would have fired; opening_range_high inside the live job for these. No 2-year check (offered
-  three times, the user went live). Rules workbook: the "Base breakout of a list stock" row.
-  **If the same three rules applied to every 🎯 breakout** (shown to the user, no decision): of Dec 1's 30 Launches / 3-SETUPS
-  breakout alerts 20 were under 1x when they rang, 3 not yet over the 5-minute range high (GRND, TRVI, EL).
-- **LIVE (the user's "test it then go live", Tue Dec 1 2026 ~3 PM ET; branch test/gob3 merged with main). NOT SEEN ON A LIVE
-  SESSION: first check Wed Dec 2.** **Gap out of base: one entry alert, the 3-minute opening range high** (key `:gob3`, "COHR
-  gap out of base: 3-min high broke", from 9:33, 1x+, the stop the range's low), in place of the 1-minute and the 5-minute
-  ones (`:gob1` / `:gob5`, no longer sent; the page still knows them for old lines). The user: "lets just do only one 3 alerts
-  too much for this kind of move.. 931 good..and maybe we just do 2min/3min orh breakout... instead of 1min and 5min what you
-  recommend?so we have 2 alerts instead of 3" (AZTA Dec 1 rang 9:31, 9:31, 9:37); Claude recommended the 3-minute (the ⚡ EP
-  alerts and the 📊 box use it) and told the user their own entry is the 5-minute high. The 9:31 gap alert, the 9:47 official
-  open check, the 9:50 volume check and the 2x notice are unchanged. radar/alerts.py find_gob / still_holds / main, the page
-  (voice "gap out of base, 3-minute high", box, tab, end-of-day names), the legend, the rules workbook. Tested: `--regress`
-  the same; find_gob at 9:31-9:40 (gapbase from 9:31, gob3 from 9:33), gob_range on a made-up first 5 minutes, still_holds
-  before / after the break; the page with a COHR gob3 line, desktop and phone, 0 errors. No 2-year check (an alert's timing).
-- **Answered, no change**: the engine's "Flat base" pattern (25+ sessions, 15% deep at most) does not read COHR / POWL as
-  one, on a list or not; the user's flat base = the new touch tag. Offered: the engine's pattern following the user's
-  definition (a main pattern change, the 2-year check first). C (the base breakout for all 902 launch-watch stocks): 44 were
-  over their 1-month high on Dec 1; the count with the engine's base rule not run.
-- **Offered, no answer**: the 9:50 line read out as "Gap out of base, C O H R, out, volume 0.6 times" (today "Heads up, C O H
-  R"; an OUT line is filed in the silent ↓ box); Launch laggards and the 50 EMA undercut tab
-  are not checked for gap out of base.
-- **Summary of the day (all live on main, four go-lives; nothing left on a test branch)**: gap out of base = two alerts a
-  stock (the 9:31 gap, any volume; the 3-minute entry, 1x+), for Launches, 3-SETUPS and every stock on 1-EP/GAP, 1-UPDAY,
-  2-POOL and START DAYS, the open over the 50 EMA, a flat base named, the exchange's open checked about 9:47; the 🎯 base
-  breakout during the day for those list stocks and for a stock that rang START DAY that day (1x+, over the 5-minute range
-  high, loud all day, no 50 EMA rule); type tabs in 🎯. COHR and POWL Dec 1 = gap out of base (told to the user: not A + B,
-  which is quiet on a gap-out-of-base day); HUT = B.
-- **Scheduled by this session**: a one-time check today 5:20 PM ET into this session (trig_01RdsSG3nqntUdzcYDApNady): does
-  tonight's launch.json carry `gob_watch` dated Dec 1 with rows (list stocks, `sw` start-day candidates, `gap_base_flat`).
-  And, asked by the user after the wrap-up ("schedule claude tomorrow to check all things we have changed today at yesterday
-  in new sessiosn to audit it ... the ones from last week you can now audit"): a one-time AUDIT in a new session, Wed Dec 2
-  5:30 PM ET (trig_01KhMXvRSqgo2y57M23pLaPH, now "Radar: audit of the Dec 1 changes": the user, "change tomororw audit to
-  only check todays changes"): read only, every Dec 1
-  change against the Dec 2 session's data (PASS / FAIL / NO CASE TODAY / CANNOT CHECK), fixes nothing, writes one status
-  section here and a table for the user. It stores no connectors (told to the user): it may not be able to tag / title itself.
-- **AUDIT of the Nov 21 - Nov 30 changes against Tue Dec 1's alerts.json (452 items) and the Nov 30 scan's files, asked by the
-  user ("yes audit last week right now"); read only, nothing changed. The Dec 2 audit task now covers the Dec 1 changes only.**
-  PASS: the 🔥 theme wording (14 of 14 lines end "... over the 3-min opening range high; each passed all of its box's
-  settings", none with the old text); ⚡ / 🎯 BACK ON loud once, then quiet (13 BACK ONs, 8 of them quiet log lines, trig_back1
-  TRVI / CHYM / GRND 🎯, CBRS / NEO ⚡); 📈 / 📊 BACK ON once a stock a day inside the window (81 stocks, 1 each at most, 9:38 -
-  10:14, the boxes end 10:15); ↓ Dropped out: `why` on all 107 lost :mbo / :mbo2 entries ("back under its 3-min opening
-  range high $56.73"); the type tabs of ↓ and 👀 and the :touch / gob950 placement (the page on Dec 1's alerts, desktop and
-  phone, 0 errors; AZTA's "keep it" stayed in 👀); the 8:45 grade in the earnings short alert (RBRK 9:35 READY "... · 8:45
-  pre-market grade C"); PARABOLIC SHORTS (RETO GAP UP 9:31, SHORT 9:45 at the opening low 12.48 traded 9:44; AEHL COVER at
-  the close 15:45, +33.4%; setups/parabolic.json dated Nov 30 from the scan); EP pullbacks (DLTR / ENR READY 10 EMA, ENR BUY
-  12:15 at 27.74; ep_pullback.json dated Nov 30); the EP / power day alert on the new rules (BE and CBRS POWER DAY, NEO
-  EPISODIC PIVOT 10:37, each with "over its 21-day closing high"); START DAY alerts (31); the falling range alert (NEO 9:41,
-  VIRT 10:55, ALMR 13:30); the resistance levels in the morning boxes (158 of 186 📈 / 📊 alerts carry "also cleared" /
-  "next:"; resistance.json Nov 30 with its report: SMMT, NET ...); the DIP file (dip.json Nov 30, 2,891 rows); the Watchlist
-  fields (pre_close on 1-EP/GAP, first_day on 1-UPDAY); the short box title; "GROUP MOVE: <name>" titles (9).
-  SEEN LIVE EARLY (a Dec 1 change): AZTA "NOT a gap out of base: opened $50.00" at 12:46, state gob_open / gob_bad filled.
-  TO LOOK AT: the earnings breakdown READY line came 9:35, the handoff says 9:33-9:34 (RBRK; one case, the cause not looked
-  for). NO CASE: an earnings breakdown SHORT (RBRK never broke 98.00), a gap-out-of-base OUT line, a theme event (events.json
-  had none), the confluence voice line (candidates AZTA 9:37 and ELVN 9:45, 📈 + 🎯 on 1x+). CANNOT CHECK from a session: how
-  any voice line sounded, the mute speakers being clicked, the line prices of the three falling ranges against a chart,
-  anything that needs an earlier day's alerts (only the newest day's file can be read).
-- **How it went**: the user lost the thread several times ("very messy here", "confused really...", "i asked you questions
-  need asnwer"): my answers were too long, I asked abstract a/b/c/d/e questions, and the wrap-up reminder line after each
-  reply hid the real answer. What worked: one small table, one decision, their own words quoted back. Don't ask lettered
-  questions; say what I will do and let them correct it.
-- **Open, each needs the user's go**: Oct 21 (243.64) as a COHR touch or not; the Launches row's "gap out of base" tag and
-  the scan's gap_out_today without the 50 EMA rule; the "close highs are one level" rule for Launches inner bases (ZS Nov 30
-  rang "Inner base, 250.00"); the three list-breakout rules for every 🎯 breakout (the Dec 1 count is in the A + B bullet);
-  C, the base breakout for the whole launch watch list; Launch laggards / the 50 EMA undercut tab / the off-list waiting
-  names not checked for gap out of base; the engine's Flat base pattern by the user's definition; BE's Nov 30 START DAY
-  alert time (not readable from a session: the data branch is fetched 1 commit deep); the 2-year check on the list stocks'
-  gap out of base and base breakouts (offered three times, never run).
-- **First checks (Wed Dec 2)**: launch.json `gob_watch` dated Dec 1 after tonight's scan; a `:gapbase` alert of a list stock
-  at 9:31 in 🎯 under its "Gap out of base" tab, read out; a low-volume one moving to ↓ Dropped out at 9:50; `gap_base_flat` on
-  launch.json rows after tonight's scan; alerts.json state `gob_open` filled about 9:47 for each stock with a `:gapbase`.
-
-## Status at the end of the session "Radar: why only BE as a heads up (Dec 1)" (Tue Dec 1 2026 ~1:25 PM - ~5 PM ET; session_01PkbDahhbBXmScmCcHeQjQA)
-
-- **LIVE (the user's "looks good ..go live", Tue Dec 1 2026 afternoon; branch test/early-under50 merged with main). NOT SEEN ON
-  A LIVE SESSION: first run Wed Dec 2, 9:20-9:29 (the NEWS GAP alert) and 9:31 (the EARLY under the 50 EMA).** The user: "why
-  it only shows $be as a heads up today.. there were so many names out there such as $hut, $cbrs" (Dec 1: the 9:31 EARLY
-  heads-up needs the price over the 50 EMA, the Nov 21 rule; only BE was; CBRS, HUT, VICR, AEHR first alerted 9:35-9:46 as a
-  📊 breakout / START DAY).
-  1. **NEWS GAP before the open** (new: radar/newsgap.py, called by radar/day.py newsgap_once after each pre-market scan from
-     9:20, so about 9:21 and 9:26; "these main heads up with news need alert even at 9:28 and read out"): a stock of launch.json
-     watch / ep_watch up 5%+ pre-market (premarket_live.json pm_chg) with company news of its own today in the code's news
-     (radar-data codegrade.json news + rows; alerts.own_news: not "No company news", "Sector move", "Earlier news"; "it will
-     pull the news from premarket correct?": yes), over or under its 50 EMA. Under $10 only with its news and a pre-market
-     volume of 10%+ of its average day (LOW_PRICE_VOL, my number; "$10 min, if news real we should see it as well.. and volume
-     high"; INFQ $8.15, 28%). A $10+ gap of 8%+ with no news of its own is alerted too, titled "GAP +9.2% pre-market, NO NEWS"
-     ("even with 8% has to have news, if no news, need to stated it"). Each line: the news, the code's grading ("code news A";
-     "code grade B (news A)" for the few graded in full; "can you add their code grading as well there.. its kind of summary of
-     premarket gappers.. one spot for all"), the pre-market volume vs its average day, the 50 EMA / 200 SMA / base high, and the
-     stocks of its theme (themes.json members, any price) gapping with it, "up 5%+" and "up 3-5%" (the user: sympathy names
-     tagged inside the leader's alert, "show which ones above 5 which ones above 3"). Several in one scan = ONE alert, key
-     summary:newsgapHHMM, "NEWS GAPS (8): VICR, CBRS, ...", a line a stock with its grading, news and theme tickers ("all at
-     once ... no need one by one"; "i want it to show news ... and theme up would have tickers name there"): one phone push, one
-     pop-up (it fades; a single stock's own alert stays), the START DAY chime, the voice "News gaps, 8 stocks. V I C R, ...";
-     each stock keeps its own line (key SYM:newsgap, grouped) in 👀 Heads-ups, type tab "News gap". The page picks them up
-     9:15-9:30 in its own block (runAlerts; the job-alert block starts at 9:30).
-  2. **The 9:31 EARLY for a gap under the 50 EMA** (radar/alerts.py find_early, under50): $10+, a gap of 5%+ with its own news
-     or 8%+ without (title ends ", NO NEWS"); "CBRS EARLY: big gap under its 50 EMA", "a start-day candidate"; quiet; the
-     confirmation at the real open, the news not repeated after a NEWS GAP alert. day.py passes --codenews (codenews_args).
-     The EP / power-day / catalyst / launch EARLY heads-ups, every 9:35 alert and gap out of base are unchanged (COHR: "it
-     would still be alerted 9:31 gap out of base correct?": yes).
-  Tested: Dec 1's real 9:25 pre-market scan, 9:21 news file and themes: 8 (VICR +18.3%, CBRS +16.6%, INFQ +11.8%, AEHR
-  +10.3%, HUT +8.9% code news A with GLXY, KEEL, BTDR, MARA, CIFR 5%+, BE +7.5% with PLUG, FCEL, ADEA +6.3%, FIVN +5.2%);
-  a made-up 8%+ no-news stock; the 9:31 line on Dec 1's 9:31 prices (CBRS, VICR, AEHR, ADEA, HUT); the merged page in
-  Chromium at 9:26 with those alerts, desktop and phone (one pop-up, the voice line, 8 lines in 👀 under News gap, 0 page
-  errors); `--regress` the same. No 2-year check (heads-ups), no Launches rebuild (no Launches change). Rules workbook: the
-  rows "NEWS GAP heads-up before the open" and "EARLY gap heads-up for a big gap under the 50 EMA".
-- **LIVE (the user's "go live", Tue Dec 1 2026 ~4:30 PM ET; branch test/newsgap-low merged with main): the LOW PRIORITY block
-  and the news shown without a click.** The user: "with no premarket volume and small gap as fivn and adea, you can list at
-  bottom of this whole message, meaning low priority!!!"; "you can look at history yourself to come up with idea"; "when i
-  click it would show all in one place right with their news? ... or i have to click one by one?".
-  1. **Low priority** (radar/newsgap.py LOW_GAP 8, LOW_VOL 3): its own news, a gap under 8% and a pre-market volume under 3% of
-     its average day (ADEA +6.3% on 2%, FIVN +5.2% on 0.3%): at the bottom of the combined alert under "LOW PRIORITY (a small
-     gap on almost no pre-market volume):", the title "NEWS GAPS (6): VICR, ... + 2 low priority", the voice "... And 2 low
-     priority"; its own 👀 line says "Low priority"; only low-priority ones in a scan = one quiet alert "LOW-PRIORITY NEWS GAPS
-     (2): ..." (default priority, no chime or voice). The history behind 3% (radar-tools `pmvolhist`, radar/probe_pmvolhist.py,
-     tools/pmvolhist.sh -> radar-data probe_pmvolhist.json; branch test/pmvol-hist only, never meant for main; the code-grade
-     log's gap-ups Nov 4 - Nov 30 2026, 15 days, 171, Alpaca's 4:00-9:25 volume vs the 20-day average): gap-ups of 5-8% with
-     their own news: under 3% (14) closed over the open 36%, average -2.3% from the open; 3%+ (8) 62%, +1.2%. All 5%+ with
-     news: 3-5% (11) 73%, +4.3%; 5-10% (11) 82%, +2.7%; 10%+ (21) 52%, -1.0%. Small samples: told to the user.
-  2. **All in one place** (docs/index.html lineEl): a NEWS GAP line in 👀 shows its news, the code's grading and its theme's
-     gappers under its title without a click; the lines are saved smallest first so the box reads biggest gap first, the
-     low-priority ones last. The combined phone alert's tap opens the portal (was a TradingView chart of SPY).
-  Tested: Dec 1's real 9:25 scan (6 + ADEA, FIVN low); the page in Chromium at 9:26, desktop and phone (one pop-up, the voice
-  line, 8 lines each with its news, the order VICR ... BE, ADEA, FIVN, 0 page errors); `--regress` the same. Rules workbook:
-  the "NEWS GAP heads-up before the open" row.
-- **Decided by the user (Dec 1)**: the code's news letter stays as it is ("low priority for now enough for grading/trading");
-  I had explained that BE's SpaceX order is "code news C" because a headline alone is C at most, and offered (A) ranking by
-  the kind of news or (B) changing the letters: don't raise again unless the user does. 10% of an average day stays the
-  under-$10 volume rule ("10% is good").
-- **Not tested**: day.py's new pre-open step on GitHub (the files it needs: pm_themes.json, pm_stocks.json, codegrade.json),
-  the phone push (a multi-line body), the chime and voice on a real device.
-- **For reference**: the estimate for the no-news 9:31 line at 8%+: 109
-  in 60 sessions, none on 38 days (daily bars, Aug 28 - Nov 20).
-- **First checks (Wed Dec 2)**: alerts.json items with keys ending :newsgap (and summary:newsgap09xx) timed 09:2x; the day
-  job's log line "news gap: newsgap: N new"; at 9:31 an :early item titled "... EARLY: big gap under its 50 EMA". Ask the user:
-  did the combined alert reach the phone with its lines, did its tap open the portal, did the 👀 box hold every stock with
-  its news at 9:28 (the user: "wouldnt it be inside heads up box at 928 when i want to look at it?": yes, the lines stay all
-  day; only the combined pop-up fades), and how the voice sounded.
-- **Test only: nothing waiting for a go.** test/early-under50 and test/newsgap-low are merged into main. test/pmvol-hist (the
-  study tool: radar/probe_pmvolhist.py, tools/pmvolhist.sh, the radar-tools line `case $CMD in newsgrade|pmvolhist)`) is never
-  meant for main: the tools job's step is at GitHub's size limit (main was within 4 characters of it; a new command has to
-  share an existing line or the workflow stops parsing).
-- **Open, the user's call**: the pop-up of the combined alert fades (make it stay?); the sympathy names come from themes.json
-  only, so a stock with no theme of its own shows none (CBRS) and a stock outside the theme is never tied (SHAZ with HUT); a
-  news gap counts as "alerting today" for a GROUP MOVE like any heads-up (not discussed); the 30%-over-the-52-week-low rule
-  is not applied to the NEWS GAP alert (not discussed).
-- **How it went**: I told the user the combined alert would show "all in one place" before checking that the 👀 lines were
-  collapsed on the page; they had to ask three times. Check on the page what a click really shows before saying yes.
-
-## Status of the session "Radar: EP watchlist & alert box rules (Dec 1)" (Tue Dec 1 2026 ~8 AM ET -; session_01PkbDaivJS1WpWZc7thMQmh; in progress)
-
-- **LIVE (the user's "1#go live", Tue Dec 1 2026 ~8:45 AM ET; branch test/start-early merged with main): a half day's volume
-  counts for a full day in the start day's 1x volume test.** The user: "fix it for half days so we dont miss stuff like
-  cohr!!!!" (COHR Nov 27 2026, +14.07% over its 21 EMA on 0.67x, the 1:00 PM close after Thanksgiving). scanner/launch.py
-  half_day() (the day after Thanksgiving, Dec 24 on a weekday, Jul 3 when Jul 4 is Tue-Fri), Arr.rv_start = rv x 6.5 / 3.5 on
-  those days, used by start_raw only: launches, power days and every other volume rule keep the plain number; the row's Rel
-  vol stays the plain one (COHR 0.7). 2 years: +7 start days, none lost (COHR, PLTR, QCOM, NXPI, HYMC Nov 27 2026; RIOT,
-  STNE Nov 28 2025, both failed). `--regress`: every agreed example the same. Launches rebuilt (picks.yml): START DAYS 66 ->
-  71, the 5 names of Nov 27 on it. No 2-year check (a threshold on 3 days a year; the study below is its test). Rules
-  workbook: the row "Start day: a half day's volume"; the note under the START DAYS table says it.
-- **Studies (test only, scanner/probe_start2.py, radar-tools `start2` -> radar-data probe_start2.json; Dec 2024 - Nov 2026,
-  2,900 stocks). Nothing built from them: the user to decide.**
-  - Why not a start day: **WULF Nov 30** only the volume, 0.94x of the 20 sessions before (50.2M vs 53.2M; vs the 50
-    sessions before 1.16x: the user's TradingView line is the 50-day average, screenshot "Simple Volume": Volume Average
-    Lookback 50, Relative Volume Lookback 20); its live START DAY alert rang 9:57 at $11.79 (pace 1.0x). **NET Nov 27**: the
-    move +4.76% = 0.69 ADR (0.8 needed = +5.49%) and the volume 0.35x (0.65x as a full day); a start day Nov 30 (331.75).
-  - Volume 0.8-1x start days: 496 in the period, ran 20%+ in 10 / 20 days 12% / 25% (live 13% / 25%), failed in 10 days 50%
-    (46%). The 50-day average in place of the 20-day one: 1,833 start days vs 1,978, +157 / -302; the ones only the 20-day
-    rule has ran 20%+ in 20 days 30%, the ones only the 50-day has 27%: no gain.
-  - EARLY START tag (the user: "3# good option", "ok"; not built, the floor not chosen): every start test passed but the
-    volume and / or the move. Move 4%+ and 0.6 ADR, any volume: ~575 rows a year, ran 20%+ in 20 days 28%, failed in 5 days
-    39% (live start days 25% / 34%), catches NET, COHR, WULF; 1 in 10 becomes a real start day within 5 sessions, a median
-    5.8% higher.
-  - RSI divergence (RSI 14, a lower low in price with a higher RSI low within 40 sessions): no edge on the live start days
-    (350 with: ran 20%+ in 10 / 20 days 14% / 25%, without 13% / 25%); RSI under 30 at the low is worse (19% in 20 days).
-- **Answered, no change**: the 1-EP/GAP list vs the ⚡ EP alert side by side; ZS Nov 23 - 30 (no ⚡: it opened 238.01 under
-  its 21-day closing high 260.45 and peaked 247.90; CrowdStrike's all-stock deal); where the Nov 30 start-day studies were
-  (the OKTA session: volume; the short box session: the 30% rule).
-- **Seen, not fixed**: the 1-EP/GAP row of the rules workbook does not name the 50 EMA and 30%-over-the-low rules the code
-  applies (offered). My note text with an apostrophe broke the page's script on the test branch: caught before the go live.
-
-## Status of the session "Radar: SNDK 1W/3M display + TradingView export in Groups (Dec 1)" (Tue Dec 1 2026 ~8 AM ET -; session_01PkbDakCN74XTGXSU338Tw2; in progress)
-
-- **LIVE (the user's "2#go live", Tue Dec 1 2026): Download for TradingView in Groups & Themes.** The user: "i want
-  tradingview download option in 'groups&themes' when i click to themes or industry names", "its exactly like other optiosn".
-  docs/index.html only: button `drill-dl` on the right of the picked theme / industry list's header (under the filter on a
-  phone); saves the rows on screen (the filter box, the column filters, the sort) as one `###<theme or industry name>`
-  section of EXCHANGE:SYMBOL lines, file "<name> <date>.txt" (S.drShown, set by drawDrill). Tested in Chromium on
-  Neoclouds & AI Hosting (15 rows, table order), with a filter, and an empty filter ("No rows to save."), desktop and phone,
-  0 page errors. No rule: no workbook change, no `--regress`, no 2-year check, no Launches rebuild.
-- **LIVE (the user's "ok go live", Tue Dec 1 2026): 1D's previous close when Yahoo skipped days.** SNDK showed -4.84% 1D
-  for Nov 30, really +5.24% (89.83 vs Nov 27's 85.36): Yahoo's daily history for SNDK has no bars since Nov 20 (maybe a
-  split then: Yahoo's Nov 19 prices look like old prices / 4; not confirmed), so the close snapshot's prev_close was Nov
-  19's 94.395, and the evening re-runs drop SNDK's row. radar/pipeline.py: snapc = every after-close snapshot's close per
-  day (an evening re-run that lost a row doesn't hide the 4:10 PM one); when the newest snapshot's prev_close differs from
-  our own snapshot's close of the session before by more than 0.5% and less than 40% (40%+ = a split: Yahoo's adjusted
-  prev stays), ours wins. A first version used our own Nasdaq last sale instead: it moved ~1,600 stocks a little
-  (Nasdaq's last sale is not the official close, TSM Nov 27 353.34): dropped. groupsdry test vs main (Nov 30 data): only
-  SNDK changed (1D -4.84 -> 5.24, 1W 0.54 -> 11.18, 1M -52.18 -> -47.12, 3M -59.40 -> -55.10, 50 EMA 156.16 -> 141.55;
-  its whole adjusted history is chained from each day's %). The user asked whether Alpaca feeds these columns: no (Nasdaq
-  files + the Yahoo close snapshot). No rule: no workbook change, no `--regress`, no 2-year check, no Launches rebuild.
-  **Check after tonight's build**: SNDK's 1D / 1W in Groups & Themes.
-
 ## The user's ground rules
 
 1. **No change without an explicit go.** Explain the reasoning first and get it agreed ("dont do anything without
@@ -637,6 +358,28 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- Moved to the archive on Dec 1 (night; check there before raising one):
+  - First checks of Wed Dec 2, gap out of base and list breakouts: launch.json `gob_watch` dated Dec 1 with rows (`sw`,
+    `gap_base_flat`), a list stock's `:gapbase` at 9:31 in 🎯, a low-volume one in ↓ Dropped out at 9:50, state `gob_open` about
+    9:47, `:gob3` from 9:33, a list `:breakout` from 9:35; the read-only audit of the Dec 1 changes runs Wed Dec 2 5:30 PM ET
+    in its own session (trig_01KhMXvRSqgo2y57M23pLaPH) ["Radar: COHR gap out of base — no alert (Dec 1)"].
+  - Open there, each needs the user's go: Oct 21 (243.64) as a COHR touch; the Launches row's gap-out-of-base tag without the
+    50 EMA rule; close highs as one level for Launches inner bases (ZS Nov 30); the three list-breakout rules for every 🎯
+    breakout; the base breakout for the whole launch watch list; laggards / the 50 EMA undercut tab not checked for gap out
+    of base; the engine's Flat base by the user's definition; the 2-year check on the list stocks' gap out of base (offered
+    three times); the 9:50 OUT line read out (offered); the earnings breakdown READY line at 9:35 vs 9:33 (to look at) [same].
+  - First checks of Wed Dec 2, NEWS GAP: alerts.json `:newsgap` / `summary:newsgap09xx` items timed 09:2x, the log line "news
+    gap: newsgap: N new", an `:early` "big gap under its 50 EMA" at 9:31; ask the user about the phone push, its tap, the 👀
+    box at 9:28 and the voice ["Radar: why only BE as a heads up (Dec 1)"].
+  - Decided there, don't raise again: the code's news letter stays; 10% of an average day for a leader under $10. Open: the
+    combined pop-up fades; a news gap counting for a GROUP MOVE; the 30%-over-the-low rule on the NEWS GAP alert; a leader
+    without a theme shows no sympathy names (CBRS). test/pmvol-hist is never for main; the radar-tools step is at GitHub's
+    size limit (a new command has to share a line) [same].
+  - The EARLY START tag (the user: "3# good option", "ok"; not built, the floor not chosen) and the start-day studies behind
+    it; the 1-EP/GAP workbook row does not name the 50 EMA and 30%-over-the-low rules (offered) ["Radar: EP watchlist & alert
+    box rules (Dec 1)"].
+  - To check: SNDK's 1D / 1W in Groups & Themes after the Dec 1 evening build ["Radar: SNDK 1W/3M display + TradingView
+    export in Groups (Dec 1)"].
 - Moved to the archive on Dec 1 (evening; check there before raising one):
   - HVE (the record-volume list on the Watchlist tab, the ⚡ ON PACE FOR HVE alert on the 5-minute opening range breakout and
     its 9:50 check): never seen on a live session; first checks Wed Dec 2 (a `:hve950` item for each `:hve` item timed before
