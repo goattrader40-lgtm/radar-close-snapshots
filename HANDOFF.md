@@ -246,6 +246,20 @@ alone.
   own study above, asked first). setups/hve.json on main now = the dry run of the Nov 30 close on this code (27 names: 8 HVE, 2
   HVIPO, 17 HV1; SHAZ, LIND, SMMT of Nov 30), so the list shows before tonight's scan. Rules workbook: the rows "HVE: record
   volume days" and "ON PACE FOR HVE". New radar-tools commands (radar/study.sh): `hve`, `hvol`, `hvedry` (-> hve_dry.json).
+- **LIVE (the user's "go live", Tue Dec 1 2026 ~1:15 PM ET; branch test/hve-orh merged with main): the HVE alert fires on the
+  5-minute opening range breakout, and the ⚡ box has type tabs.** The user: "hve alerts would in in episodic box and sub type and
+  alert once a day with read out?"; "945 change to 5min breakout time, whenever its breaking out ouf 5min orh thats when we check
+  volume"; "1# do it"; "no need for todays low ... my bot does low of day"; on my warning that the pace is rough 9:35-9:45:
+  "thats why i places breakout of openign range high 5min".
+  1. radar/alerts.py find_hve: from 9:35 (was 9:45): up 4%+, the price over its 5-minute opening range high (opening_range_high,
+     read once a run), and then the pace projecting a record. Out of the box also when back under that high. The text says the
+     opening range high, no stop. This replaces point 4's "from 9:45" above.
+  2. docs/index.html: type tabs in ⚡ (All / Power day / EP / EP pullback / HVE, key radar-alerts-eptype), like 👀, ↓ and 🎯.
+     Not built (offered, not chosen): an HVE tab of its own in ↓ Dropped out (a failed one counts under "⚡ EP").
+  Tested: find_hve with stand-in quotes (fires 9:36 over the high, nothing 9:34, nothing back under it); the page in Chromium
+  on Dec 1's real alerts + a stand-in SHAZ:hve, desktop and phone (All 6, Power day 1, EP 1, EP pullback 3, HVE 1; the HVE tab
+  shows only SHAZ), 0 page errors; `--regress` the same. No 2-year check, no Launches rebuild (an alert's timing and a page
+  tab). Rules workbook: the "ON PACE FOR HVE" row.
 - **Not tested live**: the alert on real prices; the x saving to GitHub; the Saturday hvol step; a split rescale.
 - **First checks**: tonight's scan log line "hve: N on the list" and setups/hve.json dated Dec 1; Wed Dec 2 from 9:45 an
   alerts.json item with key ending :hve, in ⚡, read out; Sat Dec 5 hvol.json saved_at.
