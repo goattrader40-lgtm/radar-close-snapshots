@@ -1,6 +1,6 @@
 {
- "date": "2026-11-30",
- "made_at": "2026-11-30T16:34:43-05:00",
+ "date": "2026-12-01",
+ "made_at": "2026-12-01T16:36:22-05:00",
  "rules": {
   "up_days": 3,
   "gain3_pct": 50.0,
@@ -17,77 +17,77 @@
   "BNAI": {
    "tv": "NASDAQ:BNAI",
    "name": "Brand Engagement Network Inc. Common Stock",
-   "close": 10.73,
-   "gain3": 61.4,
-   "up_days": 3,
-   "dvol_m": 50.5,
+   "close": 16.49,
+   "gain3": 102.3,
+   "up_days": 4,
+   "dvol_m": 107.8,
    "lo20": 2.57,
-   "run20": 317.5,
-   "need_open": 11.06,
+   "run20": 541.6,
+   "need_open": 16.99,
    "gap_need": 3.0
-  },
-  "RETO": {
-   "tv": "NASDAQ:RETO",
-   "name": "ReTo Eco-Solutions, Inc. Class A Shares",
-   "close": 11.85,
-   "gain3": 212.7,
-   "up_days": 3,
-   "dvol_m": 364.2,
-   "lo20": 3.3,
-   "run20": 259.1,
-   "need_open": 12.21,
-   "gap_need": 3.0
-  },
-  "AEHL": {
-   "tv": "NASDAQ:AEHL",
-   "name": "Antelope Enterprise Holdings Limited Class A Ordinary Shares",
-   "close": 13,
-   "gain3": 88.4,
-   "up_days": 5,
-   "dvol_m": 115.6,
-   "lo20": 6.27,
-   "run20": 107.3,
-   "need_open": 14.43,
-   "gap_need": 10.9
   },
   "SMMT": {
    "tv": "NASDAQ:SMMT",
    "name": "Summit Therapeutics Inc. Common Stock",
-   "close": 20.41,
-   "gain3": 94.4,
-   "up_days": 5,
-   "dvol_m": 1284.9,
+   "close": 23.48,
+   "gain3": 121.7,
+   "up_days": 6,
+   "dvol_m": 592.8,
    "lo20": 9.95,
-   "run20": 105.1,
-   "need_open": 22.89,
-   "gap_need": 12.1
+   "run20": 136.0,
+   "need_open": 24.19,
+   "gap_need": 3.0
   },
-  "ARQQ": {
-   "tv": "NASDAQ:ARQQ",
-   "name": "Arqit Quantum Inc. Ordinary Shares",
-   "close": 16.34,
-   "gain3": 64.2,
-   "up_days": 3,
-   "dvol_m": 35.0,
-   "lo20": 9.95,
-   "run20": 64.2,
-   "need_open": 22.89,
-   "gap_need": 40.1
+  "LAES": {
+   "tv": "NASDAQ:LAES",
+   "name": "SEALSQ Corp Ordinary Shares",
+   "close": 2.22,
+   "gain3": 107.5,
+   "up_days": 4,
+   "dvol_m": 125.8,
+   "lo20": 0.962,
+   "run20": 130.8,
+   "need_open": 5.0,
+   "gap_need": 125.2
   },
-  "AGLT": {
-   "tv": "NASDAQ:AGLT",
-   "name": "Agility Robotics, Inc. Common Stock",
-   "close": 8.12,
-   "gain3": 50.6,
+  "ABTC": {
+   "tv": "NASDAQ:ABTC",
+   "name": "American Bitcoin Corp. Class A Common Stock",
+   "close": 5.83,
+   "gain3": 57.6,
+   "up_days": 4,
+   "dvol_m": 45.6,
+   "lo20": 3.5,
+   "run20": 66.6,
+   "need_open": 8.05,
+   "gap_need": 38.1
+  },
+  "SHAZ": {
+   "tv": "NASDAQ:SHAZ",
+   "name": "SharonAI Holdings, Inc. Class A Common Stock",
+   "close": 25.99,
+   "gain3": 55.5,
    "up_days": 3,
-   "dvol_m": 42.9,
-   "lo20": 5.39,
-   "run20": 50.6,
-   "need_open": 12.4,
-   "gap_need": 52.7
+   "dvol_m": 139.5,
+   "lo20": 16.71,
+   "run20": 55.5,
+   "need_open": 38.44,
+   "gap_need": 47.9
   }
  },
  "shorts": [
+  {
+   "symbol": "RETO",
+   "tv": "NASDAQ:RETO",
+   "date": "2026-12-01",
+   "time": "09:44",
+   "kind": "opening low",
+   "entry": 12.48,
+   "stop": 14.969,
+   "status": "open",
+   "close": 11.19,
+   "pct_now": 10.3
+  },
   {
    "symbol": "AEHL",
    "tv": "NASDAQ:AEHL",
@@ -96,10 +96,14 @@
    "kind": "opening low",
    "entry": 18.51,
    "stop": 25.42,
-   "status": "open",
+   "status": "covered",
    "close": 13,
-   "pct_now": 29.8
+   "pct_now": 29.8,
+   "exit": 11.12,
+   "exit_date": "2026-12-01",
+   "pct": 39.9,
+   "r": 1.07
   }
  ],
- "stocks": 5361
+ "stocks": 5350
 }
