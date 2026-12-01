@@ -217,6 +217,27 @@ NOT_SALE = re.compile(r"credit (?:agreement|facility)|term loan|revolving|\bloan
 NOT_FIRM = re.compile(r"up to|as much as|potential|could (?:reach|total|be worth)|maximum|option(?:s|al)?\b|ceiling|\bIDIQ\b", re.I)
 
 
+# named, not graded (the user, Dec 1 2026: "buybacks, settlements should be some kind of grading or investment, u can run to
+# see how it holds"; then "im accepting your recommendation"): the study (scanner/probe_newskinds.py, 9,329 gaps of 5%+, Jun
+# 2025 - Nov 2026) found no lasting edge and too few cases (buyback gap-ups: 34, 62% closed over the open vs 46% for all,
+# -0.7% after 20 sessions; a buyback of 5%+ of the market cap no better; settlements 5 cases, investments 17, mixed), so
+# each is its own label at news C, and the log collects the cases
+BUYBACK = re.compile(r"\b(?:buyback|(?:share|stock) repurchase|repurchase (?:program|authorization|plan)|to repurchase (?:up to )?\$)", re.I)
+SETTLED = re.compile(r"\bsettle(?:s|d|ment)?\b.{0,90}\b(?:litigation|lawsuits?|claims?|disputes?|investigations?|patent|class action|DOJ|SEC|FTC|charges)\b|"
+                     r"\b(?:litigation|lawsuits?|claims?|disputes?|investigations?|class action|charges|patent|DOJ|SEC|FTC)\b.{0,70}\bsettle(?:s|d|ment)?\b", re.I)
+INVESTED = re.compile(r"\b(?:strategic|equity|minority|growth)(?: equity| growth)? investment (?:from|by|led by)\b|\binvestment from\b|"
+                      r"\b(?:receives?|secures?|closes?) .{0,50}\binvestment\b", re.I)
+
+
+def named_news(own, mcap):
+    """a buyback, a settlement or money invested in the company in a release's first words -> (label, the amount note)"""
+    lab = "Buyback" if BUYBACK.search(own[:300]) else "Settlement" if SETTLED.search(own[:300]) else "Investment in the company" if INVESTED.search(own[:300]) else None
+    if not lab:
+        return None, ""
+    v = money_first(own[:300])
+    return lab, (f" (${v / 1e6:,.0f}M = {v / (mcap * 1e9) * 100:.0f}% of the market cap)" if v and mcap else "")
+
+
 def contract_read(own, mcap):
     """a release's own words (title first) -> (grade, the amount, its share of the market cap, a note): the first dollar
     figure, the title's; no A / B when the words around it are financing, a purchase or a settlement; B at most when the
@@ -226,7 +247,9 @@ def contract_read(own, mcap):
         return "C", 0.0, 0.0, ""
     v = money_first(own)
     share = v / (mcap * 1e9) if mcap else 0
-    near = own[max(0, m.start() - 160):m.end() + 120]
+    a = max(own.rfind("; ", 0, m.start()), own.rfind(". ", 0, m.start()))       # the clause that holds the amount ("Wins $200
+    b = min([x for x in (own.find("; ", m.end()), own.find(". ", m.end())) if x >= 0] or [len(own)])   # Million Contract; Board
+    near = own[max(a + 1, m.start() - 160):min(b, m.end() + 120)]                # Authorizes Share Repurchase": a contract)
     if NOT_SALE.search(near):
         return "C", v, share, "an amount, but not a customer contract (financing, a purchase or a settlement)"
     g = "A" if share >= 0.25 else "B" if share >= 0.05 else "C"
@@ -355,9 +378,15 @@ def classify(fs, texts, direction, mcap, e=None):
         g, v, share, note = contract_read(own, mcap)
         if url:
             out["sources"] = ([url] + [u for u in out["sources"] if u != url])[:3]
-        out.update(news=g if direction == "up" else "C", catalyst="Financing / other agreement" if note.startswith("an amount") else "Contract / agreement",
+        out.update(news=g if direction == "up" else "C", catalyst=(named_news(own, mcap)[0] or "Financing / other agreement") if note.startswith("an amount") else "Contract / agreement",
                    reason=f"{own[:160]} ... (${v / 1e6:,.0f}M = {share * 100:.0f}% of the market cap{'; ' + note if note else ''})",
                    inflection="New business" if g == "A" else "None", inflection_score=7 if g == "A" else 0)
+    elif any(named_news(tidy(x[1])[:300], mcap)[0] for x in read):      # a buyback, a settlement, money invested in the company
+        url, t = next(x for x in read if named_news(tidy(x[1])[:300], mcap)[0])
+        lab, amt = named_news(tidy(t)[:300], mcap)
+        if url:
+            out["sources"] = ([url] + [u for u in out["sources"] if u != url])[:3]
+        out.update(news="C", catalyst=lab, reason=f"{tidy(t)[:160]} ...{amt}")
     elif direction == "up" and (re.search(LEADER_IN, head, re.I) or
                                 any(f["form"] == "8-K" and "5.02" in items(f) and re.search(LEADER_IN, texts.get(f["acc"], ("", ""))[1][:3000], re.I) for f in fs)):
         # a CEO / president named, reinstated or returning (the user, Nov 23 2026: NVDA +31% pre-market on "NVIDIA Board
@@ -372,6 +401,8 @@ def classify(fs, texts, direction, mcap, e=None):
         kinds = ", ".join(sorted({f["form"] + (" " + items(f) if items(f) else "") for f in fs}))[:120]
         out.update(news="C", catalyst="Filing, not classified", reason=f"Filed since the close: {kinds}. " + lead[:140])
     if direction == "down" and flags and out["news"] == "C":
+        if out["catalyst"] == "No company news":        # a release only (no filing): say what it is
+            out["reason"] = f"{out['flags']}: {lead[:160]}"
         out.update(news="B", catalyst="Offering / dilution")
     return out
 
@@ -813,9 +844,12 @@ KINDS = [("Analyst upgrade", r"\bupgrad"), ("Analyst downgrade", r"\bdowngrad"),
          ("FDA / trial", r"\b(?:FDA|EMA|topline|top-line|data readout|clinical|trials?|(?:primary|secondary) endpoints?|"
                          r"phase [123i]+(?:/[123]+)?\b.{0,40}?\b(?:trials?|stud(?:y|ies)|data|results|readout))\b"),
          ("Buyback", r"\b(?:buyback|repurchase)\b"),
+         ("Settlement", r"\bsettle(?:s|d|ment)?\b.{0,90}\b(?:litigation|lawsuits?|claims?|disputes?|investigations?|patent|class action|DOJ|SEC|FTC|charges)\b|"
+                        r"\b(?:litigation|lawsuits?|claims?|disputes?|investigations?|class action|charges|patent|DOJ|SEC|FTC)\b.{0,70}\bsettle(?:s|d|ment)?\b"),
+         ("Investment", r"\b(?:strategic |equity |minority )+investment\b|\binvests? \$|\bto invest \$|\$[\d.,]+ ?(?:million|billion|[mb])\b (?:strategic |equity )*investment\b|\btakes? .{0,20}stake in\b"),
          ("Deal / contract", r"\b(?:agreement|deal|contract|orders?|award\w*|partnership|partners? with|collaborat\w*|selected|inks?|signs?|wins?|role in|supply)\b"),
          ("Earnings", r"\b(?:results|earnings|Q[1-4]|quarter|guidance|outlook)\b")]
-RANK = ["Takeover / sale talk", "FDA / trial", "Offering", "Deal / contract", "Buyback", "Earnings", "Analyst upgrade",
+RANK = ["Takeover / sale talk", "FDA / trial", "Offering", "Deal / contract", "Buyback", "Settlement", "Investment", "Earnings", "Analyst upgrade",
         "Analyst downgrade", "In the news", "Analyst note"]
 WHY = re.compile(r"what'?s (?:going on|happening)|why is|here'?s why|trading (?:higher|lower)|shares (?:rise|jump|surge|soar|climb|rebound|fall|drop|slide|sink|tumble)|"
                  r"stock is (?:surging|soaring|rising|gaining|falling|sliding)|(?:rebounds?|rall(?:y|ies)|jumps?|surges?|soars?) (?:\d|after|on)", re.I)
