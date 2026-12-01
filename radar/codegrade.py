@@ -217,6 +217,27 @@ NOT_SALE = re.compile(r"credit (?:agreement|facility)|term loan|revolving|\bloan
 NOT_FIRM = re.compile(r"up to|as much as|potential|could (?:reach|total|be worth)|maximum|option(?:s|al)?\b|ceiling|\bIDIQ\b", re.I)
 
 
+# named, not graded (the user, Dec 1 2026: "buybacks, settlements should be some kind of grading or investment, u can run to
+# see how it holds"; then "im accepting your recommendation"): the study (scanner/probe_newskinds.py, 9,329 gaps of 5%+, Jun
+# 2025 - Nov 2026) found no lasting edge and too few cases (buyback gap-ups: 34, 62% closed over the open vs 46% for all,
+# -0.7% after 20 sessions; a buyback of 5%+ of the market cap no better; settlements 5 cases, investments 17, mixed), so
+# each is its own label at news C, and the log collects the cases
+BUYBACK = re.compile(r"\b(?:buyback|(?:share|stock) repurchase|repurchase (?:program|authorization|plan)|to repurchase (?:up to )?\$)", re.I)
+SETTLED = re.compile(r"\bsettle(?:s|d|ment)?\b.{0,90}\b(?:litigation|lawsuits?|claims?|disputes?|investigations?|patent|class action|DOJ|SEC|FTC|charges)\b|"
+                     r"\b(?:litigation|lawsuits?|claims?|disputes?|investigations?|class action|charges|patent|DOJ|SEC|FTC)\b.{0,70}\bsettle(?:s|d|ment)?\b", re.I)
+INVESTED = re.compile(r"\b(?:strategic|equity|minority|growth)(?: equity| growth)? investment (?:from|by|led by)\b|\binvestment from\b|"
+                      r"\b(?:receives?|secures?|closes?) .{0,50}\binvestment\b", re.I)
+
+
+def named_news(own, mcap):
+    """a buyback, a settlement or money invested in the company in a release's first words -> (label, the amount note)"""
+    lab = "Buyback" if BUYBACK.search(own[:300]) else "Settlement" if SETTLED.search(own[:300]) else "Investment in the company" if INVESTED.search(own[:300]) else None
+    if not lab:
+        return None, ""
+    v = money_first(own[:300])
+    return lab, (f" (${v / 1e6:,.0f}M = {v / (mcap * 1e9) * 100:.0f}% of the market cap)" if v and mcap else "")
+
+
 def contract_read(own, mcap):
     """a release's own words (title first) -> (grade, the amount, its share of the market cap, a note): the first dollar
     figure, the title's; no A / B when the words around it are financing, a purchase or a settlement; B at most when the
@@ -226,7 +247,9 @@ def contract_read(own, mcap):
         return "C", 0.0, 0.0, ""
     v = money_first(own)
     share = v / (mcap * 1e9) if mcap else 0
-    near = own[max(0, m.start() - 160):m.end() + 120]
+    a = max(own.rfind("; ", 0, m.start()), own.rfind(". ", 0, m.start()))       # the clause that holds the amount ("Wins $200
+    b = min([x for x in (own.find("; ", m.end()), own.find(". ", m.end())) if x >= 0] or [len(own)])   # Million Contract; Board
+    near = own[max(a + 1, m.start() - 160):min(b, m.end() + 120)]                # Authorizes Share Repurchase": a contract)
     if NOT_SALE.search(near):
         return "C", v, share, "an amount, but not a customer contract (financing, a purchase or a settlement)"
     g = "A" if share >= 0.25 else "B" if share >= 0.05 else "C"
@@ -355,9 +378,15 @@ def classify(fs, texts, direction, mcap, e=None):
         g, v, share, note = contract_read(own, mcap)
         if url:
             out["sources"] = ([url] + [u for u in out["sources"] if u != url])[:3]
-        out.update(news=g if direction == "up" else "C", catalyst="Financing / other agreement" if note.startswith("an amount") else "Contract / agreement",
+        out.update(news=g if direction == "up" else "C", catalyst=(named_news(own, mcap)[0] or "Financing / other agreement") if note.startswith("an amount") else "Contract / agreement",
                    reason=f"{own[:160]} ... (${v / 1e6:,.0f}M = {share * 100:.0f}% of the market cap{'; ' + note if note else ''})",
                    inflection="New business" if g == "A" else "None", inflection_score=7 if g == "A" else 0)
+    elif any(named_news(tidy(x[1])[:300], mcap)[0] for x in read):      # a buyback, a settlement, money invested in the company
+        url, t = next(x for x in read if named_news(tidy(x[1])[:300], mcap)[0])
+        lab, amt = named_news(tidy(t)[:300], mcap)
+        if url:
+            out["sources"] = ([url] + [u for u in out["sources"] if u != url])[:3]
+        out.update(news="C", catalyst=lab, reason=f"{tidy(t)[:160]} ...{amt}")
     elif direction == "up" and (re.search(LEADER_IN, head, re.I) or
                                 any(f["form"] == "8-K" and "5.02" in items(f) and re.search(LEADER_IN, texts.get(f["acc"], ("", ""))[1][:3000], re.I) for f in fs)):
         # a CEO / president named, reinstated or returning (the user, Nov 23 2026: NVDA +31% pre-market on "NVIDIA Board
@@ -372,6 +401,8 @@ def classify(fs, texts, direction, mcap, e=None):
         kinds = ", ".join(sorted({f["form"] + (" " + items(f) if items(f) else "") for f in fs}))[:120]
         out.update(news="C", catalyst="Filing, not classified", reason=f"Filed since the close: {kinds}. " + lead[:140])
     if direction == "down" and flags and out["news"] == "C":
+        if out["catalyst"] == "No company news":        # a release only (no filing): say what it is
+            out["reason"] = f"{out['flags']}: {lead[:160]}"
         out.update(news="B", catalyst="Offering / dilution")
     return out
 
@@ -801,7 +832,8 @@ def weak_news(r):
 
 
 # ───────── headlines: Alpaca's news API (Benzinga: company press releases, Reuters / Dow Jones items, explainers) ─────────
-LIST_ART = re.compile(r"stocks? (?:moving|to watch|making)|stock market today|here are \d+|\b\d+ (?:\w+ )?stocks\b|movers|top (?:gainers|losers)|"
+LIST_ART = re.compile(r"stocks that\b|\band more stocks\b|,.{0,40},.{0,80}\band (?:more|others)\b|social buzz|stocks .{0,30}(?:advancing|declining|higher|lower) pre-?market|"
+                      r"\bin focus\b|stocks? (?:moving|to watch|making)|stock market today|here are \d+|\b\d+ (?:\w+ )?stocks\b|movers|top (?:gainers|losers)|"
                       r"futures|pre-?market session|earnings (?:scheduled|preview)|biggest moves|market (?:wrap|recap)", re.I)
 KINDS = [("Analyst upgrade", r"\bupgrad"), ("Analyst downgrade", r"\bdowngrad"),
          ("Analyst note", r"\banalysts?\b|price target|\bmaintains\b|\breiterates\b|\binitiates\b"),
@@ -813,9 +845,12 @@ KINDS = [("Analyst upgrade", r"\bupgrad"), ("Analyst downgrade", r"\bdowngrad"),
          ("FDA / trial", r"\b(?:FDA|EMA|topline|top-line|data readout|clinical|trials?|(?:primary|secondary) endpoints?|"
                          r"phase [123i]+(?:/[123]+)?\b.{0,40}?\b(?:trials?|stud(?:y|ies)|data|results|readout))\b"),
          ("Buyback", r"\b(?:buyback|repurchase)\b"),
-         ("Deal / contract", r"\b(?:agreement|deal|contract|orders?|award\w*|partnership|partners? with|collaborat\w*|selected|inks?|signs?|wins?|role in|supply)\b"),
+         ("Settlement", r"\bsettle(?:s|d|ment)?\b.{0,90}\b(?:litigation|lawsuits?|claims?|disputes?|investigations?|patent|class action|DOJ|SEC|FTC|charges)\b|"
+                        r"\b(?:litigation|lawsuits?|claims?|disputes?|investigations?|class action|charges|patent|DOJ|SEC|FTC)\b.{0,70}\bsettle(?:s|d|ment)?\b"),
+         ("Investment", r"\b(?:strategic |equity |minority )+investment\b|\binvests? \$|\bto invest \$|\$[\d.,]+ ?(?:million|billion|[mb])\b (?:strategic |equity )*investment\b|\btakes? .{0,20}stake in\b"),
+         ("Deal / contract", r"\b(?:agreement|deal|contract|orders?|award\w*|partnership|partners? with|collaborat\w*|selected|selects|chosen|chooses|taps?|deploys?|to deploy|inks?|signs?|wins?|role in|supply)\b"),
          ("Earnings", r"\b(?:results|earnings|Q[1-4]|quarter|guidance|outlook)\b")]
-RANK = ["Takeover / sale talk", "FDA / trial", "Offering", "Deal / contract", "Buyback", "Earnings", "Analyst upgrade",
+RANK = ["Takeover / sale talk", "FDA / trial", "Offering", "Deal / contract", "Buyback", "Settlement", "Investment", "Earnings", "Analyst upgrade",
         "Analyst downgrade", "In the news", "Analyst note"]
 WHY = re.compile(r"what'?s (?:going on|happening)|why is|here'?s why|trading (?:higher|lower)|shares (?:rise|jump|surge|soar|climb|rebound|fall|drop|slide|sink|tumble)|"
                  r"stock is (?:surging|soaring|rising|gaining|falling|sliding)|(?:rebounds?|rall(?:y|ies)|jumps?|surges?|soars?) (?:\d|after|on)", re.I)
@@ -840,20 +875,63 @@ GENERIC = {"american", "first", "general", "united", "national", "global", "inte
 # the same rules as Alpaca's (its own headline, no movers list, the kind of event, the earliest of that kind).
 YAHOO_SKIP = re.compile(r"simply wall|zacks|motley fool|insider monkey|trefis|gurufocus|stocktwits|tikr|24/7 wall|seeking alpha|"
                         r"investorplace|thestreet|tipranks|marketbeat|kiplinger|quartz", re.I)
+YAHOO_COUNT = 40            # items asked per stock (Yahoo gave 12 by default: a busy stock's morning release rolled off)
 YAHOO_BUDGET = 25           # seconds for all the stocks of a run; what isn't read by then has Alpaca's only
 YAHOO_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
 
 
 def yahoo_one(sym):
-    u = "https://query1.finance.yahoo.com/v1/finance/search?" + urllib.parse.urlencode({"q": sym.replace("/", "-").replace(".", "-"), "quotesCount": 0, "newsCount": 12})
+    u = "https://query1.finance.yahoo.com/v1/finance/search?" + urllib.parse.urlencode({"q": sym.replace("/", "-").replace(".", "-"), "quotesCount": 0, "newsCount": YAHOO_COUNT})
     with urllib.request.urlopen(urllib.request.Request(u, headers=YAHOO_UA), timeout=8) as r:
         return json.load(r).get("news") or []
+
+
+# ───────── the day's headlines, kept (the user, Dec 1 2026: "fix the issue in a way that it doenst miss its important news") ─────────
+# BE Dec 1 2026: at 9:21 its row read "Deal / contract (headline): Bloom Energy Rockets On Huge SpaceX AI Data Center Order";
+# at 10:13 the same code read "Sector move: Fuel Cells & On-site Power": Yahoo lists only a stock's newest items, the order's
+# headlines had rolled off behind the morning's write-ups. Every Yahoo item a run sees is now kept for the day in radar-data
+# news_seen.json ({day, seen: {SYM: [items]}}); each run reads it first, adds what Yahoo shows now and saves it again, so a
+# headline once seen stays that day's news for every later run and for the alerts' news line after the open.
+SEEN_KEEP = 60              # items a stock, the oldest first (the release, not the 60th write-up)
+
+
+def seen_load(day):
+    """{SYM: [items]} kept today: the file the job fetched (NEWS_SEEN), else radar-data's copy over the web; {} when none"""
+    try:
+        p = os.environ.get("NEWS_SEEN")
+        if p and os.path.exists(p) and os.path.getsize(p) > 2:
+            j = json.load(open(p))
+        else:
+            repo = os.environ.get("GITHUB_REPOSITORY") or "goattrader40-lgtm/radar-close-snapshots"
+            with urllib.request.urlopen(urllib.request.Request(f"https://raw.githubusercontent.com/{repo}/radar-data/news_seen.json", headers=YAHOO_UA), timeout=6) as r:
+                j = json.load(r)
+        return (j.get("seen") or {}) if j.get("day") == day else {}
+    except Exception as ex:
+        print("kept headlines: none read", repr(ex)[:80])
+        return {}
+
+
+def seen_merge(old, new):
+    """one stock's kept items + the ones seen now, each once (the same title from the same source), the oldest first"""
+    by = {}
+    for n in list(old or []) + list(new or []):
+        by.setdefault(((n.get("headline") or "").strip().lower(), (n.get("source") or "").lower()), n)
+    return sorted(by.values(), key=lambda n: n.get("created_at") or "")[:SEEN_KEEP]
+
+
+def seen_save(day, seen):
+    """written only where the job asks for it (NEWS_SEEN_OUT: the live news / grading runs), so a test run never changes it"""
+    p = os.environ.get("NEWS_SEEN_OUT")
+    if p:
+        json.dump({"day": day, "saved_at": datetime.datetime.now(NY).isoformat(timespec="seconds"), "seen": seen}, open(p, "w"), separators=(",", ":"))
 
 
 def yahoo_headlines(syms, t_from, t_to, budget=YAHOO_BUDGET):
     """{SYM: [articles in Alpaca's shape]} from Yahoo's search news, published in (t_from, t_to] and tagged with the stock;
     a stock Yahoo doesn't answer for (or past the budget) is just missing"""
     import concurrent.futures as cf
+    if os.environ.get("YAHOO_OFF"):                     # a test: Yahoo silent, the kept headlines alone
+        return {}
     out, bad, t0 = {}, 0, time.time()
     ex = cf.ThreadPoolExecutor(max_workers=8)
     futs = {ex.submit(yahoo_one, s): s for s in sorted(set(syms))}
@@ -888,11 +966,25 @@ def headlines(syms, t_from, t_to, yahoo_from=None):
     published after that time are added (the second source); without the Alpaca keys: Yahoo's only, or {}"""
     out = alpaca_headlines(syms, t_from, t_to)
     if yahoo_from and syms:
+        y0, day = max(t_from, yahoo_from), t_to.astimezone(NY).date().isoformat()
         try:
-            for s, v in yahoo_headlines(syms, max(t_from, yahoo_from), t_to).items():
-                out.setdefault(s, []).extend(v)
+            now = yahoo_headlines(syms, y0, t_to)
         except Exception as ex:
+            now = {}
             print("yahoo headlines:", repr(ex)[:160])
+        seen = seen_load(day)                           # what earlier runs saw today, Yahoo's list has moved on since
+        kept = 0
+        for s in set(syms):
+            both = seen_merge(seen.get(s), now.get(s))
+            if both:
+                seen[s] = both
+            ts = lambda n: datetime.datetime.fromisoformat((n.get("created_at") or "1970-01-01T00:00:00Z").replace("Z", "+00:00"))
+            use = [n for n in both if y0 < ts(n) <= t_to]
+            kept += len(use) - len([n for n in now.get(s) or []])
+            if use:
+                out.setdefault(s, []).extend(use)
+        print("kept headlines: day", day, "|", sum(len(v) for v in seen.values()), "items for", len(seen), "stocks |", max(kept, 0), "used that Yahoo no longer lists")
+        seen_save(day, seen)
     return out
 
 
