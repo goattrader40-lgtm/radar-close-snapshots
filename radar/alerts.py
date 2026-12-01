@@ -1033,7 +1033,41 @@ def gob_rows(doc):
         have = {r["symbol"] for r in rows if r.get("gap_base_level")}
         gw = doc.get("gob_watch") or {}
         doc["_gobrows"] = rows + [r for r in (gw.get("rows") or []) if gw.get("date") == doc.get("date") and r.get("symbol") not in have]
-    return doc["_gobrows"]
+    # a start-day candidate's row (sw) counts only once its START DAY alert fired today (main() sets doc["_started"])
+    st = doc.get("_started") or ()
+    return [r for r in doc["_gobrows"] if not r.get("sw") or r["symbol"] in st]
+
+
+def find_list_breakout(live, doc, now=None):
+    """the base breakout of a list stock that has no Launches / 3-SETUPS row (the user, Dec 1 2026: "agree a +b"; HUT that
+    day: "im talking about patterns engine breakout why not???"). A: every stock on 1-EP/GAP, 1-UPDAY, 2-POOL and Start
+    days; B: a stock whose START DAY alert fired today. From 9:35, a stock that closed at or under its base high (last
+    night's, the Launches engine's: launch.json gob_watch) trades over it: the same :breakout alert as a followed
+    launch's, at any volume ("light" under 1x), in 🎯. Not on a gap-out-of-base day (those alerts have it). No 200 SMA
+    and no 50 EMA rule: the text says when it is under one"""
+    out, rows = [], live.get("rows") or {}
+    now = now or datetime.datetime.now(NY)
+    if now.hour * 60 + now.minute < 575:
+        return out
+    for r in gob_rows(doc):
+        if not r.get("gw"):
+            continue
+        sym, gl = r["symbol"], r.get("gap_base_level")
+        q = rows.get(sym)
+        if not q or len(q) < 6 or q[4] is None or not q[0] or not gl or not r.get("gap_base_ok"):
+            continue
+        price, chg, rv = q[0], q[1], q[4]
+        if not ((r.get("price") or 0) <= gl < price) or gob_of(r, q):
+            continue
+        pat = r.get("gap_base_pattern") or "Base top"
+        s200, e50 = r.get("sma200"), r.get("ema50")
+        out.append((f"{sym}:breakout", f"{sym} breakout: {pat}" + (f" · FLAT BASE, {r['gap_base_flat']['n']} touches" if flat_text(r) else ""),
+                    f"${price:.2f} over the {'base top' if pat == 'Base top' else 'buy point'} ${gl:.2f}" + flat_text(r)
+                    + f" · {chg:+.1f}% · vol {rv:.1f}x for the time of day" + (" (light)" if rv < 1 else "")
+                    + (" · a start day today" if r.get("sw") else f" · on {', '.join(r.get('lists') or ['your lists'])}")
+                    + (f" · still under its 200 SMA ${s200:.2f}" if s200 and price <= s200 else "")
+                    + (f" · still under its 50 EMA ${e50:.2f}" if e50 and price <= e50 else ""), "default", r.get("tv") or sym))
+    return out
 
 
 def find_gob(live, doc, now=None):
@@ -2561,12 +2595,18 @@ def main():
         # the second box: the stocks not in trend (they fail a trend box the first box has ticked) that didn't fire there
         mb2_cands = [s_ for s_ in (find_morning(live, S_all, M2, now) if M2.get("on") else [])
                      if f"{s_}:mbo" not in sent and not morning_trend_ok(S_all[s_], live["rows"][s_][0], M)]
+    doc["_started"] = {k.split(":")[0] for k in state.get("sent") or [] if k.endswith(":start")}     # today's START DAY alerts (gob_rows)
     try:                                                # before find(): a gap the official open cancels frees the plain breakout
         gob_fix = gob_open_check(doc, live, state, now)
     except Exception as e:                              # never at the cost of the other alerts
         gob_fix = []
         print(f"gap out of base, the official open: {e!r}", file=sys.stderr)
     found = (find_early(live, doc, now) if early else find(live, doc, now)) + find_gob(live, doc, now) + gob_fix
+    if not early:
+        try:
+            found += find_list_breakout(live, doc, now)
+        except Exception as e:                          # never at the cost of the other alerts
+            print(f"list breakouts: {e!r}", file=sys.stderr)
     if early:                                           # + the followed names the watch list leaves out (Launches, the Watchlist's lists)
         try:
             lists_doc = json.load(open(sys.argv[sys.argv.index("--lists") + 1])) if "--lists" in sys.argv else None
