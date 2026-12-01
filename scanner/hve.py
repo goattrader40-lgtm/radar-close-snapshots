@@ -38,7 +38,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 YEAR = 250
-P = dict(look=60, min_bars=20, split=0.02, off_adr=3.2, off_adr_days=5)
+P = dict(look=20,       # sessions on the list at most (the user, Dec 1 2026: "20 trading days enouhg for this kind of list")
+          min_bars=20, split=0.02, off_adr=3.2, off_adr_days=5)
 
 
 def settings():
