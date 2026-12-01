@@ -2562,6 +2562,12 @@ def newest_start(a, i):
     None; an older start day does not come back when a newer one fails (the user, Nov 16 2026)"""
     lo = max(a.start, i - L["start_list_days"]) if L["start_list_days"] else a.start
     k = next((m for m in range(i, lo, -1) if a.start_day(m)), None)
+    if k is not None and a.st.dates[k] < L["start_from"]:
+        # the 0.8x volume rule (Dec 1 2026) can make an October day on 0.8-1x the stock's first start, before the table's own
+        # first date: the start day the table showed under the 1x rule then stays (PENN Nov 2 2026, XMTR Nov 3 2026)
+        c, full = a.st.c, lambda m: a.start_raw(m) and a.rv_start[m] >= 1
+        k = next((m for m in range(i, k, -1) if a.st.dates[m] >= L["start_from"] and full(m)
+                  and not any(full(q) and (c[q + 1:m] >= c[q - 1]).all() for q in range(max(a.start, 1, m - L["start_first"]), m))), None)
     if k is None or a.st.dates[k] < L["start_from"] or not (k == i or start_listed(a, k, i)):
         return None
     return k
