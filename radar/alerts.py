@@ -101,7 +101,7 @@ Alerts, each stock and kind once a day (alerts.json keeps what was sent, on the 
               something disappeared ... it means it failed its trigger state", "look how ep acts"): the line just leaves
               the box, as an EP that stops meeting its rules does. In the portal's 🔻 Shorts box, with the earnings breakdowns (the user, Nov 28 2026:
               "lets do shared box"), its own sound and voice
-  on pace for HVE  from 9:45, any liquid stock up 4%+ whose volume pace projects a full day over the record volume of its whole
+  on pace for HVE  from 9:35, any liquid stock up 4%+ and over its 5-minute opening range high whose volume pace projects a full day over the record volume of its whole
               history (setups/hve.json watch, the evening scan; HVIPO for a stock under a year: the record without its first
               day). A projection; the close confirms it on the Watchlist's HVE list. In the ⚡ box, in true state (the user,
               Dec 1 2026)
@@ -909,15 +909,18 @@ def find_start(live, doc, now, sent=()):
 
 
 # ON PACE FOR HVE (the user, Dec 1 2026: "alert inside ep box for hve stocks (high volume ever)", "agree with projections so i
-# can position right", "for alert we can add 4%+", "945 is good"): setups/hve.json `watch` (scanner/hve.py, the evening scan):
-# for every stock liquid at the last close its record volume. From 9:45, a stock up HVE_CHG %+ on the day whose volume pace
-# projects a full day over the record of its whole history: today's relative volume for the time of day x its 20-day average
-# volume. A stock listed under a year whose pace is over its record without its first day (the IPO day): HVIPO. No alert for
-# HV1 (the user: tag only). A projection, not a fact: the close confirms it on the HVE list. In the ⚡ box, in true state like
-# an EP: out when the pace no longer projects a record or the stock is under +4%, back in when it does again (no BACK ON
-# alert). Any liquid stock; the 30%-over-the-52-week-low rule of every alert applies. Each stock once a day.
-HVE = {"date": None, "watch": {}}
-HVE_FROM = (9, 45)
+# can position right", "for alert we can add 4%+"): setups/hve.json `watch` (scanner/hve.py, the evening scan): for every stock
+# liquid at the last close its record volume. A stock up HVE_CHG %+ on the day, OVER ITS 5-MINUTE OPENING RANGE HIGH (the user,
+# Dec 1 2026, after the go live: "945 change to 5min breakout time, whenever its breaking out ouf 5min orh thats when we check
+# volume"; was: from 9:45, no opening range), whose volume pace then projects a full day over the record of its whole history:
+# today's relative volume for the time of day x its 20-day average volume. From 9:35, when the 5-minute range is complete; the
+# pace is rough in the first minutes (told the user). A stock listed under a year whose pace is over its record without its
+# first day (the IPO day): HVIPO. No alert for HV1 (the user: tag only). A projection, not a fact: the close confirms it on the
+# HVE list. In the ⚡ box, in true state like an EP: out when the pace no longer projects a record, the stock is under +4% or
+# back under its opening range high; back in when it meets them again (no BACK ON alert). Any liquid stock; the
+# 30%-over-the-52-week-low rule of every alert applies. Each stock once a day.
+HVE = {"date": None, "watch": {}, "orh": {}}
+HVE_FROM = (9, 35)
 HVE_CHG = 4.0
 
 
@@ -925,7 +928,14 @@ def vol_words(v):
     return f"{v / 1e6:.2f}M" if v >= 1e6 else f"{v / 1e3:.0f}K"
 
 
-def find_hve(live, now):
+def hve_orh(sym):
+    """the 5-minute opening range high, read once a run (None = not read: no alert)"""
+    if sym not in HVE["orh"]:
+        HVE["orh"][sym] = opening_range_high(sym)
+    return HVE["orh"][sym]
+
+
+def find_hve(live, now, sent=(), orh_of=None, low_of=None):
     out = []
     if (now.hour, now.minute) < HVE_FROM or (HVE.get("date") or "") >= now.date().isoformat():     # (a list made after today's close: its records include today)
         return out
@@ -941,12 +951,17 @@ def find_hve(live, now):
             tag, name, r_, d_ = "HVIPO", "its highest volume since its first day", ipo, ipo_d
         else:
             continue
+        orh = (orh_of or hve_orh)(sym)
+        if not orh or not q[0] > orh:                   # the entry: over the 5-minute opening range high
+            continue
+        low = None if f"{sym}:hve" in sent else (low_of or chart_low_today)(sym)
         day = datetime.date.fromisoformat(d_).strftime("%b %-d %Y") if d_ else ""
         done = len(q) > 2 and q[2] and q[2] > r_
         out.append((f"{sym}:hve", f"{sym} ON PACE FOR {tag} {q[1]:+.1f}%",
                     f"{name}: vol {q[4]:.1f}x for the time of day = about {vol_words(proj)} shares by the close vs the record {vol_words(r_)}"
                     + (f" ({day})" if day else "") + (f" · already over it: {vol_words(q[2])} traded" if done else "")
-                    + f" · ${q[0]:.2f} · {q[1]:+.1f}% · a projection: the close confirms it on the HVE list", "high", tvs))
+                    + f" · ${q[0]:.2f} over the 5-min opening range high ${orh:.2f}" + (f" · stop: today's low ${low:.2f}" if low else "")
+                    + f" · {q[1]:+.1f}% · a projection: the close confirms it on the HVE list", "high", tvs))
     return out
 
 
@@ -2637,7 +2652,7 @@ def main():
         except Exception as e:
             print(f"start-day alerts: {e}", file=sys.stderr)
         try:
-            found += find_hve(live, now)
+            found += find_hve(live, now, sent)
         except Exception as e:                          # never at the cost of the other alerts
             print(f"HVE alerts: {e!r}", file=sys.stderr)
         try:
