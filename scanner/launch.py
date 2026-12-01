@@ -2597,6 +2597,65 @@ def removed_of(path):
         return {}
 
 
+def gob_watch(A, today, wl, removed_starts=None):
+    """gap out of base for EVERY list the user follows, not only Launches and 3-SETUPS (the user, Dec 1 2026, COHR: on
+    1-UPDAY, 2-POOL and START DAYS, closed Nov 30 under its Nov 11 base top 245.73 and opened Dec 1 at 250.16: no alert,
+    it had no row on Launches and none on 3-SETUPS, 18% under its 200 SMA; "make sure it checks all of my wl not only
+    launches and setups"). Every stock on 1-EP/GAP, 1-UPDAY, 2-POOL and START DAYS is read by the Launches engine like a
+    pick from the day it came on its list (as 3-SETUPS reads it), only for tonight's base high: the base top or a
+    pattern's pivot over the close (gap_base_level), with the gap rule's own minimums (gap_base_ok: ADR 4%+, 600K+ shares
+    and $30M+ a day, market cap $700M+). None of the 3-SETUPS rules: no 200 SMA, no 50 EMA, no section; the row says
+    where the close stands against both so the alert can. Rows: launch-like, for radar/alerts.py find_gob"""
+    seen = {}
+    for name, rows_ in (wl.get("lists") or {}).items():
+        if name == "3-SETUPS":
+            continue
+        for r in rows_ or []:
+            if isinstance(r, dict) and r.get("symbol"):
+                x = seen.setdefault(r["symbol"], dict(lists=[], added=None, tv=r.get("tv")))
+                x["lists"].append(name)
+                d_ = r.get("added") or r.get("section")
+                if d_ and re.match(r"\d{4}-\d\d-\d\d", str(d_)) and (x["added"] is None or str(d_)[:10] < x["added"]):
+                    x["added"] = str(d_)[:10]
+    for sym, a in A.items():
+        i = len(a.st.dates) - 1
+        if a.st.dates[i] != today:
+            continue
+        k = newest_start(a, i)
+        if k is None or (removed_starts or {}).get(sym) == a.st.dates[k]:
+            continue
+        x = seen.setdefault(sym, dict(lists=[], added=None, tv=None))
+        x["lists"].append("Start days")
+        if x["added"] is None or a.st.dates[k] < x["added"]:
+            x["added"] = a.st.dates[k]
+    out = []
+    for sym, x in sorted(seen.items()):
+        a = A.get(sym)
+        if a is None:
+            continue
+        st = a.st
+        last = len(st.dates) - 1
+        if st.dates[last] != today or last < 61:
+            continue
+        i0 = max((k for k in range(last + 1) if st.dates[k] <= (x["added"] or today)), default=last)
+        i0 = max(60, min(i0, last))
+        try:
+            f = follow(a, i0, last, pick=True)
+            g = gap_base_fields(a, last)
+        except Exception as e:                          # one stock's read never stops the list
+            print("gob watch:", sym, repr(e))
+            continue
+        gl, c = f.get("gap_base_level"), float(st.c[last])
+        if not (gl and g.get("gap_base_ok") and c <= gl):
+            continue
+        s200, e50 = st.sma200[last], a.e50[last]
+        out.append(dict(symbol=sym, tv=x["tv"] or run.tv_symbol(sym, st.exchange), gw=True, lists=x["lists"],
+                        gap_base_level=gl, gap_base_pattern=f.get("gap_base_pattern"), gap_base_ok=True, price=fnum(c),
+                        adr_pct=fnum(float(f.get("adr_pct") or st.adr[last]), 2), ema50=fnum(e50),
+                        sma200=None if np.isnan(s200) else fnum(s200)))
+    return out
+
+
 S3_FEEDERS = ("1-EP/GAP", "1-UPDAY", "2-POOL")
 S3_SECTIONS = ("Triggered today", "Ready", "Setting up")
 
@@ -3175,7 +3234,7 @@ def launch_day_rank(ghist, sym, k):
     return txt, tier, round(100 * float(p), 1)
 
 
-def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None, removed=None, s3=None, grank=None, gbest=None, ghist=None):
+def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None, removed=None, s3=None, grank=None, gbest=None, ghist=None, gobw=None):
     pos = {d: k for k, d in enumerate(cal)}
     today = cal[-1]
     T = len(cal) - 1
@@ -3480,6 +3539,9 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
                # 3-SETUPS for the live alerts (desktop: every trigger; phone: Ready only); kept from the evening scan when
                # a Follow-button rebuild doesn't pass the Watchlist
                setups3=s3 if s3 is not None else prev_s3,
+               # the base highs of every other list stock for the gap out of base alert (gob_watch; Dec 1 2026); kept from the
+               # evening scan, with its date, when a Follow-button rebuild doesn't pass the Watchlist
+               gob_watch=dict(date=today, rows=gobw) if gobw is not None else old_doc.get("gob_watch"),
                # each theme / industry ranked against the others of its kind after this close (★ Top 3%, Strong 3-10%)
                group_rank=grank if grank is not None else old_doc.get("group_rank"))
     with open(out_path, "w") as f:
@@ -3589,6 +3651,13 @@ def main():
         s3 = [dict(symbol=r["symbol"], tv=r.get("tv"), section=r["section"], setup=r["setup"], buy_point=r["buy_point"],
                    away_adr=r["away_adr"], adr_pct=r["adr_pct"], why=r["why"], source=r.get("source"), added=r.get("added"), live=r.get("live")) for r in rows]
         print("3-SETUPS:", {sec: sum(1 for r in rows if r["section"] == sec) for sec in S3_SECTIONS})
+    gobw = None
+    if a.watchlist:
+        try:
+            gobw = gob_watch(A, cal[-1], wl, removed_starts_of(a.picks) if a.picks else {})
+            print("gap out of base, the other lists:", len(gobw), "stocks with a base high over the close")
+        except Exception as e:                   # never at the cost of the launch list
+            print("gob watch failed:", repr(e))
     grank, gbest, ghist = None, None, None
     try:
         stocks_rows = json.load(open(a.stocks))
@@ -3605,7 +3674,7 @@ def main():
     except Exception as e:                       # the rank must never stop the launch list
         print("group rank failed:", e)
     daily(A, groups, GS, cal, S, a.out, news_of(a.gradelog) if a.gradelog else {}, earnings_of(a.live, cal) if a.live else {},
-          picks_of(a.picks) if a.picks else {}, removed_of(a.picks) if a.picks else {}, s3, grank, gbest, ghist)
+          picks_of(a.picks) if a.picks else {}, removed_of(a.picks) if a.picks else {}, s3, grank, gbest, ghist, gobw)
     if a.watchlist:                              # the evening scan: the levels for tomorrow's morning breakout alerts, and the report
         try:
             d_ = json.load(open(a.out))
