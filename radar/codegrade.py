@@ -832,7 +832,8 @@ def weak_news(r):
 
 
 # ───────── headlines: Alpaca's news API (Benzinga: company press releases, Reuters / Dow Jones items, explainers) ─────────
-LIST_ART = re.compile(r"stocks? (?:moving|to watch|making)|stock market today|here are \d+|\b\d+ (?:\w+ )?stocks\b|movers|top (?:gainers|losers)|"
+LIST_ART = re.compile(r"stocks that\b|\band more stocks\b|,.{0,40},.{0,80}\band (?:more|others)\b|social buzz|stocks .{0,30}(?:advancing|declining|higher|lower) pre-?market|"
+                      r"\bin focus\b|stocks? (?:moving|to watch|making)|stock market today|here are \d+|\b\d+ (?:\w+ )?stocks\b|movers|top (?:gainers|losers)|"
                       r"futures|pre-?market session|earnings (?:scheduled|preview)|biggest moves|market (?:wrap|recap)", re.I)
 KINDS = [("Analyst upgrade", r"\bupgrad"), ("Analyst downgrade", r"\bdowngrad"),
          ("Analyst note", r"\banalysts?\b|price target|\bmaintains\b|\breiterates\b|\binitiates\b"),
@@ -847,7 +848,7 @@ KINDS = [("Analyst upgrade", r"\bupgrad"), ("Analyst downgrade", r"\bdowngrad"),
          ("Settlement", r"\bsettle(?:s|d|ment)?\b.{0,90}\b(?:litigation|lawsuits?|claims?|disputes?|investigations?|patent|class action|DOJ|SEC|FTC|charges)\b|"
                         r"\b(?:litigation|lawsuits?|claims?|disputes?|investigations?|class action|charges|patent|DOJ|SEC|FTC)\b.{0,70}\bsettle(?:s|d|ment)?\b"),
          ("Investment", r"\b(?:strategic |equity |minority )+investment\b|\binvests? \$|\bto invest \$|\$[\d.,]+ ?(?:million|billion|[mb])\b (?:strategic |equity )*investment\b|\btakes? .{0,20}stake in\b"),
-         ("Deal / contract", r"\b(?:agreement|deal|contract|orders?|award\w*|partnership|partners? with|collaborat\w*|selected|inks?|signs?|wins?|role in|supply)\b"),
+         ("Deal / contract", r"\b(?:agreement|deal|contract|orders?|award\w*|partnership|partners? with|collaborat\w*|selected|selects|chosen|chooses|taps?|deploys?|to deploy|inks?|signs?|wins?|role in|supply)\b"),
          ("Earnings", r"\b(?:results|earnings|Q[1-4]|quarter|guidance|outlook)\b")]
 RANK = ["Takeover / sale talk", "FDA / trial", "Offering", "Deal / contract", "Buyback", "Settlement", "Investment", "Earnings", "Analyst upgrade",
         "Analyst downgrade", "In the news", "Analyst note"]
@@ -874,20 +875,63 @@ GENERIC = {"american", "first", "general", "united", "national", "global", "inte
 # the same rules as Alpaca's (its own headline, no movers list, the kind of event, the earliest of that kind).
 YAHOO_SKIP = re.compile(r"simply wall|zacks|motley fool|insider monkey|trefis|gurufocus|stocktwits|tikr|24/7 wall|seeking alpha|"
                         r"investorplace|thestreet|tipranks|marketbeat|kiplinger|quartz", re.I)
+YAHOO_COUNT = 40            # items asked per stock (Yahoo gave 12 by default: a busy stock's morning release rolled off)
 YAHOO_BUDGET = 25           # seconds for all the stocks of a run; what isn't read by then has Alpaca's only
 YAHOO_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
 
 
 def yahoo_one(sym):
-    u = "https://query1.finance.yahoo.com/v1/finance/search?" + urllib.parse.urlencode({"q": sym.replace("/", "-").replace(".", "-"), "quotesCount": 0, "newsCount": 12})
+    u = "https://query1.finance.yahoo.com/v1/finance/search?" + urllib.parse.urlencode({"q": sym.replace("/", "-").replace(".", "-"), "quotesCount": 0, "newsCount": YAHOO_COUNT})
     with urllib.request.urlopen(urllib.request.Request(u, headers=YAHOO_UA), timeout=8) as r:
         return json.load(r).get("news") or []
+
+
+# ───────── the day's headlines, kept (the user, Dec 1 2026: "fix the issue in a way that it doenst miss its important news") ─────────
+# BE Dec 1 2026: at 9:21 its row read "Deal / contract (headline): Bloom Energy Rockets On Huge SpaceX AI Data Center Order";
+# at 10:13 the same code read "Sector move: Fuel Cells & On-site Power": Yahoo lists only a stock's newest items, the order's
+# headlines had rolled off behind the morning's write-ups. Every Yahoo item a run sees is now kept for the day in radar-data
+# news_seen.json ({day, seen: {SYM: [items]}}); each run reads it first, adds what Yahoo shows now and saves it again, so a
+# headline once seen stays that day's news for every later run and for the alerts' news line after the open.
+SEEN_KEEP = 60              # items a stock, the oldest first (the release, not the 60th write-up)
+
+
+def seen_load(day):
+    """{SYM: [items]} kept today: the file the job fetched (NEWS_SEEN), else radar-data's copy over the web; {} when none"""
+    try:
+        p = os.environ.get("NEWS_SEEN")
+        if p and os.path.exists(p) and os.path.getsize(p) > 2:
+            j = json.load(open(p))
+        else:
+            repo = os.environ.get("GITHUB_REPOSITORY") or "goattrader40-lgtm/radar-close-snapshots"
+            with urllib.request.urlopen(urllib.request.Request(f"https://raw.githubusercontent.com/{repo}/radar-data/news_seen.json", headers=YAHOO_UA), timeout=6) as r:
+                j = json.load(r)
+        return (j.get("seen") or {}) if j.get("day") == day else {}
+    except Exception as ex:
+        print("kept headlines: none read", repr(ex)[:80])
+        return {}
+
+
+def seen_merge(old, new):
+    """one stock's kept items + the ones seen now, each once (the same title from the same source), the oldest first"""
+    by = {}
+    for n in list(old or []) + list(new or []):
+        by.setdefault(((n.get("headline") or "").strip().lower(), (n.get("source") or "").lower()), n)
+    return sorted(by.values(), key=lambda n: n.get("created_at") or "")[:SEEN_KEEP]
+
+
+def seen_save(day, seen):
+    """written only where the job asks for it (NEWS_SEEN_OUT: the live news / grading runs), so a test run never changes it"""
+    p = os.environ.get("NEWS_SEEN_OUT")
+    if p:
+        json.dump({"day": day, "saved_at": datetime.datetime.now(NY).isoformat(timespec="seconds"), "seen": seen}, open(p, "w"), separators=(",", ":"))
 
 
 def yahoo_headlines(syms, t_from, t_to, budget=YAHOO_BUDGET):
     """{SYM: [articles in Alpaca's shape]} from Yahoo's search news, published in (t_from, t_to] and tagged with the stock;
     a stock Yahoo doesn't answer for (or past the budget) is just missing"""
     import concurrent.futures as cf
+    if os.environ.get("YAHOO_OFF"):                     # a test: Yahoo silent, the kept headlines alone
+        return {}
     out, bad, t0 = {}, 0, time.time()
     ex = cf.ThreadPoolExecutor(max_workers=8)
     futs = {ex.submit(yahoo_one, s): s for s in sorted(set(syms))}
@@ -922,11 +966,25 @@ def headlines(syms, t_from, t_to, yahoo_from=None):
     published after that time are added (the second source); without the Alpaca keys: Yahoo's only, or {}"""
     out = alpaca_headlines(syms, t_from, t_to)
     if yahoo_from and syms:
+        y0, day = max(t_from, yahoo_from), t_to.astimezone(NY).date().isoformat()
         try:
-            for s, v in yahoo_headlines(syms, max(t_from, yahoo_from), t_to).items():
-                out.setdefault(s, []).extend(v)
+            now = yahoo_headlines(syms, y0, t_to)
         except Exception as ex:
+            now = {}
             print("yahoo headlines:", repr(ex)[:160])
+        seen = seen_load(day)                           # what earlier runs saw today, Yahoo's list has moved on since
+        kept = 0
+        for s in set(syms):
+            both = seen_merge(seen.get(s), now.get(s))
+            if both:
+                seen[s] = both
+            ts = lambda n: datetime.datetime.fromisoformat((n.get("created_at") or "1970-01-01T00:00:00Z").replace("Z", "+00:00"))
+            use = [n for n in both if y0 < ts(n) <= t_to]
+            kept += len(use) - len([n for n in now.get(s) or []])
+            if use:
+                out.setdefault(s, []).extend(use)
+        print("kept headlines: day", day, "|", sum(len(v) for v in seen.values()), "items for", len(seen), "stocks |", max(kept, 0), "used that Yahoo no longer lists")
+        seen_save(day, seen)
     return out
 
 
