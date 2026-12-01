@@ -697,6 +697,23 @@ def group_rank(A, cal, stocks_rows, back=5):
             else:
                 tier[s] = 2
         return sorted(ms, key=lambda s: (tier[s],) + key(s)), tier
+    def tagged(allm, ms):                         # one group, or one business line of a theme: its order and its tags
+        al, tier = tiers(allm, ret_all)
+        od = [s for s in al if s in ms]           # the place "#2 of 14": among the stocks the group is ranked on
+        top = od[0] if od else ""
+        x = ret_all[top][cols[0]] if top else None
+        return dict(order_all=al, order=od, leaders=[s for s in al if tier[s] == 0], followers=[s for s in al if tier[s] == 1],
+                    lag=[s for s in al if tier[s] == 3],
+                    lead=top if top and len(al) >= 3 and tier[top] == 0 and min(x[4], x[5], x[6]) > 0 else "")
+    # a theme's business lines (the user, Dec 1 2026, Data Center Power & Cooling: "those belongs to different industry sub
+    # group, i think they should be grouped (in terms of leaders separate): electric equipment, industrial machinery needs to
+    # be separated or sub category inside themes"): a theme with 2+ lines of 3+ stocks (a stock's line = its industry group
+    # on the portal, ind_key) is read line by line: the same tags, the top half and the top leader inside each line; the
+    # stocks of smaller lines together as "Other lines". Dec 1 2026: Specialty Industrial Machinery (GNRC, ITT, RRX ...) and
+    # Electrical Equipment & Parts (POWL, AEIS, HUBB ...) apart; in Neoclouds the Bitcoin miners (RIOT) apart from AI Cloud &
+    # Data-Center Hosting (HUT, WULF). The theme's own order, for the place "#2 of 14", stays the whole theme's
+    line_of = {r["symbol"]: ind_key(r, ug) for r in stocks_rows}
+    subs = {}
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
         for g in names:
@@ -705,15 +722,27 @@ def group_rank(A, cal, stocks_rows, back=5):
                 continue
             # the tags: every stock of the group, the ones under the liquidity floors too (the user, Dec 1 2026, asked for
             # CIFR and KEEL in Neoclouds); the top leader is one of the stocks the group is ranked on
-            al, tier = tiers([s for s in full[g] if s in ret_all and cols[0] in ret_all[s]], ret_all)
-            order_all[g] = al
-            order[g] = [s for s in al if s in ms]  # the place "#2 of 14": among the stocks the group is ranked on
-            leaders[g] = [s for s in al if tier[s] == 0]
-            followers[g] = [s for s in al if tier[s] == 1]
-            lag[g] = [s for s in al if tier[s] == 3]
-            top = order[g][0] if order[g] else ""
-            x = ret_all[top][cols[0]] if top else None
-            lead[g] = top if top and tier[top] == 0 and min(x[4], x[5], x[6]) > 0 else ""
+            allm = [s for s in full[g] if s in ret_all and cols[0] in ret_all[s]]
+            t_ = tagged(allm, ms)
+            order_all[g], order[g], leaders[g], followers[g], lag[g], lead[g] = (t_[k] for k in ("order_all", "order", "leaders", "followers", "lag", "lead"))
+            if not g.startswith("theme:"):
+                continue
+            by = collections.defaultdict(list)
+            for s in allm:
+                by[line_of.get(s) or "Other"].append(s)
+            big = [k for k, v_ in by.items() if len(v_) >= 3]
+            if len(big) < 2:
+                continue
+            rest = [s for k, v_ in by.items() if len(v_) < 3 for s in v_]
+            parts = [(k, by[k]) for k in big] + ([("Other lines", rest)] if rest else [])
+            out_ = []
+            for k, v_ in parts:
+                t2 = tagged(v_, ms)
+                first = t2["order_all"][0]
+                out_.append((k == "Other lines", -(ret_all[first][cols[0]][0] + ret_all[first][cols[0]][3]) if t2["leaders"] or t2["followers"] else 1e9, -len(v_),
+                             dict(name=k, stocks=" ".join(t2["order_all"]), lead=t2["lead"], leaders=" ".join(t2["leaders"]),
+                                  followers=" ".join(t2["followers"]), lag=" ".join(t2["lag"]))))
+            subs[g] = [d_ for *_, d_ in sorted(out_, key=lambda x: x[:3])]
     # each stock's rank against the whole market (the user, Nov 3 2026; like IBD's RS rating): its own 1-, 3- and 6-month
     # return, each ranked as a percentile among all these stocks, averaged and ranked again; RS = 1-99 (99 = the best)
     ss = [s for s in ret if cols[0] in ret[s]]
@@ -779,7 +808,7 @@ def group_rank(A, cal, stocks_rows, back=5):
                                     lead=lead.get(names[j], ""), leaders=" ".join(leaders.get(names[j], [])),
                                     followers=" ".join(followers.get(names[j], [])),
                                     lag=" ".join(lag.get(names[j], [])),
-                                    order_all=" ".join(order_all.get(names[j], []))))
+                                    order_all=" ".join(order_all.get(names[j], [])), subs=subs.get(names[j])))
     # wide lists (the user, Nov 12 2026: aerospace & defense stocks "popping up, not even in your theme / industry list": 40 of
     # the 60 have no theme and 45 no tight group, and they do not move together: KRMN 0.45, AVEX 0.41, BETA 0.32 vs the 0.6 a
     # pack needs): the whole broad industry as one loose list, by business. Placed among the industry groups by the same
