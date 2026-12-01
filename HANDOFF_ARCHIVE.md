@@ -6,6 +6,7 @@ and when something was decided. /wrapup adds newer sections at the top, under th
 
 ## Index (date · section)
 
+- Dec 1 2026 · Status at the end of the session "Radar: HUT contract news missing in pre-market table (Dec 1)" (Tue Dec 1 2026 ~8:15 AM - ~11:30 AM ET; session_01PkbDakeBNt5wzkBVxXsZho)
 - Dec 1 2026 · Status of the session "Radar: OKTA breakout range question (Nov 30)" (Mon Nov 30 2026 ~1 PM ET -; session_01PkbDai782dZ8JgqWUX2UsL; in progress)
 - Dec 1 2026 · Status at the end of the session "Radar: DIP list empty question (Nov 30)" (Mon Nov 30 2026 ~9:20 AM - ~1 PM ET; session_01PkbDaj8PTUdwjaRd6z742a)
 - Dec 1 2026 · Status of the session "Radar: short box question (Nov 29)" (Sun Nov 29 2026 ~9:55 AM ET -; session_01PkbDaj8d6spUrzcjcedkgZ; in progress)
@@ -90,6 +91,161 @@ and when something was decided. /wrapup adds newer sections at the top, under th
 - Nov 1 2026 · Status at the end of the session before (Nov 1 2026, evening)
 - Nov 1 2026 · Tests run on Nov 1 2026 (test/pb1h)
 - Nov 8 2026 · Lines replaced in HANDOFF.md on Nov 8 2026 (the Session routine now says /start and /wrapup)
+
+## Status at the end of the session "Radar: HUT contract news missing in pre-market table (Dec 1)" (Tue Dec 1 2026 ~8:15 AM - ~11:30 AM ET; session_01PkbDakeBNt5wzkBVxXsZho)
+
+- **LIVE (the user's "1#go live", Tue Dec 1 2026 ~8:50 AM ET; branch test/pmnews-deal merged with main): the pre-market News
+  text for contracts, and the Sector move label.** The user: "hut had a news this morning for new contract deal its not sowing
+  her"; "infq shows as software gapping up, howver infq had nvda deal....and infq is quantum its not software". radar/codegrade.py
+  only (the news part: classify, best_headline, sector_moves); no grade rule, no Launches, no alert rule.
+  1. **Contract / agreement** (HUT Dec 1: the row read "IN THE UNITED STATES DISTRICT COURT ... ($35,400M = 524% of the market
+     cap)", the 📰 link a court notice): the text, the link and the amount come from the release that holds the deal; the amount
+     is that release's first dollar figure, the title's (money_first: "Hut 8 Signs 18-Year, $7.2 Billion Lease ..." = $7,200M,
+     107% of the market cap; $35.4 billion was all of Hut 8's leases together, further down the same release), not the biggest
+     figure of every filing. A court paper filed as an exhibit (LEGAL: a settlement notice, a stipulation) is never the text.
+     This can change a contract's A / B / C on other stocks (the amount vs the market cap); HUT stays A.
+  2. **Headlines**: a deal with a dollar amount comes before sale talk; a "master ... agreement" is a deal, not sale talk (HUT:
+     "Hut 8 Signs $7.2 Billion Data Center Lease Agreement", not "... Master Buyout Agreement with American Bitcoin ...").
+  3. **Sector move, the order**: 3+ gappers of its theme, then 3+ of its group (stocks.json `group`), then 5+ of its themes'
+     family (themes.json `category`: AI & Semis, AI Infrastructure ...; FAMILY_MIN); the old industry tag only for a stock with
+     no theme and no group, counting only such stocks. INFQ (alone in Quantum Computing) reads "No company news", not "Sector
+     move: Software" (the crypto miners MSTR, CLSK, BTDR, SHAZ carry the Software tag; HUT's tag is "Consumer Lending").
+  Tested: radar-tools `pmnews 2026-12-01T08:06` and `codelive` on the test branch vs the live files (56 gappers): HUT and INFQ
+  as above; 11 labels change, no news grade changes (AEHR / ICHR "AI & Semis", BE / STRL "AI Infrastructure", SBET "Crypto
+  Treasuries"; BRUN, RELY, SECZ lose a junk industry label). Confirmed on the live 8:56 AM run (HUT the lease text and link, INFQ
+  "No company news"). **Known loss, told to the user, who went live as it is**: the
+  miners USAS / EMAT lose "Sector move: Mining & Metals" (their themes and groups had under 3 gappers); offered: allow the
+  industry tag when a stock's whole group shares it. No `--regress` (nothing under scanner/), no 2-year check, no Launches
+  rebuild. Rules workbook: the "News for every 5%+ gapper" row.
+- **New test tool**: radar-tools `newsraw [--find=Word] SYM ...` (tools/newsraw.sh, radar/probe_newsraw.py -> radar-data
+  probe_newsraw.json): what the news code sees for a stock (each filing's documents, the one picked, their first words and
+  dollar figures; every headline the feed tags with it and how it was read); `--find` searches every headline of the window.
+  The tools job's step is at GitHub's size limit: new commands go in their own script under tools/.
+- **LIVE (the user's "go test it and then go live", Tue Dec 1 2026 ~9:00 AM ET; branch test/yahoo-news merged with main):
+  Yahoo as a second headline source.** INFQ gapped 17% on its NVIDIA news (the user's screenshot: "Infleqtion $INFQ plans to
+  install the first neutral-atom quantum computer at NVIDIA's quantum research center ..."): none of the 926 headlines Alpaca
+  carried from the Nov 30 close to 8:35 AM names Infleqtion or INFQ, no SEC filing; Yahoo had Business Wire 5:00 AM and MT
+  Newswires 5:58 AM. The user: "2b#yes cand be as 2nd source". radar/codegrade.py: headlines(..., yahoo_from=) adds
+  yahoo_headlines (Yahoo's search, the newest 12 items a stock, 8 at a time, 25 seconds a run at most: YAHOO_BUDGET; published
+  since the last close, tagged with the stock, not from the opinion / after-the-move sites: YAHOO_SKIP) to Alpaca's for the
+  news runs and the grading (live()) and for the morning alerts' news line (stock_news, today's part); earlier_news (the last
+  2 sessions) stays Alpaca only. Both sources go through best_headline as before (the biggest kind of event, the earliest of
+  that kind); a headline alone stays news C. Yahoo not answering = Alpaca's only (a print, no error).
+  Tested: the saved Yahoo answers through the filter (INFQ, HUT, BE, CBRS), then radar-tools `codelive` on the test branch
+  next to the live 8:56 AM run (57 gappers): no news grade and no grade changes; Yahoo answered from GitHub; 8 labels gain
+  their own news (INFQ "Deal / contract (headline): Infleqtion, Nvidia to Collaborate on Quantum Error Correction ... (MT
+  Newswires 5:58 AM ET)"; BE the SpaceX order, IBD 8:24 AM; AEHR an order, FAC, OPTX, ADEA a buyback, SNDX, REAX), HUT's and
+  CBRS's headlines an hour or two earlier (PR Newswire 6:30, GlobeNewswire 5:00). The portal legend (News) and the rules
+  workbook ("News for every 5%+ gapper") say it. No `--regress`, no 2-year check, no Launches rebuild.
+  **To watch**: Yahoo's newest 12 items only: on a very busy stock the morning's release can roll off later in the day (the
+  alerts' news line after the open); headline picks of after-the-move pieces (BE: "Bloom Energy Rockets On Huge SpaceX AI Data
+  Center Order" at 8:24 AM, not the 4:19 AM "Market Chatter: SpaceX to Deploy Bloom Energy Systems ...", which has no deal
+  word); Yahoo refusing GitHub's servers some day (the job's print "yahoo headlines: ... not answered").
+- **LIVE (the user's "1#agreed.. 2#agreed..think deeply figure it out correctly...combine them come up something
+  dependable", then "gp live", Tue Dec 1 2026 ~9:40 AM ET; branch test/news-grade merged with main): one evidence ladder for
+  the news grade, and the code's news handed to the 8:45 grading.** Asked by the user: "these updated news and sources would
+  it help premarket grading?".
+  1. **The ladder** (radar/codegrade.py; each row carries `evidence`): filing (an SEC filing or its release) / release (the
+     company's own release on a newswire: is_wire = Yahoo's publisher Business Wire, PR Newswire, GlobeNewswire, ACCESS
+     Newswire, Newsfile, or a feed item whose link is an article on those sites; own_title = the company's name or ticker
+     starts within the first 25 characters, OWN_WITHIN) / headline (a report: news C at most, as before) / none. The safety
+     lock on Claude's A / B (Nov 4) already accepts the same newswires as a primary source. A company release is read by
+     classify() on its title only (release_news, in use_headlines, weak rows only): an offering F, "to be acquired by ... for
+     $ / per share / in cash" (no talks / report words) or an FDA approval A, positive trial data B, a customer contract by
+     its amount; a results / product title stays a headline. The graded rows are graded again after it (`_cmb`, combine).
+  2. **The contract reader** (contract_read; filings and releases): the first dollar figure; NOT_SALE words around it (credit
+     agreement / facility, loan, notes, offering, repurchase, buyback, dividend, settlement, a securities / asset purchase,
+     to acquire, merger, invest...) = "Financing / other agreement", news C; NOT_FIRM before it ("up to", potential, IDIQ) =
+     B at most.
+  3. **The 8:45 grading's input** (radar/premarket_build.py code_news, in prepare): each to_grade.json row gets `code_news`
+     from radar-data codegrade.json / pmnews.json of the day (what the code found, its words, what it rests on, the links,
+     the earliest headline and its time, warnings, a note that it is a lead, not a fact or a grade). **The scheduled task's
+     prompt (trig_01EhkhyMeC5yC4H4sFxsqUVQ) is NOT changed**: update_trigger refused it from this session ("a routine's
+     instructions can be changed only from the conversation the routine posts into"), not worked around. The paragraph the
+     user agreed to ("CODE LEADS (the user, Dec 1 2026): a row of to_grade.json may carry code_news: what the repo's code
+     found for that stock before you (the SEC filing or company release it read, the amount, the earliest headline with its
+     time, and their links). It is a lead, not a fact and never a grade. Open its links first and confirm what they say
+     yourself; still run searches a and b. If your searches find nothing but code_news names a filing or a company release,
+     read that before writing "No company news found". If what you read disagrees with code_news, go by what you read.", to
+     go at the start of step 5) has to be added from the grading's own session (session_01PkbDanMRsWYc9PUezGyf1N): the user
+     was told. Until then the grader sees code_news in to_grade.json as data with its own note, and may or may not use it.
+     First real use: Wed Dec 2, 8:45 (not test-run: a daytime run would publish grades).
+  Tested: radar-tools `newsgrade` (tools/newsgrade.sh, radar/probe_newsgrade.py -> probe_newsgrade.json), the code-grade log
+  Nov 4 - Dec 1 (650 gappers, 18 days, the feed's history only: Yahoo keeps none): 84 with a company release, 1 news grade
+  changed (SMMT Nov 30 "Positive Topline Results from Phase III HARMONi-3": C -> B; Claude C; not eligible, grade "—"), no
+  new A; no SEC contract with a dollar figure in the month. `codelive` on the test branch vs the live run (Dec 1): no grade
+  changed (AEHR / FAC / OPTX releases name no amount: C). Made-up titles through the real step: a $300M order on $1B = A, a
+  priced offering = F, a $500M credit agreement = C, a "sources say" report = C. The first test run failed on my bug (the
+  article variable overwrote a counter): fixed, re-run passed. No `--regress`, no 2-year check, no Launches rebuild.
+  Told the user: of 17 code / Claude disagreements on gap-ups in the log, 13 are earnings reads, 4 headline-only (TLN, SITE,
+  CGON, INSM: the new rule lifts none): the earnings reader is where agreement would be gained.
+- **LIVE (the user's "im accepting your recommendation", then "go live", Tue Dec 1 2026 ~10:25 AM ET; branch
+  test/news-labels merged with main): a buyback, a settlement and an investment in the company are named, not graded.** The
+  user: "Isnt offering should be A for gao downs?"; "buybacks, settlements should be some kind of grading or investment, u
+  can run to see how it holds". The study (scanner/probe_newskinds.py, radar-tools `newskinds` -> probe_newskinds.json; 9,329
+  gaps of 5%+, Jun 6 2025 - Nov 30 2026, the feed's own headlines; 76% of the gap-ups had none, so the counts are low):
+  gap-downs on an offering (53) closed over the open 49% vs 53% for all, -1.3% after 5 sessions vs +0.6%, +1.3% after 20 vs
+  -0.2%: an ordinary gap-down, **stays B**; gap-ups on an offering (11): 73% closed over the open, -11.7% after 20, 22% up:
+  **stays F**; buyback gap-ups (34): 62% closed over the open vs 46%, -1.9% after 5, -0.7% after 20, 5%+ of the market cap
+  no better; settlements 5 cases (LQDA Oct 14 2026: +33% gap, +62.7% after 20), investments 17, mixed. So (radar/codegrade.py
+  named_news, BUYBACK / SETTLED / INVESTED, in classify after the contract branch, and inside it when the amount is no
+  customer contract): "Buyback", "Settlement", "Investment in the company", news C, with the amount vs the market cap; a
+  customer contract in the same title comes first (contract_read reads the clause that holds the amount). Headline kinds
+  "Settlement" and "Investment" added (reports: "... (headline)", C). An offering release on a gap-down now says what it is
+  in the reason. Tested: sample and real titles (ADEA, LQDA, SMMT, MRVL, a credit agreement, a contract + buyback title);
+  `codelive` on the test branch vs the live run: no grade changed, ADEA "Buyback ... (GlobeNewswire 8:05 AM ET, the company's
+  release) ($150M = 9% of the market cap)". No `--regress`, no 2-year check, no Launches rebuild. Rules workbook: the same
+  row.
+- **LIVE (the user's "fix the issue in a way that it doenst miss its important news !!!!", then "go live", Tue Dec 1 2026
+  ~11 AM ET; branch test/news-seen merged with main): the day's headlines are kept.** BE read "Deal / contract (headline)"
+  at 9:21 and "Sector move: Fuel Cells & On-site Power" at 10:13: Yahoo lists only a stock's newest items, the SpaceX order's
+  headlines had rolled off, and the pick was a Barron's round-up. radar/codegrade.py: every Yahoo item a run sees is saved
+  for the day in radar-data **news_seen.json** ({day, saved_at, seen: {SYM: [items]}}; seen_load / seen_merge / seen_save;
+  up to SEEN_KEEP 60 a stock, the oldest first); headlines(yahoo_from=) reads it (NEWS_SEEN = the file the job fetched, else
+  radar-data's copy over raw.githubusercontent.com), adds what Yahoo lists now (YAHOO_COUNT 40 items asked, was 12) and
+  saves it where the job asks (NEWS_SEEN_OUT: only codegrade.yml sets it, so test runs and the alerts never write it); the
+  alerts' news line (stock_news) reads it too. A new day starts empty. LIST_ART: round-ups ("... and More Stocks That
+  Explain Today's Market", "Social Buzz", "In Focus", "a, b, c and more") are no headline; deal words + "taps", "deploys",
+  "selects", "chosen". .github/workflows/codegrade.yml: fetches news_seen.json, exports the two variables, publishes it with
+  pmnews.json / codegrade.json.
+  Tested: the logic locally on BE's case; radar-tools `seentest` (tools/seentest.sh -> codegrade_test.json +
+  news_seen_test.json; 52 gappers, 10:22 AM): 115 items kept for 26 stocks (Yahoo honoured 40: up to 14 usable a stock);
+  Yahoo silent + the kept file = every row as with Yahoo; Yahoo silent + nothing kept = 4 lost their news (INFQ, OPTX, VICR,
+  MLTX). BE: "Market Chatter: SpaceX to Deploy Bloom Energy Systems to Power AI Data Center in Texas (MT Newswires 4:19 AM
+  ET)". **Not run: codegrade.yml itself with the file** (a manual run publishes to the portal): first real run Wed Dec 2's
+  8:05 news run: check radar-data news_seen.json exists with day 2026-12-02 and the job's "kept headlines: ..." print path
+  worked (pmnews.json built as usual). Limits told to the user: the file is filled by the pre-market runs (8:05-9:20) for
+  the 5%+ gappers only; a stock first looked up after the open reads Yahoo fresh. No `--regress`, no 2-year check, no
+  Launches rebuild. Rules workbook: the "News for every 5%+ gapper" row.
+- **Explained to the user (Dec 1)**: there are two graders. The code's grade (radar/codegrade.py, no Claude) is what all of
+  today's changes are in; Claude's 8:45 grade (the scheduled task) is the official one the alerts and Launch laggards use.
+  The CODE LEADS paragraph is for the second: it lets Claude's grading start from what the code found.
+- **The 8:45 task's paragraph**: the user pasted it into the grading's conversation (10:09 AM); it answered it will follow it
+  from the next run, but the stored instructions are unchanged (get_trigger: no "CODE LEADS", updated Nov 2). Told the user
+  to ask that chat to save it in the task's own instructions.
+- **First checks**: Wed Dec 2's 8:05 news run: pmnews.json rows with a headline from a wire (Business Wire, PR Newswire,
+  GlobeNewswire, MT Newswires); a contract row's text and amount; "Sector move: <theme family>" rows.
+- **Test only (never meant for main)**: branch test/news-kinds: the study tool (scanner/probe_newskinds.py, tools/newskinds.sh,
+  the radar-tools `newskinds` line) and its result on radar-data (probe_newskinds.json). The five other branches of this
+  session (test/pmnews-deal, test/yahoo-news, test/news-grade, test/news-labels, test/news-seen) are all merged into main.
+- **Known gaps, told to the user, no go asked**: the miners (USAS, EMAT) lose "Sector move: Mining & Metals" when under 3 of
+  their own theme / group gap (offered: allow the industry tag when a stock's whole group shares it); the contract reader
+  can't tell which side of a lease or deal the company is on; a results or product release title is never graded (AEHR / FAC /
+  OPTX Dec 1: orders with no dollar figure stay C); an index addition (SITE Nov 17, Claude B) has no code rule.
+- **Open for the user**: one message to the 8:45 chat ("Add that CODE LEADS paragraph to this scheduled task's own stored
+  instructions, at the start of step 5, and confirm when it is saved"): until then the rule lives only in that
+  conversation's memory. Not raised again unless asked: offering = A on gap-downs (the study: keep B, accepted).
+- **First things to check (Wed Dec 2)**: 8:05 AM: radar-data news_seen.json exists, day 2026-12-02, and pmnews.json came out
+  as usual (codegrade.yml never ran with the file: if the news run failed, the two `news_seen` lines in codegrade.yml are
+  the first suspects); pmnews.json / codegrade.json rows carry `evidence`, a wire headline (Business Wire, PR Newswire,
+  GlobeNewswire, MT Newswires) where the feed had none, a "Buyback" / "Settlement" / "Investment in the company" label if
+  one gaps, a company-release grade (`evidence`: release) if a deal with a dollar figure gaps; 8:45: the grading's
+  to_grade.json rows carry `code_news` and its reply shows it opened the code's links (get_trigger: whether "CODE LEADS" is
+  now in the stored prompt).
+- **How it went**: two test runs caught my own mistakes before main (my new probe had overwritten the older
+  radar/probe_news.py: restored; the release step reused a counter's name: the full run failed, fixed). The user asked "?"
+  after a long silence and "why $hut still shows old": say when a push lands between two runs and when the page will show
+  it. A plain "Ok" / "Do it" after "say test it" was taken as the go to test, never to go live.
 
 ## Status of the session "Radar: OKTA breakout range question (Nov 30)" (Mon Nov 30 2026 ~1 PM ET -; session_01PkbDai782dZ8JgqWUX2UsL; in progress)
 
