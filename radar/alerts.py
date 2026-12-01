@@ -38,7 +38,7 @@ Alerts, each stock and kind once a day (alerts.json keeps what was sent, on the 
               days: launch.json gob_watch, Dec 1 2026; no 200 SMA / 50 EMA rule for those) closed at or under its base high (the base top or your MSF pattern's pivot;
               not a flag line, not a pop) and opens above it today (your rule, Nov 1 2026; Zanger / Qullamaggie). Only
               stocks with an ADR of 4%+, 600K+ shares and $30M+ a day (20-day averages) and a $700M+ market cap. Four
-              alerts: the gap (at any volume since Dec 1 2026, the pace in the text), the 1-minute opening range high broken and the 5-minute one (each with
+              alerts: the gap (at any volume until 9:50 since Dec 1 2026, the pace in the text), the 1-minute opening range high broken and the 5-minute one (each with
               its stop, the range's low, and the risk in ADRs), and at 9:50 the volume check: under 2x = out, whatever
               the trade. A trigger after 9:50 needs 2x+. The stock's other alerts (breakout, touch) stay quiet that day
   reclaimbo   the breakout undercut & reclaim: a launch that closed under its breakout level 2+ days (holding over the 50
@@ -992,7 +992,10 @@ def find_gob(live, doc, now=None):
         if price <= gl:
             continue                                    # back under its base high: the gap failed, no buy
         # the gap itself is told at any volume, with the pace in the text (the user, Dec 1 2026, COHR: 0.6x at 9:55 on a
-        # gap over its base top, "agree with a and b"); the 1- / 5-minute entries below keep your 1x
+        # gap over its base top, "agree with a and b"); the 1- / 5-minute entries below keep your 1x. Until the 9:50 check
+        # only: from then on your rule holds it to 1x (under it = OUT, and the gap's line leaves the 🎯 box, as before)
+        if rv < need and m >= 20:
+            continue
         out.append((f"{sym}:gapbase", f"{sym} GAP OUT OF BASE", f"{base} · now ${price:.2f} ({chg:+.1f}%)" + tail
                     + (f" · volume under {need:g}x: the 1- / 5-minute entry alerts wait for {need:g}x" if rv < need else "")
                     + f" · the entry: over the 1-minute or the 5-minute opening range high, the stop its low; out at 9:50 if the volume pace isn't {need:g}x",
