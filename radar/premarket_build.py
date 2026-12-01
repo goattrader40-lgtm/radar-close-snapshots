@@ -158,12 +158,42 @@ def prepare(pm_path, stocks_path, out, n_grade=20, n_down=8, live_path=None):
     pick = [r for r in rows if r["direction"] == "up"][:n_grade] + [r for r in rows if r["direction"] == "down"][:n_down]
     todo = [{k: r[k] for k in ("symbol", "name", "direction", "gap_pct", "pm_volume", "pm_dvol_m", "pm_vol_pct_adv", "gap_x_adr",
                                 "mcap_b", "industry", "themes")} for r in pick]
+    cn = code_news(pm.get("date", ""))            # what the code's news lookup found for each (the user, Dec 1 2026)
+    for t in todo:
+        if t["symbol"] in cn:
+            t["code_news"] = cn[t["symbol"]]
     json.dump(todo, open(os.path.join(out, "to_grade.json"), "w"), indent=1)
     print(json.dumps({"scan_date": pm.get("date"), "scan_time": pm.get("saved_at"), "in_file": len(pm.get("rows", [])),
                       "gapping_5": len(every), "pass_rules": len(rows), "to_grade": len(todo),
                       "theme_events": [e["line"] for e in events],
                       "rules": {k: R[k] for k in list(RULES) + ["gapup_above_ema50", "saved_at"]},
                       **({"rules_ignored": R["ignored"]} if R["ignored"] else {})}))
+
+
+def code_news(day):
+    """{SYM: the code's news lookup for today} for the 8:45 grading (the user, Dec 1 2026: hand it the filing text, the
+    amount, the earliest newswire headline and its time, "so it doesn't miss a release its own search didn't find"): the
+    newest of radar-data codegrade.json (8:45-9:20) and pmnews.json (8:05 / 8:35), as fetched. A lead with its links, not a
+    fact and not a grade: the grader opens the links and confirms. Nothing for today = {} and the grading runs as before."""
+    best = {}
+    for f in ("pmnews.json", "codegrade.json"):        # the later file wins
+        try:
+            j = json.loads(subprocess.run(["git", "show", "origin/radar-data:" + f], capture_output=True, text=True, check=True).stdout)
+        except Exception:
+            continue
+        if not day or j.get("day") != day:
+            continue
+        for sym, r in {**(j.get("news") or {}), **(j.get("rows") or {})}.items():
+            hl = r.get("headline") or {}
+            ev = r.get("evidence") or ""
+            best[sym] = {"what_the_code_found": r.get("catalyst") or "", "its_words": (r.get("reason") or "")[:400],
+                         "rests_on": {"filing": "an SEC filing (open it)", "release": "the company's own newswire release (open it)",
+                                      "headline": "a headline only: a report, not a primary source", "none": "nothing found"}.get(ev, ev),
+                         "links": [u for u in (r.get("sources") or []) if isinstance(u, str) and u.startswith("http")][:3],
+                         "earliest_headline": ({"title": hl.get("title"), "source": hl.get("source"), "time": hl.get("at"), "link": hl.get("url")} if hl.get("title") else None),
+                         "warnings": r.get("flags") or "", "read_at": (j.get("built_at") or "")[11:16],
+                         "note": "A lead from the repo's code, not a fact and not a grade: open the links and confirm before using it."}
+    return best
 
 
 # ───────── the safety lock on A / B grades (the user, Nov 4 2026: DUOL got an A while its reason said "exact revenue

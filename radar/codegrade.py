@@ -128,6 +128,7 @@ def tidy(t):
     RELEASE"), so a reason starts with its words"""
     t = re.sub(r"\bEX-\d+(?:\.\d+)?\s+\d+\s+\S+\.(?:htm|html|txt)\b\s*", " ", t[:1500], flags=re.I)
     t = re.sub(r"\b(?:EX-\d+(?:\.\d+)?\s+Document|EXHIBIT\s+\d+(?:\.\d+)?|FOR IMMEDIATE RELEASE)\b:?\s*", " ", t, flags=re.I)
+    t = re.sub(r"^(?:\s*EX-\d+(?:\.\d+)?\b)+", " ", t, flags=re.I)      # "EX-99.1 EX-99.1 Vaxcyte Announces ..." (PCVX Dec 1 2026)
     return re.sub(r"\s+", " ", t).strip()
 
 
@@ -206,7 +207,32 @@ def money_first(s):
 # STOCKHOLDER DERIVATIVE MATTERS" came before the lease's release and filled the News text)
 LEGAL = re.compile(r"\bIN THE (?:UNITED STATES|U\.S\.) (?:DISTRICT|BANKRUPTCY) COURT\b|\bCOURT OF CHANCERY\b|\bNOTICE OF PENDENCY\b|"
                    r"\bSTIPULATION (?:AND AGREEMENT )?OF SETTLEMENT\b|\bPlaintiffs?,? v\.", re.I)
-CONTRACT = r"\b(?:contract|award(?:ed)?|order|agreement|lease|partnership|collaboration)\b"
+CONTRACT = r"\b(?:contract|award(?:ed)?|orders?|agreement|lease|partnership|collaboration)\b"
+# an amount that is no customer contract: money borrowed, raised, returned, paid for a company or in a settlement (an
+# 8-K 1.01 "Credit Agreement ... $500 million" is an agreement with a dollar figure too): never an A / B by its size
+NOT_SALE = re.compile(r"credit (?:agreement|facility)|term loan|revolving|\bloan\b|financing|\bnotes\b|debentures|offering|private placement|"
+                      r"repurchase|buyback|dividend|settlement|litigation|(?:securities|stock|share|asset) purchase|to acquire|"
+                      r"acquisition|merger|buyout|\binvest(?:s|ed|ing|ment)?\b|capital raise|tender offer", re.I)
+# "up to $500 million", "potential value of ...": the size isn't signed yet, so B at most
+NOT_FIRM = re.compile(r"up to|as much as|potential|could (?:reach|total|be worth)|maximum|option(?:s|al)?\b|ceiling|\bIDIQ\b", re.I)
+
+
+def contract_read(own, mcap):
+    """a release's own words (title first) -> (grade, the amount, its share of the market cap, a note): the first dollar
+    figure, the title's; no A / B when the words around it are financing, a purchase or a settlement; B at most when the
+    size is "up to" / potential"""
+    m = next((m for m in re.finditer(MONEY, own, re.I)), None)
+    if not m:
+        return "C", 0.0, 0.0, ""
+    v = money_first(own)
+    share = v / (mcap * 1e9) if mcap else 0
+    near = own[max(0, m.start() - 160):m.end() + 120]
+    if NOT_SALE.search(near):
+        return "C", v, share, "an amount, but not a customer contract (financing, a purchase or a settlement)"
+    g = "A" if share >= 0.25 else "B" if share >= 0.05 else "C"
+    if g == "A" and NOT_FIRM.search(own[max(0, m.start() - 40):m.start()]):
+        return "B", v, share, '"up to" / potential value: B at most'
+    return g, v, share, ""
 
 
 def earnings_news(e, direction):
@@ -282,7 +308,7 @@ def classify(fs, texts, direction, mcap, e=None):
     lead = " ".join(tidy(t[1])[:700] for t in read) or " ".join(tidy(t[1])[:700] for t in texts.values())   # the same, for the reason shown (no exhibit header)
     srcs = [texts[f["acc"]][0] for f in fs if f["acc"] in texts and texts[f["acc"]][0]] or [f["base"] for f in fs][:3]
     out["sources"] = srcs[:3]
-    if offer or re.search(r"pricing of (?:its |an? |the )?(?:upsized )?(?:underwritten |public |registered direct |private )?offering|"
+    if offer or re.search(r"pricing of (?:its |an? |the )?(?:upsized )?(?:\$[\d.,]+ ?(?:million|billion|[mb])\b )?(?:upsized )?(?:underwritten |public |registered direct |private )?(?:offering|placement)|"
                           r"at[- ]the[- ]market (?:equity )?(?:offering|program)|convertible (?:senior )?notes offering", head, re.I):
         flags.append("dilution: " + ", ".join(sorted({f["form"] for f in offer})) if offer else "dilution: an offering in the release")
     if re.search(r"reverse (?:stock )?split", head, re.I):
@@ -306,7 +332,9 @@ def classify(fs, texts, direction, mcap, e=None):
             out["news"] = "A" if gd == "A" else "B"
         return out
     # takeover, FDA, trials, contracts, executives (the release headline and the 8-K items)
-    if re.search(r"(?:definitive|merger) agreement", head, re.I) and re.search(r"to be acquired by|will acquire all|acquired by .{0,60}for \$|per share in cash|"
+    if re.search(r"\bto be acquired by\b.{0,160}(?:\$\s?\d|per share|in cash|all-cash)", head, re.I) and not re.search(r"\b(?:talks|report(?:s|edly)?|rumou?r|explor|consider|approach|proposal|offer(?:s|ed)? to)\b", head[:300], re.I):
+        out.update(news="A" if direction == "up" else "C", catalyst="Signed takeover", reason="A signed agreement to be acquired: " + lead[:160])
+    elif re.search(r"(?:definitive|merger) agreement", head, re.I) and re.search(r"to be acquired by|will acquire all|acquired by .{0,60}for \$|per share in cash|"
                                                                                 r"take(?:s)? .{0,20}private|all-cash transaction", head, re.I) and not re.search(r"\bto acquire\b|\bacquisition of\b", head[:200], re.I):
         out.update(news="A" if direction == "up" else "C", catalyst="Signed takeover", reason="A signed agreement to be acquired (8-K / release)")
     elif re.search(r"\b(?:to acquire|acquisition of|agreed to acquire|will acquire)\b", head, re.I):
@@ -324,13 +352,11 @@ def classify(fs, texts, direction, mcap, e=None):
         # not the biggest one of every filing (the user, Dec 1 2026, HUT: the row said $35,400M, the lease is $7.2 billion)
         url, t = next((x for x in read if re.search(CONTRACT, x[1][:700], re.I) and money_max(x[1][:700]) > 0), read[0])
         own = tidy(t)[:700]
-        v = money_first(own) or money_max(head)
-        share = v / (mcap * 1e9) if mcap else 0
-        g = "A" if share >= 0.25 else "B" if share >= 0.05 else "C"
+        g, v, share, note = contract_read(own, mcap)
         if url:
             out["sources"] = ([url] + [u for u in out["sources"] if u != url])[:3]
-        out.update(news=g if direction == "up" else "C", catalyst="Contract / agreement",
-                   reason=f"{own[:160]} ... (${v / 1e6:,.0f}M = {share * 100:.0f}% of the market cap)",
+        out.update(news=g if direction == "up" else "C", catalyst="Financing / other agreement" if note.startswith("an amount") else "Contract / agreement",
+                   reason=f"{own[:160]} ... (${v / 1e6:,.0f}M = {share * 100:.0f}% of the market cap{'; ' + note if note else ''})",
                    inflection="New business" if g == "A" else "None", inflection_score=7 if g == "A" else 0)
     elif direction == "up" and (re.search(LEADER_IN, head, re.I) or
                                 any(f["form"] == "8-K" and "5.02" in items(f) and re.search(LEADER_IN, texts.get(f["acc"], ("", ""))[1][:3000], re.I) for f in fs)):
@@ -649,6 +675,7 @@ def live(pm_path, stocks_path, earn_path, out_path, asof=None, grade=True):
         ch = {2: "uptrend", 3: "pullback", 1: "basing", 4: "downtrend"}.get(stg, "unknown")
         sx = STR.get(sym) or ("", None, None)
         out[sym] = dict(nw, direction=d, stage=stg, chart=ch, event=ev if ok else None, eligible=ok, not_eligible=why, grade=fin, group=grp,
+                        _cmb=dict(ev=ev, ok=ok, earn=earn, broke=broke, gap=r.get("gap_pct"), mult=mult, grp=grp),
                         star=sx[0], trend=sx[1], group_tier=sx[2],
                         levels=lv, claude=r.get("grade"), pm_last=px, over_low52=ol)
         print(f"{sym:6} {d:4} stage {stg} {('event ' + str(ev)) if ok else 'not eligible: ' + why:40} news {nw['news']} -> {fin:2} | Claude {r.get('grade')} | {nw['catalyst']}")
@@ -678,6 +705,16 @@ def live(pm_path, stocks_path, earn_path, out_path, asof=None, grade=True):
         H = {}
         print("headlines:", repr(ex)[:160])
     use_headlines({**news, **out}, H, S)
+    for sym, r in out.items():                          # a company release changed the news: the grade again, same rules
+        c = r.pop("_cmb", None)
+        if c and r.get("evidence") == "release":
+            d, was = r["direction"], r["grade"]
+            r["grade"] = combine(r["news"], c["ev"], d, c["ok"], c["earn"], c["broke"], c["gap"], c["mult"], c["grp"])
+            if d == "up" and c["ok"] and r["news"] in ("A", "B") and (c["gap"] or 0) < MIN_GAP_AB:
+                r["flags"] = "; ".join(x for x in (r["flags"], f"gap {c['gap']:.1f}% (under 8%): one grade lower") if x)
+            if d == "up" and c["ok"] and c["ev"] == "turnup" and r["news"] == "A" and c["grp"] == 0:
+                r["flags"] = "; ".join(x for x in (r["flags"], "its group isn't trending: A, not A+") if x)
+            print(f"{sym:6} company release: news {r['news']} -> {was} -> {r['grade']} | {r['catalyst']}")
     # nothing of its own today (none, routine filings, a board change; not "After earnings": that already names the
     # report): its fundamental news of the last 2 sessions, if any (the user, Nov 9 2026: FLY's Nov 6 AST deal), biggest
     # gaps first; read before the sector moves relabel these rows, applied after them (today's read stays in the reason)
@@ -922,23 +959,89 @@ def best_headline(sym, name, arts, kinds=None):
             else when.strftime("%b %-d %-I:%M %p ET"), "ts": when.isoformat(timespec="minutes")}
 
 
+# ───────── the company's own release on a newswire: a primary source (the user, Dec 1 2026: "1#agreed") ─────────
+# The safety lock on Claude's A / B (Nov 4 2026) already counts "a newswire carrying the company's own release" as a primary
+# source, next to the SEC and the company's site; the code grader kept every headline at news C. Now the company's own
+# release (Business Wire, PR Newswire, GlobeNewswire, ACCESS Newswire, Newsfile; the company named at the start of the
+# title) is read by the same rules as a filing's release (classify): an offering = F, a signed takeover / FDA approval = A,
+# trial data = B, a customer contract by its amount vs the market cap; only what the title itself says. A report about the
+# company (MT Newswires, Barron's, an explainer) stays a headline, news C, as before.
+WIRE_NAMES = ("business wire", "businesswire", "pr newswire", "prnewswire", "globenewswire", "globe newswire", "access newswire",
+              "accesswire", "newsfile", "cnw group", "canada newswire")
+WIRE_HOSTS = ("globenewswire.com", "businesswire.com", "prnewswire.com", "accessnewswire.com", "newsfilecorp.com", "accesswire.com", "newswire.ca")
+OWN_WITHIN = 25             # the company's name (or ticker) starts within the first 25 characters of the title: it is the subject
+
+
+def is_wire(n):
+    """a newswire's own item (Yahoo's publisher), or a feed item whose link is one article on a newswire's site"""
+    if n.get("via") == "yahoo":
+        return any(w in (n.get("source") or "").lower() for w in WIRE_NAMES)
+    u = urllib.parse.urlparse(n.get("url") or "")
+    host = (u.hostname or "").lower()
+    return any(host == d or host.endswith("." + d) for d in WIRE_HOSTS) and len(u.path.strip("/")) > 20
+
+
+def own_title(title, sym, name):
+    w = SUFFIX.sub(" ", re.sub(r"[,.()]", " ", name or "")).split()
+    keys = ([" ".join(w[:2])] if len(w) >= 2 else []) + ([w[0]] if w and len(w[0]) >= 3 and w[0].lower() not in GENERIC else [])
+    pos = [m.start() for k in keys for m in [re.search(rf"(?<![A-Za-z]){re.escape(k)}(?![A-Za-z])", title, re.I)] if m]
+    if len(sym) >= 2:
+        pos += [m.start() for m in [re.search(rf"(?<![A-Za-z]){re.escape(sym)}(?![A-Za-z])", title)] if m]
+    return bool(pos) and min(pos) <= OWN_WITHIN
+
+
+def own_release(sym, name, arts):
+    """the company's own release on a newswire, the earliest one that reads as news (classify finds an event in its title)
+    -> the article or None"""
+    for n in sorted(arts or [], key=lambda n: n.get("created_at") or ""):
+        t = (n.get("headline") or "").strip()
+        if t and is_wire(n) and own_title(t, sym, name) and not (LIST_ART.search(t) or NOISE.search(t) or OPINION.search(t)):
+            yield n
+
+
+def release_news(sym, name, arts, direction, mcap):
+    """classify() on the company's own newswire release (its title) -> (the news dict, the article) or (None, None)"""
+    for n in own_release(sym, name, arts):
+        t = n["headline"].strip()
+        nw = classify([], {"release": (n.get("url") or "", t)}, direction, mcap)
+        if nw["catalyst"] != "No company news":
+            return nw, n
+    return None, None
+
+
 def use_headlines(allr, H, S):
-    """each gapper's own headline goes on its row ("headline"); when the SEC had nothing of its own (weak news) and the
-    headline is an event (a deal, a sale, an FDA item, a buyback, an offering, earnings, an analyst up/downgrade), the
-    headline is the catalyst; the news grade stays C (no primary source in the filing yet: the safety lock's rule)"""
-    n = 0
+    """each gapper's own headline goes on its row ("headline"); when the SEC had nothing of its own (weak news): the
+    company's own newswire release is read and graded like a filing's (release_news; "evidence": "release"); else an event
+    headline (a deal, a sale, an FDA item, a buyback, an offering, earnings, an analyst up/downgrade) is the catalyst and
+    the news grade stays C ("evidence": "headline": a report, no primary source). "evidence" = filing / release / headline /
+    none: what the news grade rests on"""
+    n = m = 0
     for sym, r in allr.items():
+        r.setdefault("evidence", "filing" if not weak_news(r) and r.get("catalyst") not in ("Not at the SEC",) else "none")
         hl = best_headline(sym, (S.get(sym) or {}).get("name"), H.get(sym) or [])
         if not hl:
             continue
         r["headline"] = hl
-        if weak_news(r) and hl["kind"] not in MINOR:
+        st = S.get(sym) or {}
+        nw, n = release_news(sym, st.get("name"), H.get(sym) or [], r["direction"], st.get("mcap_b")) if weak_news(r) else (None, None)
+        if nw:                                          # the company's own release: a primary source, graded by the rules
+            rl = best_headline(sym, st.get("name"), [n]) or hl
+            sec = "" if r["catalyst"] == "No company news" else f"; SEC: {r['catalyst']}: {r['reason'][:100]}"
+            amt = re.search(r"\(\$[\d,]+M = \d+% of the market cap[^)]*\)", nw["reason"])
+            r.update(news=nw["news"], catalyst=nw["catalyst"], inflection=nw["inflection"], inflection_score=nw["inflection_score"],
+                     reason=(nw["reason"] if nw["reason"].startswith("F by rule") else "") +
+                            f"{' ' if nw['reason'].startswith('F by rule') else ''}{rl['title']} ({rl['source']} {rl['at']}, the company's release)" +
+                            (" " + amt.group(0) if amt else "") + sec,
+                     sources=[n.get("url") or ""] + (r.get("sources") or [])[:2], evidence="release", headline=rl,
+                     flags="; ".join(x for x in (r.get("flags"), nw.get("flags"), "the company's release on a newswire: no SEC filing on it yet") if x))
+            m += 1
+        elif weak_news(r) and hl["kind"] not in MINOR:
             sec = "" if r["catalyst"] == "No company news" else f"; SEC: {r['catalyst']}: {r['reason'][:100]}"
             r.update(catalyst=hl["kind"] + " (headline)", reason=f"{hl['title']} ({hl['source']} {hl['at']})" + sec,
                      sources=[hl["url"]] + (r.get("sources") or [])[:2],
-                     flags="; ".join(x for x in (r.get("flags"), "headline only: no SEC filing on it yet") if x))
+                     flags="; ".join(x for x in (r.get("flags"), "headline only: no SEC filing on it yet") if x), evidence="headline")
             n += 1
-    print("headlines used as the catalyst:", n)
+    print("headlines used as the catalyst:", n, "| company releases graded:", m)
 
 
 FAMILY_MIN = 5              # gappers of a theme family (a broad area) for "Sector move: <family>"
