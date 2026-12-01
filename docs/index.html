@@ -160,6 +160,7 @@
   .tgr-chip:hover { border-color: var(--color-fg-muted); }
   .tgr-chip.pm-on { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
   .tgr-sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .rt-tk { white-space: nowrap; }
   .tgr-tk { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); text-decoration: none; border-bottom: 1px dotted var(--color-fg-muted); }
   .tgr-tk:hover { border-bottom-style: solid; }
   .tgr-tks { display: flex; flex-wrap: wrap; gap: 2px var(--cds-gap-sm); }
@@ -670,6 +671,16 @@
           <tbody></tbody>
         </table>
       </div>
+    </div>
+    <div class="tgr-card tgr-hc" id="rt-card" hidden>
+      <div class="tgr-cardhead">
+        <h2 id="rt-h">News read-through</h2>
+        <span class="tgr-lbl" id="rt-time">—</span>
+      </div>
+      <details class="tgr-legend tgr-more" data-key="readthrough"><summary>What the news read-through is</summary>
+      <p class="tgr-note">A stock up 5%+ before the open on news of its own (the code's news, from the 8:05 run on). <b>Its theme</b>: the other stocks of its own theme up 3%+ (Hut 8's lease, Dec 1, 2026: GLXY, KEEL, CIFR …). <b>Read-through</b>: when its news speaks for a whole chain of themes, the other themes of that chain, each with its stocks up 1%+, the biggest move first; the first two are the theme's top 2 (★). Dec 1, 2026: Bloom Energy's SpaceX AI data center order is spending on data-center power, so it reads through to Data Center Power &amp; Cooling (VRT, POWL), Power Generation and the Data Center Builders, not only to the fuel cells. The chains are written out (today: AI data-center power); a stock of a theme in no chain shows its own theme only. A dot (•) = the stock is on Launches, Start days, 3-SETUPS or a Watchlist list. The moves follow the pre-market scan, then the live prices. Nothing here changes a grade, a list or a rule.</p>
+      </details>
+      <div id="rt-body"></div>
     </div>
     <div class="tgr-card tgr-hc" id="pme-card" hidden>
       <div class="tgr-cardhead">
@@ -3278,6 +3289,51 @@ defCalc('industry_perf', {
       tb.append(tr);
     });
   };
+  /* News read-through (the user, Dec 1 2026, BE and SpaceX: "its strong signal for infrastructure plays as powl, vrt and so on.
+     not only be and fuel cell"; "then it tags top 2 dogs of those themes"; "hut separate and would do similar as its peers"):
+     radar/readthrough.py via pmlive.py -> premarket_live.json readthrough. Nothing here changes a grade, a list or a rule. */
+  const drawReadThrough = () => {
+    const card = $('#rt-card'), today = todayNY();
+    const cards = PML && PML.date === today && Array.isArray(PML.readthrough) ? PML.readthrough : [];
+    card.hidden = !cards.length;
+    if (!cards.length) return;
+    const by = new Map(((BASE && BASE.stocks) || []).map((r) => [r.symbol, r]));
+    const pct = (x) => (x > 0 ? '+' : '') + Number(x).toFixed(1) + '%';
+    const live = LIVE && LIVE.session === today && LIVE.rows ? LIVE.rows : null;
+    const mv = (sym, was) => (live && live[sym] && live[sym][1] !== null && live[sym][1] !== undefined ? live[sym][1] : (PML.rows && PML.rows[sym] ? PML.rows[sym][1] : was));
+    const tk = (sym, was, top, listed) => {
+      const sp = h('span', 'rt-tk'), a = h('a', 'tgr-tk', sym), st = by.get(sym), v = mv(sym, was);
+      a.href = tv((st && st.tv_symbol) || sym); a.target = TVTAB;
+      if (top) sp.append(h('span', '', '★ '));
+      sp.append(a);
+      if (listed) { const d = h('span', 'tgr-lbl', '•'); d.title = 'On Launches, Start days, 3-SETUPS or a Watchlist list'; sp.append(d); }
+      if (v !== null && v !== undefined) sp.append(h('span', tone(v), ' ' + pct(v)));
+      return sp;
+    };
+    const row = (label, cls, stocks, tops) => {
+      const p = h('p', 'tgr-note'); p.style.margin = '2px 0 2px 14px';
+      p.append(h('b', cls, label + ': '));
+      stocks.forEach((x, i) => { if (i) p.append(', '); p.append(tk(x[0], x[1], i < tops, x[2])); });
+      return p;
+    };
+    $('#rt-time').textContent = (live ? 'Live prices' : 'Scan at ' + fTime(PML.saved_at) + ' ET') + ' · ' + cards.length + (cards.length === 1 ? ' stock' : ' stocks') + ' with news';
+    const body = $('#rt-body'); body.replaceChildren();
+    /* the ones whose news reads through to other themes first, then by the gap */
+    cards.slice().sort((a, b) => ((b.read || []).length > 0) - ((a.read || []).length > 0) || b.chg - a.chg).forEach((c) => {
+      const p = h('p', 'tgr-note'); p.style.marginBottom = '2px';
+      p.append(tk(c.sym, c.chg, false, false), ' — ' + c.news);
+      if (/^https:\/\//.test(c.url || '')) { const l = h('a', '', ' 📰'); l.href = c.url; l.target = '_blank'; l.rel = 'noopener'; p.append(l); }
+      if (!c.own) p.append(h('span', 'tgr-lbl', ' (a headline: the code has no filing or release on it yet)'));
+      body.append(p);
+      (c.peers || []).forEach((t) => body.append(row('Its theme, ' + t.theme + ' (up 3%+)', '', t.stocks, 0)));
+      if ((c.read || []).length) {
+        const q = h('p', 'tgr-note'); q.style.margin = '4px 0 2px 14px';
+        q.append(h('b', 'tgr-up', 'Read-through: ' + c.chain), h('span', 'tgr-lbl', ' · the other themes this news speaks for, up 1%+, ★ = top 2'));
+        body.append(q);
+        c.read.forEach((t) => body.append(row(t.theme, '', t.stocks, 2)));
+      }
+    });
+  };
   $('#evl-pick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { EVSEL = b.dataset.id; draw(); } });
   const drawPmLive = (symMap) => {
     syncPm();
@@ -3294,6 +3350,7 @@ defCalc('industry_perf', {
     const allPm = pmRows();
     drawPmEvent(allPm);
     drawEvLinks();
+    drawReadThrough();
     /* Scan: the whole market or one of your lists (the event card above keeps the whole market) */
     const ss = scanSet(SCAN.pm);
     drawScanSeg('pml-scan', SCAN.pm);
@@ -5790,6 +5847,8 @@ defCalc('industry_perf', {
         const d0 = h('div', 'al-why');
         if (nwI >= 0) d0.append(h('div', '', pick[nwI].replace(/^news: /, '') + (pick[nwI + 1] && /^code (news|grade) /.test(pick[nwI + 1]) ? ' · ' + pick[nwI + 1] : '')));
         if (thI >= 0) d0.append(h('div', 'al-weak', pick.slice(thI).filter((x) => /^(same theme |up \d)/.test(x)).join(' · ')));
+        const rtS = pick.find((x) => /^read-through, /.test(x));     /* its news read through to other themes (radar/readthrough.py) */
+        if (rtS) d0.append(h('div', 'al-weak', rtS.charAt(0).toUpperCase() + rtS.slice(1)));
         if (/LOW PRIORITY/.test(bd)) d0.append(h('div', 'al-weak', 'Low priority: a small gap on almost no pre-market volume'));
         if (d0.children.length) li.append(d0);
       }

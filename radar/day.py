@@ -21,7 +21,7 @@ Timeline (ET, trading days):
 A GitHub job can run 6 hours at most, so after about 5h40m the job starts a fresh copy of itself
 and stops; the copy carries on. Started by the schedule, or by hand (Actions -> Radar day -> Run workflow).
 """
-import datetime, json, os, subprocess, sys, time, zoneinfo
+import datetime, json, os, re, subprocess, sys, time, zoneinfo
 
 NY = zoneinfo.ZoneInfo("America/New_York")
 REPO = os.environ.get("GITHUB_REPOSITORY", "goattrader40-lgtm/radar-close-snapshots")
@@ -470,6 +470,16 @@ def pm_once():
     if th:
         open(os.path.join(OUT, "pm_themes.json"), "w").write(th)
         extra = [os.path.join(OUT, "pm_themes.json")]
+        # the news read-through (radar/readthrough.py): the code's news of today, the 8:45-9:20 file first, else the 8:05 / 8:35 one
+        day = now().date().isoformat()
+        nw = next((t for t in (data_file(n) for n in ("codegrade.json", "pmnews.json")) if t and re.search(r'"day":\s*"%s"' % day, t[:400])), None)
+        if nw:
+            open(os.path.join(OUT, "pm_news.json"), "w").write(nw)
+            extra.append(os.path.join(OUT, "pm_news.json"))
+            la = main_file("setups/launch.json")
+            if la:
+                open(os.path.join(OUT, "pm_launch.json"), "w").write(la)
+                extra.append(os.path.join(OUT, "pm_launch.json"))
     r = sh(sys.executable, os.path.join(HERE, "pmlive.py"), p, os.path.join(OUT, "premarket_live.json"), *extra, check=False)
     log("pre-market:", (r.stdout or r.stderr).strip()[-300:])
     if r.returncode:
