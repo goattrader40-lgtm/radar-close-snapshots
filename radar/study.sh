@@ -13,9 +13,17 @@
 #                 (history/gapdown_news_request.json) -> radar-study, gapdown_news.json.gz
 #   gapdaily      the same stock-days' daily bars from Alpaca, to check Yahoo's (the gap, the close before) -> radar-study, gapdown_daily.json.gz
 #   start2        start days: why WULF / NET / COHR, the half days, EARLY START counts, RSI divergence -> radar-data probe_start2.json
+#   hve           the volume tags HVE / HVIPO / HV1 on the 2-year bars with Yahoo's whole history: counts, outcomes, off rules -> radar-data probe_hve.json
 set -e
 CMD="$1"
 case "$CMD" in
+  hve)
+    pip install --quiet numba numpy pandas
+    python3 scanner/fetch.py /tmp/bars.json.gz
+    git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data
+    mkdir -p /tmp/rd && git show origin/radar-data:stocks.json > /tmp/rd/stocks.json && git show origin/radar-data:themes.json > /tmp/rd/themes.json
+    python3 scanner/probe_hve.py --bars /tmp/bars.json.gz --stocks /tmp/rd/stocks.json --out /tmp/probe_hve.json
+    python3 radar/publish.py "volume tag study (HVE / HVIPO / HV1)" /tmp/probe_hve.json;;
   start2)
     pip install --quiet numba numpy pandas
     python3 scanner/fetch.py /tmp/bars.json.gz
