@@ -154,6 +154,11 @@ alone.
   which is quiet on a gap-out-of-base day); HUT = B.
 - **Scheduled by this session**: a one-time check today 5:20 PM ET into this session (trig_01RdsSG3nqntUdzcYDApNady): does
   tonight's launch.json carry `gob_watch` dated Dec 1 with rows (list stocks, `sw` start-day candidates, `gap_base_flat`).
+  And, asked by the user after the wrap-up ("schedule claude tomorrow to check all things we have changed today at yesterday
+  in new sessiosn to audit it ... the ones from last week you can now audit"): a one-time AUDIT in a new session, Wed Dec 2
+  5:30 PM ET (trig_01KhMXvRSqgo2y57M23pLaPH, "Radar: audit of the Nov 23 - Dec 1 changes"): read only, every Nov 23 - Dec 1
+  change against the Dec 2 session's data (PASS / FAIL / NO CASE TODAY / CANNOT CHECK), fixes nothing, writes one status
+  section here and a table for the user. It stores no connectors (told to the user): it may not be able to tag / title itself.
 - **How it went**: the user lost the thread several times ("very messy here", "confused really...", "i asked you questions
   need asnwer"): my answers were too long, I asked abstract a/b/c/d/e questions, and the wrap-up reminder line after each
   reply hid the real answer. What worked: one small table, one decision, their own words quoted back. Don't ask lettered
