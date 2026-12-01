@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """What the news code sees for a few stocks: the SEC filings since the last close (every document, the one picked,
 the start of each exhibit's text) and every headline the feed tags with the stock.
-  python3 radar/probe_news.py <stocks.json> <out.json> [--asof=YYYY-MM-DDTHH:MM] SYM ...   -> radar-data probe_news.json"""
+  python3 radar/probe_news.py <stocks.json> <out.json> [--asof=YYYY-MM-DDTHH:MM] SYM ...   -> radar-data probe_newsraw.json"""
 import datetime, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import codegrade as cg
