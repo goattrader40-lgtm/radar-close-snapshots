@@ -49,7 +49,7 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
-## Status of the session "Radar: news mapping for sympathy plays (Dec 1)" (Tue Dec 1 2026 ~5:20 PM ET -; session_01PkbDakrRajyaVwo1CnKpbo; in progress)
+## Status at the end of the session "Radar: news mapping for sympathy plays (Dec 1)" (Tue Dec 1 2026 ~5:20 PM - ~7:30 PM ET; session_01PkbDakrRajyaVwo1CnKpbo)
 
 - **LIVE (the user's "go live", Tue Dec 1 2026 evening; branch test/news-readthrough, fast-forward onto main). NOT SEEN ON A
   LIVE SESSION: first run Wed Dec 2, the card from the 8:05 news run on, the alert line 9:20-9:29.** **News read-through.**
@@ -88,6 +88,10 @@ alone.
   voice text is unchanged). The Pre-market tab scrolls sideways in the test: not compared with main (the card itself fits).
   No `--regress` (launch.py untouched), no 2-year check (a heads-up line and a card), no Launches rebuild. Rules workbook:
   the "News read-through" row.
+- **Answered, no change**: "would it be like a event card?": the same place and box on the Pre-market tab, its own card,
+  plain lines (the leader and its headline, a line a group), no table and no "why" per stock. Offered, no answer: the card
+  as a table like the Event card (a row a stock, a "why" column): a page change, explain first.
+- **Test only: nothing waiting for a go.** test/news-readthrough is merged into main (the same commits).
 - **How it went**: I first answered with today's NEWS GAP build; the user meant the Nov 18 Event card ("im talking about the
   build we have done before"). Then I mapped BE to fuel cells only; the user had to spell out the power chain. When they
   asked about GLW / FN I added optics, they said go with my own logic, I took it out: they want my own read of what is
