@@ -281,7 +281,13 @@ for sess in sorted(x for x in extra if x > sessions[-1]):
             fill[s] = (prev, (prev / hist[s][before][0] - 1) * 100, None)
         p0 = fill[s][0] if s in fill else hist[s].get(last, (None,))[0]
         if not p0: continue
-        upd[s] = (close, (close / (prev or p0) - 1) * 100, vol)
+        base = prev or p0
+        # the file's previous close is Yahoo's last bar before this day, split-adjusted (a split day reads right); when
+        # Yahoo skipped days it is an older close (SNDK Nov 30 2026: Nov 19's 94.395, not Nov 27's 85.36, so -4.84%
+        # instead of +5.24%; the user, Dec 1 2026: "simple fix"). Our own previous close wins unless the gap looks like a
+        # split (40%+ either way)
+        if prev and p0 and 1 / 1.4 < prev / p0 < 1.4: base = p0
+        upd[s] = (close, (close / base - 1) * 100, vol)
         moved += abs(close - p0) > 1e-9
     if not upd or moved / len(upd) < 0.5:                          # mostly unchanged prices: stale file
         print(f"warning: {kind} for {sess} looks stale; skipped", file=sys.stderr); break
