@@ -149,9 +149,16 @@ alone.
   3. **The 8:45 grading's input** (radar/premarket_build.py code_news, in prepare): each to_grade.json row gets `code_news`
      from radar-data codegrade.json / pmnews.json of the day (what the code found, its words, what it rests on, the links,
      the earliest headline and its time, warnings, a note that it is a lead, not a fact or a grade). **The scheduled task's
-     prompt (trig_01EhkhyMeC5yC4H4sFxsqUVQ) got one paragraph in step 5** ("CODE LEADS: ..."): open the links first and
-     confirm, still run searches a and b, read the code's filing / release before writing "No company news found", go by what
-     you read. First real use: Wed Dec 2, 8:45 (not test-run: a daytime run would publish grades).
+     prompt (trig_01EhkhyMeC5yC4H4sFxsqUVQ) is NOT changed**: update_trigger refused it from this session ("a routine's
+     instructions can be changed only from the conversation the routine posts into"), not worked around. The paragraph the
+     user agreed to ("CODE LEADS (the user, Dec 1 2026): a row of to_grade.json may carry code_news: what the repo's code
+     found for that stock before you (the SEC filing or company release it read, the amount, the earliest headline with its
+     time, and their links). It is a lead, not a fact and never a grade. Open its links first and confirm what they say
+     yourself; still run searches a and b. If your searches find nothing but code_news names a filing or a company release,
+     read that before writing "No company news found". If what you read disagrees with code_news, go by what you read.", to
+     go at the start of step 5) has to be added from the grading's own session (session_01PkbDanMRsWYc9PUezGyf1N): the user
+     was told. Until then the grader sees code_news in to_grade.json as data with its own note, and may or may not use it.
+     First real use: Wed Dec 2, 8:45 (not test-run: a daytime run would publish grades).
   Tested: radar-tools `newsgrade` (tools/newsgrade.sh, radar/probe_newsgrade.py -> probe_newsgrade.json), the code-grade log
   Nov 4 - Dec 1 (650 gappers, 18 days, the feed's history only: Yahoo keeps none): 84 with a company release, 1 news grade
   changed (SMMT Nov 30 "Positive Topline Results from Phase III HARMONi-3": C -> B; Claude C; not eligible, grade "—"), no
