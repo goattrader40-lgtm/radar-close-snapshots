@@ -4935,7 +4935,7 @@ defCalc('industry_perf', {
      TRIGGERS: the 21 EMA retest alone is a heads-up ("not a strong sign by itself"), with the breakout level under it
      (ema21bl) or after 2 closes under the 21 EMA (the undercut & reclaim) a trigger */
   const TRIGGERS = new Set(['power', 'catalyst', 'basebreak', 'launch', 'reversal', 'laggard', 'breakout', 'retest', 'reclaimbo2',
-    'ema50', 'push', 'pop', 'gapbase', 'gob1', 'gob5', 'confirm', 's3', 'trend', 'ep', 'ema21bl', 'pmclaude', 'pmcode', 'w200', 'w200close', 'mbo', 'mbo2', 'ema21hold', 'ema50hold', 'epb10', 'epb21', 'ebd', 'ebdr', 'ebdr2', 'paras', 'parar', 'parac', 'parac2', 'hve']);      /* 🔻 the earnings breakdown and its READY line; the parabolic shorts: the short, its re-entry, the cover */
+    'ema50', 'push', 'pop', 'gapbase', 'gob1', 'gob5', 'confirm', 's3', 'trend', 'ep', 'ema21bl', 'pmclaude', 'pmcode', 'w200', 'w200close', 'mbo', 'mbo2', 'ema21hold', 'ema50hold', 'epb10', 'epb21', 'ebd', 'ebdr', 'ebdr2', 'paras', 'parar', 'parac', 'parac2', 'hve', 'newsgap']);      /* 🔻 the earnings breakdown and its READY line; the parabolic shorts: the short, its re-entry, the cover */
   /* a ⚡ power day / EP or a 🎯 pattern breakout back in its box (the user, Nov 18 2026; radar/alerts.py BACK_RE): SYM:<kind>backHHMM */
   const BACKK = /^(power|ep|breakout|confirm|gapbase|gob1|gob5|basebreak|pop|s3)back\d{4}$/;
   const isTrigger = (key, title) => { if (/^(grp|thm):/.test(String(key)) || /^★/.test(title || '') || BACKK.test(String(key).split(':')[1] || '')) return true;   /* a starred alert (Nov 4 2026) too */ const kind = String(key).split(':')[1] || ''; if (kind === 'hve950') return / CONFIRMED/.test(title || '');   /* the 9:50 check of an ON PACE FOR HVE alert: confirmed = loud, faded = quiet */ return kind === 'ema21' ? /UNDERCUT/.test(title || '') : kind === 'retest' ? / \+ /.test(title || '') /* with an EMA at the level (Nov 10 2026); alone a heads-up */ : /^mbo2?back/.test(kind) /* a morning breakout back on (Nov 17 2026) */ || /^ebdback/.test(kind) /* an earnings breakdown back on */ || TRIGGERS.has(kind); };
@@ -4967,8 +4967,17 @@ defCalc('industry_perf', {
      and say volume?"): it stays in the 👀 Heads-ups box, but has its own chime (a heads-up's is a short quiet tick), the voice
      says "Start day, R K L B, volume 1.8 times" (was "Heads up, R K L B") and it is announced right after the EPs */
   const isStart = (b) => / START DAY\b/.test(String((b && b.title) || ''));
+  /* the NEWS GAP heads-up before the open (the user, Dec 1 2026: "these main heads up with news need alert even at 9:28 and read
+     out"; radar/newsgap.py, key SYM:newsgap): in 👀 like a START DAY, with its chime, and read out "News gap, H U T, up 7.6
+     percent, 5 more in its theme" */
+  const isNewsGap = (b) => / NEWS GAP /.test(String((b && b.title) || ''));
+  const newsGapSay = (b) => {
+    const m = / NEWS GAP \+?([\d.]+)%/.exec(String(b.title || '')), t = /up 5%\+: ([^·]+)/.exec(String(b.body || ''));
+    const n = t ? t[1].split(', ').filter((x) => /%/.test(x)).length + Number((/ and (\d+) more/.exec(t[1]) || [0, 0])[1]) : 0;
+    return 'News gap' + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + (m ? ', up ' + m[1] + ' percent' : '') + (n ? ', ' + n + ' more in its theme' : '');
+  };
   const isPara = (b) => / PARABOLIC /.test(String((b && b.title) || ''));       /* a parabolic short keeps its own sound in the shared 🔻 box */
-  const sndOf = (b) => (isStart(b) ? 's' : isPara(b) ? 'x' : b.box);
+  const sndOf = (b) => (isStart(b) || isNewsGap(b) ? 's' : isPara(b) ? 'x' : b.box);
   const BOX_SAY = { m: 'Pre-market', l: 'Launching now', p: 'Pattern breakout', e: 'Episodic pivot', b: 'Pullback entry', h: 'Heads up', g: 'Group move', o: 'Morning breakout', t: 'Theme moving up', n: 'Breakout, not in trend', d: 'Earnings breakdown, short', x: 'Parabolic short' };
   const BOX_RANK = { e: 0, s: 0.5, t: 0.7, d: 0.8, x: 0.85, o: 1, n: 1.2, l: 2, p: 3, b: 4, g: 5, h: 6, m: 7 };
   const chime = (box) => {
@@ -5033,6 +5042,7 @@ defCalc('industry_perf', {
       if (m) return ({ 'POWER DAY': 'Power day', 'EPISODIC PIVOT': 'Episodic pivot', 'PATTERN BREAKOUT': 'Pattern breakout' })[m[1]] + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + ', back on' + volSay(full); }
     if (/ POWER DAY/.test(b.title)) { const n = (/^★+/.exec(b.title) || [''])[0].length; return 'Power day' + (n ? ', ' + STARS_SAY[Math.min(n, 3)] : '') + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + volSay(full); }
     if (isStart(b)) return 'Start day' + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + volSay(full);
+    if (isNewsGap(b)) return newsGapSay(b);
     if (/ W (CROSSING THE 200|closed over its 200)/.test(b.title)) return 'W ' + (/CROSSING/.test(b.title) ? 'crossing' : 'closed over') + ' the two hundred, ' + (b.sym || '').split('').join(' ');
     /* "Theme moving up, Cybersecurity, 3 breakouts" (the user, Nov 18 2026) */
     if (b.box === 't') { const m = /(THEME|GROUP) MOVING UP: ([^(:]+)(?: \([^)]*\))?: (\d+) morning breakouts/.exec(b.title); return (m && m[1] === 'GROUP' ? 'Group' : 'Theme') + ' moving up' + (m ? ', ' + m[2].trim().replace(/&/g, 'and') + ', ' + m[3] + ' breakouts' : ''); }
@@ -5310,6 +5320,21 @@ defCalc('industry_perf', {
       });
       saveDay('sent', [...sent]); saveDay('log', log.slice(0, LOG_MAX)); saveDay('gm', gm);
     }
+    /* before the open, 9:15-9:30 ET: the job's NEWS GAP heads-ups only (radar/newsgap.py; the block above starts at 9:30).
+       A pop-up, the chime and the voice for the last 10 minutes' ones, a line in 👀 for each */
+    safe('News gaps', () => {
+      const nw = nyNow();
+      if (!alertsOn || ['Sat', 'Sun'].includes(nw.wd) || nw.m < 555 || nw.m >= 570) return;
+      let any = false;
+      ((SRV && SRV.date === todayNY() && SRV.items) || []).forEach((it) => {
+        if (!/:newsgap$/.test(String(it.key)) || sent.has(it.key)) return;
+        sent.add(it.key); any = true;
+        const [H, M] = it.time.split(':').map(Number);
+        if (nw.m - (H * 60 + M) <= 10) notify(it.title, it.msg, it.tv, it.key);
+        log.unshift(logLine(((H % 12) || 12) + ':' + String(M).padStart(2, '0') + ' ' + (H < 12 ? 'AM' : 'PM'), it.title, it.msg, it.key, ldocA, new Set()));
+      });
+      if (any) { saveDay('sent', [...sent]); saveDay('log', log.slice(0, LOG_MAX)); }
+    });
     /* ⏰ the pre-market grades (the user, Nov 4 2026: "anything changes, I get an alert in a pre-market box"): Claude's (the
        8:45 grading, saved by about 8:57) and the code's (8:45 / 8:55 / 9:00). A gap-up whose grade becomes A+ / A / B,
        changes, or loses it: one pop-up per update (each source), a line per stock in the Pre-market box with both grades;
@@ -5840,9 +5865,9 @@ defCalc('industry_perf', {
           /* ⚡ Episodic pivots the same way (the user, Dec 1 2026: "hve alerts would in in episodic box and sub type", "1# do it"): Power day, EP, EP pullback, HVE */
           const EK = { power: 'power', ep: 'ep', epr10: 'epp', epb10: 'epp', epr21: 'epp', epb21: 'epp', hve: 'hve', hve950: 'hve' };
           const PK = { breakout: 'bo', basebreak: 'bo', confirm: 'conf', gapbase: 'gob', gob1: 'gob', gob5: 'gob', gob950: 'gob', gob2x: 'gob', gobopen: 'gob', pop: 'pop', s3: 's3', trend: 'trend' };
-          const HK = { start: 'start', early: 'early', near: 'early', ema21zone: 'e21', zone: 'zone', reclaimbo: 'back', rangebo: 'range', gob950: 'gob', gob2x: 'gob', ebdr: 'short', ebdr2: 'short', parag: 'short' };
+          const HK = { start: 'start', newsgap: 'news', early: 'early', near: 'early', ema21zone: 'e21', zone: 'zone', reclaimbo: 'back', rangebo: 'range', gob950: 'gob', gob2x: 'gob', ebdr: 'short', ebdr2: 'short', parag: 'short' };
           const TY = code === 'e' ? [['power', 'Power day'], ['ep', 'EP'], ['epp', 'EP pullback'], ['hve', 'HVE'], ['other', 'Other']] : code === 'p' ? [['bo', 'Breakout'], ['conf', 'Breakout confirmed'], ['gob', 'Gap out of base'], ['pop', 'Pop'], ['s3', '3-SETUPS'], ['trend', 'TREND'], ['other', 'Other']] : code === 'z' ? [['touch', 'Touched buy point'], ['o', '📈 Morning'], ['n', '📊 Not in trend'], ['p', '🎯 Pattern'], ['l', '🚀 Launch'], ['e', '⚡ EP'], ['b', '↩️ Pullback'], ['d', '🔻 Short']]
-            : [['start', 'Start day'], ['early', 'Early gap'], ['e21', '21 EMA'], ['zone', 'Retest zone'], ['back', 'Back over level'], ['range', 'Falling range'], ['gob', 'Gap out of base'], ['short', 'Short ready'], ['other', 'Other']];
+            : [['start', 'Start day'], ['news', 'News gap'], ['early', 'Early gap'], ['e21', '21 EMA'], ['zone', 'Retest zone'], ['back', 'Back over level'], ['range', 'Falling range'], ['gob', 'Gap out of base'], ['short', 'Short ready'], ['other', 'Other']];
           const tyOf = code === 'e' ? (x) => (/^[^—]* POWER DAY/.test(x) ? 'power' : EK[lineKey(x).split(':')[1] || ''] || 'other') : code === 'p' ? (x) => PK[lineKey(x).split(':')[1] || ''] || 'other' : code === 'z' ? (x) => (/:touch$/.test(lineKey(x)) ? 'touch' : boxOf0(x)) : (x) => HK[lineKey(x).split(':')[1] || ''] || 'other';
           const TKEY = code === 'e' ? 'radar-alerts-eptype' : code === 'p' ? 'radar-alerts-pattype' : code === 'z' ? 'radar-alerts-droptype' : 'radar-alerts-headtype';
           const n = {}; lines.forEach((o) => { const t = tyOf(o.x); n[t] = (n[t] || 0) + 1; });

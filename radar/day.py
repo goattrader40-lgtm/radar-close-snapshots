@@ -140,7 +140,7 @@ def live_once():
             files.append(hp)
         load_alert_state()
         r = sh(sys.executable, os.path.join(HERE, "alerts.py"), os.path.join(OUT, "live.json"), os.path.join(OUT, "launch.json"),
-               os.path.join(OUT, "alerts.json"), *premarket_args(), *morning_args(), *lists_args(), *resistance_args(), *events_args(), *epp_args(), *para_args(), *hve_args(), check=False)
+               os.path.join(OUT, "alerts.json"), *premarket_args(), *codenews_args(), *morning_args(), *lists_args(), *resistance_args(), *events_args(), *epp_args(), *para_args(), *hve_args(), check=False)
         log((r.stdout or r.stderr).strip()[-600:])
         if r.returncode == 0 and os.path.exists(os.path.join(OUT, "alerts.json")):
             files.append(os.path.join(OUT, "alerts.json"))
@@ -308,6 +308,37 @@ def premarket_args():
     return ["--premarket", p] if os.path.exists(p) else []
 
 
+def codenews_args():
+    """the code's news of the day (radar-data codegrade.json), for the early heads-up of a gap under the 50 EMA, as an
+    alerts.py argument; read once it is today's (the last pre-market run is 9:20)"""
+    p = os.path.join(OUT, "codenews.json")
+    try:
+        if json.load(open(p)).get("day") == now().date().isoformat() and time.time() - os.path.getmtime(p) < 3600:
+            return ["--codenews", p]
+    except Exception:
+        pass
+    txt = data_file("codegrade.json")
+    if txt:
+        open(p, "w").write(txt)
+    return ["--codenews", p] if os.path.exists(p) else []
+
+
+def newsgap_once():
+    """the NEWS GAP heads-up before the open (radar/newsgap.py; the user, Dec 1 2026), after a pre-market scan from 9:20"""
+    need = {"codenews.json": data_file("codegrade.json"), "launch.json": main_file("setups/launch.json")}
+    if not all(need.values()) or not os.path.exists(os.path.join(OUT, "pm_themes.json")):
+        return
+    for n, txt in need.items():
+        open(os.path.join(OUT, n), "w").write(txt)
+    load_alert_state()
+    r = sh(sys.executable, os.path.join(HERE, "newsgap.py"), os.path.join(OUT, "premarket_live.json"), os.path.join(OUT, "launch.json"),
+           os.path.join(OUT, "alerts.json"), os.path.join(OUT, "codenews.json"), os.path.join(OUT, "pm_themes.json"), check=False)
+    txt = (r.stdout or r.stderr).strip()
+    log("news gap:", txt[-600:])
+    if r.returncode == 0 and " 0 new" not in txt and "newsgap: no " not in txt and os.path.exists(os.path.join(OUT, "alerts.json")):
+        sh(sys.executable, os.path.join(HERE, "publish.py"), "alerts " + now().strftime("%F %H:%M"), os.path.join(OUT, "alerts.json"))
+
+
 def fast_window(x):
     """the 1-minute checks run in the morning and the last hour (the user's choice, Oct 29 2026)"""
     return (9, 31) <= x < (12, 0) or (15, 0) <= x < (16, 0)
@@ -327,7 +358,7 @@ def fast_once():
         return
     sh(sys.executable, os.path.join(HERE, "livelog.py"), out, need[0], load_history(), os.path.join(OUT, "sipcal.json"), check=False)   # the morning record
     load_alert_state()
-    r = sh(sys.executable, os.path.join(HERE, "alerts.py"), out, need[0], os.path.join(OUT, "alerts.json"), "--fast", *premarket_args(), *mo, *lists_args(), *resistance_args(), *events_args(), *epp_args(), *para_args(), *hve_args(), check=False)
+    r = sh(sys.executable, os.path.join(HERE, "alerts.py"), out, need[0], os.path.join(OUT, "alerts.json"), "--fast", *premarket_args(), *codenews_args(), *mo, *lists_args(), *resistance_args(), *events_args(), *epp_args(), *para_args(), *hve_args(), check=False)
     txt = (r.stdout or r.stderr).strip()
     if r.returncode == 0 and " 0 new," not in txt:
         log("fast:", txt[-600:])
@@ -536,6 +567,11 @@ def day():
                 pm_once()
             except Exception as e:
                 log("pre-market scan failed:", e)
+            if (9, 20) <= hm(now()) < (9, 30):          # the gaps with their own news, before the open (about 9:21 and 9:26)
+                try:
+                    newsgap_once()
+                except Exception as e:
+                    log("news gap failed:", e)
         # the code grader (radar/codegrade.py) at 8:45, 8:55 and 9:00, right after that update's pre-market prices, so its
         # grades are in by 9:05 for the user's picks (the user, Nov 4 2026: each run takes about 40 seconds), then 9:10 and
         # 9:20 (the user: "pre-market is 8:45 to 9:25": a grade that changes until then still alerts); GitHub's own

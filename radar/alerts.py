@@ -471,6 +471,25 @@ def ep_names(doc):
     return [(s_, r_, False) for s_, r_ in w.items()] + [(s_, r_, True) for s_, r_ in (doc.get("ep_watch") or {}).items() if s_ not in w]
 
 
+NO_OWN_NEWS = ("No company news", "Sector move", "Earlier news")
+
+
+def code_news(cg):
+    """{symbol: row} of the code's news file of the day (radar-data codegrade.json: its graded rows and its news rows)"""
+    return {**((cg or {}).get("news") or {}), **((cg or {}).get("rows") or {})}
+
+
+def own_news(r):
+    """the words of a stock's own company news today from its code-news row ("Contract / agreement: Hut 8 Signs 18-Year,
+    $7.2 Billion Lease ..."), or '' when it has none: no row, a gap-down row, "No company news", a "Sector move" (other
+    stocks of its theme gapping) or "Earlier news" (a past session's). The user, Dec 1 2026: "5%+ gaps with news" """
+    c = str((r or {}).get("catalyst") or "").strip()
+    if not c or c.startswith(NO_OWN_NEWS) or (r.get("direction") or "up") != "up":
+        return ""
+    why = str(r.get("reason") or "").strip()
+    return c + (": " + (why[:157] + "..." if len(why) > 160 else why) if why else "")
+
+
 def find_early(live, doc, now=None):
     """the early heads-up, 9:31-9:34 (every minute): the shape of a big gap-up from the first minutes' prices, before
     the volume pace means anything (the opening auction is most of the first minutes' volume). The full alert follows
@@ -505,7 +524,11 @@ def find_early(live, doc, now=None):
         # a big gap still under the 50 EMA (the user, Dec 1 2026: "why it only shows $be as a heads up today.. there were so
         # many names out there such as $hut, $cbrs"; CBRS gapped 17.0% to $114.90 under its 50 EMA $124.84, VICR 11.9%, AEHR
         # 9.1%: their first alert came 9:35-9:46 as a 📊 breakout / START DAY): a heads-up only, no shape, no volume
-        under50 = not (epgap or catalyst or launch) and bool(s50) and price <= s50 and price >= EP_MIN_PRICE and gap >= EARLY_UNDER50_GAP
+        # with company news of its own today (the code's news file, --codenews): from 5% ("You can do 5%+ gaps with news"; HUT
+        # gapped 7.6% on its $7.2 billion lease)
+        nw = own_news((doc.get("_code_news") or {}).get(sym))
+        under50 = (not (epgap or catalyst or launch) and bool(s50) and price <= s50 and price >= EP_MIN_PRICE
+                   and gap >= (EARLY_UNDER50_NEWS_GAP if nw else EARLY_UNDER50_GAP))
         if not (epgap or catalyst or launch or under50):
             continue
         ern = q[6] if len(q) > 6 else None
@@ -522,6 +545,7 @@ def find_early(live, doc, now=None):
                     f"gap {gap:+.1f}% · ${price:.2f} ({chg:+.1f}%)"
                     + (f" · was under its {' & '.join(under)}, now above the 50 EMA & 200 SMA" if under and price > s50 and over200 else "")
                     + (f" · under its 50 EMA ${s50:.2f}: a start-day candidate" if under50 else "")
+                    + (f" · news: {nw}" if under50 and nw else " · no company news found" if under50 else "")
                     + (f" · under its 200 SMA ${s200:.2f}" if s200 and not over200 else "") + lvl
                     + f" · base high ${pivot:.2f} " + ("cleared" if price > pivot else "not cleared")
                     + (f" · vol {rv:.1f}x so far (rough: the opening auction)" if rv else "")
@@ -531,6 +555,7 @@ def find_early(live, doc, now=None):
 
 
 EARLY_UNDER50_GAP = 8.0       # the gap a stock still under its 50 EMA needs for its early heads-up ($10+; the user, Dec 1 2026)
+EARLY_UNDER50_NEWS_GAP = 5.0  # ... and with company news of its own today
 EARLY_LIST_GAP = 5.0          # the gap a followed name needs for its early heads-up
 
 
@@ -2623,6 +2648,13 @@ def main():
         except Exception as e:
             print(f"no pre-market grades: {e}", file=sys.stderr)
     today = now.date().isoformat()
+    # the code's news of the day (radar-data codegrade.json), for the early heads-up of a gap under the 50 EMA
+    if "--codenews" in sys.argv:
+        try:
+            cg_ = json.load(open(sys.argv[sys.argv.index("--codenews") + 1]))
+            doc["_code_news"] = code_news(cg_) if cg_.get("day") == today else {}
+        except Exception as e:
+            print(f"no code news: {e!r}", file=sys.stderr)
     try:
         state = json.load(open(state_p))
     except Exception:
