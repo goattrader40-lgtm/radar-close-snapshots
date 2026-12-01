@@ -233,6 +233,25 @@ def fnum(x, nd=2):
     return None if x is None or (isinstance(x, float) and math.isnan(x)) else round(float(x), nd)
 
 
+HALF_DAY_X = 6.5 / 3.5       # a 1:00 PM close: 3.5 of the 6.5 hours
+
+
+def half_day(d):
+    """the market's 1:00 PM closes: the day after Thanksgiving, Dec 24 on a weekday, Jul 3 when Jul 4 is a Tuesday to Friday
+    (the bars agree: the market's median relative volume was 0.37x Nov 28 2025, 0.31x Dec 24 2025, 0.39x Nov 27 2026)"""
+    y, m, dd = int(d[:4]), int(d[5:7]), int(d[8:10])
+    wd = datetime.date(y, m, dd).weekday()
+    if m == 12 and dd == 24:
+        return wd < 5
+    if m == 7 and dd == 3:
+        return wd in (0, 1, 2, 3)
+    if m == 11:
+        first = datetime.date(y, 11, 1).weekday()
+        thanks = 1 + (3 - first) % 7 + 21            # the 4th Thursday
+        return dd == thanks + 1
+    return False
+
+
 class Arr:
     """one stock's daily arrays, plus the launch-day tests for every bar"""
 
@@ -254,6 +273,11 @@ class Arr:
         avg20 = np.full(n, np.nan)
         avg20[1:] = roll_mean(v, 20)[:-1]
         self.rv = v / avg20
+        # the start day's volume test only: a half day's volume counts for a full day, x 6.5 / 3.5 hours (the user, Dec 1 2026:
+        # "fix it for half days so we dont miss stuff like cohr!!!!": COHR Nov 27 2026, the day after Thanksgiving, +14.07%
+        # over its 21 EMA on 0.67x of a full day = 1.2x; with it PLTR, QCOM, NXPI, HYMC that day and RIOT, STNE Nov 28 2025;
+        # no start day lost). The launch, power day and every other volume rule keep the plain number
+        self.rv_start = np.array([self.rv[i] * HALF_DAY_X if half_day(st.dates[i]) else self.rv[i] for i in range(n)])
         self.hi20 = np.full(n, np.nan)          # highest high of the previous 20 days = the top of the base
         for i in range(L["base_days"], n):
             self.hi20[i] = h[i - L["base_days"]:i].max()
@@ -397,7 +421,7 @@ class Arr:
         st = self.st
         c = st.c
         n = L["start_down_look"]
-        ok = bool(i >= max(self.start, n + 2) and self.liquid[i] and self.rv[i] >= L["start_rv"]
+        ok = bool(i >= max(self.start, n + 2) and self.liquid[i] and self.rv_start[i] >= L["start_rv"]
                   and (c[i - 1] < self.e21[i - 1] or c[i - 1] < self.e50[i - 1]) and c[i] > self.e21[i]
                   and sum(1 for k in range(i - n, i) if c[k] < self.e21[k]) >= L["start_down"] and self.e21[i - 1] < self.e21[i - 1 - n]
                   and not self.red_inside(i)
