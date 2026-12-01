@@ -39,7 +39,7 @@ Alerts, each stock and kind once a day (alerts.json keeps what was sent, on the 
               not a flag line, not a pop) and opens above it and above its 50 EMA today (your rule, Nov 1 2026; the 50 EMA Dec 1
               2026). Only
               stocks with an ADR of 4%+, 600K+ shares and $30M+ a day (20-day averages) and a $700M+ market cap. Four
-              alerts: the gap (at any volume until 9:50 since Dec 1 2026, the pace in the text), the 1-minute opening range high broken and the 5-minute one (each with
+              alerts (since Dec 1 2026 one entry, the 3-minute opening range high, in place of the two below): the gap (at any volume until 9:50 since Dec 1 2026, the pace in the text), the 1-minute opening range high broken and the 5-minute one (each with
               its stop, the range's low, and the risk in ADRs), and at 9:50 the volume check: under 2x = out, whatever
               the trade. A trigger after 9:50 needs 2x+. The stock's other alerts (breakout, touch) stay quiet that day
   reclaimbo   the breakout undercut & reclaim: a launch that closed under its breakout level 2+ days (holding over the 50
@@ -124,7 +124,7 @@ MAX_TRIGGERS = 15             # triggers a run that always get their own push (a
 # the buys (the user, Nov 3 2026: "so it gets my attention"); everything else is a heads-up. The 21 EMA retest alone is a
 # heads-up (the user: "21 ema retest is not a strong sign by itself"); with the breakout level under it (ema21bl) a trigger
 TRIGGERS = {"power", "catalyst", "basebreak", "launch", "reversal", "laggard", "breakout", "retest", "reclaimbo2",
-            "ema50", "push", "pop", "gapbase", "gob1", "gob5", "confirm", "s3", "ema21bl", "ep", "mbo", "mbo2", "epb10", "epb21",
+            "ema50", "push", "pop", "gapbase", "gob1", "gob3", "gob5", "confirm", "s3", "ema21bl", "ep", "mbo", "mbo2", "epb10", "epb21",
             "ebd",                # ebd: the earnings breakdown, the short side (the user, Nov 28 2026)
             "paras", "parar", "parac",      # parabolic shorts: the short, its re-entry, the cover at the next close
             "hve"}                          # on pace for its highest volume ever (the user, Dec 1 2026: "so i can position right")
@@ -138,7 +138,7 @@ TRIGGERS = {"power", "catalyst", "basebreak", "launch", "reversal", "laggard", "
 # line in the log only, quiet (the user, Nov 30 2026: "do it as others like morning ... just once back on then quiet",
 # "i want log line for those 2 boxes back on"; PANW Nov 30 2026 came back in 🎯 at 9:41 and could have rung again)
 BACK_EP = ("power", "ep")
-BACK_PATTERN = ("breakout", "confirm", "gapbase", "gob1", "gob5", "basebreak", "pop", "s3")
+BACK_PATTERN = ("breakout", "confirm", "gapbase", "gob1", "gob3", "gob5", "basebreak", "pop", "s3")
 BACK_PATTERN_RV = 1.5
 BACK_EVERY = 15
 BACK_RE = re.compile(r"^(" + "|".join(BACK_EP + BACK_PATTERN) + r")back\d{4}$")
@@ -175,7 +175,7 @@ KIND_WORDS = {"ebd": "earnings breakdown (short)", "ebdr": "earnings breakdown r
               "power": "power day", "catalyst": "catalyst gap", "basebreak": "base high cleared", "launch": "launch",
               "reversal": "reversal launch", "laggard": "laggard launch", "reclaimbo": "back over its breakout level",
               "reclaimbo2": "breakout undercut & reclaim", "ema50back": "back over the 50 EMA", "ema50": "50 EMA undercut & reclaim",
-              "push": "push", "pop": "pop", "gapbase": "gap out of base", "gob1": "gap out of base", "gob5": "gap out of base", "gobopen": "not a gap out of base",
+              "push": "push", "pop": "pop", "gapbase": "gap out of base", "gob1": "gap out of base", "gob3": "gap out of base", "gob5": "gap out of base", "gobopen": "not a gap out of base",
               "s3": "3-SETUPS trigger", "early": "early gap", "near": "gapping to the buy point", "ep": "episodic pivot",
               "mbo": "morning breakout", "mbo2": "breakout, not in trend",
               "parag": "parabolic gap up (short watch)", "paras": "parabolic short", "parar": "parabolic short re-entry",
@@ -1261,14 +1261,16 @@ def find_gob(live, doc, now=None):
         if rv < need and m >= 20:
             continue
         out.append((f"{sym}:gapbase", f"{sym} GAP OUT OF BASE" + (f" · FLAT BASE, {r['gap_base_flat']['n']} touches" if flat_text(r) else ""), f"{base} · now ${price:.2f} ({chg:+.1f}%)" + tail
-                    + (f" · volume under {need:g}x: the 1- / 5-minute entry alerts wait for {need:g}x" if rv < need else "")
-                    + f" · the entry: over the 1-minute or the 5-minute opening range high, the stop its low; out at 9:50 if the volume pace isn't {need:g}x",
+                    + (f" · volume under {need:g}x: the 3-minute entry alert waits for {need:g}x" if rv < need else "")
+                    + f" · the entry: over the 3-minute opening range high, the stop its low; out at 9:50 if the volume pace isn't {need:g}x",
                     "default", tvs))
         if rv < need:
             continue                                    # the volume pace your rule needs at the buy: 1x+
-        out.append((f"{sym}:gob1", f"{sym} gap out of base: 1-min high broke", base + tail, "high", tvs))
-        if m >= 5:
-            out.append((f"{sym}:gob5", f"{sym} gap out of base: 5-min high broke", base + tail, "high", tvs))
+        # one entry alert, the 3-minute opening range high (the user, Dec 1 2026: "3 alerts too much for this kind of move
+        # ..  931 good..and maybe we just do 2min/3min orh breakout", then "test it then go live" on Claude's 3-minute; were
+        # the 1-minute and the 5-minute highs, gob1 / gob5: AZTA that day rang 9:31, 9:31 and 9:37)
+        if m >= 3:
+            out.append((f"{sym}:gob3", f"{sym} gap out of base: 3-min high broke", base + tail, "high", tvs))
         if m >= 20 and rv >= big:                       # after a gap alert only (main())
             out.append((f"{sym}:gob2x", f"{sym} gap out of base: volume now {rv:.1f}x", f"the volume pace reached {big:g}x+ · ${price:.2f} ({chg:+.1f}%) · {base}"
                         + since(r), "default", tvs))
@@ -1475,8 +1477,8 @@ def still_holds(key, title, found_keys, live, doc, memo):
     if kind == "reversal":                   # in the top half of today's range
         lo_, hi_ = got("lo", chart_low_today), got("hi", chart_high_today)
         return bool(lo_ and hi_ and price - lo_ >= 0.5 * (hi_ - lo_))
-    if kind in ("gob1", "gob5"):             # the opening range's high broken, the price over its low (the stop)
-        rg = gob_range(got("bars", gob_bars), 1 if kind == "gob1" else 5)
+    if kind in ("gob1", "gob3", "gob5"):     # the opening range's high broken, the price over its low (the stop)
+        rg = gob_range(got("bars", gob_bars), int(kind[3]))
         return bool(rg and rg[2] and price > rg[1])
     if kind in ("ep", "power"):              # it opened under its 21-day closing high: over the 3-minute range too
         return ep_orh_ok(sym, price)[0]
@@ -2853,17 +2855,17 @@ def main():
         state["sent"].append(a_[0])
     passed = []
     for key, title, msg, prio, tvs in new:
-        if title is not None and key.endswith((":gapbase", ":gob1", ":gob5", ":gob950", ":gob2x")):
+        if title is not None and key.endswith((":gapbase", ":gob1", ":gob3", ":gob5", ":gob950", ":gob2x")):
             # gap out of base: the opening ranges from today's 1-minute chart; the 9:50 check only after a gap alert
             sym_ = key.split(":")[0]
             if key.endswith(":gob950"):
                 # only for a gap alerted before 9:50
                 if not any(it.get("key") == f"{sym_}:{k_}" and it.get("time", "99:99") < "09:50"
-                           for it in state.get("items", []) for k_ in ("gapbase", "gob1", "gob5")):
+                           for it in state.get("items", []) for k_ in ("gapbase", "gob1", "gob3", "gob5")):
                     continue
             elif key.endswith(":gob2x"):
                 # the volume reached 2x: only for a gap already alerted today, at an earlier check
-                gi_ = [it for it in state.get("items", []) for k_ in ("gapbase", "gob1", "gob5") if it.get("key") == f"{sym_}:{k_}"]
+                gi_ = [it for it in state.get("items", []) for k_ in ("gapbase", "gob1", "gob3", "gob5") if it.get("key") == f"{sym_}:{k_}"]
                 if not gi_ or any(float(v_) >= 2 for it in gi_ for v_ in re.findall(r"vol (\d+(?:\.\d+)?)x", it.get("msg", ""))):
                     continue                            # no gap alert yet, or one that already said 2x+
             else:
@@ -2877,7 +2879,7 @@ def main():
                     if one:
                         msg += f" · the 1-min range ${one[1]:.2f}-${one[0]:.2f}"
                 else:
-                    n_ = 1 if key.endswith(":gob1") else 5
+                    n_ = int(key[-1])
                     rg = gob_range(gbars[sym_], n_)
                     if not (rg and rg[2] and q_ and q_[0] > rg[1]):
                         print(f"{key}: the {n_}-min high not broken yet ({rg}), not sent")

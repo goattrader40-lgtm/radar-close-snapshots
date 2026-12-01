@@ -404,6 +404,17 @@ alone.
   three times, the user went live). Rules workbook: the "Base breakout of a list stock" row.
   **If the same three rules applied to every 🎯 breakout** (shown to the user, no decision): of Dec 1's 30 Launches / 3-SETUPS
   breakout alerts 20 were under 1x when they rang, 3 not yet over the 5-minute range high (GRND, TRVI, EL).
+- **LIVE (the user's "test it then go live", Tue Dec 1 2026 ~3 PM ET; branch test/gob3 merged with main). NOT SEEN ON A LIVE
+  SESSION: first check Wed Dec 2.** **Gap out of base: one entry alert, the 3-minute opening range high** (key `:gob3`, "COHR
+  gap out of base: 3-min high broke", from 9:33, 1x+, the stop the range's low), in place of the 1-minute and the 5-minute
+  ones (`:gob1` / `:gob5`, no longer sent; the page still knows them for old lines). The user: "lets just do only one 3 alerts
+  too much for this kind of move.. 931 good..and maybe we just do 2min/3min orh breakout... instead of 1min and 5min what you
+  recommend?so we have 2 alerts instead of 3" (AZTA Dec 1 rang 9:31, 9:31, 9:37); Claude recommended the 3-minute (the ⚡ EP
+  alerts and the 📊 box use it) and told the user their own entry is the 5-minute high. The 9:31 gap alert, the 9:47 official
+  open check, the 9:50 volume check and the 2x notice are unchanged. radar/alerts.py find_gob / still_holds / main, the page
+  (voice "gap out of base, 3-minute high", box, tab, end-of-day names), the legend, the rules workbook. Tested: `--regress`
+  the same; find_gob at 9:31-9:40 (gapbase from 9:31, gob3 from 9:33), gob_range on a made-up first 5 minutes, still_holds
+  before / after the break; the page with a COHR gob3 line, desktop and phone, 0 errors. No 2-year check (an alert's timing).
 - **Answered, no change**: the engine's "Flat base" pattern (25+ sessions, 15% deep at most) does not read COHR / POWL as
   one, on a list or not; the user's flat base = the new touch tag. Offered: the engine's pattern following the user's
   definition (a main pattern change, the 2-year check first). C (the base breakout for all 902 launch-watch stocks): 44 were
