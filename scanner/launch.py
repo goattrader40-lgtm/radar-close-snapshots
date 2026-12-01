@@ -172,7 +172,11 @@ L = dict(off_200=2, bo_adr=0, bo_rv=1, leg_adr=1.25, flag_adr_min=1.25, flag_adr
          # was 5 sessions, "getting old agreed" Nov 15)
          # start_off_adr: off the Start days table on a close that many ADRs under the start day's close (Nov 17 2026); start_from: the
          # table shows no start day before this date (the user, Nov 17 2026: "i want to start it fresh and see how it does")
-         start_adr=1, start_pct=4, start_pct_adr=0.8, start_rv=1, start_gap=5, start_look=40, start_list_days=0, start_off_adr=1, start_from="2026-11-01",
+         # start_rv 0.8 (the user, Dec 1 2026: "ok move it", the volume only: "dont touch adr or percent change"; was 1; FPS, GLW,
+         # CIEN, VRT Dec 1 2026 sat at 0.75-0.97x most of the day; CIEN's start is then Nov 30 2026 at 276.41 on 0.91x, WULF's Nov 30
+         # at 11.91 on 0.94x. 2 years, 2,900 stocks: 502 start days on 0.8-1x next to 1,989 on 1x+, ran 20%+ in 20 days 25% / 25%,
+         # failed in 5 days 39% / 34%). reset_rv: the new trend start after a reset, which puts a stock back on Launches, keeps 1x
+         start_adr=1, start_pct=4, start_pct_adr=0.8, start_rv=0.8, reset_rv=1, start_gap=5, start_look=40, start_list_days=0, start_off_adr=1, start_from="2026-11-01",
          # start_late_adv / start_late_adr: once the start has run start_late_adv ADRs, a close start_late_adr ADRs under the 21 EMA
          # takes it off the table (Nov 17 2026)
          start_late_adv=2, start_late_adr=1,
@@ -1454,7 +1458,7 @@ def reset_start(a, j):
     """the NEW TREND START after a top on day j (L reset): reset_base, and day j is a start day (not only the first) that closes
     over both EMAs and over the last lower high"""
     c = a.st.c
-    if not L["reset"] or not a.start_raw(j) or not (c[j] > a.e21[j] and c[j] > a.e50[j]):
+    if not L["reset"] or not a.start_raw(j) or not a.rv_start[j] >= L["reset_rv"] or not (c[j] > a.e21[j] and c[j] > a.e50[j]):
         return None
     rb = reset_base(a, j)
     return rb if rb and c[j] > a.st.h[rb[4]] else None
