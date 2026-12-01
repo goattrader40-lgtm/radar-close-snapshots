@@ -19,7 +19,10 @@ On the list: a stock that is LIQUID on its tagged day (the Launches liquidity: p
 same numbers as every list), the newest tagged day of the last `look` sessions. No gap, no 50 EMA, no 200 SMA rule.
 Off the list: a close under the close of the day before the tagged day (the whole day given back; the study of Dec 1 2026,
 scanner/probe_hve.py: the most durable of four off rules, 9% of the 20% runners lost against 18% for the day's low and 34%
-for the body's low), a newer tagged day (the row moves to it), `look` sessions, or your x on the page.
+for the body's low), a newer tagged day (the row moves to it), `look` sessions, your x on the page, or a collapsed ADR
+(the user, Dec 1 2026, "agree": a buyout pins the stock, SGRY Oct 26 2026 +47.6%, BRZE Oct 20 +51.7%, PTC Oct 5 +33.5%): once
+`off_adr_days` sessions have passed, the average daily range of the sessions after the tagged day under `off_adr` % (the
+Launches list's 3.2%).
 
 watch: for every stock liquid at this close, the records tomorrow's volume is read against (radar/alerts.py find_hve):
 [record of the whole history or None, its day, record without the first day (a stock under a year) or None, its day,
@@ -35,7 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 YEAR = 250
-P = dict(look=60, min_bars=20, split=0.02)
+P = dict(look=60, min_bars=20, split=0.02, off_adr=3.2, off_adr_days=5)
 
 
 def settings():
@@ -103,6 +106,13 @@ class Rec:
         return None
 
 
+def adr_after(st, k, i):
+    """the average daily range (high / low - 1, %) of the sessions after bar k up to bar i, or None before off_adr_days of them"""
+    if i - k < P["off_adr_days"]:
+        return None
+    return float(100 * (st.h[k + 1:i + 1] / st.l[k + 1:i + 1] - 1).mean())
+
+
 def fnum(x, nd=2):
     return None if x is None or not np.isfinite(x) else round(float(x), nd)
 
@@ -140,19 +150,22 @@ def build(A, cal, hvol, days=0):
             if not t:
                 continue
             on = bool((c[k + 1:i + 1] >= c[k - 1]).all()) if k < i else True
+            ad = adr_after(st, k, i)
+            flat = ad is not None and ad < P["off_adr"]          # pinned (a buyout): off
+            on = on and not flat
             if newest is None:
                 newest = k
                 if on and i - k < P["look"]:
                     rows.append(row_of(s, a, R, k, i, t, tv))
             if days and i - k < days:
                 d = row_of(s, a, R, k, i, t, tv)
-                d.update(on_list=bool(on and newest == k and i - k < P["look"]), newest=bool(newest == k))
+                d.update(on_list=bool(on and newest == k and i - k < P["look"]), newest=bool(newest == k), adr_after=fnum(ad, 1), flat=bool(flat))
                 tagged.append(d)
             elif not days:
                 break
     rows.sort(key=lambda r: (r["date"], r["chg_pct"] or 0), reverse=True)
     doc = dict(date=today, made_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-               rules=dict(P, year=YEAR, off="a close under the close of the day before the tagged day"),
+               rules=dict(P, year=YEAR, off="a close under the close of the day before the tagged day; or the average daily range after it under off_adr % (off_adr_days+ sessions)"),
                hvol_saved_at=(hvol or {}).get("saved_at"), rows=rows, watch_fields=["record_all", "record_all_date", "record_ex_first_day", "record_ex_first_day_date", "avg_vol_20", "tv"],
                watch=watch)
     if days:
