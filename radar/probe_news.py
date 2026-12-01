@@ -8,7 +8,7 @@ import codegrade as cg
 
 if __name__ == "__main__":
     asof = next((x.split("=", 1)[1] for x in sys.argv if x.startswith("--asof=")), None)
-    a = [x for x in sys.argv[1:] if not x.startswith("--asof=")]
+    a = [x for x in sys.argv[1:] if not x.startswith("--")]
     S = {r["symbol"]: r for r in json.load(open(a[0]))}
     now = datetime.datetime.fromisoformat(asof).replace(tzinfo=cg.NY) if asof else datetime.datetime.now(cg.NY)
     day = now.date().isoformat()
@@ -55,5 +55,30 @@ if __name__ == "__main__":
         if "_error" in H:
             o["headline_error"] = H["_error"]
         out["stocks"][sym] = o
+    # --find=Word: every headline of the window, whatever its tags, that has the word (is the news in the feed at all?)
+    word = next((x.split("=", 1)[1] for x in sys.argv if x.startswith("--find=")), None)
+    if word:
+        import urllib.parse, urllib.request
+        hdr = {"APCA-API-KEY-ID": os.environ.get("ALPACA_KEY_ID", ""), "APCA-API-SECRET-KEY": os.environ.get("ALPACA_SECRET", "")}
+        z = lambda t: t.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        tok, seen, hits = None, 0, []
+        try:
+            for _ in range(80):
+                q = {"start": z(t_from), "end": z(now), "limit": 50, "sort": "asc", "include_content": "false"}
+                if tok:
+                    q["page_token"] = tok
+                with urllib.request.urlopen(urllib.request.Request("https://data.alpaca.markets/v1beta1/news?" + urllib.parse.urlencode(q), headers=hdr), timeout=30) as r:
+                    d = json.load(r)
+                for n in d.get("news", []):
+                    seen += 1
+                    if re.search(word, (n.get("headline") or "") + " " + (n.get("summary") or ""), re.I):
+                        hits.append({"at": n.get("created_at"), "title": n.get("headline"), "summary": (n.get("summary") or "")[:300],
+                                     "source": n.get("source"), "symbols": n.get("symbols"), "url": n.get("url")})
+                tok = d.get("next_page_token")
+                if not tok:
+                    break
+        except Exception as ex:
+            out["find_error"] = repr(ex)[:200]
+        out["find"] = {"word": word, "headlines_read": seen, "hits": hits}
     json.dump(out, open(a[1], "w"), indent=1)
     print(json.dumps(out)[:3000])

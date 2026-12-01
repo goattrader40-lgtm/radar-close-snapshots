@@ -190,6 +190,25 @@ def money_max(s):
     return best
 
 
+def money_first(s):
+    """the first dollar amount in a text: a release's own figure is in its title (HUT Dec 1 2026: "Hut 8 Signs 18-Year,
+    $7.2 Billion Lease ..."; the biggest one there, $35.4 billion, is all of its leases together)"""
+    for m in re.finditer(MONEY, s, re.I):
+        try:
+            return float(m.group(1).replace(",", "")) * UNIT[m.group(2).lower()]
+        except ValueError:
+            pass
+    return 0.0
+
+
+# a court paper filed as an exhibit (a settlement notice, a stipulation, a complaint) is no release: never the row's text
+# (HUT Dec 1 2026: an 8-K 8.01 with "IN THE UNITED STATES DISTRICT COURT ... NOTICE OF PENDENCY AND PROPOSED SETTLEMENT OF
+# STOCKHOLDER DERIVATIVE MATTERS" came before the lease's release and filled the News text)
+LEGAL = re.compile(r"\bIN THE (?:UNITED STATES|U\.S\.) (?:DISTRICT|BANKRUPTCY) COURT\b|\bCOURT OF CHANCERY\b|\bNOTICE OF PENDENCY\b|"
+                   r"\bSTIPULATION (?:AND AGREEMENT )?OF SETTLEMENT\b|\bPlaintiffs?,? v\.", re.I)
+CONTRACT = r"\b(?:contract|award(?:ed)?|order|agreement|lease|partnership|collaboration)\b"
+
+
 def earnings_news(e, direction):
     """the Earnings tab's numbers (or the same fields worked out for the backtest) -> (grade, catalyst, reason, inflection, score)"""
     rs, gr, pg = e.get("rev_surprise"), e.get("rev_growth"), e.get("rev_prev_growth")
@@ -258,8 +277,9 @@ def classify(fs, texts, direction, mcap, e=None):
     deli = [f for f in fs if f["form"] == "8-K" and "3.01" in items(f)]
     erel = [f for f in fs if (f["form"] == "8-K" and "2.02" in items(f)) or (f["form"] == "6-K" and re.search(r"results|earnings|quarter", texts.get(f["acc"], ("", ""))[1][:600], re.I))]
     alltxt = " ".join(t[1][:4000] for t in texts.values())
-    head = " ".join(t[1][:700] for t in texts.values())
-    lead = " ".join(tidy(t[1])[:700] for t in texts.values())      # the same, for the reason shown (no exhibit header)
+    read = [t for t in texts.values() if not LEGAL.search(tidy(t[1])[:700])]   # the releases: not a court paper
+    head = " ".join(t[1][:700] for t in read)
+    lead = " ".join(tidy(t[1])[:700] for t in read) or " ".join(tidy(t[1])[:700] for t in texts.values())   # the same, for the reason shown (no exhibit header)
     srcs = [texts[f["acc"]][0] for f in fs if f["acc"] in texts and texts[f["acc"]][0]] or [f["base"] for f in fs][:3]
     out["sources"] = srcs[:3]
     if offer or re.search(r"pricing of (?:its |an? |the )?(?:upsized )?(?:underwritten |public |registered direct |private )?offering|"
@@ -299,12 +319,18 @@ def classify(fs, texts, direction, mcap, e=None):
         out.update(news="A" if direction == "down" else "C", catalyst="Failed trial", reason=lead[:200])
     elif re.search(r"positive (?:topline|top-line|phase)|met (?:its|the) primary endpoint|statistically significant", head, re.I):
         out.update(news="B" if direction == "up" else "C", catalyst="Positive trial data", reason=lead[:200], inflection="New business", inflection_score=5)
-    elif re.search(r"\b(?:contract|award(?:ed)?|order|agreement|lease|partnership|collaboration)\b", head, re.I) and money_max(head) > 0:
-        v = money_max(head)
+    elif re.search(CONTRACT, head, re.I) and money_max(head) > 0:
+        # the release that holds the deal gives the text, the link and the amount: its first dollar figure (the title's),
+        # not the biggest one of every filing (the user, Dec 1 2026, HUT: the row said $35,400M, the lease is $7.2 billion)
+        url, t = next((x for x in read if re.search(CONTRACT, x[1][:700], re.I) and money_max(x[1][:700]) > 0), read[0])
+        own = tidy(t)[:700]
+        v = money_first(own) or money_max(head)
         share = v / (mcap * 1e9) if mcap else 0
         g = "A" if share >= 0.25 else "B" if share >= 0.05 else "C"
+        if url:
+            out["sources"] = ([url] + [u for u in out["sources"] if u != url])[:3]
         out.update(news=g if direction == "up" else "C", catalyst="Contract / agreement",
-                   reason=f"{lead[:160]} ... (${v / 1e6:,.0f}M = {share * 100:.0f}% of the market cap)",
+                   reason=f"{own[:160]} ... (${v / 1e6:,.0f}M = {share * 100:.0f}% of the market cap)",
                    inflection="New business" if g == "A" else "None", inflection_score=7 if g == "A" else 0)
     elif direction == "up" and (re.search(LEADER_IN, head, re.I) or
                                 any(f["form"] == "8-K" and "5.02" in items(f) and re.search(LEADER_IN, texts.get(f["acc"], ("", ""))[1][:3000], re.I) for f in fs)):
@@ -755,6 +781,7 @@ NOISE = re.compile(r"inducement|equity awards? to|announces? (?:the )?(?:date|da
                    re.I)                                # notices, not news (OCUL Nov 6: inducement awards; ACCV / KOPN: a results date)
 OPINION = re.compile(r"ahead of (?:its |the )?(?:q\d )?earnings|into earnings|before earnings|earnings preview|is it a buy|should you buy|"
                      r"buy the dip|stocks? to buy|worth buying|time to buy", re.I)   # a view, not an event (NVDA Nov 6: "Ahead of Earnings: Is It a Buy?")
+MASTER_AGR = re.compile(r"\bmaster\b.{0,40}\bagreement\b", re.I)
 MINOR = ("In the news", "Analyst note")                 # the stock's own, but no event: a sector move stays the label
 SUFFIX = re.compile(r"\b(?:inc|incorporated|corp|corporation|co|company|ltd|limited|plc|holdings?|group|n\.?v|s\.?a|se|ag|the|class [a-c])\b\.?", re.I)
 GENERIC = {"american", "first", "general", "united", "national", "global", "international", "applied", "advanced", "new", "digital",
@@ -807,9 +834,13 @@ def best_headline(sym, name, arts, kinds=None):
         if not t or LIST_ART.search(t) or NOISE.search(t) or not mentions(t, sym, name):
             continue
         kind = "In the news" if OPINION.search(t) else next((k for k, rx in KINDS if re.search(rx, t, re.I)), "In the news")
+        if kind == "Takeover / sale talk" and MASTER_AGR.search(t):
+            kind = "Deal / contract"                    # an agreement between companies, not a sale of this one
         if kinds and kind not in kinds:
             continue
-        got.append((RANK.index(kind), n.get("created_at") or "", kind, t, n))
+        # a deal with its dollar amount is the news of the day: before sale talk (HUT Dec 1 2026: "Hut 8 Signs $7.2 Billion
+        # Data Center Lease Agreement", not "Hut 8 Subsidiaries Enter Master Buyout Agreement with American Bitcoin ...")
+        got.append((-1 if kind == "Deal / contract" and money_max(t) > 0 else RANK.index(kind), n.get("created_at") or "", kind, t, n))
     if not got:
         return None
     # an event: the earliest (the release, not the follow-ups); a minor item: a "why is it moving" piece first, the newest
@@ -843,7 +874,8 @@ def use_headlines(allr, H, S):
 
 def sector_moves(out, news, every, S):
     """a gap with no news of its own today (none, a routine filing, earnings before the last close, a board change: news
-    C), while 3+ stocks of its theme (with nothing at all: or of its industry), itself included, gap 5%+ the same way:
+    C), while 3+ stocks of its theme (with nothing at all: or of its group, or of its industry among the gappers without
+    a moving theme or group of their own), itself included, gap 5%+ the same way:
     "Sector move: <group>", the biggest peers named, those with their own news, then its own item (the user, Nov 6 2026:
     ~60 chip and AI-hardware names up 5-20%). Only the catalyst and the reason change, the news grade stays C."""
     allr = {**news, **out}                              # the same dicts: the changes land in both
@@ -851,11 +883,21 @@ def sector_moves(out, news, every, S):
     for sym, r in out.items():
         side.setdefault(sym, r["direction"])
     themes = lambda sym: [t.strip() for t in str((S.get(sym) or {}).get("themes") or "").split(" | ") if t.strip()]
+    # after its themes: its group (the portal's Groups: INFQ = Quantum Computing), then the old industry tag, where only
+    # the gappers that don't already move with a theme or group of their own count (the user, Dec 1 2026: INFQ read "Sector
+    # move: Software" because the crypto miners MSTR, CLSK, BTDR and SHAZ carry that tag: "infq is quantum its not software")
+    grp = lambda sym: [x for x in [(S.get(sym) or {}).get("group")] if x]
     inds = lambda sym: [S[sym]["industry"]] if (S.get(sym) or {}).get("industry") else []
     members = {}
     for sym, d in side.items():
-        for t in themes(sym) + inds(sym):
+        for t in dict.fromkeys(themes(sym) + grp(sym)):     # a theme and a group of the same name: counted once
             members.setdefault((t, d), []).append(sym)
+    moving = lambda sym, d: any(len(members.get((t, d), [])) >= 3 for t in themes(sym) + grp(sym))
+    imem = {}
+    for sym, d in side.items():
+        if not moving(sym, d):
+            for t in inds(sym):
+                imem.setdefault((t, d), []).append(sym)
     weak = weak_news
     own = {s: r["catalyst"] for s, r in allr.items() if not weak(r)}
     for sym, r in allr.items():
@@ -863,10 +905,10 @@ def sector_moves(out, news, every, S):
             continue
         nothing = r["catalyst"] in ("No company news", "Not at the SEC")
         best = None                                     # its theme with the most such gappers (the portal's groups: CRWV
-        for cands in (themes(sym), inds(sym) if nothing else []):   # Neoclouds, not Software); its industry only when
-            m = max(((t, members.get((t, r["direction"]), [])) for t in cands), key=lambda x: len(x[1]), default=None)   # it has
-            if m and len(m[1]) >= 3:                    # nothing of its own (VCEL: "After earnings", not "Biotechnology")
-                best = m
+        for cands, mm in ((themes(sym), members), (grp(sym) if nothing else [], members), (inds(sym) if nothing else [], imem)):   # Neoclouds,
+            m = max(((t, mm.get((t, r["direction"]), [])) for t in cands), key=lambda x: len(x[1]), default=None)   # not Software); its group
+            if m and len(m[1]) >= 3:                    # or industry only when it has nothing of its own (VCEL: "After
+                best = m                                # earnings", not "Biotechnology")
                 break
         if not best:
             continue
