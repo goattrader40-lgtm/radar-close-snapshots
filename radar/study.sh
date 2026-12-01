@@ -13,10 +13,22 @@
 #                 (history/gapdown_news_request.json) -> radar-study, gapdown_news.json.gz
 #   gapdaily      the same stock-days' daily bars from Alpaca, to check Yahoo's (the gap, the close before) -> radar-study, gapdown_daily.json.gz
 #   start2        start days: why WULF / NET / COHR, the half days, EARLY START counts, RSI divergence -> radar-data probe_start2.json
+#   hvol          every stock's record volume from Yahoo's whole daily history -> radar-data hvol.json
+#   hvedry        the HVE list of this branch, not saved to main -> radar-data hve_dry.json
 #   hve           the volume tags HVE / HVIPO / HV1 on the 2-year bars with Yahoo's whole history: counts, outcomes, off rules -> radar-data probe_hve.json
 set -e
 CMD="$1"
 case "$CMD" in
+  hvol)     # every stock's record volume (radar/hvol.py) -> radar-data hvol.json (the Saturday job's run, by hand)
+    git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data && git show origin/radar-data:stocks.json > /tmp/stocks.json
+    python3 radar/hvol.py /tmp/stocks.json /tmp/hvol.json && python3 radar/publish.py "record volumes" /tmp/hvol.json;;
+  hvedry)   # tonight's HVE list on this branch, not saved to main -> radar-data hve_dry.json (with every tagged day of 60 sessions)
+    pip install --quiet numba numpy pandas
+    python3 scanner/fetch.py /tmp/bars.json.gz
+    git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data
+    mkdir -p /tmp/rd && for f in stocks themes hvol; do git show origin/radar-data:$f.json > /tmp/rd/$f.json; done
+    python3 scanner/hve.py --bars /tmp/bars.json.gz --stocks /tmp/rd/stocks.json --hvol /tmp/rd/hvol.json --out /tmp/hve_dry.json --days 60
+    python3 radar/publish.py "hve dry run" /tmp/hve_dry.json;;
   hve)
     pip install --quiet numba numpy pandas
     python3 scanner/fetch.py /tmp/bars.json.gz
