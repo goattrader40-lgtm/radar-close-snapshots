@@ -689,7 +689,13 @@ def live(pm_path, stocks_path, earn_path, out_path, asof=None, grade=True):
     except Exception as ex:
         EN = {}
         print("earlier news:", repr(ex)[:160])
-    sector_moves(out, news, every, S)
+    try:                                                # the themes' families (radar-data themes.json, next to stocks.json)
+        AREA = {t["theme"]: t.get("category") for t in json.load(open(os.path.join(os.path.dirname(stocks_path), "themes.json")))
+                if t.get("category") and t.get("category") != "Auto groups"}
+    except Exception as ex:
+        AREA = {}
+        print("theme families:", repr(ex)[:120])
+    sector_moves(out, news, every, S, AREA)
     for sym, x in EN.items():
         use_earlier(allr[sym], x)
     if not grade:                                       # the early news runs: pmnews.json, no rows
@@ -872,32 +878,34 @@ def use_headlines(allr, H, S):
     print("headlines used as the catalyst:", n)
 
 
-def sector_moves(out, news, every, S):
+FAMILY_MIN = 5              # gappers of a theme family (a broad area) for "Sector move: <family>"
+
+
+def sector_moves(out, news, every, S, area=None):
     """a gap with no news of its own today (none, a routine filing, earnings before the last close, a board change: news
-    C), while 3+ stocks of its theme (with nothing at all: or of its group, or of its industry among the gappers without
-    a moving theme or group of their own), itself included, gap 5%+ the same way:
+    C), while 3+ stocks of its theme (with nothing at all: or 3+ of its group, 5+ of its themes' family, or, for a stock
+    with no theme and no group, 3+ of its industry), itself included, gap 5%+ the same way:
     "Sector move: <group>", the biggest peers named, those with their own news, then its own item (the user, Nov 6 2026:
     ~60 chip and AI-hardware names up 5-20%). Only the catalyst and the reason change, the news grade stays C."""
     allr = {**news, **out}                              # the same dicts: the changes land in both
+    area = area or {}                                   # {theme: its family}, from themes.json
     side = {g["symbol"]: g["direction"] for g in every}
     for sym, r in out.items():
         side.setdefault(sym, r["direction"])
     themes = lambda sym: [t.strip() for t in str((S.get(sym) or {}).get("themes") or "").split(" | ") if t.strip()]
-    # after its themes: its group (the portal's Groups: INFQ = Quantum Computing), then the old industry tag, where only
-    # the gappers that don't already move with a theme or group of their own count (the user, Dec 1 2026: INFQ read "Sector
-    # move: Software" because the crypto miners MSTR, CLSK, BTDR and SHAZ carry that tag: "infq is quantum its not software")
+    # after its themes: its group (the portal's Groups), then its themes' family (AI & Semis, AI Infrastructure ...: 5+
+    # gappers, a family is broad). The old industry tag only for a stock with no theme and no group, counting only such
+    # stocks (the user, Dec 1 2026: INFQ read "Sector move: Software" because the crypto miners MSTR, CLSK, BTDR and SHAZ
+    # carry that tag: "infq is quantum its not software"; HUT's tag is "Consumer Lending")
     grp = lambda sym: [x for x in [(S.get(sym) or {}).get("group")] if x]
-    inds = lambda sym: [S[sym]["industry"]] if (S.get(sym) or {}).get("industry") else []
-    members = {}
+    fam = lambda sym: list(dict.fromkeys(area[t] for t in themes(sym) if area.get(t)))
+    inds = lambda sym: [S[sym]["industry"]] if (S.get(sym) or {}).get("industry") and not themes(sym) and not grp(sym) else []
+    members, fmem = {}, {}
     for sym, d in side.items():
-        for t in dict.fromkeys(themes(sym) + grp(sym)):     # a theme and a group of the same name: counted once
+        for t in dict.fromkeys(themes(sym) + grp(sym) + inds(sym)):   # a theme and a group of the same name: counted once
             members.setdefault((t, d), []).append(sym)
-    moving = lambda sym, d: any(len(members.get((t, d), [])) >= 3 for t in themes(sym) + grp(sym))
-    imem = {}
-    for sym, d in side.items():
-        if not moving(sym, d):
-            for t in inds(sym):
-                imem.setdefault((t, d), []).append(sym)
+        for t in fam(sym):
+            fmem.setdefault((t, d), []).append(sym)
     weak = weak_news
     own = {s: r["catalyst"] for s, r in allr.items() if not weak(r)}
     for sym, r in allr.items():
@@ -905,10 +913,11 @@ def sector_moves(out, news, every, S):
             continue
         nothing = r["catalyst"] in ("No company news", "Not at the SEC")
         best = None                                     # its theme with the most such gappers (the portal's groups: CRWV
-        for cands, mm in ((themes(sym), members), (grp(sym) if nothing else [], members), (inds(sym) if nothing else [], imem)):   # Neoclouds,
-            m = max(((t, mm.get((t, r["direction"]), [])) for t in cands), key=lambda x: len(x[1]), default=None)   # not Software); its group
-            if m and len(m[1]) >= 3:                    # or industry only when it has nothing of its own (VCEL: "After
-                best = m                                # earnings", not "Biotechnology")
+        for cands, mm, need in ((themes(sym), members, 3), (grp(sym) if nothing else [], members, 3),   # Neoclouds, not Software);
+                                (fam(sym) if nothing else [], fmem, FAMILY_MIN), (inds(sym) if nothing else [], members, 3)):   # the
+            m = max(((t, mm.get((t, r["direction"]), [])) for t in cands), key=lambda x: len(x[1]), default=None)   # rest only when it
+            if m and len(m[1]) >= need:                 # has nothing of its own (VCEL: "After earnings", not "Biotechnology")
+                best = m
                 break
         if not best:
             continue
