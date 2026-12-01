@@ -49,7 +49,7 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
-## Status of the session "Radar: why only BE as a heads up (Dec 1)" (Tue Dec 1 2026 ~1:25 PM ET -; session_01PkbDahhbBXmScmCcHeQjQA; in progress)
+## Status at the end of the session "Radar: why only BE as a heads up (Dec 1)" (Tue Dec 1 2026 ~1:25 PM - ~5 PM ET; session_01PkbDahhbBXmScmCcHeQjQA)
 
 - **LIVE (the user's "looks good ..go live", Tue Dec 1 2026 afternoon; branch test/early-under50 merged with main). NOT SEEN ON
   A LIVE SESSION: first run Wed Dec 2, 9:20-9:29 (the NEWS GAP alert) and 9:31 (the EARLY under the 50 EMA).** The user: "why
@@ -112,7 +112,20 @@ alone.
 - **For reference**: the estimate for the no-news 9:31 line at 8%+: 109
   in 60 sessions, none on 38 days (daily bars, Aug 28 - Nov 20).
 - **First checks (Wed Dec 2)**: alerts.json items with keys ending :newsgap (and summary:newsgap09xx) timed 09:2x; the day
-  job's log line "news gap: newsgap: N new"; at 9:31 an :early item titled "... EARLY: big gap under its 50 EMA".
+  job's log line "news gap: newsgap: N new"; at 9:31 an :early item titled "... EARLY: big gap under its 50 EMA". Ask the user:
+  did the combined alert reach the phone with its lines, did its tap open the portal, did the 👀 box hold every stock with
+  its news at 9:28 (the user: "wouldnt it be inside heads up box at 928 when i want to look at it?": yes, the lines stay all
+  day; only the combined pop-up fades), and how the voice sounded.
+- **Test only: nothing waiting for a go.** test/early-under50 and test/newsgap-low are merged into main. test/pmvol-hist (the
+  study tool: radar/probe_pmvolhist.py, tools/pmvolhist.sh, the radar-tools line `case $CMD in newsgrade|pmvolhist)`) is never
+  meant for main: the tools job's step is at GitHub's size limit (main was within 4 characters of it; a new command has to
+  share an existing line or the workflow stops parsing).
+- **Open, the user's call**: the pop-up of the combined alert fades (make it stay?); the sympathy names come from themes.json
+  only, so a stock with no theme of its own shows none (CBRS) and a stock outside the theme is never tied (SHAZ with HUT); a
+  news gap counts as "alerting today" for a GROUP MOVE like any heads-up (not discussed); the 30%-over-the-52-week-low rule
+  is not applied to the NEWS GAP alert (not discussed).
+- **How it went**: I told the user the combined alert would show "all in one place" before checking that the 👀 lines were
+  collapsed on the page; they had to ask three times. Check on the page what a click really shows before saying yes.
 
 ## Status at the end of the session "Radar: EP list HVE sub-tab and alert (Dec 1)" (Tue Dec 1 2026 ~10:20 AM - ~2 PM ET; session_01PkbDamA6hmyGhP93HkCjcZ)
 
