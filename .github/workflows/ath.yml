@@ -26,3 +26,5 @@ jobs:
           git show origin/radar-data:stocks.json > /tmp/stocks.json
           python3 radar/ath.py /tmp/stocks.json /tmp/ath.json
           python3 radar/publish.py "all-time highs" /tmp/ath.json
+          python3 radar/hvol.py /tmp/stocks.json /tmp/hvol.json      # the record volumes, for the HVE list and its alert (Dec 1 2026)
+          python3 radar/publish.py "record volumes" /tmp/hvol.json

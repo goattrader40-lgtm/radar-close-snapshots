@@ -3744,6 +3744,12 @@ def main():
             write_dip(os.path.join(os.path.dirname(os.path.abspath(a.out)), "dip.json"), A, cal)
         except Exception as e:
             print("dip data failed:", repr(e))
+        try:                                     # the HVE list (Watchlist tab) and tomorrow's record volumes (the ⚡ ON PACE FOR HVE alert): its own file
+            import hve
+            hve.write(os.path.join(os.path.dirname(os.path.abspath(a.out)), "hve.json"), A, cal,
+                      os.path.join(os.path.dirname(a.stocks or ""), "hvol.json"))
+        except Exception as e:
+            print("hve list failed:", repr(e))
         try:                                     # the EP pullbacks (Watchlist tab + the live READY / BUY alerts): its own file
             write_ep_pullback(os.path.join(os.path.dirname(os.path.abspath(a.out)), "ep_pullback.json"), A, cal, a.stocks, a.alerts)
         except Exception as e:
