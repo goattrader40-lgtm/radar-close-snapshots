@@ -233,6 +233,7 @@ def git_show(repo, sha, path):
 extra = {}   # session -> (kind, {symbol: (close, prev_close or None, volume or None)})
 hl = defaultdict(dict)    # symbol -> session -> (high, low), Yahoo daily bars (US-domiciled stocks)
 snapf = {}                # symbol -> row of the user's close snapshot for the newest session (Yahoo, all listings)
+snapc = defaultdict(dict)  # session -> symbol -> that day's close in any of the user's close snapshots (Yahoo)
 if HAVE_OZK:
     for sha, t in commits(ozk):
         if t.hour >= 16: sess = t.date() if trading(t.date()) else prev_trading(t.date())
@@ -258,6 +259,8 @@ if CLOSE_REPO:
         sess = datetime.date.fromisoformat(dates.most_common(1)[0][0])
         # use it only if it was saved after that day's 4 PM close (a run during market hours is a partial day)
         if not trading(sess) or t < datetime.datetime.combine(sess, datetime.time(16, 0), NY): continue
+        for r in rows:   # every after-close snapshot of the day: an evening re-run can lose a row (SNDK Nov 27 2026)
+            if r.get("date") == str(sess) and r.get("close"): snapc[sess].setdefault(r["symbol"], num(str(r.get("close"))))
         if sess in extra and extra[sess][0].startswith("your close"): continue
         mine = [r for r in rows if r.get("date") == str(sess) and r.get("close")]
         extra[sess] = ("your close snapshot (Yahoo)",
@@ -281,13 +284,13 @@ for sess in sorted(x for x in extra if x > sessions[-1]):
             fill[s] = (prev, (prev / hist[s][before][0] - 1) * 100, None)
         p0 = fill[s][0] if s in fill else hist[s].get(last, (None,))[0]
         if not p0: continue
-        base = prev or p0
-        # the file's previous close is Yahoo's last bar before this day, split-adjusted (a split day reads right); when
-        # Yahoo skipped days it is an older close (SNDK Nov 30 2026: Nov 19's 94.395, not Nov 27's 85.36, so -4.84%
-        # instead of +5.24%; the user, Dec 1 2026: "simple fix"). Our own previous close wins unless the gap looks like a
-        # split (40%+ either way)
-        if prev and p0 and 1 / 1.4 < prev / p0 < 1.4: base = p0
-        upd[s] = (close, (close / base - 1) * 100, vol)
+        # the file's previous close is Yahoo's last bar before this day (split-adjusted, so a split day reads right); when
+        # Yahoo skipped days it is an older close (SNDK Nov 30 2026: Nov 19's 94.395, so -4.84% instead of +5.24%; the user,
+        # Dec 1 2026: "simple fix"): then the previous day's close saved in our own close snapshot wins, unless the gap
+        # looks like a split (40%+ either way)
+        own = snapc.get(last, {}).get(s)
+        if prev and own and abs(prev / own - 1) > 0.005 and 1 / 1.4 < prev / own < 1.4: prev = own
+        upd[s] = (close, (close / (prev or p0) - 1) * 100, vol)
         moved += abs(close - p0) > 1e-9
     if not upd or moved / len(upd) < 0.5:                          # mostly unchanged prices: stale file
         print(f"warning: {kind} for {sess} looks stale; skipped", file=sys.stderr); break
