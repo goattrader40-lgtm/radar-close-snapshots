@@ -101,7 +101,8 @@ alone.
      move: Software" (the crypto miners MSTR, CLSK, BTDR, SHAZ carry the Software tag; HUT's tag is "Consumer Lending").
   Tested: radar-tools `pmnews 2026-12-01T08:06` and `codelive` on the test branch vs the live files (56 gappers): HUT and INFQ
   as above; 11 labels change, no news grade changes (AEHR / ICHR "AI & Semis", BE / STRL "AI Infrastructure", SBET "Crypto
-  Treasuries"; BRUN, RELY, SECZ lose a junk industry label). **Known loss, told to the user, who went live as it is**: the
+  Treasuries"; BRUN, RELY, SECZ lose a junk industry label). Confirmed on the live 8:56 AM run (HUT the lease text and link, INFQ
+  "No company news"). **Known loss, told to the user, who went live as it is**: the
   miners USAS / EMAT lose "Sector move: Mining & Metals" (their themes and groups had under 3 gappers); offered: allow the
   industry tag when a stock's whole group shares it. No `--regress` (nothing under scanner/), no 2-year check, no Launches
   rebuild. Rules workbook: the "News for every 5%+ gapper" row.
@@ -109,11 +110,28 @@ alone.
   probe_newsraw.json): what the news code sees for a stock (each filing's documents, the one picked, their first words and
   dollar figures; every headline the feed tags with it and how it was read); `--find` searches every headline of the window.
   The tools job's step is at GitHub's size limit: new commands go in their own script under tools/.
-- **INFQ's NVDA news (Dec 1): not in our feed.** None of the 926 headlines Alpaca carried from the Nov 30 close to 8:35 AM names
-  Infleqtion or INFQ, and there is no SEC filing; the user's screenshot: "Infleqtion $INFQ plans to install the first
-  neutral-atom quantum computer at NVIDIA's quantum research center ...". **Agreed ("2b#yes cand be as 2nd source"): Yahoo as a
-  second headline source** (the open item from the AZTA session, Nov 16-17: Yahoo's publish times have to be captured first).
-  Being looked at; nothing built.
+- **LIVE (the user's "go test it and then go live", Tue Dec 1 2026 ~9:00 AM ET; branch test/yahoo-news merged with main):
+  Yahoo as a second headline source.** INFQ gapped 17% on its NVIDIA news (the user's screenshot: "Infleqtion $INFQ plans to
+  install the first neutral-atom quantum computer at NVIDIA's quantum research center ..."): none of the 926 headlines Alpaca
+  carried from the Nov 30 close to 8:35 AM names Infleqtion or INFQ, no SEC filing; Yahoo had Business Wire 5:00 AM and MT
+  Newswires 5:58 AM. The user: "2b#yes cand be as 2nd source". radar/codegrade.py: headlines(..., yahoo_from=) adds
+  yahoo_headlines (Yahoo's search, the newest 12 items a stock, 8 at a time, 25 seconds a run at most: YAHOO_BUDGET; published
+  since the last close, tagged with the stock, not from the opinion / after-the-move sites: YAHOO_SKIP) to Alpaca's for the
+  news runs and the grading (live()) and for the morning alerts' news line (stock_news, today's part); earlier_news (the last
+  2 sessions) stays Alpaca only. Both sources go through best_headline as before (the biggest kind of event, the earliest of
+  that kind); a headline alone stays news C. Yahoo not answering = Alpaca's only (a print, no error).
+  Tested: the saved Yahoo answers through the filter (INFQ, HUT, BE, CBRS), then radar-tools `codelive` on the test branch
+  next to the live 8:56 AM run (57 gappers): no news grade and no grade changes; Yahoo answered from GitHub; 8 labels gain
+  their own news (INFQ "Deal / contract (headline): Infleqtion, Nvidia to Collaborate on Quantum Error Correction ... (MT
+  Newswires 5:58 AM ET)"; BE the SpaceX order, IBD 8:24 AM; AEHR an order, FAC, OPTX, ADEA a buyback, SNDX, REAX), HUT's and
+  CBRS's headlines an hour or two earlier (PR Newswire 6:30, GlobeNewswire 5:00). The portal legend (News) and the rules
+  workbook ("News for every 5%+ gapper") say it. No `--regress`, no 2-year check, no Launches rebuild.
+  **To watch**: Yahoo's newest 12 items only: on a very busy stock the morning's release can roll off later in the day (the
+  alerts' news line after the open); headline picks of after-the-move pieces (BE: "Bloom Energy Rockets On Huge SpaceX AI Data
+  Center Order" at 8:24 AM, not the 4:19 AM "Market Chatter: SpaceX to Deploy Bloom Energy Systems ...", which has no deal
+  word); Yahoo refusing GitHub's servers some day (the job's print "yahoo headlines: ... not answered").
+- **First checks**: Wed Dec 2's 8:05 news run: pmnews.json rows with a headline from a wire (Business Wire, PR Newswire,
+  GlobeNewswire, MT Newswires); a contract row's text and amount; "Sector move: <theme family>" rows.
 
 ## Status of the session "Radar: SNDK 1W/3M display + TradingView export in Groups (Dec 1)" (Tue Dec 1 2026 ~8 AM ET -; session_01PkbDakCN74XTGXSU338Tw2; in progress)
 
