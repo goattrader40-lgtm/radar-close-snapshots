@@ -247,84 +247,6 @@ alone.
 - **How it went**: I told the user the combined alert would show "all in one place" before checking that the 👀 lines were
   collapsed on the page; they had to ask three times. Check on the page what a click really shows before saying yes.
 
-## Status at the end of the session "Radar: EP list HVE sub-tab and alert (Dec 1)" (Tue Dec 1 2026 ~10:20 AM - ~2 PM ET; session_01PkbDamA6hmyGhP93HkCjcZ)
-
-- **LIVE (the user's "go live", Tue Dec 1 2026 ~12:30 PM ET; branch test/hve merged with main): the HVE list (Watchlist tab) and the
-  ⚡ ON PACE FOR HVE alert. NOT SEEN ON A LIVE SESSION: the first evening scan with it is tonight's, the first possible alert Wed
-  Dec 2 from 9:45.** The user: "sub tab in ep list and alert inside ep box for hve stocks (high volume ver) but our stock liquidity
-  stays same"; "it doenst have to be gap day"; "i dotn want ep/list other reuqirmeents changes ... we do this as sub list"; "hve
-  regardless it gets to list"; HV1 "agreed but still keep it in our hve"; "agree with projections so i can position right"; "for
-  alert we can add 4%+"; "945 is good"; "20 trading days enouhg for this kind of list"; buyouts off: "agree"; example SHAZ Nov 30
-  2026 (8.14M shares vs its record 7.01M of Nov 17, +25.1%, under its 50 EMA so not on 1-EP/GAP).
-  1. **The tags** (published: TradingView "Highest Volume Ever"), an UP day (close over the close before), one a day, the
-     strongest: HVE = volume over every earlier day of the whole history; HVIPO = a stock listed under 250 sessions, over every
-     day but its first; HV1 = over the 250 sessions before (a stock listed a year+).
-  2. **The records**: radar/hvol.py -> radar-data hvol.json (Yahoo's whole DAILY history: period1=0&interval=1d; range=max
-     serves weekly / monthly bars for an old stock, which broke the first study run), every Saturday in ath.yml, by hand radar-tools
-     `hvol`. A row holds the record before a cutoff ~18 months back; the scan's own bars give every day since, so Tuesday is read
-     against Monday without waiting for Saturday. A split since the read is rescaled from ref_close. An old stock without a row:
-     HV1 only.
-  3. **The list** (scanner/hve.py, called by launch.py in the evening scan only -> setups/hve.json; the 1-EP/GAP rules untouched,
-     Launches untouched): on = liquid on its tagged day (the Launches liquidity), the newest tagged day; no gap / 50 EMA / 200 SMA
-     rule, any up day. Off = a close under the close of the day before the tagged day ("Off under"), a newer tagged day, 20
-     sessions (settings "hve" look), your x (picks.json removed_hve, hidden by the page), or pinned: 5+ sessions after the day
-     with an average daily range under 3.2% (SGRY Oct 26, BRZE Oct 20, PTC Oct 5 2026). The page: list button HVE between START
-     DAYS and TREND, buttons All / HVE / HVIPO / HV1, the box "Up 4%+ days only", Download for TradingView, the tag next to the
-     ticker on the other lists' rows (hveTag).
-  4. **The alert** (radar/alerts.py find_hve, key SYM:hve, a TRIGGER, box ⚡, tab Watchlist; day.py passes --hve setups/hve.json
-     `watch`): from 9:45, up 4%+, relative volume for the time of day x the 20-day average volume > the record of the whole
-     history (HVIPO: the record without the first day, a stock under a year); no HV1 alert. True state: out to ↓ Dropped out
-     while it no longer projects a record or is under +4%, back silently. The every-alert rule 30% over the 52-week low applies
-     (the user: "ok for now"); the 3-SETUPS 200 SMA filter does not. Voice: "On pace for highest volume ever, S H A Z, volume
-     2.6 times".
-  5. **Study** (scanner/probe_hve.py, radar-tools `hve` -> probe_hve.json; liquid stocks, Dec 2024 - Nov 2026): HVE up 4%+ (224)
-     ran 20%+ in 10 / 20 sessions 27% / 36%, failed in 5 33% (plain 4%+ up days on 1x: 14% / 27%, 32%); HVE up under 4% (84) failed
-     49%; HVIPO up 4%+ (21) 29% / 48%; HV1 up 4%+ (476) 11% / 21%: no edge (told the user; kept on the list by their choice). Off
-     rules on HVE up 4%+ (202, 74 runners): body's low lost 34% of the runners (median 6 sessions on), day's low 18% (14), the
-     close of the day before 9% (35), 50 EMA twice 18% (24). "After 3:30 PM" vs the close not tested (needs minute bars).
-  Tested: 109 tagged days of 60 sessions vs our own saved bars, all match; six read on charts (CGON, HAWK, VVV, SHAZ, GMAB,
-  CRWV); find_hve with stand-in quotes; the page in Chromium, desktop and phone, before and after the merge with main (list,
-  buttons, 4%+ box, search, download, APP's HV1 tag on 1-EP/GAP, a stand-in SHAZ:hve in ⚡ and a lost LIND:hve in ↓ Dropped
-  out), 0 page errors; `--regress`: every agreed example the same. No 2-year catalyst check (a new list beside the engine; its
-  own study above, asked first). setups/hve.json on main now = the dry run of the Nov 30 close on this code (27 names: 8 HVE, 2
-  HVIPO, 17 HV1; SHAZ, LIND, SMMT of Nov 30), so the list shows before tonight's scan. Rules workbook: the rows "HVE: record
-  volume days" and "ON PACE FOR HVE". New radar-tools commands (radar/study.sh): `hve`, `hvol`, `hvedry` (-> hve_dry.json).
-- **LIVE (the user's "go live", Tue Dec 1 2026 ~1:15 PM ET; branch test/hve-orh merged with main): the HVE alert fires on the
-  5-minute opening range breakout, and the ⚡ box has type tabs.** The user: "hve alerts would in in episodic box and sub type and
-  alert once a day with read out?"; "945 change to 5min breakout time, whenever its breaking out ouf 5min orh thats when we check
-  volume"; "1# do it"; "no need for todays low ... my bot does low of day"; on my warning that the pace is rough 9:35-9:45:
-  "thats why i places breakout of openign range high 5min".
-  1. radar/alerts.py find_hve: from 9:35 (was 9:45): up 4%+, the price over its 5-minute opening range high (opening_range_high,
-     read once a run), and then the pace projecting a record. Out of the box also when back under that high. The text says the
-     opening range high, no stop. This replaces point 4's "from 9:45" above.
-  2. docs/index.html: type tabs in ⚡ (All / Power day / EP / EP pullback / HVE, key radar-alerts-eptype), like 👀, ↓ and 🎯.
-     Not built (offered, not chosen): an HVE tab of its own in ↓ Dropped out (a failed one counts under "⚡ EP").
-  Tested: find_hve with stand-in quotes (fires 9:36 over the high, nothing 9:34, nothing back under it); the page in Chromium
-  on Dec 1's real alerts + a stand-in SHAZ:hve, desktop and phone (All 6, Power day 1, EP 1, EP pullback 3, HVE 1; the HVE tab
-  shows only SHAZ), 0 page errors; `--regress` the same. No 2-year check, no Launches rebuild (an alert's timing and a page
-  tab). Rules workbook: the "ON PACE FOR HVE" row.
-- **LIVE (the user's "go live and wrap up", Tue Dec 1 2026 ~2 PM ET; branch test/hve950 merged with main): the 9:50 check of an
-  ON PACE FOR HVE alert.** The user: "you can have another confirmaiton lets say around 945-950 to verify that todays it hve
-  day", "agreed do it" (my picks: 9:50, confirmed loud, faded quiet). radar/alerts.py hve_check (key SYM:hve950; inside
-  find_hve, fed state items): each stock whose ON PACE alert came before 9:50 gets one line at the first check from 9:50 that
-  has its quote (a stock on no list: the next 5-minute check, the text still says "at 9:50"); only the volume pace is read
-  again. Over the record: "SHAZ HVE CONFIRMED at 9:50 +8.7%" (a trigger by its title, is_trigger; voice "H V E confirmed, S H
-  A Z, volume 2.7 times"; stays in ⚡, the HVE tab; left out of update_holding). Not: "LIND HVE pace faded at 9:50: OUT"
-  (quiet; the page files it in ↓ Dropped out). An alert from 9:50 on gets none. Tested: stand-in quotes (nothing 9:49; 9:50
-  one confirmed, one faded; no repeat; a 9:52 alert none); the page in Chromium on Dec 1's real alerts + stand-in lines,
-  desktop and phone, 0 page errors; `--regress` the same. No 2-year check, no Launches rebuild. Rules workbook: the row "HVE:
-  the 9:50 check".
-- **Test only: nothing** (test/hve, test/hve-orh and test/hve950 are all merged into main).
-- **Offered, not chosen**: an HVE tab of its own in ↓ Dropped out; "after 3:30 PM" vs the close for the off rule (needs minute
-  bars). **Kept by the user's choice against the numbers**: HV1 on the list (no edge in the study), HVE days up under 4% on the
-  list (failed 49%), the alert from 9:35 (the pace is rough before 9:45: the opening range breakout is the user's filter).
-- **Not tested live**: the alert and its 9:50 check on real prices; the x saving to GitHub; the Saturday hvol step; a split rescale.
-- **First checks**: Wed Dec 2 at 9:50, an alerts.json item with key ending :hve950 for each :hve item timed before 09:50; tonight's scan log line "hve: N on the list" and setups/hve.json dated Dec 1; Wed Dec 2 from 9:35 an
-  alerts.json item with key ending :hve, in ⚡, read out; Sat Dec 5 hvol.json saved_at.
-- **How it went**: I skipped the user's questions once while building ("you dint answer my questiosn"): answer every question
-  of a message first, then build.
-
-
 ## Status of the session "Radar: EP watchlist & alert box rules (Dec 1)" (Tue Dec 1 2026 ~8 AM ET -; session_01PkbDaivJS1WpWZc7thMQmh; in progress)
 
 - **LIVE (the user's "1#go live", Tue Dec 1 2026 ~8:45 AM ET; branch test/start-early merged with main): a half day's volume
@@ -604,6 +526,12 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- Moved to the archive on Dec 1 (evening; check there before raising one):
+  - HVE (the record-volume list on the Watchlist tab, the ⚡ ON PACE FOR HVE alert on the 5-minute opening range breakout and
+    its 9:50 check): never seen on a live session; first checks Wed Dec 2 (a `:hve950` item for each `:hve` item timed before
+    09:50, setups/hve.json dated Dec 1, the scan's "hve: N on the list" line); not tested live: the x saving to GitHub, the
+    Saturday hvol step, a split rescale; offered, not chosen: an HVE tab of its own in ↓ Dropped out, "after 3:30 PM" vs the
+    close for the off rule ["Radar: EP list HVE sub-tab and alert (Dec 1)"].
 - Moved to the archive on Dec 1, evening (check there before raising one):
   - First checks of Wed Dec 2 from the news session: radar-data news_seen.json exists with day 2026-12-02 and pmnews.json came
     out as usual (codegrade.yml never ran with the file); rows carry `evidence` and wire headlines; the 8:45 grading's
