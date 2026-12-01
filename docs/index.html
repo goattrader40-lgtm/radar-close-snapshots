@@ -522,6 +522,7 @@
         <h2 id="drill-h"><span id="drill-name">Names</span> <span class="tgr-lbl" id="drill-n-wrap">· <span id="drill-n">—</span> stocks<span id="drill-split" hidden> (<span id="drill-ncore">—</span> yours, <span id="drill-next">—</span> auto-added)</span></span></h2>
         <span class="tgr-ctl"><span class="tgr-seg" data-k="dord"><button data-v="fit" aria-pressed="true">Tightest first</button><button data-v="move" aria-pressed="false">Biggest move</button></span>
         <input class="tgr-search" id="drill-search" type="search" placeholder="Filter by ticker or name" aria-label="Filter names"></span>
+        <button class="tgr-lite" id="drill-dl" type="button" title="Saves the rows on screen (the theme or industry you picked, your filter and sort) as a file for TradingView: Watchlist menu → Import list">Download for TradingView</button>
       </div>
       <div class="tgr-etfs" id="drill-umb" hidden></div>
       <div class="tgr-etfs" id="drill-etfs-wrap" hidden><span>Theme ETFs on TradingView:</span><span class="tgr-tks" id="drill-etfs"></span></div>
@@ -2475,6 +2476,7 @@ defCalc('industry_perf', {
       sortStocks(rows, 'drill-table', { key: 'chg_' + S.period, dir: -1 });
     }
     rows.forEach((r) => tb.append(stockRow(r, ['symbol', 'name', 'chg_1d', 'chg_1w', 'chg_1m', 'chg_3m', 'mcap_b', 'avg_vol_30d', 'rel_vol', 'q_rev_m', 'rev_growth', 'next_q_growth', 'ind', 'themes'], symMap, extSet, fits)));
+    S.drShown = { name: S.sel.name, rows };   /* for Download for TradingView */
   };
 
   const drawGainers = (symMap) => {
@@ -4184,6 +4186,18 @@ defCalc('industry_perf', {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['###' + name + '\n' + syms.join('\n') + '\n'], { type: 'text/plain' }));
     a.download = name.replace(/[\\/:*?"<>|]+/g, '-') + ' ' + todayNY() + '.txt';
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  /* Groups & Themes: the theme or industry picked as a TradingView import file (the user, Dec 1 2026: "i want tradingview
+     download option in groups&themes ... exactly like other options"): the rows on screen in their order, one ###section */
+  $('#drill-dl').addEventListener('click', () => {
+    const D = S.drShown || { rows: [] };
+    const syms = [...new Set(D.rows.filter((r) => !(XHID['drill-table'] && XHID['drill-table'].has(r.symbol))).map((r) => r.tv_symbol || r.symbol))];
+    if (!syms.length) { toast('No rows to save.'); return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['###' + D.name + '\n' + syms.join('\n') + '\n'], { type: 'text/plain' }));
+    a.download = D.name.replace(/[\\/:*?"<>|]+/g, '-') + ' ' + todayNY() + '.txt';
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
