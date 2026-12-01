@@ -511,3 +511,5 @@ AZTA from 2026-11-11 (launch)
   2026-11-12 c 43.86 | leg 1 | Retest of the breakout level 43.76-46.41 (bodies-wicks) held | next buy point None 
   2026-11-13 c 45.65 | leg 1 | Retest of the breakout level 43.76-46.41 (bodies-wicks) held | next buy point None 
   2026-11-16 c 47.22 | leg 1 | Retest of the breakout level 43.76-46.41 (bodies-wicks) held | next buy point None 
+COHR from 2026-11-27 (pick)
+  2026-11-27 c 223.79 | leg 0 | In the base, day 21, 9% under the top 246.90 (set 2026-10-29) | next buy point 245.73 Inner base (last 20 days)
