@@ -35,7 +35,7 @@ HOLD = 60                 # the exits are followed this many sessions
 
 def history(sym):
     """(dates, volumes) of the stock's whole daily history, or None"""
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym.replace('/', '-').replace('.', '-'))}?range=max&interval=1d&includePrePost=false"
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym.replace('/', '-').replace('.', '-'))}?period1=0&period2={int(time.time())}&interval=1d&includePrePost=false"   # range=max serves monthly bars for an old stock
     for attempt in range(4):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=40) as r:
@@ -51,7 +51,12 @@ def history(sym):
                 else:
                     ds.append(d)
                     vs.append(float(v or 0))
-            return sym, (ds, np.array(vs)) if len(ds) >= 30 else None
+            if len(ds) < 30:
+                return sym, None
+            gaps = sorted((datetime.date.fromisoformat(b) - datetime.date.fromisoformat(a_)).days for a_, b in zip(ds, ds[1:]))
+            if gaps[int(0.9 * len(gaps))] > 5:           # not daily bars: don't judge a record on them
+                return sym, None
+            return sym, (ds, np.array(vs))
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return sym, None
