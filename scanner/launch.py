@@ -610,21 +610,32 @@ def group_rank(A, cal, stocks_rows, back=5):
             same[g] = best[1][6:]
     cols = [len(cal) - 1, len(cal) - 1 - back]
     calset = set(cal)
-    ret = {}                                      # {symbol: {calendar day: (1M, 3M, 6M)}}
-    for s in {x for g in names for x in mem[g]}:
+    def moves(s):                                 # {calendar day: (1M, 3M, 6M, 1W, % vs its 50 EMA)}; None = off the calendar
         st = A[s].st
         if any(d not in calset for d in st.dates):  # as the test: a stock off the market calendar is left out
-            continue
+            return None
         where = {d: i for i, d in enumerate(st.dates[-(back + 2):])}
         off = len(st.dates) - len(where)
-        ret[s] = {}
+        out_ = {}
         for k in cols:
             i = where.get(cal[k])
             if i is None:
                 continue
             i += off
-            ret[s][k] = tuple(100 * (st.c[i] / st.c[i - n] - 1) if i >= n else np.nan for n in (21, 63, 126, 5)) \
-                + (100 * (st.c[i] / A[s].e50[i] - 1) if A[s].e50[i] > 0 else np.nan,)      # [4] = % vs its 50 EMA
+            out_[k] = tuple(100 * (st.c[i] / st.c[i - n] - 1) if i >= n else np.nan for n in (21, 63, 126, 5)) \
+                + (100 * (st.c[i] / A[s].e50[i] - 1) if A[s].e50[i] > 0 else np.nan,)
+        return out_
+    ret = {}
+    for s in {x for g in names for x in mem[g]}:
+        m_ = moves(s)
+        if m_ is not None:
+            ret[s] = m_
+    # the group's other stocks (under the liquidity floors), for the leader / laggard tags only: no rank, tier or RS reads them
+    ret_all = dict(ret)
+    for s in {x for g in names for x in full[g]} - set(ret):
+        m_ = moves(s)
+        if m_ is not None:
+            ret_all[s] = m_
     P = {}
     med = {}
     with warnings.catch_warnings():
@@ -650,26 +661,31 @@ def group_rank(A, cal, stocks_rows, back=5):
     # test of Nov 2 2026: the 6 months kept an old leader on top, LITE -31% on the month). Three tags:
     #   Laggard = 10%+ under its 50 EMA (GR_LAG), or under it and 10+ points further under than the group's median stock
     #             while in the bottom half of the order (a strong group's straggler);
-    #   Leader  = #1 of the order, unless it is a laggard itself (then the group has no leader);
+    #   Leader  = #1 of the stocks the group is ranked on, unless it is a laggard itself (then the group has no leader);
     #   the rest = with the group.
     # Dec 1 2026, Optics & CPO: COHR the leader (+10% over its 50 EMA, +26% on the month); FN, VIAV, MTSI, CIEN, GLW with
     # the group; TSEM, SMTC, TTMI, MXL, LITE, AXTI, AAOI laggards (AAOI 35% under its 50 EMA).
-    order, lead, lag = {}, {}, {}
+    order, lead, lag, order_all = {}, {}, {}, {}
+    def placed(ms, R):                            # (the stocks best first, {stock: % vs its 50 EMA})
+        X = np.array([[R[s][cols[0]][h] for h in (3, 0, 1, 4)] for s in ms], dtype=float).reshape(len(ms), 4)
+        sc = np.nanmean([_pct_rank_need(X[:, h], 3) for h in range(4)], axis=0)
+        ok = sorted((j for j in range(len(ms)) if not np.isnan(sc[j])), key=lambda j: -sc[j])
+        return [ms[j] for j in ok], {ms[j]: X[j, 3] for j in ok}
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
         for g in names:
             ms = [s for s in mem[g] if s in ret and cols[0] in ret[s]]
             if len(ms) < 3:
                 continue
-            X = np.array([[ret[s][cols[0]][h] for h in (3, 0, 1, 4)] for s in ms], dtype=float).reshape(len(ms), 4)
-            sc = np.nanmean([_pct_rank_need(X[:, h], 3) for h in range(4)], axis=0)
-            ok = sorted((j for j in range(len(ms)) if not np.isnan(sc[j])), key=lambda j: -sc[j])
-            order[g] = [ms[j] for j in ok]
-            v50 = X[:, 3]
-            med = np.nanmedian(v50[ok]) if ok else np.nan
-            lag[g] = [ms[j] for n, j in enumerate(ok) if not np.isnan(v50[j]) and
-                      (v50[j] <= -GR_LAG or (n >= len(ok) / 2 and v50[j] < 0 and v50[j] <= med - GR_LAG))]
-            lead[g] = ms[ok[0]] if ok and ms[ok[0]] not in lag[g] else ""
+            order[g] = placed(ms, ret)[0]         # the place "#2 of 14": among the stocks the group is ranked on
+            # the tags: every stock of the group, the ones under the liquidity floors too (the user, Dec 1 2026, asked for
+            # CIFR and KEEL in Neoclouds); the leader is the #1 of the stocks the group is ranked on
+            al, v50 = placed([s for s in full[g] if s in ret_all and cols[0] in ret_all[s]], ret_all)
+            med50 = np.nanmedian(list(v50.values())) if v50 else np.nan
+            order_all[g] = al
+            lag[g] = [s for n, s in enumerate(al) if not np.isnan(v50[s]) and
+                      (v50[s] <= -GR_LAG or (n >= len(al) / 2 and v50[s] < 0 and v50[s] <= med50 - GR_LAG))]
+            lead[g] = order[g][0] if order[g] and order[g][0] not in lag[g] else ""
     # each stock's rank against the whole market (the user, Nov 3 2026; like IBD's RS rating): its own 1-, 3- and 6-month
     # return, each ranked as a percentile among all these stocks, averaged and ranked again; RS = 1-99 (99 = the best)
     ss = [s for s in ret if cols[0] in ret[s]]
@@ -732,7 +748,8 @@ def group_rank(A, cal, stocks_rows, back=5):
                                     hot=bool(heat.get(names[j], 0) >= GR_HOT and (br.get(names[j]) or 0) >= GR_HOT_BREADTH),
                                     median_1m=fnum(m[0], 1), median_3m=fnum(m[1], 1), median_6m=fnum(m[2], 1),
                                     order=" ".join(order.get(names[j], [])),
-                                    lead=lead.get(names[j], ""), lag=" ".join(lag.get(names[j], []))))
+                                    lead=lead.get(names[j], ""), lag=" ".join(lag.get(names[j], [])),
+                                    order_all=" ".join(order_all.get(names[j], []))))
     # wide lists (the user, Nov 12 2026: aerospace & defense stocks "popping up, not even in your theme / industry list": 40 of
     # the 60 have no theme and 45 no tight group, and they do not move together: KRMN 0.45, AVEX 0.41, BETA 0.32 vs the 0.6 a
     # pack needs): the whole broad industry as one loose list, by business. Placed among the industry groups by the same
