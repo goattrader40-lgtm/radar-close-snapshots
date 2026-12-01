@@ -49,6 +49,38 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: EP watchlist & alert box rules (Dec 1)" (Tue Dec 1 2026 ~8 AM ET -; session_01PkbDaivJS1WpWZc7thMQmh; in progress)
+
+- **LIVE (the user's "1#go live", Tue Dec 1 2026 ~8:45 AM ET; branch test/start-early merged with main): a half day's volume
+  counts for a full day in the start day's 1x volume test.** The user: "fix it for half days so we dont miss stuff like
+  cohr!!!!" (COHR Nov 27 2026, +14.07% over its 21 EMA on 0.67x, the 1:00 PM close after Thanksgiving). scanner/launch.py
+  half_day() (the day after Thanksgiving, Dec 24 on a weekday, Jul 3 when Jul 4 is Tue-Fri), Arr.rv_start = rv x 6.5 / 3.5 on
+  those days, used by start_raw only: launches, power days and every other volume rule keep the plain number; the row's Rel
+  vol stays the plain one (COHR 0.7). 2 years: +7 start days, none lost (COHR, PLTR, QCOM, NXPI, HYMC Nov 27 2026; RIOT,
+  STNE Nov 28 2025, both failed). `--regress`: every agreed example the same. Launches rebuilt (picks.yml): START DAYS 66 ->
+  71, the 5 names of Nov 27 on it. No 2-year check (a threshold on 3 days a year; the study below is its test). Rules
+  workbook: the row "Start day: a half day's volume"; the note under the START DAYS table says it.
+- **Studies (test only, scanner/probe_start2.py, radar-tools `start2` -> radar-data probe_start2.json; Dec 2024 - Nov 2026,
+  2,900 stocks). Nothing built from them: the user to decide.**
+  - Why not a start day: **WULF Nov 30** only the volume, 0.94x of the 20 sessions before (50.2M vs 53.2M; vs the 50
+    sessions before 1.16x: the user's TradingView line is the 50-day average, screenshot "Simple Volume": Volume Average
+    Lookback 50, Relative Volume Lookback 20); its live START DAY alert rang 9:57 at $11.79 (pace 1.0x). **NET Nov 27**: the
+    move +4.76% = 0.69 ADR (0.8 needed = +5.49%) and the volume 0.35x (0.65x as a full day); a start day Nov 30 (331.75).
+  - Volume 0.8-1x start days: 496 in the period, ran 20%+ in 10 / 20 days 12% / 25% (live 13% / 25%), failed in 10 days 50%
+    (46%). The 50-day average in place of the 20-day one: 1,833 start days vs 1,978, +157 / -302; the ones only the 20-day
+    rule has ran 20%+ in 20 days 30%, the ones only the 50-day has 27%: no gain.
+  - EARLY START tag (the user: "3# good option", "ok"; not built, the floor not chosen): every start test passed but the
+    volume and / or the move. Move 4%+ and 0.6 ADR, any volume: ~575 rows a year, ran 20%+ in 20 days 28%, failed in 5 days
+    39% (live start days 25% / 34%), catches NET, COHR, WULF; 1 in 10 becomes a real start day within 5 sessions, a median
+    5.8% higher.
+  - RSI divergence (RSI 14, a lower low in price with a higher RSI low within 40 sessions): no edge on the live start days
+    (350 with: ran 20%+ in 10 / 20 days 14% / 25%, without 13% / 25%); RSI under 30 at the low is worse (19% in 20 days).
+- **Answered, no change**: the 1-EP/GAP list vs the ⚡ EP alert side by side; ZS Nov 23 - 30 (no ⚡: it opened 238.01 under
+  its 21-day closing high 260.45 and peaked 247.90; CrowdStrike's all-stock deal); where the Nov 30 start-day studies were
+  (the OKTA session: volume; the short box session: the 30% rule).
+- **Seen, not fixed**: the 1-EP/GAP row of the rules workbook does not name the 50 EMA and 30%-over-the-low rules the code
+  applies (offered). My note text with an apostrophe broke the page's script on the test branch: caught before the go live.
+
 ## Status of the session "Radar: SNDK 1W/3M display + TradingView export in Groups (Dec 1)" (Tue Dec 1 2026 ~8 AM ET -; session_01PkbDakCN74XTGXSU338Tw2; in progress)
 
 - **LIVE (the user's "2#go live", Tue Dec 1 2026): Download for TradingView in Groups & Themes.** The user: "i want
@@ -58,10 +90,18 @@ alone.
   section of EXCHANGE:SYMBOL lines, file "<name> <date>.txt" (S.drShown, set by drawDrill). Tested in Chromium on
   Neoclouds & AI Hosting (15 rows, table order), with a filter, and an empty filter ("No rows to save."), desktop and phone,
   0 page errors. No rule: no workbook change, no `--regress`, no 2-year check, no Launches rebuild.
-- **Agreed, being tested ("1#simple fix")**: SNDK showed -4.84% 1D for Nov 30, really +5.24% (89.83 vs Nov 27's 85.36).
-  Yahoo's daily history for SNDK has no bars since Nov 20, so the close snapshot's prev_close is Nov 19's 94.395, and
-  radar/pipeline.py preferred that over our own saved previous close. Fix: use ours when the two disagree. Nov 27: 4 stocks
-  affected (SNDK, VABK, PRHIZ, WLYB). Alpaca isn't the source of these % columns (asked by the user).
+- **LIVE (the user's "ok go live", Tue Dec 1 2026): 1D's previous close when Yahoo skipped days.** SNDK showed -4.84% 1D
+  for Nov 30, really +5.24% (89.83 vs Nov 27's 85.36): Yahoo's daily history for SNDK has no bars since Nov 20 (maybe a
+  split then: Yahoo's Nov 19 prices look like old prices / 4; not confirmed), so the close snapshot's prev_close was Nov
+  19's 94.395, and the evening re-runs drop SNDK's row. radar/pipeline.py: snapc = every after-close snapshot's close per
+  day (an evening re-run that lost a row doesn't hide the 4:10 PM one); when the newest snapshot's prev_close differs from
+  our own snapshot's close of the session before by more than 0.5% and less than 40% (40%+ = a split: Yahoo's adjusted
+  prev stays), ours wins. A first version used our own Nasdaq last sale instead: it moved ~1,600 stocks a little
+  (Nasdaq's last sale is not the official close, TSM Nov 27 353.34): dropped. groupsdry test vs main (Nov 30 data): only
+  SNDK changed (1D -4.84 -> 5.24, 1W 0.54 -> 11.18, 1M -52.18 -> -47.12, 3M -59.40 -> -55.10, 50 EMA 156.16 -> 141.55;
+  its whole adjusted history is chained from each day's %). The user asked whether Alpaca feeds these columns: no (Nasdaq
+  files + the Yahoo close snapshot). No rule: no workbook change, no `--regress`, no 2-year check, no Launches rebuild.
+  **Check after tonight's build**: SNDK's 1D / 1W in Groups & Themes.
 
 ## Status of the session "Radar: OKTA breakout range question (Nov 30)" (Mon Nov 30 2026 ~1 PM ET -; session_01PkbDai782dZ8JgqWUX2UsL; in progress)
 
