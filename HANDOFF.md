@@ -204,6 +204,54 @@ alone.
   after a long silence and "why $hut still shows old": say when a push lands between two runs and when the page will show
   it. A plain "Ok" / "Do it" after "say test it" was taken as the go to test, never to go live.
 
+## Status of the session "Radar: EP list HVE sub-tab and alert (Dec 1)" (Tue Dec 1 2026 ~10:20 AM ET -; session_01PkbDamA6hmyGhP93HkCjcZ; in progress)
+
+- **LIVE (the user's "go live", Tue Dec 1 2026 ~12:30 PM ET; branch test/hve merged with main): the HVE list (Watchlist tab) and the
+  ⚡ ON PACE FOR HVE alert. NOT SEEN ON A LIVE SESSION: the first evening scan with it is tonight's, the first possible alert Wed
+  Dec 2 from 9:45.** The user: "sub tab in ep list and alert inside ep box for hve stocks (high volume ver) but our stock liquidity
+  stays same"; "it doenst have to be gap day"; "i dotn want ep/list other reuqirmeents changes ... we do this as sub list"; "hve
+  regardless it gets to list"; HV1 "agreed but still keep it in our hve"; "agree with projections so i can position right"; "for
+  alert we can add 4%+"; "945 is good"; "20 trading days enouhg for this kind of list"; buyouts off: "agree"; example SHAZ Nov 30
+  2026 (8.14M shares vs its record 7.01M of Nov 17, +25.1%, under its 50 EMA so not on 1-EP/GAP).
+  1. **The tags** (published: TradingView "Highest Volume Ever"), an UP day (close over the close before), one a day, the
+     strongest: HVE = volume over every earlier day of the whole history; HVIPO = a stock listed under 250 sessions, over every
+     day but its first; HV1 = over the 250 sessions before (a stock listed a year+).
+  2. **The records**: radar/hvol.py -> radar-data hvol.json (Yahoo's whole DAILY history: period1=0&interval=1d; range=max
+     serves weekly / monthly bars for an old stock, which broke the first study run), every Saturday in ath.yml, by hand radar-tools
+     `hvol`. A row holds the record before a cutoff ~18 months back; the scan's own bars give every day since, so Tuesday is read
+     against Monday without waiting for Saturday. A split since the read is rescaled from ref_close. An old stock without a row:
+     HV1 only.
+  3. **The list** (scanner/hve.py, called by launch.py in the evening scan only -> setups/hve.json; the 1-EP/GAP rules untouched,
+     Launches untouched): on = liquid on its tagged day (the Launches liquidity), the newest tagged day; no gap / 50 EMA / 200 SMA
+     rule, any up day. Off = a close under the close of the day before the tagged day ("Off under"), a newer tagged day, 20
+     sessions (settings "hve" look), your x (picks.json removed_hve, hidden by the page), or pinned: 5+ sessions after the day
+     with an average daily range under 3.2% (SGRY Oct 26, BRZE Oct 20, PTC Oct 5 2026). The page: list button HVE between START
+     DAYS and TREND, buttons All / HVE / HVIPO / HV1, the box "Up 4%+ days only", Download for TradingView, the tag next to the
+     ticker on the other lists' rows (hveTag).
+  4. **The alert** (radar/alerts.py find_hve, key SYM:hve, a TRIGGER, box ⚡, tab Watchlist; day.py passes --hve setups/hve.json
+     `watch`): from 9:45, up 4%+, relative volume for the time of day x the 20-day average volume > the record of the whole
+     history (HVIPO: the record without the first day, a stock under a year); no HV1 alert. True state: out to ↓ Dropped out
+     while it no longer projects a record or is under +4%, back silently. The every-alert rule 30% over the 52-week low applies
+     (the user: "ok for now"); the 3-SETUPS 200 SMA filter does not. Voice: "On pace for highest volume ever, S H A Z, volume
+     2.6 times".
+  5. **Study** (scanner/probe_hve.py, radar-tools `hve` -> probe_hve.json; liquid stocks, Dec 2024 - Nov 2026): HVE up 4%+ (224)
+     ran 20%+ in 10 / 20 sessions 27% / 36%, failed in 5 33% (plain 4%+ up days on 1x: 14% / 27%, 32%); HVE up under 4% (84) failed
+     49%; HVIPO up 4%+ (21) 29% / 48%; HV1 up 4%+ (476) 11% / 21%: no edge (told the user; kept on the list by their choice). Off
+     rules on HVE up 4%+ (202, 74 runners): body's low lost 34% of the runners (median 6 sessions on), day's low 18% (14), the
+     close of the day before 9% (35), 50 EMA twice 18% (24). "After 3:30 PM" vs the close not tested (needs minute bars).
+  Tested: 109 tagged days of 60 sessions vs our own saved bars, all match; six read on charts (CGON, HAWK, VVV, SHAZ, GMAB,
+  CRWV); find_hve with stand-in quotes; the page in Chromium, desktop and phone, before and after the merge with main (list,
+  buttons, 4%+ box, search, download, APP's HV1 tag on 1-EP/GAP, a stand-in SHAZ:hve in ⚡ and a lost LIND:hve in ↓ Dropped
+  out), 0 page errors; `--regress`: every agreed example the same. No 2-year catalyst check (a new list beside the engine; its
+  own study above, asked first). setups/hve.json on main now = the dry run of the Nov 30 close on this code (27 names: 8 HVE, 2
+  HVIPO, 17 HV1; SHAZ, LIND, SMMT of Nov 30), so the list shows before tonight's scan. Rules workbook: the rows "HVE: record
+  volume days" and "ON PACE FOR HVE". New radar-tools commands (radar/study.sh): `hve`, `hvol`, `hvedry` (-> hve_dry.json).
+- **Not tested live**: the alert on real prices; the x saving to GitHub; the Saturday hvol step; a split rescale.
+- **First checks**: tonight's scan log line "hve: N on the list" and setups/hve.json dated Dec 1; Wed Dec 2 from 9:45 an
+  alerts.json item with key ending :hve, in ⚡, read out; Sat Dec 5 hvol.json saved_at.
+- **How it went**: I skipped the user's questions once while building ("you dint answer my questiosn"): answer every question
+  of a message first, then build.
+
 ## Status of the session "Radar: COHR gap out of base — no alert (Dec 1)" (Tue Dec 1 2026 ~10 AM ET -; session_01PkbDanPyQUWFp8Dzxw4eZW; in progress)
 
 - **LIVE (the user's "go live", Tue Dec 1 2026 midday; branch test/gob-lists merged with main). NOT SEEN ON A LIVE SESSION: the
