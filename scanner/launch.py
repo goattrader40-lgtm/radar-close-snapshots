@@ -2299,6 +2299,7 @@ def follow(a, i0, i, pick=False):
         ema50_under_adr=[fnum(100 * (c[m] / a.e50[m] - 1) / _adr(st, m), 1) for m in (i - 1, i)] if under50 else None,
         price=fnum(c[i]), chg_today_pct=fnum(a.chg[i], 1), rel_vol_today=fnum(a.rv[i], 1),
         gap_base_level=fnum(gb[0]) if gb else None, gap_base_pattern=gb[1] if gb else None,
+        gap_base_flat=flat_touches(a, i, gb[0]) if gb else None,
         pattern=pat, buy_point=fnum(bp) if bp else None, to_buy_point_pct=fnum(100 * (bp / c[i] - 1), 1) if bp else None,
         buy_point_top_date=top_date,
         base_breakout_today=bool(bo and bo[0] == i),
@@ -2650,7 +2651,7 @@ def gob_watch(A, today, wl, removed_starts=None):
             continue
         s200, e50 = st.sma200[last], a.e50[last]
         out.append(dict(symbol=sym, tv=x["tv"] or run.tv_symbol(sym, st.exchange), gw=True, lists=x["lists"],
-                        gap_base_level=gl, gap_base_pattern=f.get("gap_base_pattern"), gap_base_ok=True, price=fnum(c),
+                        gap_base_level=gl, gap_base_pattern=f.get("gap_base_pattern"), gap_base_flat=f.get("gap_base_flat"), gap_base_ok=True, price=fnum(c),
                         adr_pct=fnum(float(f.get("adr_pct") or st.adr[last]), 2), ema50=fnum(e50),
                         sma200=None if np.isnan(s200) else fnum(s200)))
     return out
@@ -2727,7 +2728,7 @@ S3_LIVE = ("adr_pct", "buy_point", "buy_point_top_date", "day_open", "price", "e
            "last_breakout_days_ago", "last_breakout_top", "last_breakout_date", "late", "leg", "pattern", "flag_shape",
            "push_level", "reclaim_level", "retest_away", "retest_level", "retest_level_wick", "retest_need_low", "retest_zone",
            "retest_from", "retest_tried", "retest_low", "retest_testing", "breakouts", "sessions", "vol_build",
-           "gap_base_level", "gap_base_pattern", "gap_base_ok", "off_high_pct")
+           "gap_base_level", "gap_base_pattern", "gap_base_ok", "gap_base_flat", "off_high_pct")
 
 
 def setups3(A, today, wl, prev=(), removed=None, removed_starts=None):
@@ -3197,6 +3198,38 @@ def write_watchlist(rows, wl_path, wl):
         open(os.path.join(out, "README.md"), "w").write(run.summary_md(wl))
     except Exception as e:                              # the README is a convenience: never fail the scan on it
         print("README not rewritten:", e)
+
+
+def flat_touches(a, i, top, look=45, tol=1.5, need=3):
+    """the base high as a ceiling the stock keeps coming back to (the user, Dec 1 2026: "both cohr and powl is flat base",
+    "cohrs 29th 11th and yesterdya was the touch same range high zone"): the highs of the last `look` sessions that came
+    within tol % of the top, on either side. Days in a row in the zone are one touch (its highest high); a high that
+    trades through the zone ends the count, and the way down through the zone is no touch (the ceiling starts once it has
+    traded under it). COHR at the Nov 30 2026 close, top 245.73: Oct 21 243.64, Oct 29 246.90, Nov 11 245.73, Nov 30
+    247.36 = 4 (the user named the last 3); POWL, top 166.44: Nov 3 166.44, Nov 19 165.61, Nov 23 165.73, Nov 30
+    165.75 = 4. `need`+ touches -> dict(n, lo, hi, since), else None. A tag for the gap out of base alert only: it changes
+    no buy point, no pattern name and no list"""
+    st = a.st
+    z0, z1 = top * (1 - tol / 100), top * (1 + tol / 100)
+    t, inz, under = [], False, True                     # under: it has traded under the zone since it last traded through it
+    for k in range(max(0, i - look + 1), i + 1):
+        h = float(st.h[k])
+        if h > z1:
+            t, inz, under = [], False, False
+        elif h >= z0:
+            if not under:                               # still on its way down through the zone (COHR Oct 16-19 2026): no touch
+                continue
+            if inz:
+                if h > t[-1][1]:
+                    t[-1] = (k, h)
+            else:
+                t.append((k, h))
+            inz = True
+        else:
+            inz, under = False, True
+    if len(t) < need:
+        return None
+    return dict(n=len(t), lo=fnum(min(h for _, h in t)), hi=fnum(max(h for _, h in t)), since=st.dates[t[0][0]])
 
 
 def gap_base_fields(a, i, prev=None):
