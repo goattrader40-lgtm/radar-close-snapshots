@@ -84,10 +84,32 @@ alone.
   Chromium at 9:26 with those alerts, desktop and phone (one pop-up, the voice line, 8 lines in 👀 under News gap, 0 page
   errors); `--regress` the same. No 2-year check (heads-ups), no Launches rebuild (no Launches change). Rules workbook: the
   rows "NEWS GAP heads-up before the open" and "EARLY gap heads-up for a big gap under the 50 EMA".
+- **LIVE (the user's "go live", Tue Dec 1 2026 ~4:30 PM ET; branch test/newsgap-low merged with main): the LOW PRIORITY block
+  and the news shown without a click.** The user: "with no premarket volume and small gap as fivn and adea, you can list at
+  bottom of this whole message, meaning low priority!!!"; "you can look at history yourself to come up with idea"; "when i
+  click it would show all in one place right with their news? ... or i have to click one by one?".
+  1. **Low priority** (radar/newsgap.py LOW_GAP 8, LOW_VOL 3): its own news, a gap under 8% and a pre-market volume under 3% of
+     its average day (ADEA +6.3% on 2%, FIVN +5.2% on 0.3%): at the bottom of the combined alert under "LOW PRIORITY (a small
+     gap on almost no pre-market volume):", the title "NEWS GAPS (6): VICR, ... + 2 low priority", the voice "... And 2 low
+     priority"; its own 👀 line says "Low priority"; only low-priority ones in a scan = one quiet alert "LOW-PRIORITY NEWS GAPS
+     (2): ..." (default priority, no chime or voice). The history behind 3% (radar-tools `pmvolhist`, radar/probe_pmvolhist.py,
+     tools/pmvolhist.sh -> radar-data probe_pmvolhist.json; branch test/pmvol-hist only, never meant for main; the code-grade
+     log's gap-ups Nov 4 - Nov 30 2026, 15 days, 171, Alpaca's 4:00-9:25 volume vs the 20-day average): gap-ups of 5-8% with
+     their own news: under 3% (14) closed over the open 36%, average -2.3% from the open; 3%+ (8) 62%, +1.2%. All 5%+ with
+     news: 3-5% (11) 73%, +4.3%; 5-10% (11) 82%, +2.7%; 10%+ (21) 52%, -1.0%. Small samples: told to the user.
+  2. **All in one place** (docs/index.html lineEl): a NEWS GAP line in 👀 shows its news, the code's grading and its theme's
+     gappers under its title without a click; the lines are saved smallest first so the box reads biggest gap first, the
+     low-priority ones last. The combined phone alert's tap opens the portal (was a TradingView chart of SPY).
+  Tested: Dec 1's real 9:25 scan (6 + ADEA, FIVN low); the page in Chromium at 9:26, desktop and phone (one pop-up, the voice
+  line, 8 lines each with its news, the order VICR ... BE, ADEA, FIVN, 0 page errors); `--regress` the same. Rules workbook:
+  the "NEWS GAP heads-up before the open" row.
+- **Decided by the user (Dec 1)**: the code's news letter stays as it is ("low priority for now enough for grading/trading");
+  I had explained that BE's SpaceX order is "code news C" because a headline alone is C at most, and offered (A) ranking by
+  the kind of news or (B) changing the letters: don't raise again unless the user does. 10% of an average day stays the
+  under-$10 volume rule ("10% is good").
 - **Not tested**: day.py's new pre-open step on GitHub (the files it needs: pm_themes.json, pm_stocks.json, codegrade.json),
   the phone push (a multi-line body), the chime and voice on a real device.
-- **Told to the user, no answer**: ADEA (2% of its average day pre-market) and FIVN (0.3%, an insider purchase of Nov 30 after
-  the close) come in on news alone: a volume minimum for $10+ stocks too? The estimate for the no-news 9:31 line at 8%+: 109
+- **For reference**: the estimate for the no-news 9:31 line at 8%+: 109
   in 60 sessions, none on 38 days (daily bars, Aug 28 - Nov 20).
 - **First checks (Wed Dec 2)**: alerts.json items with keys ending :newsgap (and summary:newsgap09xx) timed 09:2x; the day
   job's log line "news gap: newsgap: N new"; at 9:31 an :early item titled "... EARLY: big gap under its 50 EMA".

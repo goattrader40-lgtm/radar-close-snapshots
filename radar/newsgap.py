@@ -158,7 +158,10 @@ def main():
     topic = os.environ.get("NTFY_TOPIC", "").strip()
     # several, or only low-priority ones: one alert names them all, each keeps its line (grouped: no pop-up)
     many = len(found) > 1 or (len(found) == 1 and found[0][0].split(":")[0] in _LOW)
-    out = [(a, many) for a in found]
+    # saved smallest first, the low-priority ones before the rest: the page puts each new line on top of its box, so the biggest
+    # gap ends up first and the low-priority ones at the bottom
+    lo_ = lambda a: a[0].split(":")[0] in _LOW
+    out = [(a, many) for a in [x for x in reversed(found) if lo_(x)] + [x for x in reversed(found) if not lo_(x)]]
     if many:
         k_, t_, m_, p_ = batch(found, now)
         out.append(((k_, t_, m_, p_, ""), False))
