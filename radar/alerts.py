@@ -1042,9 +1042,8 @@ def gob_rows(doc):
 # we dont want everything get there", "if breakout then openign range breakout", "readout shoudl have been for at opening
 # range brekaouts and beofre lets say 945 am. after that only alert and gets into box,,no read out loud..unless volume
 # high"; "only new a+b stocks and lets see how does it"): the Launches / 3-SETUPS breakout alert is unchanged
-LB_RV = 1                     # the volume pace a list breakout needs
-LB_LOUD_UNTIL = (9, 45)       # read out loud until then; later only with LB_LOUD_RV (Claude's number, the user to confirm)
-LB_LOUD_RV = 2
+LB_RV = 1                     # the volume pace a list breakout needs; with it the alert is loud all day (the user, later
+                              # that day: "i need it loud read out even after 945 am..if volume low the. Quiet"): under 1x no alert
 _LB_ORH = {}                  # symbol -> today's 5-minute opening range high, read once (state lb_orh)
 _LB_QUIET = set()             # this check's list breakouts that go into the box without pop-up, sound or voice
 
@@ -1054,8 +1053,7 @@ def find_list_breakout(live, doc, now=None):
     day: "im talking about patterns engine breakout why not???"). A: every stock on 1-EP/GAP, 1-UPDAY, 2-POOL and Start
     days; B: a stock whose START DAY alert fired today. From 9:35, a stock that closed at or under its base high (last
     night's, the Launches engine's: launch.json gob_watch) trades over it and over its 5-minute opening range high on a
-    volume pace of 1x+: the same :breakout alert as a followed launch's, in 🎯; read out loud before 9:45, later only
-    at 2x+ (else a line in the box: _LB_QUIET). Not on a gap-out-of-base day (those alerts have it). No 200 SMA
+    volume pace of 1x+: the same :breakout alert as a followed launch's, in 🎯, read out loud all day; under 1x none. Not on a gap-out-of-base day (those alerts have it). No 200 SMA
     and no 50 EMA rule: the text says when it is under one"""
     out, rows = [], live.get("rows") or {}
     now = now or datetime.datetime.now(NY)
@@ -1078,8 +1076,6 @@ def find_list_breakout(live, doc, now=None):
             continue
         pat = r.get("gap_base_pattern") or "Base top"
         s200, e50 = r.get("sma200"), r.get("ema50")
-        if (now.hour, now.minute) >= LB_LOUD_UNTIL and rv < LB_LOUD_RV:
-            _LB_QUIET.add(f"{sym}:breakout")
         out.append((f"{sym}:breakout", f"{sym} breakout: {pat}" + (f" · FLAT BASE, {r['gap_base_flat']['n']} touches" if flat_text(r) else ""),
                     f"${price:.2f} over the {'base top' if pat == 'Base top' else 'buy point'} ${gl:.2f}" + flat_text(r)
                     + f" · {chg:+.1f}% · vol {rv:.1f}x for the time of day · over the 5-min opening range high ${orh:.2f}"
