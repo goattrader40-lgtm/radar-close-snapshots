@@ -35,8 +35,9 @@ Alerts, each stock and kind once a day (alerts.json keeps what was sent, on the 
               breakout (1st / 2nd, within 50 sessions of the launch) in a Top or Strong group (the group rank, top 10%)
               with volume building before, B = early plus one of those, C = the rest
   gap out of base  a launch being followed, a 3-SETUPS name or any other list stock (1-EP/GAP, 1-UPDAY, 2-POOL, Start
-              days: launch.json gob_watch, Dec 1 2026; no 200 SMA / 50 EMA rule for those) closed at or under its base high (the base top or your MSF pattern's pivot;
-              not a flag line, not a pop) and opens above it today (your rule, Nov 1 2026; Zanger / Qullamaggie). Only
+              days: launch.json gob_watch, Dec 1 2026; no 200 SMA rule for those) closed at or under its base high (the base top or your MSF pattern's pivot;
+              not a flag line, not a pop) and opens above it and above its 50 EMA today (your rule, Nov 1 2026; the 50 EMA Dec 1
+              2026). Only
               stocks with an ADR of 4%+, 600K+ shares and $30M+ a day (20-day averages) and a $700M+ market cap. Four
               alerts: the gap (at any volume until 9:50 since Dec 1 2026, the pace in the text), the 1-minute opening range high broken and the 5-minute one (each with
               its stop, the range's low, and the risk in ADRs), and at 9:50 the volume check: under 2x = out, whatever
@@ -941,6 +942,10 @@ def gob_of(r, q):
     gl = r.get("gap_base_level")
     op = q[5] if q and len(q) > 5 else None
     if not (gl and r.get("gap_base_ok") and op and (r.get("price") or 0) <= gl < op):
+        return None
+    # the open over the 50 EMA (the user, Dec 1 2026: "gap out of base add 50 ema rule. it has to be above 50 ema"): last
+    # night's 50 EMA, for every stock the alert checks; no 50 EMA on the row = not held back
+    if r.get("ema50") and op <= r["ema50"]:
         return None
     return gl, op
 
