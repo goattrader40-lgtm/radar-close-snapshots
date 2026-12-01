@@ -1023,16 +1023,16 @@ def use_headlines(allr, H, S):
             continue
         r["headline"] = hl
         st = S.get(sym) or {}
-        nw, n = release_news(sym, st.get("name"), H.get(sym) or [], r["direction"], st.get("mcap_b")) if weak_news(r) else (None, None)
+        nw, art = release_news(sym, st.get("name"), H.get(sym) or [], r["direction"], st.get("mcap_b")) if weak_news(r) else (None, None)
         if nw:                                          # the company's own release: a primary source, graded by the rules
-            rl = best_headline(sym, st.get("name"), [n]) or hl
+            rl = best_headline(sym, st.get("name"), [art]) or hl
             sec = "" if r["catalyst"] == "No company news" else f"; SEC: {r['catalyst']}: {r['reason'][:100]}"
             amt = re.search(r"\(\$[\d,]+M = \d+% of the market cap[^)]*\)", nw["reason"])
             r.update(news=nw["news"], catalyst=nw["catalyst"], inflection=nw["inflection"], inflection_score=nw["inflection_score"],
                      reason=(nw["reason"] if nw["reason"].startswith("F by rule") else "") +
-                            f"{' ' if nw['reason'].startswith('F by rule') else ''}{rl['title']} ({rl['source']} {rl['at']}, the company's release)" +
+                            f"{': ' if nw['reason'].startswith('F by rule') else ''}{rl['title']} ({rl['source']} {rl['at']}, the company's release)" +
                             (" " + amt.group(0) if amt else "") + sec,
-                     sources=[n.get("url") or ""] + (r.get("sources") or [])[:2], evidence="release", headline=rl,
+                     sources=[art.get("url") or ""] + (r.get("sources") or [])[:2], evidence="release", headline=rl,
                      flags="; ".join(x for x in (r.get("flags"), nw.get("flags"), "the company's release on a newswire: no SEC filing on it yet") if x))
             m += 1
         elif weak_news(r) and hl["kind"] not in MINOR:
