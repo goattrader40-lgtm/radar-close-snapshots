@@ -673,7 +673,7 @@ def live(pm_path, stocks_path, earn_path, out_path, asof=None, grade=True):
         news[sym] = dict(nw, direction=d, gap_pct=g.get("gap_pct"), pm_last=g.get("pm_last"), dropped=g.get("dropped") or "")
         print(f"{sym:6} {d:4} news only ({g.get('dropped') or 'not on the list'}): {nw['news']} | {nw['catalyst']}")
     try:                                                # a stock's own headline when the SEC has nothing (FLY Nov 6: the AST
-        H = headlines(list(out) + list(news), t_from, t_to)   # deal was a 7:31 AM press release, no 8-K yet)
+        H = headlines(list(out) + list(news), t_from, t_to, yahoo_from=t_from)   # deal was a 7:31 AM press release, no 8-K yet)
     except Exception as ex:
         H = {}
         print("headlines:", repr(ex)[:160])
@@ -795,8 +795,71 @@ GENERIC = {"american", "first", "general", "united", "national", "global", "inte
            "financial", "north", "south", "great", "royal", "health", "home", "bank", "life", "american", "us", "china", "world"}
 
 
-def headlines(syms, t_from, t_to):
-    """{SYM: [articles tagged with it]} from Alpaca's news API, accepted in (t_from, t_to]; {} without the keys"""
+# ───────── Yahoo as a second headline source (the user, Dec 1 2026: "yes cand be as 2nd source") ─────────
+# INFQ Dec 1 2026 gapped 17% on "Infleqtion to Install First Neutral Atom Quantum Computer at NVIDIA Accelerated Quantum
+# Research Center" (Business Wire 5:00 AM; MT Newswires 5:58 AM: "Infleqtion, Nvidia to Collaborate on Quantum Error
+# Correction ..."): none of the 926 headlines Alpaca carried since the close named it, Yahoo had both. Yahoo's search gives a
+# stock's newest 12 items with their publish time; the opinion and after-the-move sites are left out, the rest is read by
+# the same rules as Alpaca's (its own headline, no movers list, the kind of event, the earliest of that kind).
+YAHOO_SKIP = re.compile(r"simply wall|zacks|motley fool|insider monkey|trefis|gurufocus|stocktwits|tikr|24/7 wall|seeking alpha|"
+                        r"investorplace|thestreet|tipranks|marketbeat|kiplinger|quartz", re.I)
+YAHOO_BUDGET = 25           # seconds for all the stocks of a run; what isn't read by then has Alpaca's only
+YAHOO_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
+
+
+def yahoo_one(sym):
+    u = "https://query1.finance.yahoo.com/v1/finance/search?" + urllib.parse.urlencode({"q": sym.replace("/", "-").replace(".", "-"), "quotesCount": 0, "newsCount": 12})
+    with urllib.request.urlopen(urllib.request.Request(u, headers=YAHOO_UA), timeout=8) as r:
+        return json.load(r).get("news") or []
+
+
+def yahoo_headlines(syms, t_from, t_to, budget=YAHOO_BUDGET):
+    """{SYM: [articles in Alpaca's shape]} from Yahoo's search news, published in (t_from, t_to] and tagged with the stock;
+    a stock Yahoo doesn't answer for (or past the budget) is just missing"""
+    import concurrent.futures as cf
+    out, bad, t0 = {}, 0, time.time()
+    ex = cf.ThreadPoolExecutor(max_workers=8)
+    futs = {ex.submit(yahoo_one, s): s for s in sorted(set(syms))}
+    try:
+        for f in cf.as_completed(futs, timeout=budget):
+            sym = futs[f]
+            try:
+                items = f.result()
+            except Exception:
+                bad += 1
+                continue
+            for n in items:
+                try:
+                    at = datetime.datetime.fromtimestamp(int(n.get("providerPublishTime") or 0), datetime.timezone.utc)
+                except (TypeError, ValueError, OSError):
+                    continue
+                tick = [str(x).upper() for x in n.get("relatedTickers") or []]
+                if not (t_from < at <= t_to) or sym.upper().replace("/", "-").replace(".", "-") not in [x.replace(".", "-") for x in tick] \
+                        or YAHOO_SKIP.search(n.get("publisher") or "") or not n.get("title"):
+                    continue
+                out.setdefault(sym, []).append({"headline": n["title"], "created_at": at.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                                "source": n.get("publisher") or "Yahoo", "url": n.get("link") or "", "symbols": tick, "via": "yahoo"})
+    except cf.TimeoutError:
+        print("yahoo headlines: out of time, the rest have Alpaca's only")
+    ex.shutdown(wait=False, cancel_futures=True)
+    print("yahoo headlines:", sum(len(v) for v in out.values()), "for", len(out), "of", len(futs), "stocks;", bad, "not answered;", round(time.time() - t0, 1), "s")
+    return out
+
+
+def headlines(syms, t_from, t_to, yahoo_from=None):
+    """{SYM: [articles tagged with it]} from Alpaca's news API, accepted in (t_from, t_to]; yahoo_from: Yahoo's items
+    published after that time are added (the second source); without the Alpaca keys: Yahoo's only, or {}"""
+    out = alpaca_headlines(syms, t_from, t_to)
+    if yahoo_from and syms:
+        try:
+            for s, v in yahoo_headlines(syms, max(t_from, yahoo_from), t_to).items():
+                out.setdefault(s, []).extend(v)
+        except Exception as ex:
+            print("yahoo headlines:", repr(ex)[:160])
+    return out
+
+
+def alpaca_headlines(syms, t_from, t_to):
     key, sec = os.environ.get("ALPACA_KEY_ID"), os.environ.get("ALPACA_SECRET")
     if not (key and sec) or not syms:
         return {}
@@ -854,7 +917,7 @@ def best_headline(sym, name, arts, kinds=None):
     key = lambda x: (x[0], x[1]) if x[2] not in MINOR else (x[0], not WHY.search(x[3]), -datetime.datetime.fromisoformat(x[1].replace("Z", "+00:00")).timestamp())
     _, at, kind, t, n = min(got, key=key)
     when = datetime.datetime.fromisoformat(at.replace("Z", "+00:00")).astimezone(NY)
-    return {"kind": kind, "title": t, "source": (n.get("source") or "news").capitalize(), "url": n.get("url") or "",
+    return {"kind": kind, "title": t, "source": n["source"] if n.get("via") == "yahoo" else (n.get("source") or "news").capitalize(), "url": n.get("url") or "",
             "at": when.strftime("%-I:%M %p").replace("AM", "AM ET").replace("PM", "PM ET") if when.date() == datetime.datetime.now(NY).date()
             else when.strftime("%b %-d %-I:%M %p ET"), "ts": when.isoformat(timespec="minutes")}
 
@@ -1050,7 +1113,7 @@ def stock_news(syms, S, E=None, now=None, budget=40):
     t_from = last_close_time(day)
     w_from, w_to = earlier_window(day)
     try:
-        H = headlines(syms, w_from, now)
+        H = headlines(syms, w_from, now, yahoo_from=t_from)   # Yahoo: today's only (since the last close)
     except Exception as ex:
         H = {}
         print("alert headlines:", repr(ex)[:160])
