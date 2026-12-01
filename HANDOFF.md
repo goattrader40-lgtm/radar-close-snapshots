@@ -185,6 +185,30 @@ alone.
   `codelive` on the test branch vs the live run: no grade changed, ADEA "Buyback ... (GlobeNewswire 8:05 AM ET, the company's
   release) ($150M = 9% of the market cap)". No `--regress`, no 2-year check, no Launches rebuild. Rules workbook: the same
   row.
+- **LIVE (the user's "fix the issue in a way that it doenst miss its important news !!!!", then "go live", Tue Dec 1 2026
+  ~11 AM ET; branch test/news-seen merged with main): the day's headlines are kept.** BE read "Deal / contract (headline)"
+  at 9:21 and "Sector move: Fuel Cells & On-site Power" at 10:13: Yahoo lists only a stock's newest items, the SpaceX order's
+  headlines had rolled off, and the pick was a Barron's round-up. radar/codegrade.py: every Yahoo item a run sees is saved
+  for the day in radar-data **news_seen.json** ({day, saved_at, seen: {SYM: [items]}}; seen_load / seen_merge / seen_save;
+  up to SEEN_KEEP 60 a stock, the oldest first); headlines(yahoo_from=) reads it (NEWS_SEEN = the file the job fetched, else
+  radar-data's copy over raw.githubusercontent.com), adds what Yahoo lists now (YAHOO_COUNT 40 items asked, was 12) and
+  saves it where the job asks (NEWS_SEEN_OUT: only codegrade.yml sets it, so test runs and the alerts never write it); the
+  alerts' news line (stock_news) reads it too. A new day starts empty. LIST_ART: round-ups ("... and More Stocks That
+  Explain Today's Market", "Social Buzz", "In Focus", "a, b, c and more") are no headline; deal words + "taps", "deploys",
+  "selects", "chosen". .github/workflows/codegrade.yml: fetches news_seen.json, exports the two variables, publishes it with
+  pmnews.json / codegrade.json.
+  Tested: the logic locally on BE's case; radar-tools `seentest` (tools/seentest.sh -> codegrade_test.json +
+  news_seen_test.json; 52 gappers, 10:22 AM): 115 items kept for 26 stocks (Yahoo honoured 40: up to 14 usable a stock);
+  Yahoo silent + the kept file = every row as with Yahoo; Yahoo silent + nothing kept = 4 lost their news (INFQ, OPTX, VICR,
+  MLTX). BE: "Market Chatter: SpaceX to Deploy Bloom Energy Systems to Power AI Data Center in Texas (MT Newswires 4:19 AM
+  ET)". **Not run: codegrade.yml itself with the file** (a manual run publishes to the portal): first real run Wed Dec 2's
+  8:05 news run: check radar-data news_seen.json exists with day 2026-12-02 and the job's "kept headlines: ..." print path
+  worked (pmnews.json built as usual). Limits told to the user: the file is filled by the pre-market runs (8:05-9:20) for
+  the 5%+ gappers only; a stock first looked up after the open reads Yahoo fresh. No `--regress`, no 2-year check, no
+  Launches rebuild. Rules workbook: the "News for every 5%+ gapper" row.
+- **Explained to the user (Dec 1)**: there are two graders. The code's grade (radar/codegrade.py, no Claude) is what all of
+  today's changes are in; Claude's 8:45 grade (the scheduled task) is the official one the alerts and Launch laggards use.
+  The CODE LEADS paragraph is for the second: it lets Claude's grading start from what the code found.
 - **The 8:45 task's paragraph**: the user pasted it into the grading's conversation (10:09 AM); it answered it will follow it
   from the next run, but the stored instructions are unchanged (get_trigger: no "CODE LEADS", updated Nov 2). Told the user
   to ask that chat to save it in the task's own instructions.
