@@ -34,10 +34,12 @@ Alerts, each stock and kind once a day (alerts.json keeps what was sent, on the 
               after closing under it the day before; graded from the data (grade_breakout): A = an early
               breakout (1st / 2nd, within 50 sessions of the launch) in a Top or Strong group (the group rank, top 10%)
               with volume building before, B = early plus one of those, C = the rest
-  gap out of base  a launch being followed closed at or under its base high (the base top or your MSF pattern's pivot;
-              not a flag line, not a pop) and opens above it today (your rule, Nov 1 2026; Zanger / Qullamaggie). Only
+  gap out of base  a launch being followed, a 3-SETUPS name or any other list stock (1-EP/GAP, 1-UPDAY, 2-POOL, Start
+              days: launch.json gob_watch, Dec 1 2026; no 200 SMA rule for those) closed at or under its base high (the base top or your MSF pattern's pivot;
+              not a flag line, not a pop) and opens above it and above its 50 EMA today (your rule, Nov 1 2026; the 50 EMA Dec 1
+              2026). Only
               stocks with an ADR of 4%+, 600K+ shares and $30M+ a day (20-day averages) and a $700M+ market cap. Four
-              alerts: the gap (volume pace 1x+), the 1-minute opening range high broken and the 5-minute one (each with
+              alerts: the gap (at any volume until 9:50 since Dec 1 2026, the pace in the text), the 1-minute opening range high broken and the 5-minute one (each with
               its stop, the range's low, and the risk in ADRs), and at 9:50 the volume check: under 2x = out, whatever
               the trade. A trigger after 9:50 needs 2x+. The stock's other alerts (breakout, touch) stay quiet that day
   reclaimbo   the breakout undercut & reclaim: a launch that closed under its breakout level 2+ days (holding over the 50
@@ -988,7 +990,24 @@ def gob_of(r, q):
     op = q[5] if q and len(q) > 5 else None
     if not (gl and r.get("gap_base_ok") and op and (r.get("price") or 0) <= gl < op):
         return None
+    # the open over the 50 EMA (the user, Dec 1 2026: "gap out of base add 50 ema rule. it has to be above 50 ema"): last
+    # night's 50 EMA, for every stock the alert checks; no 50 EMA on the row = not held back
+    if r.get("ema50") and op <= r["ema50"]:
+        return None
     return gl, op
+
+
+def gob_rows(doc):
+    """every stock the gap out of base alert checks: Launches, 3-SETUPS, then every other list stock with a base high
+    over last night's close (launch.json gob_watch, scanner/launch.py gob_watch: 1-EP/GAP, 1-UPDAY, 2-POOL, Start days;
+    the user, Dec 1 2026, COHR: "make sure it checks all of my wl not only launches and setups"). gob_watch only when it
+    was built from the same close as the Launches rows"""
+    if "_gobrows" not in doc:
+        rows = doc.get("launches", []) + s3_rows(doc)
+        have = {r["symbol"] for r in rows if r.get("gap_base_level")}
+        gw = doc.get("gob_watch") or {}
+        doc["_gobrows"] = rows + [r for r in (gw.get("rows") or []) if gw.get("date") == doc.get("date") and r.get("symbol") not in have]
+    return doc["_gobrows"]
 
 
 def find_gob(live, doc, now=None):
@@ -999,7 +1018,7 @@ def find_gob(live, doc, now=None):
     m = now.hour * 60 + now.minute - 570                # minutes since 9:30
     if m < 1:
         return out
-    for r in doc.get("launches", []) + s3_rows(doc):
+    for r in gob_rows(doc):
         sym, tvs = r["symbol"], r.get("tv") or r["symbol"]
         q = rows.get(sym)
         if not q or len(q) < 6 or q[4] is None:
@@ -1024,11 +1043,17 @@ def find_gob(live, doc, now=None):
                         + since(r), "default" if ok else "high", tvs))
         if price <= gl:
             continue                                    # back under its base high: the gap failed, no buy
-        if rv < need:
-            continue                                    # the volume pace your rule needs at the buy: 1x+
+        # the gap itself is told at any volume, with the pace in the text (the user, Dec 1 2026, COHR: 0.6x at 9:55 on a
+        # gap over its base top, "agree with a and b"); the 1- / 5-minute entries below keep your 1x. Until the 9:50 check
+        # only: from then on your rule holds it to 1x (under it = OUT, and the gap's line leaves the 🎯 box, as before)
+        if rv < need and m >= 20:
+            continue
         out.append((f"{sym}:gapbase", f"{sym} GAP OUT OF BASE", f"{base} · now ${price:.2f} ({chg:+.1f}%)" + tail
+                    + (f" · volume under {need:g}x: the 1- / 5-minute entry alerts wait for {need:g}x" if rv < need else "")
                     + f" · the entry: over the 1-minute or the 5-minute opening range high, the stop its low; out at 9:50 if the volume pace isn't {need:g}x",
                     "default", tvs))
+        if rv < need:
+            continue                                    # the volume pace your rule needs at the buy: 1x+
         out.append((f"{sym}:gob1", f"{sym} gap out of base: 1-min high broke", base + tail, "high", tvs))
         if m >= 5:
             out.append((f"{sym}:gob5", f"{sym} gap out of base: 5-min high broke", base + tail, "high", tvs))
@@ -1096,11 +1121,17 @@ def s3_rows(doc):
 
 def row_of(doc, sym):
     """a followed stock's row: Launches, Launch laggards, then 3-SETUPS"""
-    return next((x for x in doc.get("launches", []) + doc.get("laggards", []) + s3_rows(doc) if x["symbol"] == sym), {})
+    return next((x for x in doc.get("launches", []) + doc.get("laggards", []) + s3_rows(doc) + ((doc.get("gob_watch") or {}).get("rows") or [])
+                 if x["symbol"] == sym), {})
 
 
 def since(r):
     """how the stock came to be followed: its launch, your Follow button, or the 3-SETUPS list"""
+    if r.get("gw"):                         # a list stock without a Launches / 3-SETUPS row (gob_rows): its lists, and the
+        c, s200, e50 = r.get("price") or 0, r.get("sma200"), r.get("ema50")     # 200 SMA / 50 EMA when it closed under them
+        return (f" · on {', '.join(r.get('lists') or ['your lists'])}"
+                + (f" · closed under its 200 SMA ${s200:.2f}" if s200 and c <= s200 else "")
+                + (f" · closed under its 50 EMA ${e50:.2f}" if e50 and c <= e50 else ""))
     if r.get("s3"):
         return f" · 3-SETUPS {r.get('section') or ''} (from {r.get('source') or 'the watchlist'} {r.get('added') or ''})"
     return f" · your pick since {r['pick'][:10]}" if r.get("grade") == "You" else f" · launched {r['date']} ({r['grade']})"
