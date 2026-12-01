@@ -37,6 +37,17 @@ def vol_pct(q, avg):
     return 100.0 * q[3] / avg if len(q) > 3 and q[3] and avg else None
 
 
+def code_grade(r):
+    """the code's grading of the gap in a few words (the user, Dec 1 2026: "can you add their code grading as well there.. its
+    kind of summary of premarket gappers.. one spot for all"): "code news A" (how solid the news is; every 5%+ gapper has
+    it), and "code grade B (news A)" for the few the code grades in full (the ones that pass its filters), or ''"""
+    r = r or {}
+    n, g = str(r.get("news") or "").strip(), str(r.get("grade") or "").strip()
+    if g and g != "—":
+        return f"code grade {g}" + (f" (news {n})" if n else "")
+    return f"code news {n}" if n else ""
+
+
 def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None):
     """[(key, title, msg, prio, tv)] for the leaders not alerted yet"""
     avg_vol = avg_vol or {}
@@ -73,8 +84,10 @@ def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None):
             symp.append(f"same theme {th}: " + " · ".join(p for p in ((f"up 5%+: {f(big)}" if big else ""), (f"up 3-5%: {f(small)}" if small else "")) if p))
         vp = vol_pct(q, avg_vol.get(sym))
         label = str((news.get(sym) or {}).get("catalyst") or "").strip()
+        cgr = code_grade(news.get(sym))
         msg = (f"${last:.2f} ({chg:+.1f}%) pre-market" + (f" at {q[7]}" if len(q) > 7 and q[7] else "")
                + (f" · news: {nw}" if nw else " · NO NEWS of its own found" + (f" ({label})" if label else ""))
+               + (f" · {cgr}" if cgr else "")
                + (f" · pre-market volume {q[3]:,.0f} shares = {vp:.0f}% of its average day" if vp is not None else "")
                + (f" · {'over' if last > s50 else 'under'} its 50 EMA ${s50:.2f}" if s50 else "")
                + (f" · {'over' if last > s200 else 'under'} its 200 SMA ${s200:.2f}" if s200 else "")
@@ -86,7 +99,7 @@ def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None):
         head = str(r_.get("reason") or "").split(" (")[0].split(";")[0].strip()
         head = head[:BRIEF_NEWS - 3].rstrip() + "..." if len(head) > BRIEF_NEWS else head
         kind = label.replace(" (headline)", "")
-        _BRIEF[sym] = (f"{sym} {chg:+.1f}%: " + ((kind + (": " + head if head else "")) if nw else "NO NEWS" + (f" ({label})" if label else ""))
+        _BRIEF[sym] = (f"{sym} {chg:+.1f}%" + (f" · {cgr}" if cgr else "") + ": " + ((kind + (": " + head if head else "")) if nw else "NO NEWS" + (f" ({label})" if label else ""))
                        + (" · theme up 5%+: " + ", ".join(sy5[:SYMP_MAX]) if sy5 else "") + (" · theme up 3-5%: " + ", ".join(sy3[:SYMP_MAX]) if sy3 else ""))
         out.append((f"{sym}:newsgap", f"{sym} NEWS GAP {chg:+.1f}% pre-market" if nw else f"{sym} GAP {chg:+.1f}% pre-market, NO NEWS",
                     msg, "high", w[10] if len(w) > 10 and w[10] else sym))
