@@ -28,6 +28,8 @@ SYMP_MAX = 8              # names a line
 NONEWS_GAP = 8.0          # a gap this big with no news of its own is alerted too, and says so ($10+)
 LOW_PRICE_VOL = 10.0      # a leader under $10: its news and a pre-market volume of this % of its average day
 FROM, TO = (9, 20), (9, 30)
+BRIEF_NEWS = 90           # characters of a stock's headline in the combined alert
+_BRIEF = {}               # symbol -> its line in the combined alert (find_newsgap fills it)
 
 
 def vol_pct(q, avg):
@@ -57,7 +59,7 @@ def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None):
         if f"{sym}:newsgap" in sent:
             continue
         last, chg, s200, s50, pivot = q[0], q[1], w[2], w[4], w[1]
-        symp = []
+        symp, sy5, sy3 = [], [], []
         for th, m in mem.items():
             if sym not in m:
                 continue
@@ -66,6 +68,8 @@ def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None):
                 continue
             f = lambda lst: ", ".join(f"{x} {c:+.1f}%" + (" (own news)" if x in lead else "") for c, x in lst[:SYMP_MAX]) + (f" and {len(lst) - SYMP_MAX} more" if len(lst) > SYMP_MAX else "")
             big, small = [g for g in got if g[0] >= SYMP_BIG], [g for g in got if g[0] < SYMP_BIG]
+            sy5 += [x for _, x in big if x not in sy5]
+            sy3 += [x for _, x in small if x not in sy3]
             symp.append(f"same theme {th}: " + " · ".join(p for p in ((f"up 5%+: {f(big)}" if big else ""), (f"up 3-5%: {f(small)}" if small else "")) if p))
         vp = vol_pct(q, avg_vol.get(sym))
         label = str((news.get(sym) or {}).get("catalyst") or "").strip()
@@ -76,22 +80,23 @@ def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None):
                + (f" · {'over' if last > s200 else 'under'} its 200 SMA ${s200:.2f}" if s200 else "")
                + (f" · base high ${pivot:.2f} " + ("cleared" if last > pivot else "not cleared") if pivot else "")
                + "".join(" · " + s_ for s_ in symp) + " · before the open: its own alerts follow from 9:31")
+        # its line in the combined alert (the user, Dec 1 2026: "i want it to show news ... and theme up would have tickers name
+        # there"): the kind of news and the headline without its source, then its theme's tickers
+        r_ = news.get(sym) or {}
+        head = str(r_.get("reason") or "").split(" (")[0].split(";")[0].strip()
+        head = head[:BRIEF_NEWS - 3].rstrip() + "..." if len(head) > BRIEF_NEWS else head
+        kind = label.replace(" (headline)", "")
+        _BRIEF[sym] = (f"{sym} {chg:+.1f}%: " + ((kind + (": " + head if head else "")) if nw else "NO NEWS" + (f" ({label})" if label else ""))
+                       + (" · theme up 5%+: " + ", ".join(sy5[:SYMP_MAX]) if sy5 else "") + (" · theme up 3-5%: " + ", ".join(sy3[:SYMP_MAX]) if sy3 else ""))
         out.append((f"{sym}:newsgap", f"{sym} NEWS GAP {chg:+.1f}% pre-market" if nw else f"{sym} GAP {chg:+.1f}% pre-market, NO NEWS",
                     msg, "high", w[10] if len(w) > 10 and w[10] else sym))
     return out
 
 
 def batch(found, now):
-    """one alert for the several gaps of one scan: (key, title, msg)"""
-    def brief(a):
-        sym, m = a[0].split(":")[0], a[2]
-        chg = a[1].split(" GAP ")[1].split("%")[0]
-        nw = m.split(" · news: ")[1].split(" · ")[0] if " · news: " in m else "NO NEWS"
-        nw = nw.split(": ", 1)[0] if nw != "NO NEWS" else nw            # the kind of news; the headline is on the stock's own line
-        n5 = sum(len([x for x in part.split(" · ")[0].split(", ") if "%" in x]) for part in m.split("up 5%+: ")[1:])
-        return f"{sym} {chg}% ({nw}" + (f"; {n5} of its theme up 5%+" if n5 else "") + ")"
+    """one alert for the several gaps of one scan: (key, title, msg), a line a stock: its gap, its news, its theme's tickers"""
     return (f"summary:newsgap{now:%H%M}", f"NEWS GAPS ({len(found)}): " + ", ".join(a[0].split(":")[0] for a in found),
-            " · ".join(brief(a) for a in found) + " · before the open; each stock's line in 👀 has its news and its theme")
+            "\n".join(_BRIEF.get(a[0].split(":")[0]) or a[1] for a in found))
 
 
 def main():
