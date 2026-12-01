@@ -168,9 +168,26 @@ alone.
   article variable overwrote a counter): fixed, re-run passed. No `--regress`, no 2-year check, no Launches rebuild.
   Told the user: of 17 code / Claude disagreements on gap-ups in the log, 13 are earnings reads, 4 headline-only (TLN, SITE,
   CGON, INSM: the new rule lifts none): the earnings reader is where agreement would be gained.
-- **Asked by the user (Dec 1), being studied, nothing changed**: "Isnt offering should be A for gao downs?" (today: B, the
-  user's own gap-down definitions in the 8:45 prompt); "buybacks, settlements should be some kind of grading or investment,
-  u can run to see how it holds".
+- **LIVE (the user's "im accepting your recommendation", then "go live", Tue Dec 1 2026 ~10:25 AM ET; branch
+  test/news-labels merged with main): a buyback, a settlement and an investment in the company are named, not graded.** The
+  user: "Isnt offering should be A for gao downs?"; "buybacks, settlements should be some kind of grading or investment, u
+  can run to see how it holds". The study (scanner/probe_newskinds.py, radar-tools `newskinds` -> probe_newskinds.json; 9,329
+  gaps of 5%+, Jun 6 2025 - Nov 30 2026, the feed's own headlines; 76% of the gap-ups had none, so the counts are low):
+  gap-downs on an offering (53) closed over the open 49% vs 53% for all, -1.3% after 5 sessions vs +0.6%, +1.3% after 20 vs
+  -0.2%: an ordinary gap-down, **stays B**; gap-ups on an offering (11): 73% closed over the open, -11.7% after 20, 22% up:
+  **stays F**; buyback gap-ups (34): 62% closed over the open vs 46%, -1.9% after 5, -0.7% after 20, 5%+ of the market cap
+  no better; settlements 5 cases (LQDA Oct 14 2026: +33% gap, +62.7% after 20), investments 17, mixed. So (radar/codegrade.py
+  named_news, BUYBACK / SETTLED / INVESTED, in classify after the contract branch, and inside it when the amount is no
+  customer contract): "Buyback", "Settlement", "Investment in the company", news C, with the amount vs the market cap; a
+  customer contract in the same title comes first (contract_read reads the clause that holds the amount). Headline kinds
+  "Settlement" and "Investment" added (reports: "... (headline)", C). An offering release on a gap-down now says what it is
+  in the reason. Tested: sample and real titles (ADEA, LQDA, SMMT, MRVL, a credit agreement, a contract + buyback title);
+  `codelive` on the test branch vs the live run: no grade changed, ADEA "Buyback ... (GlobeNewswire 8:05 AM ET, the company's
+  release) ($150M = 9% of the market cap)". No `--regress`, no 2-year check, no Launches rebuild. Rules workbook: the same
+  row.
+- **The 8:45 task's paragraph**: the user pasted it into the grading's conversation (10:09 AM); it answered it will follow it
+  from the next run, but the stored instructions are unchanged (get_trigger: no "CODE LEADS", updated Nov 2). Told the user
+  to ask that chat to save it in the task's own instructions.
 - **First checks**: Wed Dec 2's 8:05 news run: pmnews.json rows with a headline from a wire (Business Wire, PR Newswire,
   GlobeNewswire, MT Newswires); a contract row's text and amount; "Sector move: <theme family>" rows.
 
