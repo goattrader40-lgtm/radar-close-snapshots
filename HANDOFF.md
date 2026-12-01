@@ -58,10 +58,18 @@ alone.
   section of EXCHANGE:SYMBOL lines, file "<name> <date>.txt" (S.drShown, set by drawDrill). Tested in Chromium on
   Neoclouds & AI Hosting (15 rows, table order), with a filter, and an empty filter ("No rows to save."), desktop and phone,
   0 page errors. No rule: no workbook change, no `--regress`, no 2-year check, no Launches rebuild.
-- **Agreed, being tested ("1#simple fix")**: SNDK showed -4.84% 1D for Nov 30, really +5.24% (89.83 vs Nov 27's 85.36).
-  Yahoo's daily history for SNDK has no bars since Nov 20, so the close snapshot's prev_close is Nov 19's 94.395, and
-  radar/pipeline.py preferred that over our own saved previous close. Fix: use ours when the two disagree. Nov 27: 4 stocks
-  affected (SNDK, VABK, PRHIZ, WLYB). Alpaca isn't the source of these % columns (asked by the user).
+- **LIVE (the user's "ok go live", Tue Dec 1 2026): 1D's previous close when Yahoo skipped days.** SNDK showed -4.84% 1D
+  for Nov 30, really +5.24% (89.83 vs Nov 27's 85.36): Yahoo's daily history for SNDK has no bars since Nov 20 (maybe a
+  split then: Yahoo's Nov 19 prices look like old prices / 4; not confirmed), so the close snapshot's prev_close was Nov
+  19's 94.395, and the evening re-runs drop SNDK's row. radar/pipeline.py: snapc = every after-close snapshot's close per
+  day (an evening re-run that lost a row doesn't hide the 4:10 PM one); when the newest snapshot's prev_close differs from
+  our own snapshot's close of the session before by more than 0.5% and less than 40% (40%+ = a split: Yahoo's adjusted
+  prev stays), ours wins. A first version used our own Nasdaq last sale instead: it moved ~1,600 stocks a little
+  (Nasdaq's last sale is not the official close, TSM Nov 27 353.34): dropped. groupsdry test vs main (Nov 30 data): only
+  SNDK changed (1D -4.84 -> 5.24, 1W 0.54 -> 11.18, 1M -52.18 -> -47.12, 3M -59.40 -> -55.10, 50 EMA 156.16 -> 141.55;
+  its whole adjusted history is chained from each day's %). The user asked whether Alpaca feeds these columns: no (Nasdaq
+  files + the Yahoo close snapshot). No rule: no workbook change, no `--regress`, no 2-year check, no Launches rebuild.
+  **Check after tonight's build**: SNDK's 1D / 1W in Groups & Themes.
 
 ## Status of the session "Radar: OKTA breakout range question (Nov 30)" (Mon Nov 30 2026 ~1 PM ET -; session_01PkbDai782dZ8JgqWUX2UsL; in progress)
 
