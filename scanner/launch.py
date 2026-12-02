@@ -3236,7 +3236,7 @@ def write_dip(path, A, cal):
     print(f"dip: {len(rows)} stocks, {sum(1 for r in rows.values() if r[3] and 5 <= r[0] <= 9)} with a 20-day high 5-9 sessions ago")
 
 
-def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None):
+def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_path=None):
     """setups/ep_pullback.json: tomorrow's EP pullbacks (the user, Nov 23 2026: "show this live, this 10 EMA and 21 EMA things
     as they happen"; the full evening list is the plan, the Watchlist's live view the "watch now"). For each stock its newest
     EP day (the 1-EP/GAP rule: scanner/screens.py EP-GAPUP-BREAKOUT, a gap of at most max_gap_pct if set, no biotech / pharma) of
@@ -3250,6 +3250,10 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None):
       out     the guard broke (10 EMA: a close under the floor or a trade under the EP day's low; 21 EMA: a trade under the
               EP day's low)
       late    past the sessions limit without a touch
+    The stocks: the whole scan (each stock's newest EP day by the rule) AND every stock on tonight's 1-EP/GAP list
+    (watchlist_path, setups/latest.json; its EP day = the list's 'added', a stock you added by hand with the date you chose),
+    the user Dec 2 2026: "do ep pullback scans ep/gap list? it has to, it doesnt mean it has to take any, it has its own
+    rules". The newer of the two EP days counts; then this list's own rules decide (row `src`: "1-EP/GAP" or "scan").
     Only stocks with a play waiting, or touched today (for tonight's list), are written. radar/epp.py has the intraday rule
     (READY / BUY), radar/alerts.py find_epp the live alerts, docs/index.html the Watchlist's EP PULLBACKS.
     bought: today's BUY alerts (alerts_path, radar-data alerts.json) and the earlier ones from the last file, followed to the
@@ -3272,10 +3276,20 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None):
     n10, n21, fl = int(P["e10_max_sessions"]), int(P["e21_max_sessions"]), float(P["e10_floor_adr"])
     gmax = P.get("max_gap_pct")
     today, rows = cal[-1], {}
+    eplist, why_not = {}, {}                              # 1-EP/GAP: symbol -> its EP day; why a list stock is not written
+    try:
+        if watchlist_path:
+            eplist = {r["symbol"]: r.get("added") for r in (json.load(open(watchlist_path)).get("lists") or {}).get("1-EP/GAP") or []}
+    except Exception as e:
+        print("ep pullback: 1-EP/GAP not read:", repr(e))
     for s, a in A.items():
         st = a.st
         i = len(st.dates) - 1
-        if st.dates[i] != today or i < 40 or (S.get(s) or {}).get("industry") in skip:
+        if st.dates[i] != today or i < 40:
+            continue
+        if (S.get(s) or {}).get("industry") in skip:
+            if s in eplist:
+                why_not[s] = (S.get(s) or {}).get("industry", "") + " (left out)"
             continue
         j, gap = None, None
         for q in range(i, max(i - n21, 1), -1):          # the newest EP day: tomorrow is 1 to n21 sessions after it
@@ -3283,7 +3297,15 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None):
             if X["gap_pct"] < g and (gmax is None or g <= gmax) and "EP-GAPUP-BREAKOUT" in st.screens(q, cfg):
                 j, gap = q, g
                 break
+        src = "scan"
+        jl = st.pos.get(eplist.get(s)) if s in eplist else None
+        if jl is not None and jl > max(i - n21, 1) and (j is None or jl > j):     # the 1-EP/GAP list's EP day (newer, or the only one)
+            j, gap, src = jl, 100 * (st.o[jl] / st.c[jl - 1] - 1), "1-EP/GAP"
+        elif jl is not None and jl == j:
+            src = "1-EP/GAP"
         if j is None:
+            if s in eplist:
+                why_not[s] = f"its EP day {eplist.get(s)} is more than {n21} sessions ago" if eplist.get(s) in st.pos else f"its EP day {eplist.get(s)} is not in the bars"
             continue
         C0, L0, days = float(st.c[j]), float(st.l[j]), i + 1 - j
         # the gap (21 EMA play, the user Dec 2 2026): the line = the close before the EP day (under it the gap filled: off); the
@@ -3331,11 +3353,18 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None):
                 p["status"] = "wait" if p["up"] else "flat"
             plays[name] = p
         if not any(p["status"] in ("wait", "flat") or p.get("touched") == today for p in plays.values()):
+            if s in eplist:
+                why_not[s] = "10 EMA " + plays["p10"]["status"] + ", 21 EMA " + plays["p21"]["status"]
             continue
         r_ = S.get(s) or {}
         rows[s] = dict(ep=st.dates[j], c0=fnum(C0, 4), l0=fnum(L0, 4), pc=fnum(PC, 4), gt=fnum(GT, 4), gb=fnum(GB, 4),
                        gap=fnum(gap, 1), days=days, close=fnum(float(st.c[i]), 4),
-                       tv=r_.get("tv_symbol"), adr=fnum(r_.get("adr_20"), 1), adr0=fnum(adr0, 2), **plays)
+                       tv=r_.get("tv_symbol"), adr=fnum(r_.get("adr_20"), 1), adr0=fnum(adr0, 2), src=src, **plays)
+    for s in eplist:
+        if s not in rows and s not in why_not:
+            why_not[s] = "not in tonight's scan data"
+    print(f"ep pullback: {len(rows)} stocks; 1-EP/GAP {len(eplist)} checked, {sum(1 for s in eplist if s in rows)} on the list;",
+          "not taken:", "; ".join(f"{s} ({w})" for s, w in sorted(why_not.items())))
     bought = ep_bought(path, A, today, alerts_path, float(P["first_sale_pct"]), S)
     with open(path, "w") as f:
         json.dump(dict(date=today, made_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), rules=P, rows=rows,
@@ -4012,7 +4041,8 @@ def main():
         except Exception as e:
             print("hve list failed:", repr(e))
         try:                                     # the EP pullbacks (Watchlist tab + the live READY / BUY alerts): its own file
-            write_ep_pullback(os.path.join(os.path.dirname(os.path.abspath(a.out)), "ep_pullback.json"), A, cal, a.stocks, a.alerts)
+            write_ep_pullback(os.path.join(os.path.dirname(os.path.abspath(a.out)), "ep_pullback.json"), A, cal, a.stocks, a.alerts,
+                              a.watchlist)
         except Exception as e:
             print("ep pullback data failed:", repr(e))
     if a.backtest:
