@@ -66,7 +66,12 @@ alone.
   VRDN, KTOS); 6 of 7 gave the gap back within 20 sessions, none ran 20%+ (regular EPs 811: 36% / 30%). `--regress`
   identical to main; page 0 errors. Rules workbook row "1-EP/GAP" (now also names the 50 EMA and 30%-over-the-low rules,
   the Dec 1 open item); the list legend shows the new line once a scan writes the setting into latest.json.
-- **First check**: latest.json settings carry `under_ema50_close_high_days`; an `EP-UNDER-50` row reads "under the 50 EMA,
+- **LIVE (the user's "ok go live...", Wed Dec 2 2026 evening; branch test/ep-under-50-gap8): that EP under the 50 EMA needs a
+  gap of 8%+** (settings `under_ema50_gap_pct` 8; the close up 5%+ as any EP). The user first asked a 10%+ close and a close
+  over the 21 EMA; told: the 10% close cut HIMS / OUST (the only two of the 7 that ran 15%+), the 21 EMA changes nothing (all 7
+  closed over it); the user: "its gotta gap at least 8% ... 21 ema doesnt make sense", my recommendation 8% gap, normal close.
+  The same 7 past cases pass (all gapped 8.3%+); 811 regular EPs unchanged; page 0 errors.
+- **First check**: latest.json settings carry `under_ema50_close_high_days` and `under_ema50_gap_pct`; an `EP-UNDER-50` row reads "under the 50 EMA,
   closed over its 1-month closing high".
 
 ## Status at the end of the session "Radar: SIBN coil alert and pennant read (Dec 2)" (Wed Dec 2 2026 ~11:25 AM - ~4:15 PM ET; session_01PkbDaj8KFA6s37vBYsP1pY)
