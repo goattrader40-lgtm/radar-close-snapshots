@@ -49,6 +49,15 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: sortable Gainers tables (Dec 2)" (Wed Dec 2 2026; session_01PkbDaicrCtCjVrxLU3mngj; in progress)
+
+- **LIVE (the user's "go live", Wed Dec 2 2026 afternoon; docs/index.html only, no Launches rebuild needed).** Gainers & losers
+  tab: "Gainers by theme" and "Gainers by industry" sort by a click on a column header (the user: "if i want to click in avg
+  move i want it to be sort it out ... do it same for both part"): Avg move, Names, Tight up (themes), the theme / industry
+  name; first click biggest first (names A-Z), second click reverses; Tickers doesn't sort. No click = the old order (group
+  moves, tight up, names, avg move); the "Group moves today" chips unchanged. The headers keep their old column keys (data-ck),
+  so saved ⚙ column layouts are kept. Tested in Chromium on Dec 2's data, 0 errors.
+
 ## Status of the session "Radar: LFTO Nov 25 10-EMA pullback (Dec 2)" (Wed Dec 2 2026; session_01PkbDanPMD8QPDdNqQHJtDx; in progress)
 
 - **LIVE (the user's "go live...", Wed Dec 2 2026 ~12 PM ET; branch test/ep-pullback-adr, cherry-picked onto main without its

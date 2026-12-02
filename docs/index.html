@@ -594,10 +594,10 @@
         <div class="tgr-scroll">
           <table class="tgr-table" id="g-theme-table">
             <thead><tr>
-              <th>Theme</th>
-              <th class="num">Names</th>
-              <th class="num">Tight up</th>
-              <th class="num">Avg move</th>
+              <th data-ck="h:theme"><button class="tgr-th" data-sort="theme">Theme</button></th>
+              <th class="num" data-ck="h:names"><button class="tgr-th" data-sort="n">Names</button></th>
+              <th class="num" data-ck="h:tight-up"><button class="tgr-th" data-sort="tight">Tight up</button></th>
+              <th class="num" data-ck="h:avg-move"><button class="tgr-th" data-sort="avg">Avg move</button></th>
               <th>Tickers</th>
             </tr></thead>
             <tbody></tbody>
@@ -611,9 +611,9 @@
         <div class="tgr-scroll">
           <table class="tgr-table" id="g-industry-table">
             <thead><tr>
-              <th>Industry</th>
-              <th class="num">Names</th>
-              <th class="num">Avg move</th>
+              <th data-ck="h:industry"><button class="tgr-th" data-sort="industry">Industry</button></th>
+              <th class="num" data-ck="h:names"><button class="tgr-th" data-sort="n">Names</button></th>
+              <th class="num" data-ck="h:avg-move"><button class="tgr-th" data-sort="avg">Avg move</button></th>
               <th>Tickers</th>
             </tr></thead>
             <tbody></tbody>
@@ -2595,8 +2595,14 @@ defCalc('industry_perf', {
       const tight = rs.filter((r) => (f.get(r.symbol) || 0) >= 0.7).length;
       return { theme, n: rs.length, tight, avg: avg(rs), syms: rs.map((r) => r.symbol).join(' '), gm: tight >= 3 };
     }).sort((a2, b2) => (b2.gm - a2.gm) || (b2.tight - a2.tight) || (b2.n - a2.n) || byAvg(a2.avg, b2.avg));
+    /* a click on a column header sorts by it (Dec 2 2026: "if i click on avg move i want it sorted"); none = the order above */
+    const gSort = (rows, tableId) => {
+      const spec = S.sort[tableId]; if (!spec) { markSort($('#' + tableId), { key: '' }); return rows; }
+      const out = rows.slice().sort((x, y) => (spec.dir > 0 ? cmp(x[spec.key], y[spec.key]) : cmp(y[spec.key], x[spec.key])));
+      markSort($('#' + tableId), spec); return out;
+    };
     const tb1 = $('#g-theme-table tbody'); tb1.replaceChildren();
-    trows.forEach((r) => {
+    gSort(trows, 'g-theme-table').forEach((r) => {
       const tr = h('tr', 'click'); tr.dataset.kind = 'theme'; tr.dataset.name = r.theme;
       if (S.gsel && S.gsel.kind === 'theme' && S.gsel.name === r.theme) tr.classList.add('sel');
       const key = h('td', 'key', r.theme);
@@ -2616,8 +2622,8 @@ defCalc('industry_perf', {
     const byInd = new Map();
     pass.forEach((r) => { const k = r[S.level] || 'Other'; if (!byInd.has(k)) byInd.set(k, []); byInd.get(k).push(r); });
     const tb2 = $('#g-industry-table tbody'); tb2.replaceChildren();
-    [...byInd].map(([industry, rs]) => ({ industry, rs: rs.sort(byGain) }))
-      .sort((a2, b2) => (b2.rs.length - a2.rs.length) || byAvg(avg(a2.rs), avg(b2.rs)))
+    gSort([...byInd].map(([industry, rs]) => ({ industry, rs: rs.sort(byGain), n: rs.length, avg: avg(rs) }))
+      .sort((a2, b2) => (b2.n - a2.n) || byAvg(a2.avg, b2.avg)), 'g-industry-table')
       .forEach(({ industry, rs }) => {
         const tr = h('tr', 'click'); tr.dataset.kind = 'industry'; tr.dataset.name = industry;
         if (S.gsel && S.gsel.kind === 'industry' && S.gsel.name === industry) tr.classList.add('sel');
@@ -6782,7 +6788,7 @@ defCalc('industry_perf', {
   const isStock = (t) => { const r = t.querySelector('tbody tr'); return !!(r && r.firstElementChild && r.firstElementChild.querySelector('.tgr-tk')); };
   const thKey = (th, i, seen) => {
     const b = th.querySelector('.tgr-th');
-    let k = b && b.dataset.sort ? b.dataset.sort : 'h:' + (th.textContent.split(/[:(]/)[0].trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || String(i));
+    let k = th.dataset.ck ? th.dataset.ck : b && b.dataset.sort ? b.dataset.sort : 'h:' + (th.textContent.split(/[:(]/)[0].trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || String(i));
     while (seen.has(k)) k += '+';
     seen.add(k); return k;
   };
