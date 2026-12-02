@@ -1055,7 +1055,7 @@
             <th class="num"><button class="tgr-th" data-sort="level" title="The EMA's value at the last close: the touch is read against it">EMA level</button></th>
             <th class="num"><button class="tgr-th" data-sort="px" title="Live during market hours, else the last close">Price</button></th>
             <th class="num"><button class="tgr-th" data-sort="vs" title="The price vs the EMA level">vs level</button></th>
-            <th class="num"><button class="tgr-th" data-sort="guard" title="10 EMA: the EP day's close (the touch day has to trade under it; no buy more than 1.25 ADR under it, none under the EP day's low). 21 EMA: the EP day's low (never a trade under it)">EP close / low</button></th>
+            <th class="num"><button class="tgr-th" data-sort="guard" title="10 EMA: the EP day's close (the touch day has to trade under it; no buy more than 1.25 ADR under it, none under the EP day's low). 21 EMA: the gap line, the close before the EP day (never a trade under it; was the EP day's low)">EP close / low</button></th>
             <th><button class="tgr-th" data-sort="ep">EP day</button></th>
             <th class="num"><button class="tgr-th" data-sort="days" title="Sessions after the EP day, counting the next session (the 10 EMA: at most 10; the 21 EMA: at most 30)">Day</button></th>
             <th><button class="tgr-th" data-sort="buy" title="Today's BUY alert: the price and the stop (today's low at the buy)">Buy / stop</button></th>
@@ -3965,13 +3965,13 @@ defCalc('industry_perf', {
         if (touchedNow) { now = a.buy ? 'BUY ' + a.buy + (a.lost ? ', stop hit ' + a.lost.at : '') : a.ready ? 'READY ' + a.ready + ', no buy' : 'touched today, no READY'; nowr = a.buy ? 0 : 4; }
         else if (q.status === 'flat') { now = 'EMA flat: a touch is no trade'; nowr = 6; }
         else if (newer) {
-          if (a.off && !a.buy) { now = 'off: under the EP day\'s low'; nowr = 6; }
+          if (a.off && !a.buy) { now = pl === '21' && d.pc != null ? 'off: the gap filled' : 'off: under the EP day\'s low'; nowr = 6; }
           else if (a.buy) { now = 'BUY ' + a.buy + (a.lost ? ', stop hit ' + a.lost.at : ''); nowr = a.lost ? 3 : 0; }
           else if (a.ready) { now = 'READY ' + a.ready; nowr = 1; }
           else if (p && q.level && p <= q.level * (1 + near / 100)) { now = 'NEAR'; nowr = 2; }
         }
         out.push({ symbol: s, tv: d.tv, play: pl + ' EMA', level: q.level, px: p, vs: p && q.level ? Math.round((p / q.level - 1) * 1000) / 10 : null,
-          guard: pl === '10' ? d.c0 : d.l0, ep: d.ep, days: d.days, now, nowr, buy: a.buy ? fPrice(a.px) + ' / ' + fPrice(a.stop) : '',
+          guard: pl === '10' ? d.c0 : (d.pc ?? d.l0), ep: d.ep, days: d.days, now, nowr, buy: a.buy ? fPrice(a.px) + ' / ' + fPrice(a.stop) : '',
           group: r ? String(r.themes || '').split(' | ').filter(Boolean)[0] || r.industry_detail || r.industry || '' : '' });
       });
     });

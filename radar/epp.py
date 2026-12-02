@@ -191,3 +191,19 @@ def check21(bars, level, gap_top, gap_line, prior_low=None, now_min=None):
     if lows[-1] < gap_line:
         out["off"] = True
     return out
+
+
+def buy_point15(bars, end):
+    """the user's buy point after a 5-minute trigger (Dec 2 2026: "buy point is 15min candle closing at high, meaning higher
+    close ... but trigger/alert could be that 5 min"): the first 15-minute candle that closes higher than the 15-minute candle
+    before it. At the trigger (end = minutes after 9:30): ("done", start, close, prior close) when the 15-minute candle that
+    ended at or before the trigger already closed higher; else ("wait", None, None, the close to beat)"""
+    c = {}
+    for b in sorted(bars):
+        if b[0] < end:
+            c[b[0] // CANDLE] = b[4]
+    ws = sorted(c)
+    full = [w for w in ws if (w + 1) * CANDLE <= end]
+    if len(full) >= 2 and c[full[-1]] > c[full[-2]] and (full[-1] + 1) * CANDLE == end:
+        return ("done", full[-1] * CANDLE, c[full[-1]], c[full[-2]])
+    return ("wait", None, None, c[full[-1]] if full else None)

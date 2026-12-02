@@ -2249,10 +2249,13 @@ def epp21_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first):
         end, px, stop, vw, start, rule = res["buy"]
         risk = 100 * (px / stop - 1)
         adr = _ADR.get(sym) or r.get("adr")
+        bp = epp.buy_point15(bars, end)          # the buy point: a 15-minute candle with a higher close (the user, Dec 2 2026)
+        bp15 = (f" · buy point reached: the {epp.hhmm(bp[1])}-{epp.hhmm(bp[1] + 15)} candle closed ${bp[2]:.2f}, higher than ${bp[3]:.2f}"
+                if bp[0] == "done" else f" · buy point: a 15-minute candle closing over ${bp[3]:.2f} (the last 15-minute close)" if bp[3] else "")
         title = f"{sym} EP PULLBACK BUY - 21 EMA ${px:.2f}"
         msg = (f"the {epp.hhmm(start)}-{epp.hhmm(end)} candle: {rule} · 21 EMA ${lv:.2f}, {zone}"
                f" · stop ${stop:.2f}, the low since the touch: risk {risk:.1f}%" + (f" = {risk / adr:.1f} ADR" if adr else "")
-               + f" · safer: the first 15-minute candle that makes a higher high"
+               + bp15
                + f" · first sale ${px * (1 + first / 100):.2f} (+{first:g}%), then breakeven, the rest on a daily close under the 21 EMA"
                + f" · {ep} · ready at {epp.hhmm(res['ready'][0])}")
         memo[kb] = {"stop": stop, "entry": px, "title": title, "msg": msg}
