@@ -124,6 +124,74 @@ alone.
   ("you there?"). What worked: the user's own tickers checked on the numbers (the 21 EMA the day before, the month + week
   advance) before building; one table of their names with the new tags.
 
+## Status of the session "Radar: news mapping for sympathy plays (Dec 1)", its second day: the news map for other news (Wed Dec 2 2026; session_01PkbDakrRajyaVwo1CnKpbo; in progress)
+
+- **LIVE (the user's "Go live", Wed Dec 2 2026 morning; branch test/news-golive = main + this change; test/news-read is the
+  same build on an older main: don't merge that one, see "How it went"). NOT SEEN ON A LIVE SESSION: first run with the next
+  pre-market scans, the alert line Thu Dec 3 9:20-9:29.** **The news map for other news: the news read, the big-deal rule,
+  four chains.** The user: "come on..do that in a way it does for others as well..any news and gappers big ones"; "its about
+  mapping as well and depending on the news or earnings release ... that effects what themes, lines of business"; "spacex
+  deal, bloom energy deal, its a whole industry change ... if AEHR takes some kind of contract ... $50 million deal, its
+  totally different than what the spacex and bloom energy had, or ... hut deal had"; "its all about mapping it ... you mapped
+  the news. you mapped the chain ... either do it or leave it".
+  1. **The read** (new: radar/newsread.py): the kind of news from the code's own label (the News column: "Deal / contract",
+     "Contract / agreement" = a deal; "In the news" / an unclassified filing only with deal words), what is being bought or
+     built (TOPICS, the first that fits: nuclear power; AI data-center capacity; power for an AI data center; optics supply;
+     memory supply; chip packaging and test; AI chips; an order or a deal for an AI data center; government money; a tariff or a
+     rule), the biggest dollar figure in the text, the buyer named (NVIDIA, Microsoft, Google, SpaceX, "a hyperscaler", "an AI
+     lab" ...). Shown as "What the news is" on the News read-through card and "news read: ..." in the NEWS GAP alert and its 👀
+     line (BE: "an order or a deal for an AI data center, buyer named: SpaceX"; HUT: "AI data-center capacity (a lease or a
+     capacity deal), $7.2B, buyer named: an AI lab"; AEHR: "optics supply (not a big deal: its own theme only)").
+  2. **The big-deal rule** (the user's AEHR point): other themes show only for a big firm deal = an order, a contract, a lease, a
+     supply or purchase agreement (ORDER; not a partnership or a collaboration) of $1B+ or 10%+ of the company's market cap
+     when the news gives a figure; with no figure, the company has to be one of its theme's 3 largest stocks or $25B+
+     (readthrough BIG_CAP, TOP_N; newsread BIG_AMOUNT, BIG_SHARE). It gates the Dec 1 chain too (a small power stock's deal no
+     longer reads through). Everything else: its own theme's peers, as before.
+  3. **Four chains written out** (radar/news_chains.json; the leader's theme in the chain and the chain's words in its news):
+     AI data-center power (as Dec 1); **AI hardware** (AI Chips & CPUs, AI Servers & ODMs, AI Networking, Optics & CPO, Memory
+     & Storage); **Chip making** (Wafer Fab Equipment, Semi Subsystems, Semi Test & Packaging); **Nuclear power** (Nuclear &
+     Uranium, Power Generation). Plus the themes the news itself is about (a topic's "about": power for an AI data center ->
+     the 4 power themes, optics supply -> Optics & CPO ...). Neoclouds & AI Hosting and every other theme: no chain, own peers
+     ("hut separate"). Oil, metals, banks, travel, housing, drugs, software: no chain (my call: they move on prices and rates,
+     not on one company's deal; told to the user as "everything else shows its own group").
+  Dec 1 replay (the real 9:25 scan, the 9:21 news): BE -> VRT, POWL / VST, CEG / STRL, FIX exactly as live before; HUT -> its 12
+  peers; AEHR and INFQ -> own peers; VICR, CBRS -> nothing (a licence, a collaboration). Tested: that replay (card data and
+  the whole alert text, 1,643 bytes); the merged page in Chromium, desktop and phone, the card and a BE / HUT / AEHR alert line
+  (0 page errors); this morning's real scan (no card, as live). Not tested: the phone push, the voice, the day job on GitHub
+  with newsread.py. No `--regress` (launch.py untouched by this change), no 2-year check, no Launches rebuild. Rules workbook:
+  the row "News read-through for other news".
+- **The studies behind it (test only, branch test/news-chains; tools/newschains/results_2026-12-02.txt has every number; none
+  of it is on main):**
+  - 3 years of daily bars (radar-data dip_bars.json.gz, 2,175 stocks): the day a stock gaps 5%+ on 1.5x volume, which themes
+    follow. Mixed days said "the AI block moves as one, optics follows a power gap"; **split into ALONE (no stock of another AI
+    theme gapped 5%+) and AI-WIDE days it does not hold**: power alone (31 days) -> the other power themes +0.42% (up 61%, a
+    lean), optics -0.26%. Alone, a heavyweight leader moves its own theme +0.94% (up 68% of 91 days), a small one +0.38% and
+    the other AI groups -0.31%. AI-wide days: everything follows whoever leads (+0.9-1.0%, up 75-77%) = the Theme event.
+    Most of any follow-through is in the gap; after the open about +0.1%.
+  - The news text (new tool on that branch: scanner/probe_newstext.py, radar-tools `newstext` -> radar-data
+    probe_newstext.json.gz; the workflow line there replaces `newsgrade`: never merge that branch): Alpaca's feed has text only
+    from late April 2026; 1,285 gap-ups with own news (earnings 551, deal-type 190, analyst 160). The first reader was right
+    on the area in 45 of the 49 it read, missed about 25 real deals; the old theme_words.json reader on headlines: BE -> Space
+    (from "Rockets").
+  - Built and dropped before the go: "followed it before" themes with their history figures (radar/news_follow.json) and an
+    optics ring on the power chain. Don't bring them back without the alone-day test.
+- **How it went**: two days for what the user saw as one mapping. I ran three studies and changed the design each time they
+  commented ("I don't want you to keep changing your reasoning because I just added some feedback"; "you wasted really 2
+  days. Either do it or leave it"). They want: the map written out the way the first build was, one decision, done. **A branch
+  mistake caught at the go live**: test/news-read took docs/index.html and the rules files from a branch based on an older
+  main and so silently undid the leaders session's page and rules changes; the merge conflicts showed it. Fixed by applying
+  only this session's diff onto the current main (test/news-golive). When copying files between branches, diff against the
+  common base, never check a whole file out of an older branch.
+- **Depends on the leaders session** (themes split by business line, "top leader in every group", live Dec 2): the chains and
+  the "about" lists name themes of themes.json; a renamed or split theme drops out silently (the card just shows fewer
+  groups). ★ top 2 is still the two biggest pre-market movers: read launch.json group_rank's leaders instead (not built).
+- **Open, the user's call**: earnings gaps get no read-through (the Event card covers 150 bellwethers; extending it was "the
+  second step", not asked again); more chains (defense / space, oil services ...) on the user's word; ★ from the real leaders;
+  a "previous session" view (yesterday's card and News lines are overwritten each morning: the user noticed); the article
+  summary into the reader (codegrade.py not touched: promised).
+- **First checks (Thu Dec 3)**: premarket_live.json `readthrough` cards carry `what` / `big`; a NEWS GAP item with "news read:";
+  the day job's "pre-market:" line still every 5 minutes.
+
 ## Status at the end of the session "Radar: news mapping for sympathy plays (Dec 1)" (Tue Dec 1 2026 ~5:20 PM - ~7:30 PM ET; session_01PkbDakrRajyaVwo1CnKpbo)
 
 - **LIVE (the user's "go live", Tue Dec 1 2026 evening; branch test/news-readthrough, fast-forward onto main). NOT SEEN ON A
