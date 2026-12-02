@@ -3196,14 +3196,18 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None):
                 t = touch(em)
                 p["floor"] = fnum(floor, 4)
             else:
-                # the 21 EMA play (the user, Dec 2 2026): never used up by a touch or a BUY: each day's touch gives a new
-                # READY and BUY (DLTR Dec 1 3:45 PM and Dec 2 10:00: "if 2 days in a row we can do it right?"); off once
-                # the gap filled (a trade under the close before the EP day) or past the sessions limit
+                # the 21 EMA play (the user, Dec 2 2026: "we do only ... 1st touch 21 ema"): the first touch day and its next
+                # morning (the continuation: DLTR Dec 1 3:45 PM, Dec 2 9:45 AM), then used; off once the gap filled (a trade
+                # under the close before the EP day) or past the sessions limit
                 t = None
                 tt = [q for q in range(j + 1, i + 1) if touch21(q)]
                 if tt:
                     p["first_touch"] = st.dates[tt[0]]
                     p["tlow"] = fnum(float(st.l[tt[0]:i + 1].min()), 4)   # the stop of a next-morning buy: the lowest low since the first touch
+                    if i == tt[0]:                                        # touched today: tomorrow is the continuation morning
+                        p["cont"] = dict(date=st.dates[i], level=fnum(em[i - 1], 4))
+                    else:                                                 # the next morning has passed
+                        t = tt[0] + 1
                 p.update(tol=fnum(em[i] * (1 + epp.TOL21 / 100), 4))
             if t is not None:
                 p.update(status="used", touched=st.dates[t])
