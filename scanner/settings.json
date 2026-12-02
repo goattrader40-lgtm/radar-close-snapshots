@@ -35,6 +35,8 @@
     "EP-GAPUP-BREAKOUT": {"gap_pct": 5, "rel_vol": 2, "close_chg_pct": 5,
                           "_close_chg_pct": "the gap day must also CLOSE up this much or more vs the day before (the user, Nov 14 2026: 'it has to close above 5% for the day'); 0 = off",
                           "under_ema50_close_high_days": 21,
+                          "under_ema50_gap_pct": 8,
+                          "_under_ema50_gap_pct": "the gap that EP under its 50 EMA needs (the user, Dec 2 2026: 'its gotta gap at least 8%'; the other EPs 5%); the close up 5%+ as for any EP",
                           "_under_ema50_close_high_days": "an EP that closes UNDER its 50 EMA still goes on 1-EP/GAP when the gap day closes over the highest close of the previous this-many sessions (1 month; the user, Dec 2 2026, CBRS Dec 1: 'if it opens up and closes above 21day ... even its below 50 ema still goes to ep/gap'); it then stays on while it holds the pre-gap close, the 50 EMA rule applies again from its first close over the 50 EMA; 0 = off"},
     "HOTTEST STOCKS": {"chg_pct": 4, "rel_vol": 1},
     "50 EMA FIRST CLOSE": {"closes_below_before": 2},

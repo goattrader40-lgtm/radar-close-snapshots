@@ -102,7 +102,7 @@ class Stock:
         E = X["EP-GAPUP-BREAKOUT"]
         nd = E.get("under_ema50_close_high_days") or 0
         if not std and nd and i - nd >= 0 and not np.isnan(self.ema50[i]) and c <= self.ema50[i] and self.standard(i, S, ema50_test=False) \
-                and gap > E["gap_pct"] and self.relvol[i] >= E["rel_vol"] and chg >= E.get("close_chg_pct", 0) \
+                and gap >= E.get("under_ema50_gap_pct", E["gap_pct"]) and self.relvol[i] >= E["rel_vol"] and chg >= E.get("close_chg_pct", 0) \
                 and c > self.c[i - nd:i].max():
             hits.append("EP-UNDER-50")
         if std and chg >= X["HOTTEST STOCKS"]["chg_pct"] and self.relvol[i] >= X["HOTTEST STOCKS"]["rel_vol"]:
