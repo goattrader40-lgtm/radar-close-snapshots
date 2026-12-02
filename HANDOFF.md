@@ -165,6 +165,15 @@ alone.
   name; first click biggest first (names A-Z), second click reverses; Tickers doesn't sort. No click = the old order (group
   moves, tight up, names, avg move); the "Group moves today" chips unchanged. The headers keep their old column keys (data-ck),
   so saved ⚙ column layouts are kept. Tested in Chromium on Dec 2's data, 0 errors.
+- **LIVE (the user's "go live", Wed Dec 2 2026 afternoon; radar/live.py; takes effect from the next Radar day run, the one
+  running keeps its code).** The live prices' Yahoo chart fallback now reads today's open from the same daily chart call
+  (chart_open: the last daily bar's open, only if that bar is the quote's own day). Why: on Dec 2 around noon Yahoo's quote
+  endpoint failed, the 12:10 live.json came from the fallback ("source": "yahoo chart") with no open for any of 2,419 stocks,
+  so the Gainers tab's Gap filter (a stock without an open is left out) showed 0 names with the user's gap 0.5% + Above PDH
+  (the user: "i putted any gap over .5% and price above pdh ... why it doesnt show anything"). By 2:45 PM the quote endpoint
+  was back (3,360 of 3,360 with an open; 85 names). Tested with a fake chart answer and on the page with a simulated
+  live.json; a real Yahoo call couldn't be made from the session. The 1-minute opens cache (fill_opens) still runs only on
+  the quote endpoint.
 
 ## Status of the session "Radar: LFTO Nov 25 10-EMA pullback (Dec 2)" (Wed Dec 2 2026; session_01PkbDanPMD8QPDdNqQHJtDx; in progress)
 
