@@ -49,6 +49,27 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: theme business lines, Cybersecurity (Dec 2)" (Wed Dec 2 2026; session_01PkbDamVgBqvv6jdi2RyQ77; in progress)
+
+- **LIVE (the user's "test go live", Wed Dec 2 2026 ~4 PM ET; branch test/theme-hand-lines merged into main; Launches rebuilt
+  by picks.yml). NOT SEEN BY THE USER ON THE PORTAL YET.** **Business lines by hand for Cybersecurity and Space**
+  (radar/theme_lines.json, scanner/launch.py group_rank GR_LINES). The user: "some themes you have done good separating and
+  leaders inside the theme based on industry, some you missed example theme cybersecurity"; "you gotta do same for space";
+  "what you mean other lines.. whatever the types ... if they have types as you explained 1-2-3-4 then go like that".
+  Why it was missed: 12 of Cybersecurity's 15 stocks sit in one industry group (Software: Cybersecurity) and Space's launch,
+  lunar and imaging stocks all in Aerospace & Defense, so the automatic split (2+ industry groups of 3+) saw one line.
+  Each hand line is its own: the five tags and its own top leader, 2 stocks are enough, no "Other lines" (a new theme member
+  not listed yet goes there until added). Industry ranks, tiers, RS, alerts, Launches untouched.
+  Dec 1 closes (dry run): Network & SASE: NET top leader, NTSK leader, ZS mid, PANW FTNT laggards; Endpoint & Identity: SAIL,
+  S; CRWD OKTA laggards; Vulnerability / exposure: TENB top leader, RPD follower ($1.2B), QLYS laggard; Data & software
+  security: FROG; AVPT mid; RBRK laggard. Space: Launch FLY; RKLB mid; SPCX laggard; Spacecraft & lunar MDA, LUNR; RDW VOYG
+  laggards; Satellite communications VSAT; IRDM ECHO mid; ASTS laggard; Earth imaging PL top leader, BKSY follower ($0.8B).
+  Tested: `--regress` identical to main; launchdry on the test branch (31 themes split, was 30). No 2-year check (a tag).
+  Rules workbook row "Business lines by hand: Cybersecurity, Space"; portal legend "About this list".
+- **Open**: other themes that may hold several types inside one industry group (Aerospace & Defense, Pipelines & Midstream,
+  Small & Mid-cap Biotech, Restaurants, Life Science Tools & CROs, Internet Platforms, IT Services): not asked for yet. The
+  automatic split's "Other lines" (Neoclouds, Data Center Power ...) is kept as it was.
+
 ## Status of the session "Radar: GMAB buy points and alerts since Oct 28 (Dec 2)" (Wed Dec 2 2026; session_01PkbDakMeTZEaPAUFQqFQrp; in progress)
 
 - **LIVE (the user's "go live..", Wed Dec 2 2026 evening; branch test/tight-close-high fast-forwarded onto main; Launches
