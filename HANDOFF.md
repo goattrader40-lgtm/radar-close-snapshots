@@ -49,7 +49,7 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
-## Status of the session "Radar: SIBN coil alert and pennant read (Dec 2)" (Wed Dec 2 2026; session_01PkbDaj8KFA6s37vBYsP1pY; in progress)
+## Status at the end of the session "Radar: SIBN coil alert and pennant read (Dec 2)" (Wed Dec 2 2026 ~11:25 AM - ~4:15 PM ET; session_01PkbDaj8KFA6s37vBYsP1pY)
 
 - **LIVE (the user's "go live", Wed Dec 2 2026 ~3:40 PM ET; branch test/flat-top-pennant merged onto main with the GMAB
   session's tight-at-the-base-top rule; Launches rebuilt by picks.yml). First run: tonight's 4:40 PM scan.**
@@ -83,8 +83,19 @@ alone.
   only the Ready / COIL files (unchanged).
 - **First checks (Thu Dec 3)**: the COIL file on the phone after tonight's scan; 3-SETUPS rows "(from ...)" read from launch
   days; no "Bull pennant" on a flat top.
-- **How it went**: the user was angry that the pennant definition they had given several times was never coded; a merge
-  slip (git checkout --theirs on the conflicted files, caught before commit, merge redone) nearly dropped the GMAB tight rule.
+- **SIBN after the merge with the GMAB tight rule** (live): Nov 17-18 retest of 22.41-22.95 + 21 EMA; from Nov 27 "Tight at
+  the base top" (highest close 25.60), buy over the tight high (25.50 Nov 30, 25.55 Dec 1), then the base high 25.92.
+- **Open, the user's call**: "add it to the examples" (SIBN Nov 17 retest / Dec 1 flat top not a pennant, DOCU Aug 26, ALAB
+  Oct 5; tools/expected_reads.txt also lacks the GMAB tight wording, so `--regress` shows those diffs until rewritten);
+  Nov 20-27 SIBN still reads "Bull flag (trendline)" 25.15-25.52 (flags kept as agreed); the 2-year check for the pennant rule
+  (skipped at the go live); the "Triggered today" names in the end-of-day phone file (asked; the user: the portal and the
+  status are enough, no change); probe_setups3.py (the 3-SETUPS check) still reads from the list day; the user asked why
+  "over 100k files" show when they type in a session: not this repo (about 240 files), not explained yet.
+- **Branches**: test/flat-top-pennant merged into main (b76d2e9); nothing waiting for a go.
+- **How it went**: the user was angry that the pennant definition they had given several times was never coded ("i have
+  literally provided to engine few times definition of pennant"); the fix: write the user's definition word for word into
+  the code, the workbook and here, and add a NOT-example to the replay set. A merge slip (git checkout --theirs on the
+  conflicted files, caught before commit, merge redone) nearly dropped the GMAB tight rule: resolve conflicts by hand only.
 
 ## Status of the session "Radar: theme business lines, Cybersecurity (Dec 2)" (Wed Dec 2 2026; session_01PkbDamVgBqvv6jdi2RyQ77; in progress)
 
