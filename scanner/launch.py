@@ -2854,9 +2854,32 @@ def under200(a, start, last, n=None):
     return False
 
 
-def s3_read(a, i0, last, was_in=False):
+def s3_launch_day(a, i0, look=30):
+    """the launch-size day a feeder stock came from, before the day it came on its list (the user, Dec 2 2026, SIBN: the
+    Nov 3 2026 day, +17.6% on 5x, closing 23.77 over its 1-month high 22.95, missed the Launches table on its $16.8M a day
+    (the floor is $20M), came on 2-POOL Nov 13 and 1-UPDAY Nov 23, and 3-SETUPS read it from those days: the Nov 17-18
+    retest of the 22.41-22.95 breakout level with the 21 EMA was never seen, "thats the issue that it missed those 2
+    days"). The newest day in the `look` sessions up to i0 that is a regular launch day or a reversal day but for the
+    liquidity floor (up 5%+ on 1.5x+ volume, closing in the top half of the day over its 1-month high and its 200 SMA; or
+    the reversal rule), else None. 3-SETUPS then reads the stock from that day like a launch"""
+    st = a.st
+
+    def big(k):
+        return bool((a.chg[k] >= L["min_chg"] and a.rv[k] >= L["min_rv"] and a.clpos[k] >= L["min_clpos"] and st.c[k] > a.hi20[k]
+                     and st.c[k] > a.s200[k]) or a.reversal(k))
+    k0 = max(a.start, i0 - look)
+    k = next((k for k in range(i0, k0 - 1, -1) if big(k)), None)
+    # the first day of that move: a launch-size day 1-3 sessions before it is the launch, the later one its follow-through
+    # (SIBN: Nov 4 2026 +5.0% on 2.8x followed the Nov 3 launch)
+    while k is not None and any(big(m) for m in range(max(k0, k - 3), k)):
+        k = max(m for m in range(max(k0, k - 3), k) if big(m))
+    return k
+
+
+def s3_read(a, i0, last, was_in=False, launch_k=None):
     """3-SETUPS: where a feeder stock followed from i0 stands at bar `last` (None = not on the list): (section, setup,
-    the follow, buy point, away in ADRs, close, ADR, tight days, retest zone)"""
+    the follow, buy point, away in ADRs, close, ADR, tight days, retest zone). launch_k: its launch-size day before i0
+    (s3_launch_day): followed from there like a launch"""
     st = a.st
     if not a.liq_noadr[last] or st.adr[last] < (L["off_adr"] if was_in else L["s3_min_adr"]):
         return None
@@ -2868,10 +2891,15 @@ def s3_read(a, i0, last, was_in=False):
             return None
         if was_in and under200(a, last - L["off_200"], last):
             return None
-    b0 = base_ok(a, i0, 120)
-    if stale(a, i0, last, b0[0] if b0 and b0[0] > st.h[i0] else None):
-        return None
-    f = follow(a, i0, last, pick=True)
+    if launch_k is not None:
+        if stale(a, launch_k, last):
+            return None
+        f = follow(a, launch_k, last)
+    else:
+        b0 = base_ok(a, i0, 120)
+        if stale(a, i0, last, b0[0] if b0 and b0[0] > st.h[i0] else None):
+            return None
+        f = follow(a, i0, last, pick=True)
     if f.get("lost_50ema"):
         return None
     c, adr = float(st.c[last]), float(f.get("adr_pct") or st.adr[last])
@@ -2952,7 +2980,7 @@ def setups3(A, today, wl, prev=(), removed=None, removed_starts=None):
         i0 = max((k for k in range(last + 1) if st.dates[k] <= added), default=None)
         if i0 is None or i0 < 60:
             continue
-        x = s3_read(a, i0, last, sym in prev)
+        x = s3_read(a, i0, last, sym in prev, s3_launch_day(a, i0))
         if x is None:
             continue
         sec, setup, f, bp, away_adr, c, adr, tight, z = x
