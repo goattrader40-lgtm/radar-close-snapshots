@@ -92,7 +92,7 @@ from screens import roll_mean  # noqa: E402
 
 L = dict(off_200=2, bo_adr=0, bo_rv=1, leg_adr=1.25, flag_adr_min=1.25, flag_adr_max=4, min_sessions=60, rest_days=40, power_rv=3, power_gap=8, power_chg=10, power_ext200=10 ** 6, aplus_gap=6, leg_pause=5, late_leg=4, min_chg=5, min_clpos=0.5, min_rv=1.5, max_ext200=10 ** 6, min_above_low52=30, rv_big=3, gap_big=3, chg_big=10, base_days=20,
          near_high=70, neglect_days=40, neglect_depth=25, follow_days=120, dedupe_days=20, ep_gap=5, ep_watch_min_price=7, watch_under200=25,
-         near_gap=2, near_rv=1.2, flag_run_adr=4, flag_max_days=22, flag_relax_rv=1.3, flag_relax_drop=0.5, flag_vol_avg=1.1, try_adr=0.2, max_run_pct=0, pennant_low=0.0, flag_legs=1, flag_surf=3, flag_down_days=3, flag_days=4, caution_pct=0.5, tight_near=0.85, tight_close_last=0.5, inner_span=20, inner_big=20, base_spans=(63, 21), retest_days=20, retest_first=1, retest_need_ema=0, bo_decisive=0, catalyst_launch=1, cat_rv=2, reversal_launch=1, rev_rv=2, rev_chg=8, off_days=62, off_adr=3.2, s3_ready_adr=0.7, s3_min_adr=4, gob_min_adr=4, gob_min_shares=600000, gob_min_dv=30, gob_min_mcap=700, gob_rv=1, gob_rv20=2, leg_decisive=0.5, dry_max=0.85, pop_tight=0.8, tight_body=0.5, rest_body=0.5,
+         near_gap=2, near_rv=1.2, flag_run_adr=4, flag_max_days=22, flag_relax_rv=1.3, flag_relax_drop=0.5, flag_vol_avg=1.1, try_adr=0.2, max_run_pct=0, pennant_low=0.0, pennant_max_days=15, pennant_drop_adr=1.0, pennant_squeeze=0.5, flag_legs=1, flag_surf=3, flag_down_days=3, flag_days=4, caution_pct=0.5, tight_near=0.85, tight_close_last=0.5, inner_span=20, inner_big=20, base_spans=(63, 21), retest_days=20, retest_first=1, retest_need_ema=0, bo_decisive=0, catalyst_launch=1, cat_rv=2, reversal_launch=1, rev_rv=2, rev_chg=8, off_days=62, off_adr=3.2, s3_ready_adr=0.7, s3_min_adr=4, gob_min_adr=4, gob_min_shares=600000, gob_min_dv=30, gob_min_mcap=700, gob_rv=1, gob_rv20=2, leg_decisive=0.5, dry_max=0.85, pop_tight=0.8, tight_body=0.5, rest_body=0.5,
          lag_rv=2, lag_under200=60,
          # max_ext200 / power_ext200 = no limit (the user, Nov 10 2026: "it can be a launch.. I don't have any rule like that",
          # "stocks can keep going up"; XNCR Nov 4 2026, 79% over its 200 SMA the day before; was 28% / 50% for a power day)
@@ -1123,6 +1123,21 @@ def flag_shape(a, t, i):
         return float(x.mean()) if x.size else None
     adr = _adr(st, lo)
     if any(l[x] <= l[x - 1] and l[x] <= l[x + 1] and l[x] >= l[lo] * (1 + L["pennant_low"] * adr / 100) for x in range(lo + 2, i - 1)):
+        # the user's definition (given several times, written down Dec 2 2026): "A pennant needs two converging trendlines:
+        # lower highs and higher lows squeezing into a point, usually over just one to three weeks". So: (1) one to three
+        # weeks, 5 to pennant_max_days sessions from the top; (2) lower highs: the falling line drops pennant_drop_adr+ of an
+        # ADR from the top (a line falling by cents is a flat top); (3) squeezing into a point: the room between the falling
+        # line and the last 3 days' low under pennant_squeeze of the room at the start (the top to the first low).
+        # SIBN Dec 1 2026 is NO pennant: 19 sessions from its Nov 4 top 25.92, the line 25.53 only 0.3 ADR under it = a
+        # flat-top base after a gap up (an ascending triangle), the buy over 25.92. ARM Mar 25 - Apr 13 2026 is one: its
+        # line 166.69 -> 149.00.
+        ta = flag_anchor(a, t)
+        s_ = flag_line(a, ta, i - 1)
+        line = h[ta] + s_ * (i - ta) if s_ is not None else h[t]
+        room0, room1 = h[t] - l[lo], line - l[max(lo + 1, i - 3):i].min()
+        if i - t > L["pennant_max_days"] or h[t] - line < L["pennant_drop_adr"] * _adr(st, t) / 100 * h[t] \
+                or room1 > L["pennant_squeeze"] * room0:
+            return None
         v_ = avg_rv(lo + 1, i)
         return "pennant" if v_ is not None and v_ <= L["flag_vol_avg"] else None
     drift = range(t + 1, lo + 1)
@@ -2329,6 +2344,24 @@ def follow(a, i0, i, pick=False):
                 tries_txt = (f"the {nth} try of its {str(rm_) + '-month' if rm_ else 'smaller'} base's top {tb:.2f} today (tried "
                              f"{', '.join([st.dates[kt]] + [st.dates[k] for k in tr[1:-1]])}), {above}: a heads-up")
                 stage += " · " + tries_txt
+    # a flat-top base (the user, Dec 2 2026, SIBN: "flat-top base after a gap up, which is an ascending-triangle-shaped
+    # consolidation"; "its ascending triangle as well as flat top"): the top a ceiling it keeps coming back to (flat_touches:
+    # 3+ touches) with higher lows under it, the buy over the top. "after a gap up" when the top came within 3 sessions of
+    # a big up day (2+ ADRs on 1.5x+ volume: SIBN Nov 3 2026 +17.6% on 5x, the top 25.92 on Nov 4). A read in the status
+    # only: the buy point stays the base top
+    if tries_txt is None and tops and stage.startswith("In the base"):
+        tb, kt = min(tops)
+        ft = flat_touches(a, i, tb)
+        k0 = max(kt + 1, i - 45)
+        if ft and i - k0 >= 6:
+            kl = k0 + int(np.argmin(st.l[k0:i + 1]))
+            sw = [x for x in range(kl + 2, i - 1) if st.l[x] <= st.l[x - 1] and st.l[x] <= st.l[x + 1]
+                  and st.l[x] >= st.l[kl] * (1 + 0.25 * _adr(st, x) / 100)]
+            if sw and st.l[i - 2:i + 1].min() > st.l[sw[-1]]:
+                gap = any(a.chg[k] >= 2 * _adr(st, k) and a.rv[k] >= 1.5 for k in range(max(1, kt - 3), kt + 1))
+                lows = " -> ".join(f"{st.l[x]:.2f}" for x in [kl] + sw[-2:])
+                stage += (f" · flat-top base{' after a gap up' if gap else ''} (an ascending triangle): the top {tb:.2f} touched "
+                          f"{ft['n']} times since {ft['since']}, higher lows {lows}; the buy is over {tb:.2f}")
     # the hold after a launch or an attempt (the user, Nov 11 2026: "after launch it pulls back, tests most recent gap / base
     # and holds it, while 10 ema / 21 and 50 emas getting aligned beautifully rising up"; AEHR Feb 12-19 2026): in the first
     # 10 sessions, pulled back 1.25+ ADRs from its high, every close since the launch over the 21 EMA, the 10 > 21 > 50 EMA
@@ -2859,9 +2892,32 @@ def under200(a, start, last, n=None):
     return False
 
 
-def s3_read(a, i0, last, was_in=False):
+def s3_launch_day(a, i0, look=30):
+    """the launch-size day a feeder stock came from, before the day it came on its list (the user, Dec 2 2026, SIBN: the
+    Nov 3 2026 day, +17.6% on 5x, closing 23.77 over its 1-month high 22.95, missed the Launches table on its $16.8M a day
+    (the floor is $20M), came on 2-POOL Nov 13 and 1-UPDAY Nov 23, and 3-SETUPS read it from those days: the Nov 17-18
+    retest of the 22.41-22.95 breakout level with the 21 EMA was never seen, "thats the issue that it missed those 2
+    days"). The newest day in the `look` sessions up to i0 that is a regular launch day or a reversal day but for the
+    liquidity floor (up 5%+ on 1.5x+ volume, closing in the top half of the day over its 1-month high and its 200 SMA; or
+    the reversal rule), else None. 3-SETUPS then reads the stock from that day like a launch"""
+    st = a.st
+
+    def big(k):
+        return bool((a.chg[k] >= L["min_chg"] and a.rv[k] >= L["min_rv"] and a.clpos[k] >= L["min_clpos"] and st.c[k] > a.hi20[k]
+                     and st.c[k] > a.s200[k]) or a.reversal(k))
+    k0 = max(a.start, i0 - look)
+    k = next((k for k in range(i0, k0 - 1, -1) if big(k)), None)
+    # the first day of that move: a launch-size day 1-3 sessions before it is the launch, the later one its follow-through
+    # (SIBN: Nov 4 2026 +5.0% on 2.8x followed the Nov 3 launch)
+    while k is not None and any(big(m) for m in range(max(k0, k - 3), k)):
+        k = max(m for m in range(max(k0, k - 3), k) if big(m))
+    return k
+
+
+def s3_read(a, i0, last, was_in=False, launch_k=None):
     """3-SETUPS: where a feeder stock followed from i0 stands at bar `last` (None = not on the list): (section, setup,
-    the follow, buy point, away in ADRs, close, ADR, tight days, retest zone)"""
+    the follow, buy point, away in ADRs, close, ADR, tight days, retest zone). launch_k: its launch-size day before i0
+    (s3_launch_day): followed from there like a launch"""
     st = a.st
     if not a.liq_noadr[last] or st.adr[last] < (L["off_adr"] if was_in else L["s3_min_adr"]):
         return None
@@ -2873,10 +2929,15 @@ def s3_read(a, i0, last, was_in=False):
             return None
         if was_in and under200(a, last - L["off_200"], last):
             return None
-    b0 = base_ok(a, i0, 120)
-    if stale(a, i0, last, b0[0] if b0 and b0[0] > st.h[i0] else None):
-        return None
-    f = follow(a, i0, last, pick=True)
+    if launch_k is not None:
+        if stale(a, launch_k, last):
+            return None
+        f = follow(a, launch_k, last)
+    else:
+        b0 = base_ok(a, i0, 120)
+        if stale(a, i0, last, b0[0] if b0 and b0[0] > st.h[i0] else None):
+            return None
+        f = follow(a, i0, last, pick=True)
     if f.get("lost_50ema"):
         return None
     c, adr = float(st.c[last]), float(f.get("adr_pct") or st.adr[last])
@@ -2957,7 +3018,9 @@ def setups3(A, today, wl, prev=(), removed=None, removed_starts=None):
         i0 = max((k for k in range(last + 1) if st.dates[k] <= added), default=None)
         if i0 is None or i0 < 60:
             continue
-        x = s3_read(a, i0, last, sym in prev)
+        lk = s3_launch_day(a, i0)
+        # read from that launch day; when that read has it off the list (the move from it ended), the list day's read as before
+        x = (s3_read(a, i0, last, sym in prev, lk) if lk is not None else None) or s3_read(a, i0, last, sym in prev)
         if x is None:
             continue
         sec, setup, f, bp, away_adr, c, adr, tight, z = x
