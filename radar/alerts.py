@@ -2249,35 +2249,27 @@ def epp21_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first):
         end, px, stop, vw, start, rule = res["buy"]
         risk = 100 * (px / stop - 1)
         adr = _ADR.get(sym) or r.get("adr")
-        bp = epp.buy_point15(bars, end)          # the buy point: a 15-minute candle with a higher close (the user, Dec 2 2026)
-        bp15 = (f" · buy point reached: the {epp.hhmm(bp[1])}-{epp.hhmm(bp[1] + 15)} candle closed ${bp[2]:.2f}, higher than ${bp[3]:.2f}"
-                if bp[0] == "done" else f" · buy point: a 15-minute candle closing over ${bp[3]:.2f} (the last 15-minute close)" if bp[3] else "")
         title = f"{sym} EP PULLBACK BUY - 21 EMA ${px:.2f}"
-        msg = (f"the {epp.hhmm(start)}-{epp.hhmm(end)} candle: {rule} · 21 EMA ${lv:.2f}, {zone}"
+        msg = (f"the {epp.hhmm(start)}-{epp.hhmm(end)} {rule} · 21 EMA ${lv:.2f}, {zone}"
                f" · stop ${stop:.2f}, the low since the touch: risk {risk:.1f}%" + (f" = {risk / adr:.1f} ADR" if adr else "")
-               + bp15
                + f" · first sale ${px * (1 + first / 100):.2f} (+{first:g}%), then breakeven, the rest on a daily close under the 21 EMA"
                + f" · {ep} · ready at {epp.hhmm(res['ready'][0])}")
         memo[kb] = {"stop": stop, "entry": px, "title": title, "msg": msg}
         out.append((kb, title, msg, "high", tvs))
         return out
-    if res["late"] and nowm >= 380 and kl not in sent:     # after 10:30 in the gap zone: one note near the close
+    if res["late"] and nowm >= 380 and kl not in sent:     # a BUY candle starting after 10:30: one note near the close
         end, px, stop, vw, start, rule = res["late"]
         out.append((kl, f"{sym} EP PULLBACK TRIGGERED AFTER 10:30 - 21 EMA (end-of-day note)",
-                    f"the {epp.hhmm(start)}-{epp.hhmm(end)} candle: {rule} at ${px:.2f}, stop ${stop:.2f} · no live alert after 10:30"
-                    f" (your rule) · now ${price:.2f} · {ep}", "default", tvs))
+                    f"the {epp.hhmm(start)}-{epp.hhmm(end)} {rule} at ${px:.2f}, stop ${stop:.2f} · no live buy after 10:30 (your rule):"
+                    f" the play stays open for tomorrow morning · now ${price:.2f} · {ep}", "default", tvs))
     if res["ready"] and kr not in sent:
         t0, low0, how = res["ready"]
-        where = f"reached {zone}" if how == "gap" else f"came within 1% of the 21 EMA ${lv:.2f}"
-        if how == "gap":
-            rule = ("the buy: the next 5-minute candle closing above the touch candle's high, until 10:30" if t0 < epp.FAST_GAP else
-                    "after 10:30: no live buy, an end-of-day note if it triggers; the play stays open for tomorrow morning")
-        else:
-            rule = ("the buy: until 10:00 the next 5-minute candle closing above the touch candle's high, then a 15-minute candle "
-                    "closing over the 21 EMA and VWAP" if t0 < epp.FAST_EMA else "the buy: a 15-minute candle closing over the 21 EMA "
-                    "and VWAP; without it the play stays open for tomorrow morning")
+        where = f"touched {zone}" if how == "gap" else f"touched the 21 EMA ${lv:.2f} (within 1%)"
+        rule = ("the buy: the first 15-minute candle with a higher high than the one before it that closes above the last touch "
+                "candle's close, live if that candle starts by 10:30" if t0 < epp.FAST_GAP else
+                "after 10:30: no live buy, an end-of-day note if it triggers; the play stays open for tomorrow morning")
         out.append((kr, f"{sym} EP PULLBACK READY - 21 EMA",
-                    f"{where} by {epp.hhmm(t0)} (low ${low0:.2f}) · now ${price:.2f}, VWAP ${res['vwap']:.2f} · {rule}"
+                    f"{where} on the {epp.hhmm(t0 // 5 * 5)} candle (low ${low0:.2f}) · now ${price:.2f}, VWAP ${res['vwap']:.2f} · {rule}"
                     f" · stop: the low since the touch, now ${min(res['low'], prior) if prior else res['low']:.2f} · {ep}", "default", tvs))
     return out
 

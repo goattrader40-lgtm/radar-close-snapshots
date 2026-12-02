@@ -3163,11 +3163,11 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None):
         prev_rows = json.load(open(path)).get("rows") or {}
     except Exception:
         prev_rows = {}
-    fired21 = set()                                       # today's 21 EMA BUY / end-of-day trigger alerts
+    fired21 = set()                                       # today's 21 EMA BUY alerts (an after-10:30 note keeps the play open)
     try:
         al = json.load(open(alerts_path)) if alerts_path else {}
         if al.get("date") == cal[-1]:
-            fired21 = {m.group(1) for it in al.get("items") or [] for m in [re.match(r"^(.+):ep[bl]21$", it.get("key", ""))] if m}
+            fired21 = {m.group(1) for it in al.get("items") or [] for m in [re.match(r"^(.+):epb21$", it.get("key", ""))] if m}
     except Exception as e:
         print("ep pullback alerts not read (21 EMA):", repr(e))
     n10, n21, fl = int(P["e10_max_sessions"]), int(P["e21_max_sessions"]), float(P["e10_floor_adr"])
@@ -3207,8 +3207,8 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None):
                 t = touch(em)
                 p["floor"] = fnum(floor, 4)
             else:
-                # the 21 EMA play (the user, Dec 2 2026): used only by a BUY or the end-of-day trigger note (a touch that
-                # did not trigger keeps the play for the next morning: DLTR Dec 1 2:57 PM -> Dec 2 9:40); off once the gap
+                # the 21 EMA play (the user, Dec 2 2026): used only by a live BUY (a touch, or an after-10:30 trigger note,
+                # keeps the play for the next morning: DLTR Dec 1 2:57 PM -> Dec 2 9:40); off once the gap
                 # filled (a trade under the close before the EP day)
                 pp = ((prev_rows.get(s) or {}).get("p21") or {}) if (prev_rows.get(s) or {}).get("ep") == st.dates[j] else {}
                 t = st.pos.get(pp["touched"]) if pp.get("status") == "used" and pp.get("touched") in st.pos else None
