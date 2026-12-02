@@ -17,8 +17,10 @@ no new tag or title, no waiting for a task. The 8:45 AM grading has its own sess
    title starting "Radar: " (e.g. "Radar: work session (Nov 9)"). Other projects have their own repo and prefix.
 2. Check the repo is here with push access. If it is missing or read-only, tell the user at once
    (claude.ai/connect-github, or a new session with the repo selected) before any other work.
-3. Read HANDOFF.md in full, as it is on main (`git fetch origin main`; your branch may be older), and follow its
-   ground rules (copied below).
+3. Read the short version of HANDOFF.md as it is on main: `git fetch origin main && python3
+   .claude/scripts/handoff_brief.py` (status, the system, how to check a change, open items' first lines). Don't read
+   HANDOFF.md in full: when a task touches something else, grep it (`git show origin/main:HANDOFF.md | grep -n -i
+   "word"`) and HANDOFF_ARCHIVE.md. Follow the ground rules (copied below).
 4. Tell the user in 5 short lines what you understood, what is live now and what is open.
 5. Then wait for their task. If their first message already was a task, give the 5 lines first, then take it as the
    task (explain first: ground rule 1).
@@ -77,8 +79,8 @@ user to type /wrapup before they leave.
 
 ## Where things are
 
-- **HANDOFF.md**: read it in full at the start. The latest session's status, the system and its jobs, how to check a
-  change, what the user agreed (with their examples), open items.
+- **HANDOFF.md**: at the start only its short version (handoff_brief.py, step 3); grep the rest when needed. The
+  latest session's status, the system and its jobs, how to check a change, what the user agreed (with their examples), open items.
 - **HANDOFF_ARCHIVE.md**: older session notes and every past change, unchanged, with a one-line index at the top.
   Don't read it all: search it (`grep -n "word" HANDOFF_ARCHIVE.md`) for why and when something was decided, and
   always before telling the user something wasn't agreed or proposing a change in an area it covers.

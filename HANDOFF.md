@@ -8,7 +8,8 @@ title starting "Radar: " (e.g. "Radar: work session (Nov 4)"). At the start, set
 claude-code-remote tools set_session_tags and set_session_title (get_session with no id gives your session id).
 Other projects live in their own repo with their own HANDOFF.md, tag and title prefix.
 
-Read this first in every new session. It is what earlier sessions agreed with the user; the code comments carry the
+Read first in every new session, in its short version (`python3 .claude/scripts/handoff_brief.py`, which prints the
+Status, The system, Checking a change and the first line of each open item; grep the rest when a task needs it). It is what earlier sessions agreed with the user; the code comments carry the
 same rules with the user's examples (scanner/launch.py, scanner/run.py, radar/alerts.py), and the portal legend
 (docs/index.html) shows them to the user. Keep this file current: before a session ends, update it with what changed.
 Older session notes and every past change, unchanged: HANDOFF_ARCHIVE.md (index at the top; search it, don't read it
