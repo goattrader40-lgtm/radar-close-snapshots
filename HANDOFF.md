@@ -50,6 +50,25 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: CBRS not in EP list (Dec 2)" (Wed Dec 2 2026; session_01PkbDajTWPrem4g6tanpvpc; in progress)
+
+- **LIVE (the user's "go live...", Wed Dec 2 2026 evening; branch test/ep-under-50 merged into main). First run: tonight's
+  4:40 PM scan (or the next one).** **1-EP/GAP takes an EP under its 50 EMA when it closes over its 1-month closing high**
+  (scanner/screens.py hit `EP-UNDER-50`, settings EP-GAPUP-BREAKOUT `under_ema50_close_high_days` 21; scanner/run.py). The
+  user: "if it opens up and closes above 21day ... even its belwo 50 ema still goes to ep/gap"; a) by closes, not wicks
+  ("your pick is accurate"); b) it stays on while the gap holds ("as long as its gap hold"). Rules: gap 5%+, 2x+, close up
+  5%+, every other standard rule, close over the highest close of the previous 21 sessions; a stock with no 50 EMA yet does
+  not count (my call, told to the user). On the list: no 50 EMA removal until its first close over the 50 EMA (row
+  `under50`); the pre-gap close still takes it off. Its own hit name, so the EP pullbacks (launch.py reads
+  EP-GAPUP-BREAKOUT) are unchanged. CBRS Dec 1: gap +16.0%, 2.6x, close 116.77 = its 21-session closing high, 7% under the
+  50 EMA 124.5 (its wick high 120.44 Nov 13 stays the 3-SETUPS buy point). Why it was missing: the standard 50 EMA rule.
+  1-year check (dip_bars to Nov 21 2026, told to the user before the go): 7 would have joined (LIF, OUST, TTD, HIMS, ORCL,
+  VRDN, KTOS); 6 of 7 gave the gap back within 20 sessions, none ran 20%+ (regular EPs 811: 36% / 30%). `--regress`
+  identical to main; page 0 errors. Rules workbook row "1-EP/GAP" (now also names the 50 EMA and 30%-over-the-low rules,
+  the Dec 1 open item); the list legend shows the new line once a scan writes the setting into latest.json.
+- **First check**: latest.json settings carry `under_ema50_close_high_days`; an `EP-UNDER-50` row reads "under the 50 EMA,
+  closed over its 1-month closing high".
+
 ## Status at the end of the session "Radar: SIBN coil alert and pennant read (Dec 2)" (Wed Dec 2 2026 ~11:25 AM - ~4:15 PM ET; session_01PkbDaj8KFA6s37vBYsP1pY)
 
 - **LIVE (the user's "go live", Wed Dec 2 2026 ~3:40 PM ET; branch test/flat-top-pennant merged onto main with the GMAB
