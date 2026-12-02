@@ -1,6 +1,6 @@
 {
- "date": "2026-12-01",
- "made_at": "2026-12-01T16:36:22-05:00",
+ "date": "2026-12-02",
+ "made_at": "2026-12-02T16:34:01-05:00",
  "rules": {
   "up_days": 3,
   "gain3_pct": 50.0,
@@ -14,68 +14,82 @@
   "max_gap_need_pct": 150.0
  },
  "rows": {
-  "BNAI": {
-   "tv": "NASDAQ:BNAI",
-   "name": "Brand Engagement Network Inc. Common Stock",
-   "close": 16.49,
-   "gain3": 102.3,
-   "up_days": 4,
-   "dvol_m": 107.8,
-   "lo20": 2.57,
-   "run20": 541.6,
-   "need_open": 16.99,
-   "gap_need": 3.0
+  "LAES": {
+   "tv": "NASDAQ:LAES",
+   "name": "SEALSQ Corp Ordinary Shares",
+   "close": 3.01,
+   "gain3": 119.7,
+   "up_days": 5,
+   "dvol_m": 274.1,
+   "lo20": 0.962,
+   "run20": 212.9,
+   "need_open": 5.0,
+   "gap_need": 66.1
   },
   "SMMT": {
    "tv": "NASDAQ:SMMT",
    "name": "Summit Therapeutics Inc. Common Stock",
-   "close": 23.48,
-   "gain3": 121.7,
-   "up_days": 6,
-   "dvol_m": 592.8,
+   "close": 27.69,
+   "gain3": 160.5,
+   "up_days": 7,
+   "dvol_m": 711.5,
    "lo20": 9.95,
-   "run20": 136.0,
-   "need_open": 24.19,
+   "run20": 178.3,
+   "need_open": 28.53,
    "gap_need": 3.0
   },
-  "LAES": {
-   "tv": "NASDAQ:LAES",
-   "name": "SEALSQ Corp Ordinary Shares",
-   "close": 2.22,
-   "gain3": 107.5,
-   "up_days": 4,
-   "dvol_m": 125.8,
-   "lo20": 0.962,
-   "run20": 130.8,
+  "BTQ": {
+   "tv": "NASDAQ:BTQ",
+   "name": "BTQ Technologies Corp. Common Stock",
+   "close": 2.74,
+   "gain3": 101.5,
+   "up_days": 5,
+   "dvol_m": 26.7,
+   "lo20": 1.03,
+   "run20": 166.0,
    "need_open": 5.0,
-   "gap_need": 125.2
-  },
-  "ABTC": {
-   "tv": "NASDAQ:ABTC",
-   "name": "American Bitcoin Corp. Class A Common Stock",
-   "close": 5.83,
-   "gain3": 57.6,
-   "up_days": 4,
-   "dvol_m": 45.6,
-   "lo20": 3.5,
-   "run20": 66.6,
-   "need_open": 8.05,
-   "gap_need": 38.1
+   "gap_need": 82.5
   },
   "SHAZ": {
    "tv": "NASDAQ:SHAZ",
    "name": "SharonAI Holdings, Inc. Class A Common Stock",
-   "close": 25.99,
-   "gain3": 55.5,
-   "up_days": 3,
-   "dvol_m": 139.5,
+   "close": 27.12,
+   "gain3": 56.9,
+   "up_days": 4,
+   "dvol_m": 96.7,
    "lo20": 16.71,
-   "run20": 55.5,
+   "run20": 62.3,
    "need_open": 38.44,
-   "gap_need": 47.9
+   "gap_need": 41.7
   }
  },
  "shorts": [
+  {
+   "symbol": "BNAI",
+   "tv": "NASDAQ:BNAI",
+   "date": "2026-12-02",
+   "time": "11:25",
+   "kind": "re-entry",
+   "entry": 16.075,
+   "stop": 17.76,
+   "status": "open",
+   "close": 16.19,
+   "pct_now": -0.7
+  },
+  {
+   "symbol": "BNAI",
+   "tv": "NASDAQ:BNAI",
+   "date": "2026-12-02",
+   "time": "10:23",
+   "kind": "opening low",
+   "entry": 14.7,
+   "stop": 17.55,
+   "status": "stopped",
+   "exit": 17.55,
+   "exit_date": "2026-12-02",
+   "pct": -19.4,
+   "r": -1.0
+  },
   {
    "symbol": "RETO",
    "tv": "NASDAQ:RETO",
@@ -84,9 +98,13 @@
    "kind": "opening low",
    "entry": 12.48,
    "stop": 14.969,
-   "status": "open",
+   "status": "stopped next day",
    "close": 11.19,
-   "pct_now": 10.3
+   "pct_now": 10.3,
+   "exit": 14.969,
+   "exit_date": "2026-12-02",
+   "pct": -19.9,
+   "r": -1.0
   },
   {
    "symbol": "AEHL",
@@ -105,5 +123,5 @@
    "r": 1.07
   }
  ],
- "stocks": 5350
+ "stocks": 5364
 }
