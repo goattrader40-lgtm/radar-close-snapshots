@@ -167,7 +167,7 @@ alone.
   ("you there?"). What worked: the user's own tickers checked on the numbers (the 21 EMA the day before, the month + week
   advance) before building; one table of their names with the new tags.
 
-## Status at the end of the session "Radar: news mapping for sympathy plays (Dec 1)", its second day: the news map for other news (Wed Dec 2 2026 ~7:30 AM - ~noon ET; session_01PkbDakrRajyaVwo1CnKpbo)
+## Status at the end of the session "Radar: news mapping for sympathy plays (Dec 1)", its second day: the news map for other news (Wed Dec 2 2026 ~7:30 AM - ~1:30 PM ET; session_01PkbDakrRajyaVwo1CnKpbo)
 
 - **LIVE (the user's "Go live", Wed Dec 2 2026 morning; branch test/news-golive = main + this change; test/news-read is the
   same build on an older main: don't merge that one, see "How it went"). NOT SEEN ON A LIVE SESSION: first run with the next
@@ -277,6 +277,11 @@ alone.
 - **Test only: nothing waiting for a go.** Branches: test/news-golive = main; test/news-read = the same build on an older main
   (stale: don't merge); test/news-chains = the studies and the `newstext` tool, never for main (its radar-tools line replaces
   `newsgrade`); test/news-readthrough = the Dec 1 build, merged.
+  After the first wrap-up, the same day: test/news-earn (earnings of a heavyweight, the stars) and test/event-wider (the
+  Event card's 4 largest / $50B+) are both merged into main. Three go-lives this day, all in the bullets above.
+- **Summary of the session (Dec 1 evening - Dec 2 ~1:30 PM ET), all on main**: the News read-through card and the NEWS GAP
+  line read a leader's news ("What the news is": the deal, its size, the buyer); other themes show only for a big firm deal
+  or a heavyweight's earnings gap; four chains are written out; ★ = the theme's leaders; the Event card covers 306 companies.
 - **SEEN LIVE Wed Dec 2 (the Dec 1 build; the day job still ran last night's code: the card has no `kind` / `what` keys)**: the
   user's screenshot at ~11:50 AM, "was todays premarket asan from your code?": the card held ASAN (+7.55% pre-market at 9:25,
   "Earnings + raise") with its theme Enterprise SaaS: BOX +4.2% pre-market. Shown with LIVE prices it read "ASAN +1.6% ...
