@@ -50,6 +50,34 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: context size question (Dec 2)" (Wed Dec 2 2026 ~5:15 PM ET -; session_01PkbDakKbfo6AXi2m2e2FPw; in progress)
+
+- **LIVE (the user's "go test it and go live...", Wed Dec 2 2026 ~6:40 PM ET; branch test/software-groups merged into main;
+  radar-day `daily` re-run by hand so tonight's stocks.json carries it). No "Software · other" catch-all on the Groups list.**
+  The user: "is there even a name software other industry group ... they should belong to real industry group or sub group
+  ... check classification business line ... come up with real solutions". Why 131 stocks sat there: 89 already had a hand
+  line but fail the co-movement test (0.6, 120 sessions; Nov 3 rule, kept), 42 had none.
+  1. **radar/industry_groups.json** (all 131 checked online: business, filings, Yahoo / Finviz industry; IBD unreachable):
+     moved U -> Ad Tech (ads ~71% of revenue), TDC -> Cloud & Data, MTLS -> 3D Printing, YMM -> China Internet, VIA, IIIV ->
+     Vertical, RXT -> IT Consulting, BRUN, IOND -> AI Cloud hosting, DCBO -> HR & Payroll; listed APP TTD LFTO (Ad Tech), AUR
+     KDK PONY (Robotaxi), GLBE PTRN (E-commerce), ANT CRNC (AI Apps), ARQQ (Cyber), BTQ (Quantum), DLB, KC, OCTV, OPFI, OPRA
+     RUM, BMBL, ASUR, DJCO SMRT TUYA, BRAI RMNI; new lines Software: Infrastructure & IT Management (OTEX PRGS NABL), ATMs &
+     Retail Checkout Tech (DBD NATL VYX), Travel Tech & Online Travel (NAVN BKNG EXPE ABNB TRIP MMYT); a hand list named like
+     a Yahoo industry adds to it (Electronics & Computer Distribution: INGM PLUS CDW NSIT CNXN SCSC; Financial Data & Stock
+     Exchanges: NIQ RDVT). Left out of the hand lists: MGRT, MTC (they take their Yahoo industry), PAYO (cash buyout).
+  2. **stocks.json `group_home`** (radar/pipeline.py home_of / home_line): the business line even when the stock is not in
+     the tight group (also under $500M or short history). **Portal** (docs/index.html): r.grp = group || group_home (the
+     Groups list, the drill, the Industry column); r.grk = the old key for ranks / tiers / roles. In its group's list such a
+     stock is greyed and tagged "not moving with it", outside Strength, Rank and levels. Ranks, tiers, alerts, Launches
+     unchanged (dry run: 0 tight-group changes; none of the new names passes the test yet).
+  Tested: dry run (radar-tools groupsdry): Software stocks with no line 131 -> 1 (PAYO); all stocks in a "· other" row 1,978
+  -> 108; page with the dry data: Cybersecurity list 26 stocks (13 greyed "not moving with it"), 0 page errors (the usual
+  pm_event.json 404 only); `--regress` identical to main. Rules workbook row "Loose stocks". Themes untouched (membership is
+  the co-movement test; not asked to force names in).
+- **Answered, no change**: the start-of-session context (~107K of 400K): ~83K is the built-in tools, connectors and system
+  prompt of every cloud session; the repo's share is ~2K (CLAUDE.md). Claude Docs is built in, not a connector the user can
+  turn off. An earlier "~70K" figure given to the user was wrong.
+
 ## Status of the session "Radar: add ticker to EP/GAP by hand? (Dec 2)" (Wed Dec 2 2026 ~5:15 PM ET -; session_01PkbDaiFxqRZ1Wo8EVTy3dH)
 
 - **LIVE (the user's "go live. a", Wed Dec 2 2026 ~5:30 PM ET; branch test/ep-add-by-hand, commit 10e568f). First run:
