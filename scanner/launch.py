@@ -707,7 +707,7 @@ def group_rank(A, cal, stocks_rows, back=5):
             mid, low = float(np.median([sc[s] for s in have])), sc[have[-1]]
             up, dn = sc[top] - mid, mid - low
             for s in have:
-                if s == top or (up > 0 and sc[s] >= mid + GR_NEAR * up):
+                if s == top or sc[s] >= sc[top] or (up > 0 and sc[s] >= mid + GR_NEAR * up):   # a small stock over the top leader: a follower
                     tier[s] = 1 if small(s) and s != top else 0
                 elif dn > 0 and sc[s] <= mid - GR_NEAR * dn:
                     tier[s] = 3
