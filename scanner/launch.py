@@ -3129,14 +3129,16 @@ def write_dip(path, A, cal):
 def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None):
     """setups/ep_pullback.json: tomorrow's EP pullbacks (the user, Nov 23 2026: "show this live, this 10 EMA and 21 EMA things
     as they happen"; the full evening list is the plan, the Watchlist's live view the "watch now"). For each stock its newest
-    EP day (the 1-EP/GAP rule: scanner/screens.py EP-GAPUP-BREAKOUT, a gap of at most max_gap_pct, no biotech / pharma) of
+    EP day (the 1-EP/GAP rule: scanner/screens.py EP-GAPUP-BREAKOUT, a gap of at most max_gap_pct if set, no biotech / pharma) of
     the last e21_max_sessions sessions, and for each play the level tomorrow's touch is read against (the EMA at tonight's
     close) and its status:
       wait    tomorrow can be its first touch: the 10 EMA within e10_max_sessions of the EP day with no close more than
-              e10_floor_pct % under its close; the 21 EMA within e21_max_sessions with no trade under its low; the EMA rising
+              e10_floor_adr ADRs (the 20-day ADR on the EP day) under its close and no trade under its low (the user, Dec 2
+              2026: LFTO Nov 25); the 21 EMA within e21_max_sessions with no trade under its low; the EMA rising
       flat    as wait, but the EMA is not rising tonight: a touch tomorrow is no trade (the study's rule)
       used    the first touch came (touched = its date): one try per EP and EMA
-      out     the guard broke (a close more than 5% under the EP close / a trade under the EP day's low)
+      out     the guard broke (10 EMA: a close under the floor or a trade under the EP day's low; 21 EMA: a trade under the
+              EP day's low)
       late    past the sessions limit without a touch
     Only stocks with a play waiting, or touched today (for tonight's list), are written. radar/epp.py has the intraday rule
     (READY / BUY), radar/alerts.py find_epp the live alerts, docs/index.html the Watchlist's EP PULLBACKS.
@@ -3146,7 +3148,7 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None):
     buy), then the stop at the buy price, the rest out on a close under the 21 EMA (from session 6 without the sale). A closed
     trade stays 5 sessions"""
     cfg = json.load(open(os.path.join(HERE, "settings.json")))
-    P = dict(e10_max_sessions=10, e10_floor_pct=5, e21_max_sessions=30, max_gap_pct=20, skip_industries=["Biotechnology", "Pharmaceuticals"],
+    P = dict(e10_max_sessions=10, e10_floor_adr=1.25, e21_max_sessions=30, max_gap_pct=None, skip_industries=["Biotechnology", "Pharmaceuticals"],
              near_pct=3, first_sale_pct=10)
     P.update({k: v for k, v in (cfg.get("ep_pullback") or {}).items() if not k.startswith("_")})
     X = cfg["screeners"]["EP-GAPUP-BREAKOUT"]
@@ -3155,7 +3157,8 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None):
     except Exception:
         S = {}
     skip = set(P["skip_industries"] or [])
-    n10, n21, fl = int(P["e10_max_sessions"]), int(P["e21_max_sessions"]), float(P["e10_floor_pct"])
+    n10, n21, fl = int(P["e10_max_sessions"]), int(P["e21_max_sessions"]), float(P["e10_floor_adr"])
+    gmax = P.get("max_gap_pct")
     today, rows = cal[-1], {}
     for s, a in A.items():
         st = a.st
@@ -3165,13 +3168,14 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None):
         j, gap = None, None
         for q in range(i, max(i - n21, 1), -1):          # the newest EP day: tomorrow is 1 to n21 sessions after it
             g = 100 * (st.o[q] / st.c[q - 1] - 1)
-            if X["gap_pct"] < g <= P["max_gap_pct"] and "EP-GAPUP-BREAKOUT" in st.screens(q, cfg):
+            if X["gap_pct"] < g and (gmax is None or g <= gmax) and "EP-GAPUP-BREAKOUT" in st.screens(q, cfg):
                 j, gap = q, g
                 break
         if j is None:
             continue
         C0, L0, days = float(st.c[j]), float(st.l[j]), i + 1 - j
-        floor = C0 * (1 - fl / 100)
+        adr0 = float(st.adr[j]) if st.adr[j] > 0 else 5.0       # the 20-day ADR on the EP day, fixed for this EP
+        floor = C0 * (1 - fl * adr0 / 100)
 
         def touch(em):
             return next((q for q in range(j + 1, i + 1) if st.l[q] <= em[q - 1]), None)
@@ -3186,7 +3190,7 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None):
                 p.update(status="used", touched=st.dates[t])
             elif days > lim:
                 p["status"] = "late"
-            elif name == "p10" and i > j and float(st.c[j + 1:i + 1].min()) < floor:
+            elif name == "p10" and i > j and (float(st.c[j + 1:i + 1].min()) < floor or float(st.l[j + 1:i + 1].min()) < L0):
                 p["status"] = "out"
             elif name == "p21" and i > j and float(st.l[j + 1:i + 1].min()) < L0:
                 p["status"] = "out"
@@ -3197,7 +3201,7 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None):
             continue
         r_ = S.get(s) or {}
         rows[s] = dict(ep=st.dates[j], c0=fnum(C0, 4), l0=fnum(L0, 4), gap=fnum(gap, 1), days=days, close=fnum(float(st.c[i]), 4),
-                       tv=r_.get("tv_symbol"), adr=fnum(r_.get("adr_20"), 1), **plays)
+                       tv=r_.get("tv_symbol"), adr=fnum(r_.get("adr_20"), 1), adr0=fnum(adr0, 2), **plays)
     bought = ep_bought(path, A, today, alerts_path, float(P["first_sale_pct"]), S)
     with open(path, "w") as f:
         json.dump(dict(date=today, made_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), rules=P, rows=rows,

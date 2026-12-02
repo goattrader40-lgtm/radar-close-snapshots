@@ -49,6 +49,36 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: sortable Gainers tables (Dec 2)" (Wed Dec 2 2026; session_01PkbDaicrCtCjVrxLU3mngj; in progress)
+
+- **LIVE (the user's "go live", Wed Dec 2 2026 afternoon; docs/index.html only, no Launches rebuild needed).** Gainers & losers
+  tab: "Gainers by theme" and "Gainers by industry" sort by a click on a column header (the user: "if i want to click in avg
+  move i want it to be sort it out ... do it same for both part"): Avg move, Names, Tight up (themes), the theme / industry
+  name; first click biggest first (names A-Z), second click reverses; Tickers doesn't sort. No click = the old order (group
+  moves, tight up, names, avg move); the "Group moves today" chips unchanged. The headers keep their old column keys (data-ck),
+  so saved ⚙ column layouts are kept. Tested in Chromium on Dec 2's data, 0 errors.
+
+## Status of the session "Radar: LFTO Nov 25 10-EMA pullback (Dec 2)" (Wed Dec 2 2026; session_01PkbDanPMD8QPDdNqQHJtDx; in progress)
+
+- **LIVE (the user's "go live...", Wed Dec 2 2026 ~12 PM ET; branch test/ep-pullback-adr, cherry-picked onto main without its
+  test-only file; Launches rebuilt by picks.yml). NOT SEEN ON A LIVE SESSION: first evening list tonight (setups/ep_pullback.json
+  rules `e10_floor_adr`, `max_gap_pct` null, rows `adr0`).** **EP pullbacks, three changes** (the user: "did lfto had wedn 25th 10
+  ema touch pullback for ep?" ... "we need to fix it"; "1# accepted.. 2# accepted"; "ok add it"; 1.25 ADR: "ok.."):
+  1. **No gap cap** for the 10 / 21 EMA pullback plays (was 20%, copied from the morning EP buy, which keeps its own cap).
+  2. **The 10 EMA floor = 1.25 ADR under the EP day's close, the ADR = the 20-day ADR on the EP day, fixed** (was a flat 5%):
+     no daily close under it since the EP, no buy under it. 1 ADR on the EP day's ADR would still have taken LFTO off (22.77 vs
+     its Nov 17 close 22.68); each evening's ADR was rejected (a sliding line): told to the user, they chose 1.25.
+  3. **The EP low rule on the 10 EMA play too**: never a trade under the EP day's low since the EP (the evening list: `out`;
+     live: radar/epp.py check `off` for both plays; before only the 21 EMA play had it).
+  LFTO: EP Nov 13 (18.71 -> open 23.78, +27.1%, low 21.19, close 24.44, ADR 6.84%); Nov 24 evening list: 10 EMA 22.12, floor
+  22.35 (main's rules: not on the list); Nov 25 on its 1-minute bars (radar-study raw_lfto_nov25.json.gz): READY 9:36, BUY on the
+  9:45-10:00 candle 22.78 (VWAP 22.34), stop 21.90 (4.0%), close 23.76. `--regress` identical to main. Rules workbook rows "EP
+  PULLBACKS", "EP pullback BUY"; the page legend of the Watchlist's EP PULLBACKS.
+- **NOT DONE: the 2-year study** of the new rules (the user went live before it; offered, ~1 hour): the old study's scripts were
+  not kept; its 1-minute data is on radar-study (raw_orh_touch*, raw_epbig = big-gap EP days, raw_eptol), branch
+  claude/gifted-mendel-civxei has probe_orh.py / probe_raw.py / history. The +0.70R / +0.62R figures are for the OLD rules.
+- **Test only**: test/ep-pullback-adr also carries history/lfto_nov25.json (the minute-bar request): never for main.
+
 ## Status at the end of the session "Radar: theme tightness and leader detection (Dec 1)" (Tue Dec 1 2026 ~4:45 PM ET - Wed Dec 2 ~9:15 AM ET; session_01PkbDaiSDjEa2bPYzbwVtG4)
 
 - **LIVE (two go-lives on Wed Dec 2 2026: "Go live...." ~8:25 AM ET, branch test/theme-leaders; "Just go live. Just go live.
@@ -97,6 +127,19 @@ alone.
   test branch; the merged page in Chromium with the dry run's real file, desktop and phone, 0 errors, and with a launch.json
   without the tags. No 2-year check (a tag; offered as "not needed", the user did not ask). Rules workbook: the rows "Place in
   its group", "Top leader / Leader / Follower / Mid level / Laggard", "Business lines inside a theme".
+- **LIVE (the user's "go live.i want that to show everytwher ein wl and etc..", Wed Dec 2 2026 ~1:30 PM ET; branch
+  test/gainer-tags merged with main; the page only, no scan change, no Launches rebuild): the tag under the ticker on the other
+  tabs.** The user, on Today's gainers with Neoclouds picked: "all i need to show their tag, top leader laggard leader,
+  follower so i decide which one to trade" (not a new sort: I had first read it as "order the rows by level": no). docs/index.html
+  rolesOf / roleAny / roleSpan / roleTag / addRole: Today's gainers (stockRow), every Watchlist list (wl-table, START DAYS, HVE,
+  DIP, EP PULLBACKS, PARABOLIC, TREND), Launches and its tables (tkCell), Pre-market (graded gappers, the live scanner, the ★
+  launch watch). The tag = the stock's level in the theme picked on Gainers, else in its first theme (its business line where
+  the theme is split), else in its tight industry group; hover names the group; a stock in neither has no tag (about 1 in 3
+  rows has one); rows are not greyed out outside Groups & themes. The two small log tables (EP pullback buys, parabolic
+  events), the theme-event tables and the Changes table carry none. A loose "· other" bucket has no tags any more (also in
+  the Groups list's drill: it is no group). From the last close: the tags don't move during the day. Tested: every tab and
+  every Watchlist list in Chromium on the live data, desktop and phone, 0 errors, no row with two tags, a column sort on
+  Launches; `--regress` the same. Launches design: one pill under the ticker, nothing else (the user asked for it there).
 - **The first rule, live ~8:25 - ~8:50 AM Dec 2, replaced**: a test on the stock itself (leader = up on the month and the week,
   over its 21 EMA, advance in the top half, $2B+; laggard = under its 21 EMA or 10%+ under its 50 EMA): a group with nothing up
   on the month had no leader (29 of 100 themes), and ETN / GEV / CMI, the weakest of their line, read "mid level".
@@ -160,6 +203,28 @@ alone.
   (0 page errors); this morning's real scan (no card, as live). Not tested: the phone push, the voice, the day job on GitHub
   with newsread.py. No `--regress` (launch.py untouched by this change), no 2-year check, no Launches rebuild. Rules workbook:
   the row "News read-through for other news".
+- **LIVE (the user's "go live", Wed Dec 2 2026 afternoon; branch test/news-earn merged with main). NOT SEEN ON A LIVE
+  SESSION: first run Thu Dec 3.** The user, on the wrap-up's open list: "4#open my call... earnings gap #i thought its part of
+  it isnt it? its news?" then "4#test it"; "4b#top2 agreed leaders/or tops 3-4 names....top3#makes sense".
+  1. **A heavyweight's earnings gap reads through its chain** (radar/newsread.py read: kind "earnings" = the code's label starts
+     "Earnings", not a miss or a guide cut; big when the company is one of its theme's 3 largest stocks or $25B+;
+     radar/readthrough.py: the chain fires without the chain's words): "What the news is: its earnings report, from one of its
+     theme's largest stocks", then the chain's other themes. A smaller company's results: its own theme only (ASAN Dec 2).
+     Tested on a made-up case only (Dec 1's scan with VRT +8% "Earnings beat + raise": Fuel Cells, Power Generation, Builders;
+     POWL $6.7B on a beat: own theme): no real morning with such a gap was at hand.
+  2. **The stars are the theme's leaders** (readthrough.leaders_of: launch.json group_rank rows of kind theme, `lead` then
+     `leaders`; ranked(): leaders first in the group's own order, 4 at most (STAR_MAX), then the biggest move first; on the own
+     theme's line too). The alert names 4 a theme (NAMES): its leaders with ★, then its biggest movers. Without launch.json the 2
+     biggest movers keep the ★. Dec 1 replay, BE: Power & Cooling ★ POWL, ★ MOD, VRT, ETN (VRT is a laggard of its group in
+     the leaders session's levels: no star, still shown); Power Generation ★ TLN, ★ NRG, VST, CEG; Builders ★ PWR, ★ MTZ,
+     STRL, FIX; HUT's own theme ★ RIOT, ★ WULF. **Followers get no star** (asked: "would it star follower (smaller cap but
+     move as leader) just asking dont change anything": no; `followers` is not read).
+  Tested: the Dec 1 replay (card data, alert text 1,733 bytes) and the merged page in Chromium, desktop and phone, 0 page
+  errors. Not tested: the phone push, the voice, the day job on GitHub. No `--regress`, no 2-year check, no Launches rebuild.
+  Rules workbook: the row "News read-through: earnings of a heavyweight, and the stars = the theme's leaders".
+- **Answered, no change**: "6#why it didnt show mrvl reported yesterdya improtant one?": the Event card opens for a theme's two
+  largest stocks only (AI Networking: AVGO, CSCO; MRVL is 4th, $135B, reported Dec 1 after the close, -6.5% pre-market).
+  Offered: the 4 largest of a theme, or any $50B+ company. The user: "6#ok": taken as understood, NOT built; ask.
 - **The studies behind it (test only, branch test/news-chains; tools/newschains/results_2026-12-02.txt has every number; none
   of it is on main):**
   - 3 years of daily bars (radar-data dip_bars.json.gz, 2,175 stocks): the day a stock gaps 5%+ on 1.5x volume, which themes

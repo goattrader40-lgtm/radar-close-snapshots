@@ -81,7 +81,7 @@ Alerts, each stock and kind once a day (alerts.json keeps what was sent, on the 
               rule in radar/epp.py, the user's Nov 23 2026: "it has to say in alert message ep pullback buy 10 ema"):
               READY (heads-up) when it touched the EMA (the 10 EMA: and traded under the EP day's close; the 21 EMA:
               still over the EP day's low), BUY (trigger) when a 15-minute candle closes back over the EMA and VWAP
-              (the 10 EMA: not more than 5% under the EP close), with its stop (today's low) and first sale (+10%).
+              (the 10 EMA: not under its floor, 1.25 ADR under the EP close; both: over the EP day's low), with its stop (today's low) and first sale (+10%).
               Read from today's 1-minute chart for the names within 5% of their level; a BUY holds in its box while
               the price stays over its stop. In the portal's ⚡ Episodic pivots box (the user: "same box")
   ebd         EARNINGS BREAKDOWN, the short side (the user, Nov 28 2026; the gap-down study, tools/gapdown): a stock that
@@ -2220,7 +2220,7 @@ def find_epp(live, now, sent, state, bars_of=None, fast=False):
             elif res["ready"] and kr not in sent:
                 t0, low0 = res["ready"]
                 how = (f"traded under the EP day's close ${c0:.2f}" if play == "10" else f"still over the EP day's low ${l0:.2f}")
-                need = (f"not under ${p['floor']:.2f}" if play == "10" else f"while today's low stays over ${l0:.2f}")
+                need = (f"not under ${p['floor']:.2f}, while today's low stays over ${l0:.2f}" if play == "10" else f"while today's low stays over ${l0:.2f}")
                 out.append((kr, f"{sym} EP PULLBACK READY - {play} EMA",
                             f"touched the {play} EMA ${lv:.2f} by {epp.hhmm(t0)} and {how} (EP {r['ep']}, {r.get('days')} sessions ago)"
                             f" · now ${price:.2f}, VWAP ${res['vwap']:.2f} · the buy: a 15-minute candle closing over ${lv:.2f} and VWAP, {need}"
