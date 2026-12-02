@@ -1,0 +1,24 @@
+{
+ "_note": "DRAFT chains for the study only (tools/newschains/check.py). Nothing live reads this file; the live map is radar/news_chains.json.",
+ "chains": {
+  "AI data-center power": ["Fuel Cells & On-site Power", "Data Center Power & Cooling", "Power Generation (AI Power)", "Data Center Builders & REITs"],
+  "AI compute build-out": ["AI Chips & CPUs", "AI Servers & ODMs", "AI Networking", "Optics & CPO", "Memory & Storage", "Neoclouds & AI Hosting"],
+  "Chip making": ["Wafer Fab Equipment", "Semi Subsystems", "Semi Test & Packaging"],
+  "Analog and power chips": ["Analog & Auto Semis", "GaN & SiC Power", "Electronic Components & Instruments"],
+  "Nuclear": ["Nuclear & Uranium"],
+  "Metals": ["Gold Miners", "Silver Miners", "Copper & Base Metals", "Rare Earths", "Steel"],
+  "China": ["China Internet", "China EV"],
+  "Software": ["Enterprise SaaS", "AI Software & Data", "Cybersecurity", "Payroll & HR Software", "IT Services & Consulting"],
+  "Travel": ["Airlines", "Cruise Lines", "Hotels"],
+  "Housing": ["Homebuilders & Housing", "Building Products"],
+  "Defense and space": ["Aerospace & Defense", "Defense Tech & Drones", "Space"],
+  "Oil and gas": ["Shale & Permian E&P", "Oil Majors", "Oil Services", "Offshore Drillers", "Refiners", "Natural Gas Producers", "Small-cap Oilfield Services"],
+  "Crypto": ["Crypto & Digital Assets"],
+  "Quantum": ["Quantum Computing"],
+  "Solar": ["Solar & Clean Energy"],
+  "Drugs (control: company-only news)": ["Biotech", "Small & Mid-cap Biotech", "Gene Editing", "Pharma & GLP-1"],
+  "Health tools": ["Genomics & Diagnostics", "Life Science Tools & CROs", "Medtech"],
+  "Banks": ["Big Banks", "Regional Banks", "Brokers & Exchanges", "Alt Asset Managers"],
+  "Retail and restaurants": ["Retail", "Off-price Retail", "Apparel & Mall Retail", "Restaurants", "Casual Dining"]
+ }
+}
