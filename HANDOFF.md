@@ -50,7 +50,7 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
-## Status of the session "Radar: CBRS not in EP list (Dec 2)" (Wed Dec 2 2026; session_01PkbDajTWPrem4g6tanpvpc; in progress)
+## Status at the end of the session "Radar: CBRS not in EP list (Dec 2)" (Wed Dec 2 2026 ~4 PM - ~4:45 PM ET; session_01PkbDajTWPrem4g6tanpvpc)
 
 - **LIVE (the user's "go live...", Wed Dec 2 2026 evening; branch test/ep-under-50 merged into main). First run: tonight's
   4:40 PM scan (or the next one).** **1-EP/GAP takes an EP under its 50 EMA when it closes over its 1-month closing high**
@@ -71,8 +71,17 @@ alone.
   over the 21 EMA; told: the 10% close cut HIMS / OUST (the only two of the 7 that ran 15%+), the 21 EMA changes nothing (all 7
   closed over it); the user: "its gotta gap at least 8% ... 21 ema doesnt make sense", my recommendation 8% gap, normal close.
   The same 7 past cases pass (all gapped 8.3%+); 811 regular EPs unchanged; page 0 errors.
-- **First check**: latest.json settings carry `under_ema50_close_high_days` and `under_ema50_gap_pct`; an `EP-UNDER-50` row reads "under the 50 EMA,
-  closed over its 1-month closing high".
+- **Answered, no change**: "why cbrs not in ep list?": Dec 1 passed every 1-EP/GAP test but the close over the 50 EMA (it was
+  on 3-SETUPS Ready from START DAYS, base top 120.44; the NEWS GAP and EARLY heads-ups had it). CBRS is NOT added back for
+  Dec 1 (the rule reads each new gap day; no back-fill).
+- **Test only: nothing waiting for a go.** test/ep-under-50 and test/ep-under-50-gap8 are both on main.
+- **Open, the user's call**: nothing asked. The 1-year check is small (7 cases); the replay script was in the session's
+  scratchpad, not in the repo. No new reads for tools/expected_reads.txt.
+- **First check (Thu Dec 3)**: latest.json settings carry `under_ema50_close_high_days` and `under_ema50_gap_pct`; the
+  1-EP/GAP legend names the 8% gap under the 50 EMA; an `EP-UNDER-50` row reads "under the 50 EMA, closed over its 1-month
+  closing high" with `under50` true.
+- **How it went**: short and clean; the user changed the add-on twice (10% close + 21 EMA -> 8% gap) after seeing the 7
+  cases; going live without a separate "test it" step each time (tested on a branch first, told in the reply).
 
 ## Status at the end of the session "Radar: SIBN coil alert and pennant read (Dec 2)" (Wed Dec 2 2026 ~11:25 AM - ~4:15 PM ET; session_01PkbDaj8KFA6s37vBYsP1pY)
 
