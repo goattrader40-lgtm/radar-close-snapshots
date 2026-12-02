@@ -374,6 +374,7 @@ KEEP = defaultdict(set)                        # sym -> the themes the user kept
 for _th, _m in (_TA.get("keep") or {}).items():
     for _x in _m.split(): KEEP[_x].add(_th)
 igroups, grp_of = {}, {}                       # tight group -> [(score, sym)]; sym -> (group, score)
+home_of = {}                                   # sym -> its business-line group even when it does not move with it (Dec 2 2026)
 coh_anchor = None
 try:
     import numpy as np
@@ -518,7 +519,12 @@ try:
     bg = defaultdict(list)
     for x in univ:
         g_ = base_group(x)
-        if g_ not in IG["exclude"]: bg[g_].append(x)
+        if g_ not in IG["exclude"]:
+            bg[g_].append(x)
+            # its own business line, shown on the portal's Groups list even when it is not in the tight group (the user,
+            # Dec 2 2026: "is there even a name software other industry group ... they should belong to real industry
+            # group"); none for the catch-alls (Software: Other, Biotech: Other)
+            if not g_.endswith(": Other"): home_of[x] = g_
     for g_, names in bg.items():
         if len(names) < 3: continue
         kept = prune(names, min_n=3)
@@ -704,6 +710,8 @@ for s, r in latest.items():
         "themes": " | ".join(theme_of.get(s, [])), "index": " | ".join(idx), "gainer": g,
         # its business-line group when it moves with it (score 0.6+), else none (it ranks under "<industry> · other")
         "group": grp_of[s][0] if s in grp_of else None, "group_score": grp_of[s][1] if s in grp_of else None,
+        # the business-line group it belongs to by what it does, tight or not (display only: ranks and tiers use "group")
+        "group_home": grp_of[s][0] if s in grp_of else home_of.get(s),
         # a one-day move of 50%+ inside the 3M window is often a split or spin-off: check the chart
         "big_move": any(x[1] is not None and abs(x[1]) >= 50 for x in ser[-M3:]),
         "no_new_price": stale,
