@@ -195,6 +195,12 @@ alone.
 - **Test only: nothing waiting for a go.** Branches: test/news-golive = main; test/news-read = the same build on an older main
   (stale: don't merge); test/news-chains = the studies and the `newstext` tool, never for main (its radar-tools line replaces
   `newsgrade`); test/news-readthrough = the Dec 1 build, merged.
+- **SEEN LIVE Wed Dec 2 (the Dec 1 build; the day job still ran last night's code: the card has no `kind` / `what` keys)**: the
+  user's screenshot at ~11:50 AM, "was todays premarket asan from your code?": the card held ASAN (+7.55% pre-market at 9:25,
+  "Earnings + raise") with its theme Enterprise SaaS: BOX +4.2% pre-market. Shown with LIVE prices it read "ASAN +1.6% ...
+  Its theme, Enterprise SaaS (up 3%+): BOX +8.7%": the pick is the pre-market's, the numbers are the session's, and the card
+  does not say so (told to the user; offered: "pre-market +7.6%, now +1.6%"). The code has no news row for BOX (under 5%
+  pre-market), so it cannot say whether BOX moved on its own news.
 - **First checks (Thu Dec 3)**: premarket_live.json `readthrough` cards carry `what` / `big`; a NEWS GAP item with "news read:";
   the day job's "pre-market:" line still every 5 minutes.
 
