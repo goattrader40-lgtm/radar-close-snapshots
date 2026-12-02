@@ -291,59 +291,6 @@ alone.
 - **First checks (Thu Dec 3)**: premarket_live.json `readthrough` cards carry `what` / `big`; a NEWS GAP item with "news read:";
   the day job's "pre-market:" line still every 5 minutes.
 
-## Status at the end of the session "Radar: news mapping for sympathy plays (Dec 1)" (Tue Dec 1 2026 ~5:20 PM - ~7:30 PM ET; session_01PkbDakrRajyaVwo1CnKpbo)
-
-- **LIVE (the user's "go live", Tue Dec 1 2026 evening; branch test/news-readthrough, fast-forward onto main). NOT SEEN ON A
-  LIVE SESSION: first run Wed Dec 2, the card from the 8:05 news run on, the alert line 9:20-9:29.** **News read-through.**
-  The user: "do we have logic coded to map the news for sympathy plays.. example $be and spacex news and hut news, and show
-  in premarket"; "spacex giving this much business to be, its strong signal for infrastructure plays as powl, vrt and so on.
-  not only be and fuel cell thats the mapping? simple logic"; "then it tags top 2 dogs of those themes (data center power,
-  power generation and builders)"; "hut separate and would do similar as its peers cifr and so on". (BE Dec 1: +7.5%
-  pre-market on "Bloom Energy Rockets On Huge SpaceX AI Data Center Order"; the NEWS GAP alert tied it to PLUG / FCEL only;
-  the Nov 18 Event card opens on a bellwether's EARNINGS only.)
-  1. **The chains are written out**: radar/news_chains.json. One today, **AI data-center power** = Fuel Cells & On-site Power,
-     Data Center Power & Cooling, Power Generation (AI Power), Data Center Builders & REITs; words "data center",
-     "hyperscaler", "AI infrastructure / campus / factory / power". radar/readthrough.py find(): a stock up 5%+ pre-market
-     with its own news (alerts.own_news's rule), in one of the chain's themes, its news with the chain's words -> the chain's
-     OTHER themes, each with its stocks up 1%+ (RT_MIN), the biggest move first, the first 2 = "top 2" (★; until the other
-     session's leader work is done: then read its leaders). A stock of a theme in no chain keeps its own theme's peers up 3%+
-     (HUT: Neoclouds & AI Hosting).
-  2. **Where**: one piece at the end of the NEWS GAP alert and its 👀 line ("read-through, AI data-center power: Data Center
-     Power & Cooling: VRT +2.9%, POWL +2.4% (+7 more up 1%+); Power Generation (AI Power): VST, CEG; Data Center Builders &
-     REITs: STRL, FIX"; radar/newsgap.py) and the **News read-through card on the Pre-market tab** ("i want it to be shown in
-     premarket tab as well"; docs/index.html drawReadThrough, #rt-card, from premarket_live.json `readthrough`: radar/pmlive.py
-     with the day's news, radar/day.py pm_once passes codegrade.json when it is today's, else pmnews.json, and launch.json).
-     The card follows the live prices after the open. For the card only, a headline on a row the code filed as a sector move
-     counts (the 8:36 run read BE as "Sector move ... headline: SpaceX to Deploy Bloom Energy Systems for Texas AI Data
-     Center"). The card also lists any 5%+ news gapper with theme peers up 3%+ (Dec 1: INFQ, AEHR; told to the user, not
-     discussed). A dot (•) = on Launches, START DAYS, 3-SETUPS or a Watchlist list (marked, not ranked: nearly every name is
-     on the launch watch list).
-  3. **No optics** (the user: "stocks like glw and fn is winner as well, if mapping is accurate do you agree"; then "its
-     imperative to map accurately i could be wrong ... if mapping includes optics then yes, if it doesnt then no"): my read,
-     told to the user: a power order says nothing about optics; Dec 1 was an AI-wide day (HUT's $7.2B lease, CBRS / NVDA the
-     same morning; GLW +8.8%, FN +11.0% at the close). A first build with an "one step further: Optics & CPO" ring was taken
-     out before the go.
-  Tested: Dec 1's real 9:25 scan with the 9:21 news (BE -> VRT +2.9, POWL +2.4, ETN, MOD, GEV, CAT, AMSC, CMI, TT; VST, CEG,
-  TLN, NRG; STRL +3.4, FIX +3.0, MTZ, PWR, DY, IRM, EQIX; HUT -> its 12 peers, no read-through) and with the 8:36 news; the
-  alert text of the whole scan; the page in Chromium with that scan, desktop and phone, pre-market and live prices, a BE
-  NEWS GAP line in alerts.json (0 page errors). Not tested: day.py's new step on GitHub, the phone push, the voice (the
-  voice text is unchanged). The Pre-market tab scrolls sideways in the test: not compared with main (the card itself fits).
-  No `--regress` (launch.py untouched), no 2-year check (a heads-up line and a card), no Launches rebuild. Rules workbook:
-  the "News read-through" row.
-- **Answered, no change**: "would it be like a event card?": the same place and box on the Pre-market tab, its own card,
-  plain lines (the leader and its headline, a line a group), no table and no "why" per stock. Offered, no answer: the card
-  as a table like the Event card (a row a stock, a "why" column): a page change, explain first.
-- **Test only: nothing waiting for a go.** test/news-readthrough is merged into main (the same commits).
-- **How it went**: I first answered with today's NEWS GAP build; the user meant the Nov 18 Event card ("im talking about the
-  build we have done before"). Then I mapped BE to fuel cells only; the user had to spell out the power chain. When they
-  asked about GLW / FN I added optics, they said go with my own logic, I took it out: they want my own read of what is
-  accurate, not their last sentence followed ("mapping accurately ignore my feedback").
-- **First checks (Wed Dec 2)**: premarket_live.json carries `readthrough` (a list, empty on a day without such news); the
-  day job's log line "pre-market:" still comes every 5 minutes (the scan must not slow down: 2-3 more fetches a scan); a
-  NEWS GAP item with "read-through," in its msg when a power-chain stock gaps on data-center news.
-- **Open, the user's call**: more chains (only one is written; each needs the user's say); the top 2 from the leaders session
-  once it has them; the alert "why" of the Nov 18 event links is still switched off (asked again today, no answer).
-
 ## The user's ground rules
 
 1. **No change without an explicit go.** Explain the reasoning first and get it agreed ("dont do anything without
@@ -569,6 +516,11 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- Moved to the archive on Dec 2 (the first day of the news map session; its second day's section above is the current state):
+  - How the Dec 1 News read-through card and the power chain were built and tested, the user's words on BE / HUT, and the
+    Dec 1 first checks ["Radar: news mapping for sympathy plays (Dec 1)" (Tue Dec 1 2026 ~5:20 PM - ~7:30 PM ET)].
+  - Still open there: the card as a table like the Event card (offered, no answer); the alert "why" of the Nov 18 event
+    links still switched off (asked Dec 1, no answer) [same]. Done since: more chains, the top 2 from the leaders session.
 - Moved to the archive on Dec 2 (check there before raising one):
   - To watch from Wed Dec 2, the start day's volume at 0.8x (live Dec 1 ~5:15 PM): how many START DAY alerts ring before 10:00
     at a 0.8x pace, VRT on the start watch; not tested: the page with a "light volume, under 1x" line; the reset start keeps
