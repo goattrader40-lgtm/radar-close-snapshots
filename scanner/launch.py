@@ -734,7 +734,16 @@ def group_rank(A, cal, stocks_rows, back=5):
     # Data-Center Hosting (HUT top leader, WULF). The theme's own order, for the place "#2 of 14", stays the whole theme's
     line_of = {r["symbol"]: ind_key(r, ug) for r in stocks_rows}
     try:
-        hand = {t: {s: k for k, v in ls.items() for s in v.split()} for t, ls in json.load(open(GR_LINES)).items() if not t.startswith("_")}
+        hj = json.load(open(GR_LINES))
+        hand = {t: {s: k for k, v in ls.items() for s in v.split()} for t, ls in hj.items() if not t.startswith("_")}
+        # a member not listed takes its line from the repo's industry lists (radar/industry_groups.json "hand") through the
+        # theme's "_fallback" map (the user, Dec 2 2026, Small & Mid-cap Biotech: its members change with the co-movement test;
+        # "Biotech: Oncology" -> "Oncology" ...); the theme's own list goes first
+        ig = json.load(open(os.path.join(os.path.dirname(GR_LINES), "industry_groups.json"))).get("hand", {})
+        for t, fm in hj.get("_fallback", {}).items():
+            for grp, line in fm.items():
+                for s in ig.get(grp, "").split():
+                    hand.setdefault(t, {}).setdefault(s, line)
     except (OSError, ValueError):
         hand = {}
     subs = {}
