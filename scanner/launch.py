@@ -669,8 +669,11 @@ def group_rank(A, cal, stocks_rows, back=5):
     #   (a stock's advance = its 1-month return + its 1-week return: the month weighs most, it is the bigger number)
     #   Leader      = up on the month and on the week, over its 21 EMA, its advance in the top half of the group, a market
     #                 cap of $2B+ (GR_SMALL_B); the 50 EMA is not asked;
-    #   Top leader  = the first leader (by its advance) among the stocks the group is ranked on, when it is also over
-    #                 its 10, 21 and 50 EMA ("above all"); else the group has none;
+    #   Top leader  = the first leader (by its advance) among the stocks the group is ranked on; a group without a leader
+    #                 has none. (A first build also asked it to be over its 10, 21 and 50 EMA, from "obviously stock above
+    #                 all is the one leading"; the user, Dec 2 2026: "i never said leader has to be above all... we
+    #                 determined leader by 1month then 1 week weight, then adding 50 ema and 21 ema as a gauge": dropped;
+    #                 HUT, 2% under its 50 EMA, is the top leader of its line);
     #   Follower    = a leader's advance with a market cap under $2B: the small, high-beta name (SHAZ $1.0B, +15% / +34%);
     #   Laggard     = closed under its 21 EMA, or 10%+ under its 50 EMA (GR_LAG), without a leader's advance;
     #   Mid level   = the rest: over its 21 EMA, no leader's advance.
@@ -701,17 +704,16 @@ def group_rank(A, cal, stocks_rows, back=5):
         al, tier = tiers(allm, ret_all)
         od = [s for s in al if s in ms]           # the place "#2 of 14": among the stocks the group is ranked on
         top = od[0] if od else ""
-        x = ret_all[top][cols[0]] if top else None
         return dict(order_all=al, order=od, leaders=[s for s in al if tier[s] == 0], followers=[s for s in al if tier[s] == 1],
                     lag=[s for s in al if tier[s] == 3],
-                    lead=top if top and len(al) >= 3 and tier[top] == 0 and min(x[4], x[5], x[6]) > 0 else "")
+                    lead=top if top and len(al) >= 3 and tier[top] == 0 else "")
     # a theme's business lines (the user, Dec 1 2026, Data Center Power & Cooling: "those belongs to different industry sub
     # group, i think they should be grouped (in terms of leaders separate): electric equipment, industrial machinery needs to
     # be separated or sub category inside themes"): a theme with 2+ lines of 3+ stocks (a stock's line = its industry group
     # on the portal, ind_key) is read line by line: the same tags, the top half and the top leader inside each line; the
     # stocks of smaller lines together as "Other lines". Dec 1 2026: Specialty Industrial Machinery (GNRC, ITT, RRX ...) and
     # Electrical Equipment & Parts (POWL, AEIS, HUBB ...) apart; in Neoclouds the Bitcoin miners (RIOT) apart from AI Cloud &
-    # Data-Center Hosting (HUT, WULF). The theme's own order, for the place "#2 of 14", stays the whole theme's
+    # Data-Center Hosting (HUT top leader, WULF). The theme's own order, for the place "#2 of 14", stays the whole theme's
     line_of = {r["symbol"]: ind_key(r, ug) for r in stocks_rows}
     subs = {}
     with warnings.catch_warnings():
@@ -740,7 +742,7 @@ def group_rank(A, cal, stocks_rows, back=5):
                 t2 = tagged(v_, ms)
                 first = t2["order_all"][0]
                 out_.append((k == "Other lines", -(ret_all[first][cols[0]][0] + ret_all[first][cols[0]][3]) if t2["leaders"] or t2["followers"] else 1e9, -len(v_),
-                             dict(name=k, stocks=" ".join(t2["order_all"]), lead=t2["lead"], leaders=" ".join(t2["leaders"]),
+                             dict(name=k, stocks=" ".join(t2["order_all"]), lead="" if k == "Other lines" else t2["lead"], leaders=" ".join(t2["leaders"]),
                                   followers=" ".join(t2["followers"]), lag=" ".join(t2["lag"]))))
             subs[g] = [d_ for *_, d_ in sorted(out_, key=lambda x: x[:3])]
     # each stock's rank against the whole market (the user, Nov 3 2026; like IBD's RS rating): its own 1-, 3- and 6-month
