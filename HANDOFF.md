@@ -50,6 +50,26 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: add ticker to EP/GAP by hand? (Dec 2)" (Wed Dec 2 2026 ~5:15 PM ET -; session_01PkbDaiFxqRZ1Wo8EVTy3dH)
+
+- **LIVE (the user's "go live. a", Wed Dec 2 2026 ~5:30 PM ET; branch test/ep-add-by-hand, commit 10e568f). First run:
+  the next evening scan.** **Add on 1-EP/GAP by hand.** The user: "i thoguht i have option to add ticker to ep/gap
+  manually" (there was none: only the x since Nov 14, and Follow on Launches), then "all rules applys to it, after i add i
+  would choose the date of ep as well". docs/index.html: an Add box (ticker + EP day) shown on 1-EP/GAP only; saves
+  setups/picks.json `added_lists` {"1-EP/GAP": {symbol: {date, at}}} with the Follow key; a note under it "Your adds: X
+  from <day>: waiting for the evening scan" until the scan, then "not added: why" on the scan that refused it. picks.yml
+  gate: such a save rebuilds nothing. scanner/run.py `hand_adds` (after the evening's days, once per Add: state
+  `hand_done` keyed symbol|at, written to latest.json `hand_adds`): the chosen day is the gap day (low, pre-gap close,
+  under50 when it closed under the 50 EMA), NO test to get on (read: "all rules" = the rules to stay on; told the user,
+  not contradicted), the stay-on rules replayed day by day (`ep_exit`, the same function the scan's own EPs now use);
+  not added when one fires, already on the list, out of range, or no bar that day; a date after the last close waits.
+  The x still removes it; an Add after an earlier x puts it back (hand_at later than the x's at). Not in the EP pullback
+  list (launch.py reads the scan's EP hits only). Tested on dip_bars (to Nov 20): main vs branch identical lists and
+  state over 25 days; AAON Nov 10 added (gap +13.9%), AAOI Nov 6 not added (closed under 46.89 on Nov 16), ACHC already
+  on, a Saturday refused, an x after the add removed AAON. Page: desktop / phone, stand-in GitHub save, 0 errors.
+  Rules workbook row "Add on 1-EP/GAP by hand". No Launches rebuild needed (Launches untouched).
+- **First check (Thu Dec 3)**: the user's first real Add shows in picks.json added_lists and in latest.json hand_adds.
+
 ## Status at the end of the session "Radar: CBRS not in EP list (Dec 2)" (Wed Dec 2 2026 ~4 PM - ~4:45 PM ET; session_01PkbDajTWPrem4g6tanpvpc)
 
 - **LIVE (the user's "go live...", Wed Dec 2 2026 evening; branch test/ep-under-50 merged into main). First run: tonight's
