@@ -55,8 +55,9 @@ def main():
         elif (r.get("tight_days") or 0) >= 2 and (r.get("tight_level") or r.get("buy_point")):
             base = (f" · base {r['base_len']} sessions (since {r['base_from']}), {r['base_low_pct']:.0f}% deep ({r['base_low_adr']:.1f} ADRs)"
                     + (f", {r['msf_pattern']}" if r.get("msf_pattern") else "")) if r.get("base_len") else ""
-            out.append((f"{r['symbol']} tight under its buy point", f"{r['tight_days']} tight days just under ${r.get('tight_level') or r['buy_point']:.2f}, the base high{base},"
-                        f" now ${r['price']:.2f}: watch for the breakout" + (" · " + r["top_tries_note"] if r.get("top_tries_note") else "") + tail,
+            out.append((f"{r['symbol']} tight at the base top", (f"{r['tight_days']} tight days stacked near its highest close ${r['tight_close_high']:.2f}: buy over the tight high ${r['tight_high']:.2f}, then the base high ${r['tight_level']:.2f}{base},"
+                        if r.get("tight_high") and r.get("tight_close_high") and r.get("tight_level") else f"{r['tight_days']} tight days just under ${r.get('tight_level') or r['buy_point']:.2f}, the base high{base},")
+                        + f" now ${r['price']:.2f}: watch for the breakout" + (" · " + r["top_tries_note"] if r.get("top_tries_note") else "") + tail,
                         r.get("tv") or r["symbol"], "default"))
         elif r.get("top_tries_note") and r.get("to_buy_point_pct") is not None and r["to_buy_point_pct"] <= 0.5 * (r.get("adr_pct") or 5.0):
             out.append((f"{r['symbol']} 3rd try of its top coming", f"{r['top_tries_note']}; now ${r['price']:.2f}, {r['to_buy_point_pct']:.1f}% under it" + tail,

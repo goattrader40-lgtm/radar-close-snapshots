@@ -2056,11 +2056,22 @@ def follow(a, i0, i, pick=False):
     # ADR under it, 2+ tight days in a row: tight bodies (half an ADR or less) close to the base high, whatever the
     # wicks (ANF Oct 15-16 2026: 2.1% and 1.3% under its 155.22 base top, bodies 0.00 and 0.05 ADR; broke out Oct 19),
     # the day's move under half an ADR
+    # TEST (the user, Dec 2 2026, GMAB): "tight" is measured against the base's HIGHEST CLOSE, whichever day made it
+    # (the base top day or a right-side day), not the wick high: GMAB's Oct 28 wick 59.97 vs closes 57.29 ... 57.89.
+    # The days start after the advance ends: a day with a higher high, higher low and higher close is advancing, not
+    # tight ("it advanced until nov 27th, then 2 days tightening": Nov 30 57.89, Dec 1 57.21)
     tight = 0
     tlv = nb or (bp if bp and pat in tuple(msf.NAMES[k] for k in range(1, 13) if msf.is_pat(k)) else None)
+    tk_nb = next((k for t_, k in tops if nb is not None and t_ == nb), None)
+    hc = float(c[tk_nb:i + 1].max()) if tk_nb is not None else None     # the base's highest close
     if tlv:                          # under the base high (ATRC Aug 4-5 2026: 5% under 41.29, no tight days)
+        ref = hc if hc is not None else tlv
         for k in range(i, max(i0, i - 10), -1):
-            if not (tlv * (1 - L["tight_near"] * _adr(st, k) / 100) <= c[k] < tlv and abs(a.chg[k]) <= _adr(st, k) / 2
+            if not ((ref * (1 - L["tight_near"] * _adr(st, k) / 100) <= c[k] <= ref if hc is not None
+                     else tlv * (1 - L["tight_near"] * _adr(st, k) / 100) <= c[k] < tlv) and abs(a.chg[k]) <= _adr(st, k) / 2
+                    # still advancing: a higher high, low and close right after another such day (GMAB Nov 25 -> 27 2026);
+                    # one such day after a flat one stays tight (RPD Oct 21 2026, SMCI Jul 27 2023, ARM Apr 16 2026: agreed)
+                    and not all(st.h[m] > st.h[m - 1] and st.l[m] > st.l[m - 1] and c[m] > c[m - 1] for m in (k - 1, k))
                     and abs(c[k] - st.o[k]) <= L["tight_body"] * _adr(st, k) / 100 * c[k - 1]
                     # stacked, not stepping: all the days' opens and closes within half an ADR (ANF Oct 15-16 2026:
                     # 0.24 ADR, ACN Oct 5-7 0.44, SG Oct 5-7 0.46; GMAB Sep 17-21 0.96 and Oct 20-22 1.02: no tight days)
@@ -2070,7 +2081,8 @@ def follow(a, i0, i, pick=False):
     # advancing is not tight: every one of those days a higher high, higher low and higher close than the day before
     # (GMAB Oct 20-22 2026, a staircase into $40.17; ANF Oct 16 made a lower high, so Oct 15-16 was tight)
     # and not drifting down: the last close at most 0.1 ADR under the first (VEEV Aug 20-25 2026, a falling wedge)
-    if tight >= 2 and 100 * (c[i] / c[i - tight + 1] - 1) < -0.1 * _adr(st, i):
+    # TEST: from 3 tight days (VEEV Aug 20-25 2026 was a 4-day drift); 2 days, the 2nd closing lower, is still tight (GMAB Dec 1)
+    if tight >= (3 if hc is not None else 2) and 100 * (c[i] / c[i - tight + 1] - 1) < -0.1 * _adr(st, i):
         tight = 0
     if tight >= 2 and all(st.h[k] > st.h[k - 1] and st.l[k] > st.l[k - 1] and c[k] > c[k - 1] for k in range(i - tight + 1, i + 1)):
         tight = 0
@@ -2095,6 +2107,12 @@ def follow(a, i0, i, pick=False):
     tk = next((k for t_, k in tops if nb is not None and t_ == nb), None)
     if tight and tk is not None and i - tk < L["tight_base_bars"]:
         tight = 0                    # under a high set a few sessions ago there is no base yet (GMAB Sep 21 2026: 1 session)
+    # TEST (the user, Dec 2 2026): 2+ tight days -> the buy point is the tight days' high; once that breaks, the base
+    # high is the next buy point (GMAB Dec 1: tight high 58.04, then 59.97)
+    tight_hi = float(st.h[i - tight + 1:i + 1].max()) if tight >= 2 else None
+    tight_base = bp
+    if tight_hi is not None and bp is not None and hc is not None and tight_hi < bp and pat == "Base top":
+        bp, pat = tight_hi, f"Tight days' high ({tight} days)"
     msf_pat = msf.NAMES[code] if code and msf.is_pat(code) else None
     # no entry on a close under the 200 SMA (the user, Nov 10 2026: REAL Jul 2 2026 closed 11.58 under its 200 SMA 12.03 and
     # read "retest held": "we don't consider anything below the 200 SMA"); a laggard launch starts under it and is exempt.
@@ -2235,7 +2253,10 @@ def follow(a, i0, i, pick=False):
                                         else f"{a.chg[i]:+.1f}% ({a.chg[i] / _adr(st, i):.1f} ADR)")
                  + (", the 10 > 21 > 50 EMA in order" if a.e10[i] > a.e21[i] > a.e50[i] else ""))
     elif tight >= 2:
-        stage = f"Tight under {tlv:.2f}, the base high ({tight} days)" + (
+        stage = (f"Tight at the base top: {tight} days stacked near its highest close {hc:.2f}, "
+                 + (f"buy over the tight high {tight_hi:.2f}, then the base high {tlv:.2f}" if pat.startswith("Tight days")
+                    else f"buy over {bp:.2f} ({pat})" if bp else f"buy over the base high {tlv:.2f}")
+                 if hc is not None and tight_hi is not None else f"Tight under {tlv:.2f}, the base high ({tight} days)") + (
             f" · base {blen} sessions, {bdeep:.0f}% deep ({bdeep_adr:.1f} ADRs)" + (f", {msf_pat}" if msf_pat else "") if blen else "")
     elif rest >= 3:
         since = st.dates[i - rest + 1]
@@ -2396,6 +2417,7 @@ def follow(a, i0, i, pick=False):
         breakout_reclaim_today=bool(reclaim_bo or (reclaim1 and not off_now and not u200)), reclaim_level=fnum(reclaim_level) if reclaim_level else None,
         retest_today=retest, retest_ema=retest_ema, retest_level=fnum(rlv[1]) if rlv else None, retest_level_wick=fnum(rlv[2]) if rlv else None,
         retest_from=st.dates[rlv[0]] if rlv else None, retest_zone=zone, tight_days=tight, tight_level=fnum(tlv) if tight >= 2 else None,
+        tight_high=fnum(tight_hi) if tight >= 2 and tight_hi else None, tight_close_high=fnum(hc) if tight >= 2 and hc else None,
         # for the retest alerts during the day (radar/alerts.py), with the zone: the low has to get this far under the
         # high since the breakout (a real pullback, 1.5 ADRs), and whether it already closed 1.25 ADRs away from the level
         retest_need_low=fnum(st.h[rlv[0]:i + 1].max() * (1 - 1.5 * adr / 100)) if zone else None,
