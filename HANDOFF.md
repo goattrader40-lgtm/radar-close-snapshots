@@ -127,6 +127,19 @@ alone.
   test branch; the merged page in Chromium with the dry run's real file, desktop and phone, 0 errors, and with a launch.json
   without the tags. No 2-year check (a tag; offered as "not needed", the user did not ask). Rules workbook: the rows "Place in
   its group", "Top leader / Leader / Follower / Mid level / Laggard", "Business lines inside a theme".
+- **LIVE (the user's "go live.i want that to show everytwher ein wl and etc..", Wed Dec 2 2026 ~1:30 PM ET; branch
+  test/gainer-tags merged with main; the page only, no scan change, no Launches rebuild): the tag under the ticker on the other
+  tabs.** The user, on Today's gainers with Neoclouds picked: "all i need to show their tag, top leader laggard leader,
+  follower so i decide which one to trade" (not a new sort: I had first read it as "order the rows by level": no). docs/index.html
+  rolesOf / roleAny / roleSpan / roleTag / addRole: Today's gainers (stockRow), every Watchlist list (wl-table, START DAYS, HVE,
+  DIP, EP PULLBACKS, PARABOLIC, TREND), Launches and its tables (tkCell), Pre-market (graded gappers, the live scanner, the ★
+  launch watch). The tag = the stock's level in the theme picked on Gainers, else in its first theme (its business line where
+  the theme is split), else in its tight industry group; hover names the group; a stock in neither has no tag (about 1 in 3
+  rows has one); rows are not greyed out outside Groups & themes. The two small log tables (EP pullback buys, parabolic
+  events), the theme-event tables and the Changes table carry none. A loose "· other" bucket has no tags any more (also in
+  the Groups list's drill: it is no group). From the last close: the tags don't move during the day. Tested: every tab and
+  every Watchlist list in Chromium on the live data, desktop and phone, 0 errors, no row with two tags, a column sort on
+  Launches; `--regress` the same. Launches design: one pill under the ticker, nothing else (the user asked for it there).
 - **The first rule, live ~8:25 - ~8:50 AM Dec 2, replaced**: a test on the stock itself (leader = up on the month and the week,
   over its 21 EMA, advance in the top half, $2B+; laggard = under its 21 EMA or 10%+ under its 50 EMA): a group with nothing up
   on the month had no leader (29 of 100 themes), and ETN / GEV / CMI, the weakest of their line, read "mid level".
