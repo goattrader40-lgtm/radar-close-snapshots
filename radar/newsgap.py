@@ -12,6 +12,9 @@ pre-market", with the news, where it sits against its 50 EMA / 200 SMA, and the 
 5%+ and 3-5% ("sympathy names you can show which ones above 5 which ones above 3"; any price: CIFR, KEEL). A stock gapping
 with no news of its own and no shape gets nothing here: its 9:31 EARLY heads-up is unchanged. Key SYM:newsgap, once a day;
 a heads-up in 👀 that the page chimes and reads out ("News gap, H U T, up 7.6 percent").
+The read-through (the user, Dec 1 2026, BE's SpaceX order: "its strong signal for infrastructure plays as powl, vrt and so on.
+not only be and fuel cell"; radar/readthrough.py, radar/news_chains.json): when the leader's news speaks for a chain of themes
+(AI data-center power), the line adds the top 2 of each other theme of the chain up 1%+ pre-market.
 The user's answers the same day: under $10 too when the news is real and the volume high ("$10 min, if news real we should
 see it as well.. and volume high": pre-market volume 10%+ of its average day; INFQ $8.15, +11.8%, 27.8%); a gap of 8%+
 with no news of its own is alerted too and says so ("even with 8% has to have news, if no news, need to stated it, example
@@ -21,6 +24,7 @@ once? then great.. no need one by one"), each stock keeping its own line in 👀
 import datetime, json, os, sys, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import alerts  # noqa: E402
+import readthrough  # noqa: E402
 
 GAP = 5.0                 # the leader: up this much pre-market, with its own news
 SYMP_BIG, SYMP_MIN = 5.0, 3.0     # the sympathy names of its theme: 5%+, and 3-5%
@@ -68,6 +72,11 @@ def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None):
             continue
         lead[sym] = (q, w, nw)
     mem = {t["theme"]: (t.get("members") or "").split() for t in themes if t.get("theme")}
+    try:                                                # the read-through of each leader's news (never stops the alert)
+        rt = {c["sym"]: readthrough.line(c) for c in readthrough.find(pm_rows, news, themes, readthrough.listed_of(doc))}
+    except Exception as e:
+        print(f"newsgap: no read-through: {e!r}", file=sys.stderr)
+        rt = {}
     out = []
     for sym, (q, w, nw) in sorted(lead.items(), key=lambda x: -x[1][0][1]):
         if f"{sym}:newsgap" in sent:
@@ -95,7 +104,8 @@ def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None):
                + (f" · {'over' if last > s50 else 'under'} its 50 EMA ${s50:.2f}" if s50 else "")
                + (f" · {'over' if last > s200 else 'under'} its 200 SMA ${s200:.2f}" if s200 else "")
                + (f" · base high ${pivot:.2f} " + ("cleared" if last > pivot else "not cleared") if pivot else "")
-               + "".join(" · " + s_ for s_ in symp) + " · before the open: its own alerts follow from 9:31")
+               + "".join(" · " + s_ for s_ in symp) + (" · " + rt[sym] if nw and rt.get(sym) else "")
+               + " · before the open: its own alerts follow from 9:31")
         # its line in the combined alert (the user, Dec 1 2026: "i want it to show news ... and theme up would have tickers name
         # there"): the kind of news and the headline without its source, then its theme's tickers
         r_ = news.get(sym) or {}
@@ -103,7 +113,8 @@ def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None):
         head = head[:BRIEF_NEWS - 3].rstrip() + "..." if len(head) > BRIEF_NEWS else head
         kind = label.replace(" (headline)", "")
         _BRIEF[sym] = (f"{sym} {chg:+.1f}%" + (f" · {cgr}" if cgr else "") + ": " + ((kind + (": " + head if head else "")) if nw else "NO NEWS" + (f" ({label})" if label else ""))
-                       + (" · theme up 5%+: " + ", ".join(sy5[:SYMP_MAX]) if sy5 else "") + (" · theme up 3-5%: " + ", ".join(sy3[:SYMP_MAX]) if sy3 else ""))
+                       + (" · theme up 5%+: " + ", ".join(sy5[:SYMP_MAX]) if sy5 else "") + (" · theme up 3-5%: " + ", ".join(sy3[:SYMP_MAX]) if sy3 else "")
+                       + (" · " + rt[sym] if nw and rt.get(sym) else ""))
         # low priority (the user, Dec 1 2026: "with no premarket volume and small gap as fivn and adea, you can list at bottom of
         # this whole message, meaning low priority!!!"; ADEA +6.3% on 2% of its average day, FIVN +5.2% on 0.3%)
         if nw and chg < LOW_GAP and vp is not None and vp < LOW_VOL:

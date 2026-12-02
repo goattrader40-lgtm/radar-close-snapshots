@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Live pre-market scanner for Theme & Group Radar (every 5 minutes, 7:00-9:29 AM ET).
 
-  python3 radar/pmlive.py <stocks.json> <out premarket_live.json> [themes.json]
+  python3 radar/pmlive.py <stocks.json> <out premarket_live.json> [themes.json [news.json [launch.json]]]
 
 For every stock in stocks.json with a $300M+ market cap and 300K+ shares a day, today's pre-market 5-minute bars
 (4:00-9:30 AM ET) from Yahoo give, the way TradingView's screener defines them:
@@ -22,6 +22,9 @@ Writes {"saved_at", "date", "scanned", "vol_asof", "rows": {SYM: [pm_last, pm_ch
 for every stock that has traded pre-market today. The portal applies your filters on top.
 With themes.json it adds "events": the theme events of this scan (radar/theme_event.py: many stocks of one area gapping
 5%+ together; the user, Nov 11 2026), which the portal shows as the event line and the theme bounce list.
+With the code's news of the day too (codegrade.json, else pmnews.json) it adds "readthrough": the news read-through cards
+(radar/readthrough.py: a stock gapping on its own news, its theme's peers and the other themes its news speaks for; the user,
+Dec 1 2026, BE's SpaceX order), which the portal shows as the News read-through card. launch.json marks the listed stocks.
 """
 import os
 import concurrent.futures as cf, datetime, json, sys, time, urllib.error, urllib.parse, urllib.request, zoneinfo
@@ -186,8 +189,21 @@ def main():
                 print(theme_event.line(e, got), file=sys.stderr)
         except Exception as e:
             print(f"theme events: {e}", file=sys.stderr)
+    read = []
+    if len(sys.argv) > 4:                                         # the news read-through of this scan (never stops the scan)
+        try:
+            import readthrough
+            cg = json.load(open(sys.argv[4]))
+            if cg.get("day") == now.date().isoformat():
+                th = json.load(open(sys.argv[3]))
+                ls = readthrough.listed_of(json.load(open(sys.argv[5]))) if len(sys.argv) > 5 else set()
+                read = readthrough.find(got, readthrough.load_news(cg), th.get("themes", []) if isinstance(th, dict) else th, ls)
+                for c in read:
+                    print(f"read-through: {c['sym']} {c['chg']:+.1f}% {readthrough.line(c)}", file=sys.stderr)
+        except Exception as e:
+            print(f"read-through: {e}", file=sys.stderr)
     json.dump({"saved_at": now.isoformat(timespec="seconds"), "date": now.date().isoformat(), "scanned": len(syms),
-               "events": events, "vol_asof": vol_asof.strftime("%H:%M") if vol_asof else None, "vol_source": "alpaca sip" if vols else "none", "quotes": len(quotes),
+               "events": events, "readthrough": read, "vol_asof": vol_asof.strftime("%H:%M") if vol_asof else None, "vol_source": "alpaca sip" if vols else "none", "quotes": len(quotes),
                "rows": got}, open(out_p, "w"), separators=(",", ":"))
     print(json.dumps({"saved_at": now.isoformat(timespec="seconds"), "scanned": len(syms), "with_premarket": len(got),
                       "with_volume": sum(1 for r in got.values() if r[3]), "yahoo_quotes": len(quotes), "vol_asof": vol_asof.strftime("%H:%M") if vol_asof else None,

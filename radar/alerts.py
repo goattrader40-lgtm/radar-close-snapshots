@@ -910,7 +910,7 @@ def find(live, doc, now=None):
 def find_start(live, doc, now, sent=()):
     """the START DAY as it happens (the user, Nov 13 2026: "do alerts go live"; RKLB Nov 9 2026: "clear downtrending stock, november
     9th was a start point upward"): a stock that closed under its 21 or 50 EMA after a downtrend (launch.json start_watch, from the
-    last close) trades over its 21 EMA, up 1 ADR+ (or 4%+ with 0.8 ADR+) on a volume pace of 1x+, over the high of any violent red candle of the last 5
+    last close) trades over its 21 EMA, up 1 ADR+ (or 4%+ with 0.8 ADR+) on a volume pace of 0.8x+ (Dec 1 2026; was 1x), over the high of any violent red candle of the last 5
     sessions, in the top half of today's range and over its 5-minute opening range high (the user's entry; the stop: today's low).
     Any liquid stock, on the list or not. From 9:35. Tags: launch size under the 200 SMA; after a reset (AMD Sep 8 2026)"""
     out = []
@@ -931,15 +931,18 @@ def find_start(live, doc, now, sent=()):
         if not orh or not low or not price > orh or (hi and price < (hi + low) / 2):
             continue
         tag = ""
-        if not first and not (rs_n and rs_lv and price > rs_lv and price > e50):
+        # the volume pace: 0.8x+ from Dec 1 2026 (the user: "ok move it"; was 1x), "light volume" in the text under 1x; the reset
+        # start keeps 1x (launch.json rules reset_rv), as in the scan
+        reset = bool(rs_n and rs_lv and price > rs_lv and price > e50 and rv >= R.get("reset_rv", 1))
+        if not first and not reset:
             continue                    # a start came before: only the reset start (over both EMAs and the last lower high) alerts
-        if rs_n and rs_lv and price > rs_lv and price > e50:
+        if reset:
             tag = f" · NEW TREND after a reset: {rs_n} lower highs, now over the last one ${rs_lv:.2f}"
         elif u200 and price > e50 and chg >= R.get("min_chg", 5) and rv >= R.get("first_rv", 1.3):
             tag = " · launch size, from under the 200 SMA"
         conf = (f"over the 50 EMA ${e50:.2f} too" if price > e50 else f"still under the 50 EMA ${e50:.2f}: the close over it is the confirmation")
         out.append((f"{sym}:start", f"{sym} START DAY: over its 21 EMA after a downtrend",
-                    f"{chg:+.1f}% ({chg / adr:.1f} ADR) · vol {rv:.1f}x for the time of day · ${price:.2f} over the 21 EMA ${e21:.2f} (the last close's), "
+                    f"{chg:+.1f}% ({chg / adr:.1f} ADR) · vol {rv:.1f}x for the time of day{' (light volume, under 1x)' if rv < 1 else ''} · ${price:.2f} over the 21 EMA ${e21:.2f} (the last close's), "
                     f"{conf} · over the 5-min opening range high ${orh:.2f} · stop: today's low ${low:.2f} ({100 * (price / low - 1) / adr:.1f} ADR)"
                     + (f" · over the red candle's high ${red:.2f}" if red else "") + tag, "high", tvs))   # always high on the phone (the user, Nov 17 2026: "its important one"; was high only with a tag)
     return out
