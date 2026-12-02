@@ -2,7 +2,7 @@
 to touch it, and stayed above it today? Read-only: publishes radar-data probe_pdh.json, changes no list or alert.
   liquid = the Launches list minimums (scanner/settings.json "launch": $10+, 20-day $ volume and shares, 20-day ADR)
   opened above: today's open > PDH
-  touched: today's low <= PDH x 1.005 (within 0.5% above it, or under it)
+  touched: today's low <= PDH (at it or under it; the user, Dec 2: "touched or went below")
   stayed above: no 5-minute candle closed under the PDH, and the last price is over it
 Usage: python3 scanner/probe_pdh.py OUT.json"""
 import concurrent.futures as cf, datetime, json, os, sys, time, urllib.request, zoneinfo
@@ -11,7 +11,7 @@ import fetch  # noqa: E402
 
 NY = zoneinfo.ZoneInfo("America/New_York")
 LQ = json.load(open(os.path.join(HERE, "settings.json")))["launch"]
-TOUCH = 1.005
+TOUCH = 1.0
 
 
 def chart(sym, rng, iv):
@@ -64,7 +64,7 @@ def main(out):
             if o > pdh and l <= pdh * TOUCH:
                 cands.append(dict(sym=sym, pdh=round(pdh, 4), open=round(o, 4), low=round(l, 4), last=round(c, 4), prev_close=round(pc, 4),
                                   adr=round(adr, 2), dv20=round(dv, 1), mcap_b=round(caps[sym] / 1e9, 2)))
-    print(f"{nliq} liquid, {len(cands)} opened above PDH and came back within 0.5%")
+    print(f"{nliq} liquid, {len(cands)} opened above PDH and touched it")
     rows = []
     for x in cands:
         b = [r for r in chart(x["sym"], "1d", "5m") if r[0].date() == today and (r[0].hour, r[0].minute) >= (9, 30)]
@@ -81,7 +81,7 @@ def main(out):
         rows.append(x)
     rows.sort(key=lambda r: (not r.get("held"), -(r.get("chg") or 0)))
     json.dump({"saved_at": datetime.datetime.now(NY).isoformat(timespec="seconds"), "date": today.isoformat(),
-               "rules": {"liquid": LQ, "touch_within_pct": 0.5, "held": "no 5-min close under PDH and last over it"},
+               "rules": {"liquid": LQ, "touch_within_pct": 0, "held": "no 5-min close under PDH and last over it"},
                "liquid": nliq, "rows": rows}, open(out, "w"), indent=1, default=str)
 
 
