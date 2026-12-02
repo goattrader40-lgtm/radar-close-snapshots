@@ -53,3 +53,37 @@ Limits: one long AI up-market (most AI pairs are stronger in the second half); 2
 t of 2-3 on one pair is a hint, not proof; FCEL and PLUG are not in the price file (under the liquidity floor), so the fuel
 cell theme is BE alone; the first study (study.py, every pair with no control for other leaders) threw up nonsense pairs
 (Cruise Lines -> Data Center Power): don't use it to find chains, only check.py on chains written beforehand.
+
+=====================================================================================================================
+PART 2 (Dec 2 2026, morning): READING THE NEWS. TEST ONLY. The user: "its about mapping as well and depending on the news or
+earnings release ... that effects what themes, lines of business and etc".
+
+The existing reader (radar/theme_words.json, written for long earnings reports) on Dec 1's 13 news gappers: right on 1 (AEHR ->
+Optics, "OpenLight Photonics"), wrong on 2 (BE -> Space from "Rockets On ..."; REAX -> Space from "Leo Pro"), missed HUT, VICR
+("Power Delivery License Issued to Hyperscaler") and OPTX ("Wins New Space Order").
+
+The news text history (scanner/probe_newstext.py, radar-tools `newstext` on this branch -> radar-data probe_newstext.json.gz):
+5,382 gap-ups of 5%+ Jun 11 2025 - Dec 1 2026; the feed (Alpaca, source fiscal.ai) has text only from late April 2026.
+1,285 gap-ups have the stock's own headline + summary (1,861 items); no article is tagged with another ticker.
+Kinds (tools/newschains/reader.py): earnings 551, other 221, demand-type 190, analyst 160, takeover 54, drug 38, noise 38,
+capital 33.
+
+Reader v1 (reader.py: kind -> topic from title + summary -> buyers named) on the 190 demand-type items: 49 got a topic.
+Hand check of the 49: the chain is right in 45 (wrong: RMBS Jul 9 and VRT Oct 21 product announcements, VECO May 6, NVT Jul 31
+its own plant); the finer topic is wrong or extra in about 8 (the "optics and networking supply" topic fires on any
+"hyperscaler + supply": QCOM Apr 30, FLNC May 7, P Aug 11, GNRC, BKV, APLD). Missed, about 25 real ones: QCOM / META Jun 25 -
+Jul 1 (data center CPU supply), MU Jun 25 (16 long-term customer agreements), SNDK Aug 14, NBIS Jun 8 (GBP 1.7B UK sites),
+AKAM Sep 25 ($11.6B with Anthropic), TH Aug 26 ($250M hyperscaler data center project), RKLB May 18 ($816M satellite
+contract), FLY May 5, HAWK Nov 13, BKR Jul 27, SMR May 26, INTC Nov 19, TSEM Jul 14 ...
+Dec 1 with reader v1: BE -> power for an AI data center, named SpaceX; HUT -> AI data-center capacity, an AI lab; AEHR ->
+optics supply; CBRS -> AI chips, named NVIDIA. VICR, OPTX, INFQ: still nothing.
+
+Did the read make the followers move more? (Apr 29 - Nov 20 2026; groups without the leader's theme, beta taken out)
+                                   power chain          optics             chips/servers/net    chip making
+A. deal news the reader flags, 21 days   gap +0.83, after the open -0.58, day +0.28 (62% up) | +1.36 (72%) | +1.05 (81%) | +1.83 (76%)
+B. earnings gaps of AI stocks, 35 days   gap +0.62, after the open -0.75, day -0.05 (57%)    | +1.88 (69%) | +1.12 (74%) | +1.20 (63%)
+C. other news gaps of AI stocks, 55 days gap +1.13, after the open -0.14, day +1.07 (75%)    | +2.21 (75%) | +1.62 (81%) | +2.50 (80%)
+=> the AI groups were up on all three kinds of days; a deal headline did not move them more than other AI news did, and after
+the open the followers did not continue (the power chain gave back 0.6% on the 21 deal days). 21 days is a small sample.
+So: the reading is worth it for the reason line, the line of business, the buyer named and for dropping noise (insider sale,
+donation, award, analyst note, takeover, drug news); it is not shown to predict a bigger move.
