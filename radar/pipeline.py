@@ -368,6 +368,13 @@ try:
 except Exception:
     PROF = {}
 IG_HAND = {x: g for g, m in IG["hand"].items() for x in m.split()}
+def home_line(x):
+    """a stock's business line when it is outside the co-movement universe (under $500M, or too little history): the
+    hand list, else Yahoo's industry; none for the catch-alls and the US banks (split by size in the test)"""
+    if x in IG_HAND: return IG_HAND[x]
+    ind = (PROF.get(x) or {}).get("industry")
+    if not ind or ind == "Biotechnology" or ind.startswith("Software") or ind.startswith("Banks - "): return None
+    return None if ind in IG["exclude"] else ind
 _TA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "theme_adds.json")))
 THEME_ADDS = _TA["adds"]
 KEEP = defaultdict(set)                        # sym -> the themes the user kept it in (theme_adds.json "keep")
@@ -711,7 +718,7 @@ for s, r in latest.items():
         # its business-line group when it moves with it (score 0.6+), else none (it ranks under "<industry> · other")
         "group": grp_of[s][0] if s in grp_of else None, "group_score": grp_of[s][1] if s in grp_of else None,
         # the business-line group it belongs to by what it does, tight or not (display only: ranks and tiers use "group")
-        "group_home": grp_of[s][0] if s in grp_of else home_of.get(s),
+        "group_home": grp_of[s][0] if s in grp_of else (home_of.get(s) or home_line(s)),
         # a one-day move of 50%+ inside the 3M window is often a split or spin-off: check the chart
         "big_move": any(x[1] is not None and abs(x[1]) >= 50 for x in ser[-M3:]),
         "no_new_price": stale,
