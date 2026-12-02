@@ -894,6 +894,13 @@
         <span class="tgr-flt" data-f="wl"></span>
         <button class="tgr-lite" id="wl-dl" type="button">Download for TradingView</button>
       </div>
+      <div class="tgr-bar" id="wl-add-bar" hidden>
+        <span class="tgr-lbl">Add to 1-EP/GAP</span>
+        <input class="tgr-search" id="wl-add" type="text" placeholder="Ticker" aria-label="Ticker to add to 1-EP/GAP" maxlength="12" autocapitalize="characters" style="max-width:7.5em">
+        <label class="tgr-f"><span class="tgr-lbl">EP day</span> <input class="tgr-search" id="wl-add-date" type="date" aria-label="The EP day (the gap day)" style="max-width:10.5em"></label>
+        <button class="tgr-lite" id="wl-add-go" type="button">Add</button>
+      </div>
+      <p class="tgr-note" id="wl-add-note" hidden></p>
       <p class="tgr-note" id="wl-note"></p>
       <details class="tgr-legend" id="wl-rules-box" open>
         <summary id="wl-rules-sum">The rules of this list</summary>
@@ -3598,10 +3605,11 @@ defCalc('industry_perf', {
       if (opt && opt.remove) { doc.removed = doc.removed || {}; doc.removed[sym] = { launch: opt.remove, at: nyIso() }; }
       if (opt && opt.removeSetup) { doc.removed_setups = doc.removed_setups || {}; doc.removed_setups[sym] = { added: opt.removeSetup, at: nyIso() }; }
       if (opt && opt.removeList) { doc.removed_lists = doc.removed_lists || {}; const rl = (doc.removed_lists[opt.removeList.list] = doc.removed_lists[opt.removeList.list] || {}); rl[sym] = { added: opt.removeList.added, at: nyIso() }; }
+      if (opt && opt.addList) { doc.added_lists = doc.added_lists || {}; const al = (doc.added_lists[opt.addList.list] = doc.added_lists[opt.addList.list] || {}); al[sym] = { date: opt.addList.date, at: opt.addList.at }; }
       if (opt && opt.removeStart) { doc.removed_starts = doc.removed_starts || {}; doc.removed_starts[sym] = { date: opt.removeStart, at: nyIso() }; }
       if (opt && opt.removeHve) { doc.removed_hve = doc.removed_hve || {}; doc.removed_hve[sym] = { date: opt.removeHve, at: nyIso() }; }
       if (opt && opt.removeTrend !== undefined) { doc.removed_trend = doc.removed_trend || {}; doc.removed_trend[sym] = { added: opt.removeTrend, at: nyIso() }; }
-      const body = { message: (opt && opt.removeHve ? 'Remove ' + sym + ' from HVE' : opt && opt.removeStart ? 'Remove ' + sym + ' from Start days' : opt && opt.removeList ? 'Remove ' + sym + ' from ' + opt.removeList.list : opt && opt.removeTrend !== undefined ? 'Remove ' + sym + ' from TREND' : opt && opt.removeSetup ? 'Remove ' + sym + ' from 3-SETUPS' : opt && opt.remove ? 'Remove ' + sym + ' from Launches' : (on ? 'Follow ' : 'Stop following ') + sym) + ' (portal)', content: b64(JSON.stringify(doc, null, 1) + '\n'), branch: 'main' };
+      const body = { message: (opt && opt.addList ? 'Add ' + sym + ' to ' + opt.addList.list + ' from ' + opt.addList.date : opt && opt.removeHve ? 'Remove ' + sym + ' from HVE' : opt && opt.removeStart ? 'Remove ' + sym + ' from Start days' : opt && opt.removeList ? 'Remove ' + sym + ' from ' + opt.removeList.list : opt && opt.removeTrend !== undefined ? 'Remove ' + sym + ' from TREND' : opt && opt.removeSetup ? 'Remove ' + sym + ' from 3-SETUPS' : opt && opt.remove ? 'Remove ' + sym + ' from Launches' : (on ? 'Follow ' : 'Stop following ') + sym) + ' (portal)', content: b64(JSON.stringify(doc, null, 1) + '\n'), branch: 'main' };
       if (sha) body.sha = sha;
       const p = await fetch(url, { method: 'PUT', headers: hd, body: JSON.stringify(body) });
       if (p.ok) return true;
@@ -3660,6 +3668,42 @@ defCalc('industry_perf', {
         toast(r.symbol + ' removed from ' + list + ' on every device: it comes back only on a new ' + (list === '1-EP/GAP' ? 'gap' : 'up day') + ' on a later day. Its other lists keep it.');
       }
     } catch (e) { toast('Not saved: ' + e.message + '.'); }
+    draw();
+  };
+  /* Add on 1-EP/GAP (the user, Dec 2 2026: "all rules applys to it, after i add i would choose the date of ep as well"):
+     saved to setups/picks.json "added_lists" {"1-EP/GAP": {symbol: {date, at}}}; the evening scan (scanner/run.py
+     hand_adds) puts it on from that EP day if every rule to stay on still holds, else says why not (latest.json
+     hand_adds). Until then it shows here as waiting */
+  const WLADD = 'radar-wl-added';
+  const wlAdds = () => {   /* symbol -> {date, at}: the saved ones, plus this device's newer clicks */
+    const out = Object.assign({}, ((PICKS && PICKS.added_lists) || {})['1-EP/GAP'] || {});
+    try { Object.entries(JSON.parse(localStorage.getItem(WLADD) || '{}') || {}).forEach(([s, v]) => { if (v && (!out[s] || (out[s].at || '') < (v.at || ''))) out[s] = v; }); } catch (e) { /* private window */ }
+    return out;
+  };
+  const drawWlAdd = (doc) => {
+    const on = S.wl === '1-EP/GAP', note = $('#wl-add-note');
+    $('#wl-add-bar').hidden = !on;
+    const done = (doc && doc.hand_adds) || {}, parts = [];
+    if (on) Object.entries(wlAdds()).sort((a, c) => ((a[1].at || '') < (c[1].at || '') ? 1 : -1)).forEach(([s, v]) => {
+      const r = done[s + '|' + (v.at || '')];
+      if (!r) parts.push(s + ' from ' + fDate(v.date) + ': waiting for the evening scan');
+      else if (r.result !== 'added' && doc && r.on === doc.date) parts.push(s + ': not added: ' + r.why.replace(/^added by you,? ?/, ''));
+    });
+    note.hidden = !parts.length;
+    note.textContent = parts.length ? 'Your adds: ' + parts.join(' · ') + '.' : '';
+  };
+  const addListed = async (sym, day, btn) => {
+    btn.disabled = true; btn.textContent = 'Saving…';
+    const at = nyIso();
+    try {
+      if (await savePick(sym, pickedNow().has(sym), { addList: { list: '1-EP/GAP', date: day, at }, keepPick: true })) {
+        let g = {}; try { g = JSON.parse(localStorage.getItem(WLADD) || '{}') || {}; } catch (e) { /* private window */ }
+        g[sym] = { date: day, at }; try { localStorage.setItem(WLADD, JSON.stringify(g)); } catch (e) { /* private window */ }
+        toast(sym + ' saved for 1-EP/GAP from the ' + fDate(day) + ' gap: the evening scan puts it on if no rule has taken it off since (the close under the pre-gap close, 2 closes under the 50 EMA), else it says why not here.');
+        $('#wl-add').value = '';
+      }
+    } catch (e) { toast('Not saved: ' + e.message + '.'); }
+    btn.disabled = false; btn.textContent = 'Add';
     draw();
   };
   /* ✕ on the Start days table (the user, Nov 15 2026: "i want to add x sign so any tickers doesnt look to me manually i can
@@ -3780,7 +3824,7 @@ defCalc('industry_perf', {
     const nb = Ls.delete_after_closes_below_ema50, nd = Ls.new_mover_days_without_setup;
     const T = X['DAILY TIGHTNESS'], M6 = X['MOMENTUM-6M'];
     const R = {
-      '1-EP/GAP': ['a gap up of more than ' + X['EP-GAPUP-BREAKOUT'].gap_pct + '% at the open with relative volume ' + X['EP-GAPUP-BREAKOUT'].rel_vol + '× or more' + (X['EP-GAPUP-BREAKOUT'].close_chg_pct ? ', and the day closes up ' + X['EP-GAPUP-BREAKOUT'].close_chg_pct + '% or more (a gap that fades goes on 1-UPDAY if it still closes up ' + X['HOTTEST STOCKS'].chg_pct + '%+)' : '') + '. No 200 SMA rule.' + (X['EP-GAPUP-BREAKOUT'].under_ema50_close_high_days ? ' A gap day that closes under the 50 EMA still counts when it gapped ' + (X['EP-GAPUP-BREAKOUT'].under_ema50_gap_pct || X['EP-GAPUP-BREAKOUT'].gap_pct) + '%+ and closes over its highest close of the previous ' + X['EP-GAPUP-BREAKOUT'].under_ema50_close_high_days + ' sessions (1 month).' : '') + ' Section = the gap day (a new gap moves it to the newer section).',
+      '1-EP/GAP': ['a gap up of more than ' + X['EP-GAPUP-BREAKOUT'].gap_pct + '% at the open with relative volume ' + X['EP-GAPUP-BREAKOUT'].rel_vol + '× or more' + (X['EP-GAPUP-BREAKOUT'].close_chg_pct ? ', and the day closes up ' + X['EP-GAPUP-BREAKOUT'].close_chg_pct + '% or more (a gap that fades goes on 1-UPDAY if it still closes up ' + X['HOTTEST STOCKS'].chg_pct + '%+)' : '') + '. No 200 SMA rule.' + (X['EP-GAPUP-BREAKOUT'].under_ema50_close_high_days ? ' A gap day that closes under the 50 EMA still counts when it gapped ' + (X['EP-GAPUP-BREAKOUT'].under_ema50_gap_pct || X['EP-GAPUP-BREAKOUT'].gap_pct) + '%+ and closes over its highest close of the previous ' + X['EP-GAPUP-BREAKOUT'].under_ema50_close_high_days + ' sessions (1 month).' : '') + ' Section = the gap day (a new gap moves it to the newer section). Or your Add (the box above): the EP day you pick is its gap day, with no test to get on; the evening scan puts it on only if no rule below has taken it off since that day, else says why not.',
         (X['EP-GAPUP-BREAKOUT'].under_ema50_close_high_days ? 'For one that came on under the 50 EMA, no 50 EMA rule until its first close over it. Otherwise ' : '') + nb + ' closes in a row below the 50 EMA' + (Ls.delete_below_gap_low ? ', a close below the gap day\'s low' : '') + (Ls.delete_below_pre_gap_close ? ', or a close below the close of the day before the gap (the whole gap given back; a dip under the gap day\'s low that holds inside the gap stays)' : '') + '. No time limit otherwise.'],
       '1-UPDAY': ['up ' + X['HOTTEST STOCKS'].chg_pct + '% or more on the day with relative volume ' + X['HOTTEST STOCKS'].rel_vol + '× or more. No 200 SMA rule. Section = the up day.',
         nb + ' closes in a row below the 50 EMA' + (Ls.delete_below_upday_low ? ', a close below the low of the day it came on the list (a later up day moves it to that day\'s section and ' + (nd ? 'restarts the ' + nd + ' days, but ' : '') + 'doesn\'t raise that low)' : '') + (nd ? ', or ' + nd + ' trading days without reaching 3-SETUPS.' : '. No time limit otherwise. A stock that is also on 1-EP/GAP shows there only (back here if it leaves 1-EP/GAP and still holds its line).')],
@@ -4247,6 +4291,7 @@ defCalc('industry_perf', {
     const LT = WLD && WLD < todayNY() ? liveTrigs() : new Map();
     all.forEach((r) => { const ts = LT.get(r.symbol); r.lt = ts || null; if (S.wl === '3-SETUPS' && ts && ts.some((t) => !t.lost)) r.section = 'Triggered today'; });
     document.querySelectorAll('.tgr-seg[data-k="wl"] button').forEach((b) => { const n = b.dataset.v === 'DIP' ? (DIP && S.wl === 'DIP' ? (S.dipShown || []).length : null) : b.dataset.v === 'EP PULLBACKS' ? (EPPD && S.wl === 'EP PULLBACKS' ? (S.eppShown || []).length : null) : b.dataset.v === 'PARABOLIC' ? (PARAD ? Object.keys(PARAD.rows || {}).length : null) : b.dataset.v === 'HVE' ? (HVED ? hveAll().length : null) : b.dataset.v === 'START DAYS' ? sdCount() : b.dataset.v === 'TREND' ? (doc ? (S.wl === 'TREND' ? all.length : trendSrc(doc).length) : null) : doc && doc.counts ? doc.counts[b.dataset.v] : null; b.textContent = b.dataset.v + (n === null || n === undefined ? '' : ' (' + n + ')'); });
+    drawWlAdd(doc);
     $('#wl-time').textContent = doc ? 'Scan of the ' + fDate(doc.date) + ' close' : st('setups').status === 'error' ? 'Could not load the lists' : '—';
     const rules = wlRules(S.wl, doc && doc.settings), rbox = $('#wl-rules');
     $('#wl-rules-sum').textContent = 'The rules of ' + S.wl;
@@ -4382,6 +4427,18 @@ defCalc('industry_perf', {
     if (day && day > todayNY()) { toast('Pick today or an earlier day.'); return; }
     followPick(sym, true, btn, { added: day ? day + 'T16:30:00' : undefined, from: 'Launches tab (by hand)' })
       .then(() => { btn.disabled = false; btn.textContent = 'Follow'; $('#ln-add').value = ''; });
+  });
+  $('#wl-add-go').addEventListener('click', () => {
+    const btn = $('#wl-add-go'), sym = $('#wl-add').value.trim().toUpperCase().replace(/\s+/g, ''), day = $('#wl-add-date').value;
+    if (!/^[A-Z][A-Z0-9.\-]{0,11}$/.test(sym)) { toast('Type a ticker first, like CBRS.'); return; }
+    if (!day) { toast('Pick the EP day (the gap day) too.'); return; }
+    if (day > todayNY()) { toast('Pick today or an earlier day.'); return; }
+    const known = BASE && BASE.stocks.some((r) => r.symbol === sym);
+    if (BASE && !known) { toast(sym + ' isn\'t in the scanner\'s stock list (US stocks over $700M market cap), so it can\'t be added.'); return; }
+    const doc = st('setups').status === 'ok' ? st('setups').data : null;
+    const row = doc && (doc.lists['1-EP/GAP'] || []).find((r) => r.symbol === sym);
+    if (row && !(wlGone('1-EP/GAP')[sym] !== undefined && (row.added || '') <= wlGone('1-EP/GAP')[sym])) { toast(sym + ' is already on 1-EP/GAP (added ' + fDate(row.added) + ').'); return; }
+    addListed(sym, day, btn);
   });
   /* the RS dropdown and the Trend tick boxes, built into each .tgr-flt box */
   document.querySelectorAll('.tgr-flt').forEach((box) => {
