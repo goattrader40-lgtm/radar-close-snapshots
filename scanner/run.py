@@ -167,7 +167,14 @@ def step(state, d, stocks, cfg, cal, log):
                 continue
             i = st.pos[d]
             e = lists[name][sym]
-            if st.below50(i, nb):
+            if name == "1-EP/GAP" and e.get("under50"):
+                # an EP that came on under its 50 EMA (EP-UNDER-50, Dec 2 2026): the 50 EMA rule is off until its first
+                # close over the 50 EMA; the pre-gap close (the whole gap given back) still takes it off
+                if st.c[i] > st.ema50[i]:
+                    e["under50"] = False
+                if L.get("delete_below_pre_gap_close") and e.get("pre_close") and st.c[i] < e["pre_close"]:
+                    remove(name, sym, f"closed below the pre-gap close {e['pre_close']} (the gap is given back)")
+            elif st.below50(i, nb):
                 remove(name, sym, f"{nb} closes in a row below the 50 EMA")
             elif name == "1-EP/GAP" and L.get("delete_below_pre_gap_close") and e.get("pre_close") and st.c[i] < e["pre_close"]:
                 remove(name, sym, f"closed below the pre-gap close {e['pre_close']} (the gap is given back)")
@@ -200,12 +207,14 @@ def step(state, d, stocks, cfg, cal, log):
     # 2) step 1 and 2 additions
     for sym, h in hits.items():
         st = today[sym]; i = st.pos[d]
-        if "EP-GAPUP-BREAKOUT" in h:
+        if "EP-GAPUP-BREAKOUT" in h or "EP-UNDER-50" in h:
             gap = round(100 * (st.o[i] / st.c[i - 1] - 1), 1)
+            u50 = "EP-UNDER-50" in h
             # pre_close: the close before the gap, the line an EP has to hold (the first gap's while it is on the list)
-            add("1-EP/GAP", sym, dict(section=d, low=round(float(st.l[i]), 4), why=f"gap +{gap}%, rel vol {st.relvol[i]:.1f}",
+            add("1-EP/GAP", sym, dict(section=d, low=round(float(st.l[i]), 4),
+                                      why=f"gap +{gap}%, rel vol {st.relvol[i]:.1f}" + (", under the 50 EMA, closed over its 1-month closing high" if u50 else ""),
                                       **({} if lists["1-EP/GAP"].get(sym, {}).get("pre_close") else dict(pre_close=round(float(st.c[i - 1]), 4)))))
-            lists["1-EP/GAP"][sym].update(added=d, promoted=False)   # a repeat gap moves it to today's section
+            lists["1-EP/GAP"][sym].update(added=d, promoted=False, under50=u50)   # a repeat gap moves it to today's section
         elif "HOTTEST STOCKS" in h:
             chg = round(100 * (st.c[i] / st.c[i - 1] - 1), 1)
             # the line it must hold = the low of the FIRST day it came on the list: a later up day moves it to today's

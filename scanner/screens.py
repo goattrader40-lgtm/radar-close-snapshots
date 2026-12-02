@@ -61,11 +61,11 @@ class Stock:
     def perf(self, i, bars):
         return 100 * (self.c[i] / self.c[i - bars] - 1) if i - bars >= 0 else np.nan
 
-    def standard(self, i, S):
+    def standard(self, i, S, ema50_test=True):
         c = self.c[i]
         return bool(c >= S["min_price"] and S["min_mcap"] <= self.mcap <= S["max_mcap"]
                     and self.avgv20[i] >= S["min_avg_vol_20d"] and self.dv20[i] >= S["min_dollar_vol_20d_millions"]
-                    and self.adr[i] >= S["min_adr"] and (not S["above_ema50"] or self.ema50[i] < c)
+                    and self.adr[i] >= S["min_adr"] and (not (ema50_test and S["above_ema50"]) or self.ema50[i] < c)
                     and c >= self.low52[i] * (1 + S["min_pct_above_52w_low"] / 100))
 
     def tight_day(self, k, t):
@@ -96,6 +96,15 @@ class Stock:
         if std and gap > X["EP-GAPUP-BREAKOUT"]["gap_pct"] and self.relvol[i] >= X["EP-GAPUP-BREAKOUT"]["rel_vol"] \
                 and chg >= X["EP-GAPUP-BREAKOUT"].get("close_chg_pct", 0):
             hits.append("EP-GAPUP-BREAKOUT")
+        # an EP under its 50 EMA that closes over its 1-month closing high (the user, Dec 2 2026, CBRS Dec 1: gap +16%,
+        # 2.6x, closed 116.77 = its highest close in 21 sessions, 7% under its 50 EMA 124.5): a hit of its own name, so
+        # 1-EP/GAP takes it and the EP PULLBACKS (launch.py, which reads EP-GAPUP-BREAKOUT) stay as they were
+        E = X["EP-GAPUP-BREAKOUT"]
+        nd = E.get("under_ema50_close_high_days") or 0
+        if not std and nd and i - nd >= 0 and not np.isnan(self.ema50[i]) and c <= self.ema50[i] and self.standard(i, S, ema50_test=False) \
+                and gap > E["gap_pct"] and self.relvol[i] >= E["rel_vol"] and chg >= E.get("close_chg_pct", 0) \
+                and c > self.c[i - nd:i].max():
+            hits.append("EP-UNDER-50")
         if std and chg >= X["HOTTEST STOCKS"]["chg_pct"] and self.relvol[i] >= X["HOTTEST STOCKS"]["rel_vol"]:
             hits.append("HOTTEST STOCKS")
         nb = X["50 EMA FIRST CLOSE"]["closes_below_before"]
