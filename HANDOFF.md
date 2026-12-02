@@ -222,9 +222,20 @@ alone.
   Tested: the Dec 1 replay (card data, alert text 1,733 bytes) and the merged page in Chromium, desktop and phone, 0 page
   errors. Not tested: the phone push, the voice, the day job on GitHub. No `--regress`, no 2-year check, no Launches rebuild.
   Rules workbook: the row "News read-through: earnings of a heavyweight, and the stars = the theme's leaders".
-- **Answered, no change**: "6#why it didnt show mrvl reported yesterdya improtant one?": the Event card opens for a theme's two
-  largest stocks only (AI Networking: AVGO, CSCO; MRVL is 4th, $135B, reported Dec 1 after the close, -6.5% pre-market).
-  Offered: the 4 largest of a theme, or any $50B+ company. The user: "6#ok": taken as understood, NOT built; ask.
+- **LIVE (the user's "test it then go live", Wed Dec 2 2026 ~1 PM ET; branch test/event-wider, fast-forward onto main): the
+  Event card for a theme's 4 largest core stocks and any core stock of $50B+** (radar/event.py all_bellwethers: BW_TOP 4,
+  BW_CAP 50; was the 2 largest, Nov 18). The user: "6#why it didnt show mrvl reported yesterdya improtant one?" (MRVL, $135B,
+  reported Dec 1 after the close, -6.5% pre-market; the 4th of AI Networking after AVGO, CSCO, ANET). 150 -> 306 bellwethers
+  (156 new: AMD, ANET, MRVL, INTC, ARM, ADBE, NOW, INTU, VRT, ETN, LRCX, KLAC, COHR, CIEN, WDC, SNDK ...; none lost). The card's
+  line says "the fourth-largest stock of your AI Networking theme. Its report is a reading of that business ..." ("the first
+  reading" stays for the 2 largest). Tested: the list before / after; build() on Dec 2's earnings.json from the container
+  (events NTAP and MRVL "out", CRM, SNOW, AEO "due"; MRVL's line "revenue $3.2B vs $3.2B est (+0.1%), +52% y/y ... guide
+  $3.9B (+3.4% vs the street)", 10 AI Networking stocks linked; Yahoo and the SEC are blocked from a session, so no moves
+  and no quoted sentences there); the page loads, desktop and phone, 0 errors. Then earnings.yml run by hand on main: see
+  the next bullet. No `--regress`, no 2-year check, no Launches rebuild. Rules workbook: the two Event links rows; the card's
+  legend. **To watch**: twice as many bellwethers = more buttons on a busy earnings day and a longer Earnings job (each one
+  in its window reads its filing and quotes its linked stocks; the job's limit is 20 minutes): check the job's run time in
+  the next earnings season; the alert "why" (alert_reasons) is still OFF.
 - **The studies behind it (test only, branch test/news-chains; tools/newschains/results_2026-12-02.txt has every number; none
   of it is on main):**
   - 3 years of daily bars (radar-data dip_bars.json.gz, 2,175 stocks): the day a stock gaps 5%+ on 1.5x volume, which themes
