@@ -14,6 +14,11 @@
            TTAN Oct 29 2026, ARM May 18) and the undercut & reclaim after 2 closes under it (strong: SMCI Jun 27 2023)
   3rd try  an ascending triangle: 2 tries of the top, the last pullback shallower, now close to the top again: the 3rd try
            usually breaks out (ARM Apr 24 / May 6 2026, out May 20)
+  COIL     every stock whose coil is set at today's close (a mother day, then 2+ tight inside days: the 3 candles), as one
+           text file, ready for tomorrow: the buy over the last inside day's high, the stop under the mother day's low (the
+           user, Dec 2 2026: "do end of day when three candle formed, just end of day report shows it as ready for tomorrow
+           play"; no read out loud). SIBN at the Nov 30 2026 close: buy 25.08, stop 23.87, broken Dec 1. Text only, no alert
+           during the day
 Only for a scan of today's close; each stock once.
 """
 import datetime, json, os, sys
@@ -83,6 +88,43 @@ def main():
                           " ".join(r["symbol"] for r in ready)[:300], name, text)
             except Exception as e:
                 print("Ready list not sent:", e, file=sys.stderr)
+    # COIL ready for tomorrow (the user, Dec 2 2026): the Watchlist file of the same close, next to launch.json
+    wp = os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "latest.json")
+    watch = json.load(open(wp)) if os.path.exists(wp) else {}
+    coils = coil_rows(watch) if watch.get("date") == doc.get("date") else []
+    if coils:
+        name, text = f"COIL-{doc['date']}.txt", coil_file(doc["date"], coils)
+        print(text)
+        if topic:
+            try:
+                send_file(topic, f"COIL ready for tomorrow: {len(coils)} stocks", " ".join(r[0] for r in coils)[:300], name, text)
+            except Exception as e:
+                print("Coil list not sent:", e, file=sys.stderr)
+
+
+def coil_rows(watch):
+    """the coils set at the close, one row a stock, from the Watchlist (setups/latest.json; Launches rows carry the same
+    coil): [(symbol, buy, stop, close, adr %, lists)]"""
+    rows = {}
+    for lst, items in (watch.get("lists") or {}).items():
+        for r in items:
+            e = r.get("entries") or {}
+            if e.get("coil") and e.get("coil_stop"):
+                x = rows.setdefault(r["symbol"], [r["symbol"], e["coil"], e["coil_stop"], r.get("close"), r.get("adr_pct"), []])
+                x[5].append(lst)
+    return list(rows.values())
+
+
+def coil_file(day, rows):
+    """the coil list as text, the closest to its buy first"""
+    def away(r):
+        return (r[1] / r[3] - 1) * 100 / r[4] if r[3] and r[4] else 9
+    lines = [f"COIL ready for tomorrow, after the {day} close: a mother day, then 2+ tight inside days (buy over the last inside "
+             f"day's high; stop under the mother day's low; your entry: the 5-minute opening range high)", ""]
+    for r in sorted(rows, key=away):
+        risk = f"{(r[1] / r[2] - 1) * 100:.1f}%" if r[2] else "-"
+        lines.append(f"{r[0]:6} buy {r[1]:>9.2f}  stop {r[2]:>9.2f}  risk {risk:>6}  close {r[3] or 0:.2f}  {away(r):.1f} ADR away  ({', '.join(r[5])})")
+    return "\n".join(lines) + "\n"
 
 
 def ready_file(day, rows):
