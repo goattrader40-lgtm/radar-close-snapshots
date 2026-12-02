@@ -544,8 +544,8 @@ GR_SAME = 0.75      # a theme and an industry group sharing three-quarters+ of t
                     # Miners share less: both kept)
 GR_WIDE = ("Aerospace & Defense",)   # broad industries also shown whole, as one loose list "<industry> (all)" (see group_rank)
 GR_WIDE_TAG = " (all)"
-GR_NEAR = 1 / 3     # the levels inside a group (the user, Dec 2 2026; see group_rank): a leader is at least a third of the way from
-                    # the group's middle stock up to its top leader, a laggard a third of the way down to its worst stock
+GR_NEAR = 0.25      # the levels inside a group (the user, Dec 2 2026; see group_rank): a leader is at least a quarter of the way
+                    # from the group's middle stock up to its top leader, a laggard a quarter of the way down to its worst stock
 GR_SMALL_B = 2.0    # a "small dog" (the user, Dec 1 2026: BW $0.7B next to POWL $6.7B): a market cap under $2B with a leader's
                     # advance is a follower (high beta), never a leader
 GR_HOT, GR_HOT_BREADTH = 90, 60   # "Heating up": heat 90+ (the top 10% of its kind on the last week) with 60%+ of its stocks up
@@ -678,15 +678,19 @@ def group_rank(A, cal, stocks_rows, back=5):
     #                 (the month is the biggest number, then the week, the two EMAs the gauge);
     #   Top leader  = the best score among the stocks the group is ranked on with a market cap of $2B+ (GR_SMALL_B: "tiny
     #                 company cant be leader", POWL $6.7B not BW $0.7B); every group has one, also when all its stocks are down;
-    #   Leader      = closely following it: a score at least a third (GR_NEAR) of the way from the group's middle stock
+    #   Leader      = closely following it: a score at least a quarter (GR_NEAR) of the way from the group's middle stock
     #                 (the median score) up to the top leader's;
     #   Follower    = the same with a market cap under $2B: the small, high-beta name (SHAZ $1.0B);
-    #   Laggard     = a score at least a third of the way from the middle stock down to the group's worst;
+    #   Laggard     = a score at least a quarter of the way from the middle stock down to the group's worst ("if ETN, GEV
+    #                 and CMI ... are the weakest of their line, then they are the weakest in the group.. if you put something
+    #                 as a mid-level, but at the same time you say it is the weakest in the group, doesn't make sense"; "even
+    #                 the whole group is bad.. if COHR is still the least bad, it's still the leader of the group");
     #   Mid level   = the rest, around the middle.
     # The order: the leaders, the followers, the mid level, the laggards, each by score
     # (was the 1-, 3- and 6-month return, the 2-year leader test of Nov 2 2026: the 6 months kept an old leader on top, LITE
     # -31% on the month). Earlier builds of Dec 1 asked a leader to be up on the month and the week and over its 21 EMA, the
-    # top leader to be over its 10, 21 and 50 EMA, and called every stock under its 21 EMA a laggard: dropped.
+    # top leader to be over its 10, 21 and 50 EMA, and called every stock under its 21 EMA a laggard (live Dec 2 for a few
+    # hours): dropped, a group with nothing up on the month had no leader (29 of 100 themes).
     order, lead, leaders, followers, lag, order_all = {}, {}, {}, {}, {}, {}
     capb = {r["symbol"]: r.get("mcap_b") for r in stocks_rows}
     small = lambda s: capb.get(s) is not None and capb[s] < GR_SMALL_B
