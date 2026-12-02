@@ -124,7 +124,7 @@ alone.
   ("you there?"). What worked: the user's own tickers checked on the numbers (the 21 EMA the day before, the month + week
   advance) before building; one table of their names with the new tags.
 
-## Status of the session "Radar: news mapping for sympathy plays (Dec 1)", its second day: the news map for other news (Wed Dec 2 2026; session_01PkbDakrRajyaVwo1CnKpbo; in progress)
+## Status at the end of the session "Radar: news mapping for sympathy plays (Dec 1)", its second day: the news map for other news (Wed Dec 2 2026 ~7:30 AM - ~noon ET; session_01PkbDakrRajyaVwo1CnKpbo)
 
 - **LIVE (the user's "Go live", Wed Dec 2 2026 morning; branch test/news-golive = main + this change; test/news-read is the
   same build on an older main: don't merge that one, see "How it went"). NOT SEEN ON A LIVE SESSION: first run with the next
@@ -189,6 +189,12 @@ alone.
   second step", not asked again); more chains (defense / space, oil services ...) on the user's word; ★ from the real leaders;
   a "previous session" view (yesterday's card and News lines are overwritten each morning: the user noticed); the article
   summary into the reader (codegrade.py not touched: promised).
+- **Answered at the wrap-up**: "how it would be shown now in premarket tab?": a picture of the live page's card with Dec 1's
+  9:25 scan (BE with its "What the news is" line and the three power groups, INFQ, AEHR "not a big deal", HUT "$7.2B ... an AI
+  lab" with its 12 peers). On a day without such news the card stays hidden (Dec 2: hidden).
+- **Test only: nothing waiting for a go.** Branches: test/news-golive = main; test/news-read = the same build on an older main
+  (stale: don't merge); test/news-chains = the studies and the `newstext` tool, never for main (its radar-tools line replaces
+  `newsgrade`); test/news-readthrough = the Dec 1 build, merged.
 - **First checks (Thu Dec 3)**: premarket_live.json `readthrough` cards carry `what` / `big`; a NEWS GAP item with "news read:";
   the day job's "pre-market:" line still every 5 minutes.
 
