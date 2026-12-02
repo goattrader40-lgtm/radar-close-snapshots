@@ -7,7 +7,8 @@
 The user, Nov 17 2026 (NVDA's report): "it has major implications for all companies depend on nvda ... our code should be
 able to connect dots"; "logic and rationale should be accurate linking"; "reason of alert has to be clear explanation ...
 price and volume makes me decide, new direct link, fundamental news helps conviction". By code, no Claude:
-  the links   radar/bellwethers.json: every linked stock written out with its tier (direct tie / one step away / rival / same
+  the links   radar/bellwethers.json (and, by rule, each named theme's 4 largest core stocks and any of $50B+: all_bellwethers):
+              every linked stock written out with its tier (direct tie / one step away / rival / same
               spending) and the reason. A stock without an entry has no link and gets no reason.
   the event   the bellwether is on the Earnings tab (earnings.json): the event runs from the morning of its report to 8 PM ET
               of the reaction session (a report after the close: the next session).
@@ -301,10 +302,16 @@ def members(S, T, any_adr=False):
     return sorted((k for k, s in S.items() if T in TE.themes_of(s) and ok(s)), key=lambda k: -(S[k].get("mcap_b") or 0))
 
 
+BW_TOP = 4            # a theme's bellwethers: its BW_TOP largest tradable core stocks ...
+BW_CAP = 50.0         # ... and any core stock of $BW_CAP B+ (the user, Dec 2 2026, Marvell's report of Dec 1: "why it didnt show
+                      # mrvl reported yesterdya improtant one?": MRVL, $135B, is the 4th of AI Networking; the rule was the 2 largest)
+RANK_WORDS = ["largest", "second-largest", "third-largest", "fourth-largest"]
+
+
 def all_bellwethers(bw, S, themes, W):
-    """the written maps plus, for every named theme, its two largest tradable core stocks (the user: 'agree'): their report is the
-    theme's first reading. Each gets 'home' (its themes); one without a written map reads the generic topics, its theme's
-    words and its theme's niches"""
+    """the written maps plus, for every named theme, its BW_TOP largest tradable core stocks and any core stock of $BW_CAP B+
+    (Nov 18 2026: the two largest, the user: 'agree'; widened Dec 2 2026): their report is a reading of the theme. Each gets
+    'home' (its themes); one without a written map reads the generic topics, its theme's words and its theme's niches"""
     B = {k: dict(v) for k, v in bw["bellwethers"].items()}
     home, home_rank = {}, {}
     for t in themes or []:
@@ -314,9 +321,12 @@ def all_bellwethers(bw, S, themes, W):
         # with it, was read as that theme's first reading; it is electronic test and measurement). A themes file without
         # the core list (an old one) keeps every member
         core_ = set(str(t.get("members") or "").split())
-        for sym in [x for x in members(S, t["theme"], True) if not core_ or x in core_][:2]:
+        ms = [x for x in members(S, t["theme"], True) if not core_ or x in core_]
+        for i, sym in enumerate(ms):
+            if i >= BW_TOP and (S[sym].get("mcap_b") or 0) < BW_CAP:
+                continue
             home.setdefault(sym, []).append(t["theme"])
-            home_rank[(sym, t["theme"])] = len([1 for k_ in home_rank if k_[1] == t["theme"]])
+            home_rank[(sym, t["theme"])] = i
     for sym, Ts in home.items():
         if sym in B:
             B[sym]["home"] = Ts
@@ -328,9 +338,10 @@ def all_bellwethers(bw, S, themes, W):
                 topics["theme:" + T] = {"label": T, "find": W["themes"][T], "also": [], "min": X_MIN}
             for n, spec in ((W.get("niches") or {}).get(T) or {}).items():
                 topics[f"niche:{T}:{n}"] = {"label": n, "find": spec["find"], "also": [], "min": X_MIN}
-        rank = ["largest", "second-largest"]
-        what = " ".join(f"{nm} is the {rank[min(home_rank.get((sym, T), 0), 1)]} stock of your {T} theme." for T in Ts) + \
-            " Its report is the first reading of that business for the whole group: no map is written for it, the links are its theme."
+        rk = lambda T: RANK_WORDS[home_rank[(sym, T)]] if home_rank.get((sym, T), 0) < len(RANK_WORDS) else "one of the largest"
+        what = " ".join(f"{nm} is {'' if rk(T).startswith('one') else 'the '}{rk(T)} stock{'s' if rk(T).startswith('one') else ''} of your {T} theme." for T in Ts) + \
+            (" Its report is the first reading of that business for the whole group" if all(home_rank.get((sym, T), 0) < 2 for T in Ts)
+             else " Its report is a reading of that business for the whole group") + ": no map is written for it, the links are its theme."
         B[sym] = {"name": nm, "auto": True, "home": Ts, "what": what, "topics": topics, "lead": ["recurring", "revenue", "outlook"],
                   "names": {}, "links": []}
     return B
