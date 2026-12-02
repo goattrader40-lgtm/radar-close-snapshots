@@ -11,5 +11,39 @@
     "Spacecraft & lunar": "MDA LUNR RDW VOYG",
     "Satellite communications": "VSAT IRDM ASTS ECHO",
     "Earth imaging": "PL BKSY"
+  },
+  "Aerospace & Defense": {
+    "Defense primes": "LMT NOC GD HII",
+    "Defense electronics": "LHX DRS",
+    "Commercial aerospace": "RTX TDG"
+  },
+  "Pipelines & Midstream": {
+    "Gas pipelines": "WMB KMI DTM",
+    "Canadian pipelines": "ENB TRP PBA",
+    "NGL, gathering & processing": "EPD TRGP OKE KNTK AM HESM",
+    "LNG export": "LNG VG NEXT"
+  },
+  "Small & Mid-cap Biotech": {
+    "Oncology": "COGT RLAY RCUS KURA CGEM CRVS",
+    "Immunology & infectious": "IMVT DNTH CLDX JBIO VIR",
+    "Neuro & neuromuscular": "PRAX STOK TRVI DYN EWTX"
+  },
+  "Restaurants": {
+    "Fast food": "MCD YUM QSR DPZ",
+    "Coffee & fast casual": "SBUX CMG"
+  },
+  "Life Science Tools & CROs": {
+    "Tools & instruments": "TMO DHR A WAT RVTY RGEN BIO",
+    "CROs": "IQV CRL ICLR FTRE"
+  },
+  "Internet Platforms": {
+    "Online travel": "BKNG ABNB EXPE",
+    "Ride-hailing & delivery": "UBER DASH LYFT"
+  },
+  "IT Services & Consulting": {
+    "IT consulting": "ACN INFY CTSH",
+    "Digital engineering": "EPAM GLOB",
+    "Business process & CX": "G EXLS CNXC",
+    "IT infrastructure": "KD DXC"
   }
 }
