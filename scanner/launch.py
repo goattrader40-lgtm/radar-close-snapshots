@@ -540,8 +540,8 @@ GR_SAME = 0.75      # a theme and an industry group sharing three-quarters+ of t
                     # Miners share less: both kept)
 GR_WIDE = ("Aerospace & Defense",)   # broad industries also shown whole, as one loose list "<industry> (all)" (see group_rank)
 GR_WIDE_TAG = " (all)"
-GR_LAG = 10.0       # a laggard inside its group (the user, Dec 1 2026; see group_rank): under its 21 EMA, or 10%+ under its
-                    # 50 EMA unless its 1-month and 1-week advance make it a leader or a follower
+GR_NEAR = 1 / 3     # the levels inside a group (the user, Dec 2 2026; see group_rank): a leader is at least a third of the way from
+                    # the group's middle stock up to its top leader, a laggard a third of the way down to its worst stock
 GR_SMALL_B = 2.0    # a "small dog" (the user, Dec 1 2026: BW $0.7B next to POWL $6.7B): a market cap under $2B with a leader's
                     # advance is a follower (high beta), never a leader
 GR_HOT, GR_HOT_BREADTH = 90, 60   # "Heating up": heat 90+ (the top 10% of its kind on the last week) with 60%+ of its stocks up
@@ -665,53 +665,58 @@ def group_rank(A, cal, stocks_rows, back=5):
     # Then: "1 month advance, then 7 day advance, then their market cap to decide leaders then followers and mid level and
     # laggards"; "when you compare bw and powl, obviously powl needs to be leaders, bcs bw is very small dog.. 10 times bigger
     # market cap.. bw would be high beta kind of name and leader followers" (BW $0.7B, +18% / +22%; POWL $6.7B, +17% / +13%).
-    # Five tags:
-    #   (a stock's advance = its 1-month return + its 1-week return: the month weighs most, it is the bigger number)
-    #   Leader      = up on the month and on the week, over its 21 EMA, its advance in the top half of the group, a market
-    #                 cap of $2B+ (GR_SMALL_B); the 50 EMA is not asked;
-    #   Top leader  = the first leader (by its advance) among the stocks the group is ranked on; a group without a leader
-    #                 has none. (A first build also asked it to be over its 10, 21 and 50 EMA, from "obviously stock above
-    #                 all is the one leading"; the user, Dec 2 2026: "i never said leader has to be above all... we
-    #                 determined leader by 1month then 1 week weight, then adding 50 ema and 21 ema as a gauge": dropped;
-    #                 HUT, 2% under its 50 EMA, is the top leader of its line);
-    #   Follower    = a leader's advance with a market cap under $2B: the small, high-beta name (SHAZ $1.0B, +15% / +34%);
-    #   Laggard     = closed under its 21 EMA, or 10%+ under its 50 EMA (GR_LAG), without a leader's advance;
-    #   Mid level   = the rest: over its 21 EMA, no leader's advance.
-    # The order: the leaders, the followers, the mid level, the laggards, each by advance
+    # Five tags. The levels are the group's own (the user, Dec 2 2026: "groups its own levels determines, in group we have to have
+    # leader, and then the ones closely following ... even they are down.. whole point is leader in the group then stocks
+    # that closely does better and so on (we already have rs, ranking etc to decide if theme itself worth to trade)"; "we
+    # determined leader by 1month then 1 week weight, then adding 50 ema and 21 ema as a gauge"; "i never said leader has
+    # to be above all"). So no test of its own on a stock (up on the month, over its 21 EMA ...): only its place in its group.
+    #   Score       = its 1-month return + its 1-week return + the average of its % over / under its 21 EMA and its 50 EMA
+    #                 (the month is the biggest number, then the week, the two EMAs the gauge);
+    #   Top leader  = the best score among the stocks the group is ranked on with a market cap of $2B+ (GR_SMALL_B: "tiny
+    #                 company cant be leader", POWL $6.7B not BW $0.7B); every group has one, also when all its stocks are down;
+    #   Leader      = closely following it: a score at least a third (GR_NEAR) of the way from the group's middle stock
+    #                 (the median score) up to the top leader's;
+    #   Follower    = the same with a market cap under $2B: the small, high-beta name (SHAZ $1.0B);
+    #   Laggard     = a score at least a third of the way from the middle stock down to the group's worst;
+    #   Mid level   = the rest, around the middle.
+    # The order: the leaders, the followers, the mid level, the laggards, each by score
     # (was the 1-, 3- and 6-month return, the 2-year leader test of Nov 2 2026: the 6 months kept an old leader on top, LITE
-    # -31% on the month).
-    # Dec 1 2026. Optics & CPO: COHR top leader; FN, VIAV, MTSI leaders; GLW, CIEN mid level; POET, TSEM, TTMI, SMTC, AXTI,
-    # AAOI, LITE, MXL laggards. Neoclouds & AI Hosting: RIOT top leader; HUT, WULF leaders; SHAZ follower; CIFR, MARA, CRWV,
-    # CORZ, APLD, KEEL, GLXY, BTDR, IREN, NBIS, CLSK laggards.
+    # -31% on the month). Earlier builds of Dec 1 asked a leader to be up on the month and the week and over its 21 EMA, the
+    # top leader to be over its 10, 21 and 50 EMA, and called every stock under its 21 EMA a laggard: dropped.
     order, lead, leaders, followers, lag, order_all = {}, {}, {}, {}, {}, {}
     capb = {r["symbol"]: r.get("mcap_b") for r in stocks_rows}
-    def tiers(ms, R):                 # the stocks best first, and {stock: 0 leader, 1 follower, 2 mid level, 3 laggard}
-        v = {s: R[s][cols[0]] for s in ms}        # (1M, 3M, 6M, 1W, vs the 50 EMA, vs the 21 EMA, vs the 10 EMA)
-        adv = {s: v[s][0] + v[s][3] for s in ms}  # the advance: the 1-month return + the 1-week return
-        key = lambda s: (-(adv[s] if not np.isnan(adv[s]) else -1e9),)
-        have = sorted((s for s in ms if not np.isnan(adv[s])), key=key)
-        half = set(have[:(len(have) + 1) // 2])
-        tier = {}
-        for s in ms:
-            if s in half and v[s][0] > 0 and v[s][3] > 0 and v[s][5] >= 0:
-                tier[s] = 1 if (capb.get(s) is not None and capb[s] < GR_SMALL_B) else 0
-            elif not (v[s][5] >= 0) or v[s][4] <= -GR_LAG:
-                tier[s] = 3
-            else:
-                tier[s] = 2
-        return sorted(ms, key=lambda s: (tier[s],) + key(s)), tier
+    small = lambda s: capb.get(s) is not None and capb[s] < GR_SMALL_B
+    def tiers(allm, ms):              # the stocks best first, and {stock: 0 leader, 1 follower, 2 mid level, 3 laggard}
+        v = {s: ret_all[s][cols[0]] for s in allm}    # (1M, 3M, 6M, 1W, vs the 50 EMA, vs the 21 EMA, vs the 10 EMA)
+        sc = {}
+        for s in allm:
+            g_ = np.nanmean([v[s][5], v[s][4]]) if not (np.isnan(v[s][5]) and np.isnan(v[s][4])) else 0.0
+            sc[s] = v[s][0] + v[s][3] + g_
+        have = sorted((s for s in allm if not np.isnan(sc[s])), key=lambda s: -sc[s])
+        tier = {s: 2 for s in allm}
+        if len(have) >= 3:
+            top = next((s for s in have if s in ms and not small(s)), None) or next((s for s in have if s in ms), have[0])
+            mid, low = float(np.median([sc[s] for s in have])), sc[have[-1]]
+            up, dn = sc[top] - mid, mid - low
+            for s in have:
+                if s == top or (up > 0 and sc[s] >= mid + GR_NEAR * up):
+                    tier[s] = 1 if small(s) and s != top else 0
+                elif dn > 0 and sc[s] <= mid - GR_NEAR * dn:
+                    tier[s] = 3
+        else:
+            top = ""
+        k_ = lambda s: (0 if s == top else 1, tier[s], -(sc[s] if not np.isnan(sc[s]) else -1e9))
+        return sorted(allm, key=k_), tier, top
     def tagged(allm, ms):                         # one group, or one business line of a theme: its order and its tags
-        al, tier = tiers(allm, ret_all)
-        od = [s for s in al if s in ms]           # the place "#2 of 14": among the stocks the group is ranked on
-        top = od[0] if od else ""
-        return dict(order_all=al, order=od, leaders=[s for s in al if tier[s] == 0], followers=[s for s in al if tier[s] == 1],
-                    lag=[s for s in al if tier[s] == 3],
-                    lead=top if top and len(al) >= 3 and tier[top] == 0 else "")
+        al, tier, top = tiers(allm, ms)
+        return dict(order_all=al, order=[s for s in al if s in ms],   # the place "#2 of 14": among the stocks it is ranked on
+                    leaders=[s for s in al if tier[s] == 0], followers=[s for s in al if tier[s] == 1],
+                    lag=[s for s in al if tier[s] == 3], lead=top, tier=tier)
     # a theme's business lines (the user, Dec 1 2026, Data Center Power & Cooling: "those belongs to different industry sub
     # group, i think they should be grouped (in terms of leaders separate): electric equipment, industrial machinery needs to
     # be separated or sub category inside themes"): a theme with 2+ lines of 3+ stocks (a stock's line = its industry group
-    # on the portal, ind_key) is read line by line: the same tags, the top half and the top leader inside each line; the
-    # stocks of smaller lines together as "Other lines". Dec 1 2026: Specialty Industrial Machinery (GNRC, ITT, RRX ...) and
+    # on the portal, ind_key) is read line by line: the same tags, the levels and the top leader inside each line; the
+    # stocks of smaller lines together as "Other lines", with the tags they have in the whole theme and no top leader. Dec 1 2026: Specialty Industrial Machinery (GNRC, ITT, RRX ...) and
     # Electrical Equipment & Parts (POWL, AEIS, HUBB ...) apart; in Neoclouds the Bitcoin miners (RIOT) apart from AI Cloud &
     # Data-Center Hosting (HUT top leader, WULF). The theme's own order, for the place "#2 of 14", stays the whole theme's
     line_of = {r["symbol"]: ind_key(r, ug) for r in stocks_rows}
@@ -739,10 +744,16 @@ def group_rank(A, cal, stocks_rows, back=5):
             parts = [(k, by[k]) for k in big] + ([("Other lines", rest)] if rest else [])
             out_ = []
             for k, v_ in parts:
-                t2 = tagged(v_, ms)
+                if k == "Other lines":
+                    al = [s for s in t_["order_all"] if s in v_]
+                    t2 = dict(order_all=al, lead="", leaders=[s for s in al if t_["tier"][s] == 0],
+                              followers=[s for s in al if t_["tier"][s] == 1], lag=[s for s in al if t_["tier"][s] == 3])
+                else:
+                    t2 = tagged(v_, ms)
                 first = t2["order_all"][0]
-                out_.append((k == "Other lines", -(ret_all[first][cols[0]][0] + ret_all[first][cols[0]][3]) if t2["leaders"] or t2["followers"] else 1e9, -len(v_),
-                             dict(name=k, stocks=" ".join(t2["order_all"]), lead="" if k == "Other lines" else t2["lead"], leaders=" ".join(t2["leaders"]),
+                x_ = ret_all[first][cols[0]]
+                out_.append((k == "Other lines", -(x_[0] + x_[3]), -len(v_),
+                             dict(name=k, stocks=" ".join(t2["order_all"]), lead=t2["lead"], leaders=" ".join(t2["leaders"]),
                                   followers=" ".join(t2["followers"]), lag=" ".join(t2["lag"]))))
             subs[g] = [d_ for *_, d_ in sorted(out_, key=lambda x: x[:3])]
     # each stock's rank against the whole market (the user, Nov 3 2026; like IBD's RS rating): its own 1-, 3- and 6-month
@@ -782,7 +793,7 @@ def group_rank(A, cal, stocks_rows, back=5):
             pw = _pct_rank_need(np.nanmean([_pct_rank_need(X[:, h], 5) for h in range(2)], axis=0), 5)
             rsw = {s: int(min(99, max(1, math.floor(100 * pw[j])))) for j, s in enumerate(ss) if not np.isnan(pw[j])}
     out = {"asof": cal[-1], "back_sessions": back, "top_pct": round(100 * (1 - GR_TOP)), "strong_pct": round(100 * (1 - GR_STRONG)),
-           "leader_min_stocks": 5, "lag_pct": GR_LAG, "small_cap_b": GR_SMALL_B, "rows": [], "_rs": rs, "_rsw": rsw, "tier_min_tradable": GR_TIER_MIN, "same_share": GR_SAME,
+           "leader_min_stocks": 5, "near": round(GR_NEAR, 3), "small_cap_b": GR_SMALL_B, "rows": [], "_rs": rs, "_rsw": rsw, "tier_min_tradable": GR_TIER_MIN, "same_share": GR_SAME,
            "hot_heat": GR_HOT, "hot_breadth": GR_HOT_BREADTH}
     for kind, label in (("theme:", "themes"), ("ind:", "industries")):
         rows = [j for j, g in enumerate(names) if g.startswith(kind)]
