@@ -170,7 +170,7 @@ def short(a):
 
 # a few words for each kind, for the group-move lines (RPD 21 EMA + breakout level 3:46)
 KIND_WORDS = {"ebd": "earnings breakdown (short)", "ebdr": "earnings breakdown ready (short)", "ebdr2": "earnings breakdown ready (short)", "epr10": "EP pullback ready (10 EMA)", "epb10": "EP pullback buy (10 EMA)", "epr21": "EP pullback ready (21 EMA)",
-              "epb21": "EP pullback buy (21 EMA)", "retest": "retest holding", "zone": "in the retest zone", "ema21": "21 EMA retest", "ema21bl": "21 EMA + breakout level",
+              "epb21": "EP pullback buy (21 EMA)", "epl21": "EP pullback triggered after 10:30 (21 EMA, end-of-day note)", "retest": "retest holding", "zone": "in the retest zone", "ema21": "21 EMA retest", "ema21bl": "21 EMA + breakout level",
               "ema21zone": "at the 21 EMA", "breakout": "breakout", "touch": "touched the buy point", "confirm": "breakout confirmed",
               "power": "power day", "catalyst": "catalyst gap", "basebreak": "base high cleared", "launch": "launch",
               "reversal": "reversal launch", "laggard": "laggard launch", "reclaimbo": "back over its breakout level",
@@ -2192,7 +2192,8 @@ def find_epp(live, now, sent, state, bars_of=None, fast=False):
                 if b and price > b["stop"]:
                     out.append((kb, b["title"], b["msg"], "high", tvs))
                 continue
-            if memo.get(f"{sym}:off{play}") or (kr not in sent and (fast or price > p["level"] * (1 + EPP_FETCH_PCT / 100))):
+            top = max(p["level"], r.get("gt") or 0) if play == "21" else p["level"]
+            if memo.get(f"{sym}:off{play}") or (kr not in sent and (fast or price > top * (1 + EPP_FETCH_PCT / 100))):
                 continue
             if sym not in charts:
                 if fetched >= EPP_MAX_FETCH:
@@ -2201,6 +2202,9 @@ def find_epp(live, now, sent, state, bars_of=None, fast=False):
             if not charts[sym]:
                 continue
             lv, c0, l0 = p["level"], r["c0"], r["l0"]
+            if play == "21" and r.get("pc") is not None:      # the user's 21 EMA rule of Dec 2 2026 (radar/epp.py check21)
+                out += epp21_items(sym, r, p, charts[sym], nowm, price, tvs, sent, memo, first)
+                continue
             res = epp.check(charts[sym], play, lv, c0, l0, floor=p.get("floor") if play == "10" else None, now_min=nowm)
             if res["off"]:
                 memo[f"{sym}:off{play}"] = True
@@ -2225,6 +2229,53 @@ def find_epp(live, now, sent, state, bars_of=None, fast=False):
                             f"touched the {play} EMA ${lv:.2f} by {epp.hhmm(t0)} and {how} (EP {r['ep']}, {r.get('days')} sessions ago)"
                             f" · now ${price:.2f}, VWAP ${res['vwap']:.2f} · the buy: a 15-minute candle closing over ${lv:.2f} and VWAP, {need}"
                             f" · stop: today's low, now ${res['low']:.2f}", "default", tvs))
+    return out
+
+
+def epp21_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first):
+    """the 21 EMA play's READY / BUY / end-of-day trigger note (radar/epp.py check21; the user, Dec 2 2026: HAWK Nov 25 READY
+    9:40, BUY 10:00 $16.12; DLTR Dec 1 READY 2:51 PM, no buy, the play kept for Dec 2's morning)"""
+    out, kr, kb, kl = [], f"{sym}:epr21", f"{sym}:epb21", f"{sym}:epl21"
+    lv, gt, pc = p["level"], r.get("gt"), r["pc"]
+    prior = p.get("tlow") if p.get("first_touch") else None      # an earlier touch day (the evening list): its low counts for the stop
+    res = epp.check21(bars, lv, gt, pc, prior_low=prior, now_min=nowm)
+    if res["off"]:
+        memo[f"{sym}:off21"] = True
+        print(f"{sym}: EP pullback 21 EMA off (the gap filled: under ${pc:.2f})")
+        return out
+    zone = f"the gap zone ${r.get('gb', pc):.2f}-${gt:.2f}" if gt else "the gap"
+    ep = f"EP {r['ep']} (close ${r['c0']:.2f}), {r.get('days')} sessions ago; the gap line ${pc:.2f}"
+    if res["buy"]:
+        end, px, stop, vw, start, rule = res["buy"]
+        risk = 100 * (px / stop - 1)
+        adr = _ADR.get(sym) or r.get("adr")
+        title = f"{sym} EP PULLBACK BUY - 21 EMA ${px:.2f}"
+        msg = (f"the {epp.hhmm(start)}-{epp.hhmm(end)} candle: {rule} · 21 EMA ${lv:.2f}, {zone}"
+               f" · stop ${stop:.2f}, the low since the touch: risk {risk:.1f}%" + (f" = {risk / adr:.1f} ADR" if adr else "")
+               + f" · safer: the first 15-minute candle that makes a higher high"
+               + f" · first sale ${px * (1 + first / 100):.2f} (+{first:g}%), then breakeven, the rest on a daily close under the 21 EMA"
+               + f" · {ep} · ready at {epp.hhmm(res['ready'][0])}")
+        memo[kb] = {"stop": stop, "entry": px, "title": title, "msg": msg}
+        out.append((kb, title, msg, "high", tvs))
+        return out
+    if res["late"] and nowm >= 380 and kl not in sent:     # after 10:30 in the gap zone: one note near the close
+        end, px, stop, vw, start, rule = res["late"]
+        out.append((kl, f"{sym} EP PULLBACK TRIGGERED AFTER 10:30 - 21 EMA (end-of-day note)",
+                    f"the {epp.hhmm(start)}-{epp.hhmm(end)} candle: {rule} at ${px:.2f}, stop ${stop:.2f} · no live alert after 10:30"
+                    f" (your rule) · now ${price:.2f} · {ep}", "default", tvs))
+    if res["ready"] and kr not in sent:
+        t0, low0, how = res["ready"]
+        where = f"reached {zone}" if how == "gap" else f"came within 1% of the 21 EMA ${lv:.2f}"
+        if how == "gap":
+            rule = ("the buy: the next 5-minute candle closing above the touch candle's high, until 10:30" if t0 < epp.FAST_GAP else
+                    "after 10:30: no live buy, an end-of-day note if it triggers; the play stays open for tomorrow morning")
+        else:
+            rule = ("the buy: until 10:00 the next 5-minute candle closing above the touch candle's high, then a 15-minute candle "
+                    "closing over the 21 EMA and VWAP" if t0 < epp.FAST_EMA else "the buy: a 15-minute candle closing over the 21 EMA "
+                    "and VWAP; without it the play stays open for tomorrow morning")
+        out.append((kr, f"{sym} EP PULLBACK READY - 21 EMA",
+                    f"{where} by {epp.hhmm(t0)} (low ${low0:.2f}) · now ${price:.2f}, VWAP ${res['vwap']:.2f} · {rule}"
+                    f" · stop: the low since the touch, now ${min(res['low'], prior) if prior else res['low']:.2f} · {ep}", "default", tvs))
     return out
 
 
@@ -2814,7 +2865,7 @@ def main():
     low52_of(launch_p)
     s3syms = {x["symbol"] for x in s3_rows(doc)}
     found = [a for a in found if not (a[0].endswith(":s3") or a[0].split(":")[0] in s3syms) or over_sma200(a[0].split(":")[0], live)
-             or a[0].split(":")[-1][:3] in ("epr", "epb") or a[0].split(":")[-1].startswith("para") or a[0].endswith((":hve", ":hve950"))]     # an EP pullback / a parabolic short / a record-volume day keeps its own rules
+             or a[0].split(":")[-1][:3] in ("epr", "epb", "epl") or a[0].split(":")[-1].startswith("para") or a[0].endswith((":hve", ":hve950"))]     # an EP pullback / a parabolic short / a record-volume day keeps its own rules
     gbars = {}
     cat_before = {k.split(":")[0] for k in sent if k.endswith(":catalyst")}
     cat_now = {a[0].split(":")[0] for a in found if a[0].endswith(":catalyst") and a[0] not in sent}
