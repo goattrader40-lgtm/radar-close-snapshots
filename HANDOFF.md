@@ -49,82 +49,80 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
-## Status of the session "Radar: theme tightness and leader detection (Dec 1)" (Tue Dec 1 2026 ~4:45 PM ET - Wed Dec 2 ~8:30 AM ET; session_01PkbDaiSDjEa2bPYzbwVtG4; in progress)
+## Status at the end of the session "Radar: theme tightness and leader detection (Dec 1)" (Tue Dec 1 2026 ~4:45 PM ET - Wed Dec 2 ~9:15 AM ET; session_01PkbDaiSDjEa2bPYzbwVtG4)
 
-- **LIVE (the user's "Just go live. Just go live. Just go live.", Wed Dec 2 2026 ~9 AM ET; branch test/theme-leaders-relative
-  merged with main; Launches rebuilt by picks.yml): THE LEVELS ARE THE GROUP'S OWN. This replaces rule 1 of the 8:25 AM go
-  live below (its tags, sections, page and "#2 of 14" order stay).** The user: "groups its own levels determines, in group we
-  have to have leader, and then the ones closely following ... even they are down.. (we already have rs, ranking etc to decide
-  if theme itself worth to trade)"; "if ETN, GEV, and CMI ... are the weakest of their line, then they are the weakest in the
-  group.. if you put something as a mid-level, but at the same time you say it is the weakest in the group, doesn't make sense";
-  "even the whole group is bad.. if COHR is still the least bad, it's still the leader of the group".
-  scanner/launch.py group_rank tiers (GR_NEAR 0.25, GR_SMALL_B 2.0): no test on the stock itself any more. **Score** = its
-  1-month return + its 1-week return + the average of its % over / under its 21 EMA and its 50 EMA ("we determined leader by
-  1month then 1 week weight, then adding 50 ema and 21 ema as a gauge"). **Top leader** = the best score among the group's
-  tradable stocks with a market cap of $2B+; every group has one. **Leader** = at least a quarter of the way from the group's
-  middle stock (the median score) up to the top leader. **Follower** = the same, or a score over the top leader's, with a
-  market cap under $2B. **Laggard** = at least a quarter of the way from the middle stock down to the group's worst. **Mid
-  level** = the rest. A theme's "Other lines" stocks take their level in the whole theme.
-  Dec 1's closes (radar-tools launchdry on the test branch): all 100 themes have a top leader (71 before), 294 leaders, 30
-  followers, 295 laggards of 998. Specialty Industrial Machinery: GNRC, ITT; RRX, INIO mid; GEV, ETN, CMI laggards. Electrical
-  Equipment & Parts: POWL, AEIS; HUBB mid; FPS, NVT, VRT laggards. AMSC top leader of BW's small line, BW follower. Optical
-  Networking: COHR; FN, VIAV; CIEN, POET mid; LITE, AAOI laggards. AI Cloud & Data-Center Hosting: HUT, WULF, SHAZ follower;
-  CRWV, CIFR, CORZ, APLD mid (laggards under the first rule; told to the user); GLXY, NBIS, IREN laggards.
-  Tested: `--regress` the same; ranks, tiers and RS the same as main's code on the same bars; the merged page in Chromium
-  with the dry run's real file, desktop and phone, 0 errors. No 2-year check (a tag). "A quarter of the way" is my number
-  (with a third VIAV and AEIS were mid level): told to the user. Rules workbook: the same three rows, rewritten.
-- **LIVE (the user's "Go live....", Wed Dec 2 2026 ~8:25 AM ET; branch test/theme-leaders merged with main; Launches rebuilt by
-  picks.yml); ITS RULE 1 (how a leader / laggard is decided) WAS REPLACED AT ~9 AM, see above. NOT SEEN ON A LIVE SESSION: the tags come with launch.json group_rank (the evening scan and every picks rebuild).**
-  The user: "the way you tied this some of themes not accurate.. inside optics&cpo .. some really making very similar moves,
-  charts look alike and some laggard ... cohr is leader - it has to detect top dog for the theme ... some really laggard example
-  aaoi" (the fit score only says the stocks move on the same days: AAOI 0.82 next to COHR 0.91).
-  1. **Top leader / Leader / Follower / Mid level / Laggard inside each theme and tight industry group** (scanner/launch.py
-     group_rank: tiers / tagged; launch.json group_rank rows `lead`, `leaders`, `followers`, `lag`, `order_all`, `subs`; the
-     page: the theme's stock list in Groups & Themes, drawDrill / symbolCell, sorted "Leaders first" by default, laggards
-     greyed out, "Tightest first" and "Biggest move" kept). Advance = the 1-month return + the 1-week return ("1 month advance,
-     then 7 day advance, then their market cap to decide leaders then followers and mid level and laggards"). **Leader** = up
-     on the month and on the week, over its 21 EMA, its advance in the top half of its group, market cap $2B+. **Top leader** =
-     the first leader by advance among the group's tradable stocks. **Follower** = a leader's advance with a market cap under
-     $2B ("bw is very small dog.. powl needs to be leaders": BW $0.7B, POWL $6.7B; "we added market cap bcs tiny company cant
-     be leader": a label, not a weaker trade). **Laggard** = closed under its 21 EMA, or 10%+ under its 50 EMA without a
-     leader's advance ("21 ema as an important factor.. 50 ema is a helper"). **Mid level** = the rest. Every stock of the
-     group is tagged, the ones under the liquidity floors too.
+- **LIVE (two go-lives on Wed Dec 2 2026: "Go live...." ~8:25 AM ET, branch test/theme-leaders; "Just go live. Just go live.
+  Just go live." ~8:50 AM ET, branch test/theme-leaders-relative, which replaced the first one's rule; both merged with main,
+  Launches rebuilt by picks.yml each time). NOT SEEN BY THE USER ON THE PORTAL YET (a session can't open github.io): the live
+  launch.json carries the tags (checked: 100 themes, 100 with a top leader, 30 split by line).** The user: "the way you tied this
+  some of themes not accurate.. inside optics&cpo .. some really making very similar moves, charts look alike and some laggard
+  ... cohr is leader - it has to detect top dog for the theme ... some really laggard example aaoi" (the fit score only says
+  the stocks move on the same days: AAOI 0.82 next to COHR 0.91).
+  1. **Top leader / Leader / Follower / Mid level / Laggard inside each theme and tight industry group; the levels are the
+     group's own** (scanner/launch.py group_rank: moves / tiers / tagged, GR_NEAR 0.25, GR_SMALL_B 2.0; launch.json group_rank
+     rows `lead`, `leaders`, `followers`, `lag`, `order_all`, `subs`). The user: "groups its own levels determines, in group we
+     have to have leader, and then the ones closely following ... even they are down.. (we already have rs, ranking etc to
+     decide if theme itself worth to trade)"; "if ETN, GEV, and CMI ... are the weakest of their line, then they are the weakest
+     in the group.. if you put something as a mid-level, but at the same time you say it is the weakest in the group, doesn't
+     make sense"; "even the whole group is bad.. if COHR is still the least bad, it's still the leader of the group". No test
+     on the stock itself. **Score** = its 1-month return + its 1-week return + the average of its % over / under its 21 EMA
+     and its 50 EMA ("we determined leader by 1month then 1 week weight, then adding 50 ema and 21 ema as a gauge"; "1 month
+     advance, then 7 day advance, then their market cap to decide leaders then followers and mid level and laggards"). **Top
+     leader** = the best score among the group's tradable stocks with a market cap of $2B+ ("bw is very small dog.. powl needs
+     to be leaders"; "we added market cap bcs tiny company cant be leader": BW $0.7B, POWL $6.7B); every group has one.
+     **Leader** = at least a quarter of the way from the group's middle stock (the median score) up to the top leader.
+     **Follower** = the same, or a score over the top leader's, with a market cap under $2B (a label, not a weaker trade).
+     **Laggard** = at least a quarter of the way from the middle stock down to the group's worst. **Mid level** = the rest.
+     Every stock of the group is tagged, the ones under the liquidity floors too.
   2. **A theme's business lines apart** ("those belongs to different industry sub group.. electric equipment, industrial
      machinery needs to be separated or sub category inside themes"): a theme with 2+ lines of 3+ stocks (a stock's line = the
-     Industry chip, ind_key) is read line by line, its own section and top leader; smaller lines together as "Other lines" (no
-     top leader). 30 of 100 themes split. Sections only in the Leaders-first order.
-  3. **The place "#2 of 14" and the Pre-market "#1 in group" tag follow the new order** (leaders, followers, mid level,
-     laggards, each by advance; was the 1-, 3- and 6-month return): the #1 changed in ~150 of 299 groups. The legend says the
-     61% leader figure was measured on the old order. Group ranks, Top / Strong tiers and RS are unchanged (compared with
-     main's code on the same bars). No alert, grade or list reads the tags.
-  Dec 1's closes (radar-tools launchdry on the test branch): Optics & CPO: COHR top leader, FN, VIAV leaders, CIEN mid,
-  POET, AAOI, LITE laggards; its chip line MTSI top leader. Neoclouds: AI Cloud & Data-Center Hosting HUT top leader, WULF
-  leader, SHAZ follower, CRWV, APLD, CIFR, CORZ, GLXY, IREN, NBIS laggards ("putting crwv apld into same category as hut wulf
-  not right.. hut wulf, shaz already been at 21 ema yesterday"); Bitcoin Miners RIOT. Data Center Power & Cooling: POWL (AEIS,
-  HUBB), GNRC (ITT, RRX), AAON (TT); BW follower. 71 of 100 themes have a top leader.
-  Tested: `--regress` the same (also after the merge with main); the merged page in Chromium with the dry run's real file,
-  desktop and phone, 0 errors, and with a launch.json without the tags (no tags, the old order). No 2-year check (a tag).
-  Rules workbook: the rows "Place in its group", "Top leader / Leader / Follower / Mid level / Laggard", "Business lines
-  inside a theme".
+     Industry chip, ind_key) is read line by line, its own levels and top leader; the stocks of smaller lines together as
+     "Other lines" (their level in the whole theme, no top leader). 30 of 100 themes split.
+  3. **The page** (docs/index.html drawDrill / symbolCell / stockRow, Groups & Themes, a theme's or tight group's stock list):
+     the five tags next to the ticker, sorted "Leaders first" by default (new button; "Tightest first" and "Biggest move"
+     kept), laggards greyed out, a section header per business line with its top leader (only in the Leaders-first order); the
+     legend "About this list". A launch.json without the tags shows the list as before.
+  4. **The place "#2 of 14" and the Pre-market "#1 in group" tag follow the new order** (leaders, followers, mid level,
+     laggards, each by score; was the 1-, 3- and 6-month return): the #1 changed in ~140 of 299 groups. The legend says the 61%
+     leader figure was measured on the old order. Group ranks, Top / Strong tiers and RS are unchanged (compared with main's
+     code on the same bars). No alert, grade or list reads the tags.
+  Dec 1's closes (the live launch.json): Specialty Industrial Machinery: GNRC top leader, ITT leader; RRX, INIO mid; GEV, ETN,
+  CMI laggards. Electrical Equipment & Parts: POWL, AEIS; HUBB mid; FPS, NVT, VRT laggards. BW's small line: AMSC top leader,
+  BW follower. Optical Networking: COHR; FN, VIAV; CIEN, POET mid; LITE, AAOI laggards; the chip line MTSI. AI Cloud &
+  Data-Center Hosting: HUT top leader, WULF leader, SHAZ follower; CRWV, CIFR, CORZ, APLD mid ("putting crwv apld into same
+  category as hut wulf not right.. hut wulf, shaz already been at 21 ema yesterday": Nov 30 HUT 0.0%, WULF +2.9%, SHAZ -2.1% vs
+  their 21 EMA, CRWV -4.4%, APLD -8.5%); GLXY, NBIS, IREN laggards. Bitcoin Miners: RIOT; MARA mid; BTDR, CLSK laggards.
+  294 leaders, 30 followers, 295 laggards of 998.
+  Tested: `--regress` every agreed example the same (before and after each merge with main); radar-tools launchdry on each
+  test branch; the merged page in Chromium with the dry run's real file, desktop and phone, 0 errors, and with a launch.json
+  without the tags. No 2-year check (a tag; offered as "not needed", the user did not ask). Rules workbook: the rows "Place in
+  its group", "Top leader / Leader / Follower / Mid level / Laggard", "Business lines inside a theme".
+- **The first rule, live ~8:25 - ~8:50 AM Dec 2, replaced**: a test on the stock itself (leader = up on the month and the week,
+  over its 21 EMA, advance in the top half, $2B+; laggard = under its 21 EMA or 10%+ under its 50 EMA): a group with nothing up
+  on the month had no leader (29 of 100 themes), and ETN / GEV / CMI, the weakest of their line, read "mid level".
 - **Dropped on the way (the user's corrections)**: the 50 EMA as the laggard line and the 3-month return in the order (first
   build); "over its 10, 21 and 50 EMA" for the top leader: my misreading of "obviously stock above all is the one leading"
   ("i never said leader has to be above all").
-- **My studies (daily bars Jun 2024 - Oct 2026, today's theme members, 5,201 breakout days = up 4%+ on 1.5x+ volume, $10+,
-  ADR 3.5%+, tagged the close before; scripts were in the session's scratchpad, not in the repo)**: over the 21 EMA and over
-  the 50 EMA did the same (ran 20%+ in 20 sessions 37% / 37%, under 26% / 26%); month up 37% vs month down 26%; month down
-  and week up (a bounce) averaged -1.0% and failed 37% in 5 sessions; a leader's advance 37.5% with or without the EMAs; no
-  leader's advance over / under the 21 EMA 35% / 25%; a leader's advance with a cap under $2B 54% (173 cases); the #1 by any
-  measure ran like the other leaders and failed more (35% vs 31%); ranking by month + week vs the old 1 / 3 / 6 months: top
-  half vs bottom half 4.1 vs 5.3 points; adding 3 months: 5.6; month down but 3 months up 33%, down on both 23%. Without a
-  breakout day the tags predicted nothing.
-- **Open, the user's call**: the 3 months as a second check on month-down stocks (not built: under the group-relative rule it
-  would only enter the score); $2B as the small-cap line, month + week added and "a quarter of the way" (my numbers, told to
-  the user). My studies above were run on the first rule's tags, not on the group-relative levels.
-- **First checks**: launch.json group_rank rows carry `leaders` / `subs` after tonight's 4:40 PM scan; the theme list on the
-  portal shows the tags and the sections; Pre-market "#1 in group" on the new order.
-- **How it went**: I rebuilt the rule five times: I took "above all" as "above all its EMAs", put CRWV / APLD with HUT / WULF,
-  and went silent for long stretches ("you there?"). What worked: the user's own tickers checked on the chart numbers (the 21
-  EMA the day before, the month + week advance) before building.
+- **My studies, on the FIRST rule's tags, not the live levels (daily bars Jun 2024 - Oct 2026, today's theme members, 5,201
+  breakout days = up 4%+ on 1.5x+ volume, $10+, ADR 3.5%+, tagged the close before; the scripts were in the session's
+  scratchpad, not in the repo)**: over the 21 EMA and over the 50 EMA did the same (ran 20%+ in 20 sessions 37% / 37%, under
+  26% / 26%); month up 37% vs month down 26%; month down and week up (a bounce) averaged -1.0% and failed 37% in 5 sessions; a
+  leader's advance 37.5% with or without the EMAs; no leader's advance over / under the 21 EMA 35% / 25%; a leader's advance
+  with a cap under $2B 54% (173 cases); the #1 by any measure ran like the other leaders and failed more (35% vs 31%); ranking
+  by month + week vs the old 1 / 3 / 6 months: top half vs bottom half 4.1 vs 5.3 points; with 3 months added 5.6; month down
+  but 3 months up 33%, down on both 23%. Without a breakout day the tags predicted nothing. Told to the user: the absolute
+  state (month up, over the 21 EMA) mattered more than the place in the group; the user: the theme's own strength is the rank
+  and RS columns' job.
+- **Open, the user's call**: the 3-month return (asked "including 3month does it help?": a little; not built); "a quarter of
+  the way", $2B and month + week added are my numbers (told to the user); no study of the live group-relative levels; a
+  screenshot from the user's portal was never seen after the go-lives.
+- **First checks**: the user's portal: Groups & Themes, a theme's list shows the tags and the sections; launch.json group_rank
+  rows still carry `leaders` / `subs` and `near` after the 4:40 PM scan; Pre-market "#1 in group" on the new order.
+- **Branches**: test/theme-leaders and test/theme-leaders-relative are merged into main (nothing waiting for a go).
+- **How it went**: I rebuilt the rule six times in one night: I took "above all" as "above all its EMAs", put CRWV / APLD
+  with HUT / WULF, tested each stock on its own when the user meant its place in its group, and went silent for long stretches
+  ("you there?"). What worked: the user's own tickers checked on the numbers (the 21 EMA the day before, the month + week
+  advance) before building; one table of their names with the new tags.
 
 ## Status at the end of the session "Radar: news mapping for sympathy plays (Dec 1)" (Tue Dec 1 2026 ~5:20 PM - ~7:30 PM ET; session_01PkbDakrRajyaVwo1CnKpbo)
 
