@@ -9,10 +9,12 @@ Start-of-session routine for the Theme & Group Radar (the same as "Start of ever
    title starting "Radar: " (e.g. "Radar: work session (Nov 9)"). Skip this if it is already done.
 2. Check the repo goattrader40-lgtm/radar-close-snapshots is here with push access. If it is missing or read-only,
    tell the user at once (claude.ai/connect-github, or a new session with the repo selected) and stop there.
-3. `git fetch origin main` and read HANDOFF.md in full as it is on main (your branch may be older).
+3. `git fetch origin main && python3 .claude/scripts/handoff_brief.py`: the short version of HANDOFF.md as it is on
+   main (your branch may be older). Don't read HANDOFF.md in full; grep it and HANDOFF_ARCHIVE.md when the task
+   touches something the short version leaves out.
 4. Do what the user used to paste at the start, word for word:
 
-   > Repo: goattrader40-lgtm/radar-close-snapshots. Read HANDOFF.md first and follow its ground rules (no change without
+   > Repo: goattrader40-lgtm/radar-close-snapshots. Read HANDOFF.md first (the short version above) and follow its ground rules (no change without
    > my explicit go; test branch first; replay my examples with tools/replay.py --regress; 2-year check; push to main
    > only when I say "go live"). Tell me in 5 short lines what you understood, what is live now and what is open. Then
    > wait for my task.

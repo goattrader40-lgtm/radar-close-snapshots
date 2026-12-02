@@ -86,12 +86,14 @@ class Yahoo:
         url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ysym)}?range=1d&interval=1d"
         for attempt in range(3):
             try:
-                m = json.loads(self.get(url))["chart"]["result"][0]["meta"]
+                res = json.loads(self.get(url))["chart"]["result"][0]
+                m = res["meta"]
                 p, pc = m.get("regularMarketPrice"), m.get("chartPreviousClose") or m.get("previousClose")
                 if p and pc:
                     hi = m.get("regularMarketDayHigh")
-                    return [round(p, 4), round((p / pc - 1) * 100, 3), m.get("regularMarketVolume"), m.get("regularMarketTime"), None, None,
-                            round(hi, 4) if hi else None]
+                    op = chart_open(res)
+                    return [round(p, 4), round((p / pc - 1) * 100, 3), m.get("regularMarketVolume"), m.get("regularMarketTime"),
+                            round(op, 4) if op else None, None, round(hi, 4) if hi else None]
                 return None
             except urllib.error.HTTPError as e:
                 if e.code == 404:
@@ -99,6 +101,20 @@ class Yahoo:
                 time.sleep(2 * (attempt + 1))
             except Exception:
                 time.sleep(2 * (attempt + 1))
+        return None
+
+
+def chart_open(res):
+    """today's open from the same daily chart call: the open of its last daily bar, only when that bar is the quote's own
+    day. Without it a day on the fallback had no open for any stock and the Gainers tab's Gap filter showed nothing (the
+    user, Dec 2 2026: "i putted any gap over .5% and price above pdh ... why it doesnt show anything")."""
+    try:
+        ts, opens, qt = res.get("timestamp") or [], res["indicators"]["quote"][0].get("open") or [], res["meta"].get("regularMarketTime")
+        if not ts or not opens or not qt or not opens[-1]:
+            return None
+        day = lambda t: datetime.datetime.fromtimestamp(t, NY).date()
+        return opens[-1] if day(ts[-1]) == day(qt) else None
+    except Exception:
         return None
 
 

@@ -496,7 +496,7 @@
 
       <div class="tgr-card" id="industries-card">
         <div class="tgr-cardhead"><h2 id="industries-h">Industry groups</h2></div>
-        <p class="tgr-note" id="industries-note">Every US-listed stock over $300M market cap, grouped by industry. Chips show which of your themes live in each industry. ETF = the industry's own ETF; <span class="tgr-etag">sector</span> = no industry ETF exists, so it's the whole sector's fund (XLB for Materials, XLI for Industrials…), and vs ETF compares the group with its sector; <span class="tgr-etag">related</span> = a close but different fund. <b>Groups</b> (the default list) = industry groups by business line (e.g. Memory &amp; Storage Chips, Semi Equipment: Front-End, US Regional Banks, Bitcoin Miners), each stock kept only if it moves with its group (the same weekly co-movement test as the themes: a score of 0.6+ vs the rest of the group); stocks that don't are listed as "&lt;industry&gt; · other" and get a rank but no Top / Strong. Strength = how tightly the group moves together (same scale as the themes' Strength). Rank and Tier: groups ranked against groups (Groups list only). Broad and Detailed are the old industry lists, unranked.</p>
+        <p class="tgr-note" id="industries-note">Every US-listed stock over $300M market cap, grouped by industry. Chips show which of your themes live in each industry. ETF = the industry's own ETF; <span class="tgr-etag">sector</span> = no industry ETF exists, so it's the whole sector's fund (XLB for Materials, XLI for Industrials…), and vs ETF compares the group with its sector; <span class="tgr-etag">related</span> = a close but different fund. <b>Groups</b> (the default list) = industry groups by business line (e.g. Memory &amp; Storage Chips, Semi Equipment: Front-End, US Regional Banks, Bitcoin Miners), each stock kept only if it moves with its group (the same weekly co-movement test as the themes: a score of 0.6+ vs the rest of the group); stocks that don't still show in their own group, greyed and tagged "not moving with it", and count in neither its Strength nor its Rank (their own rank is that of "&lt;industry&gt; · other": a rank but no Top / Strong); only a stock with no business line yet is listed as "&lt;industry&gt; · other". Strength = how tightly the group moves together (same scale as the themes' Strength). Rank and Tier: groups ranked against groups (Groups list only). Broad and Detailed are the old industry lists, unranked.</p>
         <div class="tgr-scroll">
           <table class="tgr-table" id="industry-table">
             <thead><tr>
@@ -535,7 +535,7 @@
       <div class="tgr-etfs" id="drill-etfs-wrap" hidden><span>Theme ETFs on TradingView:</span><span class="tgr-tks" id="drill-etfs"></span></div>
       <p class="tgr-note" id="drill-kind" hidden></p>
       <details class="tgr-legend tgr-more" data-key="drill"><summary>About this list (scores, columns)</summary>
-      <p class="tgr-note"><span id="drill-note-lead"><span class="tgr-role top">Top leader</span> <span class="tgr-role lead">Leader</span> <span class="tgr-role fol">Follower</span> <span class="tgr-role mid">Mid level</span> <span class="tgr-role lag">Laggard</span> (after each close, Dec 2 2026): each stock's level inside this theme or group, set by the group itself: the least bad stock of a weak group is still its leader, the weakest of a strong group still its laggard (the theme's own strength is its Rank and Heating up). Score = the stock's 1-month move + its 1-week move + the average of its distance to its 21 EMA and its 50 EMA (the gauge). Top leader = the best score among the tradable stocks (the launch list's liquidity) with a market cap of $2B+; every group has one. Leader = closely following it: at least a quarter of the way from the group's middle stock up to the top leader. Follower = the same with a market cap under $2B: the small, high-beta name. Laggard (greyed out) = at least a quarter of the way from the middle stock down to the group's worst. Mid level = the rest, around the middle. The list: leaders, followers, mid level, laggards, each by score. A theme whose stocks sit in 2+ business lines of 3+ stocks (Data Center Power &amp; Cooling: Specialty Industrial Machinery, Electrical Equipment &amp; Parts ...) is read line by line: its own section, its own levels and top leader; the stocks of smaller lines together as Other lines, with their level in the whole theme. The score next to the ticker says only that the stocks move on the same days: a laggard can score as high as the leader. </span><span id="drill-note-theme">The number next to each ticker is its score: how closely it tracks the rest of this theme (0 to 1, market move removed). <span class="tgr-fit f1">0.7+</span> tight, <span class="tgr-fit f2">0.6–0.7</span> moves with the group, <span class="tgr-fit f3">under 0.6</span> loose (greyed out). <span class="tgr-auto">auto</span> = added by the co-movement test, not hand-picked. "vs" above = this theme's move minus its area's main ETF.</span><span id="drill-note-ind" hidden>Every US-listed stock over $300M market cap that FinanceDatabase classifies in this industry (no scores: membership is by classification, not by how the stocks trade). "vs" above = the median move of these stocks minus the industry ETF's move; the ETF is weighted by its own holdings, so its biggest names count most.</span> Tickers open the TradingView chart. <span class="tgr-gdot" aria-hidden="true"></span> = passes your gainer filters today. ⚠ = a one-day move of 50%+ in the last 3 months, often a split or spin-off, so check the chart before trusting 1W/1M/3M. Last Q rev = revenue in the latest reported quarter (hover for which quarter); Rev growth = that quarter vs a year earlier; Next Q est. growth = analysts' average revenue estimate for the quarter now under way vs a year earlier (hover for the estimate). Company guidance itself isn't in free data feeds, so this is the consensus, which usually sits close to guidance after a report (Yahoo, refreshed after each close). Use Columns to hide any column. A dash means no price yet for the newest day; that listing fills in with the next update.</p>
+      <p class="tgr-note"><span id="drill-note-lead"><span class="tgr-role top">Top leader</span> <span class="tgr-role lead">Leader</span> <span class="tgr-role fol">Follower</span> <span class="tgr-role mid">Mid level</span> <span class="tgr-role lag">Laggard</span> (after each close, Dec 2 2026): each stock's level inside this theme or group, set by the group itself: the least bad stock of a weak group is still its leader, the weakest of a strong group still its laggard (the theme's own strength is its Rank and Heating up). Score = the stock's 1-month move + its 1-week move + the average of its distance to its 21 EMA and its 50 EMA (the gauge). Top leader = the best score among the tradable stocks (the launch list's liquidity) with a market cap of $2B+; every group has one. Leader = closely following it: at least a quarter of the way from the group's middle stock up to the top leader. Follower = the same with a market cap under $2B: the small, high-beta name. Laggard (greyed out) = at least a quarter of the way from the middle stock down to the group's worst. Mid level = the rest, around the middle. The list: leaders, followers, mid level, laggards, each by score. A theme whose stocks sit in 2+ business lines of 3+ stocks (Data Center Power &amp; Cooling: Specialty Industrial Machinery, Electrical Equipment &amp; Parts ...) is read line by line: its own section, its own levels and top leader; the stocks of smaller lines together as Other lines, with their level in the whole theme. Themes whose stocks sit in one industry group but do different businesses have their lines listed by hand (Cybersecurity, Space, Aerospace &amp; Defense, Pipelines &amp; Midstream, Small &amp; Mid-cap Biotech, Restaurants, Life Science Tools &amp; CROs, Internet Platforms, IT Services &amp; Consulting): each line its own, 2 stocks are enough. The score next to the ticker says only that the stocks move on the same days: a laggard can score as high as the leader. </span><span id="drill-note-theme">The number next to each ticker is its score: how closely it tracks the rest of this theme (0 to 1, market move removed). <span class="tgr-fit f1">0.7+</span> tight, <span class="tgr-fit f2">0.6–0.7</span> moves with the group, <span class="tgr-fit f3">under 0.6</span> loose (greyed out). <span class="tgr-auto">auto</span> = added by the co-movement test, not hand-picked. "vs" above = this theme's move minus its area's main ETF.</span><span id="drill-note-ind" hidden>Every US-listed stock over $300M market cap that FinanceDatabase classifies in this industry (no scores: membership is by classification, not by how the stocks trade). "vs" above = the median move of these stocks minus the industry ETF's move; the ETF is weighted by its own holdings, so its biggest names count most.</span> Tickers open the TradingView chart. <span class="tgr-gdot" aria-hidden="true"></span> = passes your gainer filters today. ⚠ = a one-day move of 50%+ in the last 3 months, often a split or spin-off, so check the chart before trusting 1W/1M/3M. Last Q rev = revenue in the latest reported quarter (hover for which quarter); Rev growth = that quarter vs a year earlier; Next Q est. growth = analysts' average revenue estimate for the quarter now under way vs a year earlier (hover for the estimate). Company guidance itself isn't in free data feeds, so this is the consensus, which usually sits close to guidance after a report (Yahoo, refreshed after each close). Use Columns to hide any column. A dash means no price yet for the newest day; that listing fills in with the next update.</p>
       </details>
       <div class="tgr-scroll tall">
         <table class="tgr-table" id="drill-table">
@@ -594,10 +594,10 @@
         <div class="tgr-scroll">
           <table class="tgr-table" id="g-theme-table">
             <thead><tr>
-              <th>Theme</th>
-              <th class="num">Names</th>
-              <th class="num">Tight up</th>
-              <th class="num">Avg move</th>
+              <th data-ck="h:theme"><button class="tgr-th" data-sort="theme">Theme</button></th>
+              <th class="num" data-ck="h:names"><button class="tgr-th" data-sort="n">Names</button></th>
+              <th class="num" data-ck="h:tight-up"><button class="tgr-th" data-sort="tight">Tight up</button></th>
+              <th class="num" data-ck="h:avg-move"><button class="tgr-th" data-sort="avg">Avg move</button></th>
               <th>Tickers</th>
             </tr></thead>
             <tbody></tbody>
@@ -611,9 +611,9 @@
         <div class="tgr-scroll">
           <table class="tgr-table" id="g-industry-table">
             <thead><tr>
-              <th>Industry</th>
-              <th class="num">Names</th>
-              <th class="num">Avg move</th>
+              <th data-ck="h:industry"><button class="tgr-th" data-sort="industry">Industry</button></th>
+              <th class="num" data-ck="h:names"><button class="tgr-th" data-sort="n">Names</button></th>
+              <th class="num" data-ck="h:avg-move"><button class="tgr-th" data-sort="avg">Avg move</button></th>
               <th>Tickers</th>
             </tr></thead>
             <tbody></tbody>
@@ -629,7 +629,7 @@
         <button class="tgr-pill" id="g-clear" hidden></button>
         <button class="tgr-lite" id="g-dl" type="button" title="Saves the rows on screen (your filters, the theme or industry you picked, your sort) as a file for TradingView: Watchlist menu → Import list">Download for TradingView</button>
       </div>
-      <p class="tgr-note" id="g-list-note">Sorted by today's gain. Rel vol = volume from 9:30 to now ÷ the 20-day average volume from 9:30 to the same time (after the close: full day ÷ 20-day average). $ vol = average daily price × volume. vs 200 SMA = price vs its 200-day SMA; vs 50 EMA = price vs its 50-day EMA. Index shows S&amp;P 500 and Nasdaq-100 membership.</p>
+      <p class="tgr-note" id="g-list-note">Sorted by today's gain. The tag under a ticker (<span class="tgr-role top">Top leader</span> <span class="tgr-role lead">Leader</span> <span class="tgr-role fol">Follower</span> <span class="tgr-role mid">Mid level</span> <span class="tgr-role lag">Laggard</span>) is the stock's level inside its theme and business line after the last close (the theme you picked above, else its first theme, else its industry group), as on the Groups &amp; themes tab: hover it for the group. Rel vol = volume from 9:30 to now ÷ the 20-day average volume from 9:30 to the same time (after the close: full day ÷ 20-day average). $ vol = average daily price × volume. vs 200 SMA = price vs its 200-day SMA; vs 50 EMA = price vs its 50-day EMA. Index shows S&amp;P 500 and Nasdaq-100 membership.</p>
       <div class="tgr-scroll tall">
         <table class="tgr-table" id="g-table">
           <thead><tr>
@@ -669,7 +669,7 @@
       <div class="tgr-copybar" id="evl-pickbar" hidden><b>Reports now</b><span class="tgr-seg" id="evl-pick" aria-label="Which report"></span></div>
       <p class="tgr-note" id="evl-line"></p>
       <details class="tgr-legend tgr-more" data-key="evlinks"><summary>What an event is, and which stocks are linked</summary>
-      <p class="tgr-note">An event = a bellwether reports: a company whose results move the stocks tied to it. When several report the same evening, a button for each. The card is up from the morning of its report to the evening of the session that reacts to it. Two levels, the direct links on top. <b>Level 1</b>: a <b>direct tie</b> (the bellwether owns a stake in the stock, buys from it, sells to it, or runs a named program with it) or a <b>rival</b>, each written out with its reason. <b>Level 2, the same theme</b>: <b>same business</b> = the other stocks of the bellwether's own theme, with its sentence on their niche when it has one; <b>its theme is in the report</b> = the main stocks of another of your themes when the report has a sentence about that business with a figure in it. No direct tie is claimed at level 2: for a peer the report means either demand for the whole group or business taken from it, and "moving with / against" under the link says which way its price reads it. Suppliers of suppliers are not listed. The bellwethers: the written maps (NVIDIA, Microsoft, Google, Amazon, Meta) and the two largest stocks of each of your themes. The line on top adds whether its revenue growth is speeding up or slowing (against the quarter before, and against what its guide implies) and where the report grows fastest. A 📄 after the reason opens the linked company's own annual report where it names the bellwether (hover for the sentence); a link without it is one the two companies do not name in their reports, written only where the deal is public. "What it said" is the bellwether's own sentence from its results filing at the SEC (the press release and the CFO commentary): first a sentence that names the stock, else its sentence on the business the link is about. Nothing is searched or written by Claude. Moves: after hours on the evening, then the pre-market scan, then the live prices. The alerts are not changed: the same reason on an alert ("why:") is built and switched off until you say so. Price and volume decide; this is the reason next to them.</p>
+      <p class="tgr-note">An event = a bellwether reports: a company whose results move the stocks tied to it. When several report the same evening, a button for each. The card is up from the morning of its report to the evening of the session that reacts to it. Two levels, the direct links on top. <b>Level 1</b>: a <b>direct tie</b> (the bellwether owns a stake in the stock, buys from it, sells to it, or runs a named program with it) or a <b>rival</b>, each written out with its reason. <b>Level 2, the same theme</b>: <b>same business</b> = the other stocks of the bellwether's own theme, with its sentence on their niche when it has one; <b>its theme is in the report</b> = the main stocks of another of your themes when the report has a sentence about that business with a figure in it. No direct tie is claimed at level 2: for a peer the report means either demand for the whole group or business taken from it, and "moving with / against" under the link says which way its price reads it. Suppliers of suppliers are not listed. The bellwethers: the written maps (NVIDIA, Microsoft, Google, Amazon, Meta) and the 4 largest stocks of each of your themes, plus any of $50B+ (Dec 2, 2026: Marvell, the fourth of AI Networking; it was the two largest). The line on top adds whether its revenue growth is speeding up or slowing (against the quarter before, and against what its guide implies) and where the report grows fastest. A 📄 after the reason opens the linked company's own annual report where it names the bellwether (hover for the sentence); a link without it is one the two companies do not name in their reports, written only where the deal is public. "What it said" is the bellwether's own sentence from its results filing at the SEC (the press release and the CFO commentary): first a sentence that names the stock, else its sentence on the business the link is about. Nothing is searched or written by Claude. Moves: after hours on the evening, then the pre-market scan, then the live prices. The alerts are not changed: the same reason on an alert ("why:") is built and switched off until you say so. Price and volume decide; this is the reason next to them.</p>
       </details>
       <div class="tgr-scroll tall">
         <table class="tgr-table" id="evl-table">
@@ -684,7 +684,7 @@
         <span class="tgr-lbl" id="rt-time">—</span>
       </div>
       <details class="tgr-legend tgr-more" data-key="readthrough"><summary>What the news read-through is</summary>
-      <p class="tgr-note">A stock up 5%+ before the open on news of its own (the code's news, from the 8:05 run on). <b>What the news is</b>: read from its headline and text: what is being bought or built, the size when the news gives one, and the buyer named (Dec 1, 2026, Bloom Energy: an order for an AI data center, buyer SpaceX). <b>Its theme</b>: the other stocks of its own theme up 3%+ (Hut 8's $7.2B lease: GLXY, KEEL, CIFR …). <b>Read-through</b>: only for a <b>big firm deal</b> (an order, a contract, a lease or a supply agreement of $1B+ or 10%+ of the company's value; with no figure, from one of its theme's 3 largest stocks or a $25B+ company): the other themes the same money goes to, each with its stocks up 1%+, the biggest move first; the first two are the theme's top 2 (★). The chains are written out: <b>AI data-center power</b> (fuel cells, power &amp; cooling, power generation, data center builders), <b>AI hardware</b> (AI chips, servers, networking, optics, memory), <b>Chip making</b> (wafer fab equipment, subsystems, test &amp; packaging), <b>Nuclear power</b> (nuclear &amp; uranium, power generation). A small deal, a partnership, a buyback, an analyst note or a takeover shows its own theme only, and so does a stock of a theme in no chain. A dot (•) = the stock is on Launches, Start days, 3-SETUPS or a Watchlist list. The moves follow the pre-market scan, then the live prices. Nothing here changes a grade, a list or a rule.</p>
+      <p class="tgr-note">A stock up 5%+ before the open on news of its own (the code's news, from the 8:05 run on). <b>What the news is</b>: read from its headline and text: what is being bought or built, the size when the news gives one, and the buyer named (Dec 1, 2026, Bloom Energy: an order for an AI data center, buyer SpaceX). <b>Its theme</b>: the other stocks of its own theme up 3%+ (Hut 8's $7.2B lease: GLXY, KEEL, CIFR …). <b>Read-through</b>: only for a <b>big firm deal</b> (an order, a contract, a lease or a supply agreement of $1B+ or 10%+ of the company's value; with no figure, from one of its theme's 3 largest stocks or a $25B+ company): the other themes the same money goes to, each with its stocks up 1%+: the theme's leaders first (★, the leaders of Groups &amp; Themes after the last close, up to 4), then the biggest move first. A <b>results gap</b> (not a miss) from one of its theme's 3 largest stocks or a $25B+ company reads through its chain the same way. The chains are written out: <b>AI data-center power</b> (fuel cells, power &amp; cooling, power generation, data center builders), <b>AI hardware</b> (AI chips, servers, networking, optics, memory), <b>Chip making</b> (wafer fab equipment, subsystems, test &amp; packaging), <b>Nuclear power</b> (nuclear &amp; uranium, power generation). A small deal, a partnership, a buyback, an analyst note or a takeover shows its own theme only, and so does a stock of a theme in no chain. A dot (•) = the stock is on Launches, Start days, 3-SETUPS or a Watchlist list. The moves follow the pre-market scan, then the live prices. Nothing here changes a grade, a list or a rule.</p>
       </details>
       <div id="rt-body"></div>
     </div>
@@ -894,6 +894,13 @@
         <span class="tgr-flt" data-f="wl"></span>
         <button class="tgr-lite" id="wl-dl" type="button">Download for TradingView</button>
       </div>
+      <div class="tgr-bar" id="wl-add-bar" hidden>
+        <span class="tgr-lbl">Add to 1-EP/GAP</span>
+        <input class="tgr-search" id="wl-add" type="text" placeholder="Ticker" aria-label="Ticker to add to 1-EP/GAP" maxlength="12" autocapitalize="characters" style="max-width:7.5em">
+        <label class="tgr-f"><span class="tgr-lbl">EP day</span> <input class="tgr-search" id="wl-add-date" type="date" aria-label="The EP day (the gap day)" style="max-width:10.5em"></label>
+        <button class="tgr-lite" id="wl-add-go" type="button">Add</button>
+      </div>
+      <p class="tgr-note" id="wl-add-note" hidden></p>
       <p class="tgr-note" id="wl-note"></p>
       <details class="tgr-legend" id="wl-rules-box" open>
         <summary id="wl-rules-sum">The rules of this list</summary>
@@ -1717,11 +1724,7 @@ defCalc('industry_perf', {
       td.append(f);
     }
     /* top leader / leader / follower / mid level / laggard inside the picked theme or group (the user, Dec 1 2026; launch.json group_rank) */
-    if (role) {
-      const x = h('span', 'tgr-role ' + role.k, { top: 'Top leader', lead: 'Leader', fol: 'Follower', mid: 'Mid level', lag: 'Laggard' }[role.k]);
-      x.title = 'After the last close, its level inside this group (its 1-month + 1-week move, with its distance to its 21 and 50 EMA as a gauge), whatever the group itself is doing. ' + { top: 'The best of the group\'s tradable stocks with a market cap of $2B+.', lead: 'Closely following the top leader: at least a quarter of the way from the group\'s middle stock up to it.', fol: 'A leader\'s level with a market cap under $2B: the small, high-beta name.', mid: 'Around the group\'s middle stock.', lag: 'Among the weakest of the group: at least a quarter of the way from its middle stock down to its worst.' }[role.k];
-      td.append(x);
-    }
+    if (role) td.append(roleSpan(role));
     if (isExt) { const x = h('span', 'tgr-auto', 'auto'); x.setAttribute('aria-label', 'Added by the co-movement test'); td.append(x); }
     if (isG(r)) { const d = h('span', 'tgr-gdot'); d.setAttribute('aria-label', 'Passes your gainer filters today'); td.append(d); }
     if (r.big_move === true || r.big_move === 'true') { const f = h('span', 'tgr-flag', '⚠'); f.setAttribute('aria-label', 'Had a one-day move of 50% or more in the last 3 months'); td.append(f); }
@@ -1966,7 +1969,7 @@ defCalc('industry_perf', {
     const stocks = BASE ? BASE.stocks : null;
     if (stocks !== GRSsrc) { GRSsrc = stocks; GRS = new Map((stocks || []).map((r) => [r.symbol, r])); }
     const s = GRS.get(sym); if (!s) return null;
-    const c = String(s.themes || '').split(' | ').filter(Boolean).map((t) => grOf('theme', t)).concat([grOf('ind', s.grp || s.industry)]).filter(Boolean);
+    const c = String(s.themes || '').split(' | ').filter(Boolean).map((t) => grOf('theme', t)).concat([grOf('ind', s.grk || s.industry)]).filter(Boolean);
     const eff = (g) => (g.loose ? Math.min(g.pct, 89.9) : g.pct);     /* a loose group can't outrank a Top / Strong one */
     return c.sort((a, b) => eff(b) - eff(a) || a.rank - b.rank)[0] || null;
   };
@@ -2424,14 +2427,58 @@ defCalc('industry_perf', {
     });
   };
 
+  /* the tags of one theme or tight industry group (launch.json group_rank row): {symbol: {k: top / lead / fol / mid / lag, place, sub}};
+     a theme with 2+ business lines of 3+ stocks: the tags are read inside each line (gk.subs). null = a scan without tags */
+  const rolesOf = (gk) => {
+    if (!(gk && gk.order_all && gk.leaders !== undefined && !gk.wide && !gk.loose)) return null;
+    const set = (v) => new Set(String(v || '').split(' ').filter(Boolean));
+    const parts = gk.subs && gk.subs.length ? gk.subs : [{ name: '', stocks: gk.order_all, lead: gk.lead, leaders: gk.leaders, followers: gk.followers, lag: gk.lag }];
+    const roles = new Map(); let n = 0;
+    parts.forEach((u, ui) => { const ld = set(u.leaders), fo = set(u.followers), lg = set(u.lag);
+      [...set(u.stocks)].forEach((sym) => roles.set(sym, { k: sym === u.lead ? 'top' : ld.has(sym) ? 'lead' : fo.has(sym) ? 'fol' : lg.has(sym) ? 'lag' : 'mid', place: ++n, sub: gk.subs && gk.subs.length ? ui : -1,
+        where: gk.group + (u.name && u.name !== 'Other lines' ? ' · ' + u.name : '') })); });
+    return roles;
+  };
+  /* a stock's tag outside the Groups & themes list (Today's gainers; the user, Dec 2 2026: "all i need to show their tag ... so i
+     decide which one to trade"): in the picked theme / group, else in its first theme, else in its tight industry group; the row
+     is not greyed out there (soft) */
+  const roleSpan = (role) => {
+    const x = h('span', 'tgr-role ' + role.k, { top: 'Top leader', lead: 'Leader', fol: 'Follower', mid: 'Mid level', lag: 'Laggard' }[role.k]);
+    x.title = 'After the last close, its level inside ' + (role.where && role.soft ? role.where : 'this group') + ' (its 1-month + 1-week move, with its distance to its 21 and 50 EMA as a gauge), whatever the group itself is doing. ' + { top: 'The best of the group\'s tradable stocks with a market cap of $2B+.', lead: 'Closely following the top leader: at least a quarter of the way from the group\'s middle stock up to it.', fol: 'A leader\'s level with a market cap under $2B: the small, high-beta name.', mid: 'Around the group\'s middle stock.', lag: 'Among the weakest of the group: at least a quarter of the way from its middle stock down to its worst.' }[role.k];
+    return x;
+  };
+  let ROLEC = null, ROLEsrc;
+  const roleAny = (r, pick) => {
+    const doc = st('launch').status === 'ok' && st('launch').data ? st('launch').data.group_rank : null;
+    if (doc !== ROLEsrc) { ROLEsrc = doc; ROLEC = new Map(); }
+    const of = (kind, name) => { const key = kind + ':' + name; if (!ROLEC.has(key)) ROLEC.set(key, rolesOf(grOf(kind, name, true))); return ROLEC.get(key); };
+    const tries = pick ? [[pick.kind === 'theme' ? 'theme' : 'ind', pick.name]] : [];
+    String(r.themes || '').split(' | ').filter(Boolean).forEach((t) => tries.push(['theme', t]));
+    if (r.group || r.grk) tries.push(['ind', r.group || r.grk]);
+    for (const [kind, name] of tries) { const m = of(kind, name); const ro = m && m.get(r.symbol); if (ro) return Object.assign({ soft: true }, ro); }
+    return null;
+  };
+  /* the tag for any table's ticker cell (the user, Dec 2 2026: "i want that to show everywhere in wl and etc"): Watchlist,
+     Launches, Pre-market ... ; null = the stock is in no theme and no tight industry group, or the scan has no tags */
+  const roleTag = (sym) => {
+    const stocks = BASE ? BASE.stocks : null;
+    if (stocks !== GRSsrc) { GRSsrc = stocks; GRS = new Map((stocks || []).map((r) => [r.symbol, r])); }
+    const r = GRS.get(sym); const ro = r ? roleAny(r, null) : null;
+    return ro ? roleSpan(ro) : null;
+  };
+  const addRole = (cell, sym) => { const x = roleTag(sym); if (x) cell.append(x); return cell; };
   const stockRow = (r, cols, symMap, extSet, fits, roles) => {
     const tr = h('tr'); tr.dataset.key = r.symbol;
     const fit = fits ? (fits.has(r.symbol) ? fits.get(r.symbol) : null) : undefined;
     if (typeof fit === 'number' && fit < 0.6) tr.classList.add('tgr-loose');
     const role = roles ? roles.get(r.symbol) : null;
-    if (role && role.k === 'lag') tr.classList.add('tgr-loose');
+    if (role && role.k === 'lag' && !role.soft) tr.classList.add('tgr-loose');
+    /* in its business-line group's list but not moving with the group lately (Dec 2 2026): greyed, tagged, not in the group's
+       Strength, Rank or levels */
+    const offPack = S.level === 'grp' && S.sel && S.sel.kind === 'industry' && !r.group && !!r.group_home && S.sel.name === r.group_home;
+    if (offPack) tr.classList.add('tgr-loose');
     cols.forEach((c) => {
-      if (c === 'symbol') tr.append(symbolCell(r, extSet && extSet.has(r.symbol), fit, role));
+      if (c === 'symbol') { const sc = symbolCell(r, extSet && extSet.has(r.symbol), fit, role); if (offPack) { const tg = h('span', 'tgr-etag', 'not moving with it'); tg.title = 'Its business line, but its price has not moved with this group lately (score under 0.6 over 120 sessions), so it does not count in the group\'s Strength, Rank or levels'; sc.append(tg); } tr.append(sc); }
       else if (c === 'name') tr.append(h('td', 'name c2', r.name));
       else if (c === 'trend') tr.append(trendCell(r.symbol));
       else if (c.startsWith('chg_')) { const td = pctCell(r[c], 0); if (c !== 'chg_1d' && cols.includes('index')) td.classList.add('c2'); tr.append(td); }
@@ -2528,15 +2575,7 @@ defCalc('industry_perf', {
     /* top leader / leader / follower / mid level / laggard (the user, Dec 1 2026): the evening scan's order of this theme's
        (or tight industry group's) stocks and their tags; a scan from before that day has no tags */
     const gk = S.sel.kind === 'theme' ? grOf('theme', S.sel.name, true) : S.level === 'grp' ? grOf('ind', S.sel.name, true) : null;
-    let roles = null;
-    if (gk && gk.order_all && gk.leaders !== undefined && !gk.wide) {
-      const set = (v) => new Set(String(v || '').split(' ').filter(Boolean));
-      /* a theme with 2+ business lines of 3+ stocks: the tags are read inside each line (gk.subs), the list in sections */
-      const parts = gk.subs && gk.subs.length ? gk.subs : [{ name: '', stocks: gk.order_all, lead: gk.lead, leaders: gk.leaders, followers: gk.followers, lag: gk.lag }];
-      roles = new Map(); let n = 0;
-      parts.forEach((u, ui) => { const ld = set(u.leaders), fo = set(u.followers), lg = set(u.lag);
-        [...set(u.stocks)].forEach((sym) => roles.set(sym, { k: sym === u.lead ? 'top' : ld.has(sym) ? 'lead' : fo.has(sym) ? 'fol' : lg.has(sym) ? 'lag' : 'mid', place: ++n, sub: gk.subs && gk.subs.length ? ui : -1 })); });
-    }
+    const roles = rolesOf(gk);
     const subsOn = !!(roles && gk.subs && gk.subs.length);
     const seg = $('#drill-card .tgr-seg[data-k="dord"]');
     seg.hidden = !fits && !roles;
@@ -2595,8 +2634,14 @@ defCalc('industry_perf', {
       const tight = rs.filter((r) => (f.get(r.symbol) || 0) >= 0.7).length;
       return { theme, n: rs.length, tight, avg: avg(rs), syms: rs.map((r) => r.symbol).join(' '), gm: tight >= 3 };
     }).sort((a2, b2) => (b2.gm - a2.gm) || (b2.tight - a2.tight) || (b2.n - a2.n) || byAvg(a2.avg, b2.avg));
+    /* a click on a column header sorts by it (Dec 2 2026: "if i click on avg move i want it sorted"); none = the order above */
+    const gSort = (rows, tableId) => {
+      const spec = S.sort[tableId]; if (!spec) { markSort($('#' + tableId), { key: '' }); return rows; }
+      const out = rows.slice().sort((x, y) => (spec.dir > 0 ? cmp(x[spec.key], y[spec.key]) : cmp(y[spec.key], x[spec.key])));
+      markSort($('#' + tableId), spec); return out;
+    };
     const tb1 = $('#g-theme-table tbody'); tb1.replaceChildren();
-    trows.forEach((r) => {
+    gSort(trows, 'g-theme-table').forEach((r) => {
       const tr = h('tr', 'click'); tr.dataset.kind = 'theme'; tr.dataset.name = r.theme;
       if (S.gsel && S.gsel.kind === 'theme' && S.gsel.name === r.theme) tr.classList.add('sel');
       const key = h('td', 'key', r.theme);
@@ -2616,8 +2661,8 @@ defCalc('industry_perf', {
     const byInd = new Map();
     pass.forEach((r) => { const k = r[S.level] || 'Other'; if (!byInd.has(k)) byInd.set(k, []); byInd.get(k).push(r); });
     const tb2 = $('#g-industry-table tbody'); tb2.replaceChildren();
-    [...byInd].map(([industry, rs]) => ({ industry, rs: rs.sort(byGain) }))
-      .sort((a2, b2) => (b2.rs.length - a2.rs.length) || byAvg(avg(a2.rs), avg(b2.rs)))
+    gSort([...byInd].map(([industry, rs]) => ({ industry, rs: rs.sort(byGain), n: rs.length, avg: avg(rs) }))
+      .sort((a2, b2) => (b2.n - a2.n) || byAvg(a2.avg, b2.avg)), 'g-industry-table')
       .forEach(({ industry, rs }) => {
         const tr = h('tr', 'click'); tr.dataset.kind = 'industry'; tr.dataset.name = industry;
         if (S.gsel && S.gsel.kind === 'industry' && S.gsel.name === industry) tr.classList.add('sel');
@@ -2636,7 +2681,8 @@ defCalc('industry_perf', {
     $('#g-list-h').textContent = (S.gsel ? 'Today’s ' + word.toLowerCase() + ' · ' + S.gsel.name : 'Today’s ' + word.toLowerCase()) + (ss ? ' · ' + scanName(SCAN.g) + ' only' : '') + (rows.length > LIST_MAX ? ' (first ' + LIST_MAX + ' of ' + rows.length + ')' : '');
     sortStocks(rows, 'g-table', { key: 'chg_1d', dir: down ? 1 : -1 });
     S.gShown = { name: word + (ss ? ' ' + scanName(SCAN.g) : '') + (S.gsel ? ' ' + S.gsel.name : ''), rows: rows.slice(0, LIST_MAX) };   /* for Download for TradingView */
-    rows.slice(0, LIST_MAX).forEach((r) => tb.append(stockRow(r, ['symbol', 'name', 'chg_1d', 'trend', 'rel_vol', 'price', 'adr_20', 'dvol', 'vs_200', 'vs_50e', 'mcap_b', 'avg_vol_30d', 'chg_1w', 'chg_1m', 'chg_3m', 'ind', 'themes', 'index'], symMap)));
+    const gRoles = new Map(rows.slice(0, LIST_MAX).map((r) => [r.symbol, roleAny(r, S.gsel && (S.gsel.kind === 'theme' || S.level === 'grp') ? S.gsel : null)]).filter((x) => x[1]));
+    rows.slice(0, LIST_MAX).forEach((r) => tb.append(stockRow(r, ['symbol', 'name', 'chg_1d', 'trend', 'rel_vol', 'price', 'adr_20', 'dvol', 'vs_200', 'vs_50e', 'mcap_b', 'avg_vol_30d', 'chg_1w', 'chg_1m', 'chg_3m', 'ind', 'themes', 'index'], symMap, null, null, gRoles)));
   };
 
   /* your rules for the graded list (the user, Nov 7 2026: "I want to be able to adjust them myself"; option 2): saved to
@@ -3033,7 +3079,7 @@ defCalc('industry_perf', {
     rows.forEach((r) => {
       const tr = h('tr'); tr.dataset.key = r.symbol;
       const key = h('td', 'key');
-      const a = h('a', 'tgr-tk', r.symbol); a.href = tv(r.tv_symbol || r.symbol); a.target = TVTAB; key.append(a);
+      const a = h('a', 'tgr-tk', r.symbol); a.href = tv(r.tv_symbol || r.symbol); a.target = TVTAB; key.append(a); addRole(key, r.symbol);
       if (r.ep === true || r.ep === 'true') { const e = h('span', 'tgr-gm', 'EP'); e.setAttribute('aria-label', 'Episodic pivot size gap and volume'); key.append(e); }
       { const sh = r.direction === 'down' ? shortSetup({ chg: num(r.gap_pct), last: num(r.pm_last), mcap_b: num(r.mcap_b), adv: num(r.avg_vol_30d), dvol_m: num(r.dvol_20_m), close: num(r.prev_close), ema50: num(r.ema50), sma200: num(r.sma200) },
           earnReact(r.scan_date).get(r.symbol), (r.cg && r.cg.catalyst) || '') : null;       /* 🔻 the same mark on the graded gap-downs */
@@ -3373,12 +3419,12 @@ defCalc('industry_perf', {
       if (!c.own) p.append(h('span', 'tgr-lbl', ' (a headline: the code has no filing or release on it yet)'));
       body.append(p);
       if (c.what) { const w = h('p', 'tgr-note'); w.style.margin = '2px 0 2px 14px'; w.append(h('b', '', 'What the news is: '), c.what); body.append(w); }
-      (c.peers || []).forEach((t) => body.append(row('Its theme, ' + t.theme + ' (up 3%+)', '', t.stocks, 0)));
+      (c.peers || []).forEach((t) => body.append(row('Its theme, ' + t.theme + ' (up 3%+)', '', t.stocks, t.stars || 0)));
       if ((c.read || []).length) {
         const q = h('p', 'tgr-note'); q.style.margin = '4px 0 2px 14px';
-        q.append(h('b', 'tgr-up', 'Read-through: ' + c.chain), h('span', 'tgr-lbl', ' · the other themes this news speaks for, up 1%+, ★ = top 2'));
+        q.append(h('b', 'tgr-up', 'Read-through: ' + c.chain), h('span', 'tgr-lbl', ' · the other themes this news speaks for, up 1%+, ★ = the theme\u2019s leaders'));
         body.append(q);
-        c.read.forEach((t) => body.append(row(t.theme, '', t.stocks, 2)));
+        c.read.forEach((t) => body.append(row(t.theme, '', t.stocks, t.stars === undefined ? 2 : t.stars)));
       }
     });
   };
@@ -3445,7 +3491,7 @@ defCalc('industry_perf', {
     rows.slice(0, LIST_MAX).forEach((r) => {
       const tr = h('tr');
       const key = h('td', 'key');
-      const a = h('a', 'tgr-tk', r.symbol); a.href = tv(r.tv_symbol || r.symbol); a.target = TVTAB; key.append(a);
+      const a = h('a', 'tgr-tk', r.symbol); a.href = tv(r.tv_symbol || r.symbol); a.target = TVTAB; key.append(a); addRole(key, r.symbol);
       if (r.grade) { const gb = h('span', 'tgr-grade g' + r.grade, r.grade); gb.style.marginLeft = '5px'; gb.title = r.g_reason; key.append(gb); }
       if (r.ep) key.append(h('span', 'tgr-gm', 'EP'));
       if (r.short) shortMark(key, r.short);
@@ -3563,10 +3609,11 @@ defCalc('industry_perf', {
       if (opt && opt.remove) { doc.removed = doc.removed || {}; doc.removed[sym] = { launch: opt.remove, at: nyIso() }; }
       if (opt && opt.removeSetup) { doc.removed_setups = doc.removed_setups || {}; doc.removed_setups[sym] = { added: opt.removeSetup, at: nyIso() }; }
       if (opt && opt.removeList) { doc.removed_lists = doc.removed_lists || {}; const rl = (doc.removed_lists[opt.removeList.list] = doc.removed_lists[opt.removeList.list] || {}); rl[sym] = { added: opt.removeList.added, at: nyIso() }; }
+      if (opt && opt.addList) { doc.added_lists = doc.added_lists || {}; const al = (doc.added_lists[opt.addList.list] = doc.added_lists[opt.addList.list] || {}); al[sym] = { date: opt.addList.date, at: opt.addList.at }; }
       if (opt && opt.removeStart) { doc.removed_starts = doc.removed_starts || {}; doc.removed_starts[sym] = { date: opt.removeStart, at: nyIso() }; }
       if (opt && opt.removeHve) { doc.removed_hve = doc.removed_hve || {}; doc.removed_hve[sym] = { date: opt.removeHve, at: nyIso() }; }
       if (opt && opt.removeTrend !== undefined) { doc.removed_trend = doc.removed_trend || {}; doc.removed_trend[sym] = { added: opt.removeTrend, at: nyIso() }; }
-      const body = { message: (opt && opt.removeHve ? 'Remove ' + sym + ' from HVE' : opt && opt.removeStart ? 'Remove ' + sym + ' from Start days' : opt && opt.removeList ? 'Remove ' + sym + ' from ' + opt.removeList.list : opt && opt.removeTrend !== undefined ? 'Remove ' + sym + ' from TREND' : opt && opt.removeSetup ? 'Remove ' + sym + ' from 3-SETUPS' : opt && opt.remove ? 'Remove ' + sym + ' from Launches' : (on ? 'Follow ' : 'Stop following ') + sym) + ' (portal)', content: b64(JSON.stringify(doc, null, 1) + '\n'), branch: 'main' };
+      const body = { message: (opt && opt.addList ? 'Add ' + sym + ' to ' + opt.addList.list + ' from ' + opt.addList.date : opt && opt.removeHve ? 'Remove ' + sym + ' from HVE' : opt && opt.removeStart ? 'Remove ' + sym + ' from Start days' : opt && opt.removeList ? 'Remove ' + sym + ' from ' + opt.removeList.list : opt && opt.removeTrend !== undefined ? 'Remove ' + sym + ' from TREND' : opt && opt.removeSetup ? 'Remove ' + sym + ' from 3-SETUPS' : opt && opt.remove ? 'Remove ' + sym + ' from Launches' : (on ? 'Follow ' : 'Stop following ') + sym) + ' (portal)', content: b64(JSON.stringify(doc, null, 1) + '\n'), branch: 'main' };
       if (sha) body.sha = sha;
       const p = await fetch(url, { method: 'PUT', headers: hd, body: JSON.stringify(body) });
       if (p.ok) return true;
@@ -3625,6 +3672,42 @@ defCalc('industry_perf', {
         toast(r.symbol + ' removed from ' + list + ' on every device: it comes back only on a new ' + (list === '1-EP/GAP' ? 'gap' : 'up day') + ' on a later day. Its other lists keep it.');
       }
     } catch (e) { toast('Not saved: ' + e.message + '.'); }
+    draw();
+  };
+  /* Add on 1-EP/GAP (the user, Dec 2 2026: "all rules applys to it, after i add i would choose the date of ep as well"):
+     saved to setups/picks.json "added_lists" {"1-EP/GAP": {symbol: {date, at}}}; the evening scan (scanner/run.py
+     hand_adds) puts it on from that EP day if every rule to stay on still holds, else says why not (latest.json
+     hand_adds). Until then it shows here as waiting */
+  const WLADD = 'radar-wl-added';
+  const wlAdds = () => {   /* symbol -> {date, at}: the saved ones, plus this device's newer clicks */
+    const out = Object.assign({}, ((PICKS && PICKS.added_lists) || {})['1-EP/GAP'] || {});
+    try { Object.entries(JSON.parse(localStorage.getItem(WLADD) || '{}') || {}).forEach(([s, v]) => { if (v && (!out[s] || (out[s].at || '') < (v.at || ''))) out[s] = v; }); } catch (e) { /* private window */ }
+    return out;
+  };
+  const drawWlAdd = (doc) => {
+    const on = S.wl === '1-EP/GAP', note = $('#wl-add-note');
+    $('#wl-add-bar').hidden = !on;
+    const done = (doc && doc.hand_adds) || {}, parts = [];
+    if (on) Object.entries(wlAdds()).sort((a, c) => ((a[1].at || '') < (c[1].at || '') ? 1 : -1)).forEach(([s, v]) => {
+      const r = done[s + '|' + (v.at || '')];
+      if (!r) parts.push(s + ' from ' + fDate(v.date) + ': waiting for the evening scan');
+      else if (r.result !== 'added' && doc && r.on === doc.date) parts.push(s + ': not added: ' + r.why.replace(/^added by you,? ?/, ''));
+    });
+    note.hidden = !parts.length;
+    note.textContent = parts.length ? 'Your adds: ' + parts.join(' · ') + '.' : '';
+  };
+  const addListed = async (sym, day, btn) => {
+    btn.disabled = true; btn.textContent = 'Saving…';
+    const at = nyIso();
+    try {
+      if (await savePick(sym, pickedNow().has(sym), { addList: { list: '1-EP/GAP', date: day, at }, keepPick: true })) {
+        let g = {}; try { g = JSON.parse(localStorage.getItem(WLADD) || '{}') || {}; } catch (e) { /* private window */ }
+        g[sym] = { date: day, at }; try { localStorage.setItem(WLADD, JSON.stringify(g)); } catch (e) { /* private window */ }
+        toast(sym + ' saved for 1-EP/GAP from the ' + fDate(day) + ' gap: the evening scan puts it on if no rule has taken it off since (the close under the pre-gap close, 2 closes under the 50 EMA), else it says why not here.');
+        $('#wl-add').value = '';
+      }
+    } catch (e) { toast('Not saved: ' + e.message + '.'); }
+    btn.disabled = false; btn.textContent = 'Add';
     draw();
   };
   /* ✕ on the Start days table (the user, Nov 15 2026: "i want to add x sign so any tickers doesnt look to me manually i can
@@ -3745,8 +3828,8 @@ defCalc('industry_perf', {
     const nb = Ls.delete_after_closes_below_ema50, nd = Ls.new_mover_days_without_setup;
     const T = X['DAILY TIGHTNESS'], M6 = X['MOMENTUM-6M'];
     const R = {
-      '1-EP/GAP': ['a gap up of more than ' + X['EP-GAPUP-BREAKOUT'].gap_pct + '% at the open with relative volume ' + X['EP-GAPUP-BREAKOUT'].rel_vol + '× or more' + (X['EP-GAPUP-BREAKOUT'].close_chg_pct ? ', and the day closes up ' + X['EP-GAPUP-BREAKOUT'].close_chg_pct + '% or more (a gap that fades goes on 1-UPDAY if it still closes up ' + X['HOTTEST STOCKS'].chg_pct + '%+)' : '') + '. No 200 SMA rule. Section = the gap day (a new gap moves it to the newer section).',
-        nb + ' closes in a row below the 50 EMA' + (Ls.delete_below_gap_low ? ', a close below the gap day\'s low' : '') + (Ls.delete_below_pre_gap_close ? ', or a close below the close of the day before the gap (the whole gap given back; a dip under the gap day\'s low that holds inside the gap stays)' : '') + '. No time limit otherwise.'],
+      '1-EP/GAP': ['a gap up of more than ' + X['EP-GAPUP-BREAKOUT'].gap_pct + '% at the open with relative volume ' + X['EP-GAPUP-BREAKOUT'].rel_vol + '× or more' + (X['EP-GAPUP-BREAKOUT'].close_chg_pct ? ', and the day closes up ' + X['EP-GAPUP-BREAKOUT'].close_chg_pct + '% or more (a gap that fades goes on 1-UPDAY if it still closes up ' + X['HOTTEST STOCKS'].chg_pct + '%+)' : '') + '. No 200 SMA rule.' + (X['EP-GAPUP-BREAKOUT'].under_ema50_close_high_days ? ' A gap day that closes under the 50 EMA still counts when it gapped ' + (X['EP-GAPUP-BREAKOUT'].under_ema50_gap_pct || X['EP-GAPUP-BREAKOUT'].gap_pct) + '%+ and closes over its highest close of the previous ' + X['EP-GAPUP-BREAKOUT'].under_ema50_close_high_days + ' sessions (1 month).' : '') + ' Section = the gap day (a new gap moves it to the newer section). Or your Add (the box above): the EP day you pick is its gap day, with no test to get on; the evening scan puts it on only if no rule below has taken it off since that day, else says why not.',
+        (X['EP-GAPUP-BREAKOUT'].under_ema50_close_high_days ? 'For one that came on under the 50 EMA, no 50 EMA rule until its first close over it. Otherwise ' : '') + nb + ' closes in a row below the 50 EMA' + (Ls.delete_below_gap_low ? ', a close below the gap day\'s low' : '') + (Ls.delete_below_pre_gap_close ? ', or a close below the close of the day before the gap (the whole gap given back; a dip under the gap day\'s low that holds inside the gap stays)' : '') + '. No time limit otherwise.'],
       '1-UPDAY': ['up ' + X['HOTTEST STOCKS'].chg_pct + '% or more on the day with relative volume ' + X['HOTTEST STOCKS'].rel_vol + '× or more. No 200 SMA rule. Section = the up day.',
         nb + ' closes in a row below the 50 EMA' + (Ls.delete_below_upday_low ? ', a close below the low of the day it came on the list (a later up day moves it to that day\'s section and ' + (nd ? 'restarts the ' + nd + ' days, but ' : '') + 'doesn\'t raise that low)' : '') + (nd ? ', or ' + nd + ' trading days without reaching 3-SETUPS.' : '. No time limit otherwise. A stock that is also on 1-EP/GAP shows there only (back here if it leaves 1-EP/GAP and still holds its line).')],
       '2-POOL': ['a first close back above the 50 EMA after ' + X['50 EMA FIRST CLOSE'].closes_below_before + '+ closes below it (section "50 EMA reclaim"), or, refreshed every ' + day +
@@ -4006,7 +4089,7 @@ defCalc('industry_perf', {
     sortRows(B, bt, { key: 'date', dir: -1 }, ['symbol', 'play', 'date', 'first', 'status'], '');
     bt.forEach((x) => {
       const tr = h('tr');
-      tr.append(tkCell(x.symbol, x.tv), h('td', 'nw', x.play + ' EMA'), h('td', 'nw', fDate(x.date).replace(/, \d{4}$/, '') + ' ' + (x.time || '')), h('td', 'num', fPrice(x.entry)), h('td', 'num', fPrice(x.stop)),
+      tr.append(tkCell(x.symbol, x.tv, true), h('td', 'nw', x.play + ' EMA'), h('td', 'nw', fDate(x.date).replace(/, \d{4}$/, '') + ' ' + (x.time || '')), h('td', 'num', fPrice(x.entry)), h('td', 'num', fPrice(x.stop)),
         h('td', 'nw', x.first ? fDate(x.first).replace(/, \d{4}$/, '') : '—'), h('td', 'nw' + (/^open|first sale/.test(x.status) ? ' tgr-up' : ''), x.status + (x.exit ? ' ' + fDate(x.exit).replace(/, \d{4}$/, '') : '')),
         h('td', 'num ' + tone(x.r), num(x.r) === null ? '—' : (x.r > 0 ? '+' : '') + x.r.toFixed(2) + 'R'));
       bb.append(tr);
@@ -4171,7 +4254,7 @@ defCalc('industry_perf', {
     sortRows(B, shown, { key: 'date', dir: -1 }, ['symbol', 'date', 'kind', 'status'], '');
     shown.forEach((x) => {
       const tr = h('tr'), open = /^open/.test(x.status), pct = num(x.pct) !== null ? x.pct : num(x.pct_now);
-      tr.append(tkCell(x.symbol, x.tv), h('td', 'nw', fDate(x.date).replace(/, \d{4}$/, '') + ' ' + (x.time || '')), h('td', 'nw', x.kind || ''), h('td', 'num', fPrice(x.entry)), h('td', 'num', fPrice(x.stop)),
+      tr.append(tkCell(x.symbol, x.tv, true), h('td', 'nw', fDate(x.date).replace(/, \d{4}$/, '') + ' ' + (x.time || '')), h('td', 'nw', x.kind || ''), h('td', 'num', fPrice(x.entry)), h('td', 'num', fPrice(x.stop)),
         h('td', 'nw' + (open ? ' tgr-up' : ''), x.status + (x.exit_date && x.exit_date !== x.date ? ' ' + fDate(x.exit_date).replace(/, \d{4}$/, '') : '') + (num(x.exit) !== null && !/^stopped$/.test(x.status) ? ' at ' + fPrice(x.exit) : '')),
         h('td', 'num ' + tone(pct), pct === null ? '—' : p1(pct, true) + (open && num(x.pct) === null ? ' (at the close)' : '')), h('td', 'num ' + tone(x.r), num(x.r) === null ? '—' : (x.r > 0 ? '+' : '') + Number(x.r).toFixed(2) + 'R'));
       bb.append(tr);
@@ -4212,6 +4295,7 @@ defCalc('industry_perf', {
     const LT = WLD && WLD < todayNY() ? liveTrigs() : new Map();
     all.forEach((r) => { const ts = LT.get(r.symbol); r.lt = ts || null; if (S.wl === '3-SETUPS' && ts && ts.some((t) => !t.lost)) r.section = 'Triggered today'; });
     document.querySelectorAll('.tgr-seg[data-k="wl"] button').forEach((b) => { const n = b.dataset.v === 'DIP' ? (DIP && S.wl === 'DIP' ? (S.dipShown || []).length : null) : b.dataset.v === 'EP PULLBACKS' ? (EPPD && S.wl === 'EP PULLBACKS' ? (S.eppShown || []).length : null) : b.dataset.v === 'PARABOLIC' ? (PARAD ? Object.keys(PARAD.rows || {}).length : null) : b.dataset.v === 'HVE' ? (HVED ? hveAll().length : null) : b.dataset.v === 'START DAYS' ? sdCount() : b.dataset.v === 'TREND' ? (doc ? (S.wl === 'TREND' ? all.length : trendSrc(doc).length) : null) : doc && doc.counts ? doc.counts[b.dataset.v] : null; b.textContent = b.dataset.v + (n === null || n === undefined ? '' : ' (' + n + ')'); });
+    drawWlAdd(doc);
     $('#wl-time').textContent = doc ? 'Scan of the ' + fDate(doc.date) + ' close' : st('setups').status === 'error' ? 'Could not load the lists' : '—';
     const rules = wlRules(S.wl, doc && doc.settings), rbox = $('#wl-rules');
     $('#wl-rules-sum').textContent = 'The rules of ' + S.wl;
@@ -4268,7 +4352,7 @@ defCalc('industry_perf', {
     rows.forEach((r) => {
       const tr = h('tr'); tr.dataset.key = r.symbol;
       const key = h('td', 'key');
-      const a = h('a', 'tgr-tk', r.symbol); a.href = tv(r.tv_symbol); a.target = TVTAB; key.append(a);
+      const a = h('a', 'tgr-tk', r.symbol); a.href = tv(r.tv_symbol); a.target = TVTAB; key.append(a); addRole(key, r.symbol);
       wlTags(key, r.symbol);     /* the Trend tag and the Momentum tag (the user, Nov 21 2026) */
       if (S.wl === '1-EP/GAP') epDayTags(key, r);
       if (S.wl !== 'TREND') hveTag(key, r.symbol);       /* HVE / HVIPO / HV1: also on the HVE list (the user, Dec 1 2026) */     /* FADED / UNDER 21D HIGH: how its EP day ended */
@@ -4347,6 +4431,18 @@ defCalc('industry_perf', {
     if (day && day > todayNY()) { toast('Pick today or an earlier day.'); return; }
     followPick(sym, true, btn, { added: day ? day + 'T16:30:00' : undefined, from: 'Launches tab (by hand)' })
       .then(() => { btn.disabled = false; btn.textContent = 'Follow'; $('#ln-add').value = ''; });
+  });
+  $('#wl-add-go').addEventListener('click', () => {
+    const btn = $('#wl-add-go'), sym = $('#wl-add').value.trim().toUpperCase().replace(/\s+/g, ''), day = $('#wl-add-date').value;
+    if (!/^[A-Z][A-Z0-9.\-]{0,11}$/.test(sym)) { toast('Type a ticker first, like CBRS.'); return; }
+    if (!day) { toast('Pick the EP day (the gap day) too.'); return; }
+    if (day > todayNY()) { toast('Pick today or an earlier day.'); return; }
+    const known = BASE && BASE.stocks.some((r) => r.symbol === sym);
+    if (BASE && !known) { toast(sym + ' isn\'t in the scanner\'s stock list (US stocks over $700M market cap), so it can\'t be added.'); return; }
+    const doc = st('setups').status === 'ok' ? st('setups').data : null;
+    const row = doc && (doc.lists['1-EP/GAP'] || []).find((r) => r.symbol === sym);
+    if (row && !(wlGone('1-EP/GAP')[sym] !== undefined && (row.added || '') <= wlGone('1-EP/GAP')[sym])) { toast(sym + ' is already on 1-EP/GAP (added ' + fDate(row.added) + ').'); return; }
+    addListed(sym, day, btn);
   });
   /* the RS dropdown and the Trend tick boxes, built into each .tgr-flt box */
   document.querySelectorAll('.tgr-flt').forEach((box) => {
@@ -4533,7 +4629,7 @@ defCalc('industry_perf', {
   };
   /* Start days: did the start day close above the highest close of the 21 sessions before it (launch.json date_vs_hc21_pct) */
   const hc21Cell = (r) => { const v = num(r.date_vs_hc21_pct); const td = h('td', 'num nw' + (v === null ? '' : v > 0 ? ' tgr-up' : ''), v === null ? '—' : (v > 0 ? 'Yes ' : 'No ') + p1(v, true)); if (v !== null) td.title = 'The start day closed ' + Math.abs(v).toFixed(1) + '% ' + (v > 0 ? 'above' : 'under') + ' the highest close of the 21 sessions before it'; return td; };
-  const tkCell = (sym, tvs) => { const td = h('td', 'key'); const a = h('a', 'tgr-tk', sym); a.href = tv(tvs || sym); a.target = TVTAB; td.append(a); return td; };
+  const tkCell = (sym, tvs, noTag) => { const td = h('td', 'key'); const a = h('a', 'tgr-tk', sym); a.href = tv(tvs || sym); a.target = TVTAB; td.append(a); if (!noTag) addRole(td, sym); return td; };
   const gradeCell = (g) => { const td = h('td', ''); if (g) td.append(h('span', 'tgr-grade g' + g[0], g)); else td.textContent = '—'; return td; };
   /* the kind of launch day: the strongest one it fits, then the others (your request, Nov 2 2026) */
   const lnTypes = (r, lag) => {
@@ -6782,7 +6878,7 @@ defCalc('industry_perf', {
   const isStock = (t) => { const r = t.querySelector('tbody tr'); return !!(r && r.firstElementChild && r.firstElementChild.querySelector('.tgr-tk')); };
   const thKey = (th, i, seen) => {
     const b = th.querySelector('.tgr-th');
-    let k = b && b.dataset.sort ? b.dataset.sort : 'h:' + (th.textContent.split(/[:(]/)[0].trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || String(i));
+    let k = th.dataset.ck ? th.dataset.ck : b && b.dataset.sort ? b.dataset.sort : 'h:' + (th.textContent.split(/[:(]/)[0].trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || String(i));
     while (seen.has(k)) k += '+';
     seen.add(k); return k;
   };
@@ -7355,9 +7451,12 @@ defCalc('industry_perf', {
       PML = pml; ETF = etfs; REV = rev;
       if (!BASE || build[0].built_at !== lastBuilt) {
         const [stocks, themes] = await Promise.all([getJson(sha, 'stocks.json'), getJson(sha, 'themes.json')]);
-        /* each stock's industry group (Nov 3 2026): its business-line group when it moves with it, else "<industry> · other" */
+        /* each stock's industry group (Nov 3 2026): its business-line group when it moves with it, else "<industry> · other";
+           grk = that key, for ranks and tiers. grp = where the Groups list shows it (the user, Dec 2 2026: "is there even a
+           name software other industry group ... they should belong to real industry group"): its own business line
+           (group_home) even when it does not move with it, greyed there; "· other" only for a stock with no business line */
         const hasGroups = stocks.some((r) => r.group);
-        stocks.forEach((r) => { r.grp = hasGroups ? (r.group || (r.industry || 'Other') + ' · other') : r.industry; });
+        stocks.forEach((r) => { r.grk = hasGroups ? (r.group || (r.industry || 'Other') + ' · other') : r.industry; r.grp = hasGroups ? (r.group || r.group_home || r.grk) : r.industry; });
         BASE = { stocks, themes }; lastBuilt = build[0].built_at;
         /* the Trend: from stocks.json; until the nightly build carries it, from trend.json (radar-tools trendnow) of the same close */
         if (!stocks.some((x) => x.tr)) {

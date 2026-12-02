@@ -71,7 +71,7 @@ def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None, mcap=None):
         lead[sym] = (q, w, nw)
     mem = {t["theme"]: (t.get("members") or "").split() for t in themes if t.get("theme")}
     try:                                                # the read-through of each leader's news (never stops the alert)
-        cards = readthrough.find(pm_rows, news, themes, readthrough.listed_of(doc), mcap=mcap)
+        cards = readthrough.find(pm_rows, news, themes, readthrough.listed_of(doc), mcap=mcap, leaders=readthrough.leaders_of(doc))
         rt, rtb = {c["sym"]: readthrough.line(c) for c in cards}, {c["sym"]: readthrough.line(c, brief=True) for c in cards}
     except Exception as e:
         print(f"newsgap: no read-through: {e!r}", file=sys.stderr)

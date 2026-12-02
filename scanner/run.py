@@ -113,6 +113,74 @@ def tdays_between(dates, a, b):
         return 0
 
 
+def ep_exit(e, st, i, L, nb):
+    """why a 1-EP/GAP row comes off at bar i (None: it stays). The same rules for a scan's EP and one you added by hand.
+    An EP that came on under its 50 EMA (EP-UNDER-50, Dec 2 2026): the 50 EMA rule is off until its first close over the
+    50 EMA (this clears under50); the pre-gap close (the whole gap given back) still takes it off"""
+    pre = L.get("delete_below_pre_gap_close") and e.get("pre_close") and st.c[i] < e["pre_close"]
+    if e.get("under50"):
+        if st.c[i] > st.ema50[i]:
+            e["under50"] = False
+        return f"closed below the pre-gap close {e['pre_close']} (the gap is given back)" if pre else None
+    if st.below50(i, nb):
+        return f"{nb} closes in a row below the 50 EMA"
+    if pre:
+        return f"closed below the pre-gap close {e['pre_close']} (the gap is given back)"
+    if L["delete_below_gap_low"] and st.c[i] < e["low"]:
+        return f"closed below the gap low {e['low']}"
+    return None
+
+
+def hand_adds(state, stocks, cfg, cal, log, last, added):
+    """1-EP/GAP by hand (the user, Dec 2 2026: "all rules applys to it, after i add i would choose the date of ep as well"):
+    the portal's Add saves setups/picks.json "added_lists" {"1-EP/GAP": {symbol: {date, at}}}. Once per add (state
+    hand_done, keyed symbol|at), after the evening's days: the EP date you chose is the gap day (its low = the gap low, the
+    close before it = the pre-gap close, under its 50 EMA that day = the 50 EMA rule waits for its first close over it), no
+    test to get on (you decided), then every rule to stay on is replayed from the day after to the last close; if one would
+    already have taken it off, it is not added and the scan's changes say why. A date after the last close waits for its scan."""
+    L = cfg["lists"]
+    nb = L["delete_after_closes_below_ema50"]
+    lists = state["lists"]
+    done = state.setdefault("hand_done", {})
+    for sym, a in ((added or {}).get("1-EP/GAP") or {}).items():
+        a = a or {}
+        d0, at = a.get("date") or "", a.get("at") or ""
+        key = sym + "|" + at
+        if key in done or not d0 or d0 > last:
+            continue
+
+        def res(ok, why):
+            done[key] = dict(date=d0, at=at, result="added" if ok else "not added", why=why, on=last)
+            log.append(dict(date=last, list="1-EP/GAP", sym=sym, action="added" if ok else "not added", why=why))
+
+        st = stocks.get(sym)
+        if st is None or last not in st.pos:
+            res(False, "added by you, but it is not in the scan's range (market cap, or no prices)")
+            continue
+        if d0 not in st.pos or st.pos[d0] < 1:
+            res(False, f"added by you from {d0}, but there is no trading day {d0} in its prices")
+            continue
+        if sym in lists["1-EP/GAP"]:
+            res(False, f"added by you, but it is already on 1-EP/GAP (added {lists['1-EP/GAP'][sym].get('added')})")
+            continue
+        k0 = st.pos[d0]
+        gap = round(100 * (st.o[k0] / st.c[k0 - 1] - 1), 1)
+        e = dict(section=d0, low=round(float(st.l[k0]), 4), pre_close=round(float(st.c[k0 - 1]), 4), added=d0, promoted=False,
+                 under50=bool(st.c[k0] <= st.ema50[k0]), hand=True, hand_at=at,
+                 why=f"added by you: gap {gap:+.1f}%, rel vol {st.relvol[k0]:.1f}")
+        out = None
+        for i in range(k0 + 1, st.pos[last] + 1):
+            why = ep_exit(e, st, i, L, nb)
+            if why:
+                out = f"added by you from {d0}, but on {st.dates[i]} it {why}"
+                break
+        if out:
+            res(False, out)
+            continue
+        lists["1-EP/GAP"][sym] = e
+        res(True, e["why"] + f" (from the {d0} close)")
+
+
 def step(state, d, stocks, cfg, cal, log):
     L = cfg["lists"]
     lists = state["lists"]
@@ -155,7 +223,8 @@ def step(state, d, stocks, cfg, cal, log):
     for name, gone in (state.get("_removed_lists") or {}).items():
         for sym, g in (gone or {}).items():
             e = lists.get(name, {}).get(sym) if name in ("1-EP/GAP", "1-UPDAY") else None
-            if e and (e.get("added") or "") <= ((g or {}).get("added") or ""):
+            # a stock you added by hand after that x (its hand_at later than the x's at) stays
+            if e and (e.get("added") or "") <= ((g or {}).get("added") or "") and not (e.get("hand_at") and e["hand_at"] > ((g or {}).get("at") or "")):
                 remove(name, sym, "removed by you (the x on the Watchlist)")
 
     # 1) deletes
@@ -167,12 +236,14 @@ def step(state, d, stocks, cfg, cal, log):
                 continue
             i = st.pos[d]
             e = lists[name][sym]
-            if st.below50(i, nb):
+            if name == "1-EP/GAP":
+                why = ep_exit(e, st, i, L, nb)
+                if why:
+                    remove(name, sym, why)
+            elif st.below50(i, nb):
                 remove(name, sym, f"{nb} closes in a row below the 50 EMA")
-            elif name == "1-EP/GAP" and L.get("delete_below_pre_gap_close") and e.get("pre_close") and st.c[i] < e["pre_close"]:
-                remove(name, sym, f"closed below the pre-gap close {e['pre_close']} (the gap is given back)")
-            elif ((name == "1-EP/GAP" and L["delete_below_gap_low"]) or (name == "1-UPDAY" and L["delete_below_upday_low"])) and st.c[i] < e["low"]:
-                remove(name, sym, "closed below the " + ("gap" if name == "1-EP/GAP" else "up-day") + f" low {e['low']}")
+            elif name == "1-UPDAY" and L["delete_below_upday_low"] and st.c[i] < e["low"]:
+                remove(name, sym, f"closed below the up-day low {e['low']}")
             # the 15 days without a setup: OFF (0) since Nov 21 2026 (the user: "take 15 day rule of for upday as well"; off
             # 1-EP/GAP since Nov 14: "lets take that 15 day clock, we dont need it there"); the setting is kept, 0 = off
             elif name == "1-UPDAY" and L["new_mover_days_without_setup"] and not e.get("promoted") and tdays_between(cal, e["added"], d) >= L["new_mover_days_without_setup"]:
@@ -200,12 +271,14 @@ def step(state, d, stocks, cfg, cal, log):
     # 2) step 1 and 2 additions
     for sym, h in hits.items():
         st = today[sym]; i = st.pos[d]
-        if "EP-GAPUP-BREAKOUT" in h:
+        if "EP-GAPUP-BREAKOUT" in h or "EP-UNDER-50" in h:
             gap = round(100 * (st.o[i] / st.c[i - 1] - 1), 1)
+            u50 = "EP-UNDER-50" in h
             # pre_close: the close before the gap, the line an EP has to hold (the first gap's while it is on the list)
-            add("1-EP/GAP", sym, dict(section=d, low=round(float(st.l[i]), 4), why=f"gap +{gap}%, rel vol {st.relvol[i]:.1f}",
+            add("1-EP/GAP", sym, dict(section=d, low=round(float(st.l[i]), 4),
+                                      why=f"gap +{gap}%, rel vol {st.relvol[i]:.1f}" + (", under the 50 EMA, closed over its 1-month closing high" if u50 else ""),
                                       **({} if lists["1-EP/GAP"].get(sym, {}).get("pre_close") else dict(pre_close=round(float(st.c[i - 1]), 4)))))
-            lists["1-EP/GAP"][sym].update(added=d, promoted=False)   # a repeat gap moves it to today's section
+            lists["1-EP/GAP"][sym].update(added=d, promoted=False, under50=u50)   # a repeat gap moves it to today's section
         elif "HOTTEST STOCKS" in h:
             chg = round(100 * (st.c[i] / st.c[i - 1] - 1), 1)
             # the line it must hold = the low of the FIRST day it came on the list: a later up day moves it to today's
@@ -378,6 +451,8 @@ def write_outputs(state, stocks, cfg, P, log, d):
     changes = [x for x in log if x["date"] == d]
     doc = dict(date=d, made_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                counts={n: len(full[n]) for n in LISTS}, changes_today=changes, lists=full,
+               # your Adds on 1-EP/GAP the scan has read (symbol|at -> added / not added and why), for the portal
+               hand_adds=state.get("hand_done", {}),
                # the rules behind each list, for the portal's "what puts a stock on this list" box
                settings=dict(standard=cfg["standard"], screeners=cfg["screeners"], lists=cfg["lists"],
                              higher_high_low=cfg["lists"]["setups_higher_high_low"], msf="v29.4" + (" + " + ", ".join(f"{k}={v}" for k, v in cfg["msf"].items() if not k.startswith("_")) if any(not k.startswith("_") for k in cfg["msf"]) else "")))
@@ -471,6 +546,11 @@ def main():
     if not days:
         print("nothing new to process (last processed", state["asof"], ")")
         return
+    try:                                                # your Add on 1-EP/GAP (the portal saves it in picks.json)
+        added = json.load(open(os.path.join(OUT, "picks.json"))).get("added_lists") or {}
+    except Exception:
+        added = {}
+    hand_adds(state, stocks, cfg, cal, log, state["asof"], added)
     cutoff = (datetime.date.fromisoformat(last) - datetime.timedelta(days=45)).isoformat()
     state["log"] = [x for x in log if x["date"] >= cutoff]
     state["_cal"] = cal

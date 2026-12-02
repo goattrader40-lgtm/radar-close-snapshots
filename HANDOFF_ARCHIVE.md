@@ -6,6 +6,9 @@ and when something was decided. /wrapup adds newer sections at the top, under th
 
 ## Index (date · section)
 
+- Dec 2 2026 · Status at the end of the session "Radar: theme tightness and leader detection (Dec 1)" (Tue Dec 1 2026 ~4:45 PM ET - Wed Dec 2 ~9:15 AM ET; session_01PkbDaiSDjEa2bPYzbwVtG4)
+- Dec 2 2026 · Status at the end of the session "Radar: news mapping for sympathy plays (Dec 1)", its second day: the news map for other news (Wed Dec 2 2026 ~7:30 AM - ~1:30 PM ET; session_01PkbDakrRajyaVwo1CnKpbo)
+- Dec 2 2026 · Status at the end of the session "Radar: news mapping for sympathy plays (Dec 1)" (Tue Dec 1 2026 ~5:20 PM - ~7:30 PM ET; session_01PkbDakrRajyaVwo1CnKpbo)
 - Dec 2 2026 · Status of the session "Radar: FPS start day check (Dec 1)" (Tue Dec 1 2026 ~4:30 PM ET -; session_01PkbDak9t2ke3TGw7evkghZ; in progress)
 - Dec 1 2026 · Status at the end of the session "Radar: COHR gap out of base — no alert (Dec 1)" (Tue Dec 1 2026 ~10 AM - ~3:30 PM ET; session_01PkbDanPyQUWFp8Dzxw4eZW)
 - Dec 1 2026 · Status at the end of the session "Radar: why only BE as a heads up (Dec 1)" (Tue Dec 1 2026 ~1:25 PM - ~5 PM ET; session_01PkbDahhbBXmScmCcHeQjQA)
@@ -97,6 +100,271 @@ and when something was decided. /wrapup adds newer sections at the top, under th
 - Nov 1 2026 · Status at the end of the session before (Nov 1 2026, evening)
 - Nov 1 2026 · Tests run on Nov 1 2026 (test/pb1h)
 - Nov 8 2026 · Lines replaced in HANDOFF.md on Nov 8 2026 (the Session routine now says /start and /wrapup)
+
+## Status at the end of the session "Radar: theme tightness and leader detection (Dec 1)" (Tue Dec 1 2026 ~4:45 PM ET - Wed Dec 2 ~9:15 AM ET; session_01PkbDaiSDjEa2bPYzbwVtG4)
+
+- **LIVE (two go-lives on Wed Dec 2 2026: "Go live...." ~8:25 AM ET, branch test/theme-leaders; "Just go live. Just go live.
+  Just go live." ~8:50 AM ET, branch test/theme-leaders-relative, which replaced the first one's rule; both merged with main,
+  Launches rebuilt by picks.yml each time). NOT SEEN BY THE USER ON THE PORTAL YET (a session can't open github.io): the live
+  launch.json carries the tags (checked: 100 themes, 100 with a top leader, 30 split by line).** The user: "the way you tied this
+  some of themes not accurate.. inside optics&cpo .. some really making very similar moves, charts look alike and some laggard
+  ... cohr is leader - it has to detect top dog for the theme ... some really laggard example aaoi" (the fit score only says
+  the stocks move on the same days: AAOI 0.82 next to COHR 0.91).
+  1. **Top leader / Leader / Follower / Mid level / Laggard inside each theme and tight industry group; the levels are the
+     group's own** (scanner/launch.py group_rank: moves / tiers / tagged, GR_NEAR 0.25, GR_SMALL_B 2.0; launch.json group_rank
+     rows `lead`, `leaders`, `followers`, `lag`, `order_all`, `subs`). The user: "groups its own levels determines, in group we
+     have to have leader, and then the ones closely following ... even they are down.. (we already have rs, ranking etc to
+     decide if theme itself worth to trade)"; "if ETN, GEV, and CMI ... are the weakest of their line, then they are the weakest
+     in the group.. if you put something as a mid-level, but at the same time you say it is the weakest in the group, doesn't
+     make sense"; "even the whole group is bad.. if COHR is still the least bad, it's still the leader of the group". No test
+     on the stock itself. **Score** = its 1-month return + its 1-week return + the average of its % over / under its 21 EMA
+     and its 50 EMA ("we determined leader by 1month then 1 week weight, then adding 50 ema and 21 ema as a gauge"; "1 month
+     advance, then 7 day advance, then their market cap to decide leaders then followers and mid level and laggards"). **Top
+     leader** = the best score among the group's tradable stocks with a market cap of $2B+ ("bw is very small dog.. powl needs
+     to be leaders"; "we added market cap bcs tiny company cant be leader": BW $0.7B, POWL $6.7B); every group has one.
+     **Leader** = at least a quarter of the way from the group's middle stock (the median score) up to the top leader.
+     **Follower** = the same, or a score over the top leader's, with a market cap under $2B (a label, not a weaker trade).
+     **Laggard** = at least a quarter of the way from the middle stock down to the group's worst. **Mid level** = the rest.
+     Every stock of the group is tagged, the ones under the liquidity floors too.
+  2. **A theme's business lines apart** ("those belongs to different industry sub group.. electric equipment, industrial
+     machinery needs to be separated or sub category inside themes"): a theme with 2+ lines of 3+ stocks (a stock's line = the
+     Industry chip, ind_key) is read line by line, its own levels and top leader; the stocks of smaller lines together as
+     "Other lines" (their level in the whole theme, no top leader). 30 of 100 themes split.
+  3. **The page** (docs/index.html drawDrill / symbolCell / stockRow, Groups & Themes, a theme's or tight group's stock list):
+     the five tags next to the ticker, sorted "Leaders first" by default (new button; "Tightest first" and "Biggest move"
+     kept), laggards greyed out, a section header per business line with its top leader (only in the Leaders-first order); the
+     legend "About this list". A launch.json without the tags shows the list as before.
+  4. **The place "#2 of 14" and the Pre-market "#1 in group" tag follow the new order** (leaders, followers, mid level,
+     laggards, each by score; was the 1-, 3- and 6-month return): the #1 changed in ~140 of 299 groups. The legend says the 61%
+     leader figure was measured on the old order. Group ranks, Top / Strong tiers and RS are unchanged (compared with main's
+     code on the same bars). No alert, grade or list reads the tags.
+  Dec 1's closes (the live launch.json): Specialty Industrial Machinery: GNRC top leader, ITT leader; RRX, INIO mid; GEV, ETN,
+  CMI laggards. Electrical Equipment & Parts: POWL, AEIS; HUBB mid; FPS, NVT, VRT laggards. BW's small line: AMSC top leader,
+  BW follower. Optical Networking: COHR; FN, VIAV; CIEN, POET mid; LITE, AAOI laggards; the chip line MTSI. AI Cloud &
+  Data-Center Hosting: HUT top leader, WULF leader, SHAZ follower; CRWV, CIFR, CORZ, APLD mid ("putting crwv apld into same
+  category as hut wulf not right.. hut wulf, shaz already been at 21 ema yesterday": Nov 30 HUT 0.0%, WULF +2.9%, SHAZ -2.1% vs
+  their 21 EMA, CRWV -4.4%, APLD -8.5%); GLXY, NBIS, IREN laggards. Bitcoin Miners: RIOT; MARA mid; BTDR, CLSK laggards.
+  294 leaders, 30 followers, 295 laggards of 998.
+  Tested: `--regress` every agreed example the same (before and after each merge with main); radar-tools launchdry on each
+  test branch; the merged page in Chromium with the dry run's real file, desktop and phone, 0 errors, and with a launch.json
+  without the tags. No 2-year check (a tag; offered as "not needed", the user did not ask). Rules workbook: the rows "Place in
+  its group", "Top leader / Leader / Follower / Mid level / Laggard", "Business lines inside a theme".
+- **LIVE (the user's "go live.i want that to show everytwher ein wl and etc..", Wed Dec 2 2026 ~1:30 PM ET; branch
+  test/gainer-tags merged with main; the page only, no scan change, no Launches rebuild): the tag under the ticker on the other
+  tabs.** The user, on Today's gainers with Neoclouds picked: "all i need to show their tag, top leader laggard leader,
+  follower so i decide which one to trade" (not a new sort: I had first read it as "order the rows by level": no). docs/index.html
+  rolesOf / roleAny / roleSpan / roleTag / addRole: Today's gainers (stockRow), every Watchlist list (wl-table, START DAYS, HVE,
+  DIP, EP PULLBACKS, PARABOLIC, TREND), Launches and its tables (tkCell), Pre-market (graded gappers, the live scanner, the ★
+  launch watch). The tag = the stock's level in the theme picked on Gainers, else in its first theme (its business line where
+  the theme is split), else in its tight industry group; hover names the group; a stock in neither has no tag (about 1 in 3
+  rows has one); rows are not greyed out outside Groups & themes. The two small log tables (EP pullback buys, parabolic
+  events), the theme-event tables and the Changes table carry none. A loose "· other" bucket has no tags any more (also in
+  the Groups list's drill: it is no group). From the last close: the tags don't move during the day. Tested: every tab and
+  every Watchlist list in Chromium on the live data, desktop and phone, 0 errors, no row with two tags, a column sort on
+  Launches; `--regress` the same. Launches design: one pill under the ticker, nothing else (the user asked for it there).
+- **The first rule, live ~8:25 - ~8:50 AM Dec 2, replaced**: a test on the stock itself (leader = up on the month and the week,
+  over its 21 EMA, advance in the top half, $2B+; laggard = under its 21 EMA or 10%+ under its 50 EMA): a group with nothing up
+  on the month had no leader (29 of 100 themes), and ETN / GEV / CMI, the weakest of their line, read "mid level".
+- **Dropped on the way (the user's corrections)**: the 50 EMA as the laggard line and the 3-month return in the order (first
+  build); "over its 10, 21 and 50 EMA" for the top leader: my misreading of "obviously stock above all is the one leading"
+  ("i never said leader has to be above all").
+- **My studies, on the FIRST rule's tags, not the live levels (daily bars Jun 2024 - Oct 2026, today's theme members, 5,201
+  breakout days = up 4%+ on 1.5x+ volume, $10+, ADR 3.5%+, tagged the close before; the scripts were in the session's
+  scratchpad, not in the repo)**: over the 21 EMA and over the 50 EMA did the same (ran 20%+ in 20 sessions 37% / 37%, under
+  26% / 26%); month up 37% vs month down 26%; month down and week up (a bounce) averaged -1.0% and failed 37% in 5 sessions; a
+  leader's advance 37.5% with or without the EMAs; no leader's advance over / under the 21 EMA 35% / 25%; a leader's advance
+  with a cap under $2B 54% (173 cases); the #1 by any measure ran like the other leaders and failed more (35% vs 31%); ranking
+  by month + week vs the old 1 / 3 / 6 months: top half vs bottom half 4.1 vs 5.3 points; with 3 months added 5.6; month down
+  but 3 months up 33%, down on both 23%. Without a breakout day the tags predicted nothing. Told to the user: the absolute
+  state (month up, over the 21 EMA) mattered more than the place in the group; the user: the theme's own strength is the rank
+  and RS columns' job.
+- **Open, the user's call**: the 3-month return (asked "including 3month does it help?": a little; not built); "a quarter of
+  the way", $2B and month + week added are my numbers (told to the user); no study of the live group-relative levels; a
+  screenshot from the user's portal was never seen after the go-lives.
+- **First checks**: the user's portal: Groups & Themes, a theme's list shows the tags and the sections; launch.json group_rank
+  rows still carry `leaders` / `subs` and `near` after the 4:40 PM scan; Pre-market "#1 in group" on the new order.
+- **Branches**: test/theme-leaders and test/theme-leaders-relative are merged into main (nothing waiting for a go).
+- **How it went**: I rebuilt the rule six times in one night: I took "above all" as "above all its EMAs", put CRWV / APLD
+  with HUT / WULF, tested each stock on its own when the user meant its place in its group, and went silent for long stretches
+  ("you there?"). What worked: the user's own tickers checked on the numbers (the 21 EMA the day before, the month + week
+  advance) before building; one table of their names with the new tags.
+
+## Status at the end of the session "Radar: news mapping for sympathy plays (Dec 1)", its second day: the news map for other news (Wed Dec 2 2026 ~7:30 AM - ~1:30 PM ET; session_01PkbDakrRajyaVwo1CnKpbo)
+
+- **LIVE (the user's "Go live", Wed Dec 2 2026 morning; branch test/news-golive = main + this change; test/news-read is the
+  same build on an older main: don't merge that one, see "How it went"). NOT SEEN ON A LIVE SESSION: first run with the next
+  pre-market scans, the alert line Thu Dec 3 9:20-9:29.** **The news map for other news: the news read, the big-deal rule,
+  four chains.** The user: "come on..do that in a way it does for others as well..any news and gappers big ones"; "its about
+  mapping as well and depending on the news or earnings release ... that effects what themes, lines of business"; "spacex
+  deal, bloom energy deal, its a whole industry change ... if AEHR takes some kind of contract ... $50 million deal, its
+  totally different than what the spacex and bloom energy had, or ... hut deal had"; "its all about mapping it ... you mapped
+  the news. you mapped the chain ... either do it or leave it".
+  1. **The read** (new: radar/newsread.py): the kind of news from the code's own label (the News column: "Deal / contract",
+     "Contract / agreement" = a deal; "In the news" / an unclassified filing only with deal words), what is being bought or
+     built (TOPICS, the first that fits: nuclear power; AI data-center capacity; power for an AI data center; optics supply;
+     memory supply; chip packaging and test; AI chips; an order or a deal for an AI data center; government money; a tariff or a
+     rule), the biggest dollar figure in the text, the buyer named (NVIDIA, Microsoft, Google, SpaceX, "a hyperscaler", "an AI
+     lab" ...). Shown as "What the news is" on the News read-through card and "news read: ..." in the NEWS GAP alert and its 👀
+     line (BE: "an order or a deal for an AI data center, buyer named: SpaceX"; HUT: "AI data-center capacity (a lease or a
+     capacity deal), $7.2B, buyer named: an AI lab"; AEHR: "optics supply (not a big deal: its own theme only)").
+  2. **The big-deal rule** (the user's AEHR point): other themes show only for a big firm deal = an order, a contract, a lease, a
+     supply or purchase agreement (ORDER; not a partnership or a collaboration) of $1B+ or 10%+ of the company's market cap
+     when the news gives a figure; with no figure, the company has to be one of its theme's 3 largest stocks or $25B+
+     (readthrough BIG_CAP, TOP_N; newsread BIG_AMOUNT, BIG_SHARE). It gates the Dec 1 chain too (a small power stock's deal no
+     longer reads through). Everything else: its own theme's peers, as before.
+  3. **Four chains written out** (radar/news_chains.json; the leader's theme in the chain and the chain's words in its news):
+     AI data-center power (as Dec 1); **AI hardware** (AI Chips & CPUs, AI Servers & ODMs, AI Networking, Optics & CPO, Memory
+     & Storage); **Chip making** (Wafer Fab Equipment, Semi Subsystems, Semi Test & Packaging); **Nuclear power** (Nuclear &
+     Uranium, Power Generation). Plus the themes the news itself is about (a topic's "about": power for an AI data center ->
+     the 4 power themes, optics supply -> Optics & CPO ...). Neoclouds & AI Hosting and every other theme: no chain, own peers
+     ("hut separate"). Oil, metals, banks, travel, housing, drugs, software: no chain (my call: they move on prices and rates,
+     not on one company's deal; told to the user as "everything else shows its own group").
+  Dec 1 replay (the real 9:25 scan, the 9:21 news): BE -> VRT, POWL / VST, CEG / STRL, FIX exactly as live before; HUT -> its 12
+  peers; AEHR and INFQ -> own peers; VICR, CBRS -> nothing (a licence, a collaboration). Tested: that replay (card data and
+  the whole alert text, 1,643 bytes); the merged page in Chromium, desktop and phone, the card and a BE / HUT / AEHR alert line
+  (0 page errors); this morning's real scan (no card, as live). Not tested: the phone push, the voice, the day job on GitHub
+  with newsread.py. No `--regress` (launch.py untouched by this change), no 2-year check, no Launches rebuild. Rules workbook:
+  the row "News read-through for other news".
+- **LIVE (the user's "go live", Wed Dec 2 2026 afternoon; branch test/news-earn merged with main). NOT SEEN ON A LIVE
+  SESSION: first run Thu Dec 3.** The user, on the wrap-up's open list: "4#open my call... earnings gap #i thought its part of
+  it isnt it? its news?" then "4#test it"; "4b#top2 agreed leaders/or tops 3-4 names....top3#makes sense".
+  1. **A heavyweight's earnings gap reads through its chain** (radar/newsread.py read: kind "earnings" = the code's label starts
+     "Earnings", not a miss or a guide cut; big when the company is one of its theme's 3 largest stocks or $25B+;
+     radar/readthrough.py: the chain fires without the chain's words): "What the news is: its earnings report, from one of its
+     theme's largest stocks", then the chain's other themes. A smaller company's results: its own theme only (ASAN Dec 2).
+     Tested on a made-up case only (Dec 1's scan with VRT +8% "Earnings beat + raise": Fuel Cells, Power Generation, Builders;
+     POWL $6.7B on a beat: own theme): no real morning with such a gap was at hand.
+  2. **The stars are the theme's leaders** (readthrough.leaders_of: launch.json group_rank rows of kind theme, `lead` then
+     `leaders`; ranked(): leaders first in the group's own order, 4 at most (STAR_MAX), then the biggest move first; on the own
+     theme's line too). The alert names 4 a theme (NAMES): its leaders with ★, then its biggest movers. Without launch.json the 2
+     biggest movers keep the ★. Dec 1 replay, BE: Power & Cooling ★ POWL, ★ MOD, VRT, ETN (VRT is a laggard of its group in
+     the leaders session's levels: no star, still shown); Power Generation ★ TLN, ★ NRG, VST, CEG; Builders ★ PWR, ★ MTZ,
+     STRL, FIX; HUT's own theme ★ RIOT, ★ WULF. **Followers get no star** (asked: "would it star follower (smaller cap but
+     move as leader) just asking dont change anything": no; `followers` is not read).
+  Tested: the Dec 1 replay (card data, alert text 1,733 bytes) and the merged page in Chromium, desktop and phone, 0 page
+  errors. Not tested: the phone push, the voice, the day job on GitHub. No `--regress`, no 2-year check, no Launches rebuild.
+  Rules workbook: the row "News read-through: earnings of a heavyweight, and the stars = the theme's leaders".
+- **LIVE (the user's "test it then go live", Wed Dec 2 2026 ~1 PM ET; branch test/event-wider, fast-forward onto main): the
+  Event card for a theme's 4 largest core stocks and any core stock of $50B+** (radar/event.py all_bellwethers: BW_TOP 4,
+  BW_CAP 50; was the 2 largest, Nov 18). The user: "6#why it didnt show mrvl reported yesterdya improtant one?" (MRVL, $135B,
+  reported Dec 1 after the close, -6.5% pre-market; the 4th of AI Networking after AVGO, CSCO, ANET). 150 -> 306 bellwethers
+  (156 new: AMD, ANET, MRVL, INTC, ARM, ADBE, NOW, INTU, VRT, ETN, LRCX, KLAC, COHR, CIEN, WDC, SNDK ...; none lost). The card's
+  line says "the fourth-largest stock of your AI Networking theme. Its report is a reading of that business ..." ("the first
+  reading" stays for the 2 largest). Tested: the list before / after; build() on Dec 2's earnings.json from the container
+  (events NTAP and MRVL "out", CRM, SNOW, AEO "due"; MRVL's line "revenue $3.2B vs $3.2B est (+0.1%), +52% y/y ... guide
+  $3.9B (+3.4% vs the street)", 10 AI Networking stocks linked; Yahoo and the SEC are blocked from a session, so no moves
+  and no quoted sentences there); the page loads, desktop and phone, 0 errors. Then earnings.yml run by hand on main: see
+  the next bullet. No `--regress`, no 2-year check, no Launches rebuild. Rules workbook: the two Event links rows; the card's
+  legend. **To watch**: twice as many bellwethers = more buttons on a busy earnings day and a longer Earnings job (each one
+  in its window reads its filing and quotes its linked stocks; the job's limit is 20 minutes): check the job's run time in
+  the next earnings season; the alert "why" (alert_reasons) is still OFF.
+- **Checked live right after that go (earnings.yml run by hand on main, 12:58 PM ET, 48 seconds, no errors)**: events.json
+  with 306 bellwethers and six events: NTAP and MRVL (out, Dec 1 reports, on the card until 8 PM ET Dec 2), TCOM (out), CRM,
+  SNOW, AEO (due tonight). MRVL: its result line, 10 AI Networking stocks (ALAB -10.8%, CRDO -4.0%, ANET +1.7% at that time)
+  and 6 Optics & CPO stocks as "its theme is in the report" (the filing's sentence on its agreement to acquire Lumentum).
+  Its only quoted sentence for the peers is the guide ("Net revenue is expected to be $3.900 billion +/- 5%"): thin, as the
+  Nov 18 notes say of reports without a per-business sentence. Not seen: the card itself in the user's browser.
+- **The studies behind it (test only, branch test/news-chains; tools/newschains/results_2026-12-02.txt has every number; none
+  of it is on main):**
+  - 3 years of daily bars (radar-data dip_bars.json.gz, 2,175 stocks): the day a stock gaps 5%+ on 1.5x volume, which themes
+    follow. Mixed days said "the AI block moves as one, optics follows a power gap"; **split into ALONE (no stock of another AI
+    theme gapped 5%+) and AI-WIDE days it does not hold**: power alone (31 days) -> the other power themes +0.42% (up 61%, a
+    lean), optics -0.26%. Alone, a heavyweight leader moves its own theme +0.94% (up 68% of 91 days), a small one +0.38% and
+    the other AI groups -0.31%. AI-wide days: everything follows whoever leads (+0.9-1.0%, up 75-77%) = the Theme event.
+    Most of any follow-through is in the gap; after the open about +0.1%.
+  - The news text (new tool on that branch: scanner/probe_newstext.py, radar-tools `newstext` -> radar-data
+    probe_newstext.json.gz; the workflow line there replaces `newsgrade`: never merge that branch): Alpaca's feed has text only
+    from late April 2026; 1,285 gap-ups with own news (earnings 551, deal-type 190, analyst 160). The first reader was right
+    on the area in 45 of the 49 it read, missed about 25 real deals; the old theme_words.json reader on headlines: BE -> Space
+    (from "Rockets").
+  - Built and dropped before the go: "followed it before" themes with their history figures (radar/news_follow.json) and an
+    optics ring on the power chain. Don't bring them back without the alone-day test.
+- **How it went**: two days for what the user saw as one mapping. I ran three studies and changed the design each time they
+  commented ("I don't want you to keep changing your reasoning because I just added some feedback"; "you wasted really 2
+  days. Either do it or leave it"). They want: the map written out the way the first build was, one decision, done. **A branch
+  mistake caught at the go live**: test/news-read took docs/index.html and the rules files from a branch based on an older
+  main and so silently undid the leaders session's page and rules changes; the merge conflicts showed it. Fixed by applying
+  only this session's diff onto the current main (test/news-golive). When copying files between branches, diff against the
+  common base, never check a whole file out of an older branch.
+- **Depends on the leaders session** (themes split by business line, "top leader in every group", live Dec 2): the chains and
+  the "about" lists name themes of themes.json; a renamed or split theme drops out silently (the card just shows fewer
+  groups). ★ top 2 is still the two biggest pre-market movers: read launch.json group_rank's leaders instead (not built).
+- **Open, the user's call**: earnings gaps get no read-through (the Event card covers 150 bellwethers; extending it was "the
+  second step", not asked again); more chains (defense / space, oil services ...) on the user's word; ★ from the real leaders;
+  a "previous session" view (yesterday's card and News lines are overwritten each morning: the user noticed); the article
+  summary into the reader (codegrade.py not touched: promised).
+- **Answered at the wrap-up**: "how it would be shown now in premarket tab?": a picture of the live page's card with Dec 1's
+  9:25 scan (BE with its "What the news is" line and the three power groups, INFQ, AEHR "not a big deal", HUT "$7.2B ... an AI
+  lab" with its 12 peers). On a day without such news the card stays hidden (Dec 2: hidden).
+- **Test only: nothing waiting for a go.** Branches: test/news-golive = main; test/news-read = the same build on an older main
+  (stale: don't merge); test/news-chains = the studies and the `newstext` tool, never for main (its radar-tools line replaces
+  `newsgrade`); test/news-readthrough = the Dec 1 build, merged.
+  After the first wrap-up, the same day: test/news-earn (earnings of a heavyweight, the stars) and test/event-wider (the
+  Event card's 4 largest / $50B+) are both merged into main. Three go-lives this day, all in the bullets above.
+- **Summary of the session (Dec 1 evening - Dec 2 ~1:30 PM ET), all on main**: the News read-through card and the NEWS GAP
+  line read a leader's news ("What the news is": the deal, its size, the buyer); other themes show only for a big firm deal
+  or a heavyweight's earnings gap; four chains are written out; ★ = the theme's leaders; the Event card covers 306 companies.
+- **SEEN LIVE Wed Dec 2 (the Dec 1 build; the day job still ran last night's code: the card has no `kind` / `what` keys)**: the
+  user's screenshot at ~11:50 AM, "was todays premarket asan from your code?": the card held ASAN (+7.55% pre-market at 9:25,
+  "Earnings + raise") with its theme Enterprise SaaS: BOX +4.2% pre-market. Shown with LIVE prices it read "ASAN +1.6% ...
+  Its theme, Enterprise SaaS (up 3%+): BOX +8.7%": the pick is the pre-market's, the numbers are the session's, and the card
+  does not say so (told to the user; offered: "pre-market +7.6%, now +1.6%"). The code has no news row for BOX (under 5%
+  pre-market), so it cannot say whether BOX moved on its own news.
+- **First checks (Thu Dec 3)**: premarket_live.json `readthrough` cards carry `what` / `big`; a NEWS GAP item with "news read:";
+  the day job's "pre-market:" line still every 5 minutes.
+
+## Status at the end of the session "Radar: news mapping for sympathy plays (Dec 1)" (Tue Dec 1 2026 ~5:20 PM - ~7:30 PM ET; session_01PkbDakrRajyaVwo1CnKpbo)
+
+- **LIVE (the user's "go live", Tue Dec 1 2026 evening; branch test/news-readthrough, fast-forward onto main). NOT SEEN ON A
+  LIVE SESSION: first run Wed Dec 2, the card from the 8:05 news run on, the alert line 9:20-9:29.** **News read-through.**
+  The user: "do we have logic coded to map the news for sympathy plays.. example $be and spacex news and hut news, and show
+  in premarket"; "spacex giving this much business to be, its strong signal for infrastructure plays as powl, vrt and so on.
+  not only be and fuel cell thats the mapping? simple logic"; "then it tags top 2 dogs of those themes (data center power,
+  power generation and builders)"; "hut separate and would do similar as its peers cifr and so on". (BE Dec 1: +7.5%
+  pre-market on "Bloom Energy Rockets On Huge SpaceX AI Data Center Order"; the NEWS GAP alert tied it to PLUG / FCEL only;
+  the Nov 18 Event card opens on a bellwether's EARNINGS only.)
+  1. **The chains are written out**: radar/news_chains.json. One today, **AI data-center power** = Fuel Cells & On-site Power,
+     Data Center Power & Cooling, Power Generation (AI Power), Data Center Builders & REITs; words "data center",
+     "hyperscaler", "AI infrastructure / campus / factory / power". radar/readthrough.py find(): a stock up 5%+ pre-market
+     with its own news (alerts.own_news's rule), in one of the chain's themes, its news with the chain's words -> the chain's
+     OTHER themes, each with its stocks up 1%+ (RT_MIN), the biggest move first, the first 2 = "top 2" (★; until the other
+     session's leader work is done: then read its leaders). A stock of a theme in no chain keeps its own theme's peers up 3%+
+     (HUT: Neoclouds & AI Hosting).
+  2. **Where**: one piece at the end of the NEWS GAP alert and its 👀 line ("read-through, AI data-center power: Data Center
+     Power & Cooling: VRT +2.9%, POWL +2.4% (+7 more up 1%+); Power Generation (AI Power): VST, CEG; Data Center Builders &
+     REITs: STRL, FIX"; radar/newsgap.py) and the **News read-through card on the Pre-market tab** ("i want it to be shown in
+     premarket tab as well"; docs/index.html drawReadThrough, #rt-card, from premarket_live.json `readthrough`: radar/pmlive.py
+     with the day's news, radar/day.py pm_once passes codegrade.json when it is today's, else pmnews.json, and launch.json).
+     The card follows the live prices after the open. For the card only, a headline on a row the code filed as a sector move
+     counts (the 8:36 run read BE as "Sector move ... headline: SpaceX to Deploy Bloom Energy Systems for Texas AI Data
+     Center"). The card also lists any 5%+ news gapper with theme peers up 3%+ (Dec 1: INFQ, AEHR; told to the user, not
+     discussed). A dot (•) = on Launches, START DAYS, 3-SETUPS or a Watchlist list (marked, not ranked: nearly every name is
+     on the launch watch list).
+  3. **No optics** (the user: "stocks like glw and fn is winner as well, if mapping is accurate do you agree"; then "its
+     imperative to map accurately i could be wrong ... if mapping includes optics then yes, if it doesnt then no"): my read,
+     told to the user: a power order says nothing about optics; Dec 1 was an AI-wide day (HUT's $7.2B lease, CBRS / NVDA the
+     same morning; GLW +8.8%, FN +11.0% at the close). A first build with an "one step further: Optics & CPO" ring was taken
+     out before the go.
+  Tested: Dec 1's real 9:25 scan with the 9:21 news (BE -> VRT +2.9, POWL +2.4, ETN, MOD, GEV, CAT, AMSC, CMI, TT; VST, CEG,
+  TLN, NRG; STRL +3.4, FIX +3.0, MTZ, PWR, DY, IRM, EQIX; HUT -> its 12 peers, no read-through) and with the 8:36 news; the
+  alert text of the whole scan; the page in Chromium with that scan, desktop and phone, pre-market and live prices, a BE
+  NEWS GAP line in alerts.json (0 page errors). Not tested: day.py's new step on GitHub, the phone push, the voice (the
+  voice text is unchanged). The Pre-market tab scrolls sideways in the test: not compared with main (the card itself fits).
+  No `--regress` (launch.py untouched), no 2-year check (a heads-up line and a card), no Launches rebuild. Rules workbook:
+  the "News read-through" row.
+- **Answered, no change**: "would it be like a event card?": the same place and box on the Pre-market tab, its own card,
+  plain lines (the leader and its headline, a line a group), no table and no "why" per stock. Offered, no answer: the card
+  as a table like the Event card (a row a stock, a "why" column): a page change, explain first.
+- **Test only: nothing waiting for a go.** test/news-readthrough is merged into main (the same commits).
+- **How it went**: I first answered with today's NEWS GAP build; the user meant the Nov 18 Event card ("im talking about the
+  build we have done before"). Then I mapped BE to fuel cells only; the user had to spell out the power chain. When they
+  asked about GLW / FN I added optics, they said go with my own logic, I took it out: they want my own read of what is
+  accurate, not their last sentence followed ("mapping accurately ignore my feedback").
+- **First checks (Wed Dec 2)**: premarket_live.json carries `readthrough` (a list, empty on a day without such news); the
+  day job's log line "pre-market:" still comes every 5 minutes (the scan must not slow down: 2-3 more fetches a scan); a
+  NEWS GAP item with "read-through," in its msg when a power-chain stock gaps on data-center news.
+- **Open, the user's call**: more chains (only one is written; each needs the user's say); the top 2 from the leaders session
+  once it has them; the alert "why" of the Nov 18 event links is still switched off (asked again today, no answer).
 
 ## Status of the session "Radar: FPS start day check (Dec 1)" (Tue Dec 1 2026 ~4:30 PM ET -; session_01PkbDak9t2ke3TGw7evkghZ; in progress)
 
