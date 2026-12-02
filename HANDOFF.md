@@ -297,7 +297,34 @@ alone.
 - **NOT DONE: the 2-year study** of the new rules (the user went live before it; offered, ~1 hour): the old study's scripts were
   not kept; its 1-minute data is on radar-study (raw_orh_touch*, raw_epbig = big-gap EP days, raw_eptol), branch
   claude/gifted-mendel-civxei has probe_orh.py / probe_raw.py / history. The +0.70R / +0.62R figures are for the OLD rules.
-- **Test only**: test/ep-pullback-adr also carries history/lfto_nov25.json (the minute-bar request): never for main.
+- **LIVE (the user's "go live", Wed Dec 2 2026 ~6:35 PM ET; main 4c7417f, applied onto main without the test-only history/
+  files; Launches rebuilt by picks.yml, then the evening scan re-run by hand: setups/ep_pullback.json made 23:36 UTC). NOT SEEN
+  ON A LIVE SESSION: first live morning Thu Dec 3 (PGNY: first touch Dec 2, its continuation morning).** **The 21 EMA EP
+  pullback play rebuilt** (the user, from their TradingView charts of HAWK Nov 25 and DLTR Dec 1-2: "as long as gap was intact
+  (its only for 21 ema touch)"; "ready- means it touched 21 ema ... 5min candle"; "15min candle i described is buy trigger";
+  "lets just apply it throughout the day so we have one rule"; "930 candle itself is buy as well, bcs its kind of continuation
+  ... its only for this kind of moves"; "we do only ... 1st touch 21 ema"; "we dont need 2 year check"):
+  1. **Gap intact instead of the EP low**: off only on a trade under the close before the EP day (the gap filled). HAWK / DLTR
+     had been dropped by the EP-low rule (HAWK Nov 20, DLTR Nov 27).
+  2. **In range = a low within 1% over the 21 EMA** (its value at the last close, `epp.TOL21`) **or in the gap zone** (the high
+     of the day before the EP day down to its body top, capped at the EP day's low; rows `pc`, `gt`, `gb`).
+  3. **READY = the 5-minute candle that touches; BUY = the first 15-minute candle with a higher high than the one before it
+     that closes above the last touch candle's close**, at any time of day (a 10:30 cut-off / end-of-day note was built on the
+     test branch and dropped). Not the 3:45-4:00 candle. Stop = the lowest low since the first touch (row `tlow`).
+  4. **First touch only**: the play = the first touch day and its next morning (row `cont` {date, level}), then `used`. The
+     next morning the 9:30-9:45 15-minute candle is a BUY when it is back in the touch zone, makes a higher high than
+     yesterday's last 15-minute candle and closes above yesterday's last touch close (`epp.carry21`, yesterday's bars from
+     Yahoo `range=5d`, read once a day: alerts.chart_bars_day); otherwise the normal rule that morning.
+  Replays (1-minute SIP bars, radar-study raw_dltr_dec1.json.gz): HAWK Nov 25 READY 9:45 (9:40 candle, low 15.87), BUY 10:45
+  $16.14 (10:30 candle: 16.23 > 16.02, close > 15.98), stop 15.77; DLTR Dec 1 READY 2:55 PM, BUY 3:45 PM $143.07 stop 141.61;
+  DLTR Dec 2 READY 9:35, BUY 9:45 $143.35 (high 143.41 > Dec 1's 3:45 candle 143.09, close > 142.11), stop 141.52. Alerts in the
+  ⚡ box's "EP pullback" tab; NEAR (3%) on the Watchlist. No 2-year study (the user). `--regress` identical to main. Rules
+  workbook rows "EP PULLBACKS", "EP pullback READY / BUY"; the page legend of the Watchlist's EP PULLBACKS.
+- **Open**: ENR (EP Nov 17 on the list; the user: "not even ep stock ... it was down day ... maybe yahoo reads wrong";
+  Alpaca SIP: Nov 17 open 26.47, close 27.40, +12.4%, 2.8M shares; asked for their screenshot). BSP: the user agrees Nov 24
+  invalidated it.
+- **Test only**: test/ep-pullback-adr also carries history/lfto_nov25.json, dltr_dec1.json, enr_check.json (the minute-bar
+  requests): never for main.
 
 ## The user's ground rules
 
