@@ -1,0 +1,89 @@
+News read-through chains: the history check (Dec 2 2026; the user's "Go" on steps 1 and 2 of the plan). TEST ONLY.
+Nothing live reads these files. The live map is radar/news_chains.json (one chain: AI data-center power).
+
+Data: radar-data dip_bars.json.gz, daily bars of 2,175 stocks, Dec 1 2023 - Nov 20 2026 (746 sessions); today's themes.json
+(hindsight: a stock that joined a theme this year counts for all 3 years).
+Leader = a stock opening 5%+ over the close before, $5+, on 1.5x+ its 20-day volume that day. No news text exists for 3
+years: most of these gaps are earnings. So this proves "group follows group", not "these words mean this chain".
+Event day of a chain = a day one of its stocks is a leader (one line a day). Response = the chain's other stocks that are
+not leaders themselves and not in the leader's own theme, minus beta x the market (market = all 2,175, equal weight).
+"trade" = the followers that opened up 1-5%: their close vs open minus the market's; "base" = the same on any day.
+
+INSIDE each draft chain (tools/newschains/chains_draft.json; check.py -> check_2026-12-02.json)
+chain                     event days  own theme day      other themes: gap / after the open / day (t, % up)      halves      trade vs base
+AI data-center power         101      +1.23 (t 5.3)      +0.23 / +0.16 / +0.49 (t 2.6, 70%)                     +0.34 +0.62  +0.18 vs -0.07
+AI compute build-out         309      +1.24 (t 5.9)      +0.19 / -0.04 / +0.21 (t 1.8, 59%)                     +0.00 +0.37  -0.08 vs +0.06
+Chip making                   98      +1.07 (t 2.9)      +0.79 / -0.03 / +0.83 (t 3.0, 63%)                     +0.34 +1.19  +0.43 vs -0.04
+Analog and power chips       114      +1.14 (t 4.3)      +0.36 / +0.23 / +0.60 (t 3.1, 68%)                     +0.25 +0.75  +0.13 vs -0.01
+Metals                       108      +2.47 (t 4.5)      +0.50 / -0.18 / +0.34 (t 1.6, 56%)                     -0.02 +0.53  -0.22 vs -0.10
+China                         89      +1.69 (t 5.4)      +0.67 / -0.24 / +0.53 (t 2.0, 56%)                     +0.61 +0.43  -0.23 vs -0.01
+Travel                        39      +2.14 (t 5.2)      +0.27 / +0.46 / +0.78 (t 3.4, 66%)                     +0.34 +1.21  +0.40 vs +0.14
+Housing                       26      +0.90 (t 1.8)      -0.05 / +0.91 / +0.86 (t 1.3, 58%, 19 days)            too few      +1.58 vs +0.08 (23 trades)
+Software                     173      +0.66 (t 3.3)      -0.07 / +0.06 / +0.00 (t 0.0, 52%)                     none
+Defense and space            120      +1.36 (t 4.1)      +0.00 / +0.23 / +0.17 (t 0.9, 49%)                     none
+Oil and gas                   80      +1.34 (t 4.8)      +0.38 / -0.13 / +0.17 (t 1.0, 59%)                     gap only, fades
+Drugs (control)              112      +0.93 (t 3.7)      -0.09 / +0.09 / -0.03 (t -0.3, 50%)                    none, as expected
+Health tools                  93      +0.96 (t 4.0)      -0.03 / +0.04 / -0.03                                  none
+Banks                         27      +0.53 (t 2.2)      +0.00 / +0.00 / +0.03                                  none
+Retail and restaurants        73      +0.65 (t 2.5)      -0.03 / -0.00 / -0.02                                  none
+One-theme chains (own theme only): Nuclear +2.00 (t 3.9), Crypto +0.89 (t 2.6), Quantum +5.32 (t 4.1), Solar +1.54 (t 3.8).
+
+THE AI AREA, theme by theme (chains_ai.json -> check_ai_2026-12-02.json): it moves as ONE block.
+Power chain leaders (101 days) -> Memory +0.99 (t 2.8), Optics & CPO +0.62 (t 2.0, 67% up, halves +0.32 / +0.89),
+  AI Networking +0.47, AI Chips +0.42, AI Servers +0.38. The power chain's own other themes: +0.49 (t 2.6).
+  => optics followed a power-chain gap as much as the power groups followed each other.
+Optics leaders (105) -> Power & Cooling +0.53 (t 3.7), Networking +0.72 (t 3.5), Servers +0.57 (t 3.4).
+AI Chips (45) -> Subsystems +1.90, Semi Test +1.59, Wafer Fab +1.53, Servers +0.99, Power & Cooling +0.73 (all t 3.1-3.8).
+Memory (31) -> Semi Test +1.67 (trade +0.85, t 3.9), Optics +1.54, Wafer Fab +1.33.
+AI Servers (71) -> Optics +1.08 (after the open +0.60, t 2.5; trade +0.57, t 2.6), Wafer Fab +0.88, Memory +1.02.
+Wafer Fab (16) -> Subsystems +4.55 (16 of 16 up; after the open +2.02, t 4.6), Semi Test +2.94 (trade +1.59, t 5.4).
+Power & Cooling (48) -> Builders +0.85 (trade +0.56, t 3.1), Power Generation +1.04.
+Nuclear (68) -> Power Generation +0.74 (t 2.6, both halves).
+Neoclouds (129) -> the AI themes only in the second half (first half about 0); followers that gap fade: Optics trade -0.32 (t -2.0).
+Crypto (102) -> Neoclouds / miners: gap +1.32, after the open -1.08 (t -2.7); trade -0.97 (t -4.5, 42% up): they gap and FADE.
+Gold (31) -> Silver +3.01 all in the gap; silver trade -0.94 (t -3.7, 33% up): gaps and FADES. Copper +1.46 (trade +0.47, t 2.3).
+
+Single leaders, plain move minus the market (the leader's own group includes it):
+BE, 16 gap days: Power & Cooling +0.50 (9 of 16 up), Power Generation +0.47 (9), Builders +0.81 (11), Optics +1.53 (10), AI Chips +1.22 (11).
+VRT, 10: Power & Cooling +3.11 (10 of 10), Power Generation +2.56 (8), Builders +2.54 (8), Optics +3.06 (8), AI Chips +2.17 (8).
+CEG, 9: Power Generation +7.43 (9 of 9), Power & Cooling +2.14 (9), Builders +1.70 (7), Optics +2.15 (6).
+GEV, 4: Power & Cooling +1.88, Power Generation +2.36, Optics +1.86.
+
+Limits: one long AI up-market (most AI pairs are stronger in the second half); 27 x 27 theme pairs were looked at, so a
+t of 2-3 on one pair is a hint, not proof; FCEL and PLUG are not in the price file (under the liquidity floor), so the fuel
+cell theme is BE alone; the first study (study.py, every pair with no control for other leaders) threw up nonsense pairs
+(Cruise Lines -> Data Center Power): don't use it to find chains, only check.py on chains written beforehand.
+
+=====================================================================================================================
+PART 2 (Dec 2 2026, morning): READING THE NEWS. TEST ONLY. The user: "its about mapping as well and depending on the news or
+earnings release ... that effects what themes, lines of business and etc".
+
+The existing reader (radar/theme_words.json, written for long earnings reports) on Dec 1's 13 news gappers: right on 1 (AEHR ->
+Optics, "OpenLight Photonics"), wrong on 2 (BE -> Space from "Rockets On ..."; REAX -> Space from "Leo Pro"), missed HUT, VICR
+("Power Delivery License Issued to Hyperscaler") and OPTX ("Wins New Space Order").
+
+The news text history (scanner/probe_newstext.py, radar-tools `newstext` on this branch -> radar-data probe_newstext.json.gz):
+5,382 gap-ups of 5%+ Jun 11 2025 - Dec 1 2026; the feed (Alpaca, source fiscal.ai) has text only from late April 2026.
+1,285 gap-ups have the stock's own headline + summary (1,861 items); no article is tagged with another ticker.
+Kinds (tools/newschains/reader.py): earnings 551, other 221, demand-type 190, analyst 160, takeover 54, drug 38, noise 38,
+capital 33.
+
+Reader v1 (reader.py: kind -> topic from title + summary -> buyers named) on the 190 demand-type items: 49 got a topic.
+Hand check of the 49: the chain is right in 45 (wrong: RMBS Jul 9 and VRT Oct 21 product announcements, VECO May 6, NVT Jul 31
+its own plant); the finer topic is wrong or extra in about 8 (the "optics and networking supply" topic fires on any
+"hyperscaler + supply": QCOM Apr 30, FLNC May 7, P Aug 11, GNRC, BKV, APLD). Missed, about 25 real ones: QCOM / META Jun 25 -
+Jul 1 (data center CPU supply), MU Jun 25 (16 long-term customer agreements), SNDK Aug 14, NBIS Jun 8 (GBP 1.7B UK sites),
+AKAM Sep 25 ($11.6B with Anthropic), TH Aug 26 ($250M hyperscaler data center project), RKLB May 18 ($816M satellite
+contract), FLY May 5, HAWK Nov 13, BKR Jul 27, SMR May 26, INTC Nov 19, TSEM Jul 14 ...
+Dec 1 with reader v1: BE -> power for an AI data center, named SpaceX; HUT -> AI data-center capacity, an AI lab; AEHR ->
+optics supply; CBRS -> AI chips, named NVIDIA. VICR, OPTX, INFQ: still nothing.
+
+Did the read make the followers move more? (Apr 29 - Nov 20 2026; groups without the leader's theme, beta taken out)
+                                   power chain          optics             chips/servers/net    chip making
+A. deal news the reader flags, 21 days   gap +0.83, after the open -0.58, day +0.28 (62% up) | +1.36 (72%) | +1.05 (81%) | +1.83 (76%)
+B. earnings gaps of AI stocks, 35 days   gap +0.62, after the open -0.75, day -0.05 (57%)    | +1.88 (69%) | +1.12 (74%) | +1.20 (63%)
+C. other news gaps of AI stocks, 55 days gap +1.13, after the open -0.14, day +1.07 (75%)    | +2.21 (75%) | +1.62 (81%) | +2.50 (80%)
+=> the AI groups were up on all three kinds of days; a deal headline did not move them more than other AI news did, and after
+the open the followers did not continue (the power chain gave back 0.6% on the 21 deal days). 21 days is a small sample.
+So: the reading is worth it for the reason line, the line of business, the buyer named and for dropping noise (insider sale,
+donation, award, analyst note, takeover, drug news); it is not shown to predict a bigger move.

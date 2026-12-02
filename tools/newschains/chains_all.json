@@ -1,0 +1,235 @@
+{
+"chains": {
+"AI Chips & CPUs": [
+"AI Chips & CPUs"
+],
+"Memory & Storage": [
+"Memory & Storage"
+],
+"Wafer Fab Equipment": [
+"Wafer Fab Equipment"
+],
+"Semi Subsystems": [
+"Semi Subsystems"
+],
+"Semi Test & Packaging": [
+"Semi Test & Packaging"
+],
+"GaN & SiC Power": [
+"GaN & SiC Power"
+],
+"Analog & Auto Semis": [
+"Analog & Auto Semis"
+],
+"AI Servers & ODMs": [
+"AI Servers & ODMs"
+],
+"AI Networking": [
+"AI Networking"
+],
+"Optics & CPO": [
+"Optics & CPO"
+],
+"Data Center Power & Cooling": [
+"Data Center Power & Cooling"
+],
+"Data Center Builders & REITs": [
+"Data Center Builders & REITs"
+],
+"Power Generation (AI Power)": [
+"Power Generation (AI Power)"
+],
+"Fuel Cells & On-site Power": [
+"Fuel Cells & On-site Power"
+],
+"Nuclear & Uranium": [
+"Nuclear & Uranium"
+],
+"Neoclouds & AI Hosting": [
+"Neoclouds & AI Hosting"
+],
+"Enterprise SaaS": [
+"Enterprise SaaS"
+],
+"IT Services & Consulting": [
+"IT Services & Consulting"
+],
+"Payroll & HR Software": [
+"Payroll & HR Software"
+],
+"AI Software & Data": [
+"AI Software & Data"
+],
+"Cybersecurity": [
+"Cybersecurity"
+],
+"Internet Platforms": [
+"Internet Platforms"
+],
+"China Internet": [
+"China Internet"
+],
+"Telecom": [
+"Telecom"
+],
+"Crypto & Digital Assets": [
+"Crypto & Digital Assets"
+],
+"Fintech & Payments": [
+"Fintech & Payments"
+],
+"Brokers & Exchanges": [
+"Brokers & Exchanges"
+],
+"Alt Asset Managers": [
+"Alt Asset Managers"
+],
+"BDCs & Private Credit": [
+"BDCs & Private Credit"
+],
+"Big Banks": [
+"Big Banks"
+],
+"LatAm Fintech & Banks": [
+"LatAm Fintech & Banks"
+],
+"Regional Banks": [
+"Regional Banks"
+],
+"Aerospace & Defense": [
+"Aerospace & Defense"
+],
+"Defense Tech & Drones": [
+"Defense Tech & Drones"
+],
+"Space": [
+"Space"
+],
+"Industrial Automation": [
+"Industrial Automation"
+],
+"Quantum Computing": [
+"Quantum Computing"
+],
+"Solar & Clean Energy": [
+"Solar & Clean Energy"
+],
+"Shale & Permian E&P": [
+"Shale & Permian E&P"
+],
+"Oil Majors": [
+"Oil Majors"
+],
+"Offshore Drillers": [
+"Offshore Drillers"
+],
+"LatAm Energy": [
+"LatAm Energy"
+],
+"Crude & Product Tankers": [
+"Crude & Product Tankers"
+],
+"Refiners": [
+"Refiners"
+],
+"Natural Gas Producers": [
+"Natural Gas Producers"
+],
+"Oil Services": [
+"Oil Services"
+],
+"Gold Miners": [
+"Gold Miners"
+],
+"Silver Miners": [
+"Silver Miners"
+],
+"Copper & Base Metals": [
+"Copper & Base Metals"
+],
+"Steel": [
+"Steel"
+],
+"Rare Earths": [
+"Rare Earths"
+],
+"Agribusiness & Fertilizer": [
+"Agribusiness & Fertilizer"
+],
+"Biotech": [
+"Biotech"
+],
+"Pharma & GLP-1": [
+"Pharma & GLP-1"
+],
+"Medtech": [
+"Medtech"
+],
+"Gene Editing": [
+"Gene Editing"
+],
+"Genomics & Diagnostics": [
+"Genomics & Diagnostics"
+],
+"Life Science Tools & CROs": [
+"Life Science Tools & CROs"
+],
+"Drug Distributors": [
+"Drug Distributors"
+],
+"Managed Care": [
+"Managed Care"
+],
+"Homebuilders & Housing": [
+"Homebuilders & Housing"
+],
+"Building Products": [
+"Building Products"
+],
+"Off-price Retail": [
+"Off-price Retail"
+],
+"Hotels": [
+"Hotels"
+],
+"Cruise Lines": [
+"Cruise Lines"
+],
+"Apparel & Mall Retail": [
+"Apparel & Mall Retail"
+],
+"Casual Dining": [
+"Casual Dining"
+],
+"Retail": [
+"Retail"
+],
+"Restaurants": [
+"Restaurants"
+],
+"Tobacco": [
+"Tobacco"
+],
+"China EV": [
+"China EV"
+],
+"Airlines": [
+"Airlines"
+],
+"Transports & Freight": [
+"Transports & Freight"
+],
+"Electronic Components & Instruments": [
+"Electronic Components & Instruments"
+],
+"Electric Utilities": [
+"Electric Utilities"
+],
+"POWER CHAIN (4 themes)": [
+"Fuel Cells & On-site Power",
+"Data Center Power & Cooling",
+"Power Generation (AI Power)",
+"Data Center Builders & REITs"
+]
+}
+}

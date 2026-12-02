@@ -15,6 +15,9 @@ a heads-up in 👀 that the page chimes and reads out ("News gap, H U T, up 7.6 
 The read-through (the user, Dec 1 2026, BE's SpaceX order: "its strong signal for infrastructure plays as powl, vrt and so on.
 not only be and fuel cell"; radar/readthrough.py, radar/news_chains.json): when the leader's news speaks for a chain of themes
 (AI data-center power), the line adds the top 2 of each other theme of the chain up 1%+ pre-market.
+Since Dec 2 2026 the line starts with what the news is ("news read: an order or a deal for an AI data center, buyer named:
+SpaceX"; radar/newsread.py) and reaches the themes that news is about and, for a heavyweight of its theme, the themes that
+followed it over 3 years (radar/news_follow.json), 5 themes at most; the chain's own themes stay first.
 The user's answers the same day: under $10 too when the news is real and the volume high ("$10 min, if news real we should
 see it as well.. and volume high": pre-market volume 10%+ of its average day; INFQ $8.15, +11.8%, 27.8%); a gap of 8%+
 with no news of its own is alerted too and says so ("even with 8% has to have news, if no news, need to stated it, example
@@ -55,7 +58,7 @@ def code_grade(r):
     return f"code news {n}" if n else ""
 
 
-def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None):
+def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None, mcap=None):
     """[(key, title, msg, prio, tv)] for the leaders not alerted yet"""
     avg_vol = avg_vol or {}
     names = {**(doc.get("ep_watch") or {}), **(doc.get("watch") or {})}
@@ -73,10 +76,11 @@ def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None):
         lead[sym] = (q, w, nw)
     mem = {t["theme"]: (t.get("members") or "").split() for t in themes if t.get("theme")}
     try:                                                # the read-through of each leader's news (never stops the alert)
-        rt = {c["sym"]: readthrough.line(c) for c in readthrough.find(pm_rows, news, themes, readthrough.listed_of(doc))}
+        cards = readthrough.find(pm_rows, news, themes, readthrough.listed_of(doc), mcap=mcap)
+        rt, rtb = {c["sym"]: readthrough.line(c) for c in cards}, {c["sym"]: readthrough.line(c, brief=True) for c in cards}
     except Exception as e:
         print(f"newsgap: no read-through: {e!r}", file=sys.stderr)
-        rt = {}
+        rt, rtb = {}, {}
     out = []
     for sym, (q, w, nw) in sorted(lead.items(), key=lambda x: -x[1][0][1]):
         if f"{sym}:newsgap" in sent:
@@ -114,7 +118,7 @@ def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None):
         kind = label.replace(" (headline)", "")
         _BRIEF[sym] = (f"{sym} {chg:+.1f}%" + (f" · {cgr}" if cgr else "") + ": " + ((kind + (": " + head if head else "")) if nw else "NO NEWS" + (f" ({label})" if label else ""))
                        + (" · theme up 5%+: " + ", ".join(sy5[:SYMP_MAX]) if sy5 else "") + (" · theme up 3-5%: " + ", ".join(sy3[:SYMP_MAX]) if sy3 else "")
-                       + (" · " + rt[sym] if nw and rt.get(sym) else ""))
+                       + (" · " + rtb[sym] if nw and rtb.get(sym) else ""))
         # low priority (the user, Dec 1 2026: "with no premarket volume and small gap as fivn and adea, you can list at bottom of
         # this whole message, meaning low priority!!!"; ADEA +6.3% on 2% of its average day, FIVN +5.2% on 0.3%)
         if nw and chg < LOW_GAP and vp is not None and vp < LOW_VOL:
@@ -159,13 +163,15 @@ def main():
         state = {}
     if state.get("date") != today:
         state = {"date": today, "sent": []}
-    avg = {}
+    avg, mcap = {}, None
     if len(sys.argv) > 6 and not sys.argv[6].startswith("--"):
         try:
-            avg = {r["symbol"]: r.get("avg_vol_20") for r in json.load(open(sys.argv[6]))}
+            st = json.load(open(sys.argv[6]))
+            avg = {r["symbol"]: r.get("avg_vol_20") for r in st}
+            mcap = {r["symbol"]: r.get("mcap_b") for r in st}       # for the read-through: a heavyweight of its theme (radar/readthrough.py)
         except Exception as e:
             print(f"newsgap: no average volumes: {e!r}", file=sys.stderr)
-    found = find_newsgap(pm.get("rows") or {}, doc, alerts.code_news(cg), th, set(state["sent"]), avg)
+    found = find_newsgap(pm.get("rows") or {}, doc, alerts.code_news(cg), th, set(state["sent"]), avg, mcap)
     topic = os.environ.get("NTFY_TOPIC", "").strip()
     # several, or only low-priority ones: one alert names them all, each keeps its line (grouped: no pop-up)
     many = len(found) > 1 or (len(found) == 1 and found[0][0].split(":")[0] in _LOW)
