@@ -629,7 +629,7 @@
         <button class="tgr-pill" id="g-clear" hidden></button>
         <button class="tgr-lite" id="g-dl" type="button" title="Saves the rows on screen (your filters, the theme or industry you picked, your sort) as a file for TradingView: Watchlist menu → Import list">Download for TradingView</button>
       </div>
-      <p class="tgr-note" id="g-list-note">Sorted by today's gain. Rel vol = volume from 9:30 to now ÷ the 20-day average volume from 9:30 to the same time (after the close: full day ÷ 20-day average). $ vol = average daily price × volume. vs 200 SMA = price vs its 200-day SMA; vs 50 EMA = price vs its 50-day EMA. Index shows S&amp;P 500 and Nasdaq-100 membership.</p>
+      <p class="tgr-note" id="g-list-note">Sorted by today's gain. The tag under a ticker (<span class="tgr-role top">Top leader</span> <span class="tgr-role lead">Leader</span> <span class="tgr-role fol">Follower</span> <span class="tgr-role mid">Mid level</span> <span class="tgr-role lag">Laggard</span>) is the stock's level inside its theme and business line after the last close (the theme you picked above, else its first theme, else its industry group), as on the Groups &amp; themes tab: hover it for the group. Rel vol = volume from 9:30 to now ÷ the 20-day average volume from 9:30 to the same time (after the close: full day ÷ 20-day average). $ vol = average daily price × volume. vs 200 SMA = price vs its 200-day SMA; vs 50 EMA = price vs its 50-day EMA. Index shows S&amp;P 500 and Nasdaq-100 membership.</p>
       <div class="tgr-scroll tall">
         <table class="tgr-table" id="g-table">
           <thead><tr>
@@ -1719,7 +1719,7 @@ defCalc('industry_perf', {
     /* top leader / leader / follower / mid level / laggard inside the picked theme or group (the user, Dec 1 2026; launch.json group_rank) */
     if (role) {
       const x = h('span', 'tgr-role ' + role.k, { top: 'Top leader', lead: 'Leader', fol: 'Follower', mid: 'Mid level', lag: 'Laggard' }[role.k]);
-      x.title = 'After the last close, its level inside this group (its 1-month + 1-week move, with its distance to its 21 and 50 EMA as a gauge), whatever the group itself is doing. ' + { top: 'The best of the group\'s tradable stocks with a market cap of $2B+.', lead: 'Closely following the top leader: at least a quarter of the way from the group\'s middle stock up to it.', fol: 'A leader\'s level with a market cap under $2B: the small, high-beta name.', mid: 'Around the group\'s middle stock.', lag: 'Among the weakest of the group: at least a quarter of the way from its middle stock down to its worst.' }[role.k];
+      x.title = 'After the last close, its level inside ' + (role.where && role.soft ? role.where : 'this group') + ' (its 1-month + 1-week move, with its distance to its 21 and 50 EMA as a gauge), whatever the group itself is doing. ' + { top: 'The best of the group\'s tradable stocks with a market cap of $2B+.', lead: 'Closely following the top leader: at least a quarter of the way from the group\'s middle stock up to it.', fol: 'A leader\'s level with a market cap under $2B: the small, high-beta name.', mid: 'Around the group\'s middle stock.', lag: 'Among the weakest of the group: at least a quarter of the way from its middle stock down to its worst.' }[role.k];
       td.append(x);
     }
     if (isExt) { const x = h('span', 'tgr-auto', 'auto'); x.setAttribute('aria-label', 'Added by the co-movement test'); td.append(x); }
@@ -2424,12 +2424,38 @@ defCalc('industry_perf', {
     });
   };
 
+  /* the tags of one theme or tight industry group (launch.json group_rank row): {symbol: {k: top / lead / fol / mid / lag, place, sub}};
+     a theme with 2+ business lines of 3+ stocks: the tags are read inside each line (gk.subs). null = a scan without tags */
+  const rolesOf = (gk) => {
+    if (!(gk && gk.order_all && gk.leaders !== undefined && !gk.wide)) return null;
+    const set = (v) => new Set(String(v || '').split(' ').filter(Boolean));
+    const parts = gk.subs && gk.subs.length ? gk.subs : [{ name: '', stocks: gk.order_all, lead: gk.lead, leaders: gk.leaders, followers: gk.followers, lag: gk.lag }];
+    const roles = new Map(); let n = 0;
+    parts.forEach((u, ui) => { const ld = set(u.leaders), fo = set(u.followers), lg = set(u.lag);
+      [...set(u.stocks)].forEach((sym) => roles.set(sym, { k: sym === u.lead ? 'top' : ld.has(sym) ? 'lead' : fo.has(sym) ? 'fol' : lg.has(sym) ? 'lag' : 'mid', place: ++n, sub: gk.subs && gk.subs.length ? ui : -1,
+        where: gk.group + (u.name && u.name !== 'Other lines' ? ' · ' + u.name : '') })); });
+    return roles;
+  };
+  /* a stock's tag outside the Groups & themes list (Today's gainers; the user, Dec 2 2026: "all i need to show their tag ... so i
+     decide which one to trade"): in the picked theme / group, else in its first theme, else in its tight industry group; the row
+     is not greyed out there (soft) */
+  let ROLEC = null, ROLEsrc;
+  const roleAny = (r, pick) => {
+    const doc = st('launch').status === 'ok' && st('launch').data ? st('launch').data.group_rank : null;
+    if (doc !== ROLEsrc) { ROLEsrc = doc; ROLEC = new Map(); }
+    const of = (kind, name) => { const key = kind + ':' + name; if (!ROLEC.has(key)) ROLEC.set(key, rolesOf(grOf(kind, name, true))); return ROLEC.get(key); };
+    const tries = pick ? [[pick.kind === 'theme' ? 'theme' : 'ind', pick.name]] : [];
+    String(r.themes || '').split(' | ').filter(Boolean).forEach((t) => tries.push(['theme', t]));
+    if (r.group) tries.push(['ind', r.group]);
+    for (const [kind, name] of tries) { const m = of(kind, name); const ro = m && m.get(r.symbol); if (ro) return Object.assign({ soft: true }, ro); }
+    return null;
+  };
   const stockRow = (r, cols, symMap, extSet, fits, roles) => {
     const tr = h('tr'); tr.dataset.key = r.symbol;
     const fit = fits ? (fits.has(r.symbol) ? fits.get(r.symbol) : null) : undefined;
     if (typeof fit === 'number' && fit < 0.6) tr.classList.add('tgr-loose');
     const role = roles ? roles.get(r.symbol) : null;
-    if (role && role.k === 'lag') tr.classList.add('tgr-loose');
+    if (role && role.k === 'lag' && !role.soft) tr.classList.add('tgr-loose');
     cols.forEach((c) => {
       if (c === 'symbol') tr.append(symbolCell(r, extSet && extSet.has(r.symbol), fit, role));
       else if (c === 'name') tr.append(h('td', 'name c2', r.name));
@@ -2528,15 +2554,7 @@ defCalc('industry_perf', {
     /* top leader / leader / follower / mid level / laggard (the user, Dec 1 2026): the evening scan's order of this theme's
        (or tight industry group's) stocks and their tags; a scan from before that day has no tags */
     const gk = S.sel.kind === 'theme' ? grOf('theme', S.sel.name, true) : S.level === 'grp' ? grOf('ind', S.sel.name, true) : null;
-    let roles = null;
-    if (gk && gk.order_all && gk.leaders !== undefined && !gk.wide) {
-      const set = (v) => new Set(String(v || '').split(' ').filter(Boolean));
-      /* a theme with 2+ business lines of 3+ stocks: the tags are read inside each line (gk.subs), the list in sections */
-      const parts = gk.subs && gk.subs.length ? gk.subs : [{ name: '', stocks: gk.order_all, lead: gk.lead, leaders: gk.leaders, followers: gk.followers, lag: gk.lag }];
-      roles = new Map(); let n = 0;
-      parts.forEach((u, ui) => { const ld = set(u.leaders), fo = set(u.followers), lg = set(u.lag);
-        [...set(u.stocks)].forEach((sym) => roles.set(sym, { k: sym === u.lead ? 'top' : ld.has(sym) ? 'lead' : fo.has(sym) ? 'fol' : lg.has(sym) ? 'lag' : 'mid', place: ++n, sub: gk.subs && gk.subs.length ? ui : -1 })); });
-    }
+    const roles = rolesOf(gk);
     const subsOn = !!(roles && gk.subs && gk.subs.length);
     const seg = $('#drill-card .tgr-seg[data-k="dord"]');
     seg.hidden = !fits && !roles;
@@ -2642,7 +2660,8 @@ defCalc('industry_perf', {
     $('#g-list-h').textContent = (S.gsel ? 'Today’s ' + word.toLowerCase() + ' · ' + S.gsel.name : 'Today’s ' + word.toLowerCase()) + (ss ? ' · ' + scanName(SCAN.g) + ' only' : '') + (rows.length > LIST_MAX ? ' (first ' + LIST_MAX + ' of ' + rows.length + ')' : '');
     sortStocks(rows, 'g-table', { key: 'chg_1d', dir: down ? 1 : -1 });
     S.gShown = { name: word + (ss ? ' ' + scanName(SCAN.g) : '') + (S.gsel ? ' ' + S.gsel.name : ''), rows: rows.slice(0, LIST_MAX) };   /* for Download for TradingView */
-    rows.slice(0, LIST_MAX).forEach((r) => tb.append(stockRow(r, ['symbol', 'name', 'chg_1d', 'trend', 'rel_vol', 'price', 'adr_20', 'dvol', 'vs_200', 'vs_50e', 'mcap_b', 'avg_vol_30d', 'chg_1w', 'chg_1m', 'chg_3m', 'ind', 'themes', 'index'], symMap)));
+    const gRoles = new Map(rows.slice(0, LIST_MAX).map((r) => [r.symbol, roleAny(r, S.gsel && (S.gsel.kind === 'theme' || S.level === 'grp') ? S.gsel : null)]).filter((x) => x[1]));
+    rows.slice(0, LIST_MAX).forEach((r) => tb.append(stockRow(r, ['symbol', 'name', 'chg_1d', 'trend', 'rel_vol', 'price', 'adr_20', 'dvol', 'vs_200', 'vs_50e', 'mcap_b', 'avg_vol_30d', 'chg_1w', 'chg_1m', 'chg_3m', 'ind', 'themes', 'index'], symMap, null, null, gRoles)));
   };
 
   /* your rules for the graded list (the user, Nov 7 2026: "I want to be able to adjust them myself"; option 2): saved to
