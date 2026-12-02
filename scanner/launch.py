@@ -2980,7 +2980,9 @@ def setups3(A, today, wl, prev=(), removed=None, removed_starts=None):
         i0 = max((k for k in range(last + 1) if st.dates[k] <= added), default=None)
         if i0 is None or i0 < 60:
             continue
-        x = s3_read(a, i0, last, sym in prev, s3_launch_day(a, i0))
+        lk = s3_launch_day(a, i0)
+        # read from that launch day; when that read has it off the list (the move from it ended), the list day's read as before
+        x = (s3_read(a, i0, last, sym in prev, lk) if lk is not None else None) or s3_read(a, i0, last, sym in prev)
         if x is None:
             continue
         sec, setup, f, bp, away_adr, c, adr, tight, z = x
