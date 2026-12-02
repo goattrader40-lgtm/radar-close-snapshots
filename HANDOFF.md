@@ -161,7 +161,17 @@ alone.
   ICLR; ABNB, LYFT; CTSH, EPAM, CNXC, KD. My calls, told to the user: VIR in Immunology & infectious, CRVS in Oncology (the
   repo's biotech list), HII in Defense primes; a 2-stock line of two $2B+ stocks reads top leader + laggard (the rule).
   Merged with the SIBN session's go-live (rules workbook regenerated from the merged make_rules.py).
-- **Open**: a new member of these 9 themes lands in "Other lines" until it is added to theme_lines.json. The automatic
+- **LIVE (the user's "go do it" then "Go live", Wed Dec 2 2026 evening; branch test/theme-hand-lines-3 merged into main;
+  Launches rebuilt): Small & Mid-cap Biotech kept whole.** Its members change with the co-movement test (Dec 2: OLMA, IRON,
+  DNLI, PTCT in; COGT, EWTX, CRVS, VIR out) and the 4 new ones landed in "Other lines". Added OLMA to Oncology, DNLI to Neuro &
+  neuromuscular, a new line Rare disease & hematology (IRON PTCT); and a fallback (theme_lines.json "_fallback", read in
+  group_rank): a member not listed takes its line from the repo's biotech lists (radar/industry_groups.json "hand": Oncology;
+  Immunology & Inflammation and Vaccines & Infectious -> Immunology & infectious; Neuro & Psychiatry; Rare Disease &
+  Hematology), the theme's own list first (EWTX stays Neuro). Dry run Dec 2: 16 of 16 in a line: Neuro STOK top leader, PRAX;
+  Immunology IMVT, JBIO follower; Oncology RCUS, OLMA follower; Rare disease IRON, PTCT laggard. Note: the 4:00 PM picks.yml
+  rebuild of the first go-live ran at the close with half-filled Dec 2 bars (Cybersecurity 9 of 15 stocks): rebuilt 4:28 PM,
+  all complete; don't rebuild Launches exactly at 4:00 PM.
+- **Open**: a new member of the other 8 themes lands in "Other lines" until it is added to theme_lines.json. The automatic
   split's "Other lines" (Neoclouds, Data Center Power ...) is kept as it was. Casual Dining left alone (one type).
 
 ## Status of the session "Radar: GMAB buy points and alerts since Oct 28 (Dec 2)" (Wed Dec 2 2026; session_01PkbDakMeTZEaPAUFQqFQrp; in progress)
