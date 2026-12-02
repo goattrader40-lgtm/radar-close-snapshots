@@ -3267,6 +3267,8 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None):
     except Exception:
         S = {}
     skip = set(P["skip_industries"] or [])
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), "radar"))
+    import epp                                            # radar/epp.py: the 21 EMA play's tolerance (TOL21)
     n10, n21, fl = int(P["e10_max_sessions"]), int(P["e21_max_sessions"]), float(P["e10_floor_adr"])
     gmax = P.get("max_gap_pct")
     today, rows = cal[-1], {}
@@ -3284,25 +3286,46 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None):
         if j is None:
             continue
         C0, L0, days = float(st.c[j]), float(st.l[j]), i + 1 - j
+        # the gap (21 EMA play, the user Dec 2 2026): the line = the close before the EP day (under it the gap filled: off); the
+        # zone = that day's high down to its body top (capped at the EP day's low: BSP Nov 23 2026 opened under Nov 20's high)
+        PC, GB = float(st.c[j - 1]), float(max(st.o[j - 1], st.c[j - 1]))
+        GT = max(GB, min(float(st.h[j - 1]), L0))
         adr0 = float(st.adr[j]) if st.adr[j] > 0 else 5.0       # the 20-day ADR on the EP day, fixed for this EP
         floor = C0 * (1 - fl * adr0 / 100)
 
         def touch(em):
             return next((q for q in range(j + 1, i + 1) if st.l[q] <= em[q - 1]), None)
 
+        def touch21(q):                                  # the 21 EMA play's touch (the user, Dec 2 2026): within TOL21 % or in the gap zone
+            return st.l[q] <= a.e21[q - 1] * (1 + epp.TOL21 / 100) or st.l[q] <= GT
+
         plays = {}
         for name, em, lim in (("p10", a.e10, n10), ("p21", a.e21, n21)):
             p = dict(level=fnum(em[i], 4), up=bool(em[i] > em[i - 1]))
-            t = touch(em)
             if name == "p10":
+                t = touch(em)
                 p["floor"] = fnum(floor, 4)
+            else:
+                # the 21 EMA play (the user, Dec 2 2026: "we do only ... 1st touch 21 ema"): the first touch day and its next
+                # morning (the continuation: DLTR Dec 1 3:45 PM, Dec 2 9:45 AM), then used; off once the gap filled (a trade
+                # under the close before the EP day) or past the sessions limit
+                t = None
+                tt = [q for q in range(j + 1, i + 1) if touch21(q)]
+                if tt:
+                    p["first_touch"] = st.dates[tt[0]]
+                    p["tlow"] = fnum(float(st.l[tt[0]:i + 1].min()), 4)   # the stop of a next-morning buy: the lowest low since the first touch
+                    if i == tt[0]:                                        # touched today: tomorrow is the continuation morning
+                        p["cont"] = dict(date=st.dates[i], level=fnum(em[i - 1], 4))
+                    else:                                                 # the next morning has passed
+                        t = tt[0] + 1
+                p.update(tol=fnum(em[i] * (1 + epp.TOL21 / 100), 4))
             if t is not None:
                 p.update(status="used", touched=st.dates[t])
             elif days > lim:
                 p["status"] = "late"
             elif name == "p10" and i > j and (float(st.c[j + 1:i + 1].min()) < floor or float(st.l[j + 1:i + 1].min()) < L0):
                 p["status"] = "out"
-            elif name == "p21" and i > j and float(st.l[j + 1:i + 1].min()) < L0:
+            elif name == "p21" and i > j and float(st.l[j + 1:i + 1].min()) < PC:
                 p["status"] = "out"
             else:
                 p["status"] = "wait" if p["up"] else "flat"
@@ -3310,7 +3333,8 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None):
         if not any(p["status"] in ("wait", "flat") or p.get("touched") == today for p in plays.values()):
             continue
         r_ = S.get(s) or {}
-        rows[s] = dict(ep=st.dates[j], c0=fnum(C0, 4), l0=fnum(L0, 4), gap=fnum(gap, 1), days=days, close=fnum(float(st.c[i]), 4),
+        rows[s] = dict(ep=st.dates[j], c0=fnum(C0, 4), l0=fnum(L0, 4), pc=fnum(PC, 4), gt=fnum(GT, 4), gb=fnum(GB, 4),
+                       gap=fnum(gap, 1), days=days, close=fnum(float(st.c[i]), 4),
                        tv=r_.get("tv_symbol"), adr=fnum(r_.get("adr_20"), 1), adr0=fnum(adr0, 2), **plays)
     bought = ep_bought(path, A, today, alerts_path, float(P["first_sale_pct"]), S)
     with open(path, "w") as f:
