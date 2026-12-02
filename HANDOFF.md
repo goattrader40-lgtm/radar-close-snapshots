@@ -236,6 +236,12 @@ alone.
   legend. **To watch**: twice as many bellwethers = more buttons on a busy earnings day and a longer Earnings job (each one
   in its window reads its filing and quotes its linked stocks; the job's limit is 20 minutes): check the job's run time in
   the next earnings season; the alert "why" (alert_reasons) is still OFF.
+- **Checked live right after that go (earnings.yml run by hand on main, 12:58 PM ET, 48 seconds, no errors)**: events.json
+  with 306 bellwethers and six events: NTAP and MRVL (out, Dec 1 reports, on the card until 8 PM ET Dec 2), TCOM (out), CRM,
+  SNOW, AEO (due tonight). MRVL: its result line, 10 AI Networking stocks (ALAB -10.8%, CRDO -4.0%, ANET +1.7% at that time)
+  and 6 Optics & CPO stocks as "its theme is in the report" (the filing's sentence on its agreement to acquire Lumentum).
+  Its only quoted sentence for the peers is the guide ("Net revenue is expected to be $3.900 billion +/- 5%"): thin, as the
+  Nov 18 notes say of reports without a per-business sentence. Not seen: the card itself in the user's browser.
 - **The studies behind it (test only, branch test/news-chains; tools/newschains/results_2026-12-02.txt has every number; none
   of it is on main):**
   - 3 years of daily bars (radar-data dip_bars.json.gz, 2,175 stocks): the day a stock gaps 5%+ on 1.5x volume, which themes
