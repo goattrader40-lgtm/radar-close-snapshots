@@ -684,7 +684,7 @@
         <span class="tgr-lbl" id="rt-time">—</span>
       </div>
       <details class="tgr-legend tgr-more" data-key="readthrough"><summary>What the news read-through is</summary>
-      <p class="tgr-note">A stock up 5%+ before the open on news of its own (the code's news, from the 8:05 run on). <b>What the news is</b>: read from its headline and text: what is being bought or built, the size when the news gives one, and the buyer named (Dec 1, 2026, Bloom Energy: an order for an AI data center, buyer SpaceX). <b>Its theme</b>: the other stocks of its own theme up 3%+ (Hut 8's $7.2B lease: GLXY, KEEL, CIFR …). <b>Read-through</b>: only for a <b>big firm deal</b> (an order, a contract, a lease or a supply agreement of $1B+ or 10%+ of the company's value; with no figure, from one of its theme's 3 largest stocks or a $25B+ company): the other themes the same money goes to, each with its stocks up 1%+, the biggest move first; the first two are the theme's top 2 (★). The chains are written out: <b>AI data-center power</b> (fuel cells, power &amp; cooling, power generation, data center builders), <b>AI hardware</b> (AI chips, servers, networking, optics, memory), <b>Chip making</b> (wafer fab equipment, subsystems, test &amp; packaging), <b>Nuclear power</b> (nuclear &amp; uranium, power generation). A small deal, a partnership, a buyback, an analyst note or a takeover shows its own theme only, and so does a stock of a theme in no chain. A dot (•) = the stock is on Launches, Start days, 3-SETUPS or a Watchlist list. The moves follow the pre-market scan, then the live prices. Nothing here changes a grade, a list or a rule.</p>
+      <p class="tgr-note">A stock up 5%+ before the open on news of its own (the code's news, from the 8:05 run on). <b>What the news is</b>: read from its headline and text: what is being bought or built, the size when the news gives one, and the buyer named (Dec 1, 2026, Bloom Energy: an order for an AI data center, buyer SpaceX). <b>Its theme</b>: the other stocks of its own theme up 3%+ (Hut 8's $7.2B lease: GLXY, KEEL, CIFR …). <b>Read-through</b>: only for a <b>big firm deal</b> (an order, a contract, a lease or a supply agreement of $1B+ or 10%+ of the company's value; with no figure, from one of its theme's 3 largest stocks or a $25B+ company): the other themes the same money goes to, each with its stocks up 1%+: the theme's leaders first (★, the leaders of Groups &amp; Themes after the last close, up to 4), then the biggest move first. A <b>results gap</b> (not a miss) from one of its theme's 3 largest stocks or a $25B+ company reads through its chain the same way. The chains are written out: <b>AI data-center power</b> (fuel cells, power &amp; cooling, power generation, data center builders), <b>AI hardware</b> (AI chips, servers, networking, optics, memory), <b>Chip making</b> (wafer fab equipment, subsystems, test &amp; packaging), <b>Nuclear power</b> (nuclear &amp; uranium, power generation). A small deal, a partnership, a buyback, an analyst note or a takeover shows its own theme only, and so does a stock of a theme in no chain. A dot (•) = the stock is on Launches, Start days, 3-SETUPS or a Watchlist list. The moves follow the pre-market scan, then the live prices. Nothing here changes a grade, a list or a rule.</p>
       </details>
       <div id="rt-body"></div>
     </div>
@@ -3373,12 +3373,12 @@ defCalc('industry_perf', {
       if (!c.own) p.append(h('span', 'tgr-lbl', ' (a headline: the code has no filing or release on it yet)'));
       body.append(p);
       if (c.what) { const w = h('p', 'tgr-note'); w.style.margin = '2px 0 2px 14px'; w.append(h('b', '', 'What the news is: '), c.what); body.append(w); }
-      (c.peers || []).forEach((t) => body.append(row('Its theme, ' + t.theme + ' (up 3%+)', '', t.stocks, 0)));
+      (c.peers || []).forEach((t) => body.append(row('Its theme, ' + t.theme + ' (up 3%+)', '', t.stocks, t.stars || 0)));
       if ((c.read || []).length) {
         const q = h('p', 'tgr-note'); q.style.margin = '4px 0 2px 14px';
-        q.append(h('b', 'tgr-up', 'Read-through: ' + c.chain), h('span', 'tgr-lbl', ' · the other themes this news speaks for, up 1%+, ★ = top 2'));
+        q.append(h('b', 'tgr-up', 'Read-through: ' + c.chain), h('span', 'tgr-lbl', ' · the other themes this news speaks for, up 1%+, ★ = the theme\u2019s leaders'));
         body.append(q);
-        c.read.forEach((t) => body.append(row(t.theme, '', t.stocks, 2)));
+        c.read.forEach((t) => body.append(row(t.theme, '', t.stocks, t.stars === undefined ? 2 : t.stars)));
       }
     });
   };

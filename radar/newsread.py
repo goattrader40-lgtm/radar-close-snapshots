@@ -7,7 +7,8 @@ here changes a grade, a list or the News column.
   read(row, sym, mcap_b=None, heavy=False) -> {"kind", "topic", "about": [theme, ...], "named": [...], "amount", "firm", "big"}
 
 kind    from the code's own label of the news (radar/codegrade.py: the News column): "demand" = a deal, a contract, an order,
-        a lease, a supply agreement; "earnings"; anything else (a buyback, an offering, an analyst note, a takeover, a drug
+        a lease, a supply agreement; "earnings" = a results gap that is not a miss (big when the company is a heavyweight:
+        "4# test it", Dec 2 2026); anything else (a buyback, an offering, an analyst note, a takeover, a drug
         item, a leadership change, insider buying) is company-only news: no read-through
 topic   for "demand", from the title and the text the row holds (TOPICS, the first that fits): what the money is for, and the
         themes that is about ("power for an AI data center" -> the power themes)
@@ -85,6 +86,9 @@ def read(r, sym="", text=None, mcap_b=None, heavy=False):
     text = text_of(r) if text is None else text
     k = kind_of(r, text)
     out = {"kind": k, "topic": None, "about": [], "named": [], "amount": None, "firm": False, "big": False}
+    if k == "earnings":            # a results gap of a heavyweight speaks for its chain like a big deal (the user, Dec 2 2026: "its news?")
+        out["big"] = bool(heavy)
+        return out
     if k != "demand":
         return out
     for what, about, block, need in TOPICS:
@@ -101,6 +105,8 @@ def read(r, sym="", text=None, mcap_b=None, heavy=False):
 
 def words(rd):
     """the read in a few words for the alert and the card, or ''"""
+    if rd and rd.get("kind") == "earnings":
+        return "its earnings report, from one of its theme's largest stocks" if rd.get("big") else ""
     if not rd or not (rd.get("topic") or rd.get("big")):
         return ""
     amt = rd.get("amount")

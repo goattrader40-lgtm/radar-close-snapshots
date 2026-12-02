@@ -196,9 +196,10 @@ def main():
             cg = json.load(open(sys.argv[4]))
             if cg.get("day") == now.date().isoformat():
                 th = json.load(open(sys.argv[3]))
-                ls = readthrough.listed_of(json.load(open(sys.argv[5]))) if len(sys.argv) > 5 else set()
+                la = json.load(open(sys.argv[5])) if len(sys.argv) > 5 else None
+                ls = readthrough.listed_of(la) if la else set()
                 read = readthrough.find(got, readthrough.load_news(cg), th.get("themes", []) if isinstance(th, dict) else th, ls,
-                                        mcap={r["symbol"]: r.get("mcap_b") for r in stocks})
+                                        mcap={r["symbol"]: r.get("mcap_b") for r in stocks}, leaders=readthrough.leaders_of(la) if la else None)
                 for c in read:
                     print(f"read-through: {c['sym']} {c['chg']:+.1f}% {readthrough.line(c)}", file=sys.stderr)
         except Exception as e:
