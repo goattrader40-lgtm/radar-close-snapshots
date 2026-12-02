@@ -544,6 +544,11 @@ GR_SAME = 0.75      # a theme and an industry group sharing three-quarters+ of t
                     # Miners share less: both kept)
 GR_WIDE = ("Aerospace & Defense",)   # broad industries also shown whole, as one loose list "<industry> (all)" (see group_rank)
 GR_WIDE_TAG = " (all)"
+# a theme's business lines by hand (the user, Dec 2 2026, Cybersecurity and Space: one industry group holds them all, so the
+# automatic split by industry group missed them; "whatever the types ... if they have types as you explained 1-2-3-4 then go
+# like that"): radar/theme_lines.json {theme: {line: "TICKERS"}}. Each line is its own, 2 stocks are enough, no "Other lines"
+# (a new theme member not listed yet goes to "Other lines" until it is added). Only the split of the theme reads it.
+GR_LINES = os.path.join(os.path.dirname(HERE), "radar", "theme_lines.json")
 GR_NEAR = 0.25      # the levels inside a group (the user, Dec 2 2026; see group_rank): a leader is at least a quarter of the way
                     # from the group's middle stock up to its top leader, a laggard a quarter of the way down to its worst stock
 GR_SMALL_B = 2.0    # a "small dog" (the user, Dec 1 2026: BW $0.7B next to POWL $6.7B): a market cap under $2B with a leader's
@@ -694,7 +699,7 @@ def group_rank(A, cal, stocks_rows, back=5):
     order, lead, leaders, followers, lag, order_all = {}, {}, {}, {}, {}, {}
     capb = {r["symbol"]: r.get("mcap_b") for r in stocks_rows}
     small = lambda s: capb.get(s) is not None and capb[s] < GR_SMALL_B
-    def tiers(allm, ms):              # the stocks best first, and {stock: 0 leader, 1 follower, 2 mid level, 3 laggard}
+    def tiers(allm, ms, need=3):              # the stocks best first, and {stock: 0 leader, 1 follower, 2 mid level, 3 laggard}
         v = {s: ret_all[s][cols[0]] for s in allm}    # (1M, 3M, 6M, 1W, vs the 50 EMA, vs the 21 EMA, vs the 10 EMA)
         sc = {}
         for s in allm:
@@ -702,7 +707,7 @@ def group_rank(A, cal, stocks_rows, back=5):
             sc[s] = v[s][0] + v[s][3] + g_
         have = sorted((s for s in allm if not np.isnan(sc[s])), key=lambda s: -sc[s])
         tier = {s: 2 for s in allm}
-        if len(have) >= 3:
+        if len(have) >= need:         # 3 stocks; 2 in a hand-made line of a theme (GR_LINES)
             top = next((s for s in have if s in ms and not small(s)), None) or next((s for s in have if s in ms), have[0])
             mid, low = float(np.median([sc[s] for s in have])), sc[have[-1]]
             up, dn = sc[top] - mid, mid - low
@@ -715,8 +720,8 @@ def group_rank(A, cal, stocks_rows, back=5):
             top = ""
         k_ = lambda s: (0 if s == top else 1, tier[s], -(sc[s] if not np.isnan(sc[s]) else -1e9))
         return sorted(allm, key=k_), tier, top
-    def tagged(allm, ms):                         # one group, or one business line of a theme: its order and its tags
-        al, tier, top = tiers(allm, ms)
+    def tagged(allm, ms, need=3):                 # one group, or one business line of a theme: its order and its tags
+        al, tier, top = tiers(allm, ms, need)
         return dict(order_all=al, order=[s for s in al if s in ms],   # the place "#2 of 14": among the stocks it is ranked on
                     leaders=[s for s in al if tier[s] == 0], followers=[s for s in al if tier[s] == 1],
                     lag=[s for s in al if tier[s] == 3], lead=top, tier=tier)
@@ -728,6 +733,10 @@ def group_rank(A, cal, stocks_rows, back=5):
     # Electrical Equipment & Parts (POWL, AEIS, HUBB ...) apart; in Neoclouds the Bitcoin miners (RIOT) apart from AI Cloud &
     # Data-Center Hosting (HUT top leader, WULF). The theme's own order, for the place "#2 of 14", stays the whole theme's
     line_of = {r["symbol"]: ind_key(r, ug) for r in stocks_rows}
+    try:
+        hand = {t: {s: k for k, v in ls.items() for s in v.split()} for t, ls in json.load(open(GR_LINES)).items() if not t.startswith("_")}
+    except (OSError, ValueError):
+        hand = {}
     subs = {}
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
@@ -743,12 +752,14 @@ def group_rank(A, cal, stocks_rows, back=5):
             if not g.startswith("theme:"):
                 continue
             by = collections.defaultdict(list)
+            hl = hand.get(g[6:])
             for s in allm:
-                by[line_of.get(s) or "Other"].append(s)
-            big = [k for k, v_ in by.items() if len(v_) >= 3]
+                by[(hl.get(s) or "Other lines") if hl else (line_of.get(s) or "Other")].append(s)
+            nmin = 2 if hl else 3
+            big = [k for k, v_ in by.items() if len(v_) >= nmin and k != "Other lines"]
             if len(big) < 2:
                 continue
-            rest = [s for k, v_ in by.items() if len(v_) < 3 for s in v_]
+            rest = [s for k, v_ in by.items() if k not in big for s in v_]
             parts = [(k, by[k]) for k in big] + ([("Other lines", rest)] if rest else [])
             out_ = []
             for k, v_ in parts:
@@ -757,7 +768,7 @@ def group_rank(A, cal, stocks_rows, back=5):
                     t2 = dict(order_all=al, lead="", leaders=[s for s in al if t_["tier"][s] == 0],
                               followers=[s for s in al if t_["tier"][s] == 1], lag=[s for s in al if t_["tier"][s] == 3])
                 else:
-                    t2 = tagged(v_, ms)
+                    t2 = tagged(v_, ms, nmin)
                 first = t2["order_all"][0]
                 x_ = ret_all[first][cols[0]]
                 out_.append((k == "Other lines", -(x_[0] + x_[3]), -len(v_),

@@ -1,0 +1,15 @@
+{
+  "_about": "A theme's business lines by hand (the user, Dec 2 2026), where one industry group holds the whole theme and the automatic split by industry group can't see the types. scanner/launch.py group_rank (GR_LINES): each line is read on its own (its top leader, leaders, followers, mid level, laggards), 2 stocks are enough, no 'Other lines'. A theme member not listed here goes to 'Other lines' until it is added. Only the split of these themes reads this file: industry ranks, tiers, RS, alerts and Launches don't.",
+  "Cybersecurity": {
+    "Network & SASE": "PANW FTNT ZS NTSK NET",
+    "Endpoint & Identity": "CRWD S OKTA SAIL",
+    "Vulnerability / exposure": "TENB RPD QLYS",
+    "Data & software security": "RBRK AVPT FROG"
+  },
+  "Space": {
+    "Launch": "RKLB FLY SPCX",
+    "Spacecraft & lunar": "MDA LUNR RDW VOYG",
+    "Satellite communications": "VSAT IRDM ASTS ECHO",
+    "Earth imaging": "PL BKSY"
+  }
+}
