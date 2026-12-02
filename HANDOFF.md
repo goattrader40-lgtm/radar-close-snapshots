@@ -49,6 +49,44 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: GMAB buy points and alerts since Oct 28 (Dec 2)" (Wed Dec 2 2026; session_01PkbDakMeTZEaPAUFQqFQrp; in progress)
+
+- **LIVE (the user's "go live..", Wed Dec 2 2026 evening; branch test/tight-close-high fast-forwarded onto main; Launches
+  rebuilt by picks.yml). NOT SEEN ON A LIVE EVENING YET.** **Tight at the base top** (scanner/launch.py follow(), the tight
+  block; radar/eod_alerts.py; radar/alerts.py). The user, on GMAB: "dont i get a heads up/or status for 30nov and dec1st that
+  its tightening up at base high"; "whatever the day is highest close, and on right side either 1 or 2 or 3 days start
+  tightening up at base top"; "tight means literally tightening on price and plus near at base high!!!! it advanced until nov
+  27th, then 2 days tightening"; "i need at least 2 days"; "whenever it breaks base high then its another buy point".
+  1. **Tight days are measured against the base's HIGHEST CLOSE** (from the base top's day to today; whichever day made it),
+     not the wick high: closes within 0.85 ADR under it (tight_near), bodies 0.5 ADR or less, the day's move under half an
+     ADR, stacked as before. **The evening's close within half an ADR of the highest close** (L tight_close_last 0.5; the
+     user: "cai too far from highest closing ... almost 1adr away", "rpd october 6 choppy plus base high way above": CAI Oct 20
+     2026 0.54 ADR, RPD Oct 6 0.63: no). Without a base top (a pattern pivot only) the old rule as before.
+  2. **The count starts after the advance**: a day with a higher high, low and close right after another such day is still
+     advancing (GMAB Nov 25 -> 27). MY reading, told to the user: one such day after a flat day stays tight, which keeps the
+     agreed RPD Oct 21, SMCI Jul 27 2023, ARM Apr 16.
+  3. **2+ days**; the "no drifting down" check (VEEV Aug 20-25) from 3 tight days when measured on the highest close (GMAB
+     Dec 1 closed 1.2% under Nov 30 and is tight); with no highest close, from 2 as before.
+  4. **Buy point = the tight days' high** when the next buy point is the base top (GMAB Dec 1: 58.04), then the base high
+     (59.97) is the next one; a lower flag line or pattern pivot stays the buy point (pattern "Tight days' high (N days)";
+     launch.json rows `tight_high`, `tight_close_high`; `tight_level` = the base high as before). Status "Tight at the base
+     top: 2 days stacked near its highest close 57.89, buy over the tight high 58.04, then the base high 59.97".
+  5. **End-of-day alert** "GMAB tight at the base top: 2 tight days stacked near its highest close $57.89: buy over the tight
+     high $58.04, then the base high $59.97 ...". **Live**: the break of the tight high is "an entry in the base (still leg N),
+     the base top is next", like a flag line.
+  GMAB (the case): Dec 1 evening tight 2 days, buy 58.04; Dec 2 traded to 59.39 (the 2:45 PM falling-range alert fired too).
+  `--regress`: every agreed tight day still tight (new wording; ATRC Sep 1 buy 49.25, CAI Oct 23/26 32.61 instead of the base
+  high); new tight days on the examples, checked on charts: ACN Oct 14, SMCI Jul 5 2023, DOCU Oct 12, ARM Apr 15 (good);
+  **DOCU Aug 24 and VEEV Aug 21: asked the user, no answer yet**. tools/expected_reads.txt NOT rewritten (the user has not
+  agreed the new reads with "add it to the examples"): `--regress` shows these differences until then.
+  **NOT DONE: the 2-year check** (a buy point change; offered, the user went live before it). Not changed: the 3-SETUPS ADR
+  4% minimum (GMAB 3.45% stays off 3-SETUPS; the user: "its all about having right triggers alert, adr can be fixed anytime").
+  Rules workbook: the "tight x2" rows, "Status: others", "After the close".
+- **The GMAB read (Oct 28 - Dec 2), for reference**: 1-UPDAY Oct 28 (+28.3%, 5.7x); not on Launches Oct 28 - Nov 11 (first
+  on Nov 12 under its Oct 23 launch: why not checked); 3-SETUPS Ready on a bull flag line redrawn lower each night Nov 11 -
+  Nov 20 (54.76 -> 51.45), triggered Nov 23 (51.45, close 53.17); flat tops 56.95 / 57.02 (Nov 25 by 6 cents, Nov 27 yes);
+  Dec 2 2:45 PM "BREAKOUT of its falling range" $59.41 over 57.96. The alert log keeps only today (no history of past alerts).
+
 ## Status of the session "Radar: sortable Gainers tables (Dec 2)" (Wed Dec 2 2026; session_01PkbDaicrCtCjVrxLU3mngj; in progress)
 
 - **LIVE (the user's "go live", Wed Dec 2 2026 afternoon; docs/index.html only, no Launches rebuild needed).** Gainers & losers
