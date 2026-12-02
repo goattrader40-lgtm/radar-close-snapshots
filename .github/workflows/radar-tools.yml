@@ -42,6 +42,7 @@ jobs:
             python3 radar/probe_movers.py /tmp/mv /tmp/movers_test.json 3 && python3 radar/publish.py "movers test" /tmp/movers_test.json
           fi
           if [ "${{ inputs.cmd }}" = "premarket" ]; then python3 radar/day.py premarket; fi
+          if [ "${{ inputs.cmd }}" = "pdh" ]; then python3 scanner/probe_pdh.py /tmp/probe_pdh.json && python3 radar/publish.py "PDH open-touch-hold" /tmp/probe_pdh.json; fi
           if [ "${{ inputs.cmd }}" = "etfs" ]; then python3 radar/day.py etfs; fi
           if [ "${{ inputs.cmd }}" = "trades" ]; then python3 radar/probe_trades.py /tmp/probe_trades.json AMD INTC MU SNDK COHR SMCI WDC PLTR && python3 radar/publish.py "trades probe" /tmp/probe_trades.json; fi
           if [ "${{ inputs.cmd }}" = "rvsrc" ]; then python3 radar/probe_rvsrc.py /tmp/probe_rvsrc.json SNDK LITE MXL INTC AMD && python3 radar/publish.py "rvol source probe" /tmp/probe_rvsrc.json; fi
