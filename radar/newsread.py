@@ -1,22 +1,20 @@
 #!/usr/bin/env python3
-"""What a stock's own news says: the kind of news, what is being bought or built, and the buyer it names (the user, Dec 2
-2026: the read-through has to depend on "the news or earnings release whatever the case might be that effects what themes,
-lines of business and etc"). radar/readthrough.py asks it; nothing here changes a grade, a list or the News column.
+"""What a stock's own news says: the kind of news, what is being bought or built, the buyer it names, and whether it is a
+BIG firm deal (the user, Dec 2 2026: "its all about mapping it"; "spacex deal, bloom energy deal, its a whole industry change
+... if AEHR takes some kind of contract ... $50 million deal, its totally different"). radar/readthrough.py asks it; nothing
+here changes a grade, a list or the News column.
 
-  read(row, sym) -> {"kind", "topic", "about": [theme, ...], "block": name or None, "named": [buyer, ...]}
+  read(row, sym, mcap_b=None, heavy=False) -> {"kind", "topic", "about": [theme, ...], "named": [...], "amount", "firm", "big"}
 
-kind    from the code's own label of the news (radar/codegrade.py: the News column), so both say the same:
-        "demand"   a deal, a contract, an order, a lease, a supply or capacity agreement (labels "Deal / contract",
-                   "Contract / agreement"; "In the news" / an unclassified filing only when the text has those words)
-        "earnings" a results gap that is not a miss (the Event card reads the big ones; no read-through here yet)
-        anything else (a buyback, an offering, an analyst note, a takeover, a drug item, a leadership change, insider
-        buying ...): company-only news, no read-through
-topic   only for "demand", from the title and the text the row holds (TOPICS, the first that fits): what the money is for.
-        "about" = the themes that topic is about, shown whatever the leader's own theme; "block" = the wider block whose
-        proven followers of the leader's theme are shown too (radar/news_follow.json: 3 years of prices).
-named   the big buyers in the text (NVIDIA, Microsoft, Google, SpaceX, "a hyperscaler", "an AI lab" ...), never the stock itself.
-Tested on the feed's 1,285 own-news gap-ups of Apr 29 - Dec 1 2026 (tools/newschains/results_2026-12-02.txt): the first
-version was right on the area in 45 of the 49 it read, and missed about 25 real deals: it is a reason line, not a signal.
+kind    from the code's own label of the news (radar/codegrade.py: the News column): "demand" = a deal, a contract, an order,
+        a lease, a supply agreement; "earnings"; anything else (a buyback, an offering, an analyst note, a takeover, a drug
+        item, a leadership change, insider buying) is company-only news: no read-through
+topic   for "demand", from the title and the text the row holds (TOPICS, the first that fits): what the money is for, and the
+        themes that is about ("power for an AI data center" -> the power themes)
+named   the big buyers in the text (NVIDIA, Microsoft, Google, SpaceX, "a hyperscaler", "an AI lab" ...), never the stock itself
+big     a firm deal (an order, a contract, a lease, a supply or purchase agreement: not a partnership or a collaboration) that
+        is $1B+ or 10%+ of the company's market cap when the news gives a figure; with no figure, the company has to be a
+        heavyweight (one of its theme's 3 largest, or $25B+). Only a big deal reads through to other themes.
 """
 import re
 
@@ -70,22 +68,41 @@ def kind_of(r, text=None):
     return c.split(" (")[0].split(":")[0].lower() or "other"
 
 
-def read(r, sym="", text=None):
+BIG_AMOUNT, BIG_SHARE = 1000.0, 0.10      # $M; share of the market cap
+MONEY = re.compile(r"\$\s?([\d,]+(?:\.\d+)?)\s?(billion|million|bn|mm|[bm])\b", re.I)
+
+
+def amount(text):
+    """the biggest dollar figure in the text, $M, or None ("$7.2 Billion" -> 7200, "$7,200M" -> 7200)"""
+    best = None
+    for m in MONEY.finditer(text or ""):
+        v = float(m.group(1).replace(",", "")) * (1000 if m.group(2).lower() in ("billion", "bn", "b") else 1)
+        best = v if best is None or v > best else best
+    return best
+
+
+def read(r, sym="", text=None, mcap_b=None, heavy=False):
     text = text_of(r) if text is None else text
     k = kind_of(r, text)
-    out = {"kind": k, "topic": None, "about": [], "block": None, "named": []}
+    out = {"kind": k, "topic": None, "about": [], "named": [], "amount": None, "firm": False, "big": False}
     if k != "demand":
         return out
     for what, about, block, need in TOPICS:
         if all(re.search(w, text, re.I) for w in need):
-            out.update(topic=what, about=list(about), block=block)
+            out.update(topic=what, about=list(about))
             break
     out["named"] = [nm for tk, nm, rx in BUYERS if tk != sym and re.search(rx, text, re.I)]
+    out["amount"], out["firm"] = amount(text), bool(re.search(ORDER, text, re.I))
+    if out["firm"]:
+        a = out["amount"]
+        out["big"] = (a >= BIG_AMOUNT or bool(mcap_b and a / (mcap_b * 1000) >= BIG_SHARE)) if a else bool(heavy)
     return out
 
 
 def words(rd):
     """the read in a few words for the alert and the card, or ''"""
-    if not rd or not rd.get("topic"):
+    if not rd or not (rd.get("topic") or rd.get("big")):
         return ""
-    return rd["topic"] + (", buyer named: " + ", ".join(rd["named"][:3]) if rd.get("named") else "")
+    amt = rd.get("amount")
+    return ((rd.get("topic") or "a firm deal") + (f", ${amt / 1000:.1f}B" if amt and amt >= 1000 else f", ${amt:.0f}M" if amt else "")
+            + (", buyer named: " + ", ".join(rd["named"][:3]) if rd.get("named") else "") + ("" if rd.get("big") else " (not a big deal: its own theme only)"))

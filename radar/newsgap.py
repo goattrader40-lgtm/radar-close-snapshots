@@ -16,13 +16,8 @@ The read-through (the user, Dec 1 2026, BE's SpaceX order: "its strong signal fo
 not only be and fuel cell"; radar/readthrough.py, radar/news_chains.json): when the leader's news speaks for a chain of themes
 (AI data-center power), the line adds the top 2 of each other theme of the chain up 1%+ pre-market.
 Since Dec 2 2026 the line starts with what the news is ("news read: an order or a deal for an AI data center, buyer named:
-SpaceX"; radar/newsread.py) and reaches the themes that news is about and, for a heavyweight of its theme, the themes that
-followed it over 3 years (radar/news_follow.json), 5 themes at most; the chain's own themes stay first.
-The user's answers the same day: under $10 too when the news is real and the volume high ("$10 min, if news real we should
-see it as well.. and volume high": pre-market volume 10%+ of its average day; INFQ $8.15, +11.8%, 27.8%); a gap of 8%+
-with no news of its own is alerted too and says so ("even with 8% has to have news, if no news, need to stated it, example
-8+, no news!!!"; $10+ only); several in one scan come as ONE alert that names them all ("would it be shown like this all at
-once? then great.. no need one by one"), each stock keeping its own line in 👀 (key summary:newsgapHHMM).
+SpaceX"; radar/newsread.py), and other themes show only for a big firm deal ($1B+ or 10%+ of the market cap; with no figure,
+a heavyweight of its theme): AEHR's single order keeps its own theme only. Four chains are written out (radar/news_chains.json).
 """
 import datetime, json, os, sys, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

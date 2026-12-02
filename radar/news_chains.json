@@ -1,19 +1,17 @@
 {
- "_note": "Read-through of a stock's own news to the other themes the same money goes to (the user, Dec 1 2026, BE's SpaceX order: 'spacex giving this much business to be, its strong signal for infrastructure plays as powl, vrt and so on. not only be and fuel cell'; 'hut separate and would do similar as its peers cifr'). A chain = themes of themes.json that live on one spending; 'words' = what the news has to say (regular expressions, any letter case). When a stock of one of the chain's themes gaps on its own news with those words, the chain's OTHER themes are the read-through. A stock of a theme in no chain (HUT: Neoclouds & AI Hosting) keeps its own theme's peers only. radar/readthrough.py reads it.",
+ "_note": "The map: which themes live on the same spending (the user, Dec 1-2 2026, BE's SpaceX order: 'its strong signal for infrastructure plays as powl, vrt and so on'; 'do that in a way it does for others as well.. any news and gappers big ones'; 'its all about mapping it'). A chain = themes of themes.json that one kind of deal pays for; 'words' = what the news has to say (regular expressions, any letter case). When a stock of one of the chain's themes gaps on a big firm deal with those words, the chain's OTHER themes are the read-through. A stock of a theme in no chain (HUT: Neoclouds & AI Hosting) keeps its own theme's peers only. Areas that move on prices and rates rather than on one company's deal (oil, metals, banks, travel, housing, drugs, software) have no chain: their own theme only. radar/readthrough.py reads it.",
  "chains": [
-  {
-   "name": "AI data-center power",
-   "words": [
-    "data[- ]cent(er|re)s?",
-    "hyperscal\\w+",
-    "\\bai (factory|factories|campus\\w*|infrastructure|power)"
-   ],
-   "themes": [
-    "Fuel Cells & On-site Power",
-    "Data Center Power & Cooling",
-    "Power Generation (AI Power)",
-    "Data Center Builders & REITs"
-   ]
-  }
+  {"name": "AI data-center power",
+   "words": ["data[- ]cent(er|re)s?", "hyperscal\\w+", "\\bai (factory|factories|campus\\w*|infrastructure|power)"],
+   "themes": ["Fuel Cells & On-site Power", "Data Center Power & Cooling", "Power Generation (AI Power)", "Data Center Builders & REITs"]},
+  {"name": "AI hardware",
+   "words": ["\\bgpus?\\b", "\\bai (servers?|clusters?|chips?|accelerators?|racks?|infrastructure|factory|factories)", "hyperscal\\w+", "data[- ]cent(er|re)s?", "\\bhbm\\b", "custom silicon", "\\bai asics?\\b"],
+   "themes": ["AI Chips & CPUs", "AI Servers & ODMs", "AI Networking", "Optics & CPO", "Memory & Storage"]},
+  {"name": "Chip making",
+   "words": ["\\bfabs?\\b", "foundry", "wafers?", "lithograph\\w*", "advanced packaging", "semiconductor (equipment|manufacturing)", "process node", "\\b18a\\b"],
+   "themes": ["Wafer Fab Equipment", "Semi Subsystems", "Semi Test & Packaging"]},
+  {"name": "Nuclear power",
+   "words": ["nuclear", "reactors?", "\\bsmrs?\\b", "uranium", "enrichment"],
+   "themes": ["Nuclear & Uranium", "Power Generation (AI Power)"]}
  ]
 }

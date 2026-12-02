@@ -678,7 +678,7 @@
         <span class="tgr-lbl" id="rt-time">—</span>
       </div>
       <details class="tgr-legend tgr-more" data-key="readthrough"><summary>What the news read-through is</summary>
-      <p class="tgr-note">A stock up 5%+ before the open on news of its own (the code's news, from the 8:05 run on). <b>What the news is</b>: read from its headline and text: what is being bought or built and the buyer named (Dec 1, 2026, Bloom Energy: an order for an AI data center, buyer SpaceX). Only a deal, an order, a lease or a supply agreement reads through; a buyback, an analyst note, a takeover, a drug item or insider buying does not. <b>Its theme</b>: the other stocks of its own theme up 3%+ (Hut 8's lease: GLXY, KEEL, CIFR …). <b>Read-through</b>: the other themes that news speaks for, each with its stocks up 1%+, the biggest move first; the first two are the theme's top 2 (★). Each theme says why it is there: <b>same spending</b> = the chain written out (AI data-center power: fuel cells, power &amp; cooling, power generation, builders); <b>named by the news</b> = the theme the news itself is about (an optics supply deal: Optics &amp; CPO); <b>followed it before</b> = over the last 3 years this theme beat the market on the days a stock of the leader's theme gapped 5%+ (the figure is its average move against the market that day and how often it was up), shown only when the leader is one of its theme's 3 largest stocks or $25B+. <b>Tends to fade after the open</b> = in that history its stocks that gapped then lagged (silver after a gold gap). Most of a read-through is in the gap already: this is a where-to-look list, not a buy list. A stock of a theme with no proven follower shows its own theme only. A dot (•) = the stock is on Launches, Start days, 3-SETUPS or a Watchlist list. The moves follow the pre-market scan, then the live prices. Nothing here changes a grade, a list or a rule.</p>
+      <p class="tgr-note">A stock up 5%+ before the open on news of its own (the code's news, from the 8:05 run on). <b>What the news is</b>: read from its headline and text: what is being bought or built, the size when the news gives one, and the buyer named (Dec 1, 2026, Bloom Energy: an order for an AI data center, buyer SpaceX). <b>Its theme</b>: the other stocks of its own theme up 3%+ (Hut 8's $7.2B lease: GLXY, KEEL, CIFR …). <b>Read-through</b>: only for a <b>big firm deal</b> (an order, a contract, a lease or a supply agreement of $1B+ or 10%+ of the company's value; with no figure, from one of its theme's 3 largest stocks or a $25B+ company): the other themes the same money goes to, each with its stocks up 1%+, the biggest move first; the first two are the theme's top 2 (★). The chains are written out: <b>AI data-center power</b> (fuel cells, power &amp; cooling, power generation, data center builders), <b>AI hardware</b> (AI chips, servers, networking, optics, memory), <b>Chip making</b> (wafer fab equipment, subsystems, test &amp; packaging), <b>Nuclear power</b> (nuclear &amp; uranium, power generation). A small deal, a partnership, a buyback, an analyst note or a takeover shows its own theme only, and so does a stock of a theme in no chain. A dot (•) = the stock is on Launches, Start days, 3-SETUPS or a Watchlist list. The moves follow the pre-market scan, then the live prices. Nothing here changes a grade, a list or a rule.</p>
       </details>
       <div id="rt-body"></div>
     </div>
@@ -3310,17 +3310,12 @@ defCalc('industry_perf', {
       if (v !== null && v !== undefined) sp.append(h('span', tone(v), ' ' + pct(v)));
       return sp;
     };
-    const row = (label, cls, stocks, tops, note, fade) => {
+    const row = (label, cls, stocks, tops) => {
       const p = h('p', 'tgr-note'); p.style.margin = '2px 0 2px 14px';
       p.append(h('b', cls, label + ': '));
       stocks.forEach((x, i) => { if (i) p.append(', '); p.append(tk(x[0], x[1], i < tops, x[2])); });
-      if (note) p.append(h('span', 'tgr-lbl', ' · ' + note));
-      if (fade) p.append(h('span', 'tgr-dn', ' · tends to fade after the open'));
       return p;
     };
-    /* why a theme is on the line: the chain written out, the news itself, or 3 years of prices (radar/news_follow.json) */
-    const WHY = { chain: 'same spending', news: 'named by the news', history: 'followed it before' };
-    const hist = (t) => (t.day === undefined ? '' : 'history: ' + (t.day > 0 ? '+' : '') + Number(t.day).toFixed(1) + '% vs the market, up ' + t.up + '% of ' + t.n + ' days');
     $('#rt-time').textContent = (live ? 'Live prices' : 'Scan at ' + fTime(PML.saved_at) + ' ET') + ' · ' + cards.length + (cards.length === 1 ? ' stock' : ' stocks') + ' with news';
     const body = $('#rt-body'); body.replaceChildren();
     /* the ones whose news reads through to other themes first, then by the gap */
@@ -3336,7 +3331,7 @@ defCalc('industry_perf', {
         const q = h('p', 'tgr-note'); q.style.margin = '4px 0 2px 14px';
         q.append(h('b', 'tgr-up', 'Read-through: ' + c.chain), h('span', 'tgr-lbl', ' · the other themes this news speaks for, up 1%+, ★ = top 2'));
         body.append(q);
-        c.read.forEach((t) => body.append(row(t.theme, '', t.stocks, 2, [WHY[t.why] || '', hist(t)].filter(Boolean).join(', '), t.fade)));
+        c.read.forEach((t) => body.append(row(t.theme, '', t.stocks, 2)));
       }
     });
   };
