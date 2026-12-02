@@ -177,37 +177,6 @@ alone.
 - **Open, the user's call**: more chains (only one is written; each needs the user's say); the top 2 from the leaders session
   once it has them; the alert "why" of the Nov 18 event links is still switched off (asked again today, no answer).
 
-## Status of the session "Radar: FPS start day check (Dec 1)" (Tue Dec 1 2026 ~4:30 PM ET -; session_01PkbDak9t2ke3TGw7evkghZ; in progress)
-
-- **LIVE (the user's "ok move it..show me what we changing only first then go do test and live", Tue Dec 1 2026 ~5:15 PM ET;
-  branch test/start-vol08 merged with main). NOT SEEN ON A LIVE SESSION: first START DAY alerts on the new number Wed Dec 2
-  from 9:36.** **The start day's volume: 0.8x of the 20-day average (was 1x); the move is untouched** ("you think makes sense
-  move the volume to .8..but dont touch adr or percent change?"). The user: "does fps get to my start day today?", "what about
-  powl? bw vrt?cien/glw?" (Dec 1: FPS +11.7% sat at 0.63-0.97x all day, no live alert, 1.0x on the final volume; VRT 0.75x, no
-  alert; CIEN rang 12:40 and GLW 2:26 PM only once the pace reached 1x; BW is under $10; POWL a start day since Nov 23).
-  1. scanner/launch.py L start_rv 0.8 (start_raw; the half-day x 6.5 / 3.5 still applies). The list and the live alert both
-     read it (launch.json rules -> radar/alerts.py find_start).
-  2. **The reset start keeps 1x** (L reset_rv 1 in reset_start; in find_start the "NEW TREND after a reset" alert): it puts a
-     stock back on Launches, and the user asked for the start day only (my choice, told to the user after the fact).
-  3. The alert text under 1x: "vol 0.9x for the time of day (light volume, under 1x)".
-  4. newest_start: when a 0.8-1x day before Nov 1 (start_from) becomes the stock's first start, the start day the table
-     showed under the 1x rule stays (PENN Nov 2, XMTR Nov 3 would have left the table; my guard, told to the user).
-  The study behind it (probe_start2.json, Dec 2024 - Nov 2026, 2,900 stocks): 502 start days on 0.8-1x next to 1,989 on 1x+;
-  ran 20%+ in 10 / 20 days 12% / 25% (13% / 25%), failed in 5 / 10 days 39% / 50% (34% / 46%), average 20 days later +1.8%
-  (+0.7%). Tested: `--regress` every agreed example the same; find_start with FPS's numbers at 0.7 / 0.8 / 0.94 / 1.0 / 1.3x
-  and a reset at 0.9x / 1.1x; radar-tools setupsdry on the test branch vs the evening's launch.json: Launches 186 = 186,
-  3-SETUPS 122 = 122, START DAYS 87 -> 109 (+23: DPC Nov 9, INGM Nov 10, RPD Nov 18, DBX Nov 23, DOCU / MRNA Nov 24, CTSH / EAT
-  Nov 25, RGLD / SWKS Nov 27, BLLN / CIEN / TH / VIAV / WULF Nov 30, AEIS / DELL / DOCN / FN / KGS / Q / ST / VG Dec 1; CIEN's
-  start moves from Dec 1 to Nov 30, 276.41). Launches rebuilt (picks.yml): launch.json rules start_rv 0.8, 109 start days,
-  gob_watch kept (527 rows). No 2-year check (a list / alert threshold; the study is its test). Not tested: the page with a
-  "light volume" line (the text only grew). Rules workbook: the Start day rows, the START DAY alert row, the half-day row.
-- **To watch (Wed Dec 2)**: how many START DAY alerts ring before 10:00 at a 0.8x pace (the morning pace jumps; told to the
-  user: earlier and a few more a day; the last 6 sessions 21 more start days on top of 60); VRT is on the start watch.
-- **Note for other sessions**: my radar-tools `long PENN XMTR` overwrote radar-data long_bars.json for a few minutes; the
-  example stocks were fetched again right after (the `long` list `--regress` needs today: ACN AEHR ALAB AMD ANF APLD APPN ARM
-  ATRC AXTI AZTA CAI COHR DOCU GMAB LIFE NBIS NTSK RPD SMCI SPOT TTAN VEEV ZS). The 0.8x study on test/start-early belongs to
-  the session "Radar: EP watchlist & alert box rules (Dec 1)": its question is answered by this go live.
-
 ## The user's ground rules
 
 1. **No change without an explicit go.** Explain the reasoning first and get it agreed ("dont do anything without
@@ -433,6 +402,11 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- Moved to the archive on Dec 2 (check there before raising one):
+  - To watch from Wed Dec 2, the start day's volume at 0.8x (live Dec 1 ~5:15 PM): how many START DAY alerts ring before 10:00
+    at a 0.8x pace, VRT on the start watch; not tested: the page with a "light volume, under 1x" line; the reset start keeps
+    1x and the newest_start guard (PENN, XMTR) were my choices, told to the user after the fact ["Radar: FPS start day check
+    (Dec 1)"].
 - Moved to the archive on Dec 1 (night; check there before raising one):
   - First checks of Wed Dec 2, gap out of base and list breakouts: launch.json `gob_watch` dated Dec 1 with rows (`sw`,
     `gap_base_flat`), a list stock's `:gapbase` at 9:31 in 🎯, a low-volume one in ↓ Dropped out at 9:50, state `gob_open` about
