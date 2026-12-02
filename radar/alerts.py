@@ -170,7 +170,7 @@ def short(a):
 
 # a few words for each kind, for the group-move lines (RPD 21 EMA + breakout level 3:46)
 KIND_WORDS = {"ebd": "earnings breakdown (short)", "ebdr": "earnings breakdown ready (short)", "ebdr2": "earnings breakdown ready (short)", "epr10": "EP pullback ready (10 EMA)", "epb10": "EP pullback buy (10 EMA)", "epr21": "EP pullback ready (21 EMA)",
-              "epb21": "EP pullback buy (21 EMA)", "epl21": "EP pullback triggered after 10:30 (21 EMA, end-of-day note)", "retest": "retest holding", "zone": "in the retest zone", "ema21": "21 EMA retest", "ema21bl": "21 EMA + breakout level",
+              "epb21": "EP pullback buy (21 EMA)", "retest": "retest holding", "zone": "in the retest zone", "ema21": "21 EMA retest", "ema21bl": "21 EMA + breakout level",
               "ema21zone": "at the 21 EMA", "breakout": "breakout", "touch": "touched the buy point", "confirm": "breakout confirmed",
               "power": "power day", "catalyst": "catalyst gap", "basebreak": "base high cleared", "launch": "launch",
               "reversal": "reversal launch", "laggard": "laggard launch", "reclaimbo": "back over its breakout level",
@@ -2233,9 +2233,10 @@ def find_epp(live, now, sent, state, bars_of=None, fast=False):
 
 
 def epp21_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first):
-    """the 21 EMA play's READY / BUY / end-of-day trigger note (radar/epp.py check21; the user, Dec 2 2026: HAWK Nov 25 READY
-    9:40, BUY 10:00 $16.12; DLTR Dec 1 READY 2:51 PM, no buy, the play kept for Dec 2's morning)"""
-    out, kr, kb, kl = [], f"{sym}:epr21", f"{sym}:epb21", f"{sym}:epl21"
+    """the 21 EMA play's READY / BUY (radar/epp.py check21; the user, Dec 2 2026: HAWK Nov 25 READY on the 9:40 candle, BUY
+    on the 10:30 15-minute candle $16.14; DLTR Dec 1 READY on the 2:50 candle, BUY on the 3:30 candle $143.07, and again
+    Dec 2: READY on the 9:30 candle, BUY on the 9:45 candle $144.40; one rule all day, a new READY / BUY each day)"""
+    out, kr, kb = [], f"{sym}:epr21", f"{sym}:epb21"
     lv, gt, pc = p["level"], r.get("gt"), r["pc"]
     prior = p.get("tlow") if p.get("first_touch") else None      # an earlier touch day (the evening list): its low counts for the stop
     res = epp.check21(bars, lv, gt, pc, prior_low=prior, now_min=nowm)
@@ -2257,17 +2258,11 @@ def epp21_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first):
         memo[kb] = {"stop": stop, "entry": px, "title": title, "msg": msg}
         out.append((kb, title, msg, "high", tvs))
         return out
-    if res["late"] and nowm >= 380 and kl not in sent:     # a BUY candle starting after 10:30: one note near the close
-        end, px, stop, vw, start, rule = res["late"]
-        out.append((kl, f"{sym} EP PULLBACK TRIGGERED AFTER 10:30 - 21 EMA (end-of-day note)",
-                    f"the {epp.hhmm(start)}-{epp.hhmm(end)} {rule} at ${px:.2f}, stop ${stop:.2f} · no live buy after 10:30 (your rule):"
-                    f" the play stays open for tomorrow morning · now ${price:.2f} · {ep}", "default", tvs))
     if res["ready"] and kr not in sent:
         t0, low0, how = res["ready"]
         where = f"touched {zone}" if how == "gap" else f"touched the 21 EMA ${lv:.2f} (within 1%)"
         rule = ("the buy: the first 15-minute candle with a higher high than the one before it that closes above the last touch "
-                "candle's close, live if that candle starts by 10:30" if t0 < epp.FAST_GAP else
-                "after 10:30: no live buy, an end-of-day note if it triggers; the play stays open for tomorrow morning")
+                "candle's close")
         out.append((kr, f"{sym} EP PULLBACK READY - 21 EMA",
                     f"{where} on the {epp.hhmm(t0 // 5 * 5)} candle (low ${low0:.2f}) · now ${price:.2f}, VWAP ${res['vwap']:.2f} · {rule}"
                     f" · stop: the low since the touch, now ${min(res['low'], prior) if prior else res['low']:.2f} · {ep}", "default", tvs))

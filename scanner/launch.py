@@ -3159,17 +3159,6 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None):
     skip = set(P["skip_industries"] or [])
     sys.path.insert(0, os.path.join(os.path.dirname(HERE), "radar"))
     import epp                                            # radar/epp.py: the 21 EMA play's tolerance (TOL21)
-    try:                                                  # the last file: a 21 EMA play stays "used" once it fired
-        prev_rows = json.load(open(path)).get("rows") or {}
-    except Exception:
-        prev_rows = {}
-    fired21 = set()                                       # today's 21 EMA BUY alerts (an after-10:30 note keeps the play open)
-    try:
-        al = json.load(open(alerts_path)) if alerts_path else {}
-        if al.get("date") == cal[-1]:
-            fired21 = {m.group(1) for it in al.get("items") or [] for m in [re.match(r"^(.+):epb21$", it.get("key", ""))] if m}
-    except Exception as e:
-        print("ep pullback alerts not read (21 EMA):", repr(e))
     n10, n21, fl = int(P["e10_max_sessions"]), int(P["e21_max_sessions"]), float(P["e10_floor_adr"])
     gmax = P.get("max_gap_pct")
     today, rows = cal[-1], {}
@@ -3207,13 +3196,10 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None):
                 t = touch(em)
                 p["floor"] = fnum(floor, 4)
             else:
-                # the 21 EMA play (the user, Dec 2 2026): used only by a live BUY (a touch, or an after-10:30 trigger note,
-                # keeps the play for the next morning: DLTR Dec 1 2:57 PM -> Dec 2 9:40); off once the gap
-                # filled (a trade under the close before the EP day)
-                pp = ((prev_rows.get(s) or {}).get("p21") or {}) if (prev_rows.get(s) or {}).get("ep") == st.dates[j] else {}
-                t = st.pos.get(pp["touched"]) if pp.get("status") == "used" and pp.get("touched") in st.pos else None
-                if t is None and s in fired21:
-                    t = i
+                # the 21 EMA play (the user, Dec 2 2026): never used up by a touch or a BUY: each day's touch gives a new
+                # READY and BUY (DLTR Dec 1 3:45 PM and Dec 2 10:00: "if 2 days in a row we can do it right?"); off once
+                # the gap filled (a trade under the close before the EP day) or past the sessions limit
+                t = None
                 tt = [q for q in range(j + 1, i + 1) if touch21(q)]
                 if tt:
                     p["first_touch"] = st.dates[tt[0]]
