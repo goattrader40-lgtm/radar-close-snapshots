@@ -87,3 +87,40 @@ C. other news gaps of AI stocks, 55 days gap +1.13, after the open -0.14, day +1
 the open the followers did not continue (the power chain gave back 0.6% on the 21 deal days). 21 days is a small sample.
 So: the reading is worth it for the reason line, the line of business, the buyer named and for dropping noise (insider sale,
 donation, award, analyst note, takeover, drug news); it is not shown to predict a bigger move.
+
+=====================================================================================================================
+PART 3 (Dec 2 2026): SIZE OF THE LEADER, AND "ALONE" vs "AI-WIDE" DAYS. TEST ONLY. The user: "I don't want you to keep
+changing your reasoning because I just added some feedback ... its all about the data, what the data backs up".
+tools/newschains/size_check.py <dip_bars.json.gz> <themes.json> <radar/news_follow.json> (Dec 2023 - Nov 2026; leader = 5%+
+gap, $5+, 1.5x volume; responses equal-weight, the leaders left out, minus beta x the market).
+
+The check that PART 1 lacked: on most leader days other AI stocks gap 5%+ too. Split the days:
+  ALONE = no stock of another AI-block theme gapped 5%+ that day; AI-WIDE = some did.
+                                   its own theme's other stocks              the rest of the AI block
+ALONE,   heavyweight leader   day +0.94% (up 68% of 91 days, t 3.4; gap up 78%)   +0.27% (up 60% of 91, t 1.7)
+ALONE,   small leader         day +0.38% (up 62% of 97 days, t 1.7)               -0.31% (up 46% of 97, t -2.0)
+AI-WIDE, heavyweight leader   day +1.75% (up 74% of 280 days, t 8.9)              +1.03% (up 77% of 286, t 8.3)
+AI-WIDE, small leader         day +1.36% (up 72% of 206 days, t 7.9)              +0.90% (up 75% of 207, t 7.6)
+(heavyweight = one of its theme's 3 largest by market cap then, or $25B+ then)
+
+A power-chain stock gapping, power ALONE (31 days) vs AI-WIDE (70 days), day:
+  the other power themes +0.42% (up 61%, t 1.2) | +0.52% (up 74%, t 2.2)
+  Optics & CPO           -0.26% (up 58%)        | +1.01% (up 71%, t 2.6)
+  Memory & Storage       -0.33%                 | +1.58% (t 3.6)
+  AI Networking          -0.19%                 | +0.77% (t 2.9)
+  AI Servers & ODMs      -0.22%                 | +0.64% (t 3.1)
+  AI Chips & CPUs        -0.55%                 | +0.85% (t 3.0)
+Pairs that still hold on ALONE days (12+ days, +0.3%+, t 2+): AI Chips -> Wafer Fab Equipment +2.18% (up 83% of 12), -> Semi
+Test +1.71% (75% of 12), -> AI Networking +1.42% (75% of 12); AI Servers -> Memory +1.12% (up 68% of 34). Nothing else.
+
+What the data backs:
+1. The size of the leader matters (the user's point): alone, a heavyweight moves its own theme (+0.9%); a small leader hardly
+   (+0.4%, not significant) and the other groups not at all (-0.3%).
+2. The "followed it before" groups of the test build (radar/news_follow.json: optics, memory, networking, servers after a
+   power gap) are NOT backed: that following came from the AI-wide days. Power alone: optics -0.3%. PART 1's table mixed the
+   two kinds of days. The first read of Dec 1 (a power order says nothing about optics) stands.
+3. The chain live since Dec 1 (power themes after a power gap): leans positive when power is alone (+0.42%, up 61% of 31
+   days), not proven. Dec 1 itself was an AI-wide day (HUT, CBRS, VICR, AEHR gapped too).
+4. On AI-wide days everything in the block follows whatever the leader (+0.9 to +1.0%, up 75-77%): that is the Theme event
+   (radar/theme_event.py), not a read-through of one stock's news.
+Not testable: the dollar size of a deal (the price history has no deal values; the news text has 8 months only).
