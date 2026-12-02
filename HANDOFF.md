@@ -103,9 +103,21 @@ alone.
   laggards; Satellite communications VSAT; IRDM ECHO mid; ASTS laggard; Earth imaging PL top leader, BKSY follower ($0.8B).
   Tested: `--regress` identical to main; launchdry on the test branch (31 themes split, was 30). No 2-year check (a tag).
   Rules workbook row "Business lines by hand: Cybersecurity, Space"; portal legend "About this list".
-- **Open**: other themes that may hold several types inside one industry group (Aerospace & Defense, Pipelines & Midstream,
-  Small & Mid-cap Biotech, Restaurants, Life Science Tools & CROs, Internet Platforms, IT Services): not asked for yet. The
-  automatic split's "Other lines" (Neoclouds, Data Center Power ...) is kept as it was.
+- **LIVE (the user's "yes do it" then "go live", Wed Dec 2 2026 ~4:20 PM ET; branch test/theme-hand-lines-2 merged into main;
+  Launches rebuilt): the same hand lines for 7 more themes** (radar/theme_lines.json only, no code change). Aerospace &
+  Defense: Defense primes (LMT NOC GD HII), Defense electronics (LHX DRS), Commercial aerospace (RTX TDG). Pipelines &
+  Midstream: Gas pipelines (WMB KMI DTM), Canadian pipelines (ENB TRP PBA), NGL, gathering & processing (EPD TRGP OKE KNTK
+  AM HESM), LNG export (LNG VG NEXT). Small & Mid-cap Biotech: Oncology (COGT RLAY RCUS KURA CGEM CRVS), Immunology &
+  infectious (IMVT DNTH CLDX JBIO VIR), Neuro & neuromuscular (PRAX STOK TRVI DYN EWTX). Restaurants: Fast food (MCD YUM QSR
+  DPZ), Coffee & fast casual (SBUX CMG). Life Science Tools & CROs: Tools & instruments (TMO DHR A WAT RVTY RGEN BIO), CROs
+  (IQV CRL ICLR FTRE). Internet Platforms: Online travel (BKNG ABNB EXPE), Ride-hailing & delivery (UBER DASH LYFT). IT
+  Services & Consulting: IT consulting (ACN INFY CTSH), Digital engineering (EPAM GLOB), Business process & CX (G EXLS CNXC),
+  IT infrastructure (KD DXC). Dry run Dec 1 top leaders: GD, LHX, TDG; WMB, TRP, KNTK, VG; COGT, IMVT, STOK; DPZ, CMG; RVTY,
+  ICLR; ABNB, LYFT; CTSH, EPAM, CNXC, KD. My calls, told to the user: VIR in Immunology & infectious, CRVS in Oncology (the
+  repo's biotech list), HII in Defense primes; a 2-stock line of two $2B+ stocks reads top leader + laggard (the rule).
+  Merged with the SIBN session's go-live (rules workbook regenerated from the merged make_rules.py).
+- **Open**: a new member of these 9 themes lands in "Other lines" until it is added to theme_lines.json. The automatic
+  split's "Other lines" (Neoclouds, Data Center Power ...) is kept as it was. Casual Dining left alone (one type).
 
 ## Status of the session "Radar: GMAB buy points and alerts since Oct 28 (Dec 2)" (Wed Dec 2 2026; session_01PkbDakMeTZEaPAUFQqFQrp; in progress)
 
