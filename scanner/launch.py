@@ -555,6 +555,9 @@ GR_LEAD = 0.5       # a leader at least half the way from the middle stock up to
                     # 2026: the user, Enterprise SaaS, Collaboration line: "dbx ... not leader.. look 3m/1m/1w": DBX +1.1% / +4.0% /
                     # +7.4% (1W / 1M / 3M) tagged Leader next to BOX +8.0% / +15.8% / +44.7% and APPN +5.3% / +18.7% / +45.1%;
                     # half the line down 11-28% on the month put the middle stock so low that a quarter of the way up was ~+6)
+GR_W3M = 0.5       # the 3-month move in the leader score at half weight (the user, Dec 3 2026: "should leader determination
+                    # include 3m advance as well"; Qullamaggie ranks leaders on the 1-, 3- and 6-month moves; half weight keeps
+                    # the month first, then the week; the 6-month was dropped Nov 2026: LITE kept on top at -31% on the month)
 GR_SMALL_B = 2.0    # a "small dog" (the user, Dec 1 2026: BW $0.7B next to POWL $6.7B): a market cap under $2B with a leader's
                     # advance is a follower (high beta), never a leader
 GR_HOT, GR_HOT_BREADTH = 90, 60   # "Heating up": heat 90+ (the top 10% of its kind on the last week) with 60%+ of its stocks up
@@ -683,7 +686,8 @@ def group_rank(A, cal, stocks_rows, back=5):
     # that closely does better and so on (we already have rs, ranking etc to decide if theme itself worth to trade)"; "we
     # determined leader by 1month then 1 week weight, then adding 50 ema and 21 ema as a gauge"; "i never said leader has
     # to be above all"). So no test of its own on a stock (up on the month, over its 21 EMA ...): only its place in its group.
-    #   Score       = its 1-month return + its 1-week return + the average of its % over / under its 21 EMA and its 50 EMA
+    #   Score       = its 1-month return + its 1-week return + half its 3-month return (GR_W3M, Dec 3 2026) + the average of
+    #                 its % over / under its 21 EMA and its 50 EMA
     #                 (the month is the biggest number, then the week, the two EMAs the gauge);
     #   Top leader  = the best score among the stocks the group is ranked on with a market cap of $2B+ (GR_SMALL_B: "tiny
     #                 company cant be leader", POWL $6.7B not BW $0.7B); every group has one, also when all its stocks are down;
@@ -708,7 +712,8 @@ def group_rank(A, cal, stocks_rows, back=5):
         sc = {}
         for s in allm:
             g_ = np.nanmean([v[s][5], v[s][4]]) if not (np.isnan(v[s][5]) and np.isnan(v[s][4])) else 0.0
-            sc[s] = v[s][0] + v[s][3] + g_
+            m3 = 0.0 if np.isnan(v[s][1]) else v[s][1]   # the 3-month move at half weight (GR_W3M; 0 under 3 months of history)
+            sc[s] = v[s][0] + v[s][3] + GR_W3M * m3 + g_
         have = sorted((s for s in allm if not np.isnan(sc[s])), key=lambda s: -sc[s])
         tier = {s: 2 for s in allm}
         if len(have) >= need:         # 3 stocks; 2 in a hand-made line of a theme (GR_LINES)
