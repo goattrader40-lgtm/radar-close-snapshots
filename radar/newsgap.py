@@ -18,8 +18,16 @@ not only be and fuel cell"; radar/readthrough.py, radar/news_chains.json): when 
 Since Dec 2 2026 the line starts with what the news is ("news read: an order or a deal for an AI data center, buyer named:
 SpaceX"; radar/newsread.py), and other themes show only for a big firm deal ($1B+ or 10%+ of the market cap; with no figure,
 a heavyweight of its theme): AEHR's single order keeps its own theme only. Four chains are written out (radar/news_chains.json).
+Since Dec 3 2026 the news is the one the Pre-market tab's News column shows (the user, Dec 3 2026: "its our code news-portal, not
+claude grader.. check, i accepts your proposal"): Claude's 8:45 grading (radar-data premarket.json, its catalyst and reason, rows
+of today's scan) when it covers the stock, else the code's (codegrade.json) as before. ZS that morning: the code had "Sector move:
+Cybersecurity", so the alert said "ZS GAP +9.9% pre-market, NO NEWS" while the 8:45 grading read "Post-quantum security theme:
+No company news; cybersecurity stocks are rallying after the NSA, CISA and the Office of the National Cyber Director urged
+faster post-quantum encryption upgrades ...". The 8:45 read is one of three: a company catalyst = its own news ("news (8:45): ...",
+NEWS GAP); no company news but a theme behind the move = "ZS SECTOR NEWS GAP +9.9% pre-market", "sector news (8:45): Post-quantum
+security theme: ..." (it still needs the 8%+ of a gap without news of its own, as before); "No clear news" = NO NEWS, as before.
 """
-import datetime, json, os, sys, urllib.request
+import datetime, json, os, re, sys, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import alerts  # noqa: E402
 import readthrough  # noqa: E402
@@ -35,6 +43,26 @@ BRIEF_NEWS = 90           # characters of a stock's headline in the combined ale
 _BRIEF = {}               # symbol -> its line in the combined alert (find_newsgap fills it)
 LOW_GAP, LOW_VOL = 8.0, 3.0       # low priority: a gap under LOW_GAP% on a pre-market volume under LOW_VOL% of its average day
 _LOW = set()              # the low-priority symbols of this scan (find_newsgap fills it)
+NO_NEWS_845 = ("No clear news", "No new company news", "No company news", "No news")   # the 8:45 grading's "nothing found" labels
+
+
+def read_845(r):
+    """Claude's 8:45 read of a gap-up (a radar-data premarket.json row of today's scan): ("own", "catalyst: reason") for
+    company news, ("sector", "catalyst: reason") for no company news with a theme behind the move ("Post-quantum security
+    theme: No company news; cybersecurity stocks are rallying after ..."), ("none", label) for nothing found ("No clear news"),
+    or None when the grading has no read of it (not graded, a gap-down): then the code's news decides, as before"""
+    r = r or {}
+    c, why = str(r.get("catalyst") or "").strip(), str(r.get("reason") or "").strip()
+    if (r.get("direction") or "up") != "up" or not (c or why):
+        return None
+    if not c or c in NO_NEWS_845:
+        return ("none", c or "No clear news")
+    txt = c + (": " + (why[:197] + "..." if len(why) > 200 else why) if why else "")
+    # the grading says there is no company news, or calls it a sector theme (NET Dec 3 2026: "Cloudflare co-signed the joint
+    # tech-company statement ...; a sector theme, no company financial news")
+    if re.search(r"\bno (new )?company (financial )?news\b|\bsector theme\b", why, re.I):
+        return ("sector", txt)
+    return ("own", txt)
 
 
 def vol_pct(q, avg):
@@ -53,15 +81,19 @@ def code_grade(r):
     return f"code news {n}" if n else ""
 
 
-def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None, mcap=None):
-    """[(key, title, msg, prio, tv)] for the leaders not alerted yet"""
-    avg_vol = avg_vol or {}
+def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None, mcap=None, pm845=None):
+    """[(key, title, msg, prio, tv)] for the leaders not alerted yet; pm845 = {symbol: Claude's 8:45 grading row} of today"""
+    avg_vol, pm845 = avg_vol or {}, pm845 or {}
     names = {**(doc.get("ep_watch") or {}), **(doc.get("watch") or {})}
-    lead = {}
+    lead, how = {}, {}
     for sym, w in names.items():
         q, nw = pm_rows.get(sym), alerts.own_news(news.get(sym))
         if not q or q[0] is None or q[1] is None or q[1] < GAP:
             continue
+        r8 = read_845(pm845.get(sym))                   # the 8:45 grading's read wins, as on the Pre-market tab's News column
+        if r8:
+            nw = r8[1] if r8[0] == "own" else ""
+            how[sym] = r8
         vp = vol_pct(q, avg_vol.get(sym))
         if q[0] < alerts.EP_MIN_PRICE:                  # under $10: real news and a high pre-market volume
             if not nw or vp is None or vp < LOW_PRICE_VOL:
@@ -80,6 +112,9 @@ def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None, mcap=None):
     for sym, (q, w, nw) in sorted(lead.items(), key=lambda x: -x[1][0][1]):
         if f"{sym}:newsgap" in sent:
             continue
+        r8 = how.get(sym)
+        sect = r8[1] if r8 and r8[0] == "sector" else ""
+        tag = " (8:45)" if r8 else ""
         last, chg, s200, s50, pivot = q[0], q[1], w[2], w[4], w[1]
         symp, sy5, sy3 = [], [], []
         for th, m in mem.items():
@@ -94,10 +129,11 @@ def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None, mcap=None):
             sy3 += [x for _, x in small if x not in sy3]
             symp.append(f"same theme {th}: " + " · ".join(p for p in ((f"up 5%+: {f(big)}" if big else ""), (f"up 3-5%: {f(small)}" if small else "")) if p))
         vp = vol_pct(q, avg_vol.get(sym))
-        label = str((news.get(sym) or {}).get("catalyst") or "").strip()
+        label = r8[1] if r8 and r8[0] == "none" else str((news.get(sym) or {}).get("catalyst") or "").strip()
         cgr = code_grade(news.get(sym))
         msg = (f"${last:.2f} ({chg:+.1f}%) pre-market" + (f" at {q[7]}" if len(q) > 7 and q[7] else "")
-               + (f" · news: {nw}" if nw else " · NO NEWS of its own found" + (f" ({label})" if label else ""))
+               + (f" · news{tag}: {nw}" if nw else f" · sector news{tag}: {sect}" if sect
+                  else " · NO NEWS of its own found" + (f" ({label})" if label else ""))
                + (f" · {cgr}" if cgr else "")
                + (f" · pre-market volume {q[3]:,.0f} shares = {vp:.0f}% of its average day" if vp is not None else "")
                + (f" · {'over' if last > s50 else 'under'} its 50 EMA ${s50:.2f}" if s50 else "")
@@ -107,11 +143,17 @@ def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None, mcap=None):
                + " · before the open: its own alerts follow from 9:31")
         # its line in the combined alert (the user, Dec 1 2026: "i want it to show news ... and theme up would have tickers name
         # there"): the kind of news and the headline without its source, then its theme's tickers
-        r_ = news.get(sym) or {}
-        head = str(r_.get("reason") or "").split(" (")[0].split(";")[0].strip()
+        r_ = (pm845.get(sym) or {}) if r8 else (news.get(sym) or {})
+        why_ = str(r_.get("reason") or "")
+        if sect:                                        # "No company news; cybersecurity stocks are rallying after ...": the part after it
+            why_ = re.sub(r"^No (new )?company news( found)?[^;.]*[;.]\s*", "", why_, flags=re.I)
+        head = (why_ if r8 else why_.split(" (")[0]).split(";")[0].strip()     # the code's "(source time)"; the 8:45 text keeps its own brackets
         head = head[:BRIEF_NEWS - 3].rstrip() + "..." if len(head) > BRIEF_NEWS else head
-        kind = label.replace(" (headline)", "")
-        _BRIEF[sym] = (f"{sym} {chg:+.1f}%" + (f" · {cgr}" if cgr else "") + ": " + ((kind + (": " + head if head else "")) if nw else "NO NEWS" + (f" ({label})" if label else ""))
+        kind = str(r_.get("catalyst") or "").strip() if r8 else label.replace(" (headline)", "")
+        _BRIEF[sym] = (f"{sym} {chg:+.1f}%" + (f" · {cgr}" if cgr else "") + ": "
+                       + ((kind + tag + (": " + head if head else "")) if nw
+                          else ("SECTOR NEWS" + tag + ": " + kind + (": " + head if head else "")) if sect
+                          else "NO NEWS" + (f" ({label})" if label else ""))
                        + (" · theme up 5%+: " + ", ".join(sy5[:SYMP_MAX]) if sy5 else "") + (" · theme up 3-5%: " + ", ".join(sy3[:SYMP_MAX]) if sy3 else "")
                        + (" · " + rtb[sym] if nw and rtb.get(sym) else ""))
         # low priority (the user, Dec 1 2026: "with no premarket volume and small gap as fivn and adea, you can list at bottom of
@@ -119,7 +161,8 @@ def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None, mcap=None):
         if nw and chg < LOW_GAP and vp is not None and vp < LOW_VOL:
             _LOW.add(sym)
             msg += " · LOW PRIORITY: a small gap on almost no pre-market volume"
-        out.append((f"{sym}:newsgap", f"{sym} NEWS GAP {chg:+.1f}% pre-market" if nw else f"{sym} GAP {chg:+.1f}% pre-market, NO NEWS",
+        out.append((f"{sym}:newsgap", f"{sym} NEWS GAP {chg:+.1f}% pre-market" if nw else f"{sym} SECTOR NEWS GAP {chg:+.1f}% pre-market" if sect
+                    else f"{sym} GAP {chg:+.1f}% pre-market, NO NEWS",
                     msg, "high", w[10] if len(w) > 10 and w[10] else sym))
     return out
 
@@ -166,7 +209,16 @@ def main():
             mcap = {r["symbol"]: r.get("mcap_b") for r in st}       # for the read-through: a heavyweight of its theme (radar/readthrough.py)
         except Exception as e:
             print(f"newsgap: no average volumes: {e!r}", file=sys.stderr)
-    found = find_newsgap(pm.get("rows") or {}, doc, alerts.code_news(cg), th, set(state["sent"]), avg, mcap)
+    # Claude's 8:45 grading (radar-data premarket.json via day.py premarket_args: "--premarket <file>"), today's scan rows only; no
+    # file, another day's, or not graded yet: the code's news alone, as before
+    pm845 = {}
+    if "--premarket" in sys.argv:
+        try:
+            rows8 = json.load(open(sys.argv[sys.argv.index("--premarket") + 1]))
+            pm845 = {r["symbol"]: r for r in (rows8 if isinstance(rows8, list) else rows8.get("rows") or []) if r.get("scan_date") == today}
+        except Exception as e:
+            print(f"newsgap: no 8:45 grading: {e!r}", file=sys.stderr)
+    found = find_newsgap(pm.get("rows") or {}, doc, alerts.code_news(cg), th, set(state["sent"]), avg, mcap, pm845)
     topic = os.environ.get("NTFY_TOPIC", "").strip()
     # several, or only low-priority ones: one alert names them all, each keeps its line (grouped: no pop-up)
     many = len(found) > 1 or (len(found) == 1 and found[0][0].split(":")[0] in _LOW)
