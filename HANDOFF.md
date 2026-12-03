@@ -133,8 +133,13 @@ alone.
 - **Test only**: test/ep-pullback-adr also carries history/lfto_nov25.json, dltr_dec1.json, enr_check.json, epp3.json (the
   minute-bar requests), scanner/probe_near.py and the radar/study.sh `raw nearstudy` case (the NEAR study): never for main.
 - **Open, the user's call**: ENR (above, waiting for the screenshot); a buyout filter for the EP pullbacks (SGRY; the user:
-  later); the 2-year study of the new EP pullback rules (above, not done); NEAR from the day's low instead of the price
-  (offered at the wrap-up, no answer). No new reads for tools/expected_reads.txt.
+  later); the 2-year study of the new EP pullback rules (above, not done). No new reads for tools/expected_reads.txt.
+- **Answered Thu Dec 3, no change: NEAR from the day's low is worse; keep 0.75 ADR from the close** (the user: "check see .75
+  adr from low is better?", then asked my recommendation: keep). The study (probe_near.py "... low" lines on the test branch,
+  radar-data probe_near.json; Aug 17 - Dec 1 2026, 167 EP days), 21 EMA: from the close 119 evenings flagged, 46% READY next
+  day, 41% of touches warned; from the low 303 / 30% / 67%; at the same catch (0.5 ADR from the low, 43%) still 35% vs 46%.
+  10 EMA: close 93 / 30% / 49%, low 265 / 18% / 84%. If more catches are ever wanted: 1 ADR from the close (225 / 36% / 60%),
+  not the low.
 - **First checks (Thu Dec 3)**: PGNY's continuation morning (9:30-9:45 candle back in the zone, closing over Dec 2's last
   15-minute high and last touch close); GTLB READY titled "21 EMA + GAP"; the Watchlist's NEAR at 0.75 ADR; the first live
   READY / BUY on the clear rule; tonight's evening scan writes `near_adr`, `conf` and `src` itself (Dec 2's file was patched
