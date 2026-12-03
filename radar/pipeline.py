@@ -50,8 +50,9 @@ T = [
  # (120 sessions to Nov 20, market removed, each 0.6+ with the rest), the business checked; BHE, HLIT moved with it, left out
  # Dec 3 2026 theme-map audit (the user: "check everything ... map it right"; 120 sessions to Dec 1, market removed):
  # LSCC (0.84 here vs 0.78 Analog) and RMBS (0.84 vs 0.80) trade with this pack and with each other (0.78), FPGA / chip IP,
- # not analog; ASX out (a chip packaging company: Semi Test & Packaging, its hand add there); DIOD to Analog (theme_adds)
- ("AI & Semis", "Small-cap Chips & Chip IP", "XSD", "AIP PDFS ACLS AMBQ AOSL ADEA LSCC RMBS"),
+ # not analog; DIOD to Analog (theme_adds). ASX stays here: the dry run without it left it in no theme (under 0.6 with
+ # Semi Test & Packaging, its business); it trades with the chip stocks (0.76)
+ ("AI & Semis", "Small-cap Chips & Chip IP", "XSD", "AIP PDFS ACLS AMBQ AOSL ASX ADEA LSCC RMBS"),
  # Dec 3 2026 audit also: HPE out of AI Networking (tech move removed: AI Servers 0.59, Networking 0.32), PATH from AI
  # Software & Data to Enterprise SaaS (0.81 vs 0.67), TDG to Aerospace Supply Chain (0.58 vs 0.40), OC Building Products
  # only (0.74 vs 0.66), QNT on Quantum Computing's list (best fit 0.55, IPO: short history, the named-stock rule)
