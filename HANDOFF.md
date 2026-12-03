@@ -74,6 +74,16 @@ alone.
   -> 108; page with the dry data: Cybersecurity list 26 stocks (13 greyed "not moving with it"), 0 page errors (the usual
   pm_event.json 404 only); `--regress` identical to main. Rules workbook row "Loose stocks". Themes untouched (membership is
   the co-movement test; not asked to force names in).
+- **LIVE (the user's "go live...", Thu Dec 3 2026 ~1 AM ET; branch test/new-themes merged into main; radar-day `daily` and
+  picks.yml re-run by hand): 3 new themes** (radar/pipeline.py T). The user: "maybe these 130 needs to have their own themes,
+  maybe we havent covered all in our themes"; "do it all". Found by a pack search among the stocks with no theme (dip_bars to
+  Nov 20, 120 sessions, market removed, each 0.6+ with the rest), the business checked: **Small-cap Chips & Chip IP** (XSD;
+  AIP PDFS ACLS AMBQ AOSL ASX ADEA; BHE, HLIT moved with it, left out), **Vertical & Financial Software** (IGV; FDS MORN APPF
+  QTWO BLKB VEEV PRGS AGYS PHR SSNC), **Future Mobility (Robotaxi & Air Taxi)** (ARKQ; JOBY ACHR WRD PONY; QS, SOUN left
+  out). Dry run (groupsdry, full data): chips strength 0.64, #66/103, AMBA auto-added 0.62, ACLS top leader; vertical
+  software 0.54, #39, 10 auto-adds (VERX TYL NCNO INTA LSPD WAY MCO SPGI ACIW BILL), VERX top leader; mobility 0.51, #103,
+  all four 0.60-0.65, ACHR top leader. Rejected as coincidence: LII WSO DBD; TOWN EG OTIS ATR ...; FDS with CNA RNR GDDY.
+  `--regress` identical to main. Every other theme is now ranked of 103 (was 100).
 - **Answered, no change**: the start-of-session context (~107K of 400K): ~83K is the built-in tools, connectors and system
   prompt of every cloud session; the repo's share is ~2K (CLAUDE.md). Claude Docs is built in, not a connector the user can
   turn off. An earlier "~70K" figure given to the user was wrong.
