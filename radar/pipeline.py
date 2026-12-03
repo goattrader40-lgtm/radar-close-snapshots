@@ -48,10 +48,16 @@ T = [
  ("AI & Semis", "GaN & SiC Power", "XSD", "NVTS WOLF VSH GFS"),
  # Dec 3 2026 (the user: "maybe these 130 need their own themes ... do it all"): packs found among the stocks with no theme
  # (120 sessions to Nov 20, market removed, each 0.6+ with the rest), the business checked; BHE, HLIT moved with it, left out
- ("AI & Semis", "Small-cap Chips & Chip IP", "XSD", "AIP PDFS ACLS AMBQ AOSL ASX ADEA"),
- ("AI & Semis", "Analog & Auto Semis", "SOXX", "TXN ADI NXPI MCHP LSCC ON STM QCOM SYNA MPWR ALGM POWI RMBS"),
+ # Dec 3 2026 theme-map audit (the user: "check everything ... map it right"; 120 sessions to Dec 1, market removed):
+ # LSCC (0.84 here vs 0.78 Analog) and RMBS (0.84 vs 0.80) trade with this pack and with each other (0.78), FPGA / chip IP,
+ # not analog; ASX out (a chip packaging company: Semi Test & Packaging, its hand add there); DIOD to Analog (theme_adds)
+ ("AI & Semis", "Small-cap Chips & Chip IP", "XSD", "AIP PDFS ACLS AMBQ AOSL ADEA LSCC RMBS"),
+ # Dec 3 2026 audit also: HPE out of AI Networking (tech move removed: AI Servers 0.59, Networking 0.32), PATH from AI
+ # Software & Data to Enterprise SaaS (0.81 vs 0.67), TDG to Aerospace Supply Chain (0.58 vs 0.40), OC Building Products
+ # only (0.74 vs 0.66), QNT on Quantum Computing's list (best fit 0.55, IPO: short history, the named-stock rule)
+ ("AI & Semis", "Analog & Auto Semis", "SOXX", "TXN ADI NXPI MCHP ON STM QCOM SYNA MPWR ALGM POWI"),
  ("AI & Semis", "AI Servers & ODMs", "RACK", "DELL SMCI HPE CLS JBL FLEX SANM NTAP P"),
- ("AI & Semis", "AI Networking", "RACK", "ANET CSCO CRDO ALAB NOK AVGO MRVL HPE CLS PENG"),
+ ("AI & Semis", "AI Networking", "RACK", "ANET CSCO CRDO ALAB NOK AVGO MRVL CLS PENG"),
  ("AI & Semis", "Optics & CPO", "LYTE LUMA", "COHR LITE CIEN FN AAOI GLW MTSI AXTI POET SMTC VIAV TTMI TSEM MXL"),
  ("AI Infrastructure", "Data Center Power & Cooling", "GRID POWR", "VRT ETN GEV NVT HUBB MOD POWL TT CAT JCI CMI AMSC"),
  ("AI Infrastructure", "Data Center Builders & REITs", "DTCR PAVE", "EQIX DLR IRM FIX EME STRL MTZ PWR DY"),
@@ -62,12 +68,16 @@ T = [
  ("AI Infrastructure", "Fuel Cells & On-site Power", "", "BE FCEL PLUG"),
  ("AI Infrastructure", "Nuclear & Uranium", "NLR URA URNM", "CCJ OKLO SMR LEU NNE UEC UUUU NXE DNN XE"),
  ("AI Infrastructure", "Neoclouds & AI Hosting", "NCLD WGMI", "CRWV NBIS IREN CIFR WULF APLD GLXY HUT BTDR CORZ KEEL CLSK RIOT MARA"),
- ("Software", "Enterprise SaaS", "IGV", "CRM NOW ADBE INTU WDAY ADSK TEAM HUBS SAP DOCU ASAN FRSH PEGA BOX GWRE RNG BSY"),
+ ("Software", "Enterprise SaaS", "IGV", "CRM NOW ADBE INTU WDAY ADSK TEAM HUBS SAP DOCU ASAN FRSH PEGA BOX GWRE RNG BSY PATH"),
  # Nov 20, 2026 (your OK): IT (Gartner: research subscriptions, not IT services) out of the core
  ("Software", "IT Services & Consulting", "IGV", "CTSH EPAM GLOB EXLS DXC INFY G ACN"),
  ("Software", "Payroll & HR Software", "IGV", "ADP PAYX PAYC PCTY"),
- ("Software", "AI Software & Data", "AIQ IGV", "PLTR SNOW DDOG MDB ESTC AI PATH GTLB NOW PD NTNX DT"),
+ ("Software", "AI Software & Data", "AIQ IGV", "PLTR SNOW DDOG MDB ESTC AI GTLB NOW PD NTNX DT"),
  ("Software", "Cybersecurity", "CIBR HACK BUG", "CRWD PANW FTNT ZS NET OKTA S RBRK TENB QLYS SAIL NTSK RPD"),
+ # Dec 3 2026 (the user: FFIV / AKAM "not cyber security ... you have industry group for them, then you have theme"): the
+ # Network & App Delivery pack, each 0.65-0.72 with the rest (0.55-0.64 with the tech move removed), no theme fits
+ # (FFIV 0.52 Cybersecurity, AKAM 0.36); lines in theme_lines.json
+ ("Software", "App Delivery & Edge Networks", "IGN", "FFIV AKAM FSLY NTCT ATEN RDWR"),
  # Dec 3 2026: industry-specific and financial-data software trading as one basket (not with CRM / NOW)
  ("Software", "Vertical & Financial Software", "IGV", "FDS MORN APPF QTWO BLKB VEEV PRGS AGYS PHR SSNC"),
  ("Internet", "Internet Platforms", "FDN", "UBER DASH ABNB BKNG EXPE LYFT"),
@@ -84,16 +94,16 @@ T = [
  ("Financials", "Big Banks", "KBE XLF", "JPM BAC WFC C GS MS"),
  ("Financials", "LatAm Fintech & Banks", "EWZ", "XP BBD ITUB INTR PAGS STNE NU"),
  ("Financials", "Regional Banks", "KRE", "MTB FITB HBAN RF KEY CFG ZION WAL EWBC FHN USB PNC TFC FULT FNB ASB"),
- ("Industrial Frontier", "Aerospace & Defense", "ITA XAR", "LMT RTX NOC GD LHX HII TDG"),
+ ("Industrial Frontier", "Aerospace & Defense", "ITA XAR", "LMT RTX NOC GD LHX HII"),
  ("Industrial Frontier", "Defense Tech & Drones", "SHLD", "KTOS AVAV ONDS RCAT UMAC MRCY BBAI"),
  ("Industrial Frontier", "Space", "UFO ARKX", "SPCX RKLB ASTS PL LUNR FLY ECHO VSAT RDW IRDM BKSY VOYG MDA"),
  ("Industrial Frontier", "Industrial Automation", "AIRR", "AME TKR GTES ROK EMR TEX"),
- ("Industrial Frontier", "Quantum Computing", "QTUM", "IONQ RGTI QBTS QUBT ARQQ INFQ"),
+ ("Industrial Frontier", "Quantum Computing", "QTUM", "IONQ RGTI QBTS QUBT ARQQ INFQ QNT"),
  # Dec 3 2026: robotaxi and air-taxi stocks trading as one speculative pack (QS, SOUN moved with JOBY, left out)
  ("Industrial Frontier", "Future Mobility (Robotaxi & Air Taxi)", "ARKQ", "JOBY ACHR WRD PONY"),
  # Dec 3 2026 (the user: 'check other industries ... good adr ones, see what we have missed', 'all do it'): packs among the
  # tradable stocks with no theme (120 sessions to Nov 20, market removed, each 0.6+ with the rest), the business checked
- ("Industrial Frontier", "Aerospace Supply Chain", "ITA XAR", "CRS ATI VSEC HXL WWD HWM LOAR AIR GE HEI SARO"),
+ ("Industrial Frontier", "Aerospace Supply Chain", "ITA XAR", "CRS ATI VSEC HXL WWD HWM LOAR AIR GE HEI SARO TDG"),
  ("Clean Energy", "Solar & Clean Energy", "TAN ICLN", "FSLR ENPH NXT SEDG RUN ARRY CSIQ SHLS"),
  # Oil split (tested Oct 23, 2026): shale/Permian, majors, offshore drillers, LatAm, refiners each move as their own pack
  ("Energy", "Shale & Permian E&P", "XOP", "CHRD PR EOG DVN APA OXY COP OVV SM MTDR FANG CRGY NOG TALO MUR"),
@@ -126,7 +136,7 @@ T = [
  ("Healthcare", "Life Science Tools & CROs", "XLV", "TMO DHR A WAT IQV CRL ICLR RGEN RVTY FTRE"),
  ("Healthcare", "Drug Distributors", "XLV", "COR MCK CAH"),
  ("Healthcare", "Managed Care", "IHF", "UNH ELV CI HUM CNC MOH CVS OSCR"),
- ("Consumer", "Homebuilders & Housing", "ITB XHB", "DHI LEN PHM NVR TOL KBH BLDR HD LOW MTH MAS OC"),
+ ("Consumer", "Homebuilders & Housing", "ITB XHB", "DHI LEN PHM NVR TOL KBH BLDR HD LOW MTH MAS"),
  ("Consumer", "Building Products", "XHB", "BLDR MAS FBIN OC TREX"),
  ("Consumer", "Off-price Retail", "XRT", "ROST TJX BURL"),
  ("Consumer", "Hotels", "PEJ", "HLT MAR H"),
