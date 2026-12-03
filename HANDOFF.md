@@ -365,6 +365,10 @@ alone.
      ADR). Study (scanner/probe_near.py on the test branch, radar-tools `raw nearstudy`, radar-data probe_near.json; Aug 18 -
      Dec 2 2026, 165 EP days), 21 EMA: 3% flagged 70 evenings, 49% touched next day, warned 26% of touches; 0.5 ADR 42 / 55% /
      17%; 0.75 ADR 118 / 46% / 41%; 1 ADR 220 / 36% / 60%. 10 EMA: 0.75 ADR warned 49% vs 39% at the same accuracy.
+  **Warning, found doing this:** the evening scan re-run by hand at ~8:30 PM ET (01:29 UTC) read bars only to Dec 1 (the log's
+  "last": "2026-12-01"; BOX / GTLB "EP day not in the bars") and its push failed (a race), so nothing stale was saved. Don't
+  re-run scanner.yml by hand late in the evening; tonight's setups/ep_pullback.json (the 7:15 PM build) got `near_adr` and the
+  `conf` flags by hand (e4996c1; GTLB: 21 EMA 47.78, gap top 47.83).
   The user's ADMA Dec 2 "10:30 candle" was their 10:45 (agreed). REZI's next morning (Nov 23, +7%) got no buy: its 9:30 candle
   stayed over the zone (the user: "after 20 november its done").
 - **Open**: ENR (EP Nov 17 on the list; the user: "not even ep stock ... it was down day ... maybe yahoo reads wrong";
