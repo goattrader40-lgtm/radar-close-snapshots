@@ -6,6 +6,7 @@
   "pruned by the same co-movement test as the themes (score vs the rest of the group 0.6+, 120 sessions to the last",
   "Friday); a stock that fails it ranks under '<broad industry> · other' with no Top / Strong tier.",
   "Edit a list here to move a stock; the next evening's build uses it.",
+  "Dec 3 2026 (the user, RNG: it does not belong with BOX / DOCU): Software: Collaboration & Communications split by business into Communications & Contact Center (cloud phone and contact-center software: RNG ZM FIVN NICE EGHT OOMA) and Collaboration & Work Management (documents, e-signature, work management, low-code: BOX DBX DOCU APPN MNDY ASAN FRSH PEGA).",
   "Dec 2 2026 (the user: 'Software · other' is no group): the 131 stocks there checked online (business, filings, Yahoo / Finviz industry); new lines Software: Infrastructure & IT Management, ATMs & Retail Checkout Tech, Travel Tech & Online Travel; a hand list named like a Yahoo industry (Electronics & Computer Distribution, Financial Data & Stock Exchanges) adds stocks to that industry group. Left out: MGRT, MTC (micro-caps, ambiguous), PAYO (cash buyout pending)."
  ],
  "regional_mid_b": 3.0,
@@ -37,7 +38,8 @@
   "Software: Cloud, Data & Observability": "SNOW DDOG MDB ESTC NTNX DT FROG GTLB NET DOCN PD BLZE TWLO BAND API AVPT TDC",
   "Software: Web Presence & Domains": "GDDY VRSN WIX",
   "Software: Marketing & Ad Tech": "HUBS BRZE KVYO CXM SPT AMPL SMWB YEXT GTM ZETA RAMP DSP PUBM MNTN APPS IBTA U APP TTD LFTO",
-  "Software: Collaboration & Communications": "FRSH ZM DOCU MNDY ASAN BOX DBX RNG FIVN EGHT OOMA NICE PEGA APPN",
+  "Software: Collaboration & Work Management": "FRSH DOCU MNDY ASAN BOX DBX PEGA APPN",
+  "Software: Communications & Contact Center": "RNG ZM FIVN NICE EGHT OOMA",
   "Software: HR & Payroll": "ADP PAYX PAYC PCTY DCBO ASUR",
   "Software: Finance & Banking": "BILL BL WK VERX DFIN SSNC FICO QTWO NCNO ALKT ACIW",
   "Payments": "XYZ TOST CPAY WEX FOUR PAY FLYW DLO EEFT EVTC MQ RELY PAGS NYAX RPAY PSFE PRTH PAYS LSAK PAYP KSPI PYPL AFRM STNE",

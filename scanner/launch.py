@@ -549,8 +549,12 @@ GR_WIDE_TAG = " (all)"
 # like that"): radar/theme_lines.json {theme: {line: "TICKERS"}}. Each line is its own, 2 stocks are enough, no "Other lines"
 # (a new theme member not listed yet goes to "Other lines" until it is added). Only the split of the theme reads it.
 GR_LINES = os.path.join(os.path.dirname(HERE), "radar", "theme_lines.json")
-GR_NEAR = 0.25      # the levels inside a group (the user, Dec 2 2026; see group_rank): a leader is at least a quarter of the way
-                    # from the group's middle stock up to its top leader, a laggard a quarter of the way down to its worst stock
+GR_NEAR = 0.25      # the levels inside a group (the user, Dec 2 2026; see group_rank): a laggard is at least a quarter of the way
+                    # from the group's middle stock down to its worst stock
+GR_LEAD = 0.5       # a leader at least half the way from the middle stock up to its top leader (was a quarter, GR_NEAR, to Dec 3
+                    # 2026: the user, Enterprise SaaS, Collaboration line: "dbx ... not leader.. look 3m/1m/1w": DBX +1.1% / +4.0% /
+                    # +7.4% (1W / 1M / 3M) tagged Leader next to BOX +8.0% / +15.8% / +44.7% and APPN +5.3% / +18.7% / +45.1%;
+                    # half the line down 11-28% on the month put the middle stock so low that a quarter of the way up was ~+6)
 GR_SMALL_B = 2.0    # a "small dog" (the user, Dec 1 2026: BW $0.7B next to POWL $6.7B): a market cap under $2B with a leader's
                     # advance is a follower (high beta), never a leader
 GR_HOT, GR_HOT_BREADTH = 90, 60   # "Heating up": heat 90+ (the top 10% of its kind on the last week) with 60%+ of its stocks up
@@ -683,8 +687,8 @@ def group_rank(A, cal, stocks_rows, back=5):
     #                 (the month is the biggest number, then the week, the two EMAs the gauge);
     #   Top leader  = the best score among the stocks the group is ranked on with a market cap of $2B+ (GR_SMALL_B: "tiny
     #                 company cant be leader", POWL $6.7B not BW $0.7B); every group has one, also when all its stocks are down;
-    #   Leader      = closely following it: a score at least a quarter (GR_NEAR) of the way from the group's middle stock
-    #                 (the median score) up to the top leader's;
+    #   Leader      = closely following it: a score at least half (GR_LEAD; a quarter to Dec 3 2026, DBX in Enterprise SaaS)
+    #                 of the way from the group's middle stock (the median score) up to the top leader's;
     #   Follower    = the same with a market cap under $2B: the small, high-beta name (SHAZ $1.0B);
     #   Laggard     = a score at least a quarter of the way from the middle stock down to the group's worst ("if ETN, GEV
     #                 and CMI ... are the weakest of their line, then they are the weakest in the group.. if you put something
@@ -712,7 +716,7 @@ def group_rank(A, cal, stocks_rows, back=5):
             mid, low = float(np.median([sc[s] for s in have])), sc[have[-1]]
             up, dn = sc[top] - mid, mid - low
             for s in have:
-                if s == top or sc[s] >= sc[top] or (up > 0 and sc[s] >= mid + GR_NEAR * up):   # a small stock over the top leader: a follower
+                if s == top or sc[s] >= sc[top] or (up > 0 and sc[s] >= mid + GR_LEAD * up):   # a small stock over the top leader: a follower
                     tier[s] = 1 if small(s) and s != top else 0
                 elif dn > 0 and sc[s] <= mid - GR_NEAR * dn:
                     tier[s] = 3
@@ -732,7 +736,10 @@ def group_rank(A, cal, stocks_rows, back=5):
     # stocks of smaller lines together as "Other lines", with the tags they have in the whole theme and no top leader. Dec 1 2026: Specialty Industrial Machinery (GNRC, ITT, RRX ...) and
     # Electrical Equipment & Parts (POWL, AEIS, HUBB ...) apart; in Neoclouds the Bitcoin miners (RIOT) apart from AI Cloud &
     # Data-Center Hosting (HUT top leader, WULF). The theme's own order, for the place "#2 of 14", stays the whole theme's
-    line_of = {r["symbol"]: ind_key(r, ug) for r in stocks_rows}
+    # a stock's line = its business line (the user, Dec 3 2026: no "Software · other" line inside a theme): its tight industry
+    # group, else its home line (stocks.json group_home: the business line it doesn't move with, Dec 2 2026), else
+    # "<industry> · other"; was its tight group or "· other" (Enterprise SaaS: WIX BSY OTEX FIG under "Software · other")
+    line_of = {r["symbol"]: (r.get("group") or r.get("group_home") or ind_key(r, ug)) if ug else ind_key(r, ug) for r in stocks_rows}
     try:
         hj = json.load(open(GR_LINES))
         hand = {t: {s: k for k, v in ls.items() for s in v.split()} for t, ls in hj.items() if not t.startswith("_")}
@@ -821,7 +828,7 @@ def group_rank(A, cal, stocks_rows, back=5):
             pw = _pct_rank_need(np.nanmean([_pct_rank_need(X[:, h], 5) for h in range(2)], axis=0), 5)
             rsw = {s: int(min(99, max(1, math.floor(100 * pw[j])))) for j, s in enumerate(ss) if not np.isnan(pw[j])}
     out = {"asof": cal[-1], "back_sessions": back, "top_pct": round(100 * (1 - GR_TOP)), "strong_pct": round(100 * (1 - GR_STRONG)),
-           "leader_min_stocks": 5, "near": round(GR_NEAR, 3), "small_cap_b": GR_SMALL_B, "rows": [], "_rs": rs, "_rsw": rsw, "tier_min_tradable": GR_TIER_MIN, "same_share": GR_SAME,
+           "leader_min_stocks": 5, "near": round(GR_NEAR, 3), "lead_near": round(GR_LEAD, 3), "small_cap_b": GR_SMALL_B, "rows": [], "_rs": rs, "_rsw": rsw, "tier_min_tradable": GR_TIER_MIN, "same_share": GR_SAME,
            "hot_heat": GR_HOT, "hot_breadth": GR_HOT_BREADTH}
     for kind, label in (("theme:", "themes"), ("ind:", "industries")):
         rows = [j for j, g in enumerate(names) if g.startswith(kind)]
