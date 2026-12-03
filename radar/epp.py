@@ -119,6 +119,13 @@ def hhmm(minute):
 # The next morning the 9:30-9:45 15-minute candle is a BUY when it comes back into the touch zone, makes a higher high
 # than yesterday's last 15-minute candle and closes above yesterday's last touch candle's close (DLTR Dec 2: $143.35 at 9:45).
 TOL21 = 1.0          # % over the 21 EMA (its value at the last close) that counts as a touch
+# The gap retest (the user, Dec 3 2026, ZS: EP Nov 23, open 238.01; the gap top 218.10 = the highest high of the 10 sessions
+# before the EP day (Nov 19); Nov 25 READY 9:50 (the 9:50 5-minute candle, low 219.04), BUY on the 11:00 15-minute candle:
+# a close 218.68 above 10:45's high 218.37 and the last touch close 216.62, stop 214.54): check21 with the gap top as the
+# level and no gap zone; the gap line = the close before the EP day (off under it). 2-year check (Dec 2024 - Dec 2026,
+# 1-minute bars, scanner/probe_gapretest.py on test/ep-gap-retest, radar-data probe_gapretest.json): 457 buys, 22% won,
+# +0.26R a trade (median -1R), +117R, worst drop 58R; the same stocks bought at the EP day's open -2.9%
+TOLGR = 1.0          # % over the gap top that counts as a touch
 
 
 def carry21(bars, level, gap_top):

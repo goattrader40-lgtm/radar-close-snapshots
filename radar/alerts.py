@@ -77,7 +77,8 @@ Alerts, each stock and kind once a day (alerts.json keeps what was sent, on the 
   theme up    THEME MOVING UP / GROUP MOVING UP (the user, Nov 18 2026: Cybersecurity, PANW 9:53, CRWD 10:07, S 10:10, with
               no alert of its own): 3+ tight members (fit 0.7+) of a theme, or of a tight industry group, with a morning
               breakout today, from either morning box (theme_breakouts). Once a day per theme; on the phone too
-  EP pullback the first touch of the rising 10 / 21 EMA after an EP day (setups/ep_pullback.json, the evening scan; the
+  EP pullback the first touch of the rising 10 / 21 EMA after an EP day, or of the gap top (the gap retest, Dec 3 2026: the
+              highest high of the 10 sessions before the EP day; "EP PULLBACK READY / BUY - GAP RETEST") (setups/ep_pullback.json, the evening scan; the
               rule in radar/epp.py, the user's Nov 23 2026: "it has to say in alert message ep pullback buy 10 ema"):
               READY (heads-up) when it touched the EMA (the 10 EMA: and traded under the EP day's close; the 21 EMA:
               still over the EP day's low), BUY (trigger) when a 15-minute candle closes back over the EMA and VWAP
@@ -124,7 +125,7 @@ MAX_TRIGGERS = 15             # triggers a run that always get their own push (a
 # the buys (the user, Nov 3 2026: "so it gets my attention"); everything else is a heads-up. The 21 EMA retest alone is a
 # heads-up (the user: "21 ema retest is not a strong sign by itself"); with the breakout level under it (ema21bl) a trigger
 TRIGGERS = {"power", "catalyst", "basebreak", "launch", "reversal", "laggard", "breakout", "retest", "reclaimbo2",
-            "ema50", "push", "pop", "gapbase", "gob1", "gob3", "gob5", "confirm", "s3", "ema21bl", "ep", "mbo", "mbo2", "epb10", "epb21",
+            "ema50", "push", "pop", "gapbase", "gob1", "gob3", "gob5", "confirm", "s3", "ema21bl", "ep", "mbo", "mbo2", "epb10", "epb21", "epbgr",
             "ebd",                # ebd: the earnings breakdown, the short side (the user, Nov 28 2026)
             "paras", "parar", "parac",      # parabolic shorts: the short, its re-entry, the cover at the next close
             "hve"}                          # on pace for its highest volume ever (the user, Dec 1 2026: "so i can position right")
@@ -170,7 +171,7 @@ def short(a):
 
 # a few words for each kind, for the group-move lines (RPD 21 EMA + breakout level 3:46)
 KIND_WORDS = {"ebd": "earnings breakdown (short)", "ebdr": "earnings breakdown ready (short)", "ebdr2": "earnings breakdown ready (short)", "epr10": "EP pullback ready (10 EMA)", "epb10": "EP pullback buy (10 EMA)", "epr21": "EP pullback ready (21 EMA)",
-              "epb21": "EP pullback buy (21 EMA)", "retest": "retest holding", "zone": "in the retest zone", "ema21": "21 EMA retest", "ema21bl": "21 EMA + breakout level",
+              "epb21": "EP pullback buy (21 EMA)", "eprgr": "EP pullback ready (gap retest)", "epbgr": "EP pullback buy (gap retest)", "retest": "retest holding", "zone": "in the retest zone", "ema21": "21 EMA retest", "ema21bl": "21 EMA + breakout level",
               "ema21zone": "at the 21 EMA", "breakout": "breakout", "touch": "touched the buy point", "confirm": "breakout confirmed",
               "power": "power day", "catalyst": "catalyst gap", "basebreak": "base high cleared", "launch": "launch",
               "reversal": "reversal launch", "laggard": "laggard launch", "reclaimbo": "back over its breakout level",
@@ -2204,7 +2205,7 @@ def find_epp(live, now, sent, state, bars_of=None, fast=False, day_bars_of=None)
         if not q or not q[0]:
             continue
         price, tvs = q[0], r.get("tv") or sym
-        for play in ("10", "21"):
+        for play in ("10", "21", "gr"):
             p = r.get("p" + play) or {}
             if p.get("status") != "wait":
                 continue
@@ -2224,6 +2225,10 @@ def find_epp(live, now, sent, state, bars_of=None, fast=False, day_bars_of=None)
             if not charts[sym]:
                 continue
             lv, c0, l0 = p["level"], r["c0"], r["l0"]
+            if play == "gr":                                  # the gap retest (the user, Dec 3 2026, ZS Nov 25)
+                if r.get("pc") is not None:
+                    out += eppgr_items(sym, r, p, charts[sym], nowm, price, tvs, sent, memo, first, day_bars_of or chart_bars_day)
+                continue
             if play == "21" and r.get("pc") is not None:      # the user's 21 EMA rule of Dec 2 2026 (radar/epp.py check21)
                 out += epp21_items(sym, r, p, charts[sym], nowm, price, tvs, sent, memo, first, day_bars_of or chart_bars_day)
                 continue
@@ -2299,6 +2304,52 @@ def epp21_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_o
                    f" and ${carry[0]:.2f}" if carry and t0 < epp.CANDLE else ""))
         out.append((kr, f"{sym} EP PULLBACK READY - 21 EMA" + (" + GAP" if p.get("conf") else ""),
                     f"{where} on the {epp.hhmm(t0 // 5 * 5)} candle (low ${low0:.2f}){conf} · now ${price:.2f}, VWAP ${res['vwap']:.2f} · {rule}"
+                    f" · stop: the low since the touch, now ${min(res['low'], prior) if prior else res['low']:.2f} · {ep}", "default", tvs))
+    return out
+
+
+def eppgr_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_of=chart_bars_day):
+    """the gap retest's READY / BUY (the user, Dec 3 2026: "after an EP/earnings gap, the retest of the gap top = the buy"; ZS
+    EP Nov 23, the gap top $218.10 = the highest high of the 10 sessions before it; Nov 25 READY on the 9:50 candle, BUY on
+    the 11:00 15-minute candle $218.68, stop $214.54): radar/epp.py check21 with the gap top as the level and no gap zone;
+    off once the gap filled (a trade under the close before the EP day); the first touch day and its next morning"""
+    out, kr, kb = [], f"{sym}:eprgr", f"{sym}:epbgr"
+    lv, pc = p["level"], r["pc"]
+    prior = p.get("tlow") if p.get("first_touch") else None
+    carry, cont = None, p.get("cont")
+    if cont:
+        kc = f"{sym}:carrygr"
+        if kc not in memo:
+            yb = day_bars_of(sym, cont["date"])
+            memo[kc] = list(epp.carry21(yb, cont["level"], None) or []) if yb else None
+        carry = memo.get(kc) or None
+    # check21's touch = a low within TOL21 % over the level; the gap retest's own tolerance (TOLGR) is the same 1%
+    res = epp.check21(bars, lv, None, pc, prior_low=prior, now_min=nowm, carry=carry)
+    if res["off"]:
+        memo[f"{sym}:offgr"] = True
+        print(f"{sym}: EP pullback gap retest off (the gap filled: under ${pc:.2f})")
+        return out
+    ep = f"EP {r['ep']} (close ${r['c0']:.2f}), {r.get('days')} sessions ago; the gap line ${pc:.2f}"
+    if res["buy"]:
+        end, px, stop, vw, start, rule = res["buy"]
+        risk = 100 * (px / stop - 1)
+        adr = _ADR.get(sym) or r.get("adr")
+        title = f"{sym} EP PULLBACK BUY - GAP RETEST ${px:.2f}"
+        msg = (f"the {epp.hhmm(start)}-{epp.hhmm(end)} {rule} · the gap top ${lv:.2f} (the highest high of the 10 sessions before the EP day)"
+               f" · stop ${stop:.2f}, the low since the touch: risk {risk:.1f}%" + (f" = {risk / adr:.1f} ADR" if adr else "")
+               + f" · first sale ${px * (1 + first / 100):.2f} (+{first:g}%), then breakeven, the rest on a daily close under the 21 EMA"
+               + f" · {ep} · ready at {epp.hhmm(res['ready'][0])}")
+        memo[kb] = {"stop": stop, "entry": px, "title": title, "msg": msg}
+        out.append((kb, title, msg, "high", tvs))
+        return out
+    if res["ready"] and kr not in sent:
+        t0, low0, how = res["ready"]
+        rule = ("the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch "
+                "candle's close"
+                + (f"; this morning (the day after the first touch) also the 9:30-9:45 candle itself: a close above ${carry[1]:.2f}"
+                   f" and ${carry[0]:.2f}" if carry and t0 < epp.CANDLE else ""))
+        out.append((kr, f"{sym} EP PULLBACK READY - GAP RETEST",
+                    f"back at the gap top ${lv:.2f} (within 1%) on the {epp.hhmm(t0 // 5 * 5)} candle (low ${low0:.2f}) · now ${price:.2f}, VWAP ${res['vwap']:.2f} · {rule}"
                     f" · stop: the low since the touch, now ${min(res['low'], prior) if prior else res['low']:.2f} · {ep}", "default", tvs))
     return out
 

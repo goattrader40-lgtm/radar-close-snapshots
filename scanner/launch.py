@@ -3257,6 +3257,10 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_pat
       out     the guard broke (10 EMA: a close under the floor or a trade under the EP day's low; 21 EMA: a trade under the
               EP day's low)
       late    past the sessions limit without a touch
+    The gap retest (row pgr; the user, Dec 3 2026, ZS: EP Nov 23, the gap top 218.10 = the Nov 19 high, retested Nov 25, BUY
+    on the 11:00 15-minute candle $218.68): the level = the highest high of the 10 sessions before the EP day, only when the
+    EP day opened over it; the first touch (a low within epp.TOLGR % over it, or under it) within e21_max_sessions, the
+    touch day and its next morning (cont), then used; out once the gap filled (a trade under the close before the EP day).
     The stocks: the whole scan (each stock's newest EP day by the rule) AND every stock on tonight's 1-EP/GAP list
     (watchlist_path, setups/latest.json; its EP day = the list's 'added', a stock you added by hand with the date you chose),
     the user Dec 2 2026: "do ep pullback scans ep/gap list? it has to, it doesnt mean it has to take any, it has its own
@@ -3361,9 +3365,34 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_pat
             else:
                 p["status"] = "wait" if p["up"] else "flat"
             plays[name] = p
+        # the gap retest (the user, Dec 3 2026, ZS Nov 23-25: "retest of gap ... 218.11"): the gap top = the highest high of the
+        # 10 sessions before the EP day; the EP day opened over it. The 21 EMA play's rule with this level in place of the EMA
+        # (radar/epp.py check21 with no gap zone): the first touch day and its next morning, then used; out when the gap filled
+        LV = float(st.h[max(0, j - 10):j].max())
+        if st.o[j] > LV:
+            tolg = LV * (1 + epp.TOLGR / 100)
+            p, t = dict(level=fnum(LV, 4), up=True, tol=fnum(tolg, 4)), None
+            tt = [q for q in range(j + 1, i + 1) if st.l[q] <= tolg]
+            if tt:
+                p["first_touch"] = st.dates[tt[0]]
+                p["tlow"] = fnum(float(st.l[tt[0]:i + 1].min()), 4)
+                if i == tt[0]:
+                    p["cont"] = dict(date=st.dates[i], level=fnum(LV, 4))
+                else:
+                    t = tt[0] + 1
+            if t is not None:
+                p.update(status="used", touched=st.dates[t])
+            elif days > n21:
+                p["status"] = "late"
+            elif i > j and float(st.l[j + 1:i + 1].min()) < PC:
+                p["status"] = "out"
+            else:
+                p["status"] = "wait"
+            plays["pgr"] = p
         if not any(p["status"] in ("wait", "flat") or p.get("touched") == today for p in plays.values()):
             if s in eplist:
-                why_not[s] = "10 EMA " + plays["p10"]["status"] + ", 21 EMA " + plays["p21"]["status"]
+                why_not[s] = "10 EMA " + plays["p10"]["status"] + ", 21 EMA " + plays["p21"]["status"] + \
+                    (", gap retest " + plays["pgr"]["status"] if "pgr" in plays else ", no gap retest (opened under the 10-session high)")
             continue
         r_ = S.get(s) or {}
         rows[s] = dict(ep=st.dates[j], c0=fnum(C0, 4), l0=fnum(L0, 4), pc=fnum(PC, 4), gt=fnum(GT, 4), gb=fnum(GB, 4),
@@ -3375,13 +3404,15 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_pat
     print(f"ep pullback: {len(rows)} stocks; 1-EP/GAP {len(eplist)} checked, {sum(1 for s in eplist if s in rows)} on the list;",
           "not taken:", "; ".join(f"{s} ({w})" for s, w in sorted(why_not.items())))
     print("ep pullback taken:", "; ".join(f"{s} EP {r['ep']} from {r['src']}: 10 EMA {r['p10']['status']}, 21 EMA {r['p21']['status']}"
+                                          + (f", gap retest {r['pgr']['status']}" if 'pgr' in r else '')
                                           for s, r in sorted(rows.items())))
     bought = ep_bought(path, A, today, alerts_path, float(P["first_sale_pct"]), S)
     with open(path, "w") as f:
         json.dump(dict(date=today, made_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), rules=P, rows=rows,
                        bought=bought), f, separators=(",", ":"))
     print(f"ep pullbacks: {len(bought)} bought followed, {len(rows)} stocks, {sum(1 for r in rows.values() if r['p10']['status'] == 'wait')} waiting for the 10 EMA, "
-          f"{sum(1 for r in rows.values() if r['p21']['status'] == 'wait')} for the 21 EMA")
+          f"{sum(1 for r in rows.values() if r['p21']['status'] == 'wait')} for the 21 EMA, "
+          f"{sum(1 for r in rows.values() if (r.get('pgr') or {}).get('status') == 'wait')} for the gap retest")
 
 
 def ep_bought(path, A, today, alerts_path, first_pct, S):
@@ -3395,7 +3426,7 @@ def ep_bought(path, A, today, alerts_path, first_pct, S):
         al = json.load(open(alerts_path)) if alerts_path else {}
         if al.get("date") == today:
             for it in al.get("items") or []:
-                m = re.match(r"^(.+):epb(10|21)$", it.get("key", ""))
+                m = re.match(r"^(.+):epb(10|21|gr)$", it.get("key", ""))
                 px = re.search(r"\$([\d,.]+)\s*$", it.get("title", ""))
                 sp = re.search(r"stop \$([\d,.]+)", it.get("msg", ""))
                 if m and px and sp:
