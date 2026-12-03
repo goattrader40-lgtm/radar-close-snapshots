@@ -71,10 +71,20 @@ alone.
 - Answered: LSCC is on 1-UPDAY (Added Dec 1; the user's screen hid it: Added picker or a + Filter); the 0.8x start volume
   came Dec 1 (FPS, GLW, CIEN, VRT); HVE pace waits for the 5-minute ORH (LSCC broke 146.18 at 9:51; earliest possible ~9:33
   on the 3-minute high: offered, no answer).
-- **On test branches, waiting for "go live"** (the user agreed the designs): test/combine-931 (one alert per stock per check:
-  LSCC 9:31 "GAP OUT OF BASE + EARLY power-day gap"; radar/alerts.py combine_same_stock), test/newsgap-845 (NEWS GAP uses the
-  8:45 grading's news first: ZS "Post-quantum security theme" instead of "NO NEWS"), test/alert-role-tags (Top leader /
-  Leader / Follower tag before RS on every alert box line, green).
+- **LIVE (the user's "go live", Thu Dec 3 2026 afternoon; main d18b66e; from the live radar-day run of Fri Dec 4):**
+  1. **One stock, one alert a check** (test/combine-931; radar/alerts.py combine_same_stock): several alerts of one stock in
+     one check go out as one push / pop-up, the loudest leading ("LSCC GAP OUT OF BASE + EARLY: power-day gap", one line
+     each); the others stay in alerts.json as grouped items under their own keys, so every box tab still lists them. Not
+     merged: grp:, thm:, summaries, morning batches. Tested on LSCC's numbers, not in a full live run: check Fri's 9:31.
+  2. **NEWS GAP uses the 8:45 news first** (test/newsgap-845; radar/newsgap.py read_845, radar/day.py passes premarket.json):
+     the same choice as the Pre-market News column. A company catalyst = own news; a theme with no company news = "SYM SECTOR
+     NEWS GAP" + "sector news (8:45): ..." (ZS Dec 3: Post-quantum security theme, NSA / CISA); "No clear news" stays NO NEWS.
+     A sector-news gap still needs the 8% no-news gap (offered 5%: no answer). QNT Dec 3 would read as a sector gap.
+  3. **The Leader tag before RS on every alert box line** (test/alert-role-tags): the same pill as Groups & themes (roleSpan;
+     the user: "do exact same tag we have on groups and thems, so its same everywhere"); phone text unchanged (pushes off).
+- **First checks Fri Dec 4**: 9:20-9:29 NEWS GAP titles (SECTOR NEWS GAP where the 8:45 grading has a theme); 9:31 combined
+  pushes (alerts.json items with grouped true under the lead); a 3-SETUPS name gapping over its base high gets GAP OUT OF
+  BASE; LSCC on START DAYS tagged Reclaim start (Nov 30); the tags in the 👀 / ⚡ / 🎯 boxes.
 
 ## Status of the session "Radar: EP pullbacks Now column (Dec 3)" (Thu Dec 3 2026 ~10 PM Dec 2 - ; session_01PkbDamjvgmYzAbfLkKhtGa)
 
