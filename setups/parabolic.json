@@ -1,6 +1,6 @@
 {
- "date": "2026-12-02",
- "made_at": "2026-12-03T00:23:02-05:00",
+ "date": "2026-12-03",
+ "made_at": "2026-12-03T16:33:16-05:00",
  "rules": {
   "up_days": 3,
   "gain3_pct": 50.0,
@@ -17,62 +17,50 @@
   "LAES": {
    "tv": "NASDAQ:LAES",
    "name": "SEALSQ Corp Ordinary Shares",
-   "close": 3.01,
-   "gain3": 119.7,
-   "up_days": 5,
-   "dvol_m": 279.4,
+   "close": 3.53,
+   "gain3": 102.9,
+   "up_days": 6,
+   "dvol_m": 645.6,
    "lo20": 0.962,
-   "run20": 212.9,
+   "run20": 266.9,
    "need_open": 5.0,
-   "gap_need": 66.1
-  },
-  "SMMT": {
-   "tv": "NASDAQ:SMMT",
-   "name": "Summit Therapeutics Inc. Common Stock",
-   "close": 27.69,
-   "gain3": 160.5,
-   "up_days": 7,
-   "dvol_m": 726.7,
-   "lo20": 9.95,
-   "run20": 178.3,
-   "need_open": 28.53,
-   "gap_need": 3.0
+   "gap_need": 41.6
   },
   "BTQ": {
    "tv": "NASDAQ:BTQ",
    "name": "BTQ Technologies Corp. Common Stock",
-   "close": 2.74,
-   "gain3": 101.5,
-   "up_days": 5,
-   "dvol_m": 27.2,
+   "close": 2.9,
+   "gain3": 55.9,
+   "up_days": 6,
+   "dvol_m": 100.5,
    "lo20": 1.03,
-   "run20": 166.0,
+   "run20": 181.6,
    "need_open": 5.0,
-   "gap_need": 82.5
+   "gap_need": 72.4
   },
-  "CBIO": {
-   "tv": "NASDAQ:CBIO",
-   "name": "Crescent Biopharma, Inc. Common Stock",
-   "close": 26.48,
-   "gain3": 102.8,
-   "up_days": 4,
-   "dvol_m": 20.6,
-   "lo20": 12.4,
-   "run20": 113.5,
-   "need_open": 28.52,
-   "gap_need": 7.7
+  "SMX": {
+   "tv": "NASDAQ:SMX",
+   "name": "SMX (Security Matters) Public Limited Company Ordinary Share",
+   "close": 4.66,
+   "gain3": 129.6,
+   "up_days": 3,
+   "dvol_m": 30.1,
+   "lo20": 1.99,
+   "run20": 134.2,
+   "need_open": 5.0,
+   "gap_need": 7.3
   },
-  "SHAZ": {
-   "tv": "NASDAQ:SHAZ",
-   "name": "SharonAI Holdings, Inc. Class A Common Stock",
-   "close": 27.12,
-   "gain3": 56.9,
-   "up_days": 4,
-   "dvol_m": 98.5,
-   "lo20": 16.71,
-   "run20": 62.3,
-   "need_open": 38.44,
-   "gap_need": 41.7
+  "QNT": {
+   "tv": "NASDAQ:QNT",
+   "name": "Quantinuum Inc. Class A Common Stock",
+   "close": 56.15,
+   "gain3": 52.0,
+   "up_days": 8,
+   "dvol_m": 682.1,
+   "lo20": 27.74,
+   "run20": 102.4,
+   "need_open": 63.81,
+   "gap_need": 13.6
   }
  },
  "shorts": [
@@ -84,9 +72,13 @@
    "kind": "re-entry",
    "entry": 16.075,
    "stop": 17.76,
-   "status": "open",
+   "status": "covered",
    "close": 16.19,
-   "pct_now": -0.7
+   "pct_now": -0.7,
+   "exit": 10.36,
+   "exit_date": "2026-12-03",
+   "pct": 35.6,
+   "r": 3.39
   },
   {
    "symbol": "BNAI",
@@ -135,5 +127,5 @@
    "r": 1.07
   }
  ],
- "stocks": 5362
+ "stocks": 5370
 }
