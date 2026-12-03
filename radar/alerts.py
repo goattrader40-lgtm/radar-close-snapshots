@@ -109,6 +109,9 @@ Alerts, each stock and kind once a day (alerts.json keeps what was sent, on the 
 Triggers (the buys, TRIGGERS) always get their own push, up to MAX_TRIGGERS a run, after today's 1-minute chart checks;
 heads-ups fill the rest of MAX_PER_RUN and the others are grouped into one push naming each. Every alert's full text
 is saved in alerts.json items (kind trigger / heads-up / summary, grouped) for the portal's log.
+One alert a stock a run (the user, Dec 3 2026, LSCC: "can we get gap out of base along with power day gap, its
+confluence"): a stock with two or more alerts in the same check gets ONE push and pop-up, the loudest first, its title
++ the others' titles, a line each (combine_same_stock); the others keep their own line in the log and in their box.
 Nothing but the early heads-ups, the two morning breakout boxes (from their own From time, 9:31 at the earliest) and the
 earnings breakdowns (from 9:33, the price under a candle's low: no volume pace in it) is sent
 before 9:35 ET (the volume pace is rough in the first minutes). ntfy is a free phone app:
@@ -2804,6 +2807,42 @@ def ebd_run(live, launch_p, doc, state, now, sent, S_all, E_all, bars_of=None):
     return new, ebd_holding(state, live, S, now, bars_of)
 
 
+# ONE ALERT A STOCK A RUN (the user, Dec 3 2026, LSCC: its 9:31 EARLY power-day gap and the gap out of base it should have had
+# with it: "can we get gap out of base along with power day gap, its confluence", "getting both basically at 931 power day +
+# gap out of base right?", "agreed"): when one stock has two or more alerts in the same check, they go out as ONE push and
+# ONE pop-up: the loudest of them first (a trigger before a heads-up, then the higher priority, then the order found), its
+# title + " + " each other's title without the ticker ("LSCC GAP OUT OF BASE + EARLY: power-day gap (news? no earnings)"),
+# its text, then one line each for the others ("EARLY: power-day gap ...: gap +14.7% ..."), the highest priority of them.
+# The others are still saved in alerts.json with their own key and text (grouped: their line in the log and in their own
+# box, no push, no pop-up, no sound), so each box and tab keeps its line (🎯 Gap out of base, 👀 Early gap) and nothing
+# fires again. Group moves (grp:), themes (thm:) and summaries are not stocks: left alone
+PRIO_RANK = {"min": 0, "low": 1, "default": 2, "high": 3, "urgent": 4, "max": 4}
+
+
+def combine_same_stock(passed):
+    """(the alerts to send, one a stock, the combined one in the place of its loudest; the others, logged as grouped)"""
+    by = {}
+    for a in passed:
+        sym = a[0].split(":", 1)[0]
+        if ":" not in a[0] or sym in ("grp", "thm", "summary") or a[0].startswith("mbatch"):
+            continue
+        by.setdefault(sym, []).append(a)
+    lead_of, rest = {}, []
+    for sym, lst in by.items():
+        if len(lst) < 2:
+            continue
+        lead = max(lst, key=lambda a: (is_trigger(a[0], a[1]), PRIO_RANK.get(a[3], 2), -lst.index(a)))
+        others = [a for a in lst if a is not lead]
+        strip = lambda t: t[len(sym) + 1:] if t.startswith(sym + " ") else t
+        title = lead[1] + "".join(" + " + strip(a[1]) for a in others)
+        msg = lead[2] + "".join(f"\n+ {strip(a[1])}: {a[2]}" for a in others)
+        prio = max((a[3] for a in lst), key=lambda p: PRIO_RANK.get(p, 2))
+        lead_of[lead[0]] = (lead[0], title, msg, prio, lead[4])
+        rest += others
+    gone = {a[0] for a in rest}
+    return [lead_of.get(a[0], a) for a in passed if a[0] not in gone], rest
+
+
 def send(topic, title, msg, prio, tvs, tags="chart_with_upwards_trend"):
     req = urllib.request.Request(f"https://ntfy.sh/{topic}", data=msg.encode(), method="POST", headers={
         "Title": title.encode("ascii", "replace").decode(), "Priority": prio, "Tags": tags,
@@ -3138,13 +3177,16 @@ def main():
     for a in [a for a in passed if a[0].split(":")[0] in rt and a[0].endswith((":ema21", ":ema21bl"))]:
         passed.remove(a)
         state["sent"] += [a[0]] + ([a[0][:-2]] if a[0].endswith("bl") else [])
+    # one stock, several alerts in one run: one alert (combine_same_stock); the others keep their own line in the log and
+    # in their box, without a push or a pop-up of their own
+    passed, merged = combine_same_stock(passed)
     trig = [a for a in passed if is_trigger(a[0], a[1])]
     heads = [a for a in passed if not is_trigger(a[0], a[1])]
     solo = trig[:MAX_TRIGGERS] + heads[:max(0, MAX_PER_RUN - len(trig[:MAX_TRIGGERS]))]
     grouped = trig[MAX_TRIGGERS:] + heads[max(0, MAX_PER_RUN - len(trig[:MAX_TRIGGERS])):]
     if len(grouped) == 1:
         solo, grouped = solo + grouped, []
-    out_ = [(a, False) for a in solo] + [(a, True) for a in grouped]
+    out_ = [(a, False) for a in solo] + [(a, True) for a in grouped] + [(a, True) for a in merged]
     # group moves: each alert of a stock whose theme / group has 2+ stocks alerting today says so, and the group gets its
     # own alert once a day (a trigger: own push, a loud pop-up on the desktop)
     low52_of(launch_p)
