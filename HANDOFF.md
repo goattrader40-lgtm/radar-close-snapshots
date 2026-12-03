@@ -50,6 +50,36 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status at the end of the session "Radar: RNG theme & industry group check (Dec 3)" (Wed Dec 2 ~9:30 PM - Thu Dec 3 2026 ~12:30 AM ET; session_01PkbDaiLsGFpoXJ3B1rdxDA)
+
+- **LIVE (the user's "go live", Thu Dec 3 2026 ~12 AM ET; branch test/business-lines merged into main; radar-day `daily`
+  and picks.yml re-run by hand): business lines in themes, RNG's own group, leader at half way.** The user (screenshot of
+  Enterprise SaaS, Collaboration & Communications line): "dbx ... not leader.. look 3m/1m/1w"; on RNG "you said it doesnt
+  belong there"; "fix whatever is right".
+  1. **radar/industry_groups.json**: Software: Collaboration & Communications split by business into Communications &
+     Contact Center (RNG ZM FIVN NICE EGHT OOMA) and Collaboration & Work Management (BOX DBX DOCU APPN MNDY ASAN FRSH
+     PEGA). **radar/theme_adds.json**: ZM, NICE hand adds to Enterprise SaaS (dry run: NICE joined 0.73, ZM under 0.6, out).
+  2. **scanner/launch.py group_rank line_of**: a theme's lines use the stock's tight group, else stocks.json group_home
+     (its business line), never "<industry> · other" (was in 14 themes: Enterprise SaaS WIX BSY OTEX FIG, AI Software &
+     Data, Fintech & Payments, Medtech ...). Lines still need 3+ stocks (hand lines 2), else "Other lines".
+  3. **GR_LEAD = 0.5**: a Leader is at least half the way from the line's middle stock up to the top leader (was a quarter,
+     GR_NEAR, still used for laggards). DBX (+1.1% / +4.0% / +7.4% 1W/1M/3M) and DOCU drop to Mid level; BOX top leader,
+     APPN leader. Dry run (Dec 2 close): Leaders 712 -> 535, Followers 120 -> 87; HUT/WULF/SHAZ, BE/POWL, GNRC/ITT unchanged.
+  Tested: `--regress` identical to main; groupsdry on the test branch (radar-data launch_dry.json); legend and rules
+  workbook updated. No 2-year check (a tag).
+- **Answered, no change (#5, the user: "should leader determination include 3m advance as well")**: tested on branch
+  test/leader-3m (1M + 1W + 0.5 x 3M + the EMA gauge; groupsdry, Dec 2 close): 321 tag changes in 159 lists, 33 new top
+  leaders. Good: bounces in 3-month downtrends lose Leader (OKLO +18.1 / -2.4 / -41.9 1W/1M/3M, CDE, MOD, ONTO, NVTS,
+  RCUS); bad for tech: one big runner raises the bar (Cybersecurity group: NTSK +101% on 3M, so ZS +51.9% and RPD +59.8%
+  drop to Mid; KVYO the same) and VFC (-2.9% on the week, +54.6% on 3M) top of Apparel. The user ("i mainly trade tech
+  related names"; "ok agreed"): **not added**; the rule stays 1M + 1W + the 21/50 EMA gauge. Branch test/leader-3m left
+  unmerged (not to go live).
+- **Not done**: ZM failed the 0.6 test for Enterprise SaaS and its new group (greyed "not moving with it"); EGHT is not
+  in the stock list. Only names that pass the test join.
+- **First things to check**: tonight's (Dec 3) evening scan: Enterprise SaaS shows the Communications & Contact Center
+  line (RNG NICE FIVN) and no "· other" line in any theme; the tags on Launches and the Watchlist follow the half-way
+  Leader rule.
+
 ## Status at the end of the session "Radar: DIP list empty question (Dec 2)" (Wed Dec 2 ~9:15 PM - Thu Dec 3 2026 ~12 AM ET; session_01PkbDan9ndrFqnF1np7aZq9)
 
 - **Nothing went live.** Questions only, plus one test branch (below). The user: "dont change anything im asking you
@@ -84,26 +114,6 @@ alone.
   stocks). Every alert job log says "no NTFY_TOPIC: logged, not sent" (phone pushes off; the portal boxes work).
 - **Open, the user's call**: the EP gap retest play (above; first ZS Nov 25's 15-minute candles, then "test it" and
   the 2-year check); test/gapdown-base: drop, tighten (10%+ gaps on 3x+, stop under the base top) or heads-up only.
-
-## Status of the session "Radar: RNG theme & industry group check (Dec 3)" (Thu Dec 3 2026 ~9:30 PM ET Dec 2 -; session_01PkbDaiLsGFpoXJ3B1rdxDA; in progress)
-
-- **LIVE (the user's "go live", Thu Dec 3 2026 ~12 AM ET; branch test/business-lines merged into main; radar-day `daily`
-  and picks.yml re-run by hand): business lines in themes, RNG's own group, leader at half way.** The user (screenshot of
-  Enterprise SaaS, Collaboration & Communications line): "dbx ... not leader.. look 3m/1m/1w"; on RNG "you said it doesnt
-  belong there"; "fix whatever is right".
-  1. **radar/industry_groups.json**: Software: Collaboration & Communications split by business into Communications &
-     Contact Center (RNG ZM FIVN NICE EGHT OOMA) and Collaboration & Work Management (BOX DBX DOCU APPN MNDY ASAN FRSH
-     PEGA). **radar/theme_adds.json**: ZM, NICE hand adds to Enterprise SaaS (dry run: NICE joined 0.73, ZM under 0.6, out).
-  2. **scanner/launch.py group_rank line_of**: a theme's lines use the stock's tight group, else stocks.json group_home
-     (its business line), never "<industry> · other" (was in 14 themes: Enterprise SaaS WIX BSY OTEX FIG, AI Software &
-     Data, Fintech & Payments, Medtech ...). Lines still need 3+ stocks (hand lines 2), else "Other lines".
-  3. **GR_LEAD = 0.5**: a Leader is at least half the way from the line's middle stock up to the top leader (was a quarter,
-     GR_NEAR, still used for laggards). DBX (+1.1% / +4.0% / +7.4% 1W/1M/3M) and DOCU drop to Mid level; BOX top leader,
-     APPN leader. Dry run (Dec 2 close): Leaders 712 -> 535, Followers 120 -> 87; HUT/WULF/SHAZ, BE/POWL, GNRC/ITT unchanged.
-  Tested: `--regress` identical to main; groupsdry on the test branch (radar-data launch_dry.json); legend and rules
-  workbook updated. No 2-year check (a tag).
-- **Asked, not yet agreed (#5)**: add the 3-month move to the leader score at half weight (1M + 1W + 0.5 x 3M + the EMA
-  gauge; Qullamaggie ranks on 1/3/6M; the Nov 2 rule with 6M was dropped for LITE). Waits for the user's "test it".
 
 ## Status at the end of the session "Radar: LFTO Nov 25 10-EMA pullback (Dec 2)" (Wed Dec 2 2026 ~11 AM - ~9 PM ET; session_01PkbDanPMD8QPDdNqQHJtDx)
 
