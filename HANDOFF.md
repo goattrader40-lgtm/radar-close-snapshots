@@ -50,6 +50,48 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: CBRS breakout question (Dec 3)" (Thu Dec 3 2026 ~11:10 AM ET - ; session_01PkbDamiVMgZMJRD37JH5jx)
+
+- **LIVE (the user's "Goblive" = go live, Thu Dec 3 2026 ~2:30 PM ET, without the 2-year check: asked, the user chose go live;
+  branch test/base-top-attempt merged into main; picks.yml re-run by hand). NOT SEEN ON A LIVE SESSION.** Two rules of the
+  Launches engine (scanner/launch.py), from the user's CBRS and COHR reads:
+  1. **A big try that stays inside raises the base high at once** (base_ok / tried / base_first; L attempt_top 1,
+     attempt_big 1, attempt_min_adr 0.5). The user, CBRS: "it didnt creat new base it tried to break and it stayed inside",
+     "its highest point becomes the base high"; the 5 sessions are for a new base after a breakout. A day up 5%+ on 1.5x+
+     volume that trades half an ADR+ over the base top and closes back under it (no close over that top before it) makes
+     its high the top of the same base; the base keeps its age (Base day counts on) until the top is a base top of its own.
+     CBRS: top 120.44 (Nov 13); Dec 1 +17.3% on 2.6x up to 128.13, closed 116.77 -> top 128.13; Dec 2 (close 122.29)
+     3-SETUPS Ready, buy point 128.13 (before: Dec 2's close over 120.44 was no breakout, the top went to 222.50, CBRS
+     dropped off 3-SETUPS with no line, no alert Dec 3 over 128.13). The narrowing is Claude's, told to the user: with
+     every wick over the top 229 of the 1,127 days of the agreed examples changed (21 of 27 examples; RPD Oct 9, ARM May 6
+     pokes); with a close over / under the base's highest close 165 / 80 days; with the two tests only APPN Nov 5-10 2026
+     (top 54.12 -> 56.38: Nov 5 +8.5% on 1.9x up to 56.38, closed 54.03).
+  2. **The half-ADR + 1x volume test only under a NEAR higher high** (base_breakout; L inner_far 25). A base top with a
+     higher 3-month high (20+ sessions old) under 25% over it keeps the test (APPN Oct 9 2026); at 25%+ over it (the high
+     from before a drop) a close over the top is the breakout, whatever the volume. The user: "wasnt cohr brekaout deceber
+     1st that was clear one". COHR Dec 1: 265.86 over 245.73 on 0.93x, its Oct 5 high 341.76 39% over the top -> base
+     breakout, retest level 245.73 (before: "22% under the top 341.76", no retest level). In the agreed examples the
+     closes the test held back have that high 4-13% over the top: no agreed read changes.
+  Tested: every day of the 27 agreed examples (rule 1: APPN Nov 5-10 only; rule 2: none); CBRS Dec 1-2 on bars rebuilt
+  from the close snapshots (CBRS is not in long_bars.json), Dec 3 with a stand-in close (129.52: base breakout of 128.13,
+  retest zone 116.77-128.13; a close under 128.13: still in the base). Legend (Launches, "Base high") and rules workbook
+  rows. `tools/replay.py --regress` shows 14 differences from tools/expected_reads.txt: 13 were there on main before this
+  session (the tight-days wording of Dec 2), 1 is APPN Nov 5; expected_reads.txt NOT rewritten (the user did not rule on
+  the APPN read).
+- **Answered, no change**: how a base breakout counts (live alert: the price over last night's buy point, any volume;
+  evening: the close; the strict test above); 1-EP/GAP sends no buy alerts of its own (Dec 2: 33 of its 51 names on
+  Launches, 17 on 3-SETUPS, REZI nowhere); EP pullback alerts come from the EP pullbacks list; CBRS Dec 1 was no launch
+  (no 200 SMA yet, closed under the 50 EMA) and got POWER DAY + START DAY alerts.
+- **Open, the user's call**: (a) **EP/GAP follow, agreed, NOT built** (the user: "ep/gap o want it to send alerts as
+  well", "ok. but if name in both list then it jsut does one"): a 1-EP/GAP name followed like a Launch from its EP day,
+  every buy point alerting once; today an EP under its 50 EMA leaves 3-SETUPS after 2 closes in a row under the 50 EMA
+  (CBRS would, on a Dec 3 close under ~124.4). (b) The 2-year check of the two rules was not run. (c) Why no live
+  "breakout" alert on Dec 2 when CBRS traded over 120.44 (3-SETUPS Ready that morning): not found, Dec 2's alerts.json
+  was overwritten and the runs kept no logs; offered: keep each day's alert record, and a "removed: why" line when a
+  name leaves 3-SETUPS. (d) The APPN Nov 5 read (top 56.38) for tools/expected_reads.txt.
+- **First things to check**: the Dec 3 evening scan: CBRS on 3-SETUPS (Triggered: base breakout of 128.13 on a close
+  over it; else Ready 128.13) and COHR's row with the retest level 245.73.
+
 ## Status at the end of the session "Radar: LSCC start day question (Dec 3)" (Thu Dec 3 2026 ~7:35 AM - afternoon ET; session_01PkbDanLihx57kZq5Ew8jo2)
 
 - **LIVE (the user's "if i gave you ok, then do it", Thu Dec 3 2026 ~noon ET; main 6bfaf12): gap out of base for 3-SETUPS
