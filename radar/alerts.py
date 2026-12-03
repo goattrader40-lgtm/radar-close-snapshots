@@ -2984,8 +2984,12 @@ def main():
     found = [a for a in found if over_low52(a[0].split(":")[0], live, low52_of(launch_p))]
     # 3-SETUPS triggers only over the 200 SMA (the user, Nov 3 2026: ECHO's base top 100.90 under its 200 SMA 106.63)
     low52_of(launch_p)
-    s3syms = {x["symbol"] for x in s3_rows(doc)}
-    found = [a for a in found if not (a[0].endswith(":s3") or a[0].split(":")[0] in s3syms) or over_sma200(a[0].split(":")[0], live)
+    # not for a START DAYS stock followed under its 200 SMA after its breakout over the 21 / 50 EMA and the 1-month high
+    # (setups3 live u200_ok; the user, Dec 3 2026, COHR: Dec 1 closed 265.86 over 245.73, 10% under its 200 SMA)
+    s3syms = {x["symbol"] for x in s3_rows(doc) if not x.get("u200_ok")}
+    s3free = {x["symbol"] for x in s3_rows(doc) if x.get("u200_ok")}
+    found = [a for a in found if not (a[0].endswith(":s3") or a[0].split(":")[0] in s3syms) or a[0].split(":")[0] in s3free
+             or over_sma200(a[0].split(":")[0], live)
              or a[0].split(":")[-1][:3] in ("epr", "epb", "epl") or a[0].split(":")[-1].startswith("para") or a[0].endswith((":hve", ":hve950"))]     # an EP pullback / a parabolic short / a record-volume day keeps its own rules
     gbars = {}
     cat_before = {k.split(":")[0] for k in sent if k.endswith(":catalyst")}
