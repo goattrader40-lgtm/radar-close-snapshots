@@ -3059,6 +3059,11 @@ def setups3(A, today, wl, prev=(), removed=None, removed_starts=None):
         # every buy point of the name for the live alerts, as on Launches (the user, Nov 3 2026: AMPL's retest of its
         # breakout level with the 21 EMA was "Triggered today" after the close, with no alert during the day)
         row["live"] = {k: f.get(k) for k in S3_LIVE}
+        # the gap out of base minimums (ADR 4%+, 600K+ shares, $30M+ a day, cap $700M+) at this close: follow() leaves
+        # gap_base_ok out, so a 3-SETUPS name never got its GAP OUT OF BASE alert, and its 1-UPDAY / 2-POOL row (gob_watch,
+        # which has it) was skipped because the 3-SETUPS row came first (LSCC Dec 3 2026: closed 121.92 under its base top
+        # 123.18, opened ~137 over it, no 9:31 alert; the user: "should have been 931 gap out of base as well", "do it")
+        row["live"]["gap_base_ok"] = gap_base_fields(a, last)["gap_base_ok"]
         rows.append(row)
     rows.sort(key=lambda r: (S3_SECTIONS.index(r["section"]), r["away_adr"] if r["away_adr"] is not None else 99, r["symbol"]))
     return rows
