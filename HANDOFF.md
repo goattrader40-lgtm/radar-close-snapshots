@@ -50,6 +50,18 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: HVE / HV1 alerts question (Dec 3)" (Thu Dec 3 2026; session_01PkbDakj9HH9oiSTGFT36gT)
+
+- **LIVE (the user's "come on just add skhy" / "all i asked to add skhy", Thu Dec 3 2026; radar-day `daily` and picks.yml re-run
+  by hand). SKHY (SK Hynix's US ADR) in Memory & Storage, nothing else added.** The user: "skhy is like samsung or mu bellweahter
+  for that trade". First day Jul 10 2026 (~100 sessions): out of every theme and group, the co-movement test needs 108 of its
+  120 sessions. radar/pipeline.py: SKHY on Memory & Storage's own list (T); a stock the user named (a theme's own list or
+  theme_adds.json) needs 60 sessions, every other stock still 108. Dry run (radar-tools groupsdry, test/skhy-memory): SKHY 0.72
+  with the theme, 0.74 in the Memory & Storage Chips group; no other stock moved. By the bellwether rule (event.py BW_TOP) SKHY
+  is now a Memory & Storage bellwether; a Korean company's report (6-K): check the Event card at its next report (late Jan).
+  Answered, no change: Dec 2's only HVE alert was LFTO (9:40 ON PACE; "CONFIRMED at 9:50" sent at 10:10, cause not looked into;
+  it closed HVIPO, 10.1M vs the IPO day's 11.66M; the 9:40 pace projected 42.9M). HV1 has no alert (the user's choice Dec 1).
+
 ## Status at the end of the session "Radar: RNG theme & industry group check (Dec 3)" (Wed Dec 2 ~9:30 PM - Thu Dec 3 2026 ~12:30 AM ET; session_01PkbDaiLsGFpoXJ3B1rdxDA)
 
 - **LIVE (the user's "go live", Thu Dec 3 2026 ~12 AM ET; branch test/business-lines merged into main; radar-day `daily`
