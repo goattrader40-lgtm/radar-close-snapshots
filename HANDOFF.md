@@ -92,6 +92,22 @@ alone.
   new retest level 245.73 alerts nowhere. **picks.yml keeps last night's 3-SETUPS: the rules show from the Dec 3
   evening scan; scanner.yml was NOT run by hand in the session (run.py would process today's unfinished day and set
   asof).**
+- **Correction (~2:40 PM ET): the Launches rows DID change at the 2:13 PM picks.yml rebuild** (launch.json before the go
+  live, made Dec 3 05:25 UTC, vs main; Claude first told the user "no row added, removed or with a changed buy point":
+  wrong, told to the user). 185 -> 187 rows: **RIOT and TVTX back on Launches** (rule 2: RIOT's Dec 1 breakout over
+  19.79 under its 25.39 high, retest level 19.42, zone 16.69-19.88; TVTX's Nov 25 breakout over 53.30 under 68.73,
+  zone 49.35-53.96). **NEO** (rule 1): buy point 20.15 -> 18.29, Dec 2's "Base breakout over 17.67" and its retest
+  zone 16.28-17.90 gone. Retest levels moved: ANF zone top 173.63 -> 178.38, VVV 36.60 -> 36.84 (zone top 37.00 ->
+  38.00), XMTR 111.07 -> 111.29 (zone top 113.03 -> 117.50), TRAX 38.17 -> 43.37; ACHC leg label 1 -> 0. No other row's
+  buy point, pattern or stage changed. That rebuild ran on the go-live commit, before the base-age fix: NEO's Launches
+  row reads "In the base, day 2" until the Dec 3 evening scan.
+- **NEO and COHR, the user's answers (no change)**: NEO "is the fix we did yesterday ... gap out of base things ... zs
+  example": NEO's Dec 1 was an EP gap day; it is on EP PULLBACKS with the gap retest play (level 16.46, Nov 30's high,
+  the highest of the 10 sessions before the EP day; 10 EMA 16.23, 21 EMA 16.21; all waiting) and on Launches with the
+  buy point 18.29. COHR ("why cohr is not ... in our list to be alerted for buys?"): on START DAYS, 1-UPDAY and 2-POOL,
+  which alert only at the base high (gob_watch 341.76); no Launch (Nov 27 +14.1% on 0.7x, Nov 30 +8.4% on 1.2x, Dec 1
+  +9.6% on 0.9x: none at 1.5x); not on 3-SETUPS (260.64, 12% under its 200 SMA 296.67). It is the open item "START DAYS
+  names under the 200 SMA into 3-SETUPS (let in or wait)": put to the user again, no answer yet.
 - **Answered, no change**: how a base breakout counts (live alert: the price over last night's buy point, any volume;
   evening: the close; the strict test above); 1-EP/GAP sends no buy alerts of its own (Dec 2: 33 of its 51 names on
   Launches, 17 on 3-SETUPS, REZI nowhere); EP pullback alerts come from the EP pullbacks list; CBRS Dec 1 was no launch
