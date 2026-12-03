@@ -931,7 +931,8 @@ def find_start(live, doc, now, sent=()):
         rc = w[9] if len(w) > 9 else None
         # up 1 ADR+, or up 4%+ with 0.8 ADR+ (the user, Nov 15 2026: ZETA Nov 9, TTEK Oct 15; the rules come with launch.json)
         move = chg >= R.get("start_adr", 1) * adr or ("start_pct" in R and chg >= max(R["start_pct"], R.get("start_pct_adr", 0.8) * adr))
-        if not (price > e21 and move and rv >= R.get("start_rv", 1) and price > (red or 0)):
+        # a reclaim start needs 1x+ volume (reclaim_rv, the user Dec 3 2026), a regular start 0.8x+
+        if not (price > e21 and move and rv >= (R.get("reclaim_rv", 1) if rc else R.get("start_rv", 1)) and price > (red or 0)):
             continue
         orh, low = opening_range_high(sym), chart_low_today(sym)
         if not orh or not low or not price > orh or (hi and price < (hi + low) / 2):

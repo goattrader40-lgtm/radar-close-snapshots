@@ -216,7 +216,11 @@ L = dict(off_200=2, bo_adr=0, bo_rv=1, leg_adr=1.25, flag_adr_min=1.25, flag_adr
          #   candle (down red_adr ADRs+) of the red_look sessions before (LUNR Nov 12 2026: "it made big big red candle downward
          #   movement"; RKLB Nov 9 closed 58.86 over the Nov 5 candle's high 50.83). The confirmation = the first close over the 50
          #   EMA after it (RKLB Nov 10)
-         start_down=6, start_down_look=10, start_first=20, red_adr=1.5, red_look=5, gap_keep=0.5,
+         start_down=6, start_down_look=10, start_first=20,
+         # reclaim_rv: the volume a RECLAIM START needs (the user, Dec 3 2026: "we just go with your option": 1x+; 2 years, 345
+         # reclaim starts: 0.8-1x ran 20%+ in 20 days 20% / failed in 5 days 41%, 1-2x 22% / 37%, 2x+ 34% / 36%; normal start
+         # days 25% / 35%). LSCC Nov 30 2026 at 1.2x stays a reclaim start
+         reclaim_rv=1, red_adr=1.5, red_look=5, gap_keep=0.5,
          adr_look=63, stall=1, stall_adr=1, stall_pull=1.5, stall_look=5, churn=1, churn_days=10, churn_n=2,
          reset=1, reset_look=60, reset_highs=3, reset_range=0.6, whip=1, whip_n=10, whip_look=60)
 STATUS = {2: "Leading", 1: "Turning up", 0: "Not trending"}
@@ -478,7 +482,7 @@ class Arr:
         self._sr[key] = False           # while this day is read (failed_start looks at earlier days only)
         c = self.st.c
         ok = False
-        if self.start_base(i) and c[i - 1] < self.e21[i - 1] and not self.start_day(i):
+        if self.start_base(i) and self.rv_start[i] >= L["reclaim_rv"] and c[i - 1] < self.e21[i - 1] and not self.start_day(i):
             f = failed_start(self, i)
             ok = bool(f and not any(self.start_raw(k) and (c[k + 1:i] >= c[k - 1]).all() for k in range(f[1] + 1, i)))
         self._sr[key] = ok
