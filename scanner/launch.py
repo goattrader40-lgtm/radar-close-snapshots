@@ -3365,6 +3365,8 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_pat
             why_not[s] = "not in tonight's scan data"
     print(f"ep pullback: {len(rows)} stocks; 1-EP/GAP {len(eplist)} checked, {sum(1 for s in eplist if s in rows)} on the list;",
           "not taken:", "; ".join(f"{s} ({w})" for s, w in sorted(why_not.items())))
+    print("ep pullback taken:", "; ".join(f"{s} EP {r['ep']} from {r['src']}: 10 EMA {r['p10']['status']}, 21 EMA {r['p21']['status']}"
+                                          for s, r in sorted(rows.items())))
     bought = ep_bought(path, A, today, alerts_path, float(P["first_sale_pct"]), S)
     with open(path, "w") as f:
         json.dump(dict(date=today, made_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), rules=P, rows=rows,
