@@ -100,8 +100,8 @@ def main():
                 ready_within_2_pct=round(100 * sum(e[4] for e in F) / n, 1) if n else None,
                 caught_evening_before_pct=round(100 * flagged_before[(play, name(*ln), 1)] / readies[play], 1) if readies[play] else None,
                 caught_2_evenings_pct=round(100 * flagged_before[(play, name(*ln), 2)] / readies[play], 1) if readies[play] else None)
-    json.dump(out, open(a_.out, "w"), indent=1)
-    print(json.dumps(out, indent=1))
+    json.dump(out, open(a_.out, "w"), indent=1, default=lambda o: o.item())
+    print(json.dumps(out, indent=1, default=lambda o: o.item()))
 
 
 if __name__ == "__main__":
