@@ -114,7 +114,9 @@ def hhmm(minute):
 # just apply it throughout the day so we have one rule" (a live BUY at any time) and "dec 2nd should be triggered as well
 # (ready and buy) if 2 days in a row". Then: "930 candle itself is buy as well, bcs its kind of continuation ... its only
 # for this kind of moves" and "we do only ... 1st touch 21 ema": the play = the first touch day and its next morning, then
-# done. The next morning the 9:30-9:45 15-minute candle is a BUY when it comes back into the touch zone, makes a higher high
+# done. Then (ADMA Dec 1 2026: the 13:00 candle "didn't clear previous candle's high", the 14:00 candle "cleared everything"):
+# the BUY candle has to CLOSE above the previous 15-minute candle's high; a close equal to it is no buy (PGNY Dec 2, 10:15).
+# The next morning the 9:30-9:45 15-minute candle is a BUY when it comes back into the touch zone, makes a higher high
 # than yesterday's last 15-minute candle and closes above yesterday's last touch candle's close (DLTR Dec 2: $143.35 at 9:45).
 TOL21 = 1.0          # % over the 21 EMA (its value at the last close) that counts as a touch
 
@@ -144,12 +146,13 @@ def check21(bars, level, gap_top, gap_line, prior_low=None, now_min=None, carry=
     low since an earlier touch day (DLTR Dec 1 -> Dec 2), for the stop.
     In range = a low within TOL21 % over the 21 EMA, or at or under gap_top.
     READY = the first 5-minute candle that touches (the alert as that candle closes; HAWK: the 9:40 candle, low 15.87).
-    BUY = the first 15-minute candle after a touch that makes a higher high than the 15-minute candle before it AND closes
-    above the close of the last 15-minute candle that touched (HAWK: 9:45 high 16.14 < 16.45 no; 10:00 high 16.18 but close
+    BUY = the first 15-minute candle after a touch that CLOSES above the high of the 15-minute candle before it (clears it)
+    AND above the close of the last 15-minute candle that touched (ADMA Dec 1: 13:00 closed 13.11 under 12:45's high 13.12:
+    no; 13:45 closed 13.05 = 13:30's high: no; 14:00 closed 13.18 over 13:45's high 13.11: BUY) (HAWK: 9:45 high 16.14 < 16.45 no; 10:00 high 16.18 but close
     15.93 under 16.12 no; 10:15 high 16.02 < 16.18 no; 10:30 high 16.23 > 16.02, close 16.14 > 15.98: BUY $16.14 at 10:45).
     A live BUY at any time of day (DLTR Dec 1: the 3:30 candle, $143.07 at 3:45).
     carry = carry21() of yesterday when yesterday was the first touch day: the 9:30-9:45 candle is then a BUY when it is in
-    the touch zone itself, has a higher high than yesterday's last 15-minute candle and closes above yesterday's last touch
+    the touch zone itself, closes above the high of yesterday's last 15-minute candle and above yesterday's last touch
     candle's close (DLTR Dec 2: low 141.52, high 143.41 over 143.09, close 143.35 over 142.11: $143.35 at 9:45).
     Not the 3:45-4:00 candle. Stop = the lowest low since the first touch (an earlier touch day's low counts).
     Returns {"ready": (minute, low, "gap" | "ema") | None, "buy": (end, price, stop, vwap, start, rule) | None,
@@ -184,17 +187,17 @@ def check21(bars, level, gap_top, gap_line, prior_low=None, now_min=None, carry=
         if lows[j] < gap_line:                   # the gap filled before a buy
             out["off"] = True
             return out
-        if w == 0 and carry and inr(lo) and h > carry[1] and cl > carry[0]:     # the next morning's continuation
+        if w == 0 and carry and inr(lo) and cl > carry[1] and cl > carry[0]:     # the next morning's continuation
             stop = min(lows[j], prior_low) if prior_low else lows[j]
             out["buy"] = (CANDLE, cl, stop, vw[j], 0,
-                          f"15-minute candle, the morning after the first touch: back in the touch zone (low {lo:.2f}), a higher high than "
-                          f"yesterday's last 15-minute candle ({h:.2f} over {carry[1]:.2f}) and a close above yesterday's last touch candle's close ({carry[0]:.2f})")
+                          f"15-minute candle, the morning after the first touch: back in the touch zone (low {lo:.2f}), a close above the high of "
+                          f"yesterday's last 15-minute candle ({cl:.2f} over {carry[1]:.2f}) and a close above yesterday's last touch candle's close ({carry[0]:.2f})")
             return out
         prev = c.get(w - 1)
-        if last_touch is not None and prev is not None and w < LAST_WINDOW and h > prev[1] and cl > last_touch:
+        if last_touch is not None and prev is not None and w < LAST_WINDOW and cl > prev[1] and cl > last_touch:
             stop = min(lows[j], prior_low) if prior_low else lows[j]
             out["buy"] = ((w + 1) * CANDLE, cl, stop, vw[j], w * CANDLE,
-                          f"15-minute candle: a higher high ({h:.2f} over {prev[1]:.2f}) and a close above the last touch candle's close ({last_touch:.2f})")
+                          f"15-minute candle: a close above the previous candle's high ({cl:.2f} over {prev[1]:.2f}) and a close above the last touch candle's close ({last_touch:.2f})")
             return out
         if inr(lo):
             last_touch = cl
