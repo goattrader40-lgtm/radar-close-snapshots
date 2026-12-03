@@ -2293,10 +2293,10 @@ def epp21_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_o
         where = f"touched {zone}" if how == "gap" else f"touched the 21 EMA ${lv:.2f} (within 1%)"
         conf = (f" · 21 EMA + gap confluence: the gap top ${gt:.2f} is within 1% of the 21 EMA ${lv:.2f}"   # REZI Nov 20 2026
                 if p.get("conf") and gt else "")
-        rule = ("the buy: the first 15-minute candle with a higher high than the one before it that closes above the last touch "
+        rule = ("the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch "
                 "candle's close"
-                + (f"; this morning (the day after the first touch) also the 9:30-9:45 candle itself: a higher high than ${carry[1]:.2f}"
-                   f" and a close above ${carry[0]:.2f}" if carry and t0 < epp.CANDLE else ""))
+                + (f"; this morning (the day after the first touch) also the 9:30-9:45 candle itself: a close above ${carry[1]:.2f}"
+                   f" and ${carry[0]:.2f}" if carry and t0 < epp.CANDLE else ""))
         out.append((kr, f"{sym} EP PULLBACK READY - 21 EMA" + (" + GAP" if p.get("conf") else ""),
                     f"{where} on the {epp.hhmm(t0 // 5 * 5)} candle (low ${low0:.2f}){conf} · now ${price:.2f}, VWAP ${res['vwap']:.2f} · {rule}"
                     f" · stop: the low since the touch, now ${min(res['low'], prior) if prior else res['low']:.2f} · {ep}", "default", tvs))

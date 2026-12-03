@@ -83,8 +83,10 @@
     "_max_gap_pct": "EP days with a bigger gap are left out; null = no cap (the user, Dec 2 2026: LFTO Nov 13 gapped +27.1%; was 20, the morning EP buy's cap). The morning EP buy keeps its own cap",
     "skip_industries": [],
     "_skip_industries": "industries left out of the EP pullbacks; empty = none (the user, Dec 2 2026: biotech / pharma 'should be on its scan as well'; the study had left them out)",
+    "near_adr": 0.75,
+    "_near_adr": "the Watchlist's EP PULLBACKS 'now' view shows a name as NEAR when its price is within this many ADRs (its 20-day ADR on the EP day) over its EMA level (the user, Dec 2 2026: 'what you suggest? lets go with that'; the study Aug 18 - Dec 2 2026, 21 EMA: 0.75 ADR flagged 118 evenings, 46% touched the next day, 41% of all touches warned; 3%: 70, 49%, 26%; 0.5 ADR: 42, 55%, 17%)",
     "near_pct": 3,
-    "_near_pct": "the Watchlist's EP PULLBACKS 'now' view shows a name as NEAR when its price is within this % over its EMA level",
+    "_near_pct": "the NEAR line in % for a stock without its ADR (was the rule until Dec 2 2026)",
     "first_sale_pct": 10
   },
 
