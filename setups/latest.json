@@ -761,7 +761,7 @@
     "resistance": [
      [
       "1m/3m/6m",
-      27.83,
+      27.85,
       27.69
      ],
      [
@@ -1527,7 +1527,7 @@
     "resistance": [
      [
       "1m/3m",
-      27.09,
+      27.1,
       26.21
      ],
      [
@@ -3889,7 +3889,7 @@
     "resistance": [
      [
       "1m/3m",
-      31.91,
+      31.92,
       31.59
      ],
      [
@@ -5148,7 +5148,7 @@
     "resistance": [
      [
       "1m/3m/6m/9m/52w",
-      26.28,
+      26.3,
       25.59
      ]
     ]
@@ -6604,7 +6604,7 @@
     "resistance": [
      [
       "1m",
-      33.45,
+      33.46,
       33.28
      ],
      [
@@ -7343,7 +7343,7 @@
     "resistance": [
      [
       "1m/3m",
-      18.83,
+      18.88,
       18.37
      ],
      [
@@ -7505,7 +7505,7 @@
     "resistance": [
      [
       "1m",
-      25.76,
+      25.77,
       25.42
      ],
      [
@@ -9250,7 +9250,7 @@
     "resistance": [
      [
       "1m",
-      62.52,
+      62.87,
       60.85
      ],
      [
@@ -13583,7 +13583,7 @@
     "resistance": [
      [
       "1m/3m",
-      31.91,
+      31.92,
       31.59
      ],
      [
@@ -14932,7 +14932,7 @@
     "resistance": [
      [
       "1m/3m/6m",
-      27.83,
+      27.85,
       27.69
      ],
      [
@@ -16301,7 +16301,7 @@
     "resistance": [
      [
       "1m",
-      33.45,
+      33.46,
       33.28
      ],
      [
@@ -18925,7 +18925,7 @@
     "resistance": [
      [
       "1m/3m",
-      18.83,
+      18.88,
       18.37
      ],
      [
@@ -20638,7 +20638,7 @@
     "resistance": [
      [
       "1m/3m",
-      27.09,
+      27.1,
       26.21
      ],
      [
@@ -20725,7 +20725,7 @@
     "resistance": [
      [
       "1m",
-      329.91,
+      329.94,
       326.09
      ],
      [
@@ -20770,7 +20770,7 @@
     "resistance": [
      [
       "1m",
-      62.52,
+      62.87,
       60.85
      ],
      [
@@ -21083,7 +21083,7 @@
     "resistance": [
      [
       "1m",
-      25.76,
+      25.77,
       25.42
      ],
      [
@@ -22037,7 +22037,7 @@
     "resistance": [
      [
       "1m/3m/6m/9m/52w",
-      1013.7,
+      1013.73,
       998.61
      ]
     ]
@@ -22077,7 +22077,7 @@
     "resistance": [
      [
       "1m/3m/6m/9m/52w",
-      26.28,
+      26.3,
       25.59
      ]
     ]
@@ -24467,7 +24467,7 @@
      "retest_need_low": 83.64,
      "retest_zone": [
       71.05,
-      82.28
+      82.29
      ],
      "retest_from": "2026-11-16",
      "retest_tried": null,
@@ -24611,7 +24611,7 @@
     "resistance": [
      [
       "1m/3m/6m/9m/52w",
-      124.78,
+      124.8,
       119.99
      ]
     ],
@@ -24626,7 +24626,7 @@
     "base_day": 19,
     "base_depth_adr": 3.3,
     "tight_days": 0,
-    "vol_dryup": 0.97,
+    "vol_dryup": 0.98,
     "leg": 0,
     "live": {
      "adr_pct": 5.66,
@@ -24658,17 +24658,17 @@
      "retest_testing": false,
      "breakouts": 0,
      "sessions": 4,
-     "vol_build": 0.95,
+     "vol_build": 0.96,
      "gap_base_level": 123.13,
      "gap_base_pattern": "Base top",
      "gap_base_ok": null,
      "gap_base_flat": {
       "n": 3,
       "lo": 122.25,
-      "hi": 124.78,
+      "hi": 124.8,
       "since": "2026-11-05"
      },
-     "off_high_pct": 3.8
+     "off_high_pct": 3.9
     }
    },
    {
@@ -24778,7 +24778,7 @@
     "base_bars": 18.0,
     "base_depth_pct": 17.9,
     "msf_score": 65,
-    "adr_pct": 5.32,
+    "adr_pct": 5.33,
     "rel_vol": 1.4,
     "dollar_vol_30d_m": 31.0,
     "perf_1m_pct": 10.0,
@@ -24811,7 +24811,7 @@
     "vol_dryup": 0.95,
     "leg": 1,
     "live": {
-     "adr_pct": 5.32,
+     "adr_pct": 5.33,
      "buy_point": 12.61,
      "buy_point_top_date": "2026-11-06",
      "day_open": 11.04,
@@ -25085,13 +25085,13 @@
     "base_day": 17,
     "base_depth_adr": 2.7,
     "tight_days": 0,
-    "vol_dryup": 1.04,
+    "vol_dryup": 1.05,
     "leg": 1,
     "live": {
      "adr_pct": 5.5,
      "buy_point": 39.7,
      "buy_point_top_date": "2026-11-09",
-     "day_open": 34.97,
+     "day_open": 35.07,
      "price": 35.37,
      "ema10": 35.59,
      "ema21": 35.14,
@@ -25144,7 +25144,7 @@
     "base_bars": 20.0,
     "base_depth_pct": 27.5,
     "msf_score": 75,
-    "adr_pct": 5.64,
+    "adr_pct": 5.66,
     "rel_vol": 0.7,
     "dollar_vol_30d_m": 57.0,
     "perf_1m_pct": -4.0,
@@ -25165,15 +25165,15 @@
     "source": "2-POOL",
     "last_hit": null,
     "why": "21 EMA retest (from 2-POOL 2026-11-24)",
-    "stage": "21 EMA retest in the base (entry): dipped to 28.36 under the 21 EMA 28.85, closed 29.97 back over it",
-    "away_adr": 2.86,
+    "stage": "21 EMA retest in the base (entry): dipped to 28.29 under the 21 EMA 28.85, closed 29.97 back over it",
+    "away_adr": 2.85,
     "base_day": 5,
     "base_depth_adr": 4.9,
     "tight_days": 0,
     "vol_dryup": 0.62,
     "leg": 0,
     "live": {
-     "adr_pct": 5.64,
+     "adr_pct": 5.66,
      "buy_point": 34.8,
      "buy_point_top_date": "2026-11-04",
      "day_open": 28.98,
@@ -25245,7 +25245,7 @@
     "source": "2-POOL",
     "last_hit": null,
     "why": "Base breakout (from 2-POOL 2026-10-05)",
-    "stage": "Base breakout (leg 3), closed 2.7% (0.7 ADR) over the base high 22.56 (a 23-month high or more: nothing higher in the data), on light volume (0.91x)",
+    "stage": "Base breakout (leg 3), closed 2.7% (0.7 ADR) over the base high 22.56 (a 23-month high or more: nothing higher in the data), on light volume (0.92x)",
     "away_adr": null,
     "base_day": 0,
     "base_depth_adr": null,
@@ -25274,7 +25274,7 @@
      "retest_away": false,
      "retest_level": 22.2,
      "retest_level_wick": 22.56,
-     "retest_need_low": 21.8,
+     "retest_need_low": 21.81,
      "retest_zone": [
       20.87,
       22.56
@@ -25525,7 +25525,7 @@
     "base_day": 2,
     "base_depth_adr": null,
     "tight_days": 0,
-    "vol_dryup": 2.73,
+    "vol_dryup": 2.75,
     "leg": 1,
     "live": {
      "adr_pct": 4.38,
@@ -25549,9 +25549,9 @@
      "retest_away": true,
      "retest_level": 45.88,
      "retest_level_wick": 47.54,
-     "retest_need_low": 47.68,
+     "retest_need_low": 47.67,
      "retest_zone": [
-      42.87,
+      42.86,
       47.54
      ],
      "retest_from": "2026-11-30",
@@ -25560,7 +25560,7 @@
      "retest_testing": true,
      "breakouts": 0,
      "sessions": 2,
-     "vol_build": 3.45,
+     "vol_build": 3.47,
      "gap_base_level": null,
      "gap_base_pattern": null,
      "gap_base_ok": null,
@@ -25822,7 +25822,7 @@
     "base_day": 0,
     "base_depth_adr": null,
     "tight_days": 0,
-    "vol_dryup": 0.72,
+    "vol_dryup": 0.73,
     "leg": 2,
     "live": {
      "adr_pct": 4.35,
@@ -25846,7 +25846,7 @@
      "retest_away": false,
      "retest_level": 77.76,
      "retest_level_wick": 79.8,
-     "retest_need_low": 75.51,
+     "retest_need_low": 75.52,
      "retest_zone": [
       72.69,
       79.8
@@ -26048,7 +26048,7 @@
      "retest_testing": false,
      "breakouts": 0,
      "sessions": 0,
-     "vol_build": 1.2,
+     "vol_build": 1.21,
      "gap_base_level": null,
      "gap_base_pattern": null,
      "gap_base_ok": null,
@@ -26157,7 +26157,7 @@
     "base_bars": 37.0,
     "base_depth_pct": 28.5,
     "msf_score": 60,
-    "adr_pct": 4.56,
+    "adr_pct": 4.57,
     "rel_vol": 0.6,
     "dollar_vol_30d_m": 109.0,
     "perf_1m_pct": -6.0,
@@ -26199,7 +26199,7 @@
     "vol_dryup": 0.7,
     "leg": 0,
     "live": {
-     "adr_pct": 4.56,
+     "adr_pct": 4.57,
      "buy_point": 22.54,
      "buy_point_top_date": null,
      "day_open": 22.08,
@@ -26425,7 +26425,7 @@
      "retest_testing": false,
      "breakouts": 0,
      "sessions": 5,
-     "vol_build": 0.44,
+     "vol_build": 0.45,
      "gap_base_level": 19.93,
      "gap_base_pattern": "Base top",
      "gap_base_ok": null,
@@ -26494,7 +26494,7 @@
     "resistance": [
      [
       "1m",
-      28.49,
+      28.5,
       27.12
      ],
      [
@@ -27004,7 +27004,7 @@
     "base_bars": 15.0,
     "base_depth_pct": 14.7,
     "msf_score": 80,
-    "adr_pct": 5.51,
+    "adr_pct": 5.52,
     "rel_vol": 1.3,
     "dollar_vol_30d_m": 94.0,
     "perf_1m_pct": 20.0,
@@ -27034,10 +27034,10 @@
     "base_day": 10,
     "base_depth_adr": 2.7,
     "tight_days": 0,
-    "vol_dryup": 1.47,
+    "vol_dryup": 1.57,
     "leg": 1,
     "live": {
-     "adr_pct": 5.51,
+     "adr_pct": 5.52,
      "buy_point": 33.58,
      "buy_point_top_date": "2026-11-18",
      "day_open": 32.05,
@@ -27066,7 +27066,7 @@
      "retest_testing": false,
      "breakouts": 0,
      "sessions": 0,
-     "vol_build": 1.53,
+     "vol_build": 1.63,
      "gap_base_level": 33.58,
      "gap_base_pattern": "Base top",
      "gap_base_ok": null,
@@ -27135,13 +27135,13 @@
     "base_day": 21,
     "base_depth_adr": 3.2,
     "tight_days": 0,
-    "vol_dryup": 0.66,
+    "vol_dryup": 0.7,
     "leg": 0,
     "live": {
      "adr_pct": 9.95,
      "buy_point": 34.17,
      "buy_point_top_date": null,
-     "day_open": 30.14,
+     "day_open": 30.15,
      "price": 33.85,
      "ema10": 30.11,
      "ema21": 30.2,
@@ -27167,7 +27167,7 @@
      "retest_testing": false,
      "breakouts": 0,
      "sessions": 0,
-     "vol_build": 0.66,
+     "vol_build": 0.7,
      "gap_base_level": 34.17,
      "gap_base_pattern": "Inner base (last 20 days)",
      "gap_base_ok": null,
@@ -27334,7 +27334,7 @@
      "adr_pct": 7.41,
      "buy_point": 123.18,
      "buy_point_top_date": "2026-11-11",
-     "day_open": 119.5,
+     "day_open": 119.81,
      "price": 121.92,
      "ema10": 112.0,
      "ema21": 110.28,
@@ -27636,7 +27636,7 @@
      "adr_pct": 6.46,
      "buy_point": 267.87,
      "buy_point_top_date": "2026-10-27",
-     "day_open": 253.05,
+     "day_open": 252.98,
      "price": 264.94,
      "ema10": 237.72,
      "ema21": 226.32,
@@ -27654,9 +27654,9 @@
      "retest_away": false,
      "retest_level": 250.0,
      "retest_level_wick": 250.0,
-     "retest_need_low": 239.85,
+     "retest_need_low": 239.86,
      "retest_zone": [
-      225.78,
+      225.77,
       254.04
      ],
      "retest_from": "2026-11-30",
@@ -28125,7 +28125,7 @@
      "adr_pct": 6.27,
      "buy_point": 37.14,
      "buy_point_top_date": "2026-09-15",
-     "day_open": 34.54,
+     "day_open": 35.64,
      "price": 36.6,
      "ema10": 32.14,
      "ema21": 30.71,
@@ -28213,7 +28213,7 @@
     "base_day": 14,
     "base_depth_adr": 3.2,
     "tight_days": 0,
-    "vol_dryup": 0.98,
+    "vol_dryup": 1.0,
     "leg": 0,
     "live": {
      "adr_pct": 6.04,
@@ -28245,7 +28245,7 @@
      "retest_testing": false,
      "breakouts": 0,
      "sessions": 2,
-     "vol_build": 0.94,
+     "vol_build": 0.96,
      "gap_base_level": 200.33,
      "gap_base_pattern": "Base top",
      "gap_base_ok": null,
@@ -28683,7 +28683,7 @@
      "adr_pct": 5.41,
      "buy_point": 33.12,
      "buy_point_top_date": "2026-11-11",
-     "day_open": 31.96,
+     "day_open": 31.92,
      "price": 32.5,
      "ema10": 31.32,
      "ema21": 31.38,
@@ -28776,7 +28776,7 @@
      "adr_pct": 7.31,
      "buy_point": 216.57,
      "buy_point_top_date": "2026-11-04",
-     "day_open": 204.27,
+     "day_open": 203.47,
      "price": 211.24,
      "ema10": 201.18,
      "ema21": 198.06,
@@ -29217,7 +29217,7 @@
      "retest_level_wick": 79.62,
      "retest_need_low": 79.03,
      "retest_zone": [
-      72.41,
+      72.4,
       79.62
      ],
      "retest_from": "2026-11-04",
@@ -29580,7 +29580,7 @@
      "adr_pct": 6.14,
      "buy_point": 98.78,
      "buy_point_top_date": "2026-11-18",
-     "day_open": 96.8,
+     "day_open": 97.0,
      "price": 96.41,
      "ema10": 94.04,
      "ema21": 90.01,
@@ -29891,6 +29891,91 @@
     }
    },
    {
+    "symbol": "PBLS",
+    "tv": "NASDAQ:PBLS",
+    "close": 41.06,
+    "chg_pct": 11.8,
+    "grade": "",
+    "higher_high_low": false,
+    "pullback_from_20d_high_pct": 11.0,
+    "pattern": "Base top",
+    "buy_point": 42.49,
+    "to_buy_point_pct": 3.5,
+    "base_bars": null,
+    "base_depth_pct": null,
+    "msf_score": 0,
+    "adr_pct": 7.85,
+    "rel_vol": 1.6,
+    "dollar_vol_30d_m": 35.0,
+    "perf_1m_pct": 51.0,
+    "perf_3m_pct": 2.0,
+    "perf_6m_pct": null,
+    "off_52w_high_pct": 3.4,
+    "ema21": 31.7,
+    "ema50": 30.86,
+    "sma200": null,
+    "entries": {},
+    "twenty_day_high": 41.35,
+    "days_since_20d_high": 0,
+    "added": "2026-12-02",
+    "first_day": "2026-11-24",
+    "support_low": 29.565,
+    "resistance": [],
+    "section": "Ready",
+    "setup": "Base top",
+    "setups": [],
+    "source": "1-UPDAY",
+    "last_hit": null,
+    "why": "Base top 42.49, 0.4 ADR away (from 1-UPDAY 2026-12-02)",
+    "stage": "In the base, day 53, 3% under the top 42.49 (set 2026-09-18)",
+    "away_adr": 0.44,
+    "base_day": 53,
+    "base_depth_adr": 5.9,
+    "tight_days": 0,
+    "vol_dryup": 0.75,
+    "leg": 1,
+    "live": {
+     "adr_pct": 7.85,
+     "buy_point": 42.49,
+     "buy_point_top_date": "2026-09-18",
+     "day_open": 36.79,
+     "price": 41.06,
+     "ema10": 33.98,
+     "ema21": 31.7,
+     "ema50": 30.86,
+     "ema21_watch": null,
+     "last_breakout_days_ago": null,
+     "last_breakout_top": null,
+     "last_breakout_date": null,
+     "late": false,
+     "leg": 1,
+     "pattern": "Base top",
+     "flag_shape": null,
+     "push_level": null,
+     "reclaim_level": null,
+     "retest_away": true,
+     "retest_level": 36.71,
+     "retest_level_wick": 36.99,
+     "retest_need_low": 36.48,
+     "retest_zone": [
+      32.38,
+      37.43
+     ],
+     "retest_from": "2026-12-02",
+     "retest_tried": null,
+     "retest_low": null,
+     "retest_testing": false,
+     "breakouts": 0,
+     "sessions": 0,
+     "vol_build": 0.61,
+     "gap_base_level": 42.49,
+     "gap_base_pattern": "Base top",
+     "gap_base_ok": null,
+     "gap_base_flat": null,
+     "off_high_pct": 0.7
+    }
+   },
+   {
     "symbol": "CHYM",
     "tv": "NASDAQ:CHYM",
     "close": 34.85,
@@ -29943,13 +30028,13 @@
     "base_day": 60,
     "base_depth_adr": 6.0,
     "tight_days": 0,
-    "vol_dryup": 1.37,
+    "vol_dryup": 1.42,
     "leg": 0,
     "live": {
      "adr_pct": 4.49,
      "buy_point": 35.55,
      "buy_point_top_date": "2026-09-09",
-     "day_open": 34.67,
+     "day_open": 34.51,
      "price": 34.85,
      "ema10": 33.31,
      "ema21": 32.39,
@@ -29975,97 +30060,12 @@
      "retest_testing": false,
      "breakouts": 0,
      "sessions": 18,
-     "vol_build": 1.32,
+     "vol_build": 1.36,
      "gap_base_level": 35.55,
      "gap_base_pattern": "Base top",
      "gap_base_ok": null,
      "gap_base_flat": null,
      "off_high_pct": 1.2
-    }
-   },
-   {
-    "symbol": "PBLS",
-    "tv": "NASDAQ:PBLS",
-    "close": 41.06,
-    "chg_pct": 11.8,
-    "grade": "",
-    "higher_high_low": false,
-    "pullback_from_20d_high_pct": 11.0,
-    "pattern": "Base top",
-    "buy_point": 42.49,
-    "to_buy_point_pct": 3.5,
-    "base_bars": null,
-    "base_depth_pct": null,
-    "msf_score": 0,
-    "adr_pct": 7.82,
-    "rel_vol": 1.6,
-    "dollar_vol_30d_m": 35.0,
-    "perf_1m_pct": 51.0,
-    "perf_3m_pct": 2.0,
-    "perf_6m_pct": null,
-    "off_52w_high_pct": 3.4,
-    "ema21": 31.7,
-    "ema50": 30.86,
-    "sma200": null,
-    "entries": {},
-    "twenty_day_high": 41.35,
-    "days_since_20d_high": 0,
-    "added": "2026-12-02",
-    "first_day": "2026-11-24",
-    "support_low": 29.565,
-    "resistance": [],
-    "section": "Ready",
-    "setup": "Base top",
-    "setups": [],
-    "source": "1-UPDAY",
-    "last_hit": null,
-    "why": "Base top 42.49, 0.4 ADR away (from 1-UPDAY 2026-12-02)",
-    "stage": "In the base, day 53, 3% under the top 42.49 (set 2026-09-18)",
-    "away_adr": 0.45,
-    "base_day": 53,
-    "base_depth_adr": 6.0,
-    "tight_days": 0,
-    "vol_dryup": 0.75,
-    "leg": 1,
-    "live": {
-     "adr_pct": 7.82,
-     "buy_point": 42.49,
-     "buy_point_top_date": "2026-09-18",
-     "day_open": 36.79,
-     "price": 41.06,
-     "ema10": 33.98,
-     "ema21": 31.7,
-     "ema50": 30.86,
-     "ema21_watch": null,
-     "last_breakout_days_ago": null,
-     "last_breakout_top": null,
-     "last_breakout_date": null,
-     "late": false,
-     "leg": 1,
-     "pattern": "Base top",
-     "flag_shape": null,
-     "push_level": null,
-     "reclaim_level": null,
-     "retest_away": true,
-     "retest_level": 36.71,
-     "retest_level_wick": 36.99,
-     "retest_need_low": 36.5,
-     "retest_zone": [
-      32.41,
-      37.43
-     ],
-     "retest_from": "2026-12-02",
-     "retest_tried": null,
-     "retest_low": null,
-     "retest_testing": false,
-     "breakouts": 0,
-     "sessions": 0,
-     "vol_build": 0.61,
-     "gap_base_level": 42.49,
-     "gap_base_pattern": "Base top",
-     "gap_base_ok": null,
-     "gap_base_flat": null,
-     "off_high_pct": 0.7
     }
    },
    {
@@ -30413,7 +30413,7 @@
      "adr_pct": 6.18,
      "buy_point": 89.85,
      "buy_point_top_date": null,
-     "day_open": 77.82,
+     "day_open": 77.76,
      "price": 87.01,
      "ema10": 78.8,
      "ema21": 77.12,
@@ -30611,7 +30611,7 @@
      "adr_pct": 8.27,
      "buy_point": 121.85,
      "buy_point_top_date": "2026-11-19",
-     "day_open": 111.18,
+     "day_open": 111.21,
      "price": 116.66,
      "ema10": 110.65,
      "ema21": 106.76,
@@ -30662,7 +30662,7 @@
     "base_bars": 25.0,
     "base_depth_pct": 30.0,
     "msf_score": 75,
-    "adr_pct": 6.67,
+    "adr_pct": 6.68,
     "rel_vol": 1.2,
     "dollar_vol_30d_m": 39.0,
     "perf_1m_pct": 11.0,
@@ -30699,7 +30699,7 @@
     "vol_dryup": 0.72,
     "leg": 0,
     "live": {
-     "adr_pct": 6.67,
+     "adr_pct": 6.68,
      "buy_point": 23.04,
      "buy_point_top_date": "2026-11-09",
      "day_open": 20.98,
@@ -31506,7 +31506,7 @@
     "base_bars": null,
     "base_depth_pct": null,
     "msf_score": 0,
-    "adr_pct": 11.87,
+    "adr_pct": 11.89,
     "rel_vol": 0.9,
     "dollar_vol_30d_m": 102.0,
     "perf_1m_pct": 49.0,
@@ -31551,7 +31551,7 @@
     "vol_dryup": 0.76,
     "leg": 0,
     "live": {
-     "adr_pct": 11.87,
+     "adr_pct": 11.89,
      "buy_point": 13.28,
      "buy_point_top_date": "2026-11-11",
      "day_open": 11.79,
@@ -31586,6 +31586,104 @@
      "gap_base_ok": null,
      "gap_base_flat": null,
      "off_high_pct": 4.7
+    }
+   },
+   {
+    "symbol": "WT",
+    "tv": "NYSE:WT",
+    "close": 21.23,
+    "chg_pct": 0.3,
+    "grade": "",
+    "higher_high_low": false,
+    "pullback_from_20d_high_pct": 15.9,
+    "pattern": "Base top",
+    "buy_point": 21.87,
+    "to_buy_point_pct": 3.0,
+    "base_bars": 68.0,
+    "base_depth_pct": 29.0,
+    "msf_score": 50,
+    "adr_pct": 4.61,
+    "rel_vol": 0.4,
+    "dollar_vol_30d_m": 55.0,
+    "perf_1m_pct": 5.0,
+    "perf_3m_pct": -11.0,
+    "perf_6m_pct": 14.0,
+    "off_52w_high_pct": 18.1,
+    "ema21": 20.52,
+    "ema50": 21.09,
+    "sma200": 19.53,
+    "entries": {
+     "flat_top": 21.87
+    },
+    "twenty_day_high": 21.87,
+    "days_since_20d_high": 13,
+    "added": "2026-12-01",
+    "resistance": [
+     [
+      "3m",
+      25.91,
+      24.89
+     ],
+     [
+      "6m/9m/52w",
+      25.91,
+      25.04
+     ]
+    ],
+    "section": "Ready",
+    "setup": "Base top",
+    "setups": [],
+    "source": "2-POOL",
+    "last_hit": null,
+    "why": "Base top 21.87, 0.7 ADR away (from 2-POOL 2026-12-01)",
+    "stage": "In the base, day 14, 3% under the top 21.87 (set 2026-11-12)",
+    "away_adr": 0.65,
+    "base_day": 14,
+    "base_depth_adr": 3.4,
+    "tight_days": 0,
+    "vol_dryup": 0.78,
+    "leg": 0,
+    "live": {
+     "adr_pct": 4.61,
+     "buy_point": 21.87,
+     "buy_point_top_date": "2026-11-12",
+     "day_open": 21.09,
+     "price": 21.23,
+     "ema10": 20.46,
+     "ema21": 20.52,
+     "ema50": 21.09,
+     "ema21_watch": null,
+     "last_breakout_days_ago": null,
+     "last_breakout_top": null,
+     "last_breakout_date": null,
+     "late": false,
+     "leg": 0,
+     "pattern": "Base top",
+     "flag_shape": null,
+     "push_level": null,
+     "reclaim_level": null,
+     "retest_away": null,
+     "retest_level": null,
+     "retest_level_wick": null,
+     "retest_need_low": null,
+     "retest_zone": null,
+     "retest_from": null,
+     "retest_tried": null,
+     "retest_low": null,
+     "retest_testing": false,
+     "breakouts": 0,
+     "sessions": 1,
+     "vol_build": 0.72,
+     "gap_base_level": 21.87,
+     "gap_base_pattern": "Base top",
+     "gap_base_ok": null,
+     "gap_base_flat": {
+      "n": 5,
+      "lo": 21.65,
+      "hi": 22.05,
+      "since": "2026-10-21"
+     },
+     "off_high_pct": 2.2
     }
    },
    {
@@ -31642,7 +31740,7 @@
      "adr_pct": 4.11,
      "buy_point": 37.97,
      "buy_point_top_date": null,
-     "day_open": 36.99,
+     "day_open": 36.92,
      "price": 36.97,
      "ema10": 36.06,
      "ema21": 35.56,
@@ -31674,109 +31772,11 @@
      "gap_base_ok": null,
      "gap_base_flat": {
       "n": 3,
-      "lo": 37.55,
+      "lo": 37.56,
       "hi": 38.22,
       "since": "2026-10-26"
      },
      "off_high_pct": 2.6
-    }
-   },
-   {
-    "symbol": "WT",
-    "tv": "NYSE:WT",
-    "close": 21.23,
-    "chg_pct": 0.3,
-    "grade": "",
-    "higher_high_low": false,
-    "pullback_from_20d_high_pct": 15.9,
-    "pattern": "Base top",
-    "buy_point": 21.87,
-    "to_buy_point_pct": 3.0,
-    "base_bars": 68.0,
-    "base_depth_pct": 29.0,
-    "msf_score": 50,
-    "adr_pct": 4.6,
-    "rel_vol": 0.4,
-    "dollar_vol_30d_m": 55.0,
-    "perf_1m_pct": 5.0,
-    "perf_3m_pct": -11.0,
-    "perf_6m_pct": 14.0,
-    "off_52w_high_pct": 18.1,
-    "ema21": 20.52,
-    "ema50": 21.09,
-    "sma200": 19.53,
-    "entries": {
-     "flat_top": 21.87
-    },
-    "twenty_day_high": 21.87,
-    "days_since_20d_high": 13,
-    "added": "2026-12-01",
-    "resistance": [
-     [
-      "3m",
-      25.91,
-      24.89
-     ],
-     [
-      "6m/9m/52w",
-      25.91,
-      25.04
-     ]
-    ],
-    "section": "Ready",
-    "setup": "Base top",
-    "setups": [],
-    "source": "2-POOL",
-    "last_hit": null,
-    "why": "Base top 21.87, 0.7 ADR away (from 2-POOL 2026-12-01)",
-    "stage": "In the base, day 14, 3% under the top 21.87 (set 2026-11-12)",
-    "away_adr": 0.66,
-    "base_day": 14,
-    "base_depth_adr": 3.4,
-    "tight_days": 0,
-    "vol_dryup": 0.78,
-    "leg": 0,
-    "live": {
-     "adr_pct": 4.6,
-     "buy_point": 21.87,
-     "buy_point_top_date": "2026-11-12",
-     "day_open": 21.09,
-     "price": 21.23,
-     "ema10": 20.46,
-     "ema21": 20.52,
-     "ema50": 21.09,
-     "ema21_watch": null,
-     "last_breakout_days_ago": null,
-     "last_breakout_top": null,
-     "last_breakout_date": null,
-     "late": false,
-     "leg": 0,
-     "pattern": "Base top",
-     "flag_shape": null,
-     "push_level": null,
-     "reclaim_level": null,
-     "retest_away": null,
-     "retest_level": null,
-     "retest_level_wick": null,
-     "retest_need_low": null,
-     "retest_zone": null,
-     "retest_from": null,
-     "retest_tried": null,
-     "retest_low": null,
-     "retest_testing": false,
-     "breakouts": 0,
-     "sessions": 1,
-     "vol_build": 0.72,
-     "gap_base_level": 21.87,
-     "gap_base_pattern": "Base top",
-     "gap_base_ok": null,
-     "gap_base_flat": {
-      "n": 5,
-      "lo": 21.65,
-      "hi": 22.05,
-      "since": "2026-10-21"
-     },
-     "off_high_pct": 2.2
     }
    },
    {
@@ -32209,7 +32209,7 @@
     "base_day": 15,
     "base_depth_adr": 3.4,
     "tight_days": 0,
-    "vol_dryup": 1.09,
+    "vol_dryup": 1.13,
     "leg": 0,
     "live": {
      "adr_pct": 5.03,
@@ -32241,7 +32241,7 @@
      "retest_testing": false,
      "breakouts": 0,
      "sessions": 3,
-     "vol_build": 1.1,
+     "vol_build": 1.14,
      "gap_base_level": 274.21,
      "gap_base_pattern": "Base top",
      "gap_base_ok": null,
@@ -32308,7 +32308,7 @@
      "adr_pct": 3.87,
      "buy_point": 44.95,
      "buy_point_top_date": null,
-     "day_open": 44.31,
+     "day_open": 44.36,
      "price": 43.57,
      "ema10": 43.48,
      "ema21": 42.6,
@@ -32337,7 +32337,7 @@
      "retest_testing": false,
      "breakouts": 1,
      "sessions": 19,
-     "vol_build": 0.96,
+     "vol_build": 0.97,
      "gap_base_level": 44.95,
      "gap_base_pattern": "Inner base (last 20 days)",
      "gap_base_ok": null,
@@ -32627,7 +32627,7 @@
     "base_bars": 19.0,
     "base_depth_pct": 18.2,
     "msf_score": 65,
-    "adr_pct": 6.42,
+    "adr_pct": 6.43,
     "rel_vol": 0.5,
     "dollar_vol_30d_m": 29.0,
     "perf_1m_pct": 15.0,
@@ -32665,7 +32665,7 @@
     "vol_dryup": 0.79,
     "leg": 1,
     "live": {
-     "adr_pct": 6.42,
+     "adr_pct": 6.43,
      "buy_point": 11.18,
      "buy_point_top_date": null,
      "day_open": 10.36,
@@ -32716,7 +32716,7 @@
     "base_bars": 20.0,
     "base_depth_pct": 16.9,
     "msf_score": 50,
-    "adr_pct": 5.29,
+    "adr_pct": 5.3,
     "rel_vol": 0.9,
     "dollar_vol_30d_m": 196.0,
     "perf_1m_pct": 5.0,
@@ -32753,7 +32753,7 @@
     "vol_dryup": 0.96,
     "leg": 0,
     "live": {
-     "adr_pct": 5.29,
+     "adr_pct": 5.3,
      "buy_point": 18.84,
      "buy_point_top_date": "2026-11-04",
      "day_open": 17.37,
@@ -33164,7 +33164,7 @@
     "base_bars": null,
     "base_depth_pct": null,
     "msf_score": 0,
-    "adr_pct": 4.36,
+    "adr_pct": 4.37,
     "rel_vol": 0.9,
     "dollar_vol_30d_m": 26.0,
     "perf_1m_pct": 1.0,
@@ -33215,10 +33215,10 @@
     "vol_dryup": 0.89,
     "leg": 0,
     "live": {
-     "adr_pct": 4.36,
+     "adr_pct": 4.37,
      "buy_point": 13.57,
      "buy_point_top_date": "2026-11-05",
-     "day_open": 12.66,
+     "day_open": 12.67,
      "price": 12.5,
      "ema10": 12.4,
      "ema21": 12.17,
@@ -33266,7 +33266,7 @@
     "base_bars": 62.0,
     "base_depth_pct": 27.0,
     "msf_score": 65,
-    "adr_pct": 4.95,
+    "adr_pct": 4.96,
     "rel_vol": 1.0,
     "dollar_vol_30d_m": 194.0,
     "perf_1m_pct": 2.0,
@@ -33298,14 +33298,14 @@
     "last_hit": null,
     "why": "21 EMA retest setup: the 21 EMA 11.79, the close 0.5 ADR over it (from 1-UPDAY 2026-11-25)",
     "stage": "In the base, day 17, 9% under the top 13.25 (set 2026-11-09)",
-    "away_adr": 1.98,
+    "away_adr": 1.97,
     "base_day": 17,
     "base_depth_adr": 4.1,
     "tight_days": 0,
     "vol_dryup": 0.98,
     "leg": 0,
     "live": {
-     "adr_pct": 4.95,
+     "adr_pct": 4.96,
      "buy_point": 13.25,
      "buy_point_top_date": "2026-11-09",
      "day_open": 12.26,
@@ -33750,7 +33750,7 @@
      "adr_pct": 6.49,
      "buy_point": 175.56,
      "buy_point_top_date": "2026-11-04",
-     "day_open": 158.1,
+     "day_open": 157.48,
      "price": 151.66,
      "ema10": 153.4,
      "ema21": 152.41,
@@ -33798,7 +33798,7 @@
     "base_bars": 6.0,
     "base_depth_pct": 12.5,
     "msf_score": 50,
-    "adr_pct": 4.85,
+    "adr_pct": 4.86,
     "rel_vol": 2.2,
     "dollar_vol_30d_m": 100.0,
     "perf_1m_pct": 6.0,
@@ -33828,14 +33828,14 @@
     "last_hit": null,
     "why": "21 EMA retest setup: the 21 EMA 21.26, the close -0.2 ADR over it (from 1-UPDAY 2026-11-09)",
     "stage": "Below the 21 EMA \u00b7 back under its breakout level 21.76: the breakout didn't advance, the base is still valid",
-    "away_adr": 2.7,
+    "away_adr": 2.69,
     "base_day": 5,
     "base_depth_adr": 2.6,
     "tight_days": 0,
-    "vol_dryup": 1.4,
+    "vol_dryup": 1.41,
     "leg": 2,
     "live": {
-     "adr_pct": 4.85,
+     "adr_pct": 4.86,
      "buy_point": 23.76,
      "buy_point_top_date": "2026-11-24",
      "day_open": 22.07,
@@ -33858,16 +33858,16 @@
      "retest_level_wick": 22.16,
      "retest_need_low": 22.03,
      "retest_zone": [
-      20.18,
+      20.17,
       22.16
      ],
      "retest_from": "2026-11-23",
      "retest_tried": null,
-     "retest_low": 20.8,
+     "retest_low": 20.79,
      "retest_testing": false,
      "breakouts": 1,
      "sessions": 16,
-     "vol_build": 1.4,
+     "vol_build": 1.41,
      "gap_base_level": 23.76,
      "gap_base_pattern": "Base top",
      "gap_base_ok": null,
@@ -33957,7 +33957,7 @@
      ],
      "retest_from": "2026-11-24",
      "retest_tried": "2026-12-02",
-     "retest_low": 85.18,
+     "retest_low": 85.17,
      "retest_testing": false,
      "breakouts": 1,
      "sessions": 6,
@@ -33983,7 +33983,7 @@
     "base_bars": 17.0,
     "base_depth_pct": 27.5,
     "msf_score": 75,
-    "adr_pct": 5.66,
+    "adr_pct": 5.67,
     "rel_vol": 0.6,
     "dollar_vol_30d_m": 18.0,
     "perf_1m_pct": 33.0,
@@ -34009,14 +34009,14 @@
     "last_hit": null,
     "why": "21 EMA retest setup: the 21 EMA 15.49, the close 0.1 ADR over it (from 1-UPDAY 2026-11-20)",
     "stage": "In the base, day 17, 16% under the top 18.57 (set 2026-11-09) \u00b7 flat-top base after a gap up (an ascending triangle): the top 18.57 touched 3 times since 2026-11-09, higher lows 13.46 -> 15.23; the buy is over 18.57",
-    "away_adr": 3.34,
+    "away_adr": 3.33,
     "base_day": 17,
     "base_depth_adr": 4.9,
     "tight_days": 0,
-    "vol_dryup": 0.93,
+    "vol_dryup": 0.98,
     "leg": 0,
     "live": {
-     "adr_pct": 5.66,
+     "adr_pct": 5.67,
      "buy_point": 18.57,
      "buy_point_top_date": "2026-11-09",
      "day_open": 15.63,
@@ -34045,7 +34045,7 @@
      "retest_testing": false,
      "breakouts": 0,
      "sessions": 7,
-     "vol_build": 0.96,
+     "vol_build": 1.01,
      "gap_base_level": 18.57,
      "gap_base_pattern": "Base breakout",
      "gap_base_ok": null,
@@ -34366,7 +34366,7 @@
     "base_bars": null,
     "base_depth_pct": null,
     "msf_score": 0,
-    "adr_pct": 5.39,
+    "adr_pct": 5.4,
     "rel_vol": 0.6,
     "dollar_vol_30d_m": 62.0,
     "perf_1m_pct": -1.0,
@@ -34431,7 +34431,7 @@
     "vol_dryup": 1.14,
     "leg": 1,
     "live": {
-     "adr_pct": 5.39,
+     "adr_pct": 5.4,
      "buy_point": null,
      "buy_point_top_date": null,
      "day_open": 48.0,
