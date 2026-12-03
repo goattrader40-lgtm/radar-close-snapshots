@@ -2460,10 +2460,13 @@ defCalc('industry_perf', {
   };
   /* the tag for any table's ticker cell (the user, Dec 2 2026: "i want that to show everywhere in wl and etc"): Watchlist,
      Launches, Pre-market ... ; null = the stock is in no theme and no tight industry group, or the scan has no tags */
-  const roleTag = (sym) => {
+  const roleOfSym = (sym) => {
     const stocks = BASE ? BASE.stocks : null;
     if (stocks !== GRSsrc) { GRSsrc = stocks; GRS = new Map((stocks || []).map((r) => [r.symbol, r])); }
-    const r = GRS.get(sym); const ro = r ? roleAny(r, null) : null;
+    const r = GRS.get(sym); return r ? roleAny(r, null) : null;
+  };
+  const roleTag = (sym) => {
+    const ro = roleOfSym(sym);
     return ro ? roleSpan(ro) : null;
   };
   const addRole = (cell, sym) => { const x = roleTag(sym); if (x) cell.append(x); return cell; };
@@ -5912,10 +5915,20 @@ defCalc('industry_perf', {
       pick.forEach((x) => out.push({ t: x, cls: 'al-good' }));
       return out.concat(guide);                                          /* beat, growth, buyback / FCF, then the guidance */
     };
-    const strengthEl = (parts) => {                                  /* "RS 92 · ★ Top Software #2/213", green when strong */
+    const strengthEl = (parts, sym) => {                             /* "RS 92 · ★ Top Software #2/213", green when strong */
       const rs = parts.find((x) => /^RS /.test(x)), gr = parts.find((x) => /^Group /.test(x)), tr = parts.find((x) => /^Trend /.test(x));
       if (!rs && !gr) return null;
       const d = h('div', 'al-str'), rv = rs ? num(rs.slice(3)) : null, gt = gr ? gr.slice(6) : '—';
+      /* the stock's level in its group first (the user, Dec 3 2026, the 👀 box: "next to rs i want to see it ... if leader/
+         follower top leader green"; "either next to ticker or next to rs...or before rs"): its tag inside its theme's business
+         line, else its first theme, else its tight group, as on the Watchlist and Pre-market tables (roleOfSym); Top leader,
+         Leader and Follower green, Mid level plain, Laggard red */
+      const ro = sym ? roleOfSym(sym) : null;
+      if (ro) {
+        const rt = h('span', ro.k === 'lag' ? 'al-weak' : ro.k === 'mid' ? '' : 'al-good', { top: 'Top leader', lead: 'Leader', fol: 'Follower', mid: 'Mid level', lag: 'Laggard' }[ro.k]);
+        if (ro.where) rt.title = 'Its level inside ' + ro.where + ' after the last close';
+        d.append(rt, ' · ');
+      }
       const a = h('span', rv !== null && rv >= 80 ? 'al-good' : rv !== null && rv < 50 ? 'al-weak' : '', rs || 'RS —');
       const b = h('span', /^(★ Top|Strong) /.test(gt) ? 'al-good' : '', gt === '—' ? 'no group' : gt);
       d.append(a, ' · ', b);
@@ -5924,7 +5937,7 @@ defCalc('industry_perf', {
     };
     const reasonEl = (body, sym) => {
       /* the RS / group line: from the line's text, else worked out now (a line saved before Nov 5 evening has none) */
-      const all = body.split(' · ').map((x) => x.trim()).filter(Boolean), str = sym ? strengthEl(strengthParts(sym)) : strengthEl(all);
+      const all = body.split(' · ').map((x) => x.trim()).filter(Boolean), str = sym ? strengthEl(strengthParts(sym), sym) : strengthEl(all);
       const wrap = h('div', 'al-why'), parts = all.filter((x) => !/^RS /.test(x) && !/^Group /.test(x)), head = [], bul = [];
       body = parts.join(' · ');
       if (str) wrap.append(str);
@@ -5998,7 +6011,7 @@ defCalc('industry_perf', {
         if (/LOW PRIORITY/.test(bd)) d0.append(h('div', 'al-weak', 'Low priority: a small gap on almost no pre-market volume'));
         if (d0.children.length) li.append(d0);
       }
-      if (!more && o.sym) { const st0 = strengthEl(strengthParts(o.sym)); if (st0) li.append(st0); }
+      if (!more && o.sym) { const st0 = strengthEl(strengthParts(o.sym), o.sym); if (st0) li.append(st0); }
       if (more) {                                                       /* the Pre-market box: already open */
         const links = h('div', 'al-links');
         li.querySelectorAll(':scope > .al-news').forEach((a) => links.append(a));
