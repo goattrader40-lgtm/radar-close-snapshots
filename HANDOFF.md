@@ -339,8 +339,22 @@ alone.
   past 30 sessions. **(2) Biotech / pharma included** (`skip_industries` []; the user: "this should be on its scan as well";
   the study had left them out, so its +0.70R / +0.62R hold no biotech). SGRY (a buyout: HealthSpan, Oct 26) stays on the
   list: the user "just ignore sgry ... its not really liquid".
-- **Offered, no answer yet**: NEAR on the Watchlist by ADR instead of a flat 3% (0.75 ADR on the EP day's ADR; the 21 EMA
-  touch stays 1%).
+- **LIVE (the user's "go live", Wed Dec 2 2026 ~8:30 PM ET; main 857e865; the evening scan re-run by hand). NOT SEEN ON A LIVE
+  SESSION.** **EP pullbacks, three changes** (from the user's reads of ADMA Dec 1-2, PGNY Dec 2, REZI Nov 20):
+  1. **21 EMA BUY = the first 15-minute candle that CLOSES above the previous candle's high** ("clear") and above the last
+     touch candle's close; a close equal to it is no buy. The next-morning 9:30 candle: a close above yesterday's last 15-minute
+     candle's high (was a higher high). ADMA Dec 1: 13:00 closed 13.11 under 12:45's high 13.12 (no; was our BUY), 13:45
+     closed 13.05 = 13:30's high (no), 14:00 closed 13.18 over 13.11: BUY at 2:15 PM. ADMA Dec 2: 10:45 candle $13.21. PGNY Dec 2:
+     READY 9:50 (the 9:45 15-minute candle), BUY 10:30 candle $35.72 (10:15 only equalled 10:00's high 35.57: the user agreed).
+     HAWK / DLTR unchanged. VWAP was offered as a BUY condition and refused ("it still buys without vwap").
+  2. **21 EMA + gap confluence**: the 21 EMA and the gap top within 1% (row p21 `conf`): the READY title "... READY - 21 EMA +
+     GAP" and the Watchlist's play "21 EMA + gap" (REZI Nov 20: 21 EMA 20.19, gap top 19.99; no buy that day, play done).
+  3. **NEAR = within 0.75 ADR** (the EP day's ADR, row `adr0`) over the EMA, both plays (`near_adr`; `near_pct` 3 only without an
+     ADR). Study (scanner/probe_near.py on the test branch, radar-tools `raw nearstudy`, radar-data probe_near.json; Aug 18 -
+     Dec 2 2026, 165 EP days), 21 EMA: 3% flagged 70 evenings, 49% touched next day, warned 26% of touches; 0.5 ADR 42 / 55% /
+     17%; 0.75 ADR 118 / 46% / 41%; 1 ADR 220 / 36% / 60%. 10 EMA: 0.75 ADR warned 49% vs 39% at the same accuracy.
+  The user's ADMA Dec 2 "10:30 candle" was their 10:45 (agreed). REZI's next morning (Nov 23, +7%) got no buy: its 9:30 candle
+  stayed over the zone (the user: "after 20 november its done").
 - **Open**: ENR (EP Nov 17 on the list; the user: "not even ep stock ... it was down day ... maybe yahoo reads wrong";
   Alpaca SIP: Nov 17 open 26.47, close 27.40, +12.4%, 2.8M shares; asked for their screenshot). BSP: the user agrees Nov 24
   invalidated it.
