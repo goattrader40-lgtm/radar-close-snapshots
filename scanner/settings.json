@@ -78,10 +78,11 @@
     "e10_floor_adr": 1.25,
     "_e10_floor_adr": "the 10 EMA play: no daily close more than this many ADRs (the stock's 20-day ADR on the EP day, fixed) under the EP day's close since the EP, and no buy under that line; and never a trade under the EP day's low (the user, Dec 2 2026: LFTO Nov 25; was a flat 5%)",
     "e21_max_sessions": 30,
-    "_e21_max_sessions": "the 21 EMA touch has to come within this many sessions after the EP day (and never a trade under the EP day's low before it)",
+    "_e21_max_sessions": "the 21 EMA touch has to come within this many sessions after the EP day (and the gap intact: never a trade under the close before the EP day)",
     "max_gap_pct": null,
     "_max_gap_pct": "EP days with a bigger gap are left out; null = no cap (the user, Dec 2 2026: LFTO Nov 13 gapped +27.1%; was 20, the morning EP buy's cap). The morning EP buy keeps its own cap",
-    "skip_industries": ["Biotechnology", "Pharmaceuticals"],
+    "skip_industries": [],
+    "_skip_industries": "industries left out of the EP pullbacks; empty = none (the user, Dec 2 2026: biotech / pharma 'should be on its scan as well'; the study had left them out)",
     "near_pct": 3,
     "_near_pct": "the Watchlist's EP PULLBACKS 'now' view shows a name as NEAR when its price is within this % over its EMA level",
     "first_sale_pct": 10
