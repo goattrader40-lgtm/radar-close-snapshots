@@ -5921,14 +5921,11 @@ defCalc('industry_perf', {
       const d = h('div', 'al-str'), rv = rs ? num(rs.slice(3)) : null, gt = gr ? gr.slice(6) : '—';
       /* the stock's level in its group first (the user, Dec 3 2026, the 👀 box: "next to rs i want to see it ... if leader/
          follower top leader green"; "either next to ticker or next to rs...or before rs"): its tag inside its theme's business
-         line, else its first theme, else its tight group, as on the Watchlist and Pre-market tables (roleOfSym); Top leader,
-         Leader and Follower green, Mid level plain, Laggard red */
+         line, else its first theme, else its tight group, as on the Watchlist and Pre-market tables (roleOfSym) */
       const ro = sym ? roleOfSym(sym) : null;
-      if (ro) {
-        const rt = h('span', ro.k === 'lag' ? 'al-weak' : ro.k === 'mid' ? '' : 'al-good', { top: 'Top leader', lead: 'Leader', fol: 'Follower', mid: 'Mid level', lag: 'Laggard' }[ro.k]);
-        if (ro.where) rt.title = 'Its level inside ' + ro.where + ' after the last close';
-        d.append(rt, ' · ');
-      }
+      /* the exact tag of the Groups & themes tables (roleSpan: the same pill and hover; the user, Dec 3 2026: "do exact same tag
+         we have on groups and thems, so its same everywhere") */
+      if (ro) d.append(roleSpan(ro), ' ');
       const a = h('span', rv !== null && rv >= 80 ? 'al-good' : rv !== null && rv < 50 ? 'al-weak' : '', rs || 'RS —');
       const b = h('span', /^(★ Top|Strong) /.test(gt) ? 'al-good' : '', gt === '—' ? 'no group' : gt);
       d.append(a, ' · ', b);
