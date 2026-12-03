@@ -50,6 +50,32 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: LSCC start day question (Dec 3)" (Thu Dec 3 2026, from ~7:35 AM ET; session_01PkbDanLihx57kZq5Ew8jo2)
+
+- **LIVE (the user's "if i gave you ok, then do it", Thu Dec 3 2026 ~noon ET; main 6bfaf12): gap out of base for 3-SETUPS
+  names.** 3-SETUPS rows never carried `gap_base_ok` (follow() leaves it out), and gob_rows / the portal skipped the stock's
+  gob_watch row (which has it) because the 3-SETUPS row came first: no 3-SETUPS-only name could get GAP OUT OF BASE (0 of
+  55 on Dec 2; every night checked since Nov 20). LSCC Dec 3: closed 121.92 under its base top 123.18, opened ~137-141, no
+  9:31 alert (it got 9:21 NEWS GAP, 9:31 EARLY, 9:35 POWER DAY + B breakout, 9:51 HVE pace). Fix: scanner/launch.py
+  setups3 sets row["live"]["gap_base_ok"] (gap_base_fields). Takes effect with tonight's evening scan. Replay: LSCC with a
+  137.50 open -> LSCC:gapbase. `--regress` identical.
+- **LIVE (the user's "go with your option", Thu Dec 3 2026; main e576b96, branch test/reclaim-start): the Reclaim start.**
+  The user's LSCC question: start Nov 9 (113.89, low 105.50) failed Nov 20 (98.31 under the low and the 21 EMA 108.93);
+  Nov 30 +10.4% on 1.2x closed 114.41 over the 21 EMA but missed "after a downtrend" (5 of 10 closes under the 21 EMA, 6
+  needed; Nov 17 closed 7 cents over it). New: within 20 sessions after the newest start day FAILED (not the stale rule),
+  the day before under the 21 EMA, the day back over it, every start-day test but the downtrend, **1x+ volume**
+  (L reclaim_rv; normal starts keep 0.8x). Start days table tag "Reclaim start", alert "RECLAIM START". Launches untouched.
+  2-year check (scanner/probe_reclaim.py, radar-data probe_reclaim.json): 345 reclaims vs 2,475 starts, ran 20%+ in 20
+  days 23% / 25%, failed in 5 days 38% / 35%; by volume 0.8-1x 20%/41%, 1-2x 22%/37%, 2x+ 34%/36% -> the user took 1x+.
+  LSCC is back on START DAYS from Nov 30 with tonight's scan. `--regress` identical.
+- Answered: LSCC is on 1-UPDAY (Added Dec 1; the user's screen hid it: Added picker or a + Filter); the 0.8x start volume
+  came Dec 1 (FPS, GLW, CIEN, VRT); HVE pace waits for the 5-minute ORH (LSCC broke 146.18 at 9:51; earliest possible ~9:33
+  on the 3-minute high: offered, no answer).
+- **On test branches, waiting for "go live"** (the user agreed the designs): test/combine-931 (one alert per stock per check:
+  LSCC 9:31 "GAP OUT OF BASE + EARLY power-day gap"; radar/alerts.py combine_same_stock), test/newsgap-845 (NEWS GAP uses the
+  8:45 grading's news first: ZS "Post-quantum security theme" instead of "NO NEWS"), test/alert-role-tags (Top leader /
+  Leader / Follower tag before RS on every alert box line, green).
+
 ## Status of the session "Radar: EP pullbacks Now column (Dec 3)" (Thu Dec 3 2026 ~10 PM Dec 2 - ; session_01PkbDamjvgmYzAbfLkKhtGa)
 
 - **LIVE (the user's "go live", Thu Dec 3 2026 ~12:30 AM ET; main 3f84e56; built on test/ep-gap-retest-play). NOT SEEN ON A
