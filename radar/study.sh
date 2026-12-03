@@ -50,6 +50,14 @@ case "$CMD" in
     R="${CMD#orh}"; R="${R# }"; R="${R:-orh_request}"
     python3 radar/probe_orh.py "history/$R.json" /tmp/probe_orh.json "history/${R}_levels.json" history/orh_raw.json
     python3 radar/publish.py "orh probe" /tmp/probe_orh.json;;
+  raw\ gapretest)                 # test/ep-gap-retest: the EP gap retest 2-year check (scanner/probe_gapretest.py)
+    pip install --quiet numba numpy pandas
+    python3 scanner/fetch.py /tmp/bars.json.gz
+    git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data
+    mkdir -p /tmp/rd && git show origin/radar-data:stocks.json > /tmp/rd/stocks.json && git show origin/radar-data:themes.json > /tmp/rd/themes.json
+    python3 scanner/probe_gapretest.py --bars /tmp/bars.json.gz --stocks /tmp/rd/stocks.json --out /tmp/probe_gapretest.json --raw /tmp/raw_gapretest.json.gz
+    python3 radar/publish.py "EP gap retest study" /tmp/probe_gapretest.json
+    python3 radar/publish.py --branch radar-study "1-minute bars: EP gap retest (study)" /tmp/raw_gapretest.json.gz;;
   raw\ *)
     R="${CMD#raw }"
     python3 radar/probe_raw.py "history/$R.json" "/tmp/raw_$R.json.gz"
