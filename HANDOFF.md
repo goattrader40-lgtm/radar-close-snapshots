@@ -50,6 +50,99 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status at the end of the session "Radar: LFTO Nov 25 10-EMA pullback (Dec 2)" (Wed Dec 2 2026 ~11 AM - ~9 PM ET; session_01PkbDanPMD8QPDdNqQHJtDx)
+
+- **LIVE (the user's "go live...", Wed Dec 2 2026 ~12 PM ET; branch test/ep-pullback-adr, cherry-picked onto main without its
+  test-only file; Launches rebuilt by picks.yml). NOT SEEN ON A LIVE SESSION: first evening list tonight (setups/ep_pullback.json
+  rules `e10_floor_adr`, `max_gap_pct` null, rows `adr0`).** **EP pullbacks, three changes** (the user: "did lfto had wedn 25th 10
+  ema touch pullback for ep?" ... "we need to fix it"; "1# accepted.. 2# accepted"; "ok add it"; 1.25 ADR: "ok.."):
+  1. **No gap cap** for the 10 / 21 EMA pullback plays (was 20%, copied from the morning EP buy, which keeps its own cap).
+  2. **The 10 EMA floor = 1.25 ADR under the EP day's close, the ADR = the 20-day ADR on the EP day, fixed** (was a flat 5%):
+     no daily close under it since the EP, no buy under it. 1 ADR on the EP day's ADR would still have taken LFTO off (22.77 vs
+     its Nov 17 close 22.68); each evening's ADR was rejected (a sliding line): told to the user, they chose 1.25.
+  3. **The EP low rule on the 10 EMA play too**: never a trade under the EP day's low since the EP (the evening list: `out`;
+     live: radar/epp.py check `off` for both plays; before only the 21 EMA play had it).
+  LFTO: EP Nov 13 (18.71 -> open 23.78, +27.1%, low 21.19, close 24.44, ADR 6.84%); Nov 24 evening list: 10 EMA 22.12, floor
+  22.35 (main's rules: not on the list); Nov 25 on its 1-minute bars (radar-study raw_lfto_nov25.json.gz): READY 9:36, BUY on the
+  9:45-10:00 candle 22.78 (VWAP 22.34), stop 21.90 (4.0%), close 23.76. `--regress` identical to main. Rules workbook rows "EP
+  PULLBACKS", "EP pullback BUY"; the page legend of the Watchlist's EP PULLBACKS.
+- **NOT DONE: the 2-year study** of the new rules (the user went live before it; offered, ~1 hour): the old study's scripts were
+  not kept; its 1-minute data is on radar-study (raw_orh_touch*, raw_epbig = big-gap EP days, raw_eptol), branch
+  claude/gifted-mendel-civxei has probe_orh.py / probe_raw.py / history. The +0.70R / +0.62R figures are for the OLD rules.
+- **LIVE (the user's "go live", Wed Dec 2 2026 ~6:35 PM ET; main 4c7417f, applied onto main without the test-only history/
+  files; Launches rebuilt by picks.yml, then the evening scan re-run by hand: setups/ep_pullback.json made 23:36 UTC). NOT SEEN
+  ON A LIVE SESSION: first live morning Thu Dec 3 (PGNY: first touch Dec 2, its continuation morning).** **The 21 EMA EP
+  pullback play rebuilt** (the user, from their TradingView charts of HAWK Nov 25 and DLTR Dec 1-2: "as long as gap was intact
+  (its only for 21 ema touch)"; "ready- means it touched 21 ema ... 5min candle"; "15min candle i described is buy trigger";
+  "lets just apply it throughout the day so we have one rule"; "930 candle itself is buy as well, bcs its kind of continuation
+  ... its only for this kind of moves"; "we do only ... 1st touch 21 ema"; "we dont need 2 year check"):
+  1. **Gap intact instead of the EP low**: off only on a trade under the close before the EP day (the gap filled). HAWK / DLTR
+     had been dropped by the EP-low rule (HAWK Nov 20, DLTR Nov 27).
+  2. **In range = a low within 1% over the 21 EMA** (its value at the last close, `epp.TOL21`) **or in the gap zone** (the high
+     of the day before the EP day down to its body top, capped at the EP day's low; rows `pc`, `gt`, `gb`).
+  3. **READY = the 5-minute candle that touches; BUY = the first 15-minute candle with a higher high than the one before it
+     that closes above the last touch candle's close**, at any time of day (a 10:30 cut-off / end-of-day note was built on the
+     test branch and dropped). Not the 3:45-4:00 candle. Stop = the lowest low since the first touch (row `tlow`).
+  4. **First touch only**: the play = the first touch day and its next morning (row `cont` {date, level}), then `used`. The
+     next morning the 9:30-9:45 15-minute candle is a BUY when it is back in the touch zone, makes a higher high than
+     yesterday's last 15-minute candle and closes above yesterday's last touch close (`epp.carry21`, yesterday's bars from
+     Yahoo `range=5d`, read once a day: alerts.chart_bars_day); otherwise the normal rule that morning.
+  Replays (1-minute SIP bars, radar-study raw_dltr_dec1.json.gz): HAWK Nov 25 READY 9:45 (9:40 candle, low 15.87), BUY 10:45
+  $16.14 (10:30 candle: 16.23 > 16.02, close > 15.98), stop 15.77; DLTR Dec 1 READY 2:55 PM, BUY 3:45 PM $143.07 stop 141.61;
+  DLTR Dec 2 READY 9:35, BUY 9:45 $143.35 (high 143.41 > Dec 1's 3:45 candle 143.09, close > 142.11), stop 141.52. Alerts in the
+  ⚡ box's "EP pullback" tab; NEAR (3%) on the Watchlist. No 2-year study (the user). `--regress` identical to main. Rules
+  workbook rows "EP PULLBACKS", "EP pullback READY / BUY"; the page legend of the Watchlist's EP PULLBACKS.
+- **LIVE (the user's "ok do it go", Wed Dec 2 2026 ~7:30 PM ET; main a2abc13; the evening scan re-run by hand). NOT SEEN ON A
+  LIVE SESSION.** **EP pullbacks: (1) every stock on tonight's 1-EP/GAP is checked too** (its EP day there = the row's
+  `added`, a stock added by hand with its chosen date included; the newer of that and the whole-market rule's EP day counts;
+  row `src` "1-EP/GAP" / "scan"; the scan's log prints what it took and why each 1-EP/GAP stock was not taken). The user: "do
+  ep pullback scans ep/gap list? it has to, it doesnt mean it has to take any, it has its own rules". Dry run of the Dec 2
+  close: all 51 checked, the same 19 rows as before (no hand adds yet); not taken: 20 with both plays used, 12 biotech, KVYO
+  past 30 sessions. **(2) Biotech / pharma included** (`skip_industries` []; the user: "this should be on its scan as well";
+  the study had left them out, so its +0.70R / +0.62R hold no biotech). SGRY (a buyout: HealthSpan, Oct 26) stays on the
+  list: the user "just ignore sgry ... its not really liquid".
+- **LIVE (the user's "go live", Wed Dec 2 2026 ~8:30 PM ET; main 857e865; the evening scan re-run by hand). NOT SEEN ON A LIVE
+  SESSION.** **EP pullbacks, three changes** (from the user's reads of ADMA Dec 1-2, PGNY Dec 2, REZI Nov 20):
+  1. **21 EMA BUY = the first 15-minute candle that CLOSES above the previous candle's high** ("clear") and above the last
+     touch candle's close; a close equal to it is no buy. The next-morning 9:30 candle: a close above yesterday's last 15-minute
+     candle's high (was a higher high). ADMA Dec 1: 13:00 closed 13.11 under 12:45's high 13.12 (no; was our BUY), 13:45
+     closed 13.05 = 13:30's high (no), 14:00 closed 13.18 over 13.11: BUY at 2:15 PM. ADMA Dec 2: 10:45 candle $13.21. PGNY Dec 2:
+     READY 9:50 (the 9:45 15-minute candle), BUY 10:30 candle $35.72 (10:15 only equalled 10:00's high 35.57: the user agreed).
+     HAWK / DLTR unchanged. VWAP was offered as a BUY condition and refused ("it still buys without vwap").
+  2. **21 EMA + gap confluence**: the 21 EMA and the gap top within 1% (row p21 `conf`): the READY title "... READY - 21 EMA +
+     GAP" and the Watchlist's play "21 EMA + gap" (REZI Nov 20: 21 EMA 20.19, gap top 19.99; no buy that day, play done).
+  3. **NEAR = within 0.75 ADR** (the EP day's ADR, row `adr0`) over the EMA, both plays (`near_adr`; `near_pct` 3 only without an
+     ADR). Study (scanner/probe_near.py on the test branch, radar-tools `raw nearstudy`, radar-data probe_near.json; Aug 18 -
+     Dec 2 2026, 165 EP days), 21 EMA: 3% flagged 70 evenings, 49% touched next day, warned 26% of touches; 0.5 ADR 42 / 55% /
+     17%; 0.75 ADR 118 / 46% / 41%; 1 ADR 220 / 36% / 60%. 10 EMA: 0.75 ADR warned 49% vs 39% at the same accuracy.
+  **Warning, found doing this:** the evening scan re-run by hand at ~8:30 PM ET (01:29 UTC) read bars only to Dec 1 (the log's
+  "last": "2026-12-01"; BOX / GTLB "EP day not in the bars") and its push failed (a race), so nothing stale was saved. Don't
+  re-run scanner.yml by hand late in the evening; tonight's setups/ep_pullback.json (the 7:15 PM build) got `near_adr` and the
+  `conf` flags by hand (e4996c1; GTLB: 21 EMA 47.78, gap top 47.83).
+  The user's ADMA Dec 2 "10:30 candle" was their 10:45 (agreed). REZI's next morning (Nov 23, +7%) got no buy: its 9:30 candle
+  stayed over the zone (the user: "after 20 november its done").
+- **Open**: ENR (EP Nov 17 on the list; the user: "not even ep stock ... it was down day ... maybe yahoo reads wrong";
+  Alpaca SIP: Nov 17 open 26.47, close 27.40, +12.4%, 2.8M shares; asked for their screenshot). BSP: the user agrees Nov 24
+  invalidated it.
+- **Answered, no change**: VWAP as a 21 EMA BUY condition (refused: "it still buys without vwap"); a close equal to the
+  previous high is no buy (the user: "i did by my eye so it was equals"); SGRY ignored (a buyout, the user: "ill figure smth
+  later"); the next-morning 9:30 rule (the user asked where "close above yesterday's last candle's high" came from: it is the
+  same clear rule as the day before, the user: "the way you said makes sense"); PGNY Dec 2 ran away after the 10:30 BUY (the
+  user: "went to high"); NEAR is measured from the price (live on the Watchlist, the close in the evening scan and the study),
+  not from the day's low (the user asked at the wrap-up; the low only counts for the touch).
+- **Test only**: test/ep-pullback-adr also carries history/lfto_nov25.json, dltr_dec1.json, enr_check.json, epp3.json (the
+  minute-bar requests), scanner/probe_near.py and the radar/study.sh `raw nearstudy` case (the NEAR study): never for main.
+- **Open, the user's call**: ENR (above, waiting for the screenshot); a buyout filter for the EP pullbacks (SGRY; the user:
+  later); the 2-year study of the new EP pullback rules (above, not done); NEAR from the day's low instead of the price
+  (offered at the wrap-up, no answer). No new reads for tools/expected_reads.txt.
+- **First checks (Thu Dec 3)**: PGNY's continuation morning (9:30-9:45 candle back in the zone, closing over Dec 2's last
+  15-minute high and last touch close); GTLB READY titled "21 EMA + GAP"; the Watchlist's NEAR at 0.75 ADR; the first live
+  READY / BUY on the clear rule; tonight's evening scan writes `near_adr`, `conf` and `src` itself (Dec 2's file was patched
+  by hand); the scan log lists the 1-EP/GAP stocks not taken and why.
+- **How it went**: long (one working day); the user corrected me several times for not answering the question asked first
+  ("answer my question"; biotech "i told you already"; "you didn't even read my adma dec2"). Answer the question in the first
+  line, then the details. A late hand re-run of scanner.yml read stale bars (above).
+
 ## Status of the session "Radar: context size question (Dec 2)" (Wed Dec 2 2026 ~5:15 PM ET -; session_01PkbDakKbfo6AXi2m2e2FPw; in progress)
 
 - **LIVE (the user's "go test it and go live...", Wed Dec 2 2026 ~6:40 PM ET; branch test/software-groups merged into main;
@@ -300,83 +393,6 @@ alone.
   was back (3,360 of 3,360 with an open; 85 names). Tested with a fake chart answer and on the page with a simulated
   live.json; a real Yahoo call couldn't be made from the session. The 1-minute opens cache (fill_opens) still runs only on
   the quote endpoint.
-
-## Status of the session "Radar: LFTO Nov 25 10-EMA pullback (Dec 2)" (Wed Dec 2 2026; session_01PkbDanPMD8QPDdNqQHJtDx; in progress)
-
-- **LIVE (the user's "go live...", Wed Dec 2 2026 ~12 PM ET; branch test/ep-pullback-adr, cherry-picked onto main without its
-  test-only file; Launches rebuilt by picks.yml). NOT SEEN ON A LIVE SESSION: first evening list tonight (setups/ep_pullback.json
-  rules `e10_floor_adr`, `max_gap_pct` null, rows `adr0`).** **EP pullbacks, three changes** (the user: "did lfto had wedn 25th 10
-  ema touch pullback for ep?" ... "we need to fix it"; "1# accepted.. 2# accepted"; "ok add it"; 1.25 ADR: "ok.."):
-  1. **No gap cap** for the 10 / 21 EMA pullback plays (was 20%, copied from the morning EP buy, which keeps its own cap).
-  2. **The 10 EMA floor = 1.25 ADR under the EP day's close, the ADR = the 20-day ADR on the EP day, fixed** (was a flat 5%):
-     no daily close under it since the EP, no buy under it. 1 ADR on the EP day's ADR would still have taken LFTO off (22.77 vs
-     its Nov 17 close 22.68); each evening's ADR was rejected (a sliding line): told to the user, they chose 1.25.
-  3. **The EP low rule on the 10 EMA play too**: never a trade under the EP day's low since the EP (the evening list: `out`;
-     live: radar/epp.py check `off` for both plays; before only the 21 EMA play had it).
-  LFTO: EP Nov 13 (18.71 -> open 23.78, +27.1%, low 21.19, close 24.44, ADR 6.84%); Nov 24 evening list: 10 EMA 22.12, floor
-  22.35 (main's rules: not on the list); Nov 25 on its 1-minute bars (radar-study raw_lfto_nov25.json.gz): READY 9:36, BUY on the
-  9:45-10:00 candle 22.78 (VWAP 22.34), stop 21.90 (4.0%), close 23.76. `--regress` identical to main. Rules workbook rows "EP
-  PULLBACKS", "EP pullback BUY"; the page legend of the Watchlist's EP PULLBACKS.
-- **NOT DONE: the 2-year study** of the new rules (the user went live before it; offered, ~1 hour): the old study's scripts were
-  not kept; its 1-minute data is on radar-study (raw_orh_touch*, raw_epbig = big-gap EP days, raw_eptol), branch
-  claude/gifted-mendel-civxei has probe_orh.py / probe_raw.py / history. The +0.70R / +0.62R figures are for the OLD rules.
-- **LIVE (the user's "go live", Wed Dec 2 2026 ~6:35 PM ET; main 4c7417f, applied onto main without the test-only history/
-  files; Launches rebuilt by picks.yml, then the evening scan re-run by hand: setups/ep_pullback.json made 23:36 UTC). NOT SEEN
-  ON A LIVE SESSION: first live morning Thu Dec 3 (PGNY: first touch Dec 2, its continuation morning).** **The 21 EMA EP
-  pullback play rebuilt** (the user, from their TradingView charts of HAWK Nov 25 and DLTR Dec 1-2: "as long as gap was intact
-  (its only for 21 ema touch)"; "ready- means it touched 21 ema ... 5min candle"; "15min candle i described is buy trigger";
-  "lets just apply it throughout the day so we have one rule"; "930 candle itself is buy as well, bcs its kind of continuation
-  ... its only for this kind of moves"; "we do only ... 1st touch 21 ema"; "we dont need 2 year check"):
-  1. **Gap intact instead of the EP low**: off only on a trade under the close before the EP day (the gap filled). HAWK / DLTR
-     had been dropped by the EP-low rule (HAWK Nov 20, DLTR Nov 27).
-  2. **In range = a low within 1% over the 21 EMA** (its value at the last close, `epp.TOL21`) **or in the gap zone** (the high
-     of the day before the EP day down to its body top, capped at the EP day's low; rows `pc`, `gt`, `gb`).
-  3. **READY = the 5-minute candle that touches; BUY = the first 15-minute candle with a higher high than the one before it
-     that closes above the last touch candle's close**, at any time of day (a 10:30 cut-off / end-of-day note was built on the
-     test branch and dropped). Not the 3:45-4:00 candle. Stop = the lowest low since the first touch (row `tlow`).
-  4. **First touch only**: the play = the first touch day and its next morning (row `cont` {date, level}), then `used`. The
-     next morning the 9:30-9:45 15-minute candle is a BUY when it is back in the touch zone, makes a higher high than
-     yesterday's last 15-minute candle and closes above yesterday's last touch close (`epp.carry21`, yesterday's bars from
-     Yahoo `range=5d`, read once a day: alerts.chart_bars_day); otherwise the normal rule that morning.
-  Replays (1-minute SIP bars, radar-study raw_dltr_dec1.json.gz): HAWK Nov 25 READY 9:45 (9:40 candle, low 15.87), BUY 10:45
-  $16.14 (10:30 candle: 16.23 > 16.02, close > 15.98), stop 15.77; DLTR Dec 1 READY 2:55 PM, BUY 3:45 PM $143.07 stop 141.61;
-  DLTR Dec 2 READY 9:35, BUY 9:45 $143.35 (high 143.41 > Dec 1's 3:45 candle 143.09, close > 142.11), stop 141.52. Alerts in the
-  ⚡ box's "EP pullback" tab; NEAR (3%) on the Watchlist. No 2-year study (the user). `--regress` identical to main. Rules
-  workbook rows "EP PULLBACKS", "EP pullback READY / BUY"; the page legend of the Watchlist's EP PULLBACKS.
-- **LIVE (the user's "ok do it go", Wed Dec 2 2026 ~7:30 PM ET; main a2abc13; the evening scan re-run by hand). NOT SEEN ON A
-  LIVE SESSION.** **EP pullbacks: (1) every stock on tonight's 1-EP/GAP is checked too** (its EP day there = the row's
-  `added`, a stock added by hand with its chosen date included; the newer of that and the whole-market rule's EP day counts;
-  row `src` "1-EP/GAP" / "scan"; the scan's log prints what it took and why each 1-EP/GAP stock was not taken). The user: "do
-  ep pullback scans ep/gap list? it has to, it doesnt mean it has to take any, it has its own rules". Dry run of the Dec 2
-  close: all 51 checked, the same 19 rows as before (no hand adds yet); not taken: 20 with both plays used, 12 biotech, KVYO
-  past 30 sessions. **(2) Biotech / pharma included** (`skip_industries` []; the user: "this should be on its scan as well";
-  the study had left them out, so its +0.70R / +0.62R hold no biotech). SGRY (a buyout: HealthSpan, Oct 26) stays on the
-  list: the user "just ignore sgry ... its not really liquid".
-- **LIVE (the user's "go live", Wed Dec 2 2026 ~8:30 PM ET; main 857e865; the evening scan re-run by hand). NOT SEEN ON A LIVE
-  SESSION.** **EP pullbacks, three changes** (from the user's reads of ADMA Dec 1-2, PGNY Dec 2, REZI Nov 20):
-  1. **21 EMA BUY = the first 15-minute candle that CLOSES above the previous candle's high** ("clear") and above the last
-     touch candle's close; a close equal to it is no buy. The next-morning 9:30 candle: a close above yesterday's last 15-minute
-     candle's high (was a higher high). ADMA Dec 1: 13:00 closed 13.11 under 12:45's high 13.12 (no; was our BUY), 13:45
-     closed 13.05 = 13:30's high (no), 14:00 closed 13.18 over 13.11: BUY at 2:15 PM. ADMA Dec 2: 10:45 candle $13.21. PGNY Dec 2:
-     READY 9:50 (the 9:45 15-minute candle), BUY 10:30 candle $35.72 (10:15 only equalled 10:00's high 35.57: the user agreed).
-     HAWK / DLTR unchanged. VWAP was offered as a BUY condition and refused ("it still buys without vwap").
-  2. **21 EMA + gap confluence**: the 21 EMA and the gap top within 1% (row p21 `conf`): the READY title "... READY - 21 EMA +
-     GAP" and the Watchlist's play "21 EMA + gap" (REZI Nov 20: 21 EMA 20.19, gap top 19.99; no buy that day, play done).
-  3. **NEAR = within 0.75 ADR** (the EP day's ADR, row `adr0`) over the EMA, both plays (`near_adr`; `near_pct` 3 only without an
-     ADR). Study (scanner/probe_near.py on the test branch, radar-tools `raw nearstudy`, radar-data probe_near.json; Aug 18 -
-     Dec 2 2026, 165 EP days), 21 EMA: 3% flagged 70 evenings, 49% touched next day, warned 26% of touches; 0.5 ADR 42 / 55% /
-     17%; 0.75 ADR 118 / 46% / 41%; 1 ADR 220 / 36% / 60%. 10 EMA: 0.75 ADR warned 49% vs 39% at the same accuracy.
-  **Warning, found doing this:** the evening scan re-run by hand at ~8:30 PM ET (01:29 UTC) read bars only to Dec 1 (the log's
-  "last": "2026-12-01"; BOX / GTLB "EP day not in the bars") and its push failed (a race), so nothing stale was saved. Don't
-  re-run scanner.yml by hand late in the evening; tonight's setups/ep_pullback.json (the 7:15 PM build) got `near_adr` and the
-  `conf` flags by hand (e4996c1; GTLB: 21 EMA 47.78, gap top 47.83).
-  The user's ADMA Dec 2 "10:30 candle" was their 10:45 (agreed). REZI's next morning (Nov 23, +7%) got no buy: its 9:30 candle
-  stayed over the zone (the user: "after 20 november its done").
-- **Open**: ENR (EP Nov 17 on the list; the user: "not even ep stock ... it was down day ... maybe yahoo reads wrong";
-  Alpaca SIP: Nov 17 open 26.47, close 27.40, +12.4%, 2.8M shares; asked for their screenshot). BSP: the user agrees Nov 24
-  invalidated it.
-- **Test only**: test/ep-pullback-adr also carries history/lfto_nov25.json, dltr_dec1.json, enr_check.json (the minute-bar
-  requests): never for main.
 
 ## The user's ground rules
 
