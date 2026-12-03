@@ -92,7 +92,7 @@ from screens import roll_mean  # noqa: E402
 
 L = dict(off_200=2, bo_adr=0, bo_rv=1, leg_adr=1.25, flag_adr_min=1.25, flag_adr_max=4, min_sessions=60, rest_days=40, power_rv=3, power_gap=8, power_chg=10, power_ext200=10 ** 6, aplus_gap=6, leg_pause=5, late_leg=4, min_chg=5, min_clpos=0.5, min_rv=1.5, max_ext200=10 ** 6, min_above_low52=30, rv_big=3, gap_big=3, chg_big=10, base_days=20,
          near_high=70, neglect_days=40, neglect_depth=25, follow_days=120, dedupe_days=20, ep_gap=5, ep_watch_min_price=7, watch_under200=25,
-         near_gap=2, near_rv=1.2, flag_run_adr=4, flag_max_days=22, flag_relax_rv=1.3, flag_relax_drop=0.5, flag_vol_avg=1.1, try_adr=0.2, max_run_pct=0, pennant_low=0.0, pennant_max_days=15, pennant_drop_adr=1.0, pennant_squeeze=0.5, flag_legs=1, flag_surf=3, flag_down_days=3, flag_days=4, caution_pct=0.5, tight_near=0.85, tight_close_last=0.5, inner_span=20, inner_big=20, inner_far=25, base_spans=(63, 21), attempt_top=1, attempt_min_adr=0.5, attempt_big=1, retest_days=20, retest_first=1, retest_need_ema=0, bo_decisive=0, catalyst_launch=1, cat_rv=2, reversal_launch=1, rev_rv=2, rev_chg=8, off_days=62, off_adr=3.2, s3_ready_adr=0.7, s3_min_adr=4, s3_start_u200=1, gob_min_adr=4, gob_min_shares=600000, gob_min_dv=30, gob_min_mcap=700, gob_rv=1, gob_rv20=2, leg_decisive=0.5, dry_max=0.85, pop_tight=0.8, tight_body=0.5, rest_body=0.5,
+         near_gap=2, near_rv=1.2, flag_run_adr=4, flag_max_days=22, flag_relax_rv=1.3, flag_relax_drop=0.5, flag_vol_avg=1.1, try_adr=0.2, max_run_pct=0, pennant_low=0.0, pennant_max_days=15, pennant_drop_adr=1.0, pennant_squeeze=0.5, flag_legs=1, flag_surf=3, flag_down_days=3, flag_days=4, caution_pct=0.5, tight_near=0.85, tight_close_last=0.5, inner_span=20, inner_big=20, inner_far=25, base_spans=(63, 21), attempt_top=1, attempt_min_adr=0.5, attempt_big=1, retest_days=20, retest_first=1, retest_need_ema=0, bo_decisive=0, catalyst_launch=1, cat_rv=2, reversal_launch=1, rev_rv=2, rev_chg=8, off_days=62, off_adr=3.2, s3_ready_adr=0.7, s3_min_adr=4, s3_start_u200=1, s3_start_stay=1, gob_min_adr=4, gob_min_shares=600000, gob_min_dv=30, gob_min_mcap=700, gob_rv=1, gob_rv20=2, leg_decisive=0.5, dry_max=0.85, pop_tight=0.8, tight_body=0.5, rest_body=0.5,
          lag_rv=2, lag_under200=60,
          # max_ext200 / power_ext200 = no limit (the user, Nov 10 2026: "it can be a launch.. I don't have any rule like that",
          # "stocks can keep going up"; XNCR Nov 4 2026, 79% over its 200 SMA the day before; was 28% / 50% for a power day)
@@ -3152,6 +3152,13 @@ def s3_read(a, i0, last, was_in=False, launch_k=None):
         sec, setup = "Setting up", "21 EMA " + ("undercut & reclaim" if f["ema21_watch"] == "undercut" else "retest") + " setup"
     elif z and f.get("retest_away") and c <= z[1] * (1 + adr / 100) and (f.get("off_high_pct") or 0) >= 1.5 * adr:   # a real pullback
         sec, setup = "Setting up", "Near the retest zone"
+    elif L["s3_start_stay"] and start_breakout(a, last) is not None:
+        # a START DAYS stock after its breakout over the 21 / 50 EMA and the 1-month high stays on the list between its buy
+        # points, like a launch being followed, until the 50 EMA rule takes it off (2 closes in a row under it: lost_50ema
+        # above) or its start day no longer holds (the user, Dec 3 2026, COHR: on the list at the Dec 1 close as "Base
+        # breakout", gone at the Dec 2 close with no setup of the day, so its retest of 245.73 and its next buy points had
+        # no list to alert from)
+        sec, setup = "Setting up", "After the breakout"
     else:
         return None
     return sec, setup, f, bp, away_adr, c, adr, tight, z
@@ -3220,6 +3227,11 @@ def setups3(A, today, wl, prev=(), removed=None, removed_starts=None):
         e21 = f.get("ema21")
         if setup.startswith("21 EMA") and sec == "Setting up" and e21:      # the level that matters here is the 21 EMA
             why = setup + f": the 21 EMA {fnum(e21)}, the close {(100 * (c / e21 - 1)) / adr:.1f} ADR over it"
+        elif setup == "After the breakout":
+            sbk = start_breakout(a, last)
+            lbt, lbd = f.get("last_breakout_top"), f.get("last_breakout_date")
+            why = ("After the base breakout" + (f" over {fnum(lbt)} ({lbd})" if lbt and lbd else f" ({st.dates[sbk]}: the close over the 21 / 50 EMA and the 1-month high)")
+                   + (f": retest zone {fnum(z[0])}-{fnum(z[1])}" if z else "") + (f", next buy point {fnum(bp)}" if bp else ""))
         elif setup == "Near the retest zone" and z:
             why = setup + f" {fnum(z[0])}-{fnum(z[1])}, the close {(100 * (c / z[1] - 1)) / adr:.1f} ADR over it"
         else:
