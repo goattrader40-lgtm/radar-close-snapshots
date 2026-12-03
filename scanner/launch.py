@@ -92,7 +92,7 @@ from screens import roll_mean  # noqa: E402
 
 L = dict(off_200=2, bo_adr=0, bo_rv=1, leg_adr=1.25, flag_adr_min=1.25, flag_adr_max=4, min_sessions=60, rest_days=40, power_rv=3, power_gap=8, power_chg=10, power_ext200=10 ** 6, aplus_gap=6, leg_pause=5, late_leg=4, min_chg=5, min_clpos=0.5, min_rv=1.5, max_ext200=10 ** 6, min_above_low52=30, rv_big=3, gap_big=3, chg_big=10, base_days=20,
          near_high=70, neglect_days=40, neglect_depth=25, follow_days=120, dedupe_days=20, ep_gap=5, ep_watch_min_price=7, watch_under200=25,
-         near_gap=2, near_rv=1.2, flag_run_adr=4, flag_max_days=22, flag_relax_rv=1.3, flag_relax_drop=0.5, flag_vol_avg=1.1, try_adr=0.2, max_run_pct=0, pennant_low=0.0, pennant_max_days=15, pennant_drop_adr=1.0, pennant_squeeze=0.5, flag_legs=1, flag_surf=3, flag_down_days=3, flag_days=4, caution_pct=0.5, tight_near=0.85, tight_close_last=0.5, inner_span=20, inner_big=20, base_spans=(63, 21), retest_days=20, retest_first=1, retest_need_ema=0, bo_decisive=0, catalyst_launch=1, cat_rv=2, reversal_launch=1, rev_rv=2, rev_chg=8, off_days=62, off_adr=3.2, s3_ready_adr=0.7, s3_min_adr=4, gob_min_adr=4, gob_min_shares=600000, gob_min_dv=30, gob_min_mcap=700, gob_rv=1, gob_rv20=2, leg_decisive=0.5, dry_max=0.85, pop_tight=0.8, tight_body=0.5, rest_body=0.5,
+         near_gap=2, near_rv=1.2, flag_run_adr=4, flag_max_days=22, flag_relax_rv=1.3, flag_relax_drop=0.5, flag_vol_avg=1.1, try_adr=0.2, max_run_pct=0, pennant_low=0.0, pennant_max_days=15, pennant_drop_adr=1.0, pennant_squeeze=0.5, flag_legs=1, flag_surf=3, flag_down_days=3, flag_days=4, caution_pct=0.5, tight_near=0.85, tight_close_last=0.5, inner_span=20, inner_big=20, base_spans=(63, 21), attempt_top=1, attempt_min_adr=0.5, attempt_big=1, retest_days=20, retest_first=1, retest_need_ema=0, bo_decisive=0, catalyst_launch=1, cat_rv=2, reversal_launch=1, rev_rv=2, rev_chg=8, off_days=62, off_adr=3.2, s3_ready_adr=0.7, s3_min_adr=4, gob_min_adr=4, gob_min_shares=600000, gob_min_dv=30, gob_min_mcap=700, gob_rv=1, gob_rv20=2, leg_decisive=0.5, dry_max=0.85, pop_tight=0.8, tight_body=0.5, rest_body=0.5,
          lag_rv=2, lag_under200=60,
          # max_ext200 / power_ext200 = no limit (the user, Nov 10 2026: "it can be a launch.. I don't have any rule like that",
          # "stocks can keep going up"; XNCR Nov 4 2026, 79% over its 200 SMA the day before; was 28% / 50% for a power day)
@@ -1304,7 +1304,7 @@ def _adr(st, k):
     return st.adr[k] if st.adr[k] > 0 else 5.0
 
 
-def base_ok(a, j, span):
+def _base_ok0(a, j, span):
     """(top, its index) when the base before day j is real: its top is 5+ sessions old and it pulled back 1.25+ of
     the stock's own ADRs from it (each ticker has its own character); else None"""
     st = a.st
@@ -1322,6 +1322,68 @@ def base_ok(a, j, span):
     if 100 * (1 - st.c[k + 1:j].min() / top) < L["leg_adr"] * _adr(st, k) and down < 2:
         return None
     return top, k
+
+
+def tried(a, k, b0):
+    """day k tried the base b0 = (top, its index) and stayed inside: it traded over the top and closed back under it,
+    with no close over that top since it was set (a close over it is a breakout, counted or failed: other rules).
+    Only a real try: a launch-size day (up 5%+ on 1.5x+ volume, L attempt_big) whose high went half an ADR or more over
+    the top (L attempt_min_adr; CBRS Dec 1 2026: +17.3% on 2.6x, 128.13 = 0.6 ADR over 120.44). A plain poke keeps the
+    top, as agreed before (RPD Oct 9 2026, GMAB Sep 17 2026, ARM May 6 2026 239.50 over 237.68): with every poke
+    counted, 229 of the 1,127 days of the agreed examples changed (21 of 27 examples), with these two tests 4 (APPN
+    Nov 5-10 2026: +8.5% on 1.9x up to 56.38 over its 54.12 top, closed 54.03)"""
+    st = a.st
+    if not (b0 and st.h[k] > b0[0] and st.c[k] < b0[0] and (st.c[b0[1] + 1:k] <= b0[0]).all()):
+        return False
+    if L["attempt_min_adr"] and st.h[k] < b0[0] * (1 + L["attempt_min_adr"] * _adr(st, k) / 100):
+        return False
+    if L["attempt_big"] and not (a.chg[k] >= L["min_chg"] and a.rv[k] >= L["min_rv"]):
+        return False
+    return True
+
+
+def base_ok(a, j, span, _d=0):
+    """(top, its index) of the real base before day j (_base_ok0), with the try that stayed inside (the user, Dec 3 2026,
+    CBRS: its base top 120.44, Nov 13 2026; Dec 1 traded up to 128.13 and closed 116.77 back under it: "it didnt creat new
+    base it tried to break and it stayed inside", "its highest point becomes the base high"): a day that trades over the
+    base top and closes back under it raises the top of that same base to its high, at once: no 5 sessions, no new
+    pullback (those make a NEW base after a breakout). Until then the engine kept 120.44, took Dec 2's close 122.29 over
+    it for no breakout (inside the 3-month base: half an ADR and 1x volume) and went to the next top, 222.50: no buy
+    point at 128.13, off 3-SETUPS, no alert on Dec 3's break of it. Only a real try counts (tried). The top's index is
+    the try's day; base_first gives the day the base started. L attempt_top 0 = the rule before"""
+    b = _base_ok0(a, j, span)
+    if not L["attempt_top"]:
+        return b
+    st = a.st
+    if b is None and _d < 3:
+        # the top of the last `span` sessions is too young or without a pullback of its own: it still tops the base when
+        # its day was such a try on the base before it
+        top, age = base_top(a, j, span)
+        if top and age:
+            k = j - age
+            if tried(a, k, base_ok(a, k, span, _d + 1)):
+                b = (top, k)
+    if b:
+        for m in range(max(b[1] + 1, j - 3), j):        # the last 3 sessions (base_top leaves them out)
+            if st.c[m] > b[0]:
+                break                                   # a close over the top: the breakout rules have it
+            if tried(a, m, b):
+                b = (st.h[m], m)
+    return b
+
+
+def base_first(a, k, _d=0):
+    """the day a base top's base started: the top's own day, or, for a top raised by a try that stayed inside (base_ok),
+    the day of the top it tried, back through every try. The base keeps its age: Base day and the base length count from
+    here (CBRS Dec 2 2026: top 128.13 of Dec 1, base day 14 from Nov 13)"""
+    if not L["attempt_top"] or _d >= 6:
+        return k
+    first = k
+    for span in L["base_spans"]:
+        b0 = base_ok(a, k, span)
+        if tried(a, k, b0):
+            first = min(first, base_first(a, b0[1], _d + 1))
+    return first
 
 
 def reach(a, j, top):
@@ -1960,7 +2022,11 @@ def follow(a, i0, i, pick=False):
     # that top was set (its day = day 1, in step with Base day); bdays (base_days) stays the level's reach, the sessions
     # since anything traded above it (ACN 259.39, Oct 22 2026: last exceeded Feb 2), which the breakout alert text uses
     top_k = next((k for t, k in tops if bp is not None and t == bp), None)
-    cur_len = (i - top_k + 1) if top_k is not None else bdays
+    # a top raised by a try that stayed inside: the base keeps its age (base_first), until the top is a base top of its own
+    # (5 sessions and a pullback: counted from its day, as every top)
+    own_top = lambda k: any((_base_ok0(a, i + 1, sp) or (0, -1))[1] == k for sp in L["base_spans"])
+    first_of = lambda k: k if own_top(k) else base_first(a, k)
+    cur_len = (i - first_of(top_k) + 1) if top_k is not None else bdays
     # the 52-week high and the correction NOW, at bar i (launch_row's pct_of_52w_high / correction_pct are the launch
     # day's: ACN launched Oct 1 2026 at 212.30 = 73% of its Jan 14 high 291.09); correction = the deepest drop after
     # the 52-week high (ACN: Jan 14 291.09 -> Jun 22 118.15, 59%)
@@ -2369,7 +2435,7 @@ def follow(a, i0, i, pick=False):
         # a base formed under a new high: it starts the day of that high (ACN: its Oct 22 2026 high 259.39, pulled back),
         # whatever buy point is nearer (ATRC Oct 5 2026: the flag line 58.66 under its Sep 24 top 61.70)
         tb, kt = min(tops)
-        bday = i - kt + 1
+        bday = i - first_of(kt) + 1                       # a top raised by a try that stayed inside: the base keeps its age
         stage = f"In the base, day {bday}, {100 * (1 - c[i] / tb):.0f}% under the top {tb:.2f} (set {st.dates[kt]})"
     elif c[i] > lvl and c[i] >= H * (1 - 1.25 * adr / 100):     # closing above what the leg broke out of (ANF: never over
         stage = f"Running (leg {leg}), {100 * (c[i] / lvl - 1):.0f}% over {lvl:.2f}"   # the Aug 26 high until Oct 19)
