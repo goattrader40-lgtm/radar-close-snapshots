@@ -85,7 +85,8 @@ alone.
   all four 0.60-0.65, ACHR top leader. Rejected as coincidence: LII WSO DBD; TOWN EG OTIS ATR ...; FDS with CNA RNR GDDY.
   `--regress` identical to main. Every other theme is now ranked of 103 (was 100).
 - **LIVE (the user's "go live", Thu Dec 3 2026 ~2 AM ET; branch test/more-themes merged into main; radar-day `daily` and
-  picks.yml re-run by hand): 9 more themes and hand adds** (radar/pipeline.py T, radar/theme_adds.json). The user: "check other
+  picks.yml re-run by hand, but its GUARD kept the list: the evening bars read the Dec 1 close, so Launches carries the new
+  themes' ranks and tags from the Dec 3 evening scan; the Groups & Themes tab has them now): 9 more themes and hand adds** (radar/pipeline.py T, radar/theme_adds.json). The user: "check other
   industries ... good adr ones, see what we have missed"; "all do it". Pack search on the 561 tradable stocks with no theme and
   no tight group (ADR 3.5%+, $700M+, $20M+ a day, banks skipped; dip_bars to Nov 20), the business checked. Dry run (full
   data, groupsdry): Coal (CNR BTU HCC) 0.70 #99/112, HCC top leader; RVs & Boats (THO PATK BC + WGO auto) 0.66 #33, PATK;
