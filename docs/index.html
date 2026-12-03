@@ -5179,7 +5179,7 @@ defCalc('industry_perf', {
     const none = /, NO NEWS$/.test(String(b.title || ''));
     const m = / GAP \+?([\d.]+)%/.exec(String(b.title || '')), t = /up 5%\+: ([^·]+)/.exec(String(b.body || ''));
     const n = t ? t[1].split(', ').filter((x) => /%/.test(x)).length + Number((/ and (\d+) more/.exec(t[1]) || [0, 0])[1]) : 0;
-    return (none ? 'Gap, no news' : 'News gap') + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + (m ? ', up ' + m[1] + ' percent' : '') + (n ? ', ' + n + ' more in its theme' : '');
+    return (none ? 'Gap, no news' : / SECTOR NEWS GAP /.test(String(b.title || '')) ? 'Sector news gap' : 'News gap') + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + (m ? ', up ' + m[1] + ' percent' : '') + (n ? ', ' + n + ' more in its theme' : '');
   };
   const isPara = (b) => / PARABOLIC /.test(String((b && b.title) || ''));       /* a parabolic short keeps its own sound in the shared 🔻 box */
   const sndOf = (b) => (isStart(b) || isNewsGap(b) ? 's' : isPara(b) ? 'x' : b.box);
@@ -5987,9 +5987,10 @@ defCalc('industry_perf', {
          theme's gappers under its title; a low-priority one says so */
       if (!more && /( NEWS GAP | GAP [+\d.]+% pre-market, NO NEWS)/.test(text)) {
         const bd = o.full.split(' — ').slice(1).join(' — '), pick = bd.split(' · ').map((x) => x.trim());
-        const nwI = pick.findIndex((x) => /^(news: |NO NEWS)/.test(x)), thI = pick.findIndex((x) => /^same theme /.test(x));
+        /* "news (8:45): ..." / "sector news (8:45): ...": Claude's 8:45 grading when it covered the stock (Dec 3 2026) */
+        const nwI = pick.findIndex((x) => /^((sector )?news( \(8:45\))?: |NO NEWS)/.test(x)), thI = pick.findIndex((x) => /^same theme /.test(x));
         const d0 = h('div', 'al-why');
-        if (nwI >= 0) d0.append(h('div', '', pick[nwI].replace(/^news: /, '') + (pick[nwI + 1] && /^code (news|grade) /.test(pick[nwI + 1]) ? ' · ' + pick[nwI + 1] : '')));
+        if (nwI >= 0) d0.append(h('div', '', pick[nwI].replace(/^news( \(8:45\))?: /, '').replace(/^sector news/, 'Sector news') + (pick[nwI + 1] && /^code (news|grade) /.test(pick[nwI + 1]) ? ' · ' + pick[nwI + 1] : '')));
         if (thI >= 0) d0.append(h('div', 'al-weak', pick.slice(thI).filter((x) => /^(same theme |up \d)/.test(x)).join(' · ')));
         const rtS = pick.find((x) => /^read-through, /.test(x));     /* its news read through to other themes (radar/readthrough.py) */
         const nrS = pick.find((x) => /^news read: /.test(x));        /* what the news is (radar/newsread.py) */
