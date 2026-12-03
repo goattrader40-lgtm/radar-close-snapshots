@@ -50,6 +50,27 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: EP pullbacks Now column (Dec 3)" (Thu Dec 3 2026 ~10 PM Dec 2 - ; session_01PkbDamjvgmYzAbfLkKhtGa)
+
+- **LIVE (the user's "go live", Thu Dec 3 2026 ~12:30 AM ET; main 3f84e56; built on test/ep-gap-retest-play). NOT SEEN ON A
+  LIVE SESSION.** **EP pullbacks: the gap retest, a third play** (the user's ZS read, from "Radar: DIP list empty question
+  (Dec 2)": "after an EP/earnings gap, the retest of the gap top = the buy"). Level = the highest high of the 10 sessions
+  before the EP day, only when the EP day opened over it (ZS: 218.10, Nov 19; EP Nov 23 open 238.01); within 30 sessions;
+  READY = the 5-minute candle whose low comes within 1% over it (or under); BUY = the 21 EMA play's 15-minute rule
+  (epp.check21 with the level, no gap zone; next-morning continuation too); stop = the low since the touch; off when the
+  gap fills (under the close before the EP day). Evening scan row `pgr` (launch.py write_ep_pullback), alerts
+  `eprgr` / `epbgr` "EP PULLBACK READY / BUY - GAP RETEST" (alerts.py eppgr_items, ⚡ box "EP pullback" tab), the
+  Watchlist's EP PULLBACKS play "Gap retest", legend, rules workbook rows. ZS Nov 25 on 1-minute bars: READY 9:50 (9:50
+  candle, low 219.04), BUY the 11:00 candle $218.68 at 11:15 (218.68 > 10:45's high 218.37, > the last touch close
+  216.62), stop 214.54 (the user asked: "is the 11:00 candle the buy": yes). 2-year check (Dec 2024 - Dec 2026,
+  scanner/probe_gapretest.py on test/ep-gap-retest, radar-data probe_gapretest.json): 457 buys, 22% won, +0.26R (median
+  -1R), +117R, worst drop 58R, 76% stopped in 5 days; vs plain gaps 950 / 25% / +2.8% and the same retest stocks bought at
+  the EP open -2.9%. `--regress` identical to main. Evening scan re-run by hand after go live (check its date is Dec 2).
+  Note: a stock can fire both the 21 EMA and the gap retest alerts on the same candle (two lines).
+- Answered: the Now column is where BUY / READY / NEAR show; ADMA / DLTR Dec 2 were buys under the new 21 EMA rules but no
+  live alert came (those rules went live after the Dec 2 close). Not done (offered): NEAR in the evening plan; the "3%"
+  hover text on the Watch now box and the Now header (NEAR is 0.75 ADR).
+
 ## Status of the session "Radar: HVE / HV1 alerts question (Dec 3)" (Thu Dec 3 2026; session_01PkbDakj9HH9oiSTGFT36gT)
 
 - **LIVE (the user's "come on just add skhy" / "all i asked to add skhy", Thu Dec 3 2026; radar-day `daily` and picks.yml re-run
