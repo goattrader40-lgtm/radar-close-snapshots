@@ -41,8 +41,9 @@ case "$CMD" in
     python3 scanner/fetch.py /tmp/bars.json.gz
     git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data
     mkdir -p /tmp/rd && git show origin/radar-data:stocks.json > /tmp/rd/stocks.json && git show origin/radar-data:themes.json > /tmp/rd/themes.json
-    python3 scanner/probe_start2.py --bars /tmp/bars.json.gz --stocks /tmp/rd/stocks.json --out /tmp/probe_start2.json || true
-    python3 radar/publish.py "start day study 2" /tmp/probe_start2.json;;
+    # test/reclaim-start (Dec 3 2026): the reclaim start's 2-year check runs under this command (the workflow file is at its limit)
+    python3 scanner/probe_reclaim.py --bars /tmp/bars.json.gz --stocks /tmp/rd/stocks.json --out /tmp/probe_reclaim.json || true
+    python3 radar/publish.py "reclaim start study" /tmp/probe_reclaim.json;;
   bars6y)
     python3 radar/probe_bars.py /tmp/bars_6y.json.gz 2020-12-01
     python3 radar/publish.py --branch radar-study "daily bars since Dec 2020 (study)" /tmp/bars_6y.json.gz;;

@@ -177,6 +177,9 @@ L = dict(off_200=2, bo_adr=0, bo_rv=1, leg_adr=1.25, flag_adr_min=1.25, flag_adr
          # at 11.91 on 0.94x. 2 years, 2,900 stocks: 502 start days on 0.8-1x next to 1,989 on 1x+, ran 20%+ in 20 days 25% / 25%,
          # failed in 5 days 39% / 34%). reset_rv: the new trend start after a reset, which puts a stock back on Launches, keeps 1x
          start_adr=1, start_pct=4, start_pct_adr=0.8, start_rv=0.8, reset_rv=1, start_gap=5, start_look=40, start_list_days=0, start_off_adr=1, start_from="2026-11-01",
+         # start_look_fail: how far back a RECLAIM START looks for the stock's newest start day that failed (failed_start; the
+         # failure itself within start_first sessions; Dec 3 2026, LSCC)
+         start_look_fail=80,
          # start_late_adv / start_late_adr: once the start has run start_late_adv ADRs, a close start_late_adr ADRs under the 21 EMA
          # takes it off the table (Nov 17 2026)
          start_late_adv=2, start_late_adr=1,
@@ -422,12 +425,27 @@ class Arr:
         a downtrend; not inside a violent red candle). A later such day is the confirmation, or the reset start (AMD Sep 8 2026)"""
         if i in self._sr:
             return self._sr[i]
+        ok = bool(self.start_down(i) and self.start_base(i))
+        self._sr[i] = ok
+        return ok
+
+    def start_down(self, i):
+        """the start day's "after a downtrend": start_down (6) of the start_down_look (10) closes before it under the 21 EMA, and
+        the 21 EMA falling over those sessions"""
+        c, n = self.st.c, L["start_down_look"]
+        return bool(i >= n + 2 and sum(1 for k in range(i - n, i) if c[k] < self.e21[k]) >= L["start_down"] and self.e21[i - 1] < self.e21[i - 1 - n])
+
+    def start_base(self, i):
+        """the start day's own tests but "after a downtrend" (start_down): liquid, the volume, the day before under the 21 or the
+        50 EMA, the close over the 21 EMA, no violent red candle in the way, 30% over the 52-week low, the move"""
+        key = ("b", i)
+        if key in self._sr:
+            return self._sr[key]
         st = self.st
         c = st.c
         n = L["start_down_look"]
         ok = bool(i >= max(self.start, n + 2) and self.liquid[i] and self.rv_start[i] >= L["start_rv"]
                   and (c[i - 1] < self.e21[i - 1] or c[i - 1] < self.e50[i - 1]) and c[i] > self.e21[i]
-                  and sum(1 for k in range(i - n, i) if c[k] < self.e21[k]) >= L["start_down"] and self.e21[i - 1] < self.e21[i - 1 - n]
                   and not self.red_inside(i)
                   # your 30% rule holds for a start day too (the user, Nov 15 2026: "30% rule is the point, we are not interested
                   # in any stock close to their 52 week low; it can be below the day before but to get alerted and to get to
@@ -440,7 +458,30 @@ class Arr:
                   # 1 ADR rule stays; a stock moving 8% a day still needs +6.4%)
                   and ((self.start_move(i) and self.clpos[i] >= L["min_clpos"])
                        or (self.chg[i] >= L["gap_keep"] * self.gap[i] and self.gap[i] >= L["start_gap"] and st.o[i] > self.e21[i])))
-        self._sr[i] = ok
+        self._sr[key] = ok
+        return ok
+
+    def reclaim_start(self, i):
+        """a RECLAIM START (the user, Dec 3 2026, option A, "only 21 ema"; "makes sense we could have status for it showing its
+        reclaim start to differentiate it"): within start_first (20) sessions after the stock's newest start day FAILED (it left
+        the Start days table on a fail rule of start_listed: a close under the start day's low and the 21 EMA, a close 1 ADR
+        under the start close, or the late line; not the 43-session stale rule), the day before closed under the 21 EMA and
+        today closes back over it, with every other start-day test (start_base: the volume, the move, the top half, 30% over
+        the 52-week low, no violent red candle in the way) but "after a downtrend". LSCC: start Nov 9 2026 (113.89, low 105.50)
+        failed Nov 20 (98.31, under 105.50 and the 21 EMA 108.93); Nov 27 closed 103.62 under the 21 EMA 107.19, Nov 30 +10.4% on
+        1.2x closed 114.41 over it (107.85): the reclaim start (the downtrend test had 5 closes of 10 under the 21 EMA, 6 needed).
+        Nov 23 (+14.9% on 0.76x) stays out on its volume. Only for the Start days table and the START DAY alert: Launches read
+        start_day alone. A regular start day is never a reclaim start; "the first one" counts from the failure on"""
+        key = ("r", i)
+        if key in self._sr:
+            return self._sr[key]
+        self._sr[key] = False           # while this day is read (failed_start looks at earlier days only)
+        c = self.st.c
+        ok = False
+        if self.start_base(i) and c[i - 1] < self.e21[i - 1] and not self.start_day(i):
+            f = failed_start(self, i)
+            ok = bool(f and not any(self.start_raw(k) and (c[k + 1:i] >= c[k - 1]).all() for k in range(f[1] + 1, i)))
+        self._sr[key] = ok
         return ok
 
     def climax(self, i):
@@ -1622,20 +1663,28 @@ def reset_start(a, j):
 def start_watch_of(a, i):
     """for the phone alert (radar/alerts.py find_start): what a start day TOMORROW needs from today's close (bar i), or None when
     tomorrow cannot be one: [21 EMA, 50 EMA, ADR %, the high a violent red candle of the last 5 sessions leaves to clear (0 = none),
-    under the 200 SMA, lower highs of a reset (0 = none), the last lower high, the first start (False: only the reset start alerts)]"""
+    under the 200 SMA, lower highs of a reset (0 = none), the last lower high, the first start (False: only the reset start alerts),
+    the RECLAIM START's failed start "2026-11-09, failed 2026-11-20" (None: a start after a downtrend)]"""
     st = a.st
     c = st.c
     n = L["start_down_look"]
     if i < max(a.start, n + 2) or not a.liquid[i] or not (c[i] < a.e21[i] or c[i] < a.e50[i]):
         return None
+    rc = None
     if sum(1 for k in range(i - n + 1, i + 1) if c[k] < a.e21[k]) < L["start_down"] or not a.e21[i] < a.e21[i - n]:
-        return None
-    first = not any(a.start_raw(k) and (c[k + 1:i + 1] >= c[k - 1]).all() for k in range(max(a.start, 1, i + 1 - L["start_first"]), i + 1))
-    rb = reset_base(a, i + 1)
+        # no downtrend: a RECLAIM START tomorrow (the user, Dec 3 2026, option A): today closed under the 21 EMA within
+        # start_first sessions after the stock's newest start day failed (reclaim_start; LSCC Nov 27 2026 for Nov 30)
+        f = failed_start(a, i + 1) if c[i] < a.e21[i] else None
+        if not f:
+            return None
+        rc = f"{st.dates[f[0]]}, failed {st.dates[f[1]]}"
+    k0 = max(a.start, 1, i + 1 - L["start_first"]) if rc is None else f[1] + 1        # a reclaim: the first one counts from the failure on
+    first = not any(a.start_raw(k) and (c[k + 1:i + 1] >= c[k - 1]).all() for k in range(k0, i + 1))
+    rb = reset_base(a, i + 1) if rc is None else None
     if not first and not rb:            # after an earlier start only the reset start still alerts (AMD Sep 4 -> Sep 8 2026)
         return None
     red = max([st.h[d] for d in range(max(1, i + 1 - L["red_look"]), i + 1) if a.chg[d] <= -L["red_adr"] * _adr(st, d)], default=0)
-    return [fnum(a.e21[i]), fnum(a.e50[i]), fnum(_adr(st, i), 1), fnum(red), bool(c[i] <= a.s200[i]), rb[1] if rb else 0, fnum(st.h[rb[4]]) if rb else None, first]
+    return [fnum(a.e21[i]), fnum(a.e50[i]), fnum(_adr(st, i), 1), fnum(red), bool(c[i] <= a.s200[i]), rb[1] if rb else 0, fnum(st.h[rb[4]]) if rb else None, first, rc]
 
 
 def whiplash(a, i):
@@ -2595,8 +2644,9 @@ def start_holds(a, k, i):
     return bool(i > k and (a.st.c[k + 1:i + 1] >= a.st.c[k - 1]).all() and not move_ended(a, k, i + 1))
 
 
-def start_listed(a, k, i):
-    """a start day (bar k) still belongs in the Start days table at bar i. It FAILS, and leaves the table, on a close under
+def start_fail(a, k, i):
+    """the first bar after the start day k, up to bar i, that takes it off the Start days table by a fail rule, else None
+    (start_listed: these rules, then the stale rule). It FAILS, and leaves the table, on a close under
     the start day's LOW that is also under the 21 EMA, both together (the user, Nov 15 2026: "start failing should mean
     closing below the start day, very simple approach, thats the whole point, but that has to be below 21 ema as well";
     before: a close under the close of the day before the start day), or after 62 sessions from its highest point without a
@@ -2619,9 +2669,30 @@ def start_listed(a, k, i):
     ran = False
     for j in range(k + 1, i + 1):
         if (c[j] < lo and c[j] < a.e21[j]) or c[j] < line or (ran and c[j] < a.e21[j] * (1 - L["start_late_adr"] * ad / 100)):
-            return False
+            return j
         ran = ran or c[j] >= adv
-    return bool(i > k and not stale(a, k, i, days=L["start_stale_days"]))
+    return None
+
+
+def start_listed(a, k, i):
+    """a start day (bar k) still belongs in the Start days table at bar i: no fail rule (start_fail, its rules and the user's
+    words in start_fail) and not stale (43 sessions without a new high)"""
+    return bool(i > k and start_fail(a, k, i) is None and not stale(a, k, i, days=L["start_stale_days"]))
+
+
+def failed_start(a, i):
+    """for a RECLAIM START on bar i (i may be tomorrow, len(bars)): (k, j) = the stock's newest start day k before i (a start
+    day or a reclaim start) and the bar j < i where it failed (start_fail; while still on the table: not stale by then), when
+    i comes within start_first (20) sessions after j; else None. Looks back only (the newest start up to start_look_fail
+    sessions back)"""
+    lo = max(a.start, 1, i - L["start_look_fail"])
+    k = next((m for m in range(i - 1, lo, -1) if a.start_day(m) or a.reclaim_start(m)), None)
+    if k is None:
+        return None
+    j = start_fail(a, k, i - 1)
+    if j is None or i - j > L["start_first"] or stale(a, k, j, days=L["start_stale_days"]):
+        return None
+    return k, j
 
 
 def trend_start(a, i0):
@@ -2761,7 +2832,8 @@ def newest_start(a, i):
     """the bar of the stock's NEWEST start day if it still holds at bar i (the Start days list's rule: start_listed), else
     None; an older start day does not come back when a newer one fails (the user, Nov 16 2026)"""
     lo = max(a.start, i - L["start_list_days"]) if L["start_list_days"] else a.start
-    k = next((m for m in range(i, lo, -1) if a.start_day(m)), None)
+    # a RECLAIM START counts as the newest start too (the user, Dec 3 2026, LSCC Nov 30: option A)
+    k = next((m for m in range(i, lo, -1) if a.start_day(m) or a.reclaim_start(m)), None)
     if k is not None and a.st.dates[k] < L["start_from"]:
         # the 0.8x volume rule (Dec 1 2026) can make an October day on 0.8-1x the stock's first start, before the table's own
         # first date: the start day the table showed under the 1x rule then stays (PENN Nov 2 2026, XMTR Nov 3 2026)
@@ -3888,6 +3960,10 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
                  adr_pct=fnum(st.adr[i], 1), group=gn_, group_status=STATUS.get(gs_, "No group"), launch_day=bool(a.candidate(k)),
                  on=("Launches" if s in on_l else "Launch laggards" if s in on_g else None))
         d.update(start_fields(a, k, "date"))
+        # a RECLAIM START (the user, Dec 3 2026: "makes sense we could have status for it showing its reclaim start to
+        # differentiate it"): the failed start it follows, for the status on the page
+        f_ = failed_start(a, k) if not a.start_day(k) and a.reclaim_start(k) else None
+        d.update(reclaim=bool(f_), reclaim_of=st.dates[f_[0]] if f_ else None, reclaim_failed=st.dates[f_[1]] if f_ else None)
         cf = next((m for m in range(k, i + 1) if st.c[m] > a.e50[m]), None)      # the confirmation: the first close over the 50 EMA
         d.update(confirmed=st.dates[cf] if cf is not None else None, over_50ema=bool(st.c[k] > a.e50[k]))
         d["resistance"] = resistance(a, i)             # for the Resistance column you can add on this table
@@ -3901,7 +3977,7 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
             continue
         w_ = start_watch_of(a, i)
         if w_:
-            start_watch[s] = w_ + [run.tv_symbol(s, a.st.exchange)]
+            start_watch[s] = w_[:8] + [run.tv_symbol(s, a.st.exchange)] + w_[8:]    # [9] = the reclaim start's failed start (radar/alerts.py find_start)
     # the falling ranges a list stock (on the list or off it, waiting) could break tomorrow, for the phone alert
     range_watch = {}
     for s in {r["symbol"] for r in rows} | {x[0] for x in off_watch}:
