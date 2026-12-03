@@ -84,6 +84,18 @@ alone.
   software 0.54, #39, 10 auto-adds (VERX TYL NCNO INTA LSPD WAY MCO SPGI ACIW BILL), VERX top leader; mobility 0.51, #103,
   all four 0.60-0.65, ACHR top leader. Rejected as coincidence: LII WSO DBD; TOWN EG OTIS ATR ...; FDS with CNA RNR GDDY.
   `--regress` identical to main. Every other theme is now ranked of 103 (was 100).
+- **LIVE (the user's "go live", Thu Dec 3 2026 ~2 AM ET; branch test/more-themes merged into main; radar-day `daily` and
+  picks.yml re-run by hand): 9 more themes and hand adds** (radar/pipeline.py T, radar/theme_adds.json). The user: "check other
+  industries ... good adr ones, see what we have missed"; "all do it". Pack search on the 561 tradable stocks with no theme and
+  no tight group (ADR 3.5%+, $700M+, $20M+ a day, banks skipped; dip_bars to Nov 20), the business checked. Dry run (full
+  data, groupsdry): Coal (CNR BTU HCC) 0.70 #99/112, HCC top leader; RVs & Boats (THO PATK BC + WGO auto) 0.66 #33, PATK;
+  Power & Grid Contractors (IESC FLR TPC CTRI MWH AGX + ECG LGN PRIM auto) 0.62 #60, TPC; Aerospace Supply Chain (CRS ATI
+  VSEC HXL WWD HWM LOAR AIR GE HEI SARO) 0.47 #23, WWD; AI Drug Discovery (RXRX ABSI SDGR ABCL GENB) 0.48 #31, SDGR; Dental
+  (ALGN NVST XRAY) 0.57 #51; Meat & Protein (PPC JBS TSN SFD + CAG auto) 0.54 #54, TSN; Senior Care & Post-acute (BKD SNDA
+  PNTG ENSG) 0.50 #62, ENSG; Fintech Lenders & BNPL (UPST SOFI PGY AFRM) 0.47 #97, AFRM (kept on the user's "do it you tell
+  me": same medium band as the others; my quick search gave 0.68-0.79, the build's test is stricter). Hand adds: Gold Miners
+  OGC RGLD TFPM DRD SKE AAUC joined (+ CGAU NG AUGO auto); did not pass 0.6, left in their groups: EGO, BWXT MIR (Nuclear),
+  SITM DIOD CEVA (Small-cap Chips), LASR (Optics; LWLG auto-joined). `--regress` identical; themes ranked of 112.
 - **Answered, no change**: the start-of-session context (~107K of 400K): ~83K is the built-in tools, connectors and system
   prompt of every cloud session; the repo's share is ~2K (CLAUDE.md). Claude Docs is built in, not a connector the user can
   turn off. An earlier "~70K" figure given to the user was wrong.
