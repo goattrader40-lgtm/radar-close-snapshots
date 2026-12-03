@@ -13,9 +13,8 @@
     "Earth imaging": "PL BKSY"
   },
   "Aerospace & Defense": {
-    "Defense primes": "LMT NOC GD HII",
-    "Defense electronics": "LHX DRS",
-    "Commercial aerospace": "RTX TDG"
+    "Defense primes": "LMT NOC GD HII RTX",
+    "Defense electronics": "LHX DRS"
   },
   "Pipelines & Midstream": {
     "Gas pipelines": "WMB KMI DTM",
@@ -55,5 +54,9 @@
       "Biotech: Neuro & Psychiatry": "Neuro & neuromuscular",
       "Biotech: Rare Disease & Hematology": "Rare disease & hematology"
     }
+  },
+  "App Delivery & Edge Networks": {
+    "App delivery & network": "FFIV ATEN RDWR NTCT",
+    "CDN & edge cloud": "AKAM FSLY"
   }
 }
