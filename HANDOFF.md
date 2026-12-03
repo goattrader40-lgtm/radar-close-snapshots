@@ -320,6 +320,17 @@ alone.
   DLTR Dec 2 READY 9:35, BUY 9:45 $143.35 (high 143.41 > Dec 1's 3:45 candle 143.09, close > 142.11), stop 141.52. Alerts in the
   ⚡ box's "EP pullback" tab; NEAR (3%) on the Watchlist. No 2-year study (the user). `--regress` identical to main. Rules
   workbook rows "EP PULLBACKS", "EP pullback READY / BUY"; the page legend of the Watchlist's EP PULLBACKS.
+- **LIVE (the user's "ok do it go", Wed Dec 2 2026 ~7:30 PM ET; main a2abc13; the evening scan re-run by hand). NOT SEEN ON A
+  LIVE SESSION.** **EP pullbacks: (1) every stock on tonight's 1-EP/GAP is checked too** (its EP day there = the row's
+  `added`, a stock added by hand with its chosen date included; the newer of that and the whole-market rule's EP day counts;
+  row `src` "1-EP/GAP" / "scan"; the scan's log prints what it took and why each 1-EP/GAP stock was not taken). The user: "do
+  ep pullback scans ep/gap list? it has to, it doesnt mean it has to take any, it has its own rules". Dry run of the Dec 2
+  close: all 51 checked, the same 19 rows as before (no hand adds yet); not taken: 20 with both plays used, 12 biotech, KVYO
+  past 30 sessions. **(2) Biotech / pharma included** (`skip_industries` []; the user: "this should be on its scan as well";
+  the study had left them out, so its +0.70R / +0.62R hold no biotech). SGRY (a buyout: HealthSpan, Oct 26) stays on the
+  list: the user "just ignore sgry ... its not really liquid".
+- **Offered, no answer yet**: NEAR on the Watchlist by ADR instead of a flat 3% (0.75 ADR on the EP day's ADR; the 21 EMA
+  touch stays 1%).
 - **Open**: ENR (EP Nov 17 on the list; the user: "not even ep stock ... it was down day ... maybe yahoo reads wrong";
   Alpaca SIP: Nov 17 open 26.47, close 27.40, +12.4%, 2.8M shares; asked for their screenshot). BSP: the user agrees Nov 24
   invalidated it.
