@@ -50,6 +50,41 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status at the end of the session "Radar: DIP list empty question (Dec 2)" (Wed Dec 2 ~9:15 PM - Thu Dec 3 2026 ~12 AM ET; session_01PkbDan9ndrFqnF1np7aZq9)
+
+- **Nothing went live.** Questions only, plus one test branch (below). The user: "dont change anything im asking you
+  simple questions" (answer in tables, no proposals unless asked).
+- **Answered, no change** (Dec 2 close): DIP empty because nothing passed (13 had the dip shape, 4 also in trend, all
+  under ADR 4%: TU 3.47, HGV 3.35, JJSF 3.52, CHT); no 1-EP/GAP stock in DIP (DLTR PRCH PGNY FROG ENR in the 5-9 day
+  window); 13 EP/GAP stocks also on START DAYS (allowed); an EP/GAP stock is never shown on 1-UPDAY (Nov 21 rule);
+  CERT was DIP Nov 13 and 16, REPL Nov 19 and 20 (before the list existed), SG never (its 7-day low came on day 10).
+  EP pullbacks as if today's rules then (table to the user): LFTO Nov 25 10 EMA ✓ (READY 9:36, BUY $22.78), EPAM
+  Nov 19 21 EMA touch ✓ (buy not proven), PCOR Nov 25 ✓ / Nov 20 ✗ (3 cents), XNCR Nov 20 ✓, KVYO Nov 10 ✓, ENOV
+  Nov 20 ✓, AXGN Nov 10 ✗ (never touched the 10 EMA), ZS Nov 25 ✗ (no touch; NEAR only), SLS Nov 25 21 EMA ✗ by 1
+  cent (11.91 vs 11.90) but the evening scan's "retest held + 21 EMA" ✓. Label nit (not fixed): the EP pullback file
+  says "used" for a 10 EMA touch that came after the play was out / late (SLS, XNCR).
+- **The user's read of ZS (agreed, not built): the EP gap retest.** ZS: base Nov 5-20 under the Nov 5 gap down (Nov 4
+  low 220.08 / body 223.80 -> Nov 5 high 217.00), top **218.10** (Nov 19); earnings gap Nov 23 (open 238.01, close
+  229.24, 8.2x); Nov 25 low 214.54, close 230.86 = the retest of the gap = the buy. The engine missed it: Launches
+  read Nov 23 as a "Launch attempt" (14% under the Oct 27 high 267.87, so no retest zone; launched Nov 30); the gap
+  out of base alert measured from 267.87 (ZS was on 2-POOL); the EP pullback gap zone is the day before the EP (Nov
+  20: 206.20 / 202.73). **Next: the gap retest as a third EP PULLBACKS play** (the user's proposal: "retest of gap ...
+  218.11"): level = the highest high of the 10 sessions before the EP day (ZS 218.10), READY on a low back to it (1%),
+  BUY on the reclaim, off when the gap fills; a new buy point = the 2-year check first. The user asked whether the
+  Nov 25 11:00 15-minute candle is the buy: **not checked** (no intraday bars here; pull ZS Nov 25 1-minute bars).
+- **Test only, not for main: branch test/gapdown-base** (the user's "do it" + "ok" to the 2-year check): the gap out
+  of a gap-DOWN base (a gap down 10+ sessions back, every high since under it; the gap opens over the gap zone; the
+  retest zone base top - gap zone; alerts vgap / vgapz / vgapr; scanner/probe_vgap.py, radar-tools `vgapstudy`;
+  its radar-tools.yml swaps 12 `${{ inputs.cmd }}` for `$CMD`: main's file is at GitHub's 21,000-character
+  expression limit, a new case needs room). **2-year check (radar-data probe_vgap.json): weak, not recommended**:
+  78 gaps (3.2 a month), from the open 14% winners, avg -0.4%, 20 days on -3.4%, vs plain gaps out of a 10-day range
+  950, 25%, +2.8%, +3.7%; retest buys 26: 8% winners, median -1R, 81% stopped in 5 days; ~190 base rows a night.
+  `--regress` identical to main.
+- **Note**: radar-tools `long` replaces long_bars.json's stocks (not a merge); the examples were fetched back (35
+  stocks). Every alert job log says "no NTFY_TOPIC: logged, not sent" (phone pushes off; the portal boxes work).
+- **Open, the user's call**: the EP gap retest play (above; first ZS Nov 25's 15-minute candles, then "test it" and
+  the 2-year check); test/gapdown-base: drop, tighten (10%+ gaps on 3x+, stop under the base top) or heads-up only.
+
 ## Status of the session "Radar: RNG theme & industry group check (Dec 3)" (Thu Dec 3 2026 ~9:30 PM ET Dec 2 -; session_01PkbDaiLsGFpoXJ3B1rdxDA; in progress)
 
 - **LIVE (the user's "go live", Thu Dec 3 2026 ~12 AM ET; branch test/business-lines merged into main; radar-day `daily`
@@ -596,6 +631,9 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- The EP gap retest play (the user's ZS read: retest of the gap top 218.10 on Nov 25): check ZS Nov 25's 15-minute candles
+  (11:00 the buy?), then "test it" + the 2-year check; and test/gapdown-base (weak 2-year check): drop / tighten /
+  heads-up only ["Radar: DIP list empty question (Dec 2)"].
 - Moved to the archive on Dec 3 (check there before raising one):
   - Open there, each needs the user's go: "add it to the examples" (SIBN Nov 17 retest / Dec 1 flat top not a pennant, DOCU
     Aug 26, ALAB Oct 5, and the GMAB tight wording, so `--regress` shows those diffs until rewritten); the 2-year check for
