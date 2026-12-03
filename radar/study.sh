@@ -52,6 +52,11 @@ case "$CMD" in
     python3 radar/publish.py "orh probe" /tmp/probe_orh.json;;
   raw\ *)
     R="${CMD#raw }"
+    if [ "$R" = "nearstudy" ]; then   # test only: the EP pullback NEAR line, % vs ADR, last ~3 months (scanner/probe_near.py) -> radar-data probe_near.json
+      pip install --quiet numba numpy pandas && python3 scanner/fetch.py /tmp/bars.json.gz
+      python3 scanner/probe_near.py --bars /tmp/bars.json.gz --out /tmp/probe_near.json && python3 radar/publish.py "EP pullback NEAR study" /tmp/probe_near.json
+      exit 0
+    fi
     python3 radar/probe_raw.py "history/$R.json" "/tmp/raw_$R.json.gz"
     python3 radar/publish.py --branch radar-study "1-minute bars: $R (study)" "/tmp/raw_$R.json.gz";;
   gapdown)
