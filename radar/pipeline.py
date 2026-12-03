@@ -35,7 +35,9 @@ T = [
  # Nov 3, 2026 (your OK): merged again: with NVDA (and TSM) out of the scans by the $2T rule, AI Compute had too few names to
  # rank, and AVGO now trades with AMD / ARM / INTC as one pack (0.62 average pair, 120 sessions to Oct 30)
  ("AI & Semis", "AI Chips & CPUs", "SMH SOXX", "NVDA AVGO TSM AMD INTC ARM"),
- ("AI & Semis", "Memory & Storage", "DRAM", "MU SNDK WDC STX"),
+ # Dec 3 2026 (the user: "skhy is the bellweather ... in that theme", "just add skhy"): SK Hynix's US shares (first day
+ # Jul 10 2026), on the list with under 108 sessions by the named-stock rule below
+ ("AI & Semis", "Memory & Storage", "DRAM", "MU SNDK WDC STX SKHY"),
  # Semi equipment split (tested Oct 24-26, 2026, 120 and 60 sessions, with the shared semi move removed):
  # the big four front-end toolmakers and the subsystem suppliers each trade as their own pack
  # Oct 26, 2026 review (your OK): MARA GLXY -> Neoclouds only; ROST BURL TJX -> Off-price only; TXRH DRI -> Casual Dining only;
@@ -419,7 +421,11 @@ try:
     if len(win) < 60: raise RuntimeError(f"only {len(win)} sessions of history")
     univ = [s for s, r in latest.items() if is_common(s, r["name"]) and (num(r["marketCap"]) or 0) >= 5e8]
     R = np.array([[hist[s][d][1] if d in hist[s] and hist[s][d][1] is not None else np.nan for s in univ] for d in win])
-    keep = np.isfinite(R).mean(0) >= 0.9
+    # a stock the user named (a theme's own list or radar/theme_adds.json) needs 60 sessions of the window, every other 90%
+    # (the user, Dec 3 2026, SKHY: listed Jul 10 2026, ~100 sessions, was left out of Memory & Storage); scored on the days it has
+    named = {x for m in core.values() for x in m} | {x for v in THEME_ADDS.values() for x in v.split()}
+    have = np.isfinite(R).sum(0)
+    keep = np.array([h >= 0.9 * len(win) or (s in named and h >= 60) for s, h in zip(univ, have)], dtype=bool)
     univ = [s for s, k in zip(univ, keep) if k]
     R = np.clip(R[:, keep], -25, 25)
     mkt = np.nanmean(R, axis=1); mc = mkt - mkt.mean()
