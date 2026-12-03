@@ -145,9 +145,8 @@ alone.
   Note: `tools/replay.py --regress` on main differs from tools/expected_reads.txt at ARM, ZS and SPOT since the radar-data
   long_bars.json refresh of Dec 3 (the same on main and every test branch: the bars, not a change); not rewritten (no new
   read agreed).
-- **Open (offered, no answer)**: the ON PACE FOR HVE alert from ~9:33 on the 3-minute opening range high instead of the
-  5-minute one (LSCC Dec 3: pace over its record from 9:35, alert 9:51 on the 5-minute high 146.18); a rule change: explain
-  first.
+- Answered, no change: the ON PACE FOR HVE alert stays on the 5-minute opening range high from 9:35 (the user: "lets just
+  keep the way its"; offered: the 3-minute high from ~9:33; LSCC Dec 3: pace over its record from 9:35, alert 9:51 on 146.18).
 - **First checks Fri Dec 4**: 9:20-9:29 NEWS GAP titles (SECTOR NEWS GAP where the 8:45 grading has a theme); 9:31 combined
   pushes (alerts.json items with grouped true under the lead); a 3-SETUPS name gapping over its base high gets GAP OUT OF
   BASE; LSCC on START DAYS tagged Reclaim start (Nov 30); the tags in the 👀 / ⚡ / 🎯 boxes.
