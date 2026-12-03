@@ -44,6 +44,9 @@ T = [
  ("AI & Semis", "Semi Subsystems", "SOXX", "UCTT ICHR MKSI"),
  ("AI & Semis", "Semi Test & Packaging", "SOXX", "TER FORM COHU AEHR ONTO NVMI CAMT AMKR ENTG ACMR"),
  ("AI & Semis", "GaN & SiC Power", "XSD", "NVTS WOLF VSH GFS"),
+ # Dec 3 2026 (the user: "maybe these 130 need their own themes ... do it all"): packs found among the stocks with no theme
+ # (120 sessions to Nov 20, market removed, each 0.6+ with the rest), the business checked; BHE, HLIT moved with it, left out
+ ("AI & Semis", "Small-cap Chips & Chip IP", "XSD", "AIP PDFS ACLS AMBQ AOSL ASX ADEA"),
  ("AI & Semis", "Analog & Auto Semis", "SOXX", "TXN ADI NXPI MCHP LSCC ON STM QCOM SYNA MPWR ALGM POWI RMBS"),
  ("AI & Semis", "AI Servers & ODMs", "RACK", "DELL SMCI HPE CLS JBL FLEX SANM NTAP P"),
  ("AI & Semis", "AI Networking", "RACK", "ANET CSCO CRDO ALAB NOK AVGO MRVL HPE CLS PENG"),
@@ -60,6 +63,8 @@ T = [
  ("Software", "Payroll & HR Software", "IGV", "ADP PAYX PAYC PCTY"),
  ("Software", "AI Software & Data", "AIQ IGV", "PLTR SNOW DDOG MDB ESTC AI PATH GTLB NOW PD NTNX DT"),
  ("Software", "Cybersecurity", "CIBR HACK BUG", "CRWD PANW FTNT ZS NET OKTA S RBRK TENB QLYS SAIL NTSK RPD"),
+ # Dec 3 2026: industry-specific and financial-data software trading as one basket (not with CRM / NOW)
+ ("Software", "Vertical & Financial Software", "IGV", "FDS MORN APPF QTWO BLKB VEEV PRGS AGYS PHR SSNC"),
  ("Internet", "Internet Platforms", "FDN", "UBER DASH ABNB BKNG EXPE LYFT"),
  ("Internet", "China Internet", "KWEB", "BABA JD PDD TCOM BILI TME BEKE VIPS"),
  ("Internet", "Telecom", "IYZ", "T VZ TMUS"),
@@ -76,6 +81,8 @@ T = [
  ("Industrial Frontier", "Space", "UFO ARKX", "SPCX RKLB ASTS PL LUNR FLY ECHO VSAT RDW IRDM BKSY VOYG MDA"),
  ("Industrial Frontier", "Industrial Automation", "AIRR", "AME TKR GTES ROK EMR TEX"),
  ("Industrial Frontier", "Quantum Computing", "QTUM", "IONQ RGTI QBTS QUBT ARQQ INFQ"),
+ # Dec 3 2026: robotaxi and air-taxi stocks trading as one speculative pack (QS, SOUN moved with JOBY, left out)
+ ("Industrial Frontier", "Future Mobility (Robotaxi & Air Taxi)", "ARKQ", "JOBY ACHR WRD PONY"),
  ("Clean Energy", "Solar & Clean Energy", "TAN ICLN", "FSLR ENPH NXT SEDG RUN ARRY CSIQ SHLS"),
  # Oil split (tested Oct 23, 2026): shale/Permian, majors, offshore drillers, LatAm, refiners each move as their own pack
  ("Energy", "Shale & Permian E&P", "XOP", "CHRD PR EOG DVN APA OXY COP OVV SM MTDR FANG CRGY NOG TALO MUR"),
