@@ -6,6 +6,9 @@ and when something was decided. /wrapup adds newer sections at the top, under th
 
 ## Index (date · section)
 
+- Dec 3 2026 · Status of the session "Radar: HVE / HV1 alerts question (Dec 3)" (Thu Dec 3 2026; session_01PkbDakj9HH9oiSTGFT36gT)
+- Dec 3 2026 · Status at the end of the session "Radar: RNG theme & industry group check (Dec 3)" (Wed Dec 2 ~9:30 PM - Thu Dec 3 2026 ~12:30 AM ET; session_01PkbDaiLsGFpoXJ3B1rdxDA)
+- Dec 3 2026 · Status at the end of the session "Radar: DIP list empty question (Dec 2)" (Wed Dec 2 ~9:15 PM - Thu Dec 3 2026 ~12 AM ET; session_01PkbDan9ndrFqnF1np7aZq9)
 - Dec 3 2026 · Status at the end of the session "Radar: LFTO Nov 25 10-EMA pullback (Dec 2)" (Wed Dec 2 2026 ~11 AM - ~9 PM ET; session_01PkbDanPMD8QPDdNqQHJtDx)
 - Dec 3 2026 · Status of the session "Radar: context size question (Dec 2)" (Wed Dec 2 2026 ~5:15 PM ET -; session_01PkbDakKbfo6AXi2m2e2FPw; in progress)
 - Dec 3 2026 · Status of the session "Radar: add ticker to EP/GAP by hand? (Dec 2)" (Wed Dec 2 2026 ~5:15 PM ET -; session_01PkbDaiFxqRZ1Wo8EVTy3dH)
@@ -108,6 +111,83 @@ and when something was decided. /wrapup adds newer sections at the top, under th
 - Nov 1 2026 · Status at the end of the session before (Nov 1 2026, evening)
 - Nov 1 2026 · Tests run on Nov 1 2026 (test/pb1h)
 - Nov 8 2026 · Lines replaced in HANDOFF.md on Nov 8 2026 (the Session routine now says /start and /wrapup)
+
+## Status of the session "Radar: HVE / HV1 alerts question (Dec 3)" (Thu Dec 3 2026; session_01PkbDakj9HH9oiSTGFT36gT)
+
+- **LIVE (the user's "come on just add skhy" / "all i asked to add skhy", Thu Dec 3 2026; radar-day `daily` and picks.yml re-run
+  by hand). SKHY (SK Hynix's US ADR) in Memory & Storage, nothing else added.** The user: "skhy is like samsung or mu bellweahter
+  for that trade". First day Jul 10 2026 (~100 sessions): out of every theme and group, the co-movement test needs 108 of its
+  120 sessions. radar/pipeline.py: SKHY on Memory & Storage's own list (T); a stock the user named (a theme's own list or
+  theme_adds.json) needs 60 sessions, every other stock still 108. Dry run (radar-tools groupsdry, test/skhy-memory): SKHY 0.72
+  with the theme, 0.74 in the Memory & Storage Chips group; no other stock moved. By the bellwether rule (event.py BW_TOP) SKHY
+  is now a Memory & Storage bellwether; a Korean company's report (6-K): check the Event card at its next report (late Jan).
+  Answered, no change: Dec 2's only HVE alert was LFTO (9:40 ON PACE; "CONFIRMED at 9:50" sent at 10:10, cause not looked into;
+  it closed HVIPO, 10.1M vs the IPO day's 11.66M; the 9:40 pace projected 42.9M). HV1 has no alert (the user's choice Dec 1).
+
+## Status at the end of the session "Radar: RNG theme & industry group check (Dec 3)" (Wed Dec 2 ~9:30 PM - Thu Dec 3 2026 ~12:30 AM ET; session_01PkbDaiLsGFpoXJ3B1rdxDA)
+
+- **LIVE (the user's "go live", Thu Dec 3 2026 ~12 AM ET; branch test/business-lines merged into main; radar-day `daily`
+  and picks.yml re-run by hand): business lines in themes, RNG's own group, leader at half way.** The user (screenshot of
+  Enterprise SaaS, Collaboration & Communications line): "dbx ... not leader.. look 3m/1m/1w"; on RNG "you said it doesnt
+  belong there"; "fix whatever is right".
+  1. **radar/industry_groups.json**: Software: Collaboration & Communications split by business into Communications &
+     Contact Center (RNG ZM FIVN NICE EGHT OOMA) and Collaboration & Work Management (BOX DBX DOCU APPN MNDY ASAN FRSH
+     PEGA). **radar/theme_adds.json**: ZM, NICE hand adds to Enterprise SaaS (dry run: NICE joined 0.73, ZM under 0.6, out).
+  2. **scanner/launch.py group_rank line_of**: a theme's lines use the stock's tight group, else stocks.json group_home
+     (its business line), never "<industry> · other" (was in 14 themes: Enterprise SaaS WIX BSY OTEX FIG, AI Software &
+     Data, Fintech & Payments, Medtech ...). Lines still need 3+ stocks (hand lines 2), else "Other lines".
+  3. **GR_LEAD = 0.5**: a Leader is at least half the way from the line's middle stock up to the top leader (was a quarter,
+     GR_NEAR, still used for laggards). DBX (+1.1% / +4.0% / +7.4% 1W/1M/3M) and DOCU drop to Mid level; BOX top leader,
+     APPN leader. Dry run (Dec 2 close): Leaders 712 -> 535, Followers 120 -> 87; HUT/WULF/SHAZ, BE/POWL, GNRC/ITT unchanged.
+  Tested: `--regress` identical to main; groupsdry on the test branch (radar-data launch_dry.json); legend and rules
+  workbook updated. No 2-year check (a tag).
+- **Answered, no change (#5, the user: "should leader determination include 3m advance as well")**: tested on branch
+  test/leader-3m (1M + 1W + 0.5 x 3M + the EMA gauge; groupsdry, Dec 2 close): 321 tag changes in 159 lists, 33 new top
+  leaders. Good: bounces in 3-month downtrends lose Leader (OKLO +18.1 / -2.4 / -41.9 1W/1M/3M, CDE, MOD, ONTO, NVTS,
+  RCUS); bad for tech: one big runner raises the bar (Cybersecurity group: NTSK +101% on 3M, so ZS +51.9% and RPD +59.8%
+  drop to Mid; KVYO the same) and VFC (-2.9% on the week, +54.6% on 3M) top of Apparel. The user ("i mainly trade tech
+  related names"; "ok agreed"): **not added**; the rule stays 1M + 1W + the 21/50 EMA gauge. Branch test/leader-3m left
+  unmerged (not to go live).
+- **Not done**: ZM failed the 0.6 test for Enterprise SaaS and its new group (greyed "not moving with it"); EGHT is not
+  in the stock list. Only names that pass the test join.
+- **First things to check**: tonight's (Dec 3) evening scan: Enterprise SaaS shows the Communications & Contact Center
+  line (RNG NICE FIVN) and no "· other" line in any theme; the tags on Launches and the Watchlist follow the half-way
+  Leader rule.
+
+## Status at the end of the session "Radar: DIP list empty question (Dec 2)" (Wed Dec 2 ~9:15 PM - Thu Dec 3 2026 ~12 AM ET; session_01PkbDan9ndrFqnF1np7aZq9)
+
+- **Nothing went live.** Questions only, plus one test branch (below). The user: "dont change anything im asking you
+  simple questions" (answer in tables, no proposals unless asked).
+- **Answered, no change** (Dec 2 close): DIP empty because nothing passed (13 had the dip shape, 4 also in trend, all
+  under ADR 4%: TU 3.47, HGV 3.35, JJSF 3.52, CHT); no 1-EP/GAP stock in DIP (DLTR PRCH PGNY FROG ENR in the 5-9 day
+  window); 13 EP/GAP stocks also on START DAYS (allowed); an EP/GAP stock is never shown on 1-UPDAY (Nov 21 rule);
+  CERT was DIP Nov 13 and 16, REPL Nov 19 and 20 (before the list existed), SG never (its 7-day low came on day 10).
+  EP pullbacks as if today's rules then (table to the user): LFTO Nov 25 10 EMA ✓ (READY 9:36, BUY $22.78), EPAM
+  Nov 19 21 EMA touch ✓ (buy not proven), PCOR Nov 25 ✓ / Nov 20 ✗ (3 cents), XNCR Nov 20 ✓, KVYO Nov 10 ✓, ENOV
+  Nov 20 ✓, AXGN Nov 10 ✗ (never touched the 10 EMA), ZS Nov 25 ✗ (no touch; NEAR only), SLS Nov 25 21 EMA ✗ by 1
+  cent (11.91 vs 11.90) but the evening scan's "retest held + 21 EMA" ✓. Label nit (not fixed): the EP pullback file
+  says "used" for a 10 EMA touch that came after the play was out / late (SLS, XNCR).
+- **The user's read of ZS (agreed, not built): the EP gap retest.** ZS: base Nov 5-20 under the Nov 5 gap down (Nov 4
+  low 220.08 / body 223.80 -> Nov 5 high 217.00), top **218.10** (Nov 19); earnings gap Nov 23 (open 238.01, close
+  229.24, 8.2x); Nov 25 low 214.54, close 230.86 = the retest of the gap = the buy. The engine missed it: Launches
+  read Nov 23 as a "Launch attempt" (14% under the Oct 27 high 267.87, so no retest zone; launched Nov 30); the gap
+  out of base alert measured from 267.87 (ZS was on 2-POOL); the EP pullback gap zone is the day before the EP (Nov
+  20: 206.20 / 202.73). **Next: the gap retest as a third EP PULLBACKS play** (the user's proposal: "retest of gap ...
+  218.11"): level = the highest high of the 10 sessions before the EP day (ZS 218.10), READY on a low back to it (1%),
+  BUY on the reclaim, off when the gap fills; a new buy point = the 2-year check first. The user asked whether the
+  Nov 25 11:00 15-minute candle is the buy: **not checked** (no intraday bars here; pull ZS Nov 25 1-minute bars).
+- **Test only, not for main: branch test/gapdown-base** (the user's "do it" + "ok" to the 2-year check): the gap out
+  of a gap-DOWN base (a gap down 10+ sessions back, every high since under it; the gap opens over the gap zone; the
+  retest zone base top - gap zone; alerts vgap / vgapz / vgapr; scanner/probe_vgap.py, radar-tools `vgapstudy`;
+  its radar-tools.yml swaps 12 `${{ inputs.cmd }}` for `$CMD`: main's file is at GitHub's 21,000-character
+  expression limit, a new case needs room). **2-year check (radar-data probe_vgap.json): weak, not recommended**:
+  78 gaps (3.2 a month), from the open 14% winners, avg -0.4%, 20 days on -3.4%, vs plain gaps out of a 10-day range
+  950, 25%, +2.8%, +3.7%; retest buys 26: 8% winners, median -1R, 81% stopped in 5 days; ~190 base rows a night.
+  `--regress` identical to main.
+- **Note**: radar-tools `long` replaces long_bars.json's stocks (not a merge); the examples were fetched back (35
+  stocks). Every alert job log says "no NTFY_TOPIC: logged, not sent" (phone pushes off; the portal boxes work).
+- **Open, the user's call**: the EP gap retest play (above; first ZS Nov 25's 15-minute candles, then "test it" and
+  the 2-year check); test/gapdown-base: drop, tighten (10%+ gaps on 3x+, stop under the base top) or heads-up only.
 
 ## Status at the end of the session "Radar: LFTO Nov 25 10-EMA pullback (Dec 2)" (Wed Dec 2 2026 ~11 AM - ~9 PM ET; session_01PkbDanPMD8QPDdNqQHJtDx)
 
