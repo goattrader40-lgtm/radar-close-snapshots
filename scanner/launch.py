@@ -2889,6 +2889,83 @@ def gob_watch(A, today, wl, removed_starts=None):
     return out
 
 
+# Gap out of a gap-down base (the user, Dec 3 2026, ZS: "nov5-20th clear base, everything under that box line ... there
+# was vacuum (gap down) between this one and other price points, then after earnings it gapped out of these price points";
+# "it needs to be as clean as this one"; "at least 10 sessions so 2 weeks"; "box purple is gap zone"; the retest =
+# "upper part of gap zone + highest close / highest high of base"; levels "both as now with other alert types"). Its own
+# type next to the gap out of base (gob_watch), which measures from the big base top (ZS: 267.87, Oct 27).
+#   the base     a gap down (the day's high under the day before's low) 10+ sessions ago, every high since under that low:
+#                the gap zone never filled. ZS: Nov 4 low 220.08 -> Nov 5 high 217.00; Nov 5-20, 12 sessions, top 218.10
+#   the gap      opens over the gap zone (the candle before the gap down: its body bottom, ZS 223.80) and closes over the
+#                base top, the 21 and the 50 EMA on 1x+ volume. ZS Nov 23: open 238.01, close 229.24, 8.2x
+#   the retest   for 20 sessions after the gap: a low into the zone (under its top, the body bottom) that closes back over
+#                the zone's wick top and the 21 EMA = the buy (the first one); a close under the base's highest close =
+#                failed. ZS Nov 25: low 214.54, close 230.86 (zone 205.71 / 218.10 - 220.08 / 223.80)
+VG = dict(min_days=10, look=60, retest_days=20)
+
+
+def vgap_base(a, i):
+    """the gap-down base at close i (the newest gap down 10+ sessions back whose zone was never filled), or None"""
+    st = a.st
+    h, l, o, c = st.h, st.l, st.o, st.c
+    for s in range(i - VG["min_days"] + 1, max(i - VG["look"], 0), -1):
+        top = float(h[s:i + 1].max())
+        if top < l[s - 1]:
+            return dict(s=s, n=i - s + 1, top_hi=top, top_close=float(c[s:i + 1].max()), zone_lo=float(l[s - 1]),
+                        zone_body=float(min(o[s - 1], c[s - 1])))
+    return None
+
+
+def vgap_day(a, j):
+    """day j gaps out of the gap-down base of the close before it: that base, or None"""
+    b = vgap_base(a, j - 1) if j >= 2 else None
+    st = a.st
+    if not b or not st.o[j] > b["zone_body"]:
+        return None
+    c = st.c[j]
+    return b if (c > b["top_hi"] and c > a.e21[j] and c > a.e50[j] and a.rv[j] >= 1) else None
+
+
+def vgap_walk(a, j, b, i):
+    """the sessions after the gap day j up to close i: ("buy", k), ("fail", k) or (None, None) = the zone still waits"""
+    st = a.st
+    for k in range(j + 1, min(i, j + VG["retest_days"]) + 1):
+        if st.c[k] < b["top_close"]:
+            return "fail", k
+        if st.l[k] <= b["zone_body"] and st.c[k] > b["zone_lo"] and st.c[k] > a.e21[k]:
+            return "buy", k
+    return None, None
+
+
+def vgap_watch(A, today):
+    """tomorrow's rows: "base" (a gap-down base: the gap alert at the open) and "after" (gapped out in the last 20
+    sessions, the zone not retested yet: the retest alerts). The gap out of base minimums (gap_base_fields)"""
+    out = []
+    for sym, a in A.items():
+        st = a.st
+        i = len(st.dates) - 1
+        if st.dates[i] != today or i < 61 or not gap_base_fields(a, i).get("gap_base_ok"):
+            continue
+        rows = []
+        b = vgap_base(a, i)              # a base now (after a gap out, an older, bigger gap-down base can stand over it: ZS Oct 29)
+        if b:
+            rows.append(dict(kind="base", **b))
+        for j in range(i, max(i - VG["retest_days"], 1), -1):
+            bj = vgap_day(a, j)
+            if bj:
+                if vgap_walk(a, j, bj, i)[0] is None and i - j < VG["retest_days"]:
+                    rows.append(dict(kind="after", gap_day=st.dates[j], gap_open=fnum(float(st.o[j])), **bj))
+                break
+        for row in rows:
+            s = row.pop("s")
+            row.update(symbol=sym, tv=run.tv_symbol(sym, st.exchange), gap_down=st.dates[s],
+                       top_hi=fnum(row["top_hi"]), top_close=fnum(row["top_close"]), zone_lo=fnum(row["zone_lo"]), zone_body=fnum(row["zone_body"]),
+                       price=fnum(float(st.c[i])), ema10=fnum(float(a.e10[i])), ema21=fnum(float(a.e21[i])), ema50=fnum(float(a.e50[i])),
+                       adr_pct=fnum(float(st.adr[i]), 2))
+            out.append(row)
+    return out
+
+
 S3_FEEDERS = ("1-EP/GAP", "1-UPDAY", "2-POOL")
 S3_SECTIONS = ("Triggered today", "Ready", "Setting up")
 
@@ -4031,6 +4108,16 @@ def main():
         print("group rank failed:", e)
     daily(A, groups, GS, cal, S, a.out, news_of(a.gradelog) if a.gradelog else {}, earnings_of(a.live, cal) if a.live else {},
           picks_of(a.picks) if a.picks else {}, removed_of(a.picks) if a.picks else {}, s3, grank, gbest, ghist, gobw)
+    try:                                         # the gap out of a gap-down base (vgap_watch): its rows in the same file
+        vg = vgap_watch(A, cal[-1])
+        d_ = json.load(open(a.out))
+        d_["vgap"] = vg
+        with open(a.out, "w") as f:
+            json.dump(d_, f, separators=(",", ":"))
+        print("gap-down bases:", sum(1 for r in vg if r["kind"] == "base"), "bases,", sum(1 for r in vg if r["kind"] == "after"), "gapped out, retest waiting:",
+              ", ".join(f"{r['symbol']} {r['gap_day']}" for r in vg if r["kind"] == "after"))
+    except Exception as e:                       # never at the cost of the launch list
+        print("gap-down bases failed:", repr(e))
     if a.watchlist:                              # the evening scan: the levels for tomorrow's morning breakout alerts, and the report
         try:
             d_ = json.load(open(a.out))

@@ -127,7 +127,8 @@ TRIGGERS = {"power", "catalyst", "basebreak", "launch", "reversal", "laggard", "
             "ema50", "push", "pop", "gapbase", "gob1", "gob3", "gob5", "confirm", "s3", "ema21bl", "ep", "mbo", "mbo2", "epb10", "epb21",
             "ebd",                # ebd: the earnings breakdown, the short side (the user, Nov 28 2026)
             "paras", "parar", "parac",      # parabolic shorts: the short, its re-entry, the cover at the next close
-            "hve"}                          # on pace for its highest volume ever (the user, Dec 1 2026: "so i can position right")
+            "hve",                          # on pace for its highest volume ever (the user, Dec 1 2026: "so i can position right")
+            "vgap", "vgapr"}                # the gap out of a gap-down base and its retest (the user, Dec 3 2026, ZS)
 
 
 # a trigger back in its box after it stopped holding (the user, Nov 18 2026: "i need sounds for episodic pivots as well for
@@ -169,7 +170,7 @@ def short(a):
 
 
 # a few words for each kind, for the group-move lines (RPD 21 EMA + breakout level 3:46)
-KIND_WORDS = {"ebd": "earnings breakdown (short)", "ebdr": "earnings breakdown ready (short)", "ebdr2": "earnings breakdown ready (short)", "epr10": "EP pullback ready (10 EMA)", "epb10": "EP pullback buy (10 EMA)", "epr21": "EP pullback ready (21 EMA)",
+KIND_WORDS = {"vgap": "gap out of a gap-down base", "vgapz": "back in its gap zone", "vgapr": "gap-down base retest holding", "ebd": "earnings breakdown (short)", "ebdr": "earnings breakdown ready (short)", "ebdr2": "earnings breakdown ready (short)", "epr10": "EP pullback ready (10 EMA)", "epb10": "EP pullback buy (10 EMA)", "epr21": "EP pullback ready (21 EMA)",
               "epb21": "EP pullback buy (21 EMA)", "retest": "retest holding", "zone": "in the retest zone", "ema21": "21 EMA retest", "ema21bl": "21 EMA + breakout level",
               "ema21zone": "at the 21 EMA", "breakout": "breakout", "touch": "touched the buy point", "confirm": "breakout confirmed",
               "power": "power day", "catalyst": "catalyst gap", "basebreak": "base high cleared", "launch": "launch",
@@ -1011,6 +1012,50 @@ def hve_check(live, now, sent, items):
             out.append((f"{sym}:hve950", f"{sym} {tag} pace faded at {cut[1:]}: OUT",
                         f"vol {q[4]:.1f}x for the time of day = about {vol_words(proj)} shares by the close, under the record {vol_words(r_)}"
                         + chg + f" · first alert {it.get('time', '')}", "default", tvs))
+    return out
+
+
+def find_vgap(live, doc, now, sent=()):
+    """the gap out of a gap-down base (scanner/launch.py vgap_watch; the user, Dec 3 2026, ZS: Nov 5-20 under the gap down
+    of Nov 5, the earnings gap of Nov 23 over it, the retest of Nov 25). "base" rows: the gap at the open, over the gap
+    zone (its body top) and the 50 EMA, at any volume with the pace in the text. "after" rows: back in the zone (a
+    heads-up), and from 3:45 PM holding over the zone's top and the 21 EMA after today's low came into the zone (the buy)"""
+    out, rows = [], live["rows"]
+    if (now.hour, now.minute) < (9, 35):
+        return out
+    for r in doc.get("vgap") or []:
+        sym, tvs = r["symbol"], r.get("tv") or r["symbol"]
+        q = rows.get(sym)
+        if not q or len(q) < 6 or not q[0] or q[4] is None:
+            continue
+        price, chg, rv, op = q[0], q[1] or 0.0, q[4], q[5]
+        adr = r.get("adr_pct") or 5.0
+        zone = f"gap zone ${r['zone_lo']:.2f}-${r['zone_body']:.2f} (wicks-bodies, the gap down of {r['gap_down']})"
+        base = f"base {r['n']} sessions, top ${r['top_close']:.2f}-${r['top_hi']:.2f} (closes-wicks)"
+        tail = f" · {chg:+.1f}% · vol {rv:.1f}x for the time of day"
+        if r["kind"] == "base":
+            if op and op > r["zone_body"] and price > r["zone_body"] and op > (r.get("ema50") or 0):
+                out.append((f"{sym}:vgap", f"{sym} GAP OUT OF A GAP-DOWN BASE",
+                            f"opened ${op:.2f} over its {zone} · {base} · now ${price:.2f}" + tail
+                            + " · the entry: over the 5-minute opening range high, the stop the day's low · it counts at the close over"
+                              " the base top, the 21 and 50 EMA on 1x+ volume; then the buy point is the retest of the zone", "default", tvs))
+            continue
+        emas = [(n, e) for n, e in (("10 EMA", r.get("ema10")), ("21 EMA", r.get("ema21")))
+                if e and r["top_close"] * (1 - adr / 100) <= e <= r["zone_body"] * (1 + adr / 100)]
+        conf = (" · the " + " & ".join(f"{n} ${e:.2f} (the last close's)" for n, e in emas) + " there too") if emas else ""
+        zone2 = f"zone ${r['top_close']:.2f}-${r['zone_body']:.2f}: the base top ${r['top_close']:.2f}-${r['top_hi']:.2f} (closes-wicks) to the {zone}"
+        gapd = f" · gapped out {r['gap_day']} (open ${r['gap_open']:.2f})"
+        if r["top_close"] <= price <= r["zone_body"]:
+            out.append((f"{sym}:vgapz", f"{sym} back in its gap zone" + (" + " + " & ".join(n for n, e in emas) if emas else ""),
+                        f"${price:.2f} in the {zone2}{conf}{gapd} · a heads-up: the buy is the close back over ${r['zone_lo']:.2f}" + tail, "default", tvs))
+        if ((now.hour, now.minute) >= (15, 45) and f"{sym}:vgapr" not in sent and r["zone_lo"] < price <= r["zone_lo"] * (1 + 1.5 * adr / 100)
+                and price > (r.get("ema21") or 0)):
+            lo = chart_low_today(sym)                   # today's low came into the zone (the 1-minute chart)
+            if lo and lo <= r["zone_body"]:
+                held = [(n, e) for n, e in emas if price > e]
+                out.append((f"{sym}:vgapr", f"{sym} GAP-DOWN BASE RETEST HOLDING into the close" + (" + " + " & ".join(n for n, e in held) if held else ""),
+                            f"today's low ${lo:.2f} in the {zone2}, now ${price:.2f} back over ${r['zone_lo']:.2f}{conf}{gapd}"
+                            f" · the buy: at the close, if it holds over ${r['zone_lo']:.2f}; the stop under today's low" + tail, "high", tvs))
     return out
 
 
@@ -2879,6 +2924,10 @@ def main():
             found += find_epp(live, now, sent, state, fast=fast)
         except Exception as e:                          # never at the cost of the other alerts
             print(f"EP pullback alerts: {e!r}", file=sys.stderr)
+        try:
+            found += find_vgap(live, doc, now, sent)
+        except Exception as e:                          # never at the cost of the other alerts
+            print(f"gap-down base alerts: {e!r}", file=sys.stderr)
     try:                                                # parabolic shorts: the GAP UP heads-up from 9:31, the rest from 9:35
         found += find_para(now, sent, state, early=early)
     except Exception as e:                              # never at the cost of the other alerts

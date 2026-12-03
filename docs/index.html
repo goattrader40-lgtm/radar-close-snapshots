@@ -5136,7 +5136,7 @@ defCalc('industry_perf', {
      TRIGGERS: the 21 EMA retest alone is a heads-up ("not a strong sign by itself"), with the breakout level under it
      (ema21bl) or after 2 closes under the 21 EMA (the undercut & reclaim) a trigger */
   const TRIGGERS = new Set(['power', 'catalyst', 'basebreak', 'launch', 'reversal', 'laggard', 'breakout', 'retest', 'reclaimbo2',
-    'ema50', 'push', 'pop', 'gapbase', 'gob1', 'gob3', 'gob5', 'confirm', 's3', 'trend', 'ep', 'ema21bl', 'pmclaude', 'pmcode', 'w200', 'w200close', 'mbo', 'mbo2', 'ema21hold', 'ema50hold', 'epb10', 'epb21', 'ebd', 'ebdr', 'ebdr2', 'paras', 'parar', 'parac', 'parac2', 'hve', 'newsgap']);      /* 🔻 the earnings breakdown and its READY line; the parabolic shorts: the short, its re-entry, the cover */
+    'ema50', 'push', 'pop', 'gapbase', 'gob1', 'gob3', 'gob5', 'confirm', 's3', 'trend', 'ep', 'ema21bl', 'pmclaude', 'pmcode', 'w200', 'w200close', 'mbo', 'mbo2', 'ema21hold', 'ema50hold', 'epb10', 'epb21', 'ebd', 'ebdr', 'ebdr2', 'paras', 'parar', 'parac', 'parac2', 'hve', 'newsgap', 'vgap', 'vgapr']);      /* 🔻 the earnings breakdown and its READY line; the parabolic shorts: the short, its re-entry, the cover */
   /* a ⚡ power day / EP or a 🎯 pattern breakout back in its box (the user, Nov 18 2026; radar/alerts.py BACK_RE): SYM:<kind>backHHMM */
   const BACKK = /^(power|ep|breakout|confirm|gapbase|gob1|gob3|gob5|basebreak|pop|s3)back\d{4}$/;
   const isTrigger = (key, title) => { if (/^(grp|thm):/.test(String(key)) || /^★/.test(title || '') || BACKK.test(String(key).split(':')[1] || '')) return true;   /* a starred alert (Nov 4 2026) too */ const kind = String(key).split(':')[1] || ''; if (kind === 'hve950') return / CONFIRMED/.test(title || '');   /* the 9:50 check of an ON PACE FOR HVE alert: confirmed = loud, faded = quiet */ return kind === 'ema21' ? /UNDERCUT/.test(title || '') : kind === 'retest' ? / \+ /.test(title || '') /* with an EMA at the level (Nov 10 2026); alone a heads-up */ : /^mbo2?back/.test(kind) /* a morning breakout back on (Nov 17 2026) */ || /^ebdback/.test(kind) /* an earnings breakdown back on */ || TRIGGERS.has(kind); };
@@ -5148,7 +5148,7 @@ defCalc('industry_perf', {
     gob5: 'gap out of base', s3: '3-SETUPS trigger', trend: 'TREND trigger', ep: 'episodic pivot', w200: 'W crossing the 200', w200now: 'W over the 200', w200close: 'W closed over the 200', early: 'early gap', near: 'gapping to the buy point', mbo: 'morning breakout', mbo2: 'breakout, not in trend', bolight: 'over the buy point on light volume', bowide: 'breakout, the day\'s low far',
     ema21hold: '21 EMA hold (tight day)', ema50hold: '50 EMA hold (tight day)',
     epr10: 'EP pullback ready (10 EMA)', epb10: 'EP pullback buy (10 EMA)', hve: 'on pace for its highest volume ever', hve950: 'highest volume ever: the 9:50 check', epr21: 'EP pullback ready (21 EMA)', epb21: 'EP pullback buy (21 EMA)', ebd: 'earnings breakdown (short)', ebdr: 'earnings breakdown ready (short)', ebdr2: 'earnings breakdown ready (short)',
-    parag: 'parabolic gap up (short watch)', paras: 'parabolic short', parar: 'parabolic short re-entry', parac: 'parabolic short: cover', parac2: 'parabolic short: cover' };
+    vgap: 'gap out of a gap-down base', vgapz: 'back in its gap zone', vgapr: 'gap-down base retest holding', parag: 'parabolic gap up (short watch)', paras: 'parabolic short', parar: 'parabolic short re-entry', parac: 'parabolic short: cover', parac2: 'parabolic short: cover' };
   const kindWords = (key, title) => { const k = String(key).split(':')[1] || ''; return k === 'ema21' && /UNDERCUT/.test(title || '') ? '21 EMA undercut & reclaim' : (KIND_WORDS[k] || k); };
   /* each box its own sound for a trigger (the user, Nov 4 2026), and a voice that says the box and the ticker ("Episodic
      pivot, C D W"); the browser plays them once you clicked on the page after opening it.
@@ -5414,6 +5414,7 @@ defCalc('industry_perf', {
   const BOX_OF = { power: 'e', catalyst: 'l', launch: 'l', stars: 'l', reversal: 'l', laggard: 'l',
     breakout: 'p', confirm: 'p', gapbase: 'p', gob1: 'p', gob3: 'p', gob5: 'p', gob950: 'p', gob2x: 'p', gobopen: 'p', basebreak: 'p', pop: 'p', s3: 'p', trend: 'p',
     ep: 'e', epr10: 'e', epb10: 'e', epr21: 'e', epb21: 'e',     /* EP pullbacks in the ⚡ box (the user, Nov 23 2026: "same box") */
+    vgap: 'p', vgapr: 'b', vgapz: 'h',     /* the gap out of a gap-down base: 🎯, its retest ↩️, back in the zone 👀 (the user, Dec 3 2026, ZS) */
     hve: 'e', hve950: 'e',     /* on pace for its highest volume ever, and its 9:50 check: ⚡ too (the user, Dec 1 2026: "alert inside ep box") */
     parag: 'd', paras: 'd', parar: 'd', parac: 'd', parac2: 'd',     /* parabolic shorts: in 🔻 Shorts with the earnings breakdowns (the user, Nov 28 2026: "lets do shared box") */
     retest: 'b', ema21: 'b', ema21bl: 'b', reclaimbo: 'b', reclaimbo2: 'b', push: 'b', ema50: 'b', ema50back: 'b', touch: 'b', ema21hold: 'b', ema50hold: 'b', bolight: 'h', bowide: 'h',
