@@ -3152,12 +3152,13 @@ def s3_read(a, i0, last, was_in=False, launch_k=None):
         sec, setup = "Setting up", "21 EMA " + ("undercut & reclaim" if f["ema21_watch"] == "undercut" else "retest") + " setup"
     elif z and f.get("retest_away") and c <= z[1] * (1 + adr / 100) and (f.get("off_high_pct") or 0) >= 1.5 * adr:   # a real pullback
         sec, setup = "Setting up", "Near the retest zone"
-    elif L["s3_start_stay"] and start_breakout(a, last) is not None:
-        # a START DAYS stock after its breakout over the 21 / 50 EMA and the 1-month high stays on the list between its buy
-        # points, like a launch being followed, until the 50 EMA rule takes it off (2 closes in a row under it: lost_50ema
-        # above) or its start day no longer holds (the user, Dec 3 2026, COHR: on the list at the Dec 1 close as "Base
-        # breakout", gone at the Dec 2 close with no setup of the day, so its retest of 245.73 and its next buy points had
-        # no list to alert from)
+    elif L["s3_start_stay"] and not np.isnan(s200) and st.c[last] <= s200 and start_breakout(a, last) is not None:
+        # a START DAYS stock under its 200 SMA, after its breakout over the 21 / 50 EMA and the 1-month high, stays on the
+        # list between its buy points, like a launch being followed, until the 50 EMA rule takes it off (2 closes in a row
+        # under it: lost_50ema above) or its start day no longer holds (the user, Dec 3 2026, COHR: on the list at the Dec 1
+        # close as "Base breakout", gone at the Dec 2 close with no setup of the day, so its retest of 245.73 and its next
+        # buy points had no list to alert from). Only under the 200 SMA: over it the list's rules are unchanged (the dry
+        # run on the Dec 3 close: without this 29 names came on, 19 of them followed on Launches already)
         sec, setup = "Setting up", "After the breakout"
     else:
         return None
@@ -3219,7 +3220,10 @@ def setups3(A, today, wl, prev=(), removed=None, removed_starts=None):
             continue
         lk = s3_launch_day(a, i0)
         # read from that launch day; when that read has it off the list (the move from it ended), the list day's read as before
-        x = (s3_read(a, i0, last, sym in prev, lk) if lk is not None else None) or s3_read(a, i0, last, sym in prev)
+        x = s3_read(a, i0, last, sym in prev, lk) if lk is not None else None
+        if x is None or x[1] == "After the breakout":        # a setup of the day in the list day's read comes first
+            x2 = s3_read(a, i0, last, sym in prev)
+            x = x2 if x2 is not None and (x is None or x2[1] != "After the breakout") else (x or x2)
         if x is None:
             continue
         sec, setup, f, bp, away_adr, c, adr, tight, z = x
