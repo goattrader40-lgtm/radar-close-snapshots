@@ -50,6 +50,32 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: FFIV missing from themes (Dec 3)" (Thu Dec 3 2026 ~11:40 AM ET - ; session_01PkbDamdzF1AC1bvnjAvu4s)
+
+- **LIVE (the user's "Go live", Thu Dec 3 2026 afternoon ET; main 3fb17ea, branch test/theme-map; radar-day `daily` re-run by
+  hand): the theme map audit.** The user: FFIV "not where in our themes", then "check everything ... map it right". Every theme
+  member and every liquid stock with no theme tested (120 sessions to Dec 1 from rreichel3's snapshots, market removed, also
+  with the tech-wide move removed) and the business checked (F5, Akamai, Rambus reports):
+  1. New theme **App Delivery & Edge Networks** (Software, ETF IGN): FFIV AKAM FSLY NTCT ATEN RDWR (the Network & App
+     Delivery group; each 0.65-0.73 with the rest, no theme fit: FFIV 0.52 Cybersecurity, AKAM 0.36). Lines (theme_lines.json):
+     App delivery & network (FFIV ATEN RDWR NTCT), CDN & edge cloud (AKAM FSLY). RDWR out of Cybersecurity's hand adds. The
+     user rejected Cybersecurity for them ("what ffiv akam has to do with cyber security").
+  2. LSCC, RMBS from Analog & Auto Semis to **Small-cap Chips & Chip IP** (0.84 each; LSCC-RMBS 0.78). RMBS does NOT move with
+     ALAB / CRDO / MRVL (the user; the industry group score 0.84 there is the shared semis move: 0.39 with it removed).
+     NXPI stays in Analog (0.80; the Dec 3 post-quantum jump of LSCC / RMBS / NXPI was one day of news). DIOD to Analog &
+     Auto Semis (hand add, 0.81; was a Small-cap Chips hand add). ASX stays in Small-cap Chips (the dry run without it: no
+     theme, under 0.6 with Semi Test & Packaging).
+  3. HPE AI Servers only (out of AI Networking); PATH AI Software & Data -> Enterprise SaaS (0.80); TDG Aerospace & Defense ->
+     Aerospace Supply Chain (A&D lines: RTX into Defense primes, Commercial aerospace line gone); OC Building Products only;
+     QNT on Quantum Computing's own list (0.54, greyed until it tightens; IPO, short history). Side effects: PTC joins
+     Enterprise SaaS (0.60), OTEX Enterprise SaaS -> Vertical & Financial Software (0.74).
+  Dry run (groupsdry on test/theme-map) as above; `--regress` identical to main. No 2-year check (membership only).
+- **Not done (the user's call)**: the 700K-share floor keeps liquid high-priced stocks out of automatic theme adds (CPAY $250M
+  a day, RS, IBP, LFUS, MYRG, CVCO, ALGT, TNK, MHO, SKY, GPOR, ARCB, TDW, WHD, HLNE, HURN, SPSC fit a theme at 0.6+); it is the
+  standard liquidity rule on every list and the portal hides those stocks too, so only all lists together. Audit file
+  (scratch, not kept): the full misfit / no-theme lists are in this section only.
+- **First thing to check**: tonight's evening scan: the new theme on the portal and Launches, LSCC / RMBS lines in Small-cap Chips.
+
 ## Status of the session "Radar: CBRS breakout question (Dec 3)" (Thu Dec 3 2026 ~11:10 AM ET - ; session_01PkbDamiVMgZMJRD37JH5jx)
 
 - **LIVE (the user's "Goblive" = go live, Thu Dec 3 2026 ~2:30 PM ET, without the 2-year check: asked, the user chose go live;
