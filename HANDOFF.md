@@ -50,7 +50,7 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
-## Status of the session "Radar: LSCC start day question (Dec 3)" (Thu Dec 3 2026, from ~7:35 AM ET; session_01PkbDanLihx57kZq5Ew8jo2)
+## Status at the end of the session "Radar: LSCC start day question (Dec 3)" (Thu Dec 3 2026 ~7:35 AM - afternoon ET; session_01PkbDanLihx57kZq5Ew8jo2)
 
 - **LIVE (the user's "if i gave you ok, then do it", Thu Dec 3 2026 ~noon ET; main 6bfaf12): gap out of base for 3-SETUPS
   names.** 3-SETUPS rows never carried `gap_base_ok` (follow() leaves it out), and gob_rows / the portal skipped the stock's
@@ -79,9 +79,19 @@ alone.
   2. **NEWS GAP uses the 8:45 news first** (test/newsgap-845; radar/newsgap.py read_845, radar/day.py passes premarket.json):
      the same choice as the Pre-market News column. A company catalyst = own news; a theme with no company news = "SYM SECTOR
      NEWS GAP" + "sector news (8:45): ..." (ZS Dec 3: Post-quantum security theme, NSA / CISA); "No clear news" stays NO NEWS.
-     A sector-news gap still needs the 8% no-news gap (offered 5%: no answer). QNT Dec 3 would read as a sector gap.
+     A sector-news gap still needs the 8% no-news gap: **agreed, no change** (Claude's advice: sector days light up a dozen
+     names; at 5% Dec 3 would only have added FTNT +7.1%, a Laggard of its line). QNT Dec 3 would read as a sector gap.
   3. **The Leader tag before RS on every alert box line** (test/alert-role-tags): the same pill as Groups & themes (roleSpan;
      the user: "do exact same tag we have on groups and thems, so its same everywhere"); phone text unchanged (pushes off).
+- Not on main (test only): scanner/probe_reclaim.py is on main, but its radar-tools hook (radar/study.sh `start2` running it)
+  stays on test/reclaim-start (main's study.sh keeps probe_start2). Branches test/gob-s3-fix, test/combine-931,
+  test/newsgap-845, test/alert-role-tags are merged; test/reclaim-start merged except that hook.
+  Note: `tools/replay.py --regress` on main differs from tools/expected_reads.txt at ARM, ZS and SPOT since the radar-data
+  long_bars.json refresh of Dec 3 (the same on main and every test branch: the bars, not a change); not rewritten (no new
+  read agreed).
+- **Open (offered, no answer)**: the ON PACE FOR HVE alert from ~9:33 on the 3-minute opening range high instead of the
+  5-minute one (LSCC Dec 3: pace over its record from 9:35, alert 9:51 on the 5-minute high 146.18); a rule change: explain
+  first.
 - **First checks Fri Dec 4**: 9:20-9:29 NEWS GAP titles (SECTOR NEWS GAP where the 8:45 grading has a theme); 9:31 combined
   pushes (alerts.json items with grouped true under the lead); a 3-SETUPS name gapping over its base high gets GAP OUT OF
   BASE; LSCC on START DAYS tagged Reclaim start (Nov 30); the tags in the 👀 / ⚡ / 🎯 boxes.
@@ -409,9 +419,6 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
-- The EP gap retest play (the user's ZS read: retest of the gap top 218.10 on Nov 25): check ZS Nov 25's 15-minute candles
-  (11:00 the buy?), then "test it" + the 2-year check; and test/gapdown-base (weak 2-year check): drop / tighten /
-  heads-up only ["Radar: DIP list empty question (Dec 2)"].
 - Moved to the archive on Dec 3, night (check there before raising one):
   - Not done: the 2-year study of the new EP pullback rules (the old +0.70R / +0.62R are for the old rules); open: ENR (EP
     Nov 17, waiting for the user's screenshot), a buyout filter for EP pullbacks (SGRY, later); first checks Thu Dec 3: PGNY's
