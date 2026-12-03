@@ -3341,6 +3341,8 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_pat
                     else:                                                 # the next morning has passed
                         t = tt[0] + 1
                 p.update(tol=fnum(em[i] * (1 + epp.TOL21 / 100), 4))
+                if abs(1 - GT / float(em[i])) * 100 <= epp.TOL21:          # the 21 EMA and the gap top within 1%: a confluence
+                    p["conf"] = True                                      # (the user, Dec 2 2026, REZI Nov 20: 21 EMA 20.19, gap top 19.99)
             if t is not None:
                 p.update(status="used", touched=st.dates[t])
             elif days > lim:
