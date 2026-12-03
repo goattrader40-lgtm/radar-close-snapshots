@@ -651,8 +651,8 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
     checks Thu Dec 3: the COIL file on the phone, 3-SETUPS rows "(from ...)", no "Bull pennant" on a flat top ["Radar: SIBN
     coil alert and pennant read (Dec 2)"].
 - Moved to the archive on Dec 2 (the Dec 1 sessions; see their sections for the details):
-  - Theme leaders: the 3-month return in the order (asked, not built); "a quarter of the way", $2B, month + week are Claude's
-    numbers; no study of the live group-relative levels; the user's portal never seen after the go-lives; first checks of
+  - Theme leaders: (done Dec 3: the 3-month return tested, not added; the Leader cut is now half the way, see "Radar: RNG
+    theme & industry group check (Dec 3)") $2B, month + week are Claude's numbers; no study of the live group-relative levels; the user's portal never seen after the go-lives; first checks of
     group_rank `leaders` / `subs` / `near` and Pre-market "#1 in group" ["Radar: theme tightness and leader detection (Dec 1)"].
   - News map: earnings gaps of non-heavyweights get no read-through; more chains (defense / space, oil services ...); a
     "previous session" view of the card; the article summary into the reader; the card's pre-market vs live numbers (offered);
