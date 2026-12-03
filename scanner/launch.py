@@ -1342,7 +1342,33 @@ def tried(a, k, b0):
     return True
 
 
-def base_ok(a, j, span, _d=0):
+def _base_try(a, j, span, _d=0):
+    """base_ok with the day the base started: (top, its index, the first top's index) or None"""
+    b = _base_ok0(a, j, span)
+    first = b[1] if b else None
+    if not L["attempt_top"]:
+        return (b[0], b[1], first) if b else None
+    st = a.st
+    if b is None and _d < 3:
+        # the top of the last `span` sessions is too young or without a pullback of its own: it still tops the base when
+        # its day was such a try, as the day after it read it (the same base and the same first top: NEO Dec 1 2026 tried
+        # 17.67, the 1-month top from Dec 2 on; on Dec 1 itself the 1-month top was still 18.15, Oct 30)
+        top, age = base_top(a, j, span)
+        if top and age:
+            k = j - age
+            t1 = _base_try(a, k + 1, span, _d + 1)
+            if t1 and t1[1] == k:
+                b, first = (top, k), t1[2]
+    if b:
+        for m in range(max(b[1] + 1, j - 3), j):        # the last 3 sessions (base_top leaves them out)
+            if st.c[m] > b[0]:
+                break                                   # a close over the top: the breakout rules have it
+            if tried(a, m, b):
+                b = (st.h[m], m)
+    return (b[0], b[1], first) if b else None
+
+
+def base_ok(a, j, span):
     """(top, its index) of the real base before day j (_base_ok0), with the try that stayed inside (the user, Dec 3 2026,
     CBRS: its base top 120.44, Nov 13 2026; Dec 1 traded up to 128.13 and closed 116.77 back under it: "it didnt creat new
     base it tried to break and it stayed inside", "its highest point becomes the base high"): a day that trades over the
@@ -1351,38 +1377,19 @@ def base_ok(a, j, span, _d=0):
     it for no breakout (inside the 3-month base: half an ADR and 1x volume) and went to the next top, 222.50: no buy
     point at 128.13, off 3-SETUPS, no alert on Dec 3's break of it. Only a real try counts (tried). The top's index is
     the try's day; base_first gives the day the base started. L attempt_top 0 = the rule before"""
-    b = _base_ok0(a, j, span)
-    if not L["attempt_top"]:
-        return b
-    st = a.st
-    if b is None and _d < 3:
-        # the top of the last `span` sessions is too young or without a pullback of its own: it still tops the base when
-        # its day was such a try on the base before it
-        top, age = base_top(a, j, span)
-        if top and age:
-            k = j - age
-            if tried(a, k, base_ok(a, k, span, _d + 1)):
-                b = (top, k)
-    if b:
-        for m in range(max(b[1] + 1, j - 3), j):        # the last 3 sessions (base_top leaves them out)
-            if st.c[m] > b[0]:
-                break                                   # a close over the top: the breakout rules have it
-            if tried(a, m, b):
-                b = (st.h[m], m)
-    return b
+    t = _base_try(a, j, span)
+    return t[:2] if t else None
 
 
-def base_first(a, k, _d=0):
-    """the day a base top's base started: the top's own day, or, for a top raised by a try that stayed inside (base_ok),
-    the day of the top it tried, back through every try. The base keeps its age: Base day and the base length count from
-    here (CBRS Dec 2 2026: top 128.13 of Dec 1, base day 14 from Nov 13)"""
-    if not L["attempt_top"] or _d >= 6:
-        return k
+def base_first(a, j, k):
+    """the day the base under the top of day k started, as read for day j: the top's own day, or, for a top raised by a
+    try that stayed inside (base_ok), the day of the top it tried. The base keeps its age: Base day and the base length
+    count from here (CBRS Dec 2 2026: top 128.13 of Dec 1, base day 13 from Nov 13)"""
     first = k
     for span in L["base_spans"]:
-        b0 = base_ok(a, k, span)
-        if tried(a, k, b0):
-            first = min(first, base_first(a, b0[1], _d + 1))
+        t = _base_try(a, j, span)
+        if t and t[1] == k:
+            first = min(first, t[2])
     return first
 
 
@@ -2032,8 +2039,7 @@ def follow(a, i0, i, pick=False):
     top_k = next((k for t, k in tops if bp is not None and t == bp), None)
     # a top raised by a try that stayed inside: the base keeps its age (base_first), until the top is a base top of its own
     # (5 sessions and a pullback: counted from its day, as every top)
-    own_top = lambda k: any((_base_ok0(a, i + 1, sp) or (0, -1))[1] == k for sp in L["base_spans"])
-    first_of = lambda k: k if own_top(k) else base_first(a, k)
+    first_of = lambda k: base_first(a, i + 1, k)
     cur_len = (i - first_of(top_k) + 1) if top_k is not None else bdays
     # the 52-week high and the correction NOW, at bar i (launch_row's pct_of_52w_high / correction_pct are the launch
     # day's: ACN launched Oct 1 2026 at 212.30 = 73% of its Jan 14 high 291.09); correction = the deepest drop after

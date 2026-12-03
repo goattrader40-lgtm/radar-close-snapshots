@@ -78,6 +78,20 @@ alone.
   rows. `tools/replay.py --regress` shows 14 differences from tools/expected_reads.txt: 13 were there on main before this
   session (the tight-days wording of Dec 2), 1 is APPN Nov 5; expected_reads.txt NOT rewritten (the user did not rule on
   the APPN read).
+- **Fixed right after the go live (same afternoon, main)**: the raised top lost the base's age when the 1-month window
+  had moved between the try's day and the next (NEO: Dec 1 2026 tried 17.67, but on Dec 1 itself the 1-month top was
+  still 18.15, Oct 30): Base day restarted at 1 and the stock fell off 3-SETUPS instead of Ready. Now _base_try carries
+  the first top's day (base_first(a, j, k)). Examples: identical to the go-live commit.
+- **What the go live changes on the Dec 2 close, real bars** (radar-tools `setupsdry` on main, radar-data launch_dry.json,
+  before the fix above): 3-SETUPS + CBRS (Ready, buy point 128.17, Yahoo's Dec 1 high), + LQDA (Triggered: Dec 2 closed
+  60.85 over its 4-touch top 59.50, under its 74.74 high 26% over it: rule 2), - NEO (rule 1: Dec 1 +5.4% on 2.2x up to
+  18.29 over 17.67, closed 17.23 -> top 18.29; Dec 2's close 18.14, a "Base breakout" alert and Triggered row on the old
+  code, is inside the base: with the fix Ready, buy point 18.29; **tell the user: that Dec 2 alert would not have come**);
+  VVV / XMTR get a retest level (rule 2 counts their Nov 25 / Nov 9 breakouts); of 498 other list stocks only CBRS's
+  base high changed (222.50 -> 128.17). COHR is on no alert list (under its 200 SMA 296.67: not on 3-SETUPS), so its
+  new retest level 245.73 alerts nowhere. **picks.yml keeps last night's 3-SETUPS: the rules show from the Dec 3
+  evening scan; scanner.yml was NOT run by hand in the session (run.py would process today's unfinished day and set
+  asof).**
 - **Answered, no change**: how a base breakout counts (live alert: the price over last night's buy point, any volume;
   evening: the close; the strict test above); 1-EP/GAP sends no buy alerts of its own (Dec 2: 33 of its 51 names on
   Launches, 17 on 3-SETUPS, REZI nowhere); EP pullback alerts come from the EP pullbacks list; CBRS Dec 1 was no launch
