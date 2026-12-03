@@ -53,6 +53,9 @@ T = [
  ("AI & Semis", "Optics & CPO", "LYTE LUMA", "COHR LITE CIEN FN AAOI GLW MTSI AXTI POET SMTC VIAV TTMI TSEM MXL"),
  ("AI Infrastructure", "Data Center Power & Cooling", "GRID POWR", "VRT ETN GEV NVT HUBB MOD POWL TT CAT JCI CMI AMSC"),
  ("AI Infrastructure", "Data Center Builders & REITs", "DTCR PAVE", "EQIX DLR IRM FIX EME STRL MTZ PWR DY"),
+ # Dec 3 2026 (the user: 'check other industries ... good adr ones, see what we have missed', 'all do it'): packs among the
+ # tradable stocks with no theme (120 sessions to Nov 20, market removed, each 0.6+ with the rest), the business checked
+ ("AI Infrastructure", "Power & Grid Contractors", "GRID", "IESC FLR TPC CTRI MWH AGX"),
  ("AI Infrastructure", "Power Generation (AI Power)", "XLU", "CEG VST NRG TLN"),
  ("AI Infrastructure", "Fuel Cells & On-site Power", "", "BE FCEL PLUG"),
  ("AI Infrastructure", "Nuclear & Uranium", "NLR URA URNM", "CCJ OKLO SMR LEU NNE UEC UUUU NXE DNN XE"),
@@ -70,6 +73,9 @@ T = [
  ("Internet", "Telecom", "IYZ", "T VZ TMUS"),
  ("Financials", "Crypto & Digital Assets", "IBIT BITQ", "COIN HOOD MSTR CRCL BMNR BLSH ASST BTGO XXI"),
  ("Financials", "Fintech & Payments", "FINX ARKF IPAY", "V MA PYPL FISV FIS TOST GPN"),
+ # Dec 3 2026 (the user: 'check other industries ... good adr ones, see what we have missed', 'all do it'): packs among the
+ # tradable stocks with no theme (120 sessions to Nov 20, market removed, each 0.6+ with the rest), the business checked
+ ("Financials", "Fintech Lenders & BNPL", "ARKF", "UPST SOFI PGY AFRM"),
  ("Financials", "Brokers & Exchanges", "IAI", "SCHW CME ICE NDAQ CBOE LPLA RJF"),
  ("Financials", "Alt Asset Managers", "GPZ", "ARES KKR CG BX TPG APO BAM BN OWL"),
  ("Financials", "BDCs & Private Credit", "BIZD", "OBDC ARCC FSK GBDC OTF HTGC"),
@@ -83,6 +89,9 @@ T = [
  ("Industrial Frontier", "Quantum Computing", "QTUM", "IONQ RGTI QBTS QUBT ARQQ INFQ"),
  # Dec 3 2026: robotaxi and air-taxi stocks trading as one speculative pack (QS, SOUN moved with JOBY, left out)
  ("Industrial Frontier", "Future Mobility (Robotaxi & Air Taxi)", "ARKQ", "JOBY ACHR WRD PONY"),
+ # Dec 3 2026 (the user: 'check other industries ... good adr ones, see what we have missed', 'all do it'): packs among the
+ # tradable stocks with no theme (120 sessions to Nov 20, market removed, each 0.6+ with the rest), the business checked
+ ("Industrial Frontier", "Aerospace Supply Chain", "ITA XAR", "CRS ATI VSEC HXL WWD HWM LOAR AIR GE HEI SARO"),
  ("Clean Energy", "Solar & Clean Energy", "TAN ICLN", "FSLR ENPH NXT SEDG RUN ARRY CSIQ SHLS"),
  # Oil split (tested Oct 23, 2026): shale/Permian, majors, offshore drillers, LatAm, refiners each move as their own pack
  ("Energy", "Shale & Permian E&P", "XOP", "CHRD PR EOG DVN APA OXY COP OVV SM MTDR FANG CRGY NOG TALO MUR"),
@@ -92,6 +101,9 @@ T = [
  ("Energy", "Crude & Product Tankers", "BWET SEA", "FRO DHT INSW ECO NAT TRMD HAFN STNG"),
  ("Energy", "Refiners", "CRAK", "VLO PBF DINO PSX MPC DK PARR CVI"),
  ("Energy", "Natural Gas Producers", "FCG", "EQT EXE AR RRC CNX"),
+ # Dec 3 2026 (the user: 'check other industries ... good adr ones, see what we have missed', 'all do it'): packs among the
+ # tradable stocks with no theme (120 sessions to Nov 20, market removed, each 0.6+ with the rest), the business checked
+ ("Energy", "Coal", "XLE", "CNR BTU HCC"),
  ("Energy", "Oil Services", "OIH", "SLB HAL BKR NOV FTI WFRD"),
  ("Metals & Mining", "Gold Miners", "GDX GDXJ", "NEM AEM B WPM FNV KGC AU GFI IAG AGI OR EQX BTG HMY ARIS"),
  ("Metals & Mining", "Silver Miners", "SIL", "PAAS AG HL CDE EXK SSRM"),
@@ -104,6 +116,11 @@ T = [
  ("Healthcare", "Medtech", "IHI", "ISRG BSX SYK MDT ABT EW DXCM PODD STE ZBH BDX"),
  ("Healthcare", "Gene Editing", "ARKG", "CRSP BEAM NTLA"),
  ("Healthcare", "Genomics & Diagnostics", "ARKG", "TEM NTRA CAI TXG GH TWST GRAL ILMN"),
+ # Dec 3 2026 (the user: 'check other industries ... good adr ones, see what we have missed', 'all do it'): packs among the
+ # tradable stocks with no theme (120 sessions to Nov 20, market removed, each 0.6+ with the rest), the business checked
+ ("Healthcare", "AI Drug Discovery", "XBI", "RXRX ABSI SDGR ABCL GENB"),
+ ("Healthcare", "Senior Care & Post-acute", "XLV", "BKD SNDA PNTG ENSG"),
+ ("Healthcare", "Dental", "IHI", "ALGN NVST XRAY"),
  ("Healthcare", "Life Science Tools & CROs", "XLV", "TMO DHR A WAT IQV CRL ICLR RGEN RVTY FTRE"),
  ("Healthcare", "Drug Distributors", "XLV", "COR MCK CAH"),
  ("Healthcare", "Managed Care", "IHF", "UNH ELV CI HUM CNC MOH CVS OSCR"),
@@ -114,6 +131,10 @@ T = [
  ("Consumer", "Cruise Lines", "PEJ", "CCL NCLH RCL"),
  ("Consumer", "Apparel & Mall Retail", "XRT", "ANF AEO GAP URBN"),
  ("Consumer", "Casual Dining", "PEJ", "DRI CAKE TXRH BLMN"),
+ # Dec 3 2026 (the user: 'check other industries ... good adr ones, see what we have missed', 'all do it'): packs among the
+ # tradable stocks with no theme (120 sessions to Nov 20, market removed, each 0.6+ with the rest), the business checked
+ ("Consumer", "Meat & Protein", "XLP", "PPC JBS TSN SFD"),
+ ("Consumer", "RVs & Boats", "XLY", "THO PATK BC"),
  ("Consumer", "Retail", "XRT", "WMT COST TGT DG DLTR BJ"),
  ("Consumer", "Restaurants", "XLY", "MCD SBUX CMG YUM DPZ QSR"),
  ("Consumer", "Tobacco", "XLP", "PM MO BTI"),
