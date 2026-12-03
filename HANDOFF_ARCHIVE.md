@@ -6,6 +6,7 @@ and when something was decided. /wrapup adds newer sections at the top, under th
 
 ## Index (date · section)
 
+- Dec 3 2026 · Status at the end of the session "Radar: SIBN coil alert and pennant read (Dec 2)" (Wed Dec 2 2026 ~11:25 AM - ~4:15 PM ET; session_01PkbDaj8KFA6s37vBYsP1pY)
 - Dec 2 2026 · Status at the end of the session "Radar: theme tightness and leader detection (Dec 1)" (Tue Dec 1 2026 ~4:45 PM ET - Wed Dec 2 ~9:15 AM ET; session_01PkbDaiSDjEa2bPYzbwVtG4)
 - Dec 2 2026 · Status at the end of the session "Radar: news mapping for sympathy plays (Dec 1)", its second day: the news map for other news (Wed Dec 2 2026 ~7:30 AM - ~1:30 PM ET; session_01PkbDakrRajyaVwo1CnKpbo)
 - Dec 2 2026 · Status at the end of the session "Radar: news mapping for sympathy plays (Dec 1)" (Tue Dec 1 2026 ~5:20 PM - ~7:30 PM ET; session_01PkbDakrRajyaVwo1CnKpbo)
@@ -100,6 +101,54 @@ and when something was decided. /wrapup adds newer sections at the top, under th
 - Nov 1 2026 · Status at the end of the session before (Nov 1 2026, evening)
 - Nov 1 2026 · Tests run on Nov 1 2026 (test/pb1h)
 - Nov 8 2026 · Lines replaced in HANDOFF.md on Nov 8 2026 (the Session routine now says /start and /wrapup)
+
+## Status at the end of the session "Radar: SIBN coil alert and pennant read (Dec 2)" (Wed Dec 2 2026 ~11:25 AM - ~4:15 PM ET; session_01PkbDaj8KFA6s37vBYsP1pY)
+
+- **LIVE (the user's "go live", Wed Dec 2 2026 ~3:40 PM ET; branch test/flat-top-pennant merged onto main with the GMAB
+  session's tight-at-the-base-top rule; Launches rebuilt by picks.yml). First run: tonight's 4:40 PM scan.**
+  1. **Bull pennant = the user's definition** ("A pennant needs two converging trendlines: lower highs and higher lows
+     squeezing into a point, usually over just one to three weeks"; given several times, never written down before):
+     scanner/launch.py flag_shape, L pennant_max_days 15, pennant_drop_adr 1.0, pennant_squeeze 0.5 (the 1 ADR and the half
+     are Claude's numbers, told to the user). SIBN Dec 1 2026 is NO pennant (the line 25.53 only 0.3 ADR under its 25.92
+     top, 18 sessions): "flat-top base after a gap up, an ascending-triangle-shaped consolidation". ARM Apr 13 2026 still is
+     (2.2 ADRs, squeeze 0.13). `--regress` changed only DOCU Aug 26 2026 (pennant 61.86 -> base top 65.25) and ALAB Oct 5
+     2026 (no pennant attempt; Oct 6 adds the double breakout tag): both flat boxes on the bars. NOT yet written into
+     tools/expected_reads.txt (ask "add it to the examples"; that file also lacks the GMAB tight wording). Bull flags are
+     unchanged: the same 1-ADR test broke TTAN Oct 30, AEHR Mar 31 / Apr 2, APLD May 21; measuring the pole from the run's
+     start broke SMCI Jun 28 2023 and VEEV Sep 23 (both dropped). No 2-year check (the user: "go live" after being asked).
+  2. **Flat-top base read** (status only, the buy stays the base top): "flat-top base (after a gap up) (an ascending
+     triangle): the top touched N times since ..., higher lows ...; the buy is over ..." (flat_touches 3+, a higher swing low,
+     the gap = a 2+ ADR day on 1.5x within 3 sessions before the top). Shows only in an "In the base" status.
+  3. **3-SETUPS reads a feeder stock from its launch-size day** (s3_launch_day: in the 30 sessions before its list day, up
+     5%+ on 1.5x+, top half, over its 1-month high and 200 SMA, or the reversal rule; the first day of that move), like a
+     launch, even under the liquidity floor; if that read has it off, the list-day read as before. The user: "thats the issue
+     that it missed those 2 days", "engine has to read all wls ... and catch from the beggining". SIBN Nov 3 2026 (+17.6% on
+     5x, $16.8M a day < the $20M floor, never on Launches): Nov 17-18 now "Triggered today: Retest held" (22.41-22.95 + 21
+     EMA). Dec 1 dry run: 10 of 122 rows changed, none lost (EVER, BOBS retest held; INSM tight flag; FISV, FTDR near the
+     retest zone; SIBN, U, ACHC, ADPT, CSQR from the pennant rule). probe_setups3.py still reads from the list day.
+  4. **COIL ready for tomorrow** (radar/eod_alerts.py coil_rows / coil_file): after the scan, one text file to the phone with
+     every Watchlist stock whose coil is set at the close (buy, stop, risk, ADRs away, lists); text only, no voice, no
+     intraday alert. Nov 30: SIBN 25.08 / 23.87, ACN, EPAM, SRRK, TGTX, KYMR; Dec 1: MMYT, TGTX, SRRK, KYMR, CNH.
+  Rules workbook rows: "Bull pennant (trendline)", "Flat-top base (ascending triangle) read", "3-SETUPS: read from the
+  launch day", "After the close: COIL ready for tomorrow".
+- **Answered**: SIBN got no coil alert Dec 1 (the coil was display only); the live "C breakout" Dec 2 11:20 at 25.57 was on
+  the false pennant line. The retest alert: portal pop-up from 3:45 PM and "Triggered today" on 3-SETUPS; the phone gets
+  only the Ready / COIL files (unchanged).
+- **First checks (Thu Dec 3)**: the COIL file on the phone after tonight's scan; 3-SETUPS rows "(from ...)" read from launch
+  days; no "Bull pennant" on a flat top.
+- **SIBN after the merge with the GMAB tight rule** (live): Nov 17-18 retest of 22.41-22.95 + 21 EMA; from Nov 27 "Tight at
+  the base top" (highest close 25.60), buy over the tight high (25.50 Nov 30, 25.55 Dec 1), then the base high 25.92.
+- **Open, the user's call**: "add it to the examples" (SIBN Nov 17 retest / Dec 1 flat top not a pennant, DOCU Aug 26, ALAB
+  Oct 5; tools/expected_reads.txt also lacks the GMAB tight wording, so `--regress` shows those diffs until rewritten);
+  Nov 20-27 SIBN still reads "Bull flag (trendline)" 25.15-25.52 (flags kept as agreed); the 2-year check for the pennant rule
+  (skipped at the go live); the "Triggered today" names in the end-of-day phone file (asked; the user: the portal and the
+  status are enough, no change); probe_setups3.py (the 3-SETUPS check) still reads from the list day; the user asked why
+  "over 100k files" show when they type in a session: not this repo (about 240 files), not explained yet.
+- **Branches**: test/flat-top-pennant merged into main (b76d2e9); nothing waiting for a go.
+- **How it went**: the user was angry that the pennant definition they had given several times was never coded ("i have
+  literally provided to engine few times definition of pennant"); the fix: write the user's definition word for word into
+  the code, the workbook and here, and add a NOT-example to the replay set. A merge slip (git checkout --theirs on the
+  conflicted files, caught before commit, merge redone) nearly dropped the GMAB tight rule: resolve conflicts by hand only.
 
 ## Status at the end of the session "Radar: theme tightness and leader detection (Dec 1)" (Tue Dec 1 2026 ~4:45 PM ET - Wed Dec 2 ~9:15 AM ET; session_01PkbDaiSDjEa2bPYzbwVtG4)
 
