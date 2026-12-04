@@ -3162,15 +3162,17 @@ def main():
                 continue
             msg += f" · today's low ${lo_:.2f}"
         if title is not None and key.endswith((":retest", ":reclaimbo2")) and "into the close" in title:
-            # the 3:45 PM backup (no 15-minute BUY today) holds over VWAP too, like the 15-minute buy (the user, Dec 4 2026:
-            # "has to be above vwap as well"; 14 retests held Sep 28 - Nov 20: under VWAP at 3:45 PM 7, the next day 5 lower)
+            # the 3:45 PM backup (no 15-minute BUY today) says where it trades against VWAP (the user, Dec 4 2026: "i still
+            # want 345 pm alert even its below vwap but it can stated that"; 14 retests held Sep 28 - Nov 20: under VWAP at
+            # 3:45 PM 7, the next day 5 lower). The evening confirmation has no VWAP rule
             sym_ = key.split(":")[0]
             q_, b_ = live["rows"].get(sym_), chart_bars_today(sym_)
             vw_ = epp.vwap_lows(sorted(b_))[0][-1] if b_ else None
-            if not (q_ and vw_ and q_[0] > vw_):
-                print(f"{key}: ${q_[0] if q_ else None} not over VWAP {vw_}, not sent")
-                continue
-            msg += f" · over VWAP ${vw_:.2f}"
+            if q_ and vw_ and q_[0] <= vw_:
+                title += " · UNDER VWAP (weaker)"
+                msg += f" · UNDER VWAP ${vw_:.2f}: weaker (of 7 retests held under VWAP at 3:45 PM, 5 were lower the next day)"
+            elif vw_:
+                msg += f" · over VWAP ${vw_:.2f}"
         if title is not None and key.endswith(":retest"):
             # and over the 10 EMA, unless today's low tested the 21 EMA (ARM Mar 30 2026 closed under its 10 EMA with the
             # 21 EMA far under: no retest; Apr 7 down under the 21 EMA and back: the retest + 21 EMA)
