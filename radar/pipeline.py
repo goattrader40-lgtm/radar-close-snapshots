@@ -96,6 +96,8 @@ T = [
  ("Financials", "LatAm Fintech & Banks", "EWZ", "XP BBD ITUB INTR PAGS STNE NU"),
  ("Financials", "Regional Banks", "KRE", "MTB FITB HBAN RF KEY CFG ZION WAL EWBC FHN USB PNC TFC FULT FNB ASB"),
  ("Industrial Frontier", "Aerospace & Defense", "ITA XAR", "LMT RTX NOC GD LHX HII"),
+ # Dec 4 2026 (the user: "2,3,4,6 accepted"): the government IT / defense services pack, each 0.61-0.75 with the rest
+ ("Industrial Frontier", "Government IT & Defense Services", "ITA", "LDOS BAH CACI SAIC KBR PSN"),
  ("Industrial Frontier", "Defense Tech & Drones", "SHLD", "KTOS AVAV ONDS RCAT UMAC MRCY BBAI"),
  ("Industrial Frontier", "Space", "UFO ARKX", "SPCX RKLB ASTS PL LUNR FLY ECHO VSAT RDW IRDM BKSY VOYG MDA"),
  ("Industrial Frontier", "Industrial Automation", "AIRR", "AME TKR GTES ROK EMR TEX"),
@@ -120,7 +122,10 @@ T = [
  ("Energy", "Oil Services", "OIH", "SLB HAL BKR NOV FTI WFRD"),
  ("Metals & Mining", "Gold Miners", "GDX GDXJ", "NEM AEM B WPM FNV KGC AU GFI IAG AGI OR EQX BTG HMY ARIS"),
  ("Metals & Mining", "Silver Miners", "SIL", "PAAS AG HL CDE EXK SSRM"),
- ("Metals & Mining", "Copper & Base Metals", "COPX XME", "FCX SCCO AA BHP RIO HBM ERO TECK"),
+ ("Metals & Mining", "Copper & Base Metals", "COPX XME", "FCX SCCO BHP RIO HBM ERO TECK"),
+ # Dec 4 2026 (the user: "2,3,4,6 accepted"; 120 sessions to Dec 1, market removed): aluminum trades as its own pack,
+ # each 0.66-0.73 with the rest; AA 0.53 with copper, so AA moves here
+ ("Metals & Mining", "Aluminum", "XME", "AA CENX CSTM KALU"),
  ("Metals & Mining", "Steel", "SLX", "NUE STLD CLF CMC"),
  ("Metals & Mining", "Rare Earths", "REMX", "MP USAR CRML TMC"),
  ("Materials", "Agribusiness & Fertilizer", "MOO", "ADM BG CF NTR DAR"),

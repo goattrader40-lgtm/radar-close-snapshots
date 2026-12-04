@@ -58,5 +58,9 @@
   "App Delivery & Edge Networks": {
     "App delivery & network": "FFIV ATEN RDWR NTCT",
     "CDN & edge cloud": "AKAM FSLY"
+  },
+  "Neoclouds & AI Hosting": {
+    "Neoclouds": "CRWV NBIS",
+    "Miners turned AI hosts": "IREN CIFR WULF HUT CORZ APLD CLSK MARA RIOT BTDR GLXY KEEL"
   }
 }
