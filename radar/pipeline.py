@@ -153,6 +153,10 @@ T = [
  # tradable stocks with no theme (120 sessions to Nov 20, market removed, each 0.6+ with the rest), the business checked
  ("Consumer", "Meat & Protein", "XLP", "PPC JBS TSN SFD"),
  ("Consumer", "RVs & Boats", "XLY", "THO PATK BC"),
+ # Dec 4 2026 (the user: "Proposal accepted"): Finviz's "Data Generation, Sourcing & Providers" sub-theme is one pack on our
+ # data (each 0.70-0.85 with the rest); EFX TRU VRSK RELX TRI were the automatic "Info Services & Staffing" group (no
+ # staffing stock in it), MCO SPGI auto-added to Vertical & Financial Software at 0.61-0.62, MSCI in no theme
+ ("Financials", "Data & Ratings Providers", "IYF", "EFX TRU VRSK RELX TRI MCO SPGI MSCI"),
  ("Consumer", "Retail", "XRT", "WMT COST TGT DG DLTR BJ"),
  ("Consumer", "Restaurants", "XLY", "MCD SBUX CMG YUM DPZ QSR"),
  ("Consumer", "Tobacco", "XLP", "PM MO BTI"),
@@ -393,7 +397,7 @@ AUTO_ANCHORS = [   # names for the groups the test finds; a group takes the firs
     ("Electric Utilities", "SO DUK AEP XEL ED NEE"), ("Multi-Utilities", "PEG EXC SRE"),
     ("Packaged Food", "GIS CAG CPB KHC SJM HSY MDLZ"), ("Beverages", "KO PEP STZ TAP DEO"),
     ("Household Products", "PG CL KMB CHD CLX"), ("Online Listings & Marketplaces", "Z ZG YELP CARG NRDS EVER"),
-    ("Info Services & Staffing", "VRSK TRI EFX TRU RHI MAN UPWK"), ("Waste Management", "WM RSG WCN"),
+    ("Staffing & HR Services", "RHI MAN KFY KELYA UPWK"), ("Waste Management", "WM RSG WCN"),
     ("International Banks", "HSBC UBS DB BCS ING SAN MUFG SMFG RY TD BNS"), ("Life Science Tools", "TMO DHR A WAT IQV"),
     ("Small-cap Oilfield Services", "LBRT PUMP AESI WTTR KGS"), ("Tankers & Dry Bulk", "STNG INSW NAT SBLK HAFN"),
     ("Packaging", "AMCR CCK BALL IP AVY SON"), ("Retail REITs", "KIM REG SPG O NNN BRX"),
