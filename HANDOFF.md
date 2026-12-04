@@ -50,6 +50,27 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: FFIV missing from themes (Dec 3)", day 2 (Fri Dec 4 2026, from ~8 AM ET; session_01PkbDamdzF1AC1bvnjAvu4s; day 1 is in the archive)
+
+- **LIVE (the user's "go live others you mentioned", Fri Dec 4 2026 ~8:25 AM ET; main f567632, branch test/theme-map2):
+  theme review against outside sources** (thematic ETFs, theme screeners; tested on our data, 120 sessions to Dec 1):
+  Neoclouds & AI Hosting lines by hand (Neoclouds CRWV NBIS SHAZ; Miners turned AI hosts IREN CIFR WULF HUT CORZ APLD
+  CLSK MARA RIOT BTDR GLXY KEEL); new theme Aluminum (AA CENX CSTM KALU; AA out of Copper & Base Metals); new theme
+  Government IT & Defense Services (LDOS BAH CACI SAIC KBR PSN); BWXT hand add from Nuclear & Uranium (0.49) to Power &
+  Grid Contractors (0.66). Dry run: exactly these 11 stocks changed. The radar-day `daily` dispatch is queued behind the
+  day job: it takes effect with the Dec 4 after-close refresh. Not themes (no tight pack): US humanoid names, megacap
+  tech, ad tech, video games, energy storage, sports betting.
+- **Network**: the user approved a new environment "radar-close-snapshots" (Dec 4) allowing finviz.com,
+  stockanalysis.com, sec.gov, ETF issuer sites, Yahoo and the portal page: start Radar sessions with it selected.
+  Finviz's 40 themes / 268 sub-themes and 106 thematic ETFs' holdings were tested on our data: they match our themes
+  almost everywhere. The gaps left are names under the 700K-share floor (25 of 33 ETF-pack names with no theme: MHO SSD
+  SKY IBP CVCO EXP CSL, regional banks CATY WTFC NIC BANF CUBI ABCB WSFS AX, TDW WHD, CPAY WEX, RBC AIT ENS, CACI RS MSCI).
+- **On test branch test/theme-map3, accepted by the user, waiting for the dry run and "go live"**: new theme Data &
+  Ratings Providers (EFX TRU VRSK RELX TRI MCO SPGI MSCI; the auto group "Info Services & Staffing" had no staffing stock),
+  the auto label renamed Staffing & HR Services; hand adds ALGT Airlines, ACI Retail, RHP Hotel REITs, TRMB Enterprise
+  SaaS; EFX VRSK TRI RELX into the Financial Data & Stock Exchanges industry group (the first dry run let CPRT / LZ into
+  the theme through the Specialty Business Services line and the Waste Management auto group fell apart).
+
 ## Status at the end of the session "Radar: EP/GAP missing names (Dec 4)" (Fri Dec 4 2026 ~7 AM - ~9 AM ET; session_01PkbDakSWQATjVmPPioCX4K)
 
 - **LIVE (the user's "go live", Fri Dec 4 2026 morning; main c854d4c, branch test/wl-added-sort): the Added column sorts on
