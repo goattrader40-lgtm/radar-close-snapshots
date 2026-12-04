@@ -938,7 +938,7 @@
         <table class="tgr-table" id="wl-table">
           <thead><tr>
             <th><button class="tgr-th" data-sort="symbol">Ticker</button></th>
-            <th><select class="tgr-thsel" id="wl-sec-th" aria-label="Show one section"></select></th>
+            <th><button class="tgr-th" data-sort="added_new" id="wl-sec-sort" hidden title="Sort by the day it came on the list: newest first, tap again for oldest first (the Added picker above shows one day)">Added</button><select class="tgr-thsel" id="wl-sec-th" aria-label="Show one section"></select></th>
             <th><button class="tgr-th" data-sort="grade">Grade</button></th>
             <th><button class="tgr-th" data-sort="grank" title="Its best group's rank after the last close (its themes and its industry; each theme ranked among the themes, each industry among the industries). ★ Top = top 3%, Strong = top 3-10%. Under it: the group and the stock's place in it (its own 1-, 3- and 6-month moves vs the group's other stocks)">Group rank</button></th>
             <th class="num"><button class="tgr-th" data-sort="rs" title="RS = the stock's rank against the whole market after the last close, 1-99 (99 = the best): its own 1-, 3- and 6-month moves, each ranked among all the stocks the scanner follows, averaged and ranked again (like IBD's RS rating). Information only on the Watchlist: in the test (2 years of buy points after launches: base breakouts, flags, retests, pops), RS 97+ did not do better (27% ran 20%+ within 20 days vs 21-23% lower down, but a lower average result: high-RS stocks are often extended); the RS edge is on the launch day (the Launches tab)">RS</button></th>
@@ -4324,7 +4324,10 @@ defCalc('industry_perf', {
       sel.dataset.opts = S.wl + '\n' + want;
     }
     sel.value = S.wlsec;
-    const thSel = $('#wl-sec-th'); thSel.setAttribute('aria-label', 'Show one ' + (secWord === 'Added' ? 'added day' : 'section'));
+    /* on 1-EP/GAP and 1-UPDAY the column header sorts by the added day like the other columns (the user, Dec 4 2026: "change
+       added column in a way it acts as other columns so i can sort it by clicking it"); the Added picker above keeps the day filter */
+    $('#wl-sec-sort').hidden = secWord !== 'Added';
+    const thSel = $('#wl-sec-th'); thSel.hidden = secWord === 'Added'; thSel.setAttribute('aria-label', 'Show one ' + (secWord === 'Added' ? 'added day' : 'section'));
     if (thSel.dataset.opts !== sel.dataset.opts) {
       thSel.replaceChildren();
       const o = h('option', '', secWord + ': all (' + all.length + ')'); o.value = ''; thSel.append(o);
@@ -4348,8 +4351,8 @@ defCalc('industry_perf', {
     });
     const spec = S.sort['wl-table'] || (S.wl === 'TREND' ? { key: 'trend_n', dir: -1 } : null);
     if (spec) {
-      const txt = ['symbol', 'section', 'pattern', 'added', 'other'].includes(spec.key);
-      const val = (r) => (spec.key === 'grade' ? (gord[r.grade] ?? 9) : txt ? String(r[spec.key] || '') : num(r[spec.key]));
+      const txt = ['symbol', 'section', 'pattern', 'added', 'other', 'added_new'].includes(spec.key);
+      const val = (r) => (spec.key === 'grade' ? (gord[r.grade] ?? 9) : spec.key === 'added_new' ? String(r.section || '') : txt ? String(r[spec.key] || '') : num(r[spec.key]));
       const blank = (v) => v === null || v === undefined || v === '' || Number.isNaN(v);   /* names without a value stay at the bottom either way */
       rows.sort((a, c) => (blank(val(a)) - blank(val(c))) || (spec.dir > 0 ? cmp(val(a), val(c)) : cmp(val(c), val(a))));
       markSort(table, spec);
