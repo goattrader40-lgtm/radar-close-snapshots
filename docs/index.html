@@ -2113,7 +2113,7 @@ defCalc('industry_perf', {
     if (!ldoc || ldoc.date !== todayNY()) return { held: [], lost: [] };
     const today = todayNY();
     const rows = new Map(((ldoc.launches || []).concat(ldoc.laggards || [])).map((r) => [r.symbol, r]));
-    (ldoc.setups3 || []).forEach((r) => { if (r.live && !rows.has(r.symbol)) rows.set(r.symbol, Object.assign({}, r.live, { symbol: r.symbol, tv: r.tv, s3: true })); });
+    (ldoc.setups3 || []).concat(ldoc.ep_follow || []).forEach((r) => { if (r.live && !rows.has(r.symbol)) rows.set(r.symbol, Object.assign({}, r.live, { symbol: r.symbol, tv: r.tv, s3: true })); });
     const base = new Map((BASE ? BASE.stocks : []).map((x) => [x.symbol, x]));
     const launched = new Map((ldoc.launches || []).filter((r) => r.date === today).map((r) => [r.symbol, r]));
     /* the buy-point triggers, one per stock and kind (the page's and the job's copy of the same alert are one) */
@@ -4972,7 +4972,10 @@ defCalc('industry_perf', {
      2026: AMPL's retest of its breakout level with the 21 EMA had no alert; Nov 1: every 3-SETUPS trigger on the desktop) */
   const s3Live = (doc) => {
     const fol = new Set((doc.launches || []).concat(doc.laggards || []).map((r) => r.symbol));
-    return (doc.setups3 || []).filter((r) => r.live && !fol.has(r.symbol)).map((r) => {
+    /* + the EP/GAP follow (launch.json ep_follow; the user, Dec 4 2026): every 1-EP/GAP name not on 3-SETUPS / Launches,
+       followed from its EP day, the same buy points; one row a stock (3-SETUPS first) */
+    const s3s = new Set((doc.setups3 || []).map((r) => r.symbol));
+    return (doc.setups3 || []).concat((doc.ep_follow || []).filter((r) => !s3s.has(r.symbol))).filter((r) => r.live && !fol.has(r.symbol)).map((r) => {
       const g = grBest(r.symbol);
       return Object.assign({}, r.live, { symbol: r.symbol, tv: r.tv || r.symbol, s3: true, group_tier_now: g && !g.loose ? (g.tier || '') : '', group_rank_now: g ? g.group + ' #' + g.rank + '/' + g.of : null });
     });
@@ -5456,7 +5459,9 @@ defCalc('industry_perf', {
       /* 3-SETUPS triggers only over the 200 SMA (the user, Nov 3 2026: ECHO under its 200 SMA 106.63) */
       const s3s = new Set(ldocA ? s3Live(ldocA).map((r) => r.symbol) : []);
       /* not a START DAYS stock followed under its 200 SMA after its breakout (live u200_ok; the user, Dec 3 2026, COHR) */
-      const s3free = new Set(ldocA ? s3Live(ldocA).filter((r) => r.u200_ok).map((r) => r.symbol) : []);
+      /* nor the EP/GAP follow (launch.json ep_follow: 1-EP/GAP has no 200 SMA rule; Dec 4 2026) */
+      const s3on = new Set(ldocA ? (ldocA.setups3 || []).map((r) => r.symbol) : []);
+      const s3free = new Set(ldocA ? s3Live(ldocA).filter((r) => r.u200_ok).map((r) => r.symbol).concat((ldocA.ep_follow || []).map((r) => r.symbol).filter((x) => !s3on.has(x))) : []);
       const over200 = (k) => { if (s3free.has(k.split(':')[0])) return true; if (!k.endsWith(':s3') && !k.endsWith(':trend') && !s3s.has(k.split(':')[0])) return true; const sym = k.split(':')[0], sma = num(smaOf.get(sym)), q = LIVE && LIVE.rows ? LIVE.rows[sym] : null; return !sma || !q || !q[0] || q[0] > sma; };
       const over52 = (k) => { const sym = k.split(':')[0], lo = num(lowOf.get(sym)), q = LIVE && LIVE.rows ? LIVE.rows[sym] : null; return !lo || !q || !q[0] || q[0] >= lo * 1.3; };
       const found = liveAlerts().filter(([k]) => over52(k) && over200(k)), symOf = (k) => k.split(':')[0];

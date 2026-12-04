@@ -1335,11 +1335,14 @@ def s3_rows(doc):
     followed = {r["symbol"] for r in doc.get("launches", []) + doc.get("laggards", [])}
     ranks = {r["group"]: r for r in (doc.get("group_rank") or {}).get("rows", []) if not r.get("loose")}
     out = []
-    for r in doc.get("setups3") or []:
+    # + the EP/GAP follow (launch.json ep_follow, scanner/launch.py ep_follow; the user, Dec 4 2026: "whatever the buy is and
+    # how it works"): every 1-EP/GAP name not on 3-SETUPS / Launches, followed from its EP day, the same buy points and triggers
+    for r, ep in [(r, False) for r in doc.get("setups3") or []] + [(r, True) for r in doc.get("ep_follow") or []]:
         if not r.get("live") or r.get("symbol") in followed:
             continue
+        followed.add(r["symbol"])                       # one row a stock: 3-SETUPS first, then the EP/GAP follow
         x = dict(r["live"], symbol=r["symbol"], tv=r.get("tv") or r["symbol"], s3=True, section=r.get("section"),
-                 source=r.get("source"), added=r.get("added"))
+                 source=r.get("source"), added=r.get("added"), ep=ep)
         best = max((ranks[g] for g in _GROUPS.get(r["symbol"], []) if g in ranks), key=lambda g: g.get("pct") or 0, default=None)
         x["group_tier_now"] = (best or {}).get("tier") or ""
         x["group_rank_now"] = f"{best['group']} #{best['rank']}/{best['of']}" if best else None
@@ -1361,6 +1364,8 @@ def since(r):
         return (f" · on {', '.join(r.get('lists') or ['your lists'])}"
                 + (f" · closed under its 200 SMA ${s200:.2f}" if s200 and c <= s200 else "")
                 + (f" · closed under its 50 EMA ${e50:.2f}" if e50 and c <= e50 else ""))
+    if r.get("ep"):
+        return f" · 1-EP/GAP, followed from its EP day {r.get('added') or ''}"
     if r.get("s3"):
         return f" · 3-SETUPS {r.get('section') or ''} (from {r.get('source') or 'the watchlist'} {r.get('added') or ''})"
     return f" · your pick since {r['pick'][:10]}" if r.get("grade") == "You" else f" · launched {r['date']} ({r['grade']})"
@@ -2985,9 +2990,10 @@ def main():
     # 3-SETUPS triggers only over the 200 SMA (the user, Nov 3 2026: ECHO's base top 100.90 under its 200 SMA 106.63)
     low52_of(launch_p)
     # not for a START DAYS stock followed under its 200 SMA after its breakout over the 21 / 50 EMA and the 1-month high
-    # (setups3 live u200_ok; the user, Dec 3 2026, COHR: Dec 1 closed 265.86 over 245.73, 10% under its 200 SMA)
-    s3syms = {x["symbol"] for x in s3_rows(doc) if not x.get("u200_ok")}
-    s3free = {x["symbol"] for x in s3_rows(doc) if x.get("u200_ok")}
+    # (setups3 live u200_ok; the user, Dec 3 2026, COHR: Dec 1 closed 265.86 over 245.73, 10% under its 200 SMA), nor for
+    # the EP/GAP follow (1-EP/GAP has no 200 SMA rule; Dec 4 2026)
+    s3syms = {x["symbol"] for x in s3_rows(doc) if not x.get("u200_ok") and not x.get("ep")}
+    s3free = {x["symbol"] for x in s3_rows(doc) if x.get("u200_ok") or x.get("ep")}
     found = [a for a in found if not (a[0].endswith(":s3") or a[0].split(":")[0] in s3syms) or a[0].split(":")[0] in s3free
              or over_sma200(a[0].split(":")[0], live)
              or a[0].split(":")[-1][:3] in ("epr", "epb", "epl") or a[0].split(":")[-1].startswith("para") or a[0].endswith((":hve", ":hve950"))]     # an EP pullback / a parabolic short / a record-volume day keeps its own rules

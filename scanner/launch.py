@@ -3102,11 +3102,14 @@ def start_breakout(a, last):
     return next((m for m in range(k, last + 1) if st.c[m] > a.hi20[m] and st.c[m] > a.e21[m] and st.c[m] > a.e50[m]), None)
 
 
-def s3_read(a, i0, last, was_in=False, launch_k=None):
+def s3_read(a, i0, last, was_in=False, launch_k=None, ep=False):
     """3-SETUPS: where a feeder stock followed from i0 stands at bar `last` (None = not on the list): (section, setup,
     the follow, buy point, away in ADRs, close, ADR, tight days, retest zone). launch_k: its launch-size day before i0
-    (s3_launch_day): followed from there like a launch"""
+    (s3_launch_day): followed from there like a launch. ep: the EP/GAP follow (ep_follow): the 1-EP/GAP list's own rules
+    keep it, so no ADR, 200 SMA, 50 EMA or 62-session test here, and a name with no section yet is "Following" """
     st = a.st
+    if ep:
+        return _s3_sections(a, last, follow(a, launch_k, last) if launch_k is not None else follow(a, i0, last, pick=True), ep=True)
     if not a.liq_noadr[last] or st.adr[last] < (L["off_adr"] if was_in else L["s3_min_adr"]):
         return None
     # the 200 SMA (your rule, Nov 3 2026: ECHO on 3-SETUPS at 98.23 under its 200 SMA 106.63): to come on, the close
@@ -3130,6 +3133,13 @@ def s3_read(a, i0, last, was_in=False, launch_k=None):
         f = follow(a, i0, last, pick=True)
     if f.get("lost_50ema"):
         return None
+    return _s3_sections(a, last, f)
+
+
+def _s3_sections(a, last, f, ep=False):
+    """the 3-SETUPS section of a follow f at bar `last` (s3_read); ep: "Following" when no section fits"""
+    st = a.st
+    s200 = st.sma200[last]
     c, adr = float(st.c[last]), float(f.get("adr_pct") or st.adr[last])
     bp = f.get("buy_point")
     away_adr = (100 * (bp / c - 1)) / adr if bp and adr else None
@@ -3160,6 +3170,8 @@ def s3_read(a, i0, last, was_in=False, launch_k=None):
         # buy points had no list to alert from). Only under the 200 SMA: over it the list's rules are unchanged (the dry
         # run on the Dec 3 close: without this 29 names came on, 19 of them followed on Launches already)
         sec, setup = "Setting up", "After the breakout"
+    elif ep:
+        sec, setup = "Following", pat or ("Buy point" if bp else "No buy point yet")
     else:
         return None
     return sec, setup, f, bp, away_adr, c, adr, tight, z
@@ -3261,6 +3273,48 @@ def setups3(A, today, wl, prev=(), removed=None, removed_starts=None):
         row["live"]["u200_ok"] = start_breakout(a, last) is not None
         rows.append(row)
     rows.sort(key=lambda r: (S3_SECTIONS.index(r["section"]), r["away_adr"] if r["away_adr"] is not None else 99, r["symbol"]))
+    return rows
+
+
+def ep_follow(A, today, wl, skip=()):
+    """the EP/GAP follow (the user, Dec 3-4 2026: "ep/gap i want it to send alerts as well", "whatever the buy is and how it
+    works"): every stock on 1-EP/GAP that is not on 3-SETUPS (`skip`: those, and Launches / Launch laggards are left to
+    alerts.py), followed by the Launches engine from its EP day (or the launch-size day the move started on, as 3-SETUPS
+    does: s3_launch_day), with every buy point and trigger for the live alerts, as a 3-SETUPS name. While it is on
+    1-EP/GAP (that list's own rules take it off: no ADR, 200 SMA or 62-session test here). LSCC Dec 3 2026 (EP day +18.1%
+    on 4.2x, not on 3-SETUPS: no buy alert before this)"""
+    rows = []
+    for w in wl.get("lists", {}).get("1-EP/GAP", []):
+        sym = w.get("symbol")
+        a = A.get(sym)
+        added = w.get("added") or w.get("section")
+        if a is None or not added or sym in skip:
+            continue
+        st = a.st
+        last = len(st.dates) - 1
+        if st.dates[last] != today:
+            continue
+        i0 = max((k for k in range(last + 1) if st.dates[k] <= added), default=None)
+        if i0 is None or i0 < 60:
+            continue
+        try:
+            lk = s3_launch_day(a, i0)
+            x = s3_read(a, i0, last, launch_k=lk, ep=True)
+        except Exception as e:                   # one stock never stops the list
+            print("ep follow", sym, repr(e))
+            continue
+        if x is None:
+            continue
+        sec, setup, f, bp, away_adr, c, adr, tight, z = x
+        why = setup + (f" {fnum(bp)}" if bp and sec != "Triggered today" else "") \
+            + (f", {away_adr:.1f} ADR away" if away_adr is not None and sec != "Triggered today" else "") \
+            + (f" · tight ×{tight}" if tight >= 2 else "") + f" (1-EP/GAP {added})"
+        live = {k: f.get(k) for k in S3_LIVE}
+        live["gap_base_ok"] = gap_base_fields(a, last)["gap_base_ok"]
+        rows.append(dict(symbol=sym, tv=w.get("tv"), section=sec, setup=setup, buy_point=fnum(bp) if bp else None,
+                         away_adr=fnum(away_adr, 2) if away_adr is not None else None, adr_pct=fnum(adr, 2), why=why,
+                         source="1-EP/GAP", added=added, stage=f.get("stage") or "", live=live))
+    rows.sort(key=lambda r: r["symbol"])
     return rows
 
 
@@ -3821,7 +3875,7 @@ def launch_day_rank(ghist, sym, k):
     return txt, tier, round(100 * float(p), 1)
 
 
-def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None, removed=None, s3=None, grank=None, gbest=None, ghist=None, gobw=None):
+def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None, removed=None, s3=None, grank=None, gbest=None, ghist=None, gobw=None, epf=None):
     pos = {d: k for k, d in enumerate(cal)}
     today = cal[-1]
     T = len(cal) - 1
@@ -4130,6 +4184,7 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
                # 3-SETUPS for the live alerts (desktop: every trigger; phone: Ready only); kept from the evening scan when
                # a Follow-button rebuild doesn't pass the Watchlist
                setups3=s3 if s3 is not None else prev_s3,
+               ep_follow=epf if epf is not None else old_doc.get("ep_follow", []),
                # the base highs of every other list stock for the gap out of base alert (gob_watch; Dec 1 2026); kept from the
                # evening scan, with its date, when a Follow-button rebuild doesn't pass the Watchlist
                gob_watch=dict(date=today, rows=gobw) if gobw is not None else old_doc.get("gob_watch"),
@@ -4242,6 +4297,13 @@ def main():
         s3 = [dict(symbol=r["symbol"], tv=r.get("tv"), section=r["section"], setup=r["setup"], buy_point=r["buy_point"],
                    away_adr=r["away_adr"], adr_pct=r["adr_pct"], why=r["why"], source=r.get("source"), added=r.get("added"), live=r.get("live")) for r in rows]
         print("3-SETUPS:", {sec: sum(1 for r in rows if r["section"] == sec) for sec in S3_SECTIONS})
+    epf = None
+    if a.watchlist:
+        try:
+            epf = ep_follow(A, cal[-1], wl, {r["symbol"] for r in rows})
+            print("EP/GAP follow:", len(epf), "names not on 3-SETUPS,", sum(1 for r in epf if r["buy_point"]), "with a buy point")
+        except Exception as e:                   # never at the cost of the launch list
+            print("ep follow failed:", repr(e))
     gobw = None
     if a.watchlist:
         try:
@@ -4265,7 +4327,7 @@ def main():
     except Exception as e:                       # the rank must never stop the launch list
         print("group rank failed:", e)
     daily(A, groups, GS, cal, S, a.out, news_of(a.gradelog) if a.gradelog else {}, earnings_of(a.live, cal) if a.live else {},
-          picks_of(a.picks) if a.picks else {}, removed_of(a.picks) if a.picks else {}, s3, grank, gbest, ghist, gobw)
+          picks_of(a.picks) if a.picks else {}, removed_of(a.picks) if a.picks else {}, s3, grank, gbest, ghist, gobw, epf)
     if a.watchlist:                              # the evening scan: the levels for tomorrow's morning breakout alerts, and the report
         try:
             d_ = json.load(open(a.out))
