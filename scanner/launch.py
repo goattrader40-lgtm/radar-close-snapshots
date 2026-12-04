@@ -92,7 +92,7 @@ from screens import roll_mean  # noqa: E402
 
 L = dict(off_200=2, bo_adr=0, bo_rv=1, leg_adr=1.25, flag_adr_min=1.25, flag_adr_max=4, min_sessions=60, rest_days=40, power_rv=3, power_gap=8, power_chg=10, power_ext200=10 ** 6, aplus_gap=6, leg_pause=5, late_leg=4, min_chg=5, min_clpos=0.5, min_rv=1.5, max_ext200=10 ** 6, min_above_low52=30, rv_big=3, gap_big=3, chg_big=10, base_days=20,
          near_high=70, neglect_days=40, neglect_depth=25, follow_days=120, dedupe_days=20, ep_gap=5, ep_watch_min_price=7, watch_under200=25,
-         near_gap=2, near_rv=1.2, flag_run_adr=4, flag_max_days=22, flag_relax_rv=1.3, flag_relax_drop=0.5, flag_vol_avg=1.1, try_adr=0.2, max_run_pct=0, pennant_low=0.0, pennant_max_days=15, pennant_drop_adr=1.0, pennant_squeeze=0.5, flag_legs=1, flag_surf=3, flag_down_days=3, flag_days=4, caution_pct=0.5, tight_near=0.85, tight_close_last=0.5, inner_span=20, inner_big=20, inner_far=25, base_spans=(63, 21), attempt_top=1, attempt_min_adr=0.5, attempt_big=1, retest_days=20, retest_first=1, retest_need_ema=0, bo_decisive=0, catalyst_launch=1, cat_rv=2, reversal_launch=1, rev_rv=2, rev_chg=8, off_days=62, off_adr=3.2, s3_ready_adr=0.7, s3_min_adr=4, s3_start_u200=1, s3_start_stay=1, gob_min_adr=4, gob_min_shares=600000, gob_min_dv=30, gob_min_mcap=700, gob_rv=1, gob_rv20=2, leg_decisive=0.5, dry_max=0.85, pop_tight=0.8, tight_body=0.5, rest_body=0.5,
+         near_gap=2, near_rv=1.2, flag_run_adr=4, flag_max_days=22, flag_relax_rv=1.3, flag_relax_drop=0.5, flag_vol_avg=1.1, try_adr=0.2, max_run_pct=0, pennant_low=0.0, pennant_max_days=15, pennant_drop_adr=1.0, pennant_squeeze=0.5, flag_legs=1, flag_surf=3, flag_down_days=3, flag_days=4, caution_pct=0.5, tight_near=0.85, tight_close_last=0.5, inner_span=20, inner_big=20, inner_far=25, base_spans=(63, 21), attempt_top=0, attempt_min_adr=0.5, attempt_big=1, retest_days=20, retest_first=1, retest_need_ema=0, bo_decisive=0, catalyst_launch=1, cat_rv=2, reversal_launch=1, rev_rv=2, rev_chg=8, off_days=62, off_adr=3.2, s3_ready_adr=0.7, s3_min_adr=4, s3_start_u200=1, s3_start_stay=1, gob_min_adr=4, gob_min_shares=600000, gob_min_dv=30, gob_min_mcap=700, gob_rv=1, gob_rv20=2, leg_decisive=0.5, dry_max=0.85, pop_tight=0.8, tight_body=0.5, rest_body=0.5,
          lag_rv=2, lag_under200=60,
          # max_ext200 / power_ext200 = no limit (the user, Nov 10 2026: "it can be a launch.. I don't have any rule like that",
          # "stocks can keep going up"; XNCR Nov 4 2026, 79% over its 200 SMA the day before; was 28% / 50% for a power day)
@@ -1376,7 +1376,14 @@ def base_ok(a, j, span):
     pullback (those make a NEW base after a breakout). Until then the engine kept 120.44, took Dec 2's close 122.29 over
     it for no breakout (inside the 3-month base: half an ADR and 1x volume) and went to the next top, 222.50: no buy
     point at 128.13, off 3-SETUPS, no alert on Dec 3's break of it. Only a real try counts (tried). The top's index is
-    the try's day; base_first gives the day the base started. L attempt_top 0 = the rule before"""
+    the try's day; base_first gives the day the base started. L attempt_top 0 = the rule before.
+    OFF since Dec 4 2026 (attempt_top 0; the user: "cbrs december 1st shouldnt have raised base high, ... the day before
+    yesterday would have been breakout, and yesterday retest"; ANF Nov 24 2026 up to 178.38 over its 172.00 top, closed
+    168.10: "shouldnt have raised highest point of base, following days were breakouts, and coming back to 172 again would
+    be the retest"; "if smth pokes above highest high we need give 2 or 3 days see the action"). The poke keeps the old top:
+    a close over it in the next 3 sessions is the breakout over the OLD top and its retest level stays the old top (ANF
+    Nov 25 close 176.96 over 172.00, retest level 171.09-172.00; CBRS Dec 2 close 122.29 over 120.44); only when it does
+    not break out, the poke's high becomes the base high once 5 sessions old with a pullback (APPN Nov 5 2026: 56.38)"""
     t = _base_try(a, j, span)
     return t[:2] if t else None
 
