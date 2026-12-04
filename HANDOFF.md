@@ -50,7 +50,7 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
-## Status of the session "Radar: EP/GAP missing names (Dec 4)" (Fri Dec 4 2026 ~7 AM ET - ; session_01PkbDakSWQATjVmPPioCX4K)
+## Status at the end of the session "Radar: EP/GAP missing names (Dec 4)" (Fri Dec 4 2026 ~7 AM - ~9 AM ET; session_01PkbDakSWQATjVmPPioCX4K)
 
 - **LIVE (the user's "go live", Fri Dec 4 2026 morning; main c854d4c, branch test/wl-added-sort): the Added column sorts on
   tap** on 1-EP/GAP and 1-UPDAY (the user: "change added column in a way it acts as other columns so i can sort it by
@@ -73,8 +73,17 @@ alone.
   buys, 30% won, +0.13R a trade (median -1R), worst drop 54R, 64% stopped in 5 days, 2026 -0.02R; 30-minute candles
   +0.15R. vs the live EP plays: 10 EMA +0.70R, 21 EMA +0.62R, gap retest +0.26R. Slices (gap under 10% +0.44R, first touch
   6-30 sessions after +0.39R) found after the fact: not trusted. Don't raise it again.
-- Left for a new session (the user): the APPN Nov 5 read (56.38) and START DAYS under the 200 SMA (another session put
-  START DAYS breakouts under the 200 SMA on 3-SETUPS live this morning, main 07d7ad7).
+- Answered, no change: EP PULLBACKS already has the gap retest, 10 EMA and 21 EMA plays (the user: "i think thats enough
+  for ep"). The rule before the CBRS change, explained to the user: the base high is the highest intraday high (the wick),
+  a breakout is a close 0.5%+ over it; a wick over the top that closed under it became the new top only once 5 sessions
+  old with a pullback (APPN: top 54.12 Nov 5-9, 56.38 from Nov 10; with the CBRS rule 56.38 from Nov 5).
+- Left for a new session (the user: "ill ponder it"): the APPN Nov 5 read (56.38) for tools/expected_reads.txt, and START
+  DAYS under the 200 SMA (another session put START DAYS breakouts under the 200 SMA on 3-SETUPS live this morning, main
+  07d7ad7; told to the user).
+- Test branches: test/wl-added-sort and test/ep-follow merged; test/ep-low-reclaim not merged (the dropped study).
+- **First things to check**: the Dec 4 evening scan writes launch.json `ep_follow` (about 35 rows, "EP/GAP follow: N names"
+  in the log); an EP name alerting from it says "1-EP/GAP, followed from its EP day"; the Added column on the user's phone
+  (their saved filter showed 5 of 60 names on 1-EP/GAP: not found, they did not send a screenshot).
 
 ## Status of the session "Radar: FFIV missing from themes (Dec 3)" (Thu Dec 3 2026 ~11:40 AM ET - ; session_01PkbDamdzF1AC1bvnjAvu4s)
 
