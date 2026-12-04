@@ -138,6 +138,33 @@ alone.
   evening: the close; the strict test above); 1-EP/GAP sends no buy alerts of its own (Dec 2: 33 of its 51 names on
   Launches, 17 on 3-SETUPS, REZI nowhere); EP pullback alerts come from the EP pullbacks list; CBRS Dec 1 was no launch
   (no 200 SMA yet, closed under the 50 EMA) and got POWER DAY + START DAY alerts.
+- **LIVE (the user's "Ok.makes sense go love" = go live, Fri Dec 4 2026 ~7:30 AM ET; branch test/start-under200 merged
+  into main; no 2-year check: no buy point changes, said to the user). NOT SEEN ON A LIVE SESSION.** **START DAYS stocks
+  under the 200 SMA on 3-SETUPS** (the user, COHR: "how we cna do so stocks like cohrs gets into our engine ...
+  beautiful breakoit above 50 ema 21 ema and above 1 month higj"; "I ditn want mess up logic of our engine buy points":
+  none is touched, follow() is unchanged). scanner/launch.py start_breakout + s3_read (L s3_start_u200 1, s3_start_stay 1):
+  1. **In**: a stock whose newest start day still holds (the Start days list's rule) and that closed over its 21 EMA,
+     50 EMA and 1-month high (the previous 20 sessions' highest high) since that start day comes onto 3-SETUPS under its
+     200 SMA too (before: only after a close over the 200 SMA, Nov 21) and the 2-closes-under-the-200-SMA rule leaves it.
+  2. **Stays**: while it is under the 200 SMA it stays on the list between its buy points as "Setting up: After the
+     breakout" (the why names the breakout, the retest zone and the next buy point); a setup of the day in the list
+     day's read comes first. Off: 2 closes in a row under the 50 EMA, the start day fails or goes stale (start_listed),
+     ADR under 3.2%, the user's x (the user asked: "how it will go off the list 2 closes below 50 correct?": yes).
+  3. **Live alerts**: the setups3 row's live `u200_ok` lifts the "3-SETUPS triggers only over the 200 SMA" block for
+     these names (radar/alerts.py main, docs/index.html runAlerts over200).
+  COHR replayed (long_bars): Nov 27 / 30 not on; Dec 1 (265.86 over 245.73) Triggered: Base breakout; Dec 2 Setting
+  up: After the breakout. Dry runs on the Dec 3 close (radar-tools setupsdry, main vs the branch): 3-SETUPS 107 -> 116,
+  none removed or changed: COHR, POWL, HUT, KGS (After the breakout), FUN (Ready 12.31) new to the engine; APP, INFQ,
+  NAMS, PRKS also shown (already on Launches: no new alerts); Launches 195 rows, Start days and gob_watch identical;
+  `--regress` the same as main. **Told to the user: COHR has no alert right now** (its retest 206.03-252.35 is not
+  armed until a close over ~279, 1.25 ADR over the level; next base high 341.76). A first build kept names over the 200
+  SMA on the list too: +29 names, 19 already on Launches: narrowed (Claude's choice, told to the user). Claude first
+  told the user COHR "would be followed" before replaying it; part 1 alone took it off again on Dec 2 (the user:
+  "basiclalu you wasted our time"): replay before promising a read. Dropped, not built: a buy over the breakout day's
+  high (COHR Dec 3 over 271.11): a new buy point, the user did not want the buy points touched. Legend (3-SETUPS) and
+  rules workbook row updated.
+- **Checked Dec 3 evening scan**: CBRS 3-SETUPS Ready, buy point 128.17 (closed 128.03, also on 2-POOL and START DAYS
+  confirmed); NEO Ready 18.29 (Launches row "In the base, day 18").
 - **Open, the user's call**: (a) **EP/GAP follow, agreed, NOT built** (the user: "ep/gap o want it to send alerts as
   well", "ok. but if name in both list then it jsut does one"): a 1-EP/GAP name followed like a Launch from its EP day,
   every buy point alerting once; today an EP under its 50 EMA leaves 3-SETUPS after 2 closes in a row under the 50 EMA
