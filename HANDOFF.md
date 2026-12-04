@@ -85,32 +85,6 @@ alone.
   in the log); an EP name alerting from it says "1-EP/GAP, followed from its EP day"; the Added column on the user's phone
   (their saved filter showed 5 of 60 names on 1-EP/GAP: not found, they did not send a screenshot).
 
-## Status of the session "Radar: FFIV missing from themes (Dec 3)" (Thu Dec 3 2026 ~11:40 AM ET - ; session_01PkbDamdzF1AC1bvnjAvu4s)
-
-- **LIVE (the user's "Go live", Thu Dec 3 2026 afternoon ET; main 3fb17ea, branch test/theme-map; radar-day `daily` re-run by
-  hand): the theme map audit.** The user: FFIV "not where in our themes", then "check everything ... map it right". Every theme
-  member and every liquid stock with no theme tested (120 sessions to Dec 1 from rreichel3's snapshots, market removed, also
-  with the tech-wide move removed) and the business checked (F5, Akamai, Rambus reports):
-  1. New theme **App Delivery & Edge Networks** (Software, ETF IGN): FFIV AKAM FSLY NTCT ATEN RDWR (the Network & App
-     Delivery group; each 0.65-0.73 with the rest, no theme fit: FFIV 0.52 Cybersecurity, AKAM 0.36). Lines (theme_lines.json):
-     App delivery & network (FFIV ATEN RDWR NTCT), CDN & edge cloud (AKAM FSLY). RDWR out of Cybersecurity's hand adds. The
-     user rejected Cybersecurity for them ("what ffiv akam has to do with cyber security").
-  2. LSCC, RMBS from Analog & Auto Semis to **Small-cap Chips & Chip IP** (0.84 each; LSCC-RMBS 0.78). RMBS does NOT move with
-     ALAB / CRDO / MRVL (the user; the industry group score 0.84 there is the shared semis move: 0.39 with it removed).
-     NXPI stays in Analog (0.80; the Dec 3 post-quantum jump of LSCC / RMBS / NXPI was one day of news). DIOD to Analog &
-     Auto Semis (hand add, 0.81; was a Small-cap Chips hand add). ASX stays in Small-cap Chips (the dry run without it: no
-     theme, under 0.6 with Semi Test & Packaging).
-  3. HPE AI Servers only (out of AI Networking); PATH AI Software & Data -> Enterprise SaaS (0.80); TDG Aerospace & Defense ->
-     Aerospace Supply Chain (A&D lines: RTX into Defense primes, Commercial aerospace line gone); OC Building Products only;
-     QNT on Quantum Computing's own list (0.54, greyed until it tightens; IPO, short history). Side effects: PTC joins
-     Enterprise SaaS (0.60), OTEX Enterprise SaaS -> Vertical & Financial Software (0.74).
-  Dry run (groupsdry on test/theme-map) as above; `--regress` identical to main. No 2-year check (membership only).
-- **Not done (the user's call)**: the 700K-share floor keeps liquid high-priced stocks out of automatic theme adds (CPAY $250M
-  a day, RS, IBP, LFUS, MYRG, CVCO, ALGT, TNK, MHO, SKY, GPOR, ARCB, TDW, WHD, HLNE, HURN, SPSC fit a theme at 0.6+); it is the
-  standard liquidity rule on every list and the portal hides those stocks too, so only all lists together. Audit file
-  (scratch, not kept): the full misfit / no-theme lists are in this section only.
-- **First thing to check**: tonight's evening scan: the new theme on the portal and Launches, LSCC / RMBS lines in Small-cap Chips.
-
 ## Status of the session "Radar: CBRS breakout question (Dec 3)" (Thu Dec 3 2026 ~11:10 AM ET - ; session_01PkbDamiVMgZMJRD37JH5jx)
 
 - **LIVE (the user's "Goblive" = go live, Thu Dec 3 2026 ~2:30 PM ET, without the 2-year check: asked, the user chose go live;
@@ -217,72 +191,6 @@ alone.
   name leaves 3-SETUPS. (d) The APPN Nov 5 read (top 56.38) for tools/expected_reads.txt.
 - **First things to check**: the Dec 3 evening scan: CBRS on 3-SETUPS (Triggered: base breakout of 128.13 on a close
   over it; else Ready 128.13) and COHR's row with the retest level 245.73.
-
-## Status at the end of the session "Radar: LSCC start day question (Dec 3)" (Thu Dec 3 2026 ~7:35 AM - afternoon ET; session_01PkbDanLihx57kZq5Ew8jo2)
-
-- **LIVE (the user's "if i gave you ok, then do it", Thu Dec 3 2026 ~noon ET; main 6bfaf12): gap out of base for 3-SETUPS
-  names.** 3-SETUPS rows never carried `gap_base_ok` (follow() leaves it out), and gob_rows / the portal skipped the stock's
-  gob_watch row (which has it) because the 3-SETUPS row came first: no 3-SETUPS-only name could get GAP OUT OF BASE (0 of
-  55 on Dec 2; every night checked since Nov 20). LSCC Dec 3: closed 121.92 under its base top 123.18, opened ~137-141, no
-  9:31 alert (it got 9:21 NEWS GAP, 9:31 EARLY, 9:35 POWER DAY + B breakout, 9:51 HVE pace). Fix: scanner/launch.py
-  setups3 sets row["live"]["gap_base_ok"] (gap_base_fields). Takes effect with tonight's evening scan. Replay: LSCC with a
-  137.50 open -> LSCC:gapbase. `--regress` identical.
-- **LIVE (the user's "go with your option", Thu Dec 3 2026; main e576b96, branch test/reclaim-start): the Reclaim start.**
-  The user's LSCC question: start Nov 9 (113.89, low 105.50) failed Nov 20 (98.31 under the low and the 21 EMA 108.93);
-  Nov 30 +10.4% on 1.2x closed 114.41 over the 21 EMA but missed "after a downtrend" (5 of 10 closes under the 21 EMA, 6
-  needed; Nov 17 closed 7 cents over it). New: within 20 sessions after the newest start day FAILED (not the stale rule),
-  the day before under the 21 EMA, the day back over it, every start-day test but the downtrend, **1x+ volume**
-  (L reclaim_rv; normal starts keep 0.8x). Start days table tag "Reclaim start", alert "RECLAIM START". Launches untouched.
-  2-year check (scanner/probe_reclaim.py, radar-data probe_reclaim.json): 345 reclaims vs 2,475 starts, ran 20%+ in 20
-  days 23% / 25%, failed in 5 days 38% / 35%; by volume 0.8-1x 20%/41%, 1-2x 22%/37%, 2x+ 34%/36% -> the user took 1x+.
-  LSCC is back on START DAYS from Nov 30 with tonight's scan. `--regress` identical.
-- Answered: LSCC is on 1-UPDAY (Added Dec 1; the user's screen hid it: Added picker or a + Filter); the 0.8x start volume
-  came Dec 1 (FPS, GLW, CIEN, VRT); HVE pace waits for the 5-minute ORH (LSCC broke 146.18 at 9:51; earliest possible ~9:33
-  on the 3-minute high: offered, no answer).
-- **LIVE (the user's "go live", Thu Dec 3 2026 afternoon; main d18b66e; from the live radar-day run of Fri Dec 4):**
-  1. **One stock, one alert a check** (test/combine-931; radar/alerts.py combine_same_stock): several alerts of one stock in
-     one check go out as one push / pop-up, the loudest leading ("LSCC GAP OUT OF BASE + EARLY: power-day gap", one line
-     each); the others stay in alerts.json as grouped items under their own keys, so every box tab still lists them. Not
-     merged: grp:, thm:, summaries, morning batches. Tested on LSCC's numbers, not in a full live run: check Fri's 9:31.
-  2. **NEWS GAP uses the 8:45 news first** (test/newsgap-845; radar/newsgap.py read_845, radar/day.py passes premarket.json):
-     the same choice as the Pre-market News column. A company catalyst = own news; a theme with no company news = "SYM SECTOR
-     NEWS GAP" + "sector news (8:45): ..." (ZS Dec 3: Post-quantum security theme, NSA / CISA); "No clear news" stays NO NEWS.
-     A sector-news gap still needs the 8% no-news gap: **agreed, no change** (Claude's advice: sector days light up a dozen
-     names; at 5% Dec 3 would only have added FTNT +7.1%, a Laggard of its line). QNT Dec 3 would read as a sector gap.
-  3. **The Leader tag before RS on every alert box line** (test/alert-role-tags): the same pill as Groups & themes (roleSpan;
-     the user: "do exact same tag we have on groups and thems, so its same everywhere"); phone text unchanged (pushes off).
-- Not on main (test only): scanner/probe_reclaim.py is on main, but its radar-tools hook (radar/study.sh `start2` running it)
-  stays on test/reclaim-start (main's study.sh keeps probe_start2). Branches test/gob-s3-fix, test/combine-931,
-  test/newsgap-845, test/alert-role-tags are merged; test/reclaim-start merged except that hook.
-  Note: `tools/replay.py --regress` on main differs from tools/expected_reads.txt at ARM, ZS and SPOT since the radar-data
-  long_bars.json refresh of Dec 3 (the same on main and every test branch: the bars, not a change); not rewritten (no new
-  read agreed).
-- Answered, no change: the ON PACE FOR HVE alert stays on the 5-minute opening range high from 9:35 (the user: "lets just
-  keep the way its"; offered: the 3-minute high from ~9:33; LSCC Dec 3: pace over its record from 9:35, alert 9:51 on 146.18).
-- **First checks Fri Dec 4**: 9:20-9:29 NEWS GAP titles (SECTOR NEWS GAP where the 8:45 grading has a theme); 9:31 combined
-  pushes (alerts.json items with grouped true under the lead); a 3-SETUPS name gapping over its base high gets GAP OUT OF
-  BASE; LSCC on START DAYS tagged Reclaim start (Nov 30); the tags in the 👀 / ⚡ / 🎯 boxes.
-
-## Status of the session "Radar: EP pullbacks Now column (Dec 3)" (Thu Dec 3 2026 ~10 PM Dec 2 - ; session_01PkbDamjvgmYzAbfLkKhtGa)
-
-- **LIVE (the user's "go live", Thu Dec 3 2026 ~12:30 AM ET; main 3f84e56; built on test/ep-gap-retest-play). NOT SEEN ON A
-  LIVE SESSION.** **EP pullbacks: the gap retest, a third play** (the user's ZS read, from "Radar: DIP list empty question
-  (Dec 2)": "after an EP/earnings gap, the retest of the gap top = the buy"). Level = the highest high of the 10 sessions
-  before the EP day, only when the EP day opened over it (ZS: 218.10, Nov 19; EP Nov 23 open 238.01); within 30 sessions;
-  READY = the 5-minute candle whose low comes within 1% over it (or under); BUY = the 21 EMA play's 15-minute rule
-  (epp.check21 with the level, no gap zone; next-morning continuation too); stop = the low since the touch; off when the
-  gap fills (under the close before the EP day). Evening scan row `pgr` (launch.py write_ep_pullback), alerts
-  `eprgr` / `epbgr` "EP PULLBACK READY / BUY - GAP RETEST" (alerts.py eppgr_items, ⚡ box "EP pullback" tab), the
-  Watchlist's EP PULLBACKS play "Gap retest", legend, rules workbook rows. ZS Nov 25 on 1-minute bars: READY 9:50 (9:50
-  candle, low 219.04), BUY the 11:00 candle $218.68 at 11:15 (218.68 > 10:45's high 218.37, > the last touch close
-  216.62), stop 214.54 (the user asked: "is the 11:00 candle the buy": yes). 2-year check (Dec 2024 - Dec 2026,
-  scanner/probe_gapretest.py on test/ep-gap-retest, radar-data probe_gapretest.json): 457 buys, 22% won, +0.26R (median
-  -1R), +117R, worst drop 58R, 76% stopped in 5 days; vs plain gaps 950 / 25% / +2.8% and the same retest stocks bought at
-  the EP open -2.9%. `--regress` identical to main. Evening scan re-run by hand after go live (check its date is Dec 2).
-  Note: a stock can fire both the 21 EMA and the gap retest alerts on the same candle (two lines).
-- Answered: the Now column is where BUY / READY / NEAR show; ADMA / DLTR Dec 2 were buys under the new 21 EMA rules but no
-  live alert came (those rules went live after the Dec 2 close). Not done (offered): NEAR in the evening plan; the "3%"
-  hover text on the Watch now box and the Now header (NEAR is 0.75 ADR).
 
 ## The user's ground rules
 
@@ -509,6 +417,16 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- Moved to the archive on Dec 4 (check there before raising one):
+  - Not done, the user's call: the 700K-share floor keeps liquid high-priced stocks out of automatic theme adds (CPAY, RS,
+    IBP ...); first check: the Dec 3 evening scan shows App Delivery & Edge Networks and LSCC / RMBS in Small-cap Chips
+    ["Radar: FFIV missing from themes (Dec 3)"].
+  - First checks Fri Dec 4 (not done): NEWS GAP / SECTOR NEWS GAP titles 9:20-9:29, the 9:31 combined pushes, GAP OUT OF BASE
+    for 3-SETUPS names, LSCC tagged Reclaim start, the role tags in the alert boxes; test only: the probe_reclaim hook on
+    test/reclaim-start; `--regress` differs at ARM, ZS, SPOT since the Dec 3 long_bars refresh (not rewritten) ["Radar: LSCC
+    start day question (Dec 3)"].
+  - Not done (offered): NEAR in the EP pullbacks evening plan; the "3%" hover text on the Watch now box and the Now header
+    (NEAR is 0.75 ADR); the gap retest play not yet seen on a live session ["Radar: EP pullbacks Now column (Dec 3)"].
 - Moved to the archive on Dec 3, afternoon (check there before raising one):
   - SKHY (Korean ADR, 6-K reports): check its Event card at its next report (late Jan); LFTO Dec 2 "HVE CONFIRMED at 9:50"
     sent at 10:10, cause not looked into ["Radar: HVE / HV1 alerts question (Dec 3)"].
