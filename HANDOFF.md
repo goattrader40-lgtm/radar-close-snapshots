@@ -180,6 +180,14 @@ alone.
   "basiclalu you wasted our time"): replay before promising a read. Dropped, not built: a buy over the breakout day's
   high (COHR Dec 3 over 271.11): a new buy point, the user did not want the buy points touched. Legend (3-SETUPS) and
   rules workbook row updated.
+- **Checked after the Dec 4 go live** (scanner.yml re-run by hand 7:30 AM ET, pre-market; lists still dated Dec 3, state
+  asof Dec 3, no phone push: eod_alerts only sends for today's close): 3-SETUPS 107 -> 115: + COHR, POWL, HUT, KGS
+  (After the breakout), FUN (Ready 12.31), APP, INFQ, NAMS, PRKS (on Launches already), each with live u200_ok; CBRS
+  Ready 128.17 and NEO Ready 18.29 unchanged; Launches 195 rows, no buy point or pattern changed. - ANF (still on
+  Launches): not the rule (both dry runs of Dec 3 evening kept it): Yahoo's Dec 3 bars were revised by this morning
+  (zones and ADRs moved by 0.01 on 15 Launches rows) and ANF's "Retest held" of Dec 3 no longer reads; not told to the
+  user as a problem to fix. **First check on a live session**: an alert of one of these names fires with the price
+  under its 200 SMA (FUN over 12.31; POWL in its retest zone 149.16-168.26).
 - **Checked Dec 3 evening scan**: CBRS 3-SETUPS Ready, buy point 128.17 (closed 128.03, also on 2-POOL and START DAYS
   confirmed); NEO Ready 18.29 (Launches row "In the base, day 18").
 - **Open, the user's call**: (a) **EP/GAP follow, agreed, NOT built** (the user: "ep/gap o want it to send alerts as
