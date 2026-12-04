@@ -67,12 +67,12 @@ alone.
   today; a safety net for an EP name that leaves Launches but stays on 1-EP/GAP. Shows from tonight's evening scan (picks.yml
   keeps the old ep_follow). `--regress` identical. The gaps the user saw: LSCC / BIIB / NTSK / SAIL no buy point yet (a
   launch attempt, no base); LFTO's END OF CYCLE WARNING mutes its buy alerts.
-- **Study running (test/ep-low-reclaim, radar-tools cmd "raw eplow" -> radar-data probe_eplow.json): the EP day low reclaim**
-  (the user: "touches ep days low (or goes below), 1st 1hr closes above it and above vwap same day / next day by 1030, i
-  only need one alert here ... is this even good buy check test"). scanner/probe_eplow.py: first touch (low within 1% over
-  the EP low or under it) in 30 sessions; BUY = the first 1-hour candle from the touch closing over the EP low and VWAP, that
-  day or the next day's 9:30-10:30 candle; stop the low since the touch; the ep_bought exits; also 30-minute candles.
-  Nothing built for alerts. The user confirmed the EP plays they have: gap retest, 10 EMA, 21 EMA.
+- **Dropped (the user, Dec 4 2026: "drop this suggestion"): the EP day low reclaim** (the user's idea: a touch of / dip under
+  the EP day's low, the first 1-hour candle closing back over it and VWAP that day or by 10:30 the next day). 2-year check
+  (scanner/probe_eplow.py on test/ep-low-reclaim, radar-tools "raw eplow", radar-data probe_eplow.json; not merged): 649
+  buys, 30% won, +0.13R a trade (median -1R), worst drop 54R, 64% stopped in 5 days, 2026 -0.02R; 30-minute candles
+  +0.15R. vs the live EP plays: 10 EMA +0.70R, 21 EMA +0.62R, gap retest +0.26R. Slices (gap under 10% +0.44R, first touch
+  6-30 sessions after +0.39R) found after the fact: not trusted. Don't raise it again.
 - Left for a new session (the user): the APPN Nov 5 read (56.38) and START DAYS under the 200 SMA (another session put
   START DAYS breakouts under the 200 SMA on 3-SETUPS live this morning, main 07d7ad7).
 
