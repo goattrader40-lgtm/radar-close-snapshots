@@ -58,14 +58,23 @@ alone.
   in the Added picker above the table; 3-SETUPS / 2-POOL keep their Section dropdown header. Portal only.
 - Answered: QNT, LSCC, LFTO were on 1-EP/GAP on the Dec 3 scan (60 names; a fresh phone browser shows 60 of 60): the
   user's phone showed 5 (a filter saved in that browser); SN is not (Dec 2 +6.5% on 1.2x, traded under the prior close).
-- **Test only (test/ep-follow, NOT live): the EP/GAP follow** (the user: "go do it ... whatever the buy is and how it
-  works"): launch.json `ep_follow` = every 1-EP/GAP name not on 3-SETUPS, followed from its EP day (s3_read ep=True: no
-  ADR / 200 SMA / 50 EMA / 62-session test), into alerts.py s3_rows and the portal's s3Live (no 200 SMA filter for them).
-  setupsdry on the Dec 3 close: 37 rows, **every one already on Launches** (the other 23 on 3-SETUPS): it adds no alert
-  today; Launches already alerts every EP name's buy points. The gaps the user sees: LSCC / BIIB / NTSK / SAIL... have no
-  buy point yet (a launch attempt, no base); LFTO's END OF CYCLE WARNING mutes its buy alerts. Waiting for the user.
-- START DAYS under the 200 SMA: the user, "let them go above 200 sma now, dont need to do anything on them yet": no change
-  (they come on 3-SETUPS once they close over it); item closed.
+- **LIVE (the user's "go live", Fri Dec 4 2026 morning; main 2ed72b5, merge of test/ep-follow): the EP/GAP follow**
+  (the user: "go do it ... whatever the buy is and how it works"): launch.json `ep_follow` = every 1-EP/GAP name not on
+  3-SETUPS, followed from its EP day (s3_read ep=True: no ADR / 200 SMA / 50 EMA / 62-session test; "Following" when no
+  section fits), into alerts.py s3_rows (one row a stock: Launches, 3-SETUPS, then this; no 200 SMA filter for them) and the
+  portal's s3Live / eodList. Merged with the other session's START DAYS under-200 change (s3free = u200_ok or ep). Rules
+  workbook row "1-EP/GAP entries". setupsdry on main (Dec 3 close): 35 rows, **every one already on Launches**: no new alert
+  today; a safety net for an EP name that leaves Launches but stays on 1-EP/GAP. Shows from tonight's evening scan (picks.yml
+  keeps the old ep_follow). `--regress` identical. The gaps the user saw: LSCC / BIIB / NTSK / SAIL no buy point yet (a
+  launch attempt, no base); LFTO's END OF CYCLE WARNING mutes its buy alerts.
+- **Study running (test/ep-low-reclaim, radar-tools cmd "raw eplow" -> radar-data probe_eplow.json): the EP day low reclaim**
+  (the user: "touches ep days low (or goes below), 1st 1hr closes above it and above vwap same day / next day by 1030, i
+  only need one alert here ... is this even good buy check test"). scanner/probe_eplow.py: first touch (low within 1% over
+  the EP low or under it) in 30 sessions; BUY = the first 1-hour candle from the touch closing over the EP low and VWAP, that
+  day or the next day's 9:30-10:30 candle; stop the low since the touch; the ep_bought exits; also 30-minute candles.
+  Nothing built for alerts. The user confirmed the EP plays they have: gap retest, 10 EMA, 21 EMA.
+- Left for a new session (the user): the APPN Nov 5 read (56.38) and START DAYS under the 200 SMA (another session put
+  START DAYS breakouts under the 200 SMA on 3-SETUPS live this morning, main 07d7ad7).
 
 ## Status of the session "Radar: FFIV missing from themes (Dec 3)" (Thu Dec 3 2026 ~11:40 AM ET - ; session_01PkbDamdzF1AC1bvnjAvu4s)
 
