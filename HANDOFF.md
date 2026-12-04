@@ -50,6 +50,23 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: EP/GAP missing names (Dec 4)" (Fri Dec 4 2026 ~7 AM ET - ; session_01PkbDakSWQATjVmPPioCX4K)
+
+- **LIVE (the user's "go live", Fri Dec 4 2026 morning; main c854d4c, branch test/wl-added-sort): the Added column sorts on
+  tap** on 1-EP/GAP and 1-UPDAY (the user: "change added column in a way it acts as other columns so i can sort it by
+  clicking it"): the second column's header is a sort button (first tap newest first, second oldest); the day filter stays
+  in the Added picker above the table; 3-SETUPS / 2-POOL keep their Section dropdown header. Portal only.
+- Answered: QNT, LSCC, LFTO were on 1-EP/GAP on the Dec 3 scan (60 names; a fresh phone browser shows 60 of 60): the
+  user's phone showed 5 (a filter saved in that browser); SN is not (Dec 2 +6.5% on 1.2x, traded under the prior close).
+- **Test only (test/ep-follow, NOT live): the EP/GAP follow** (the user: "go do it ... whatever the buy is and how it
+  works"): launch.json `ep_follow` = every 1-EP/GAP name not on 3-SETUPS, followed from its EP day (s3_read ep=True: no
+  ADR / 200 SMA / 50 EMA / 62-session test), into alerts.py s3_rows and the portal's s3Live (no 200 SMA filter for them).
+  setupsdry on the Dec 3 close: 37 rows, **every one already on Launches** (the other 23 on 3-SETUPS): it adds no alert
+  today; Launches already alerts every EP name's buy points. The gaps the user sees: LSCC / BIIB / NTSK / SAIL... have no
+  buy point yet (a launch attempt, no base); LFTO's END OF CYCLE WARNING mutes its buy alerts. Waiting for the user.
+- START DAYS under the 200 SMA: the user, "let them go above 200 sma now, dont need to do anything on them yet": no change
+  (they come on 3-SETUPS once they close over it); item closed.
+
 ## Status of the session "Radar: FFIV missing from themes (Dec 3)" (Thu Dec 3 2026 ~11:40 AM ET - ; session_01PkbDamdzF1AC1bvnjAvu4s)
 
 - **LIVE (the user's "Go live", Thu Dec 3 2026 afternoon ET; main 3fb17ea, branch test/theme-map; radar-day `daily` re-run by
