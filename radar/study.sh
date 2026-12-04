@@ -22,6 +22,13 @@ case "$CMD" in
   hvol)     # every stock's record volume (radar/hvol.py) -> radar-data hvol.json (the Saturday job's run, by hand)
     git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data && git show origin/radar-data:stocks.json > /tmp/stocks.json
     python3 radar/hvol.py /tmp/stocks.json /tmp/hvol.json && python3 radar/publish.py "record volumes" /tmp/hvol.json;;
+  eplow)    # test/ep-low-reclaim: the EP day low reclaim 2-year check (scanner/probe_eplow.py; the user, Dec 4 2026) -> radar-data probe_eplow.json
+    pip install --quiet numba numpy pandas
+    python3 scanner/fetch.py /tmp/bars.json.gz
+    git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data
+    mkdir -p /tmp/rd && git show origin/radar-data:stocks.json > /tmp/rd/stocks.json && git show origin/radar-data:themes.json > /tmp/rd/themes.json
+    python3 scanner/probe_eplow.py --bars /tmp/bars.json.gz --stocks /tmp/rd/stocks.json --out /tmp/probe_eplow.json
+    python3 radar/publish.py "EP low reclaim study" /tmp/probe_eplow.json;;
   hvedry)   # tonight's HVE list on this branch, not saved to main -> radar-data hve_dry.json (with every tagged day of 60 sessions)
     pip install --quiet numba numpy pandas
     python3 scanner/fetch.py /tmp/bars.json.gz
