@@ -70,14 +70,25 @@ alone.
   No 2-year check (the rule before Dec 3 is back). Legend (Launches "Base high") and rules workbook row updated.
 - **Agreed, no change**: CBRS Dec 3 (low 120.55 at 120.44 the day after the breakout) is no retest: "it has to go up in
   order to count as retest later, i was wrong". CBRS goes quiet until it builds a new base ("if it doesnt then its what it is").
-- **Accepted, to build on a test branch**: the 15-minute buy for the base retest and the breakout undercut & reclaim, like
-  the EP 21 EMA play (radar/epp.py check21): after the low touched the zone, the first 15-minute candle closing above the
-  high of the one before it, above the last touch candle's close, above the level (bodies' top) AND above VWAP (the user);
-  not the 3:45 candle; stop the low since the touch; the 3:45 PM "RETEST HOLDING into the close" stays as the backup.
-- **Waiting for the user (explain first)**: the retest zone's depth. The user: 1.5 ADR under the level "doesnt make sense at
-  all, i want to catch the ones hold shallow, you have real zone (high close high wick)". The 41 retests held in the agreed
-  examples: 19 in the band (or at the wick), 16 under the bodies' top by 0.25 ADR or less, 6 deeper (ZS Oct 15 0.26,
-  AXTI Apr 28 0.30 / Apr 2 0.49, GMAB Oct 8 0.40 / Oct 2 1.14, AMD Jun 9 0.83). Options put: band only / 0.25 ADR / 0.5 ADR.
+- **LIVE (the user's "go live", Fri Dec 4 2026 ~10 AM ET; main 3865a14, merge of test/retest-15m): the 15-minute BUY of a
+  breakout's retest and of the breakout undercut & reclaim** (the user: "15 mins buy i agree", "has to be above vwap as well,
+  if not then 345 regular backup end of day one"). radar/epp.py check_level15 + radar/alerts.py find_retest15, like the EP
+  21 EMA play: after the low touched the retest zone (as the pullback's new low; a low under the zone first = off today) or,
+  for the reclaim, traded under the level, the first 15-minute candle that closes above the previous candle's high, the last
+  touch candle's close, the level (bodies' top) and VWAP; not the 3:45 candle; stop the low since the touch. Same keys as the
+  3:45 PM alerts (:retest, :reclaimbo2): one buy a day, the 3:45 PM one is the backup. Charts read for names within 3% over
+  the zone top (the 1-minute check: only names that touched). Replayed on stored 1-minute bars: AZTA Nov 12 10:45 $46.18
+  (stop 43.82 hit, closed 43.86), Nov 13 12:30 $43.81, Nov 16 10:00 $45.36, SPOT Oct 29 10:00 $554.29, NTSK Oct 20 10:15
+  $19.46, DOCU Oct 7 12:00 $68.74, DOCU Oct 6 10:45 $70.08 (stop hit, no retest that evening); CAI Oct 6-8, ZS Oct 16
+  touched, no buy. Undercut & reclaim version not replayed (no such day in the data). Legend, rules workbook, alerts.py doc.
+  **NOT SEEN ON A LIVE SESSION.**
+- **Zone and ADR rules: no change** (the user: "band is my only point ... rest you keep the way it is"). The retest level is
+  the band (highest close -> highest wick); the zone 1.5 ADR under it to a quarter ADR over; breakout failed = a close 1 ADR
+  under the level.
+- **The VWAP study (for the 3:45 PM backup)**: 14 "retest held" days Sep 28 - Nov 20 with stored 1-minute bars (launches
+  rebuilt from radar-study bars_6y, a.candidate days since Jul 1): closed over VWAP 8 (next day 5 up / 3 down), under 6
+  (1 up / 5 down: FSLY Oct 6 & 13, VSH, WOLF, MSTR; LSCC Oct 8 up). At 3:45 PM under VWAP 7 (2 up / 5 down). Proposed: the
+  3:45 PM backup also over VWAP; the user's "go live" came with it, built after on a test branch (see below).
 - **Later session (the user)**: names over the 50 / 21 EMA like CBRS on neither Launches nor 3-SETUPS after a breakout.
 
 ## Status of the session "Radar: FFIV missing from themes (Dec 3)", day 2 (Fri Dec 4 2026, from ~8 AM ET; session_01PkbDamdzF1AC1bvnjAvu4s; day 1 is in the archive)
