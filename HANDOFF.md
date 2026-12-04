@@ -50,6 +50,36 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: CBRS base-high rule review (Dec 4)" (Fri Dec 4 2026 ~8 AM ET - ; session_01PkbDajidjj5PYMVJw1NFWS)
+
+- **LIVE (the user's "rule1 go live", Fri Dec 4 2026 ~8:40 AM ET; main ea12c14, merge of test/attempt-top-off; picks.yml
+  re-run by hand 8:44): rule 1 of Dec 3 OFF (L attempt_top 0): a try that stays inside keeps the base top.** Rule 2 (the
+  half-ADR test only under a NEAR higher high, inner_far 25) stays. The user: "cbrs december 1st shouldnt have raised base
+  high ... the day before yesterday would have been breakout"; ANF Nov 24 "shouldnt have raised highest point of base,
+  following days were breakouts, and coming back to 172 again would be the retest"; "if smth pokes above highest high we
+  need give 2 or 3 days see the action". The old wait is back: a close over the old top in the next 3 sessions is the
+  breakout over the OLD top, its retest level stays that top; only without a breakout the poke's high becomes the base high
+  (5 sessions old + a 1.25 ADR pullback: APPN Nov 5 2026 56.38). Replayed on real bars (CBRS, NEO added to radar-data
+  long_bars.json, all 35 old symbols kept, refreshed to Dec 3): ANF Nov 25 breakout over 172.00, retest 171.09-172.00 (zone
+  155.96-173.61; was 178.38); CBRS Dec 2 base breakout over 120.44 (0.91x), next base high 222.50 (Sep 8); NEO Dec 2 base
+  breakout over 17.67, next buy point 20.15. `--regress`: 13 differences (the 13 old tight-days ones; APPN Nov 5 back to
+  expected_reads). Launches 195 rows, none added / removed: NEO buy 18.29 -> 20.15 + retest 17.67; retest levels ANF wick
+  178.38 -> 172.00, TRAX 43.37 -> 38.17, VVV 36.84 -> 36.60, XMTR 111.29 -> 111.07; ACHC leg 0 -> 1. **3-SETUPS keeps last
+  night's rows today** (CBRS Ready 128.17, NEO Ready 18.29); tonight's scan drops CBRS and NEO (dry run: their next base highs
+  are far; CBRS is on no other alert list: no 200 SMA, not on Launches) and adds OKTA (Ready 235.00, cause not checked).
+  No 2-year check (the rule before Dec 3 is back). Legend (Launches "Base high") and rules workbook row updated.
+- **Agreed, no change**: CBRS Dec 3 (low 120.55 at 120.44 the day after the breakout) is no retest: "it has to go up in
+  order to count as retest later, i was wrong". CBRS goes quiet until it builds a new base ("if it doesnt then its what it is").
+- **Accepted, to build on a test branch**: the 15-minute buy for the base retest and the breakout undercut & reclaim, like
+  the EP 21 EMA play (radar/epp.py check21): after the low touched the zone, the first 15-minute candle closing above the
+  high of the one before it, above the last touch candle's close, above the level (bodies' top) AND above VWAP (the user);
+  not the 3:45 candle; stop the low since the touch; the 3:45 PM "RETEST HOLDING into the close" stays as the backup.
+- **Waiting for the user (explain first)**: the retest zone's depth. The user: 1.5 ADR under the level "doesnt make sense at
+  all, i want to catch the ones hold shallow, you have real zone (high close high wick)". The 41 retests held in the agreed
+  examples: 19 in the band (or at the wick), 16 under the bodies' top by 0.25 ADR or less, 6 deeper (ZS Oct 15 0.26,
+  AXTI Apr 28 0.30 / Apr 2 0.49, GMAB Oct 8 0.40 / Oct 2 1.14, AMD Jun 9 0.83). Options put: band only / 0.25 ADR / 0.5 ADR.
+- **Later session (the user)**: names over the 50 / 21 EMA like CBRS on neither Launches nor 3-SETUPS after a breakout.
+
 ## Status of the session "Radar: FFIV missing from themes (Dec 3)", day 2 (Fri Dec 4 2026, from ~8 AM ET; session_01PkbDamdzF1AC1bvnjAvu4s; day 1 is in the archive)
 
 - **LIVE (the user's "go live others you mentioned", Fri Dec 4 2026 ~8:25 AM ET; main f567632, branch test/theme-map2):
