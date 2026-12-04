@@ -57,7 +57,11 @@ Alerts, each stock and kind once a day (alerts.json keeps what was sent, on the 
               under the top of the broken base's bodies to a quarter ADR over its wick top), after a real pullback (1.5
               ADRs off the high since) and having closed 1.25 ADRs away first; with the 10 / 21 / 50 EMA there if they are
               (GMAB Oct 2 2026: down to 33.72 under its 34.63 level, the 21 EMA 34.39 there)
-  retest      from 3:45 PM: today's low came into that zone as the pullback's new low and it trades back over the
+  retest      the 15-minute BUY (find_retest15, radar/epp.py check_level15; the user, Dec 4 2026): after today's low
+              touched that zone, the first 15-minute candle closing above the previous candle's high, the last touch
+              candle's close, the bodies' top and VWAP; stop the low since the touch; the reclaim (reclaimbo2) the same
+              way after trading under the level. The same key: when no candle triggered, the 3:45 PM one below is the backup.
+              from 3:45 PM: today's low came into that zone as the pullback's new low and it trades back over the
               bodies' top and the 21 EMA: the retest holding into the close (the buy: at the close, if it holds); high
               priority with an EMA there too. The scan after the close confirms it (radar/eod_alerts.py). One per breakout
               (GMAB Oct 2 2026: down to 33.72 under 34.63, back to 34.75 over it and the 21 EMA; ANF Aug 17-18 closed
@@ -2274,6 +2278,71 @@ def find_epp(live, now, sent, state, bars_of=None, fast=False, day_bars_of=None)
     return out
 
 
+RT15_FETCH_PCT = 3.0                # a name's 1-minute chart is read when its price is within this % over the zone top, or once touched
+
+
+def find_retest15(live, doc, now, sent, state, bars_of=None, fast=False):
+    """the 15-minute BUY of a base breakout's retest and of its breakout undercut & reclaim (the user, Dec 4 2026: "15 mins buy
+    i agree", "has to be above vwap as well, if not then 345 regular backup end of day one"; the rule: radar/epp.py
+    check_level15, like the EP 21 EMA play). Launches, laggards and 3-SETUPS rows with tonight's retest zone (armed:
+    retest_away) or a reclaim level. The same keys as the 3:45 PM alerts (:retest, :reclaimbo2): one buy a day, the 15-minute
+    one first; the 3:45 PM "holding into the close" stays the backup when no 15-minute candle triggered. The 1-minute check
+    (fast) only reads the names that already touched"""
+    out, rows = [], live["rows"]
+    bars_of = bars_of or chart_bars_today
+    nowm = now.hour * 60 + now.minute - 570
+    if nowm < 30:                                         # the first 15-minute candle after a touch candle: 10:00 at the earliest
+        return out
+    memo = state.setdefault("rt15", {})
+    fetched = 0
+    for r in doc.get("launches", []) + doc.get("laggards", []) + s3_rows(doc):
+        sym = r.get("symbol")
+        q = rows.get(sym)
+        if not q or not q[0] or (r.get("cycle_warn") or "").startswith("END OF CYCLE") or gob_of(r, q):
+            continue
+        price, tvs, adr = q[0], r.get("tv") or sym, r.get("adr_pct") or 5.0
+        z, lvb, rl = r.get("retest_zone"), r.get("retest_level"), r.get("reclaim_level")
+        if z and lvb and r.get("retest_away"):
+            key, lv = f"{sym}:retest", lvb
+            need = min(r.get("retest_need_low") or 0, 1e9 if r.get("retest_testing") else (r.get("retest_low") or 1e9))
+            top, bottom = min(z[1], need), z[0]
+        elif rl:
+            key, lv, top, bottom = f"{sym}:reclaimbo2", rl, rl, 0
+        else:
+            continue
+        if key in sent or memo.get(key) == "off":
+            continue
+        if not memo.get(key) and (fast or price > top * (1 + RT15_FETCH_PCT / 100)):
+            continue
+        if fetched >= EPP_MAX_FETCH:
+            break
+        bars, fetched = bars_of(sym), fetched + 1
+        if not bars:
+            continue
+        res = epp.check_level15(bars, lv, top, bottom, now_min=nowm)
+        if res["off"]:
+            memo[key] = "off"
+            print(f"{key}: the 15-minute retest is off, today's low {res['low']} under the zone {bottom}")
+            continue
+        if res["touch"]:
+            memo[key] = "touched"
+        if not res["buy"]:
+            continue
+        end, px, stop, vw, start, ph, lt = res["buy"]
+        risk = 100 * (px / stop - 1)
+        lvw = r.get("retest_level_wick") or lv
+        lvs = f"${lv:.2f}" + (f"-${lvw:.2f}" if key.endswith(":retest") and lvw > lv * 1.001 else "")
+        what = ("RETEST BUY" if key.endswith(":retest") else "BREAKOUT UNDERCUT & RECLAIM BUY")
+        out.append((key, f"{sym} {what} (15-min) ${px:.2f}",
+                    f"the {epp.hhmm(start)}-{epp.hhmm(end)} 15-minute candle closed ${px:.2f} over the previous candle's high ${ph:.2f},"
+                    f" the last touch candle's close ${lt:.2f}, the breakout level {lvs} and VWAP ${vw:.2f}"
+                    f" · touched at {epp.hhmm(res['touch'][0])} (low ${res['touch'][1]:.2f}"
+                    + (f", zone ${z[0]:.2f}-${z[1]:.2f}" if key.endswith(":retest") else "") + ")"
+                    f" · stop ${stop:.2f}, the low since the touch: risk {risk:.1f}% = {risk / adr:.1f} ADR"
+                    f" · broken {r.get('retest_from') or r.get('last_breakout_date')} · leg {r.get('leg')}" + since(r), "high", tvs))
+    return out
+
+
 def epp21_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_of=chart_bars_day):
     """the 21 EMA play's READY / BUY (radar/epp.py check21; the user, Dec 2 2026: HAWK Nov 25 READY on the 9:40 candle, BUY
     on the 10:30 15-minute candle $16.14; DLTR Dec 1 READY on the 2:50 candle, BUY on the 3:30 candle $143.07, and again
@@ -2981,6 +3050,12 @@ def main():
             found += find_epp(live, now, sent, state, fast=fast)
         except Exception as e:                          # never at the cost of the other alerts
             print(f"EP pullback alerts: {e!r}", file=sys.stderr)
+        try:                                            # the 15-minute retest / reclaim buy wins over the 3:45 PM one (same key)
+            r15 = find_retest15(live, doc, now, sent, state, fast=fast)
+            k15 = {a[0] for a in r15}
+            found = [a for a in found if a[0] not in k15] + r15
+        except Exception as e:                          # never at the cost of the other alerts
+            print(f"15-minute retest alerts: {e!r}", file=sys.stderr)
     try:                                                # parabolic shorts: the GAP UP heads-up from 9:31, the rest from 9:35
         found += find_para(now, sent, state, early=early)
     except Exception as e:                              # never at the cost of the other alerts

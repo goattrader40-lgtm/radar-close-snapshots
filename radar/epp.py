@@ -146,6 +146,54 @@ def carry21(bars, level, gap_top):
     return (c[touch[-1]][2], c[max(c)][0])
 
 
+def check_level15(bars, level, top, bottom, now_min=None):
+    """the 15-minute buy of a base breakout's retest and of its undercut & reclaim (the user, Dec 4 2026: "15 mins buy i agree",
+    like the EP 21 EMA play below, check21, "has to be above vwap as well, if not then 345 regular backup end of day one").
+    level = the breakout level (the bodies' top: ANF 171.09); top = the zone's top a low has to reach (the retest: the zone top
+    and the pullback's new low; the reclaim: the level itself); bottom = a low under it before a buy = off (the retest failed:
+    too deep; 0 for the reclaim).
+    TOUCH = a 15-minute candle whose low is at or under top. BUY = the first 15-minute candle after a touch candle that CLOSES
+    above the high of the 15-minute candle before it, above the close of the last touch candle, above the level and above
+    VWAP (at that candle's last minute). Not the 3:45-4:00 candle (the 3:45 PM "holding into the close" alert is the backup).
+    Stop = the lowest low since the first touch.
+    Returns {"touch": (minute, low) | None, "buy": (end, price, stop, vwap, start, prev_high, last_touch) | None, "off", "low", "vwap"}"""
+    bars = sorted(b for b in bars if b and b[0] is not None and 0 <= b[0] < 390)
+    out = {"touch": None, "buy": None, "off": False, "low": None, "vwap": None}
+    if now_min is not None:
+        bars = [b for b in bars if b[0] < now_min]
+    if not bars:
+        return out
+    vw, lows = vwap_lows(bars)
+    out["low"], out["vwap"] = lows[-1], vw[-1]
+    c = {}                                       # 15-minute candles: open, high, low, close, last bar index
+    for j, b in enumerate(bars):
+        w = b[0] // CANDLE
+        if w not in c:
+            c[w] = [b[1], b[2], b[3], b[4], j]
+        else:
+            c[w][1] = max(c[w][1], b[2]); c[w][2] = min(c[w][2], b[3]); c[w][3] = b[4]; c[w][4] = j
+    done = [w for w in sorted(c) if now_min is None or (w + 1) * CANDLE <= now_min]
+    last_touch, first = None, None
+    for w in done:
+        o, h, lo, cl, j = c[w]
+        if bottom and lows[j] < bottom:          # under the zone before a buy: no retest today
+            out["off"] = True
+            return out
+        prev = c.get(w - 1)
+        if (last_touch is not None and prev is not None and w < LAST_WINDOW and cl > prev[1] and cl > last_touch
+                and cl > level and cl > vw[j]):
+            out["buy"] = ((w + 1) * CANDLE, cl, lows[j], vw[j], w * CANDLE, prev[1], last_touch)
+            return out
+        if lo <= top:
+            last_touch = cl
+            if first is None:
+                first = (next((b[0] for b in bars if b[0] // CANDLE == w and b[3] <= top), w * CANDLE), lo)
+                out["touch"] = first
+    if bottom and lows[-1] < bottom:
+        out["off"] = True
+    return out
+
+
 def check21(bars, level, gap_top, gap_line, prior_low=None, now_min=None, carry=None):
     """the 21 EMA play today from its 1-minute bars (the user, Dec 2 2026, HAWK Nov 25).
     level = the 21 EMA at the last close; gap_top = the gap zone's top (the high of the day before the EP day, capped at the
