@@ -3169,6 +3169,7 @@ def main():
             q_, b_ = live["rows"].get(sym_), chart_bars_today(sym_)
             vw_ = epp.vwap_lows(sorted(b_))[0][-1] if b_ else None
             if q_ and vw_ and q_[0] <= vw_:
+                prio = "default"                        # quieter than the over-VWAP one (the user's OK, Dec 4 2026)
                 title += " · UNDER VWAP (weaker)"
                 msg += f" · UNDER VWAP ${vw_:.2f}: weaker (of 7 retests held under VWAP at 3:45 PM, 5 were lower the next day)"
             elif vw_:
