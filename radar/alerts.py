@@ -3161,6 +3161,16 @@ def main():
                 print(f"{key}: today's low {lo_} not in the zone {z_} as a new pullback low (under {need_}), not sent")
                 continue
             msg += f" · today's low ${lo_:.2f}"
+        if title is not None and key.endswith((":retest", ":reclaimbo2")) and "into the close" in title:
+            # the 3:45 PM backup (no 15-minute BUY today) holds over VWAP too, like the 15-minute buy (the user, Dec 4 2026:
+            # "has to be above vwap as well"; 14 retests held Sep 28 - Nov 20: under VWAP at 3:45 PM 7, the next day 5 lower)
+            sym_ = key.split(":")[0]
+            q_, b_ = live["rows"].get(sym_), chart_bars_today(sym_)
+            vw_ = epp.vwap_lows(sorted(b_))[0][-1] if b_ else None
+            if not (q_ and vw_ and q_[0] > vw_):
+                print(f"{key}: ${q_[0] if q_ else None} not over VWAP {vw_}, not sent")
+                continue
+            msg += f" · over VWAP ${vw_:.2f}"
         if title is not None and key.endswith(":retest"):
             # and over the 10 EMA, unless today's low tested the 21 EMA (ARM Mar 30 2026 closed under its 10 EMA with the
             # 21 EMA far under: no retest; Apr 7 down under the 21 EMA and back: the retest + 21 EMA)
