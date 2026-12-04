@@ -1,6 +1,6 @@
 # Setups — 2026-12-03
 
-**1-EP/GAP** 60 · **1-UPDAY** 166 · **2-POOL** 343 · **3-SETUPS** 107
+**1-EP/GAP** 60 · **1-UPDAY** 166 · **2-POOL** 343 · **3-SETUPS** 115
 
 TradingView import files are in [`tradingview/`](tradingview/) (Watchlist menu → Import list).
 
@@ -12,7 +12,7 @@ Triggered today / Ready (the trigger within 0.7 ADR) / Setting up, from the Laun
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | CWK | Triggered today: 21 EMA retest | A | Pop out of the consolidation (in base) | 13.82 | +0.0% |  | 4.11% | 2-POOL |
 | 2 | JHX | Triggered today: 21 EMA retest | A+ | Pop out of the consolidation (in base) | 28.43 | +0.0% | flat top 29.8 | 3.94% | 2-POOL |
-| 3 | TOST | Triggered today: 21 EMA retest | A+ | Inner base (last 20 days) | 35.99 | +1.0% | flat top 36.02 | 4.25% | 2-POOL |
+| 3 | TOST | Triggered today: 21 EMA retest | A+ | Inner base (last 20 days) | 35.99 | +1.0% | flat top 36.02 | 4.27% | 2-POOL |
 | 4 | DLTR | Triggered today: Retest held | A | Bull flag (trendline) | 150.06 | +1.1% | flag line 150.06 | 3.99% | 1-EP/GAP |
 | 5 | RPD | Triggered today: Breakout | A | Base top | 18.56 | +2.3% |  | 8.32% | 2-POOL |
 | 6 | VCEL | Triggered today: Breakout | A | Tight flag | 62.49 | +1.3% |  | 4.17% | 1-EP/GAP |
@@ -27,26 +27,26 @@ Triggered today / Ready (the trigger within 0.7 ADR) / Setting up, from the Laun
 | 15 | GRND | Triggered today: 21 EMA retest |  | Base top | 16.41 | +10.4% |  | 5.63% | 2-POOL |
 | 16 | ENOV | Triggered today: 21 EMA retest | A | Base top | 29.89 | +9.8% | level 29.89, flat top 29.89 | 4.75% | 1-EP/GAP |
 | 17 | LYFT | Triggered today: 21 EMA retest | A | Inner base (last 20 days) | 18.83 | +10.6% | pullback tight day 17.27 | 4.94% | 2-POOL |
-| 18 | ARDT | Triggered today: 21 EMA retest |  | Base breakout | 18.57 | +14.2% |  | 5.45% | 1-UPDAY |
-| 19 | ANF | Triggered today: Retest held | A |  |  |  |  | 5.89% | 1-EP/GAP |
-| 20 | BIP | Triggered today: Retest held | A+ |  |  |  | inside day triggered 46.51 | 4.37% | 1-UPDAY |
-| 21 | DNLI | Triggered today: Base breakout | A |  |  |  |  | 4.7% | 1-UPDAY |
-| 22 | ELF | Triggered today: Base breakout | A | Base breakout |  |  |  | 5.71% | 2-POOL |
-| 23 | EXTR | Triggered today: Base breakout | A |  |  |  |  | 5.34% | 1-UPDAY |
-| 24 | GEO | Triggered today: Base breakout | A | Qullamaggie breakout |  |  |  | 5.46% | 1-UPDAY |
-| 25 | GNRC | Triggered today: Base breakout | A |  |  |  |  | 5.57% | 1-UPDAY |
-| 26 | NET | Triggered today: Base breakout | A |  |  |  |  | 6.72% | 1-EP/GAP |
-| 27 | NXPI | Triggered today: Base breakout | A |  |  |  |  | 5.31% | 2-POOL |
-| 28 | PANW | Triggered today: Base breakout | A |  |  |  | inside day triggered 407.05 | 5.88% | 1-EP/GAP |
-| 29 | RAL | Triggered today: Base breakout | A |  |  |  |  | 5.06% | 2-POOL |
-| 30 | S | Triggered today: Base breakout | A |  |  |  |  | 5.82% | 1-UPDAY |
-| 31 | TENB | Triggered today: Breakout | A+ | Qullamaggie breakout |  |  |  | 7.18% | 1-UPDAY |
-| 32 | ZS | Triggered today: Base breakout | A |  |  |  |  | 6.61% | 1-EP/GAP |
-| 33 | CSQR | Ready: Pop out of the consolidation (in base) |  | Pop out of the consolidation (in base) | 16.73 | +0.0% |  | 6.65% | 2-POOL |
-| 34 | FTDR | Ready: Pop out of the consolidation (in base) | A+ | Pop out of the consolidation (in base) | 95.23 | +0.0% | flat top 98.48 | 4.48% | 2-POOL |
-| 35 | CBRS | Ready: Base top |  | Base top | 128.17 | +0.1% |  | 10.94% | 2-POOL |
-| 36 | CHYM | Ready: Base top | A | Base top | 35.55 | +0.1% |  | 4.46% | 1-EP/GAP |
-| 37 | CELH | Ready: Base top | A+ | Base top | 33.69 | +0.3% |  | 6.61% | 1-UPDAY |
+| 18 | ARDT | Triggered today: 21 EMA retest |  | Base breakout | 18.57 | +14.2% |  | 5.47% | 1-UPDAY |
+| 19 | BIP | Triggered today: Retest held | A+ |  |  |  | inside day triggered 46.51 | 4.37% | 1-UPDAY |
+| 20 | DNLI | Triggered today: Base breakout | A |  |  |  |  | 4.7% | 1-UPDAY |
+| 21 | ELF | Triggered today: Base breakout | A | Base breakout |  |  |  | 5.71% | 2-POOL |
+| 22 | EXTR | Triggered today: Base breakout | A |  |  |  |  | 5.34% | 1-UPDAY |
+| 23 | GEO | Triggered today: Base breakout | A | Qullamaggie breakout |  |  |  | 5.46% | 1-UPDAY |
+| 24 | GNRC | Triggered today: Base breakout | A |  |  |  |  | 5.57% | 1-UPDAY |
+| 25 | NET | Triggered today: Base breakout | A |  |  |  |  | 6.72% | 1-EP/GAP |
+| 26 | NXPI | Triggered today: Base breakout | A |  |  |  |  | 5.31% | 2-POOL |
+| 27 | PANW | Triggered today: Base breakout | A |  |  |  | inside day triggered 407.05 | 5.88% | 1-EP/GAP |
+| 28 | RAL | Triggered today: Base breakout | A |  |  |  |  | 5.06% | 2-POOL |
+| 29 | S | Triggered today: Base breakout | A |  |  |  |  | 5.82% | 1-UPDAY |
+| 30 | TENB | Triggered today: Breakout | A+ | Qullamaggie breakout |  |  |  | 7.18% | 1-UPDAY |
+| 31 | ZS | Triggered today: Base breakout | A |  |  |  |  | 6.61% | 1-EP/GAP |
+| 32 | CSQR | Ready: Pop out of the consolidation (in base) |  | Pop out of the consolidation (in base) | 16.73 | +0.0% |  | 6.65% | 2-POOL |
+| 33 | FTDR | Ready: Pop out of the consolidation (in base) | A+ | Pop out of the consolidation (in base) | 95.23 | +0.0% | flat top 98.48 | 4.48% | 2-POOL |
+| 34 | CBRS | Ready: Base top |  | Base top | 128.17 | +0.1% |  | 10.94% | 2-POOL |
+| 35 | CHYM | Ready: Base top | A | Base top | 35.55 | +0.1% |  | 4.46% | 1-EP/GAP |
+| 36 | CELH | Ready: Base top | A+ | Base top | 33.69 | +0.3% |  | 6.61% | 1-UPDAY |
+| 37 | NAMS | Ready: Base top |  | Base top | 26.19 | +0.4% |  | 6.99% | 1-UPDAY |
 | 38 | VERX | Ready: Bull flag (trendline) | A | Bull flag (trendline) | 18.66 | +0.2% | flag trendline 18.66 | 4.27% | 1-EP/GAP |
 | 39 | PINS | Ready: Base top |  | Base top | 21.6 | +0.3% |  | 5.35% | 1-UPDAY |
 | 40 | KYMR | Ready: Base top | A | Base top | 180.0 | +0.7% | inside day triggered 178.63 | 6.58% | 1-EP/GAP |
@@ -60,13 +60,13 @@ Triggered today / Ready (the trigger within 0.7 ADR) / Setting up, from the Laun
 | 48 | FRVO | Ready: Base top |  | Base top | 13.28 | +2.8% |  | 11.73% | 2-POOL |
 | 49 | ZYME | Ready: Pop out of the consolidation (in base) |  | Pop out of the consolidation (in base) | 29.57 | +1.3% |  | 5.37% | 2-POOL |
 | 50 | EPAM | Ready: Tight days' high (2 days) | A+ | Tight days' high (2 days) | 168.22 | +1.0% | level 168.56, flat top 168.56 | 4.0% | 1-EP/GAP |
-| 51 | RYTM | Ready: Tight flag | A | Tight flag | 122.0 | +1.3% | coil 120.87 | 5.15% | 1-UPDAY |
+| 51 | RYTM | Ready: Tight flag | A | Tight flag | 122.0 | +1.3% | coil 120.87 | 5.16% | 1-UPDAY |
 | 52 | FROG | Ready: Base top | A | Base top | 121.85 | +2.3% |  | 8.07% | 1-EP/GAP |
 | 53 | PRM | Ready: Inner base (last 20 days) | A+ | Inner base (last 20 days) | 31.96 | +1.4% |  | 5.01% | 2-POOL |
 | 54 | IVZ | Ready: Base top |  | Base top | 29.74 | +1.3% |  | 3.8% | 2-POOL |
 | 55 | ANRO | Ready: Ascending triangle | B | Ascending triangle | 33.5 | +3.5% | level 33.5 | 9.74% | 1-UPDAY |
-| 56 | VIRT | Ready: Base top | A+ | Base top | 60.58 | +1.6% |  | 4.61% | 1-UPDAY |
-| 57 | VERA | Ready: Base top | A | Base top | 37.14 | +2.3% |  | 6.24% | 1-UPDAY |
+| 56 | VIRT | Ready: Base top | A+ | Base top | 60.58 | +1.6% |  | 4.63% | 1-UPDAY |
+| 57 | VERA | Ready: Base top | A | Base top | 37.14 | +2.3% |  | 6.25% | 1-UPDAY |
 | 58 | KTB | Ready: Tight days' high (4 days) | A | Tight days' high (4 days) | 84.36 | +1.7% | level 84.9 | 4.39% | 1-UPDAY |
 | 59 | VVV | Ready: Base top | A | Base top | 39.47 | +1.7% |  | 4.22% | 1-UPDAY |
 | 60 | CXW | Ready: Base top |  | Base top | 33.2 | +2.2% | flat top 33.2 | 5.28% | 2-POOL |
@@ -75,48 +75,56 @@ Triggered today / Ready (the trigger within 0.7 ADR) / Setting up, from the Laun
 | 63 | BBIO | Ready: Inner base (last 20 days) | A | Inner base (last 20 days) | 92.25 | +1.9% | level 93.42 | 4.04% | 1-UPDAY |
 | 64 | PRCH | Ready: Tight days' high (2 days) | A | Tight days' high (2 days) | 22.31 | +2.3% | level 22.66 | 5.05% | 1-EP/GAP |
 | 65 | SPHR | Ready: Inner base (last 20 days) | A | Inner base (last 20 days) | 139.87 | +2.9% |  | 5.57% | 1-UPDAY |
-| 66 | AMTM | Ready: Base top | A | Base top | 25.57 | +2.4% | inside day triggered 24.58 | 4.63% | 1-EP/GAP |
-| 67 | MPWR | Ready: Base top |  | Base top | 1513.49 | +3.8% |  | 7.22% | 2-POOL |
-| 68 | TMDX | Ready: Base top | A | Base top | 98.78 | +3.1% | level 99.0 | 5.95% | 1-EP/GAP |
-| 69 | AVEX | Ready: Base top |  | Base top | 17.68 | +5.7% |  | 10.49% | 2-POOL |
-| 70 | ABSI | Ready: Base top |  | Base top | 11.22 | +5.7% |  | 10.53% | 1-UPDAY |
-| 71 | ADPT | Ready: Base top | A | Base top | 32.21 | +3.4% | level 32.21 | 6.0% | 1-UPDAY |
-| 72 | RBRK | Ready: Base top |  | Base top | 123.65 | +4.1% | flat top 123.83 | 7.13% | 1-UPDAY |
-| 73 | NEO | Ready: Base top |  | Base top | 18.29 | +3.4% |  | 5.23% | 1-EP/GAP |
-| 74 | VRDN | Ready: Tight flag | A | Tight flag | 40.0 | +3.7% | inside day 39.29 | 5.52% | 1-EP/GAP |
-| 75 | ENR | Ready: Bull flag (trendline) | A | Bull flag (trendline) | 28.62 | +3.0% | coil 27.97 | 4.47% | 1-EP/GAP |
-| 76 | BLLN | Setting up: 21 EMA retest setup |  | Pop out of the consolidation (in base) | 106.42 | +0.0% |  | 6.72% | 2-POOL |
-| 77 | BRKR | Setting up: 21 EMA retest setup | A | Pop out of the consolidation (in base) | 62.17 | +1.2% |  | 5.59% | 2-POOL |
-| 78 | PENN | Setting up: Bull flag forming | A | Bull flag (trendline) | 18.62 | +1.0% | flag trendline 18.62 | 4.05% | 2-POOL |
-| 79 | HPQ | Setting up: 21 EMA retest setup |  | Base top | 32.49 | +3.0% |  | 4.24% | 1-EP/GAP |
-| 80 | VSAT | Setting up: 21 EMA retest setup |  | Inner base (last 20 days) | 79.63 | +6.2% |  | 8.49% | 1-UPDAY |
-| 81 | RKT | Setting up: 21 EMA retest setup | A | Base top | 15.4 | +3.4% |  | 4.31% | 1-UPDAY |
-| 82 | LION | Setting up: 21 EMA retest setup | A | Base top | 14.52 | +3.5% | level 14.63 | 3.76% | 1-UPDAY |
-| 83 | BLMN | Setting up: 21 EMA retest setup | A | Inner base (last 20 days) | 11.81 | +6.1% |  | 6.46% | 1-UPDAY |
-| 84 | ZETA | Setting up: 21 EMA retest setup |  | Ascending triangle | 38.8 | +6.9% |  | 7.12% | 2-POOL |
-| 85 | KSS | Setting up: 21 EMA retest setup | A+ | Tight flag | 28.78 | +6.0% |  | 5.91% | 1-UPDAY |
-| 86 | GH | Setting up: 21 EMA retest setup |  | Base top | 177.77 | +6.4% |  | 6.05% | 2-POOL |
-| 87 | PPLI | Setting up: 21 EMA retest setup | A | Base top | 44.95 | +4.1% |  | 3.52% | 1-UPDAY |
-| 88 | SYRE | Setting up: 21 EMA retest setup | A | Base top | 110.64 | +6.8% | level 110.64, flat top 108.99 | 5.87% | 1-UPDAY |
-| 89 | EAT | Setting up: 21 EMA retest setup | A | Base top | 225.39 | +5.5% |  | 4.45% | 2-POOL |
-| 90 | CRL | Setting up: 21 EMA retest setup | A | Base top | 379.63 | +5.6% |  | 4.35% | 1-UPDAY |
-| 91 | BHVN | Setting up: 21 EMA retest setup | A | Inner base (last 20 days) | 15.82 | +9.6% |  | 7.11% | 2-POOL |
-| 92 | GLOB | Setting up: Bull flag forming | A+ | Bull flag (trendline) | 49.25 | +7.2% |  | 5.36% | 1-UPDAY |
-| 93 | ORKA | Setting up: 21 EMA retest setup | A | Base breakout | 113.24 | +8.1% | level 113.24 | 5.93% | 1-UPDAY |
-| 94 | HUM | Setting up: 21 EMA retest setup | A | Base top | 462.87 | +7.2% |  | 4.89% | 2-POOL |
-| 95 | CNH | Setting up: 21 EMA retest setup |  | Base top | 13.25 | +7.2% | flat top 12.83 | 4.82% | 1-UPDAY |
-| 96 | TRVI | Setting up: 21 EMA retest setup | A | Base top | 17.32 | +10.7% |  | 6.99% | 1-UPDAY |
-| 97 | RSKD | Setting up: 21 EMA retest setup | A | Base top | 11.13 | +9.1% |  | 5.71% | 1-UPDAY |
-| 98 | CNXC | Setting up: 21 EMA retest setup | A+ | Base top | 36.07 | +9.4% | flag line 32.54 | 5.7% | 1-UPDAY |
-| 99 | MRNA | Setting up: 21 EMA retest setup |  | Base breakout | 280.8 | +14.2% |  | 7.56% | 1-UPDAY |
-| 100 | MMYT | Setting up: 21 EMA retest setup | A | Base top | 56.94 | +9.1% |  | 4.32% | 2-POOL |
-| 101 | MOH | Setting up: 21 EMA retest setup |  | Base top | 234.31 | +11.5% | flat top 213.68 | 5.31% | 2-POOL |
-| 102 | DPC | Setting up: 21 EMA retest setup |  | Base top | 46.5 | +26.9% |  | 8.08% | 2-POOL |
-| 103 | REAL | Setting up: 21 EMA undercut & reclaim setup |  | Base breakout | 15.01 | +26.1% |  | 7.7% | 1-UPDAY |
-| 104 | ADMA | Setting up: 21 EMA retest setup | A+ | Base forming (no pattern yet) |  |  | coil 13.47 | 5.13% | 1-EP/GAP |
-| 105 | IRON | Setting up: 21 EMA retest setup | A | Base forming (no pattern yet) |  |  |  | 4.86% | 1-EP/GAP |
-| 106 | RBLX | Setting up: 21 EMA retest setup | A |  |  |  | level 59.06 | 5.99% | 1-UPDAY |
-| 107 | WWW | Setting up: 21 EMA retest setup | A |  |  |  |  | 4.94% | 1-UPDAY |
+| 66 | AMTM | Ready: Base top | A | Base top | 25.57 | +2.4% | inside day triggered 24.58 | 4.64% | 1-EP/GAP |
+| 67 | FUN | Ready: Base top |  | Base top | 12.31 | +4.2% | level 12.4 | 7.93% | 2-POOL |
+| 68 | MPWR | Ready: Base top |  | Base top | 1513.49 | +3.8% |  | 7.22% | 2-POOL |
+| 69 | TMDX | Ready: Base top | A | Base top | 98.78 | +3.1% | level 99.0 | 5.95% | 1-EP/GAP |
+| 70 | AVEX | Ready: Base top |  | Base top | 17.68 | +5.7% |  | 10.51% | 2-POOL |
+| 71 | ABSI | Ready: Base top |  | Base top | 11.22 | +5.7% |  | 10.53% | 1-UPDAY |
+| 72 | ADPT | Ready: Base top | A | Base top | 32.21 | +3.4% | level 32.21 | 6.0% | 1-UPDAY |
+| 73 | RBRK | Ready: Base top |  | Base top | 123.65 | +4.1% | flat top 123.83 | 7.13% | 1-UPDAY |
+| 74 | NEO | Ready: Base top |  | Base top | 18.29 | +3.4% |  | 5.23% | 1-EP/GAP |
+| 75 | VRDN | Ready: Tight flag | A | Tight flag | 40.0 | +3.7% | inside day 39.29 | 5.52% | 1-EP/GAP |
+| 76 | ENR | Ready: Bull flag (trendline) | A | Bull flag (trendline) | 28.62 | +3.0% | coil 27.97 | 4.47% | 1-EP/GAP |
+| 77 | BLLN | Setting up: 21 EMA retest setup |  | Pop out of the consolidation (in base) | 106.42 | +0.0% |  | 6.72% | 2-POOL |
+| 78 | BRKR | Setting up: 21 EMA retest setup | A | Pop out of the consolidation (in base) | 62.18 | +1.2% |  | 5.6% | 2-POOL |
+| 79 | PENN | Setting up: Bull flag forming | A | Bull flag (trendline) | 18.62 | +1.0% | flag trendline 18.62 | 4.05% | 2-POOL |
+| 80 | HPQ | Setting up: 21 EMA retest setup |  | Base top | 32.49 | +3.0% |  | 4.25% | 1-EP/GAP |
+| 81 | PRKS | Setting up: Bull flag forming |  | Bull flag (trendline) | 39.61 | +4.0% | flat top 41.47 | 5.62% | 1-UPDAY |
+| 82 | VSAT | Setting up: 21 EMA retest setup |  | Inner base (last 20 days) | 79.63 | +6.2% |  | 8.49% | 1-UPDAY |
+| 83 | RKT | Setting up: 21 EMA retest setup | A | Base top | 15.4 | +3.4% |  | 4.31% | 1-UPDAY |
+| 84 | LION | Setting up: 21 EMA retest setup | A | Base top | 14.52 | +3.5% | level 14.63 | 3.77% | 1-UPDAY |
+| 85 | BLMN | Setting up: 21 EMA retest setup | A | Inner base (last 20 days) | 11.81 | +6.1% |  | 6.46% | 1-UPDAY |
+| 86 | ZETA | Setting up: 21 EMA retest setup |  | Ascending triangle | 38.8 | +6.9% |  | 7.12% | 2-POOL |
+| 87 | KSS | Setting up: 21 EMA retest setup | A+ | Tight flag | 28.78 | +6.0% |  | 5.91% | 1-UPDAY |
+| 88 | GH | Setting up: 21 EMA retest setup |  | Base top | 177.77 | +6.4% |  | 6.05% | 2-POOL |
+| 89 | PPLI | Setting up: 21 EMA retest setup | A | Base top | 44.95 | +4.1% |  | 3.52% | 1-UPDAY |
+| 90 | SYRE | Setting up: 21 EMA retest setup | A | Base top | 110.64 | +6.8% | level 110.64, flat top 108.99 | 5.87% | 1-UPDAY |
+| 91 | EAT | Setting up: 21 EMA retest setup | A | Base top | 225.39 | +5.5% |  | 4.45% | 2-POOL |
+| 92 | CRL | Setting up: 21 EMA retest setup | A | Base top | 379.63 | +5.6% |  | 4.35% | 1-UPDAY |
+| 93 | BHVN | Setting up: 21 EMA retest setup | A | Inner base (last 20 days) | 15.82 | +9.6% |  | 7.11% | 2-POOL |
+| 94 | GLOB | Setting up: Bull flag forming | A+ | Bull flag (trendline) | 49.25 | +7.2% |  | 5.36% | 1-UPDAY |
+| 95 | ORKA | Setting up: 21 EMA retest setup | A | Base breakout | 113.24 | +8.1% | level 113.24 | 5.93% | 1-UPDAY |
+| 96 | APP | Setting up: After the breakout |  | Inner base (last 20 days) | 438.21 | +9.3% |  | 6.35% | 1-EP/GAP |
+| 97 | HUM | Setting up: 21 EMA retest setup | A | Base top | 462.87 | +7.2% |  | 4.89% | 2-POOL |
+| 98 | CNH | Setting up: 21 EMA retest setup |  | Base top | 13.25 | +7.2% | flat top 12.83 | 4.82% | 1-UPDAY |
+| 99 | TRVI | Setting up: 21 EMA retest setup | A | Base top | 17.32 | +10.7% |  | 6.99% | 1-UPDAY |
+| 100 | RSKD | Setting up: 21 EMA retest setup | A | Base top | 11.13 | +9.1% |  | 5.71% | 1-UPDAY |
+| 101 | CNXC | Setting up: 21 EMA retest setup | A+ | Base top | 36.07 | +9.4% | flag line 32.54 | 5.7% | 1-UPDAY |
+| 102 | MRNA | Setting up: 21 EMA retest setup |  | Base breakout | 280.8 | +14.2% |  | 7.56% | 1-UPDAY |
+| 103 | POWL | Setting up: After the breakout |  | Base top | 207.52 | +13.3% |  | 6.59% | 1-UPDAY |
+| 104 | MMYT | Setting up: 21 EMA retest setup | A | Base top | 56.94 | +9.1% |  | 4.32% | 2-POOL |
+| 105 | MOH | Setting up: 21 EMA retest setup |  | Base top | 234.31 | +11.5% | flat top 213.68 | 5.31% | 2-POOL |
+| 106 | COHR | Setting up: After the breakout |  | Base top | 341.76 | +26.6% |  | 10.77% | 1-UPDAY |
+| 107 | DPC | Setting up: 21 EMA retest setup |  | Base top | 46.5 | +26.9% |  | 8.09% | 2-POOL |
+| 108 | REAL | Setting up: 21 EMA undercut & reclaim setup |  | Base breakout | 15.01 | +26.1% |  | 7.7% | 1-UPDAY |
+| 109 | INFQ | Setting up: After the breakout |  | Base top | 15.06 | +49.1% |  | 9.95% | 1-EP/GAP |
+| 110 | KGS | Setting up: After the breakout |  | Base top | 65.17 | +37.5% |  | 5.91% | 2-POOL |
+| 111 | HUT | Setting up: After the breakout |  | Base top | 110.69 | +72.3% |  | 11.26% | 2-POOL |
+| 112 | ADMA | Setting up: 21 EMA retest setup | A+ | Base forming (no pattern yet) |  |  | coil 13.47 | 5.14% | 1-EP/GAP |
+| 113 | IRON | Setting up: 21 EMA retest setup | A | Base forming (no pattern yet) |  |  |  | 4.86% | 1-EP/GAP |
+| 114 | RBLX | Setting up: 21 EMA retest setup | A |  |  |  | level 59.06 | 5.99% | 1-UPDAY |
+| 115 | WWW | Setting up: 21 EMA retest setup | A |  |  |  |  | 4.94% | 1-UPDAY |
 
 ## Changes today
 
