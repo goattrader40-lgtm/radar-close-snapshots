@@ -22,7 +22,7 @@ case "$CMD" in
   hvol)     # every stock's record volume (radar/hvol.py) -> radar-data hvol.json (the Saturday job's run, by hand)
     git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data && git show origin/radar-data:stocks.json > /tmp/stocks.json
     python3 radar/hvol.py /tmp/stocks.json /tmp/hvol.json && python3 radar/publish.py "record volumes" /tmp/hvol.json;;
-  eplow)    # test/ep-low-reclaim: the EP day low reclaim 2-year check (scanner/probe_eplow.py; the user, Dec 4 2026) -> radar-data probe_eplow.json
+  raw\ eplow)    # test/ep-low-reclaim: the EP day low reclaim 2-year check (scanner/probe_eplow.py; the user, Dec 4 2026) -> radar-data probe_eplow.json
     pip install --quiet numba numpy pandas
     python3 scanner/fetch.py /tmp/bars.json.gz
     git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data
