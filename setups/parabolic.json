@@ -1,6 +1,6 @@
 {
- "date": "2026-12-03",
- "made_at": "2026-12-04T07:35:11-05:00",
+ "date": "2026-12-04",
+ "made_at": "2026-12-04T16:33:39-05:00",
  "rules": {
   "up_days": 3,
   "gain3_pct": 50.0,
@@ -14,53 +14,41 @@
   "max_gap_need_pct": 150.0
  },
  "rows": {
-  "LAES": {
-   "tv": "NASDAQ:LAES",
-   "name": "SEALSQ Corp Ordinary Shares",
-   "close": 3.53,
-   "gain3": 102.9,
-   "up_days": 6,
-   "dvol_m": 662.0,
-   "lo20": 0.962,
-   "run20": 266.9,
-   "need_open": 5.0,
-   "gap_need": 41.6
+  "GOVX": {
+   "tv": "NASDAQ:GOVX",
+   "name": "GeoVax Labs, Inc. Common Stock",
+   "close": 8.31,
+   "gain3": 191.6,
+   "up_days": 7,
+   "dvol_m": 174.3,
+   "lo20": 1.7,
+   "run20": 388.8,
+   "need_open": 8.56,
+   "gap_need": 3.0
   },
-  "BTQ": {
-   "tv": "NASDAQ:BTQ",
-   "name": "BTQ Technologies Corp. Common Stock",
-   "close": 2.9,
-   "gain3": 55.9,
-   "up_days": 6,
-   "dvol_m": 101.3,
-   "lo20": 1.03,
-   "run20": 181.6,
-   "need_open": 5.0,
-   "gap_need": 72.4
-  },
-  "SMX": {
-   "tv": "NASDAQ:SMX",
-   "name": "SMX (Security Matters) Public Limited Company Ordinary Share",
-   "close": 4.66,
-   "gain3": 129.6,
+  "EHGO": {
+   "tv": "NASDAQ:EHGO",
+   "name": "Eshallgo International Inc Class A Ordinary Shares",
+   "close": 3.45,
+   "gain3": 137.9,
    "up_days": 3,
-   "dvol_m": 30.5,
-   "lo20": 1.99,
-   "run20": 134.2,
+   "dvol_m": 126.1,
+   "lo20": 1.21,
+   "run20": 185.1,
    "need_open": 5.0,
-   "gap_need": 7.3
+   "gap_need": 44.9
   },
-  "QNT": {
-   "tv": "NASDAQ:QNT",
-   "name": "Quantinuum Inc. Class A Common Stock",
-   "close": 56.15,
-   "gain3": 52.0,
-   "up_days": 8,
-   "dvol_m": 686.6,
-   "lo20": 27.74,
-   "run20": 102.4,
-   "need_open": 63.81,
-   "gap_need": 13.6
+  "SPWR": {
+   "tv": "NASDAQ:SPWR",
+   "name": "SunPower Inc. Common Stock",
+   "close": 3.6,
+   "gain3": 81.8,
+   "up_days": 4,
+   "dvol_m": 25.6,
+   "lo20": 1.74,
+   "run20": 106.9,
+   "need_open": 5.0,
+   "gap_need": 38.9
   }
  },
  "shorts": [
@@ -127,5 +115,5 @@
    "r": 1.07
   }
  ],
- "stocks": 5498
+ "stocks": 5352
 }
