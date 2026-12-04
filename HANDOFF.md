@@ -88,7 +88,14 @@ alone.
 - **The VWAP study (for the 3:45 PM backup)**: 14 "retest held" days Sep 28 - Nov 20 with stored 1-minute bars (launches
   rebuilt from radar-study bars_6y, a.candidate days since Jul 1): closed over VWAP 8 (next day 5 up / 3 down), under 6
   (1 up / 5 down: FSLY Oct 6 & 13, VSH, WOLF, MSTR; LSCC Oct 8 up). At 3:45 PM under VWAP 7 (2 up / 5 down). Proposed: the
-  3:45 PM backup also over VWAP; the user's "go live" came with it, built after on a test branch (see below).
+  3:45 PM backup also over VWAP.
+- **LIVE (the user's "agree with your proposal 1 and 2. go live", Fri Dec 4 2026 ~10:30 AM ET; main 8529103, merge of
+  test/retest-345-vwap): the 3:45 PM retest / breakout undercut & reclaim alert says VWAP** (the user: "i still want 345 pm
+  alert even its below vwap but it can stated that"): always sent; over VWAP "· over VWAP $x" (high priority as before);
+  under VWAP the title "· UNDER VWAP (weaker)", normal priority (quieter). The evening "retest held" has no VWAP rule (the
+  user: "keep end of day / after the market close without vwap"). radar/alerts.py main's check on today's 1-minute chart.
+  On the 5 study days with no 15-minute buy: TEVA Sep 28 over (next day up), FSLY Oct 6, LSCC Oct 8, VSH, WOLF under (3 of
+  4 lower). NOT SEEN ON A LIVE SESSION.
 - **Later session (the user)**: names over the 50 / 21 EMA like CBRS on neither Launches nor 3-SETUPS after a breakout.
 
 ## Status of the session "Radar: FFIV missing from themes (Dec 3)", day 2 (Fri Dec 4 2026, from ~8 AM ET; session_01PkbDamdzF1AC1bvnjAvu4s; day 1 is in the archive)
