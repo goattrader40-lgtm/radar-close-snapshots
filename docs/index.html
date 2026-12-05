@@ -5294,6 +5294,12 @@ defCalc('industry_perf', {
   const sayOf = (b) => {
     if (b.say) return b.say;
     const full = String(b.title || '') + ' — ' + String(b.body || '');
+    { const tt = String(b.title || ''), sp = b.sym ? b.sym.split('').join(' ') : '';      /* the gap retests (the user, Dec 5 2026): */
+      const zw = / · 1 MONTH\b/.test(tt) ? '1 month' : (/gap-down zone/.test(tt) ? 'gap-down' : '');
+      let m = / GAP DAY RETEST (BUY|READY)/.exec(tt);      /* the EP day: "E P, Z S, 1 month retest, volume 3.1 times" */
+      if (m) return 'E P, ' + sp + ', ' + (zw ? zw + ' ' : '') + 'retest' + (m[1] === 'READY' ? ', ready' : '') + (/UNDER VWAP/.test(tt) ? ', under V wap' : '') + volSay(full);
+      m = / EP PULLBACK (BUY|READY) - GAP RETEST/.exec(tt);      /* the days after: "E P pullback retest, 1 month, Z S" (no volume) */
+      if (m) return 'E P pullback retest' + (m[1] === 'READY' ? ' ready' : '') + (zw ? ', ' + zw : '') + (sp ? ', ' + sp : ''); }
     { const m = / (POWER DAY|EPISODIC PIVOT|PATTERN BREAKOUT) BACK ON/.exec(b.title);    /* back in its box: "Episodic pivot, C D W, back on, volume 3.2 times" */
       if (m) return ({ 'POWER DAY': 'Power day', 'EPISODIC PIVOT': 'Episodic pivot', 'PATTERN BREAKOUT': 'Pattern breakout' })[m[1]] + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + ', back on' + (m[1] === 'PATTERN BREAKOUT' ? '' : m1Say(b.title)) + volSay(full); }
     if (/ POWER DAY/.test(b.title)) { const n = (/^★+/.exec(b.title) || [''])[0].length; return 'Power day' + (n ? ', ' + STARS_SAY[Math.min(n, 3)] : '') + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + m1Say(b.title.split(' + ')[0]) + volSay(full) + epMoreSay(String(b.body || '').split(' + ')[0]); }
