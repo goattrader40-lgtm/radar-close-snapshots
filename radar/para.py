@@ -156,8 +156,10 @@ def check(bars, prev_close, lo20, now_min=None, rules=RULES):
 #   QNT   PDH $57.23: "1st would be vwap breakdown 1315 ... and 1450 pdh breakdown.. 1430 didnt cut 1425 candle at all"
 #   RGTI  PDH $12.14: "1230 correct. next short is vwap 1315"
 #   INFQ  never over its PDH $10.56 (high $10.43): not this setup ("ignore infq this is the type we doing now")
-# QNT 9:45 (PDH broken at 9:40, the 9:45 candle closed $54.69 under it): not a short, the lower high has to be an earlier
-# candle than the break. Not studied on history yet.
+# The user, Dec 5: "1st lower high then above pdh, then pdh break down": after the day's high, a lower-high candle wholly
+# over the PDH (its low over it) comes before the break. IONQ 11:20 ($34.94 under the PDH; high $35.49 at 10:50, but no
+# candle since was wholly over $35.17) and QNT 9:45 (high at 9:40, the next candle broke) are no shorts. Not studied on
+# history yet.
 BLOWOFF = {
     "up_days": 3,            # the blow-off day ends 3+ up closes in a row
     "day_pct": 10.0,         # the blow-off day's own gain, at least, and the biggest of those up days
@@ -252,6 +254,8 @@ def check_blowoff(bars, prev_close, pdh, now_min=None, rules=BLOWOFF):
         if h > hi:
             hi, hi_j = h, j
         if j == 0 or end - 5 < (up // 5) * 5 or end > rules["last_entry_min"] or hi_j > j - 2:
+            continue
+        if not any(cs[k][3] > pdh for k in range(hi_j + 1, j)):   # the 1st lower high: a candle wholly over the PDH
             continue
         pc, pl = cs[j - 1][4], cs[j - 1][3]
         for lvl, v, pv in (("PDH", pdh, pdh), ("VWAP", w, cs[j - 1][5])):
