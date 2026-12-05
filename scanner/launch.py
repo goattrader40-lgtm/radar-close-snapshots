@@ -3518,11 +3518,13 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_pat
       out     the guard broke (10 EMA: a close under the floor or a trade under the EP day's low; 21 EMA: a trade under the
               EP day's low)
       late    past the sessions limit without a touch
-    The gap retest (row pgr; the user, Dec 3 2026, ZS: EP Nov 23, the gap top 218.10 = the Nov 19 high, retested Nov 25, BUY
-    on the 11:00 15-minute candle $218.68): the level = the highest high of the 10 sessions before the EP day, only when the
-    EP day opened over it; the first touch (a low within epp.TOLGR % over it, or under it) within e21_max_sessions, the
-    touch day and its next morning (cont), then used; out once the gap filled (a trade under the close before the EP day) or a daily close from the EP day on is under the gap
-    top (Dec 5 2026: "if any day closes below previous base high, it has to automatically block this trade"; field closed_under).
+    The gap retest (row pgr; the user, Dec 3 2026, ZS: EP Nov 23, the gap top 218.10 = the Nov 19 high, retested Nov 25):
+    the zone = the 10 sessions before the EP day (highest close - highest high), only when the EP day opened over its high
+    (Dec 5 2026: the 1-month zone above it was dropped, -0.10R a trade); the first touch (a low within 0.25 ADR over the
+    high, or under it) within e21_max_sessions, the touch day and its next morning (cont), then used; out once a daily
+    close from the EP day on is under the high (closed_under: "if any day closes below previous base high, it has to
+    automatically block this trade") or a later day opens at or under it (opened_under: a new EP is needed). The BUY is
+    the 5-minute candle rule in radar/epp.py check_zone5 (the same as the gap-day retest).
     The stocks: the whole scan (each stock's newest EP day by the rule) AND every stock on tonight's 1-EP/GAP list
     (watchlist_path, setups/latest.json; its EP day = the list's 'added', a stock you added by hand with the date you chose),
     the user Dec 2 2026: "do ep pullback scans ep/gap list? it has to, it doesnt mean it has to take any, it has its own
@@ -3628,19 +3630,18 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_pat
                 p["status"] = "wait" if p["up"] else "flat"
             plays[name] = p
         # the gap retest (the user, Dec 3 2026, ZS Nov 23-25: "retest of gap ... 218.11"; Dec 5 2026, BOX Dec 2-3): the zones the EP
-        # day gapped over, both used: the 10 and the 21 sessions before it (highest close - highest high), each only when the
-        # EP day opened over its highest high ("we use both, 1 month and 10 days"). Each zone on its own (radar/epp.py
+        # day gapped over: the 10 sessions before it (highest close - highest high), only when the EP day opened over its highest
+        # high (the 1-month zone dropped after the 2-year check, below). The zone (radar/epp.py
         # check_zone5, 5-minute candles): a touch = a low within epp.GD_TOUCH_ADR of the EP day's ADR over its highest high;
         # the first touch day and its next morning, then used; out once a day from the EP day on CLOSES under its highest
         # high or a day after it OPENS under it ("if any day closes below previous base high, it has to automatically block
         # this trade"; "retest days have to open above the gap, otherwise its not valid"); late after n21 sessions
+        # the 10-day zone only (the user, Dec 5 2026, "agreed": the 2-year check, the 1-month zone above it -0.10R a trade, the
+        # 10-day one +0.33R); its name says "10 day / 1 month" when the 1-month highest high is the same
         zs = []
-        for nm, n in (("10 day", 10), ("1 month", 21)):
-            hi_, hc_ = float(st.h[max(0, j - n):j].max()), float(st.c[max(0, j - n):j].max())
-            if st.o[j] > hi_ and all(abs(hi_ - z["hi"]) > 1e-9 for z in zs):
-                zs.append(dict(name=nm, hi=hi_, hc=hc_))
-            elif st.o[j] > hi_ and zs:
-                zs[0]["name"] = "10 day / 1 month"
+        hi_, hc_ = float(st.h[max(0, j - 10):j].max()), float(st.c[max(0, j - 10):j].max())
+        if st.o[j] > hi_:
+            zs.append(dict(name="10 day / 1 month" if abs(float(st.h[max(0, j - 21):j].max()) - hi_) < 1e-9 else "10 day", hi=hi_, hc=hc_))
         for z in zs:
             LV, tolg = z["hi"], z["hi"] * (1 + epp.GD_TOUCH_ADR * adr0 / 100)
             p, t = dict(name=z["name"], level=fnum(LV, 4), hc=fnum(z["hc"], 4), up=True, tol=fnum(tolg, 4)), None

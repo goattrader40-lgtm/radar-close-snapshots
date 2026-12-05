@@ -2468,8 +2468,7 @@ def eppgr_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_o
         title = f"{sym} EP PULLBACK BUY - GAP RETEST ${px:.2f}"
         msg = (f"the {epp.hhmm(start)}-{epp.hhmm(end)} 5-minute candle closed ${px:.2f} above the previous candle's high ${ph:.2f}, the last touch"
                f" candle's high ${th:.2f} and {zt(zb)} (highest close - highest high)" + (" · the morning after the touch day" if start == 0 and carry else "")
-               + f" · stop ${stop:.2f}, the low since the touch: risk {risk:.1f}%" + (f" = {risk / adr:.1f} ADR" if adr else "")
-               + f" · first sale ${px * (1 + first / 100):.2f} (+{first:g}%), then breakeven, the rest on a daily close under the 21 EMA · {ep}")
+               + f" · stop ${stop:.2f}, the low since the touch: risk {risk:.1f}%" + (f" = {risk / adr:.1f} ADR" if adr else "") + f" · {ep}")
         memo[kb] = {"stop": stop, "entry": px, "title": title, "msg": msg}
         out.append((kb, title, msg, "high", tvs))
         return out
@@ -2597,10 +2596,16 @@ def find_gapday(live, doc, now, sent, state, bars_of=None, fast=False):
         if res["buy"]:
             end, px, stop, start, ph, th, zb = res["buy"]
             risk = 100 * (px / stop - 1)
-            title = f"{sym} GAP DAY RETEST BUY ${px:.2f}"
+            vwl = epp.vwap_lows([b for b in bars if b[0] < end])[0]
+            vw = vwl[-1] if vwl else None
+            # VWAP (the user, Dec 5 2026: "accepted, but alert i need to get even vwap not done, it can state buy, vwap still
+            # under"; the 2-year check: over VWAP +1.07R, under +0.06R)
+            uv = bool(vw and px <= vw)
+            title = f"{sym} GAP DAY RETEST BUY ${px:.2f}" + (" · UNDER VWAP" if uv else "")
             msg = (f"the {epp.hhmm(start)}-{epp.hhmm(end)} 5-minute candle closed ${px:.2f} above the previous candle's high ${ph:.2f}"
                    f", the last touch candle's high ${th:.2f} and {zt(zb)} · opened ${op:.2f} (gap {gap:+.1f}%) over {zone}"
                    f" · stop ${stop:.2f}, today's low: risk {risk:.1f}%" + (f" = {risk / adr:.1f} ADR" if adr else "")
+                   + (f" · VWAP ${vw:.2f}: " + ("still UNDER it (weaker: over VWAP did far better)" if uv else "over it") if vw else "")
                    + f" · touched at {epp.hhmm(res['touch'][0])} (low ${res['touch'][1]:.2f}) · vol {rv:.1f}x for the time of day")
             memo[kb] = {"stop": stop, "entry": px, "title": title, "msg": msg}
             out.append((kb, title, msg, "high", tvs))

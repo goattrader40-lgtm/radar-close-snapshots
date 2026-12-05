@@ -281,8 +281,8 @@ GD_LAST_END = 95     # the last gap-day buy candle ends at 11:05 (minutes after 
 
 
 def gd_zones(op, hi10, hc10, hi21, hc21, adr):
-    """the zones the open gapped over: [(highest high, highest close, "1 month" / "10 day", touch line)], the 10-day one and the
-    1-month one, each only when the open is over its highest high (a true gap); one when both are the same; [] = no play"""
+    """the zone the open gapped over (the gap day): [(highest high, highest close, "1 month" / "10 day", touch line)]: the 1-month
+    one when the open cleared it, else the 10-day one (when the open cleared that); [] = no play"""
     out = []
     for hi, hc, name in ((hi10, hc10, "10 day"), (hi21, hc21, "1 month")):
         if op and hi and hc and op > hi:
@@ -290,7 +290,9 @@ def gd_zones(op, hi10, hc10, hi21, hc21, adr):
                 out[0] = (out[0][0], out[0][1], "10 day / 1 month", out[0][3])
             else:
                 out.append((hi, hc, name, hi * (1 + GD_TOUCH_ADR * (adr or 0) / 100)))
-    return out
+    # the open over both and the 1-month zone higher: the 1-month zone only (the user, Dec 5 2026, "agreed"; the 2-year check: a
+    # fall through it to the 10-day zone, 20 buys, -0.42R; GTLB Dec 2: $52.37-54.24, not $47.57-47.83)
+    return out[-1:]
 
 
 def candles5(bars, size=GD_CANDLE):
