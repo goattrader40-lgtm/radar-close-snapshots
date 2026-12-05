@@ -3070,11 +3070,11 @@ defCalc('industry_perf', {
       if (c.grade === '—') td.append(h('span', 'tgr-lbl', '—')); else td.append(h('span', 'tgr-grade g' + (c.grade === 'A+' ? 'A' : c.grade === 'W' ? 'C' : c.grade), c.grade));
       const base = (g) => (g === 'A+' ? 'A' : g === 'W' ? 'C' : g);
       if (r.grade && c.grade !== '—' && base(c.grade) !== r.grade) { const d = h('span', 'tgr-dn', ' ≠'); d.title = 'Differs from Claude\'s ' + r.grade; td.append(d); }
-      const line = c.eligible === false ? 'not eligible' : c.event === 'turnup' ? '⤴ reversal' : c.event === 'laggard' ? 'laggard (under 200)' : (STG[c.chart] || '');
+      const line = c.under_hi21 ? 'under 21-day high' + (c.levels && c.levels.hi21 ? ' $' + Number(c.levels.hi21).toFixed(2) : '') : c.eligible === false ? 'not eligible' : c.event === 'turnup' ? '⤴ reversal' : c.event === 'laggard' ? 'laggard (under 200)' : (STG[c.chart] || '');
       td.append(h('div', 'tgr-lbl' + (c.event === 'turnup' && c.eligible ? ' tgr-up' : ''), line));
       const lv = c.levels || {};
       td.title = ['Stage at the last close: ' + (STG[c.chart] || c.chart) + (lv.s200 ? ' (21 EMA ' + lv.e21 + (lv.e21_rising ? ' rising' : ' falling') + ', 50 EMA ' + lv.e50 + (lv.e50_rising ? ' rising' : ' falling') + ', 200 SMA ' + lv.s200 + ', 21-day high ' + lv.hi21 + ')' : ''),
-        c.eligible === false ? 'Not eligible: ' + (c.not_eligible || '') : 'Gap: ' + (c.event === 'turnup' ? '⤴ reversal (over the 50, the 200 and the 21-day closing high from stage 1 / 4)' : c.event === 'laggard' ? 'laggard (over the 50 and the 21-day high, still under the 200)' : 'trend goes on (over the 21-day high)'),
+        c.under_hi21 ? 'Under the 21-day closing high' + (lv.hi21 ? ' $' + Number(lv.hi21).toFixed(2) : '') + ' (gapping into last month\'s range = chop): graded, no grade alert (the user, Dec 5 2026)' : c.eligible === false ? 'Not eligible: ' + (c.not_eligible || '') : 'Gap: ' + (c.event === 'turnup' ? '⤴ reversal (over the 50, the 200 and the 21-day closing high from stage 1 / 4)' : c.event === 'laggard' ? 'laggard (over the 50 and the 21-day high, still under the 200)' : 'trend goes on (over the 21-day high)'),
         'News ' + c.news + ' · ' + (c.catalyst || '') + ': ' + (c.reason || ''), c.flags ? 'Flags: ' + c.flags : '', (c.sources || []).join('\n')].filter(Boolean).join('\n');
       return td;
     };
@@ -5591,7 +5591,7 @@ defCalc('industry_perf', {
          the 200 nothing is an A / B, the user's rule) */
       const codeToday = !!(CGR && CGR.day === today), okCode = (sym) => { const c = codeToday && CGR.rows ? CGR.rows[sym] : null; return !codeToday || !!(c && c.eligible === true && c.event !== 'laggard'); };
       const claude = Object.fromEntries(pmAll.filter((r) => r.graded === true || r.graded === 'true').map((r) => [r.symbol, { g: r.grade || '', dir: r.direction, ok: okCode(r.symbol) }]));
-      const code = codeToday ? Object.fromEntries(Object.entries(CGR.rows || {}).map(([sym, c]) => [sym, { g: c.grade || '—', dir: c.direction, ok: true }])) : {};
+      const code = codeToday ? Object.fromEntries(Object.entries(CGR.rows || {}).map(([sym, c]) => [sym, { g: c.grade || '—', dir: c.direction, ok: !c.under_hi21 }])) : {};
       const GOOD = new Set(['A+', 'A', 'B']), gp = (sym) => { const r = byS.get(sym); return r && r.gap_pct !== null && r.gap_pct !== undefined ? ' · gap ' + (r.gap_pct > 0 ? '+' : '') + Number(r.gap_pct).toFixed(1) + '%' : ''; };
       const spell = (sym) => sym.split('').join(' '), gSay = (g) => (g === 'A+' ? 'A plus' : g === '—' ? 'none' : g);
       [['claude', 'Claude', claude, Object.keys(claude).length ? 'x' : ''], ['code', 'Code', code, CGR && CGR.day === today ? CGR.built_at || 'x' : '']].forEach(([src, name, now, stamp]) => {

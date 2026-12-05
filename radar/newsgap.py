@@ -77,7 +77,7 @@ def code_grade(r):
     r = r or {}
     n, g = str(r.get("news") or "").strip(), str(r.get("grade") or "").strip()
     if g and g != "—":
-        return f"code grade {g}" + (f" (news {n})" if n else "")
+        return f"code grade {g}" + (f" (news {n})" if n else "") + (", under 21-day high" if r.get("under_hi21") else "")
     return f"code news {n}" if n else ""
 
 
