@@ -5002,6 +5002,23 @@ defCalc('industry_perf', {
   /* GitHub's job's power day / EP rules (radar/alerts.py find, the user, Nov 21 2026): a 5%+ gap on a 2.2x+ pace (power: 8%+,
      up 10%+, 3x+), over the 50 EMA, $10+, over the highest close of the last 21 sessions (opened under it: the job also needs
      the 3-minute opening range high). A stock that meets them gets the job's alert, not this page's catalyst gap or A launch */
+  /* the 1-month word of the NEWS GAP, EARLY and POWER DAY / EP alerts (the user, Dec 5 2026; radar/alerts.py m1_tag): over the
+     highest point of the last 21 sessions = ABOVE 1M HIGH, over their highest close only = ABOVE 1M CLOSE, else BELOW 1M */
+  const m1Tag = (doc, sym, px) => {
+    const hc = (doc.watch_close_high_21d || {})[sym], w = (doc.watch || {})[sym] || (doc.ep_watch || {})[sym] || [];
+    let hi = (doc.watch_high_21d || {})[sym]; if (hi == null && w[1]) hi = Math.max(w[1], hc || 0);
+    if (!hc || !px) return '';
+    return ' · ' + (hi && px > hi ? 'ABOVE 1M HIGH' : px > hc ? 'ABOVE 1M CLOSE' : 'BELOW 1M');
+  };
+  /* the group line, RS and the stock's tag in its group for the POWER DAY / EP voice after 9:35 (as GitHub's job writes them) */
+  const themeTxt = (doc, sym) => {
+    const w = (doc.watch || {})[sym] || (doc.ep_watch || {})[sym] || [], g = /^(?:★ Top |Strong )?(.+?) #\d+\/\d+/.exec(String(w[15] || ''));
+    if (!w[15] && w[16] == null) return '';
+    let tag = '';
+    if (g) { const r = (((doc.group_rank || {}).rows) || []).find((x) => x.group === g[1] && String(x.order_all || '').split(' ').includes(sym));
+      if (r) tag = r.lead === sym ? 'top leader' : String(r.leaders || '').split(' ').includes(sym) ? 'leader' : String(r.followers || '').split(' ').includes(sym) ? 'follower' : String(r.lag || '').split(' ').includes(sym) ? 'laggard' : ''; }
+    return ' · theme ' + (w[15] || 'no ranked group') + (w[16] != null ? ' · RS ' + w[16] : '') + (tag ? ' · ' + tag + ' in it' : '');
+  };
   const jobEp = (doc, r) => {
     const w = (doc.watch || {})[r.symbol] || [], s50 = w[4], hc21 = (doc.watch_close_high_21d || {})[r.symbol], R = doc.rules || {};
     const base = r.gap !== null && (!s50 || r.price > s50) && r.price >= 10 && (!hc21 || r.price > hc21);
@@ -5038,9 +5055,9 @@ defCalc('industry_perf', {
          (':stars') for a starred stock launching (up 5%+, 1.5x+ pace) that gets no A+/A launch alert */
       const sx = launchStars(r.symbol), sn = sx ? sx.n : 0;
       const pre = sn >= 1 ? STAR_TXT[sn] + ' ' : '', post = sn >= 1 ? ' · ' + STAR_TXT[sn] + ' ' + sx.short + ': buy over the 5-min opening range high, stop its low' : sn === -1 ? ' · ⚠ no Trend label yesterday: skip (tested -0.05R)' : '';
-      if (power) out.push([r.symbol + ':power', pre + r.symbol + ' POWER DAY' + (r.earnings ? ' on earnings' : ''), facts + crossed + neglect + ' · ' + (r.group || 'no group') + post, r.tv_symbol]);
-      else if (r.epiv) out.push([r.symbol + ':ep', pre + r.symbol + ' EPISODIC PIVOT' + (r.earnings ? ' on earnings' : ''),
-        facts + ' · over its 1-month high ' + fPrice(r.pivot) + crossed + neglect + ' · grade so far ' + r.grade + ' · ' + (r.group || 'no group') + post, r.tv_symbol]);
+      if (power) out.push([r.symbol + ':power', pre + r.symbol + ' POWER DAY' + (r.earnings ? ' on earnings' : '') + m1Tag(doc, r.symbol, r.price), facts + crossed + neglect + ' · ' + (r.group || 'no group') + themeTxt(doc, r.symbol) + post, r.tv_symbol]);
+      else if (r.epiv) out.push([r.symbol + ':ep', pre + r.symbol + ' EPISODIC PIVOT' + (r.earnings ? ' on earnings' : '') + m1Tag(doc, r.symbol, r.price),
+        facts + ' · over its 1-month high ' + fPrice(r.pivot) + crossed + neglect + ' · grade so far ' + r.grade + ' · ' + (r.group || 'no group') + themeTxt(doc, r.symbol) + post, r.tv_symbol]);
       else if (!jobEp(doc, r)) {
         if (r.ep) out.push([r.symbol + ':catalyst', pre + r.symbol + ' CATALYST GAP: ' + (r.earnings ? 'earnings' : 'news? (no earnings)') + ', over its 50 EMA & 200 SMA',
           facts + crossed + neglect + ' · base high ' + fPrice(r.pivot) + (r.bo ? ' cleared (grade so far ' + r.grade + ')' : ' not cleared yet: 2nd alert when it is') + ' · ' + (r.group || 'no group') + post, r.tv_symbol]);
@@ -5197,14 +5214,23 @@ defCalc('industry_perf', {
      out"; radar/newsgap.py, key SYM:newsgap): in 👀 like a START DAY, with its chime, and read out "News gap, H U T, up 7.6
      percent, 5 more in its theme" */
   const isNewsGap = (b) => /(^NEWS GAPS \(| NEWS GAP | GAP [+\d.]+% pre-market, NO NEWS)/.test(String((b && b.title) || ''));
+  /* the 1-month word, read out (the user, Dec 5 2026: "power gap, s, above 1 month, volume"; short: 9:31 and 9:35 are the busiest) */
+  const M1_SAY = { 'ABOVE 1M HIGH': 'above 1 month high', 'ABOVE 1M CLOSE': 'above 1 month close', 'BELOW 1M': 'below 1 month' };
+  const m1Say = (t) => { const m = /(?:· (?:OPENED )?)(ABOVE 1M HIGH|ABOVE 1M CLOSE|BELOW 1M)\b/.exec(String(t || '')); return m ? ', ' + M1_SAY[m[1]] : ''; };
+  /* after 9:35 a POWER DAY / EP also says RS, its tag in its theme and the theme's rank (the user, Dec 5 2026: "after 935 voice
+     can says stuff in ep/power including rs, and leader/laggard and top theme or whatever the theme ranking") */
+  const epMoreSay = (body) => {
+    const t = String(body || ''), rs = /· RS (\d+)/.exec(t), tg = /· (top leader|leader|follower|laggard) in it/.exec(t), th = /theme (★ Top |Strong )?([^#·]+?) #(\d+)\/\d+/.exec(t);
+    return (rs ? ', R S ' + rs[1] : '') + (tg ? ', ' + tg[1] : '') + (th ? ', ' + (th[1] ? (th[1].includes('Top') ? 'top ' : 'strong ') : '') + 'theme ' + th[2].trim().replace(/&/g, 'and') + ', number ' + th[3] : '');
+  };
   const newsGapSay = (b) => {
     /* several in one scan: one alert that names them all (the user: "all at once ... no need one by one") */
     const bm = /^NEWS GAPS \((\d+)\): (.+?)(?: \+ (\d+) low priority)?$/.exec(String(b.title || ''));
-    if (bm) return 'News gaps, ' + bm[1] + (bm[1] === '1' ? ' stock. ' : ' stocks. ') + bm[2].split(', ').map((x) => x.split('').join(' ')).join(', ') + (bm[3] ? '. And ' + bm[3] + ' low priority' : '');
+    if (bm) return 'News gaps, ' + bm[1] + (bm[1] === '1' ? ' stock. ' : ' stocks. ') + bm[2].split(', ').map((x) => { const [tk, ...rest] = x.split(' '); const w1 = M1_SAY[rest.join(' ')]; return tk.split('').join(' ') + (w1 ? ' ' + w1 : ''); }).join(', ') + (bm[3] ? '. And ' + bm[3] + ' low priority' : '');
     const none = /, NO NEWS$/.test(String(b.title || ''));
     const m = / GAP \+?([\d.]+)%/.exec(String(b.title || '')), t = /up 5%\+: ([^·]+)/.exec(String(b.body || ''));
     const n = t ? t[1].split(', ').filter((x) => /%/.test(x)).length + Number((/ and (\d+) more/.exec(t[1]) || [0, 0])[1]) : 0;
-    return (none ? 'Gap, no news' : / SECTOR NEWS GAP /.test(String(b.title || '')) ? 'Sector news gap' : 'News gap') + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + (m ? ', up ' + m[1] + ' percent' : '') + (n ? ', ' + n + ' more in its theme' : '');
+    return (none ? 'Gap, no news' : / SECTOR NEWS GAP /.test(String(b.title || '')) ? 'Sector news gap' : 'News gap') + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + (m ? ', up ' + m[1] + ' percent' : '') + m1Say(b.title) + (n ? ', ' + n + ' more in its theme' : '');
   };
   const isPara = (b) => / PARABOLIC /.test(String((b && b.title) || ''));       /* a parabolic short keeps its own sound in the shared 🔻 box */
   const sndOf = (b) => (isStart(b) || isNewsGap(b) ? 's' : isPara(b) ? 'x' : b.box);
@@ -5269,8 +5295,11 @@ defCalc('industry_perf', {
     if (b.say) return b.say;
     const full = String(b.title || '') + ' — ' + String(b.body || '');
     { const m = / (POWER DAY|EPISODIC PIVOT|PATTERN BREAKOUT) BACK ON/.exec(b.title);    /* back in its box: "Episodic pivot, C D W, back on, volume 3.2 times" */
-      if (m) return ({ 'POWER DAY': 'Power day', 'EPISODIC PIVOT': 'Episodic pivot', 'PATTERN BREAKOUT': 'Pattern breakout' })[m[1]] + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + ', back on' + volSay(full); }
-    if (/ POWER DAY/.test(b.title)) { const n = (/^★+/.exec(b.title) || [''])[0].length; return 'Power day' + (n ? ', ' + STARS_SAY[Math.min(n, 3)] : '') + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + volSay(full); }
+      if (m) return ({ 'POWER DAY': 'Power day', 'EPISODIC PIVOT': 'Episodic pivot', 'PATTERN BREAKOUT': 'Pattern breakout' })[m[1]] + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + ', back on' + (m[1] === 'PATTERN BREAKOUT' ? '' : m1Say(b.title)) + volSay(full); }
+    if (/ POWER DAY/.test(b.title)) { const n = (/^★+/.exec(b.title) || [''])[0].length; return 'Power day' + (n ? ', ' + STARS_SAY[Math.min(n, 3)] : '') + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + m1Say(b.title.split(' + ')[0]) + volSay(full) + epMoreSay(String(b.body || '').split(' + ')[0]); }
+    if (/ EPISODIC PIVOT/.test(b.title)) { const n = (/^★+/.exec(b.title) || [''])[0].length; return 'Episodic pivot' + (n ? ', ' + STARS_SAY[Math.min(n, 3)] : '') + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + m1Say(b.title.split(' + ')[0]) + volSay(full) + epMoreSay(String(b.body || '').split(' + ')[0]); }
+    { const m = / EARLY: (power-day gap|EP gap)/.exec(String(b.title || ''));       /* 9:31: "Power gap, S, above 1 month high" (no volume: the opening auction) */
+      if (m) return (m[1] === 'EP gap' ? 'E P gap' : 'Power gap') + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + m1Say(b.title); }
     if (isStart(b)) return 'Start day' + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + volSay(full);
     if (isNewsGap(b)) return newsGapSay(b);
     if (/ W (CROSSING THE 200|closed over its 200)/.test(b.title)) return 'W ' + (/CROSSING/.test(b.title) ? 'crossing' : 'closed over') + ' the two hundred, ' + (b.sym || '').split('').join(' ');
