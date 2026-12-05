@@ -2457,7 +2457,12 @@ def eppgr_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_o
             memo[kc] = [cz[0], cz[1], list(cz[2])] if cz else None
         carry = memo.get(kc)
         carry = (carry[0], carry[1], tuple(carry[2])) if carry else None
-    res = epp.check_zone5(bars, zones, now_min=nowm, last_end=385, carry=carry)
+    adr0 = float(r.get("adr0") or 0) or (100 * (zones[0][3] / zones[0][0] - 1) / epp.GD_TOUCH_ADR)   # the EP day's ADR
+    res = epp.check_zone5(bars, zones, now_min=nowm, last_end=385, carry=carry, hod_adr=epp.GR_HOD_ADR, adr=adr0)
+    for s0, cl0, hod0 in res["skipped"]:
+        if f"{sym}:skipgr{s0}" not in memo:
+            memo[f"{sym}:skipgr{s0}"] = True
+            print(f"{sym}: EP pullback gap retest, the {epp.hhmm(s0)} candle ${cl0:.2f} skipped: within {epp.GR_HOD_ADR:g} ADR of the day's high ${hod0:.2f}")
     zt = lambda z: f"its {z[2]} zone ${z[1]:.2f}-{z[0]:.2f}"
     ep = f"EP {r['ep']} (close ${r['c0']:.2f}), {r.get('days')} sessions ago"
     if res["buy"]:
@@ -2477,7 +2482,7 @@ def eppgr_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_o
         out.append((kr, f"{sym} EP PULLBACK READY - GAP RETEST",
                     f"back at {zt(zr)} on the {epp.hhmm(t0)} 5-minute candle (low ${low0:.2f}; a touch = within {epp.GD_TOUCH_ADR:g} ADR over ${zr[0]:.2f},"
                     f" up to ${zr[3]:.2f}) · now ${price:.2f} · the buy: the first 5-minute candle that closes above the previous candle's high,"
-                    f" the last touch candle's high and the zone's high ${zr[0]:.2f}, any time of day · stop: the low since the touch,"
+                    f" the last touch candle's high and the zone's high ${zr[0]:.2f}, any time of day, not within {epp.GR_HOD_ADR:g} ADR of the day's high · stop: the low since the touch,"
                     f" now ${min(x for x in (res['tlow'], prior, res['low']) if x is not None):.2f} · {ep}", "default", tvs))
     return out
 

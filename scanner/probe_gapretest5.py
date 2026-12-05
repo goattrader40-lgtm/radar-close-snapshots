@@ -252,7 +252,7 @@ def main():
                 if k is None:
                     continue
                 counts["zone touched"] += 1
-                cases.append(dict(sym=sym, j=j, k=k, zone=z, gap=round(g, 1)))
+                cases.append(dict(sym=sym, j=j, k=k, zone=z, gap=round(g, 1), adr0=adr0))
                 req[st.dates[k]].append(sym)
                 if k + 1 < n:
                     req[st.dates[k + 1]].append(sym)
@@ -261,43 +261,44 @@ def main():
     if a_.raw:
         with gzip.open(a_.raw, "wt") as f:
             json.dump(raw, f, separators=(",", ":"))
-    R = {5: [], 15: []}
-    res_counts = {5: collections.Counter(), 15: collections.Counter()}
+    VAR = {5: (5, None), 15: (15, None), "5_skip0.25": (5, 0.25), "5_skip0.3": (5, 0.3), "5_skip0.5": (5, 0.5)}
+    R = {v: [] for v in VAR}
+    res_counts = {v: collections.Counter() for v in VAR}
     for e in cases:
         a, k, z = A[e["sym"]], e["k"], e["zone"]
         st = a.st
         b0 = [tuple(x) for x in raw.get(f"{st.dates[k]} {e['sym']}", [])]
         if not b0:
-            for size in R:
-                res_counts[size]["no 1-minute bars"] += 1
+            for var in R:
+                res_counts[var]["no 1-minute bars"] += 1
             continue
-        for size in R:
+        for var, (size, hx) in VAR.items():
             last = 390 - 2 * size                        # not the last candle of the day
-            r, day, bars = epp.check_zone5(b0, [z], now_min=None, last_end=last, size=size), k, b0
+            r, day, bars = epp.check_zone5(b0, [z], now_min=None, last_end=last, size=size, hod_adr=hx, adr=e["adr0"]), k, b0
             if not r["buy"] and st.c[k] >= z[0] and k + 1 < st.c.size and st.o[k + 1] > z[0]:
                 b1 = [tuple(x) for x in raw.get(f"{st.dates[k + 1]} {e['sym']}", [])]
                 cz = epp.carry5(b0, [z], size) if b1 else None
                 if b1:
-                    r1 = epp.check_zone5(b1, [z], last_end=last, carry=cz, size=size)
+                    r1 = epp.check_zone5(b1, [z], last_end=last, carry=cz, size=size, hod_adr=hx, adr=e["adr0"])
                     if r1["buy"]:
                         lo0 = r["tlow"] if r["tlow"] is not None else z[0]
                         r1["buy"] = r1["buy"][:2] + (min(r1["buy"][2] if r1["buy"][2] is not None else lo0, lo0),) + r1["buy"][3:]
                         r, day, bars = r1, k + 1, b1
             if not r["buy"]:
-                res_counts[size]["touched, no buy" if r["touch"] else "no touch in the 1-minute bars"] += 1
+                res_counts[var]["touched, no buy" if r["touch"] else "no touch in the 1-minute bars"] += 1
                 continue
             end, px, stop = r["buy"][0], r["buy"][1], r["buy"][2]
             sc = score(a, day, px, stop, [x for x in bars if x[0] >= end])
             if not sc:
-                res_counts[size]["open trade or no risk"] += 1
+                res_counts[var]["open trade or no risk"] += 1
                 continue
-            res_counts[size]["BUY"] += 1
+            res_counts[var]["BUY"] += 1
             vw = vwap_at(bars, end)
             s10, s21 = score3(a, day, px, stop, [x for x in bars if x[0] >= end], a.e10), score3(a, day, px, stop, [x for x in bars if x[0] >= end], a.e21)
             if not s10 or not s21:
                 continue
             sc.update(r3_10=s10["r3"], sold3_10=s10["sold3"], r3_21=s21["r3"], sold3_21=s21["sold3"], over_vwap=bool(vw and px > vw))
-            R[size].append(dict(sc, sym=e["sym"], ep=st.dates[e["j"]], zone=z[2], gap=e["gap"], day=st.dates[day],
+            R[var].append(dict(sc, sym=e["sym"], ep=st.dates[e["j"]], zone=z[2], gap=e["gap"], day=st.dates[day],
                                 at=epp.hhmm(end - size), buy=round(px, 2), stop=round(stop, 2), cont=day > k))
     # the gap day itself (5 minutes, by 11:05)
     G = []
@@ -335,6 +336,15 @@ def main():
                                for xs in [[x for x in G if x["zone"] == zn and (b is None or x["both"] == b)]] if xs},
            "plan10pct_by_vwap": {name: {"over_vwap": summ([x for x in xs if x["over_vwap"]]), "under_vwap": summ([x for x in xs if not x["over_vwap"]])}
                                  for name, xs in (("after_ep_5min", R[5]), ("after_ep_15min", R[15]), ("gap_day_5min", G))},
+           "skip_near_high_10day_zone": {f"{var}": {"counts": dict(res_counts[var]), "plan10pct": summ(xs), "trail21": summ3(xs, "r3_21"),
+                                                     "trail21_touch_day": summ3([x for x in xs if not x["cont"]], "r3_21"),
+                                                     "trail21_next_morning": summ3([x for x in xs if x["cont"]], "r3_21")}
+                                         for var in R if var != 15 for xs in [[x for x in R[var] if x["zone"] == "10 day"]]},
+           "skip_near_high_changed": [dict(sym=a0["sym"], day=a0["day"], at_now=a0["at"], buy_now=a0["buy"], r_now=a0["r3_21"],
+                                           at_skip=b0_["at"] if b0_ else None, buy_skip=b0_["buy"] if b0_ else None, r_skip=b0_["r3_21"] if b0_ else None)
+                                      for a0 in R[5] if a0["zone"] == "10 day"
+                                      for b0_ in [next((x for x in R["5_skip0.3"] if x["sym"] == a0["sym"] and x["ep"] == a0["ep"] and x["zone"] == a0["zone"]), None)]
+                                      if not b0_ or (b0_["at"], b0_["day"]) != (a0["at"], a0["day"])][-60:],
            "trades_5": sorted(R[5], key=lambda t: t["day"]), "trades_15": sorted(R[15], key=lambda t: t["day"]),
            "trades_gap_day": sorted(G, key=lambda t: t["day"])}
     print(json.dumps({k: v for k, v in out.items() if not k.startswith("trades")}, indent=1))

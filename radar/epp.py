@@ -274,6 +274,8 @@ def check21(bars, level, gap_top, gap_line, prior_low=None, now_min=None, carry=
 GD_CANDLE = 5        # minutes of the gap-day candles
 GD_TOUCH_ADR = 0.25  # a low within this part of an ADR over a zone's highest high is a touch
 GD_LAST_END = 95     # the last gap-day buy candle ends at 11:05 (minutes after 9:30; the user, Dec 5 2026: "gap day move time to 1105 am")
+GR_HOD_ADR = 0.3      # after the EP day: a BUY candle closing within 0.3 ADR of the day's high so far is skipped and the
+                      # engine reads on (the user, Dec 5 2026, ZS Nov 25: 'buying at the high of the day doesnt make sense at all')
 # Then (the same day, after the replay of 19 gap days): "biib there is no pullback, 2min went straight up" (the 9:30 candle's
 # dip is no touch: BIIB Dec 3 opened $273.58, dipped to $271.00 in the first minutes and ran to $295); "we use both, 1 month
 # and 10 days.. at buy point it has to clear the zone for that buy touch" (GTLB Dec 2 touched its 1-month zone $52.37-54.24
@@ -319,7 +321,7 @@ def touch_low(w, cd):
     return min(after) if after else None
 
 
-def check_zone5(bars, zones, pc=None, now_min=None, last_end=GD_LAST_END, carry=None, size=GD_CANDLE):
+def check_zone5(bars, zones, pc=None, now_min=None, last_end=GD_LAST_END, carry=None, size=GD_CANDLE, hod_adr=None, adr=None):
     """the 5-minute retest of the zones (gd_zones: (highest high, highest close, name, touch line)), on the gap day
     (check_gapday5) and on the days after it (the live gap retest, eppgr_items; the user, Dec 5 2026: "buy lets do it same
     5min, and make sure it is clearing the zone").
@@ -329,24 +331,28 @@ def check_zone5(bars, zones, pc=None, now_min=None, last_end=GD_LAST_END, carry=
     carry (the morning after the touch day) = (yesterday's last touch candle's high, yesterday's last 5-minute candle's high,
     the zone): the 9:30 candle itself is a BUY when it comes back into the touch zone and closes above both and the zone.
     pc = yesterday's close on the gap day: a trade under it before a buy = off (the gap filled).
+    hod_adr, adr (the days after the EP day: GR_HOD_ADR): a BUY candle closing within hod_adr ADRs of the day's high so far
+    (this candle's high included) is skipped (out["skipped"]) and the check reads on: a later touch, a later BUY (ZS Nov 25
+    2026: 9:50 $223.53 was 0.29 ADR under the day's high $227.71, skipped; 10:35 $218.54 bought). Not the 9:30 continuation.
     Stop = the lowest low since the first touch (the gap day: since the open, the day's low).
     Only complete candles (now_min: the minutes after 9:30 that are out).
     Returns {"touch": (minute, low, zone) | None, "buy": (end, price, stop, start, prev_high, touch_high, zone) | None,
     "off", "low", "tlow": the lowest low since the first touch}"""
     bars = sorted(b for b in bars if b and b[0] is not None and 0 <= b[0] < 390)
-    out = {"touch": None, "buy": None, "off": False, "low": None, "tlow": None}
+    out = {"touch": None, "buy": None, "off": False, "low": None, "tlow": None, "skipped": []}
     if now_min is not None:
         bars = [b for b in bars if b[0] < now_min]
     if not bars or not zones:
         return out
     c = candles5(bars, size)
     done = [w for w in sorted(c) if now_min is None or (w + 1) * size <= now_min]
-    low, tlow, touch = None, None, None          # touch = (the last touch candle's high, its zone)
+    low, tlow, touch, hod = None, None, None, None   # touch = (the last touch candle's high, its zone); hod = the day's high
     for w in done:
         o, h, lo, cl, _ = c[w]
         if (w + 1) * size > last_end:
             break                                # past the last buy candle: no buy today
         low = lo if low is None else min(low, lo)
+        hod = h if hod is None else max(hod, h)
         if tlow is not None:
             tlow = min(tlow, lo)
         if pc and lo < pc:                       # the gap filled before a buy (this candle included)
@@ -354,8 +360,11 @@ def check_zone5(bars, zones, pc=None, now_min=None, last_end=GD_LAST_END, carry=
             return out
         prev = c.get(w - 1)
         if touch is not None and prev is not None and cl > prev[1] and cl > touch[0] and cl > touch[1][0]:
-            out.update(buy=((w + 1) * size, cl, tlow, w * size, prev[1], touch[0], touch[1]), low=low, tlow=tlow)
-            return out
+            if hod_adr and adr and (hod / cl - 1) * 100 / adr < hod_adr:
+                out["skipped"].append((w * size, cl, hod))   # too close to the day's high: read on
+            else:
+                out.update(buy=((w + 1) * size, cl, tlow, w * size, prev[1], touch[0], touch[1]), low=low, tlow=tlow)
+                return out
         tl = touch_low(w, c[w])
         hit = [z for z in zones if tl is not None and tl <= z[3]]
         if w == 0 and carry and hit and cl > carry[0] and cl > carry[1] and cl > carry[2][0]:
