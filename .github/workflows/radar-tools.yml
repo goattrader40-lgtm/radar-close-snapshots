@@ -136,7 +136,6 @@ jobs:
             python3 scanner/probe_catalyst.py --bars /tmp/bars.json.gz --stocks /tmp/rd/stocks.json --out /tmp/probe_catalyst.json || true
             python3 radar/publish.py "catalyst launch test" /tmp/probe_catalyst.json
           fi
-          case "$CMD" in retestadr) bash scanner/retestadr.sh;; esac   # the retest ADR study (Dec 5 2026)
           if [ "${{ inputs.cmd }}" = "gapstudy" ]; then
             pip install --quiet numba numpy pandas
             python3 scanner/fetch.py /tmp/bars.json.gz

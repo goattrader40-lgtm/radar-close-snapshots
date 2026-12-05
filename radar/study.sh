@@ -19,6 +19,8 @@
 set -e
 CMD="$1"
 case "$CMD" in
+  "orh retestadr")   # the retest ADR study (test/retest-adr only, Dec 5 2026; the workflow file is at its size limit)
+    bash scanner/retestadr.sh;;
   hvol)     # every stock's record volume (radar/hvol.py) -> radar-data hvol.json (the Saturday job's run, by hand)
     git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data && git show origin/radar-data:stocks.json > /tmp/stocks.json
     python3 radar/hvol.py /tmp/stocks.json /tmp/hvol.json && python3 radar/publish.py "record volumes" /tmp/hvol.json;;
