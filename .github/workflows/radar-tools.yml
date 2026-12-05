@@ -246,3 +246,8 @@ jobs:
           fi
           if [ "${{ inputs.cmd }}" = "alpaca" ]; then python3 radar/probe_alpaca.py /tmp/probe_alpaca.json AAPL,NVDA,CRWD,CIEN,TSLA,BE,AAOI,MU,AMD,PLTR && python3 radar/publish.py "alpaca probe" /tmp/probe_alpaca.json; fi
           if [ "${{ inputs.cmd }}" = "rvol" ]; then python3 radar/probe_rvol.py /tmp/probe_rvol.json CRWD TSLA CIEN BE AAOI NVDA && python3 radar/publish.py "rvol probe" /tmp/probe_rvol.json; fi
+          if [ "${{ inputs.cmd }}" = "failhigh" ]; then
+            # test of the "stuck at resistance" short (task 1b, Dec 5 2026; scanner/probe_failhigh.py) -> radar-data probe_failhigh.json
+            python3 scanner/fetch.py /tmp/bars.json.gz
+            python3 scanner/probe_failhigh.py --bars /tmp/bars.json.gz --out /tmp/probe_failhigh.json && python3 radar/publish.py "fail-high short check" /tmp/probe_failhigh.json
+          fi
