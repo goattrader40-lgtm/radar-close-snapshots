@@ -1,0 +1,45 @@
+# The alert log (the user, Dec 5 2026): every alert of every day in one Excel file, logs/alerts/alerts_log.xlsx, linked
+# from the portal's Alerts tab. The day log (radar-data alerts.json) is overwritten by the next trading day's first alerts
+# run, so each evening this keeps a copy of it (logs/alerts/days/YYYY-MM-DD.json) and rebuilds the Excel file from every
+# saved day (radar/alert_log.py). A second run early the next morning catches a day the evening run missed; a day already
+# saved changes nothing.
+name: Alert log
+
+on:
+  schedule:
+    - cron: "30 0 * * 2-6"     # 8:30 PM EDT / 7:30 PM EST, Mon-Fri evenings
+    - cron: "30 1 * * 2-6"     # 9:30 PM EDT / 8:30 PM EST
+    - cron: "0 10 * * 1-5"     # 6:00 AM EDT / 5:00 AM EST, before the day job's first run
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: alertlog
+  cancel-in-progress: false
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Save the day's alerts and rebuild the Excel file
+        run: |
+          pip install --quiet openpyxl
+          git config user.name "radar-bot"; git config user.email "radar-bot@users.noreply.github.com"
+          git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data
+          git show origin/radar-data:alerts.json > /tmp/alerts.json
+          python3 radar/alert_log.py /tmp/alerts.json logs/alerts
+          git add logs/alerts
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -q -m "alert log $(python3 -c 'import json;print(json.load(open("/tmp/alerts.json"))["date"])')"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
