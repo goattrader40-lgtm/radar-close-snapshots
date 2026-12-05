@@ -135,11 +135,12 @@ alone.
   Finviz's 40 themes / 268 sub-themes and 106 thematic ETFs' holdings were tested on our data: they match our themes
   almost everywhere. The gaps left are names under the 700K-share floor (25 of 33 ETF-pack names with no theme: MHO SSD
   SKY IBP CVCO EXP CSL, regional banks CATY WTFC NIC BANF CUBI ABCB WSFS AX, TDW WHD, CPAY WEX, RBC AIT ENS, CACI RS MSCI).
-- **On test branch test/theme-map3, accepted by the user, waiting for the dry run and "go live"**: new theme Data &
+- **LIVE (the user's "go live", Fri Dec 4 2026 evening; main 3f6195f, branch test/theme-map3; in the Dec 4 after-close data)**: new theme Data &
   Ratings Providers (EFX TRU VRSK RELX TRI MCO SPGI MSCI; the auto group "Info Services & Staffing" had no staffing stock),
   the auto label renamed Staffing & HR Services; hand adds ALGT Airlines, ACI Retail, RHP Hotel REITs, TRMB Enterprise
   SaaS; EFX VRSK TRI RELX into the Financial Data & Stock Exchanges industry group (the first dry run let CPRT / LZ into
-  the theme through the Specialty Business Services line and the Waste Management auto group fell apart).
+  the theme through the Specialty Business Services line and the Waste Management auto group fell apart). ACI stayed out of Retail (under 0.6).
+- **On test branch test/theme-lines (Dec 5), waiting for the user's OK and "go live"**: (a) themes / groups only: a stock at $50M+ a day counts with 500K+ shares (20-day averages; the user: "they wont be leader anyways"); launches, Watchlist, alerts, group ranks and leader tags keep 700K; (b) NOW out of AI Software & Data (stays in Enterprise SaaS); (c) lines by hand for Analog & Auto Semis, AI Software & Data, Small-cap Chips & Chip IP, Nuclear & Uranium, Defense Tech & Drones. Deepvue (themes in the paid app, login) and Zacks (bot block) can't be read automatically.
 
 ## Status at the end of the session "Radar: EP/GAP missing names (Dec 4)" (Fri Dec 4 2026 ~7 AM - ~9 AM ET; session_01PkbDakSWQATjVmPPioCX4K)
 
