@@ -43,6 +43,7 @@ BRIEF_NEWS = 90           # characters of a stock's headline in the combined ale
 _BRIEF = {}               # symbol -> its line in the combined alert (find_newsgap fills it)
 LOW_GAP, LOW_VOL = 8.0, 3.0       # low priority: a gap under LOW_GAP% on a pre-market volume under LOW_VOL% of its average day
 _LOW = set()              # the low-priority symbols of this scan (find_newsgap fills it)
+_M1 = {}                  # symbol -> 'ABOVE 1M HIGH' / 'ABOVE 1M CLOSE' / 'BELOW 1M' (find_newsgap fills it)
 NO_NEWS_845 = ("No clear news", "No new company news", "No company news", "No news")   # the 8:45 grading's "nothing found" labels
 
 
@@ -161,8 +162,12 @@ def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None, mcap=None, p
         if nw and chg < LOW_GAP and vp is not None and vp < LOW_VOL:
             _LOW.add(sym)
             msg += " · LOW PRIORITY: a small gap on almost no pre-market volume"
-        out.append((f"{sym}:newsgap", f"{sym} NEWS GAP {chg:+.1f}% pre-market" if nw else f"{sym} SECTOR NEWS GAP {chg:+.1f}% pre-market" if sect
-                    else f"{sym} GAP {chg:+.1f}% pre-market, NO NEWS",
+        # the 1-month levels on the pre-market price (the user, Dec 5 2026; radar/alerts.py m1_tag): " · ABOVE 1M HIGH"
+        m1t, m1d = alerts.m1_tag(doc, sym, last, w)
+        _M1[sym] = m1t.replace(" · ", "")
+        msg = msg.replace(" · before the open:", m1d + " · before the open:", 1)
+        out.append((f"{sym}:newsgap", (f"{sym} NEWS GAP {chg:+.1f}% pre-market" if nw else f"{sym} SECTOR NEWS GAP {chg:+.1f}% pre-market" if sect
+                    else f"{sym} GAP {chg:+.1f}% pre-market, NO NEWS") + m1t,
                     msg, "high", w[10] if len(w) > 10 and w[10] else sym))
     return out
 
@@ -172,12 +177,13 @@ def batch(found, now):
     its theme's tickers; the low-priority ones (a small gap on almost no pre-market volume) at the bottom. Only low-priority
     ones: a quiet alert of its own title"""
     sym = lambda a: a[0].split(":")[0]
+    tk = lambda a: sym(a) + (" " + _M1[sym(a)] if _M1.get(sym(a)) else "")
     top, low = [a for a in found if sym(a) not in _LOW], [a for a in found if sym(a) in _LOW]
     line = lambda a: _BRIEF.get(sym(a)) or a[1]
     if not top:
         return (f"summary:newsgap{now:%H%M}", f"LOW-PRIORITY NEWS GAPS ({len(low)}): " + ", ".join(sym(a) for a in low),
                 "\n".join(line(a) for a in low) + "\n(a small gap on almost no pre-market volume)", "default")
-    return (f"summary:newsgap{now:%H%M}", f"NEWS GAPS ({len(top)}): " + ", ".join(sym(a) for a in top) + (f" + {len(low)} low priority" if low else ""),
+    return (f"summary:newsgap{now:%H%M}", f"NEWS GAPS ({len(top)}): " + ", ".join(tk(a) for a in top) + (f" + {len(low)} low priority" if low else ""),
             "\n".join(line(a) for a in top)
             + ("\nLOW PRIORITY (a small gap on almost no pre-market volume):\n" + "\n".join(line(a) for a in low) if low else ""), "high")
 

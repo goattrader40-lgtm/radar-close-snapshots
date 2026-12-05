@@ -451,6 +451,39 @@ def grade_breakout(r):
 # launch.json ep_watch (a stock launched in the last 20 sessions, a liquid stock closing $7-10). A stock under its 200 SMA
 # rings as an EP when it meets them; the laggard-launch alert stays for the ones that don't.
 EP_GAP, EP_RV, EP_MIN_PRICE, EP_ORH_MIN = 5.0, 2.2, 10.0, 3
+
+
+# ───────── the 1-month levels in the NEWS GAP, EARLY and POWER DAY / EP alerts (the user, Dec 5 2026) ─────────
+# "being above month highest point, what if its only above 1m highest closing.. how would words says"; "priority is at 920 or
+# 931 to know if stocks opening above 1 month high". Both levels over the same 21 sessions (the user: "yes 1 month high!!!",
+# PD Dec 4: highest close $17.00 Nov 4, highest point $17.40 Nov 4; the 20-session high $17.09 elsewhere is unchanged):
+# ABOVE 1M HIGH = over the highest point; ABOVE 1M CLOSE = over the highest close only; BELOW 1M = not over the highest close.
+# Measured on the pre-market price (9:20 NEWS GAP), the opening price (9:31 EARLY) and the price at the alert (9:35 on).
+# Only these alerts; the portal reads the words out ("above 1 month high", "above 1 month close", "below 1 month").
+def m1_tag(doc, sym, px, w=None):
+    """(' · ABOVE 1M HIGH' / ' · ABOVE 1M CLOSE' / ' · BELOW 1M', ' · 1 month: closing high $x, high $y'), or ('', '')"""
+    hc = (doc.get("watch_close_high_21d") or {}).get(sym)
+    hi = (doc.get("watch_high_21d") or {}).get(sym)
+    if hi is None and w and len(w) > 1 and w[1]:
+        hi = max(w[1], hc or 0)                    # a launch.json from before Dec 5 2026: the 20-session high
+    if not hc or not px:
+        return "", ""
+    t = "ABOVE 1M HIGH" if hi and px > hi else "ABOVE 1M CLOSE" if px > hc else "BELOW 1M"
+    return " · " + t, f" · 1 month (21 sessions): closing high ${hc:.2f}" + (f", high ${hi:.2f}" if hi else "")
+
+
+def theme_tag(doc, sym, w):
+    """' · laggard in it' (top leader / leader / follower / laggard): the stock's tag in the group its alert names (watch [15],
+    the group rank rows), for the POWER DAY / EP voice after 9:35 (the user, Dec 5 2026: "rs, and leader/laggard and top theme")"""
+    g = re.match(r"^(?:★ Top |Strong )?(.+?) #\d+/\d+", str((w[15] if w and len(w) > 15 else "") or ""))
+    if not g:
+        return ""
+    for r in ((doc.get("group_rank") or {}).get("rows") or []):
+        if r.get("group") == g.group(1) and sym in (r.get("order_all") or "").split():
+            tag = ("top leader" if r.get("lead") == sym else "leader" if sym in (r.get("leaders") or "").split()
+                   else "follower" if sym in (r.get("followers") or "").split() else "laggard" if sym in (r.get("lag") or "").split() else "")
+            return f" · {tag} in it" if tag else ""
+    return ""
 _EP_NEED_ORH = {}        # symbol -> its 21-day closing high, for an EP / power day found this run that opened under it
 _EP_ORH = {}             # symbol -> today's 3-minute opening range high (kept in the state file: read once a stock a day)
 
@@ -549,13 +582,14 @@ def find_early(live, doc, now=None):
         lvl = "" if not hc21 or under50 or not (power or not (catalyst or launch)) else (
             f" · opened over its 21-day closing high ${hc21:.2f}" if op > hc21
             else f" · opened {100 * (1 - op / hc21):.1f}% under its 21-day closing high ${hc21:.2f}: the alert needs the {EP_ORH_MIN}-minute opening range high and that level")
-        out.append((f"{sym}:early", f"{sym} EARLY: {what}" + ("" if under50 else " on earnings" if earn else " (news? no earnings)"),
+        m1t, m1d = m1_tag(doc, sym, op, w) if what in ("power-day gap", "EP gap") else ("", "")     # by the opening price
+        out.append((f"{sym}:early", f"{sym} EARLY: {what}" + ("" if under50 else " on earnings" if earn else " (news? no earnings)") + m1t.replace(" · ", " · OPENED ", 1),
                     f"gap {gap:+.1f}% · ${price:.2f} ({chg:+.1f}%)"
                     + (f" · was under its {' & '.join(under)}, now above the 50 EMA & 200 SMA" if under and price > s50 and over200 else "")
                     + (f" · under its 50 EMA ${s50:.2f}: a start-day candidate" if under50 else "")
                     + ("" if not under50 else " · its news: in its NEWS GAP alert before the open" if nw and sym in (doc.get("_newsgap") or ())
                        else f" · news: {nw}" if nw else " · NO NEWS of its own found")
-                    + (f" · under its 200 SMA ${s200:.2f}" if s200 and not over200 else "") + lvl
+                    + (f" · under its 200 SMA ${s200:.2f}" if s200 and not over200 else "") + lvl + m1d
                     + f" · base high ${pivot:.2f} " + ("cleared" if price > pivot else "not cleared")
                     + (f" · vol {rv:.1f}x so far (rough: the opening auction)" if rv else "")
                     + (" · a heads-up only: its own alerts (START DAY, a breakout, a power day once over the 50 EMA) follow from 9:35 if it meets them"
@@ -701,12 +735,14 @@ def find(live, doc, now=None):
                         f"${price:.2f} · {chg:+.1f}% · vol {rv:.1f}x for the time of day · grade so far {g}{cat}"
                         f" · after its catalyst gap over the 50 EMA & 200 SMA · theme {theme}", "high", tvs))
         if power:
-            out.append((f"{sym}:power", f"{sym} POWER DAY" + (" on earnings" if earn else ""),
-                        f"{facts} · ${price:.2f}{lv21}{s2txt}{crossed}{neglect} · theme {theme}", "high", tvs))
+            m1t, m1d = m1_tag(doc, sym, price, w)
+            out.append((f"{sym}:power", f"{sym} POWER DAY" + (" on earnings" if earn else "") + m1t,
+                        f"{facts} · ${price:.2f}{lv21}{m1d}{s2txt}{crossed}{neglect} · theme {theme}{theme_tag(doc, sym, w)}", "high", tvs))
             continue
         if ep:                                                     # stands for this stock's catalyst gap, A launch and laggard launch
-            out.append((f"{sym}:ep", f"{sym} EPISODIC PIVOT" + (" on earnings" if earn else ""),
-                        f"{facts} · ${price:.2f}{lv21}{s2txt}{crossed}{neglect} · grade so far {g} · theme {theme}",
+            m1t, m1d = m1_tag(doc, sym, price, w)
+            out.append((f"{sym}:ep", f"{sym} EPISODIC PIVOT" + (" on earnings" if earn else "") + m1t,
+                        f"{facts} · ${price:.2f}{lv21}{m1d}{s2txt}{crossed}{neglect} · grade so far {g} · theme {theme}{theme_tag(doc, sym, w)}",
                         "high", tvs))
             continue
         if shape and rv >= R["rv_big"]:
@@ -1545,7 +1581,9 @@ def update_holding(state, found, live, doc, now):
                     quiet = bx in first
                     first.setdefault(bx, t)
                     what = "POWER DAY" if kind == "power" else "EPISODIC PIVOT" if kind == "ep" else "PATTERN BREAKOUT"
-                    out.append((f"{sym}:{kind}back{now:%H%M}", f"{sym} {what} BACK ON" + (f" {q[1]:+.1f}%" if q[1] is not None else ""),
+                    wr = (doc.get("watch") or {}).get(sym) or (doc.get("ep_watch") or {}).get(sym)
+                    m1t = m1_tag(doc, sym, q[0], wr)[0] if kind in BACK_EP and q and q[0] else ""      # the 1-month word (Dec 5 2026)
+                    out.append((f"{sym}:{kind}back{now:%H%M}", f"{sym} {what} BACK ON" + (f" {q[1]:+.1f}%" if q[1] is not None else "") + m1t,
                                 (f"{kind_words(key, it.get('title', ''))}: " if kind in BACK_PATTERN else "") + f"meets its rules again (first alert {it.get('time', '')})"
                                 + f" · ${q[0]:.2f}" + (f" · {q[1]:+.1f}%" if q[1] is not None else "") + (f" · vol {rv:.1f}x for the time of day" if rv is not None else "")
                                 + (f" · quiet: its BACK ON today was at {first[bx]}" if quiet else ""), it.get("tv") or sym, quiet))

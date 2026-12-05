@@ -4056,7 +4056,7 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
     # not alert) and a stock that is liquid but for its price, from L["ep_watch_min_price"] up (its $10 is checked on the
     # live price). The same row as a watch row; no 200 SMA range (the EP alert has no 200 SMA rule). No other alert, list
     # or table reads it.
-    watch, watch_hc21, ep_watch = {}, {}, {}
+    watch, watch_hc21, ep_watch, watch_hi21 = {}, {}, {}, {}
     for s, a in A.items():
         st = a.st
         i = len(st.dates) - 1
@@ -4075,6 +4075,7 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
         # tomorrow's power day / episodic pivot has to open over it (the user, Nov 5 2026: "the whole point is to gap up above
         # it: the opening price has to be above the 21-day highest close"; WRBY Nov 5 opened 25.93 under 26.52)
         watch_hc21[s] = fnum(st.c[max(0, i - 20):i + 1].max())   # the highest close of the last 21 sessions
+        watch_hi21[s] = fnum(st.h[max(0, i - 20):i + 1].max())   # and the highest point of the same 21 (the alerts' 1-month word, Dec 5 2026)
         hh = st.h[max(0, i - 119):i + 1]
         kk = int(np.argmax(hh))
         days = hh.size - 1 - kk
@@ -4185,7 +4186,7 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
                # to carry them): the Resistance column you can add there (the user, Nov 21 2026)
                watch_resistance={s_: resistance(A[s_], len(A[s_].st.dates) - 1) for s_ in watch if s_ in A},
                # off the list by the 50 EMA / rising-EMA rule, still inside 62 sessions of their high: back on at a breakout
-               off_watch=sorted({x[0]: x for x in sorted(off_watch, key=lambda x: x[1])}.values()), watch=watch, ep_watch=ep_watch, watch_close_high_21d=watch_hc21, groups=[g for g in G if g["status"] != "Not trending"],
+               off_watch=sorted({x[0]: x for x in sorted(off_watch, key=lambda x: x[1])}.values()), watch=watch, ep_watch=ep_watch, watch_close_high_21d=watch_hc21, watch_high_21d=watch_hi21, groups=[g for g in G if g["status"] != "Not trending"],
                catalyst_days=sorted([s, d, w] for (s, d), w in CATALYST_DAYS.items()),
                news_days=sorted([s, d, w] for (s, d), w in NEWS_DAYS.items()),
                # 3-SETUPS for the live alerts (desktop: every trigger; phone: Ready only); kept from the evening scan when
