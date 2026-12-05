@@ -684,6 +684,13 @@ def live(pm_path, stocks_path, earn_path, out_path, asof=None, grade=True):
             stg = stage(cl[-1], e21, e50, s200, E21[-1 - SLOPE], E50[-1 - SLOPE])
             ok, why = eligible(px, cl[-1], e50, s200, hi21, st.get("adr_20"), r.get("gap_pct") or 0, ol) if d == "up" else (True, "")
             ev = event(stg, px, s200) if d == "up" else None      # the events are a gap-up idea
+            # under the 21-day closing high (the last test: every other rule passed) still gets its grade, stated
+            # (the user, Dec 5 2026, PD Dec 4: "we still have to grade it ... but it could stated it so i know"): its news
+            # grade straight (no ⤴ reversal: that needs the 21-day high), W under the 200; it stays not eligible, so no
+            # grade alert, as before
+            u21 = bool(d == "up" and not ok and why.startswith("under the 21-day high close"))
+            if u21:
+                ev = "laggard" if s200 and px < s200 else "trend"
             sma50 = sum(cl[-50:]) / 50 if len(cl) >= 50 else None
             tr = [max(hi[k] - lo[k], abs(hi[k] - cl[k - 1]), abs(lo[k] - cl[k - 1])) for k in range(len(cl) - 14, len(cl))] if len(cl) > 15 else []
             mult = atr_mult(px, sma50, sum(tr) / len(tr) if tr else None, cl[-1])
@@ -692,24 +699,27 @@ def live(pm_path, stocks_path, earn_path, out_path, asof=None, grade=True):
                       e21_rising=E21[-1] > E21[-1 - SLOPE], e50_rising=E50[-1] > E50[-1 - SLOPE], ext200=round(100 * (cl[-1] / s200 - 1), 1) if s200 else None,
                       sma50=round(sma50, 2) if sma50 else None, atr_mult=mult)
         except Exception as ex:
-            stg, ok, why, ev, broke, lv, mult = None, False, "no daily bars", None, False, {}, None
+            stg, ok, why, ev, broke, lv, mult, u21 = None, False, "no daily bars", None, False, {}, None, False
             print("bars", sym, repr(ex)[:120])
         earn = bool(er or E.get(sym))
         grp = GRP.get(sym) if GRP else None
-        fin = combine(nw["news"], ev, d, ok, earn, broke, r.get("gap_pct"), mult, grp)
+        fin = combine(nw["news"], ev, d, ok or u21, earn, broke, r.get("gap_pct"), mult, grp)
+        if u21:
+            nw["flags"] = "; ".join(x for x in (f"under the 21-day closing high ${lv.get('hi21'):.2f} (graded, no alert)", nw["flags"]) if x)
         if d == "up" and mult is not None and mult >= EXTENDED:
             nw["flags"] = "; ".join(x for x in (nw["flags"], f"extended: {mult:.0f}x ATR over the 50 SMA" + (" (15x+: at most C)" if mult >= TOO_EXTENDED else "")) if x)
-        if d == "up" and ok and nw["news"] in ("A", "B") and (r.get("gap_pct") or 0) < MIN_GAP_AB:
+        if d == "up" and (ok or u21) and nw["news"] in ("A", "B") and (r.get("gap_pct") or 0) < MIN_GAP_AB:
             nw["flags"] = "; ".join(x for x in (nw["flags"], f"gap {r.get('gap_pct'):.1f}% (under 8%): one grade lower") if x)
         if d == "up" and ok and ev == "turnup" and nw["news"] == "A" and grp == 0:
             nw["flags"] = "; ".join(x for x in (nw["flags"], "its group isn't trending: A, not A+") if x)
         ch = {2: "uptrend", 3: "pullback", 1: "basing", 4: "downtrend"}.get(stg, "unknown")
         sx = STR.get(sym) or ("", None, None)
         out[sym] = dict(nw, direction=d, stage=stg, chart=ch, event=ev if ok else None, eligible=ok, not_eligible=why, grade=fin, group=grp,
-                        _cmb=dict(ev=ev, ok=ok, earn=earn, broke=broke, gap=r.get("gap_pct"), mult=mult, grp=grp),
+                        under_hi21=u21,
+                        _cmb=dict(ev=ev, ok=ok or u21, earn=earn, broke=broke, gap=r.get("gap_pct"), mult=mult, grp=grp),
                         star=sx[0], trend=sx[1], group_tier=sx[2],
                         levels=lv, claude=r.get("grade"), pm_last=px, over_low52=ol)
-        print(f"{sym:6} {d:4} stage {stg} {('event ' + str(ev)) if ok else 'not eligible: ' + why:40} news {nw['news']} -> {fin:2} | Claude {r.get('grade')} | {nw['catalyst']}")
+        print(f"{sym:6} {d:4} stage {stg} {('event ' + str(ev)) if ok else ('graded, ' if u21 else 'not eligible: ') + why:40} news {nw['news']} -> {fin:2} | Claude {r.get('grade')} | {nw['catalyst']}")
     # every other 5%+ gapper (gappers.json from prepare: the ones the list's rules dropped, e.g. under the 50 EMA or the
     # 30% over the 52-week low): its news only, no grade (the user, Nov 6 2026: "any gappers above 5%, their news"; FLY)
     news, every = {}, []
