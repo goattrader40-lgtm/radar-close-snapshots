@@ -6,6 +6,12 @@ and when something was decided. /wrapup adds newer sections at the top, under th
 
 ## Index (date · section)
 
+- Dec 5 2026 · Status of the session "Radar: PD earnings/pre-market + blank Gainers (Dec 5)" (Sat Dec 5 2026; session_01PkbDaiwkjphQ2Kbz3th1ZR)
+- Dec 5 2026 · Status of the session "Radar: CALY base breakout (Dec 4)" (Fri Dec 4 2026 ~6:40 PM ET - Sat Dec 5; session_01PkbDajQtPxMABUE9YSiE9n)
+- Dec 5 2026 · Status of the session "Radar: CBRS base-high rule review (Dec 4)" (Fri Dec 4 2026 ~8 AM ET - ; session_01PkbDajidjj5PYMVJw1NFWS)
+- Dec 5 2026 · Status of the session "Radar: FFIV missing from themes (Dec 3)", day 2 (Fri Dec 4 2026, from ~8 AM ET; session_01PkbDamdzF1AC1bvnjAvu4s; day 1 is in the archive)
+- Dec 5 2026 · Status at the end of the session "Radar: EP/GAP missing names (Dec 4)" (Fri Dec 4 2026 ~7 AM - ~9 AM ET; session_01PkbDakSWQATjVmPPioCX4K)
+- Dec 5 2026 · Status of the session "Radar: CBRS breakout question (Dec 3)" (Thu Dec 3 2026 ~11:10 AM ET - ; session_01PkbDamiVMgZMJRD37JH5jx)
 - Dec 4 2026 · Status of the session "Radar: FFIV missing from themes (Dec 3)" (Thu Dec 3 2026 ~11:40 AM ET - ; session_01PkbDamdzF1AC1bvnjAvu4s)
 - Dec 4 2026 · Status at the end of the session "Radar: LSCC start day question (Dec 3)" (Thu Dec 3 2026 ~7:35 AM - afternoon ET; session_01PkbDanLihx57kZq5Ew8jo2)
 - Dec 4 2026 · Status of the session "Radar: EP pullbacks Now column (Dec 3)" (Thu Dec 3 2026 ~10 PM Dec 2 - ; session_01PkbDamjvgmYzAbfLkKhtGa)
@@ -114,6 +120,279 @@ and when something was decided. /wrapup adds newer sections at the top, under th
 - Nov 1 2026 · Status at the end of the session before (Nov 1 2026, evening)
 - Nov 1 2026 · Tests run on Nov 1 2026 (test/pb1h)
 - Nov 8 2026 · Lines replaced in HANDOFF.md on Nov 8 2026 (the Session routine now says /start and /wrapup)
+
+## Status of the session "Radar: PD earnings/pre-market + blank Gainers (Dec 5)" (Sat Dec 5 2026; session_01PkbDaiwkjphQ2Kbz3th1ZR)
+
+- **Answered, no change**: PD Dec 4 was on the Pre-market list (8:55, Claude B); not on the Earnings tab because its
+  20-day $ volume was $21-23M (Earnings tab rule $30M+; the Pre-market list's is $20M: offered to align, no answer);
+  the job's POWER DAY fired 9:53 $17.26 (the user: "good that it sent alert"). Gainers & losers blank after the close
+  with "Above PDH: Yes": after the close stocks.json high_1d is the last session's own high, so close > it never passes;
+  fix offered, the user: "no need ... it shows now" (no change). ACM never on 1-EP/GAP: its EP day Nov 17 2026 (gap +9.7%,
+  +11.1%, ~2.9x) had ADR 3.31% (20 days incl. the day), under the 3.5% standard rule; every other test passed.
+- **LIVE (the user's "go live", Sat Dec 5 2026; main 8afb350, merge of test/grade-under-hi21): a gap-up under its
+  21-day closing high still gets its code grade, stated** (the user: "we still have to grade it, under its 21-day closing
+  high, but it could stated it so i know"). radar/codegrade.py: only when that is the one failed test (it is the last
+  one): the news grade straight (event "trend", or "laggard" -> W under the 200; no ⤴ reversal A+), the usual 5-8% gap /
+  extended rules; row field `under_hi21`, flag "under the 21-day closing high $x (graded, no alert)"; it stays
+  eligible false, so no grade alert (Claude's A/B okCode and the page's Code grade pop-up skip it). Pre-market tab Code
+  column: "under 21-day high $17.00" in place of "not eligible"; newsgap's text "code grade B (news B), under 21-day
+  high". Replayed from PD's stored Dec 4 numbers: "—" -> B; Playwright on the merged page: PD row "B · under 21-day high
+  $17.00", no page errors. The other Dec 4 case: CGAU (news C) -> C. Not replayed live (SEC / Yahoo blocked here);
+  replay.py --regress not run (no numba here; no scanner code touched). Rules workbook row "Code grade". NOT SEEN ON A
+  LIVE MORNING (first: Mon Dec 7 8:52).
+
+## Status of the session "Radar: CALY base breakout (Dec 4)" (Fri Dec 4 2026 ~6:40 PM ET - Sat Dec 5; session_01PkbDajQtPxMABUE9YSiE9n)
+
+- **Answered, no change**: CALY Dec 4 (+5.4% to $18.22 on 2.1x, over its 1m/3m top $17.78) had no alert: last night it
+  was only on the Launches watch list (no Launches / 3-SETUPS / list row, so no base-breakout or list-breakout alert); the
+  watch list's launch alert needs a gap up and grade A (it opened -0.5%, crossed $17.78 at ~1:30 PM at +3%, +5% only in
+  the last 5 minutes). The evening scan put it on Launches (Launch day, cleared its 3-month base, C). Offered, no answer:
+  a rule for slow intraday breakouts of watch-list names (explain first).
+- **Review file (not code)**: review/alerts_2026-12-04.xlsx (+ the raw day log) on branch claude/eloquent-fermi-0tzlmx:
+  the 187 alerts of Dec 4 with what each stock did after (1-minute Yahoo bars). The day log (radar-data alerts.json) is
+  overwritten on the next trading day's first alerts run; the portal shows only today's. A nightly file was offered, no answer.
+- **LIVE (the user's "go live", Sat Dec 5 2026; main c882fc1, merge of test/dropped-ep): docs/index.html only.**
+  1. **↓ Dropped out: the chip names the box the alert fell out of** (⚡ EP, 🚀 Launch, 🎯 Pattern, ↩️ Pullback, 🔻 Short,
+     📈 Morning ...; was the tab, "Launches"). The user: "if pd was alerted inside ep box, if it drops it has to show from
+     which box its dropped from".
+  2. **The page sends no CATALYST GAP / A launch of its own for a stock that meets the job's power day / EP rules or had
+     that alert today** (jobEp; the log also hides such lines). PD Dec 4: opened $16.82 under its 21-day closing high
+     $17.00, so the page's old rule (gapOk: open over it) missed the power day and sent CATALYST GAP + A launch at 9:36
+     (and would again at 3:46 PM, $15.59); the job sent POWER DAY (out 9:53 $17.26); both dropped out. Replayed with
+     Playwright on the merged page: Dropped out has one PD line "⚡ EP · PD POWER DAY · out 9:53 AM at $17.26"; the page's
+     own alerts for PD: none (basebreak only, shown only after a catalyst alert). The page's own power / EP test (gapOk,
+     EPIV 3x / 6%) is unchanged. Rules workbook rows: Catalyst gap, Alert boxes. NOT SEEN ON A LIVE SESSION.
+- **LIVE (the user's "go live...", Sat Dec 5 2026; main 26377d7, merge of test/month-high; picks.yml rebuilt): the 1-month
+  word in the NEWS GAP (9:20), EARLY power-day / EP gap (9:31) and POWER DAY / EPISODIC PIVOT alerts and their BACK ON, and
+  their voice.** The user: "priority is at 920 or 931 to know if stocks opening above 1 month high"; "yes 1 month high!!!"
+  (PD Dec 4: highest close $17.00 and highest point $17.40, both Nov 4; the code's 20-session high $17.09 left Nov 4 out);
+  "we are only doing these dont touch anything else". Both levels over the last 21 sessions: scanner/launch.py writes
+  launch.json `watch_high_21d` next to `watch_close_high_21d` (a launch.json without it: max(20-session high, close high)).
+  Title tag (radar/alerts.py m1_tag): ABOVE 1M HIGH / ABOVE 1M CLOSE / BELOW 1M on the pre-market price (newsgap.py, the
+  batch title "NEWS GAPS (2): PD BELOW 1M, S ABOVE 1M HIGH"), the opening price (EARLY: "OPENED ..."), the alert's price;
+  the text adds "1 month (21 sessions): closing high $x, high $y". Voice (docs/index.html m1Say, epMoreSay), short for the
+  busy 9:31 / 9:35 ("we trying make voice shorter", "volume is for 935"): "News gap, S, up 9.5 percent, above 1 month
+  high"; "Power gap, S, above 1 month high" (9:31, no volume); from 9:35 ("after 935 voice can says ... rs, and
+  leader/laggard and top theme or whatever the theme ranking"): "Power day, S, above 1 month high, volume 16 times, R S 96,
+  laggard, top theme Cybersecurity, number 1" (theme_tag: the stock's top leader / leader / follower / laggard tag in the
+  group its alert names, from the group rank rows). The page's own POWER DAY / EP lines carry the same tag and theme text.
+  Replayed (Dec 3 evening launch.json + 21-session highs from Yahoo): PD 9:20 / 9:31 BELOW 1M, 9:36 $17.41 ABOVE 1M HIGH
+  (1 cent), 9:53 $17.26 ABOVE 1M CLOSE; S ABOVE 1M HIGH all day, "laggard". launchdry on the branch: watch_high_21d for
+  all 989 names (Dec 4 close: PD 16.23 / 17.49, S 31.89 / 32.30). Other alerts' text and voice unchanged (KD breakout
+  checked); the 20-session 1-month high of the other rules unchanged. Rules workbook row "1-month word". NOT SEEN ON A
+  LIVE SESSION: first real check Mon Dec 7 9:20 / 9:31.
+
+## Status of the session "Radar: CBRS base-high rule review (Dec 4)" (Fri Dec 4 2026 ~8 AM ET - ; session_01PkbDajidjj5PYMVJw1NFWS)
+
+- **LIVE (the user's "rule1 go live", Fri Dec 4 2026 ~8:40 AM ET; main ea12c14, merge of test/attempt-top-off; picks.yml
+  re-run by hand 8:44): rule 1 of Dec 3 OFF (L attempt_top 0): a try that stays inside keeps the base top.** Rule 2 (the
+  half-ADR test only under a NEAR higher high, inner_far 25) stays. The user: "cbrs december 1st shouldnt have raised base
+  high ... the day before yesterday would have been breakout"; ANF Nov 24 "shouldnt have raised highest point of base,
+  following days were breakouts, and coming back to 172 again would be the retest"; "if smth pokes above highest high we
+  need give 2 or 3 days see the action". The old wait is back: a close over the old top in the next 3 sessions is the
+  breakout over the OLD top, its retest level stays that top; only without a breakout the poke's high becomes the base high
+  (5 sessions old + a 1.25 ADR pullback: APPN Nov 5 2026 56.38). Replayed on real bars (CBRS, NEO added to radar-data
+  long_bars.json, all 35 old symbols kept, refreshed to Dec 3): ANF Nov 25 breakout over 172.00, retest 171.09-172.00 (zone
+  155.96-173.61; was 178.38); CBRS Dec 2 base breakout over 120.44 (0.91x), next base high 222.50 (Sep 8); NEO Dec 2 base
+  breakout over 17.67, next buy point 20.15. `--regress`: 13 differences (the 13 old tight-days ones; APPN Nov 5 back to
+  expected_reads). Launches 195 rows, none added / removed: NEO buy 18.29 -> 20.15 + retest 17.67; retest levels ANF wick
+  178.38 -> 172.00, TRAX 43.37 -> 38.17, VVV 36.84 -> 36.60, XMTR 111.29 -> 111.07; ACHC leg 0 -> 1. **3-SETUPS keeps last
+  night's rows today** (CBRS Ready 128.17, NEO Ready 18.29); tonight's scan drops CBRS and NEO (dry run: their next base highs
+  are far; CBRS is on no other alert list: no 200 SMA, not on Launches) and adds OKTA (Ready 235.00, cause not checked).
+  No 2-year check (the rule before Dec 3 is back). Legend (Launches "Base high") and rules workbook row updated.
+- **Agreed, no change**: CBRS Dec 3 (low 120.55 at 120.44 the day after the breakout) is no retest: "it has to go up in
+  order to count as retest later, i was wrong". CBRS goes quiet until it builds a new base ("if it doesnt then its what it is").
+- **LIVE (the user's "go live", Fri Dec 4 2026 ~10 AM ET; main 3865a14, merge of test/retest-15m): the 15-minute BUY of a
+  breakout's retest and of the breakout undercut & reclaim** (the user: "15 mins buy i agree", "has to be above vwap as well,
+  if not then 345 regular backup end of day one"). radar/epp.py check_level15 + radar/alerts.py find_retest15, like the EP
+  21 EMA play: after the low touched the retest zone (as the pullback's new low; a low under the zone first = off today) or,
+  for the reclaim, traded under the level, the first 15-minute candle that closes above the previous candle's high, the last
+  touch candle's close, the level (bodies' top) and VWAP; not the 3:45 candle; stop the low since the touch. Same keys as the
+  3:45 PM alerts (:retest, :reclaimbo2): one buy a day, the 3:45 PM one is the backup. Charts read for names within 3% over
+  the zone top (the 1-minute check: only names that touched). Replayed on stored 1-minute bars: AZTA Nov 12 10:45 $46.18
+  (stop 43.82 hit, closed 43.86), Nov 13 12:30 $43.81, Nov 16 10:00 $45.36, SPOT Oct 29 10:00 $554.29, NTSK Oct 20 10:15
+  $19.46, DOCU Oct 7 12:00 $68.74, DOCU Oct 6 10:45 $70.08 (stop hit, no retest that evening); CAI Oct 6-8, ZS Oct 16
+  touched, no buy. Undercut & reclaim version not replayed (no such day in the data). Legend, rules workbook, alerts.py doc.
+  **NOT SEEN ON A LIVE SESSION.**
+- **Zone and ADR rules: no change** (the user: "band is my only point ... rest you keep the way it is"). The retest level is
+  the band (highest close -> highest wick); the zone 1.5 ADR under it to a quarter ADR over; breakout failed = a close 1 ADR
+  under the level.
+- **The VWAP study (for the 3:45 PM backup)**: 14 "retest held" days Sep 28 - Nov 20 with stored 1-minute bars (launches
+  rebuilt from radar-study bars_6y, a.candidate days since Jul 1): closed over VWAP 8 (next day 5 up / 3 down), under 6
+  (1 up / 5 down: FSLY Oct 6 & 13, VSH, WOLF, MSTR; LSCC Oct 8 up). At 3:45 PM under VWAP 7 (2 up / 5 down). Proposed: the
+  3:45 PM backup also over VWAP.
+- **LIVE (the user's "agree with your proposal 1 and 2. go live", Fri Dec 4 2026 ~10:30 AM ET; main 8529103, merge of
+  test/retest-345-vwap): the 3:45 PM retest / breakout undercut & reclaim alert says VWAP** (the user: "i still want 345 pm
+  alert even its below vwap but it can stated that"): always sent; over VWAP "· over VWAP $x" (high priority as before);
+  under VWAP the title "· UNDER VWAP (weaker)", normal priority (quieter). The evening "retest held" has no VWAP rule (the
+  user: "keep end of day / after the market close without vwap"). radar/alerts.py main's check on today's 1-minute chart.
+  On the 5 study days with no 15-minute buy: TEVA Sep 28 over (next day up), FSLY Oct 6, LSCC Oct 8, VSH, WOLF under (3 of
+  4 lower). NOT SEEN ON A LIVE SESSION.
+- **Later session (the user)**: names over the 50 / 21 EMA like CBRS on neither Launches nor 3-SETUPS after a breakout.
+
+## Status of the session "Radar: FFIV missing from themes (Dec 3)", day 2 (Fri Dec 4 2026, from ~8 AM ET; session_01PkbDamdzF1AC1bvnjAvu4s; day 1 is in the archive)
+
+- **LIVE (the user's "go live others you mentioned", Fri Dec 4 2026 ~8:25 AM ET; main f567632, branch test/theme-map2):
+  theme review against outside sources** (thematic ETFs, theme screeners; tested on our data, 120 sessions to Dec 1):
+  Neoclouds & AI Hosting lines by hand (Neoclouds CRWV NBIS SHAZ; Miners turned AI hosts IREN CIFR WULF HUT CORZ APLD
+  CLSK MARA RIOT BTDR GLXY KEEL); new theme Aluminum (AA CENX CSTM KALU; AA out of Copper & Base Metals); new theme
+  Government IT & Defense Services (LDOS BAH CACI SAIC KBR PSN); BWXT hand add from Nuclear & Uranium (0.49) to Power &
+  Grid Contractors (0.66). Dry run: exactly these 11 stocks changed. The radar-day `daily` dispatch is queued behind the
+  day job: it takes effect with the Dec 4 after-close refresh. Not themes (no tight pack): US humanoid names, megacap
+  tech, ad tech, video games, energy storage, sports betting.
+- **Network**: the user approved a new environment "radar-close-snapshots" (Dec 4) allowing finviz.com,
+  stockanalysis.com, sec.gov, ETF issuer sites, Yahoo and the portal page: start Radar sessions with it selected.
+  Finviz's 40 themes / 268 sub-themes and 106 thematic ETFs' holdings were tested on our data: they match our themes
+  almost everywhere. The gaps left are names under the 700K-share floor (25 of 33 ETF-pack names with no theme: MHO SSD
+  SKY IBP CVCO EXP CSL, regional banks CATY WTFC NIC BANF CUBI ABCB WSFS AX, TDW WHD, CPAY WEX, RBC AIT ENS, CACI RS MSCI).
+- **LIVE (the user's "go live", Fri Dec 4 2026 evening; main 3f6195f, branch test/theme-map3; in the Dec 4 after-close data)**: new theme Data &
+  Ratings Providers (EFX TRU VRSK RELX TRI MCO SPGI MSCI; the auto group "Info Services & Staffing" had no staffing stock),
+  the auto label renamed Staffing & HR Services; hand adds ALGT Airlines, ACI Retail, RHP Hotel REITs, TRMB Enterprise
+  SaaS; EFX VRSK TRI RELX into the Financial Data & Stock Exchanges industry group (the first dry run let CPRT / LZ into
+  the theme through the Specialty Business Services line and the Waste Management auto group fell apart). ACI stayed out of Retail (under 0.6).
+- **LIVE (the user's "go live", Sat Dec 5 2026; main 40f44bf, branch test/theme-lines)**: (a) themes / groups only: a stock at $50M+ a day counts with 500K+ shares (20-day averages; the user: "they wont be leader anyways"); launches, Watchlist, alerts, group ranks and leader tags keep 700K; (b) NOW out of AI Software & Data (stays in Enterprise SaaS); (c) lines by hand for Analog & Auto Semis, AI Software & Data, Small-cap Chips & Chip IP, Nuclear & Uranium, Defense Tech & Drones. Deepvue (themes in the paid app, login) and Zacks (bot block) can't be read automatically. Dry run: 28 names joined themes through (a) (new automatic theme Gas Utilities ATO NI SR OGS SWX; Packaging AVY CCK ATR; P&C Insurance WTW CINF AXS; Regional Banks BPOP SSB UMBF; Homebuilders SKY AWI POOL; Data Center Power AEIS ENS; AMP CM ESS ARW IDA CWST CHH LEA BFH); UPWK fell out of the Online Marketplaces industry group (borderline, 0.59; groups don't read the floor, a newer data snapshot).
+
+## Status at the end of the session "Radar: EP/GAP missing names (Dec 4)" (Fri Dec 4 2026 ~7 AM - ~9 AM ET; session_01PkbDakSWQATjVmPPioCX4K)
+
+- **LIVE (the user's "go live", Fri Dec 4 2026 morning; main c854d4c, branch test/wl-added-sort): the Added column sorts on
+  tap** on 1-EP/GAP and 1-UPDAY (the user: "change added column in a way it acts as other columns so i can sort it by
+  clicking it"): the second column's header is a sort button (first tap newest first, second oldest); the day filter stays
+  in the Added picker above the table; 3-SETUPS / 2-POOL keep their Section dropdown header. Portal only.
+- Answered: QNT, LSCC, LFTO were on 1-EP/GAP on the Dec 3 scan (60 names; a fresh phone browser shows 60 of 60): the
+  user's phone showed 5 (a filter saved in that browser); SN is not (Dec 2 +6.5% on 1.2x, traded under the prior close).
+- **LIVE (the user's "go live", Fri Dec 4 2026 morning; main 2ed72b5, merge of test/ep-follow): the EP/GAP follow**
+  (the user: "go do it ... whatever the buy is and how it works"): launch.json `ep_follow` = every 1-EP/GAP name not on
+  3-SETUPS, followed from its EP day (s3_read ep=True: no ADR / 200 SMA / 50 EMA / 62-session test; "Following" when no
+  section fits), into alerts.py s3_rows (one row a stock: Launches, 3-SETUPS, then this; no 200 SMA filter for them) and the
+  portal's s3Live / eodList. Merged with the other session's START DAYS under-200 change (s3free = u200_ok or ep). Rules
+  workbook row "1-EP/GAP entries". setupsdry on main (Dec 3 close): 35 rows, **every one already on Launches**: no new alert
+  today; a safety net for an EP name that leaves Launches but stays on 1-EP/GAP. Shows from tonight's evening scan (picks.yml
+  keeps the old ep_follow). `--regress` identical. The gaps the user saw: LSCC / BIIB / NTSK / SAIL no buy point yet (a
+  launch attempt, no base); LFTO's END OF CYCLE WARNING mutes its buy alerts.
+- **Dropped (the user, Dec 4 2026: "drop this suggestion"): the EP day low reclaim** (the user's idea: a touch of / dip under
+  the EP day's low, the first 1-hour candle closing back over it and VWAP that day or by 10:30 the next day). 2-year check
+  (scanner/probe_eplow.py on test/ep-low-reclaim, radar-tools "raw eplow", radar-data probe_eplow.json; not merged): 649
+  buys, 30% won, +0.13R a trade (median -1R), worst drop 54R, 64% stopped in 5 days, 2026 -0.02R; 30-minute candles
+  +0.15R. vs the live EP plays: 10 EMA +0.70R, 21 EMA +0.62R, gap retest +0.26R. Slices (gap under 10% +0.44R, first touch
+  6-30 sessions after +0.39R) found after the fact: not trusted. Don't raise it again.
+- Answered, no change: EP PULLBACKS already has the gap retest, 10 EMA and 21 EMA plays (the user: "i think thats enough
+  for ep"). The rule before the CBRS change, explained to the user: the base high is the highest intraday high (the wick),
+  a breakout is a close 0.5%+ over it; a wick over the top that closed under it became the new top only once 5 sessions
+  old with a pullback (APPN: top 54.12 Nov 5-9, 56.38 from Nov 10; with the CBRS rule 56.38 from Nov 5).
+- Left for a new session (the user: "ill ponder it"): the APPN Nov 5 read (56.38) for tools/expected_reads.txt, and START
+  DAYS under the 200 SMA (another session put START DAYS breakouts under the 200 SMA on 3-SETUPS live this morning, main
+  07d7ad7; told to the user).
+- Test branches: test/wl-added-sort and test/ep-follow merged; test/ep-low-reclaim not merged (the dropped study).
+- **First things to check**: the Dec 4 evening scan writes launch.json `ep_follow` (about 35 rows, "EP/GAP follow: N names"
+  in the log); an EP name alerting from it says "1-EP/GAP, followed from its EP day"; the Added column on the user's phone
+  (their saved filter showed 5 of 60 names on 1-EP/GAP: not found, they did not send a screenshot).
+
+## Status of the session "Radar: CBRS breakout question (Dec 3)" (Thu Dec 3 2026 ~11:10 AM ET - ; session_01PkbDamiVMgZMJRD37JH5jx)
+
+- **LIVE (the user's "Goblive" = go live, Thu Dec 3 2026 ~2:30 PM ET, without the 2-year check: asked, the user chose go live;
+  branch test/base-top-attempt merged into main; picks.yml re-run by hand). NOT SEEN ON A LIVE SESSION.** Two rules of the
+  Launches engine (scanner/launch.py), from the user's CBRS and COHR reads:
+  1. **A big try that stays inside raises the base high at once** (base_ok / tried / base_first; L attempt_top 1,
+     attempt_big 1, attempt_min_adr 0.5). The user, CBRS: "it didnt creat new base it tried to break and it stayed inside",
+     "its highest point becomes the base high"; the 5 sessions are for a new base after a breakout. A day up 5%+ on 1.5x+
+     volume that trades half an ADR+ over the base top and closes back under it (no close over that top before it) makes
+     its high the top of the same base; the base keeps its age (Base day counts on) until the top is a base top of its own.
+     CBRS: top 120.44 (Nov 13); Dec 1 +17.3% on 2.6x up to 128.13, closed 116.77 -> top 128.13; Dec 2 (close 122.29)
+     3-SETUPS Ready, buy point 128.13 (before: Dec 2's close over 120.44 was no breakout, the top went to 222.50, CBRS
+     dropped off 3-SETUPS with no line, no alert Dec 3 over 128.13). The narrowing is Claude's, told to the user: with
+     every wick over the top 229 of the 1,127 days of the agreed examples changed (21 of 27 examples; RPD Oct 9, ARM May 6
+     pokes); with a close over / under the base's highest close 165 / 80 days; with the two tests only APPN Nov 5-10 2026
+     (top 54.12 -> 56.38: Nov 5 +8.5% on 1.9x up to 56.38, closed 54.03).
+  2. **The half-ADR + 1x volume test only under a NEAR higher high** (base_breakout; L inner_far 25). A base top with a
+     higher 3-month high (20+ sessions old) under 25% over it keeps the test (APPN Oct 9 2026); at 25%+ over it (the high
+     from before a drop) a close over the top is the breakout, whatever the volume. The user: "wasnt cohr brekaout deceber
+     1st that was clear one". COHR Dec 1: 265.86 over 245.73 on 0.93x, its Oct 5 high 341.76 39% over the top -> base
+     breakout, retest level 245.73 (before: "22% under the top 341.76", no retest level). In the agreed examples the
+     closes the test held back have that high 4-13% over the top: no agreed read changes.
+  Tested: every day of the 27 agreed examples (rule 1: APPN Nov 5-10 only; rule 2: none); CBRS Dec 1-2 on bars rebuilt
+  from the close snapshots (CBRS is not in long_bars.json), Dec 3 with a stand-in close (129.52: base breakout of 128.13,
+  retest zone 116.77-128.13; a close under 128.13: still in the base). Legend (Launches, "Base high") and rules workbook
+  rows. `tools/replay.py --regress` shows 14 differences from tools/expected_reads.txt: 13 were there on main before this
+  session (the tight-days wording of Dec 2), 1 is APPN Nov 5; expected_reads.txt NOT rewritten (the user did not rule on
+  the APPN read).
+- **Fixed right after the go live (same afternoon, main)**: the raised top lost the base's age when the 1-month window
+  had moved between the try's day and the next (NEO: Dec 1 2026 tried 17.67, but on Dec 1 itself the 1-month top was
+  still 18.15, Oct 30): Base day restarted at 1 and the stock fell off 3-SETUPS instead of Ready. Now _base_try carries
+  the first top's day (base_first(a, j, k)). Examples: identical to the go-live commit.
+- **What the go live changes on the Dec 2 close, real bars** (radar-tools `setupsdry` on main, radar-data launch_dry.json,
+  before the fix above): 3-SETUPS + CBRS (Ready, buy point 128.17, Yahoo's Dec 1 high), + LQDA (Triggered: Dec 2 closed
+  60.85 over its 4-touch top 59.50, under its 74.74 high 26% over it: rule 2), - NEO (rule 1: Dec 1 +5.4% on 2.2x up to
+  18.29 over 17.67, closed 17.23 -> top 18.29; Dec 2's close 18.14, a "Base breakout" alert and Triggered row on the old
+  code, is inside the base: with the fix Ready, buy point 18.29; **tell the user: that Dec 2 alert would not have come**);
+  VVV / XMTR get a retest level (rule 2 counts their Nov 25 / Nov 9 breakouts); of 498 other list stocks only CBRS's
+  base high changed (222.50 -> 128.17). COHR is on no alert list (under its 200 SMA 296.67: not on 3-SETUPS), so its
+  new retest level 245.73 alerts nowhere. **picks.yml keeps last night's 3-SETUPS: the rules show from the Dec 3
+  evening scan; scanner.yml was NOT run by hand in the session (run.py would process today's unfinished day and set
+  asof).**
+- **Correction (~2:40 PM ET): the Launches rows DID change at the 2:13 PM picks.yml rebuild** (launch.json before the go
+  live, made Dec 3 05:25 UTC, vs main; Claude first told the user "no row added, removed or with a changed buy point":
+  wrong, told to the user). 185 -> 187 rows: **RIOT and TVTX back on Launches** (rule 2: RIOT's Dec 1 breakout over
+  19.79 under its 25.39 high, retest level 19.42, zone 16.69-19.88; TVTX's Nov 25 breakout over 53.30 under 68.73,
+  zone 49.35-53.96). **NEO** (rule 1): buy point 20.15 -> 18.29, Dec 2's "Base breakout over 17.67" and its retest
+  zone 16.28-17.90 gone. Retest levels moved: ANF zone top 173.63 -> 178.38, VVV 36.60 -> 36.84 (zone top 37.00 ->
+  38.00), XMTR 111.07 -> 111.29 (zone top 113.03 -> 117.50), TRAX 38.17 -> 43.37; ACHC leg label 1 -> 0. No other row's
+  buy point, pattern or stage changed. That rebuild ran on the go-live commit, before the base-age fix: NEO's Launches
+  row reads "In the base, day 2" until the Dec 3 evening scan.
+- **NEO and COHR, the user's answers (no change)**: NEO "is the fix we did yesterday ... gap out of base things ... zs
+  example": NEO's Dec 1 was an EP gap day; it is on EP PULLBACKS with the gap retest play (level 16.46, Nov 30's high,
+  the highest of the 10 sessions before the EP day; 10 EMA 16.23, 21 EMA 16.21; all waiting) and on Launches with the
+  buy point 18.29. COHR ("why cohr is not ... in our list to be alerted for buys?"): on START DAYS, 1-UPDAY and 2-POOL,
+  which alert only at the base high (gob_watch 341.76); no Launch (Nov 27 +14.1% on 0.7x, Nov 30 +8.4% on 1.2x, Dec 1
+  +9.6% on 0.9x: none at 1.5x); not on 3-SETUPS (260.64, 12% under its 200 SMA 296.67). It is the open item "START DAYS
+  names under the 200 SMA into 3-SETUPS (let in or wait)": put to the user again, no answer yet.
+- **Answered, no change**: how a base breakout counts (live alert: the price over last night's buy point, any volume;
+  evening: the close; the strict test above); 1-EP/GAP sends no buy alerts of its own (Dec 2: 33 of its 51 names on
+  Launches, 17 on 3-SETUPS, REZI nowhere); EP pullback alerts come from the EP pullbacks list; CBRS Dec 1 was no launch
+  (no 200 SMA yet, closed under the 50 EMA) and got POWER DAY + START DAY alerts.
+- **LIVE (the user's "Ok.makes sense go love" = go live, Fri Dec 4 2026 ~7:30 AM ET; branch test/start-under200 merged
+  into main; no 2-year check: no buy point changes, said to the user). NOT SEEN ON A LIVE SESSION.** **START DAYS stocks
+  under the 200 SMA on 3-SETUPS** (the user, COHR: "how we cna do so stocks like cohrs gets into our engine ...
+  beautiful breakoit above 50 ema 21 ema and above 1 month higj"; "I ditn want mess up logic of our engine buy points":
+  none is touched, follow() is unchanged). scanner/launch.py start_breakout + s3_read (L s3_start_u200 1, s3_start_stay 1):
+  1. **In**: a stock whose newest start day still holds (the Start days list's rule) and that closed over its 21 EMA,
+     50 EMA and 1-month high (the previous 20 sessions' highest high) since that start day comes onto 3-SETUPS under its
+     200 SMA too (before: only after a close over the 200 SMA, Nov 21) and the 2-closes-under-the-200-SMA rule leaves it.
+  2. **Stays**: while it is under the 200 SMA it stays on the list between its buy points as "Setting up: After the
+     breakout" (the why names the breakout, the retest zone and the next buy point); a setup of the day in the list
+     day's read comes first. Off: 2 closes in a row under the 50 EMA, the start day fails or goes stale (start_listed),
+     ADR under 3.2%, the user's x (the user asked: "how it will go off the list 2 closes below 50 correct?": yes).
+  3. **Live alerts**: the setups3 row's live `u200_ok` lifts the "3-SETUPS triggers only over the 200 SMA" block for
+     these names (radar/alerts.py main, docs/index.html runAlerts over200).
+  COHR replayed (long_bars): Nov 27 / 30 not on; Dec 1 (265.86 over 245.73) Triggered: Base breakout; Dec 2 Setting
+  up: After the breakout. Dry runs on the Dec 3 close (radar-tools setupsdry, main vs the branch): 3-SETUPS 107 -> 116,
+  none removed or changed: COHR, POWL, HUT, KGS (After the breakout), FUN (Ready 12.31) new to the engine; APP, INFQ,
+  NAMS, PRKS also shown (already on Launches: no new alerts); Launches 195 rows, Start days and gob_watch identical;
+  `--regress` the same as main. **Told to the user: COHR has no alert right now** (its retest 206.03-252.35 is not
+  armed until a close over ~279, 1.25 ADR over the level; next base high 341.76). A first build kept names over the 200
+  SMA on the list too: +29 names, 19 already on Launches: narrowed (Claude's choice, told to the user). Claude first
+  told the user COHR "would be followed" before replaying it; part 1 alone took it off again on Dec 2 (the user:
+  "basiclalu you wasted our time"): replay before promising a read. Dropped, not built: a buy over the breakout day's
+  high (COHR Dec 3 over 271.11): a new buy point, the user did not want the buy points touched. Legend (3-SETUPS) and
+  rules workbook row updated.
+- **Checked after the Dec 4 go live** (scanner.yml re-run by hand 7:30 AM ET, pre-market; lists still dated Dec 3, state
+  asof Dec 3, no phone push: eod_alerts only sends for today's close): 3-SETUPS 107 -> 115: + COHR, POWL, HUT, KGS
+  (After the breakout), FUN (Ready 12.31), APP, INFQ, NAMS, PRKS (on Launches already), each with live u200_ok; CBRS
+  Ready 128.17 and NEO Ready 18.29 unchanged; Launches 195 rows, no buy point or pattern changed. - ANF (still on
+  Launches): not the rule (both dry runs of Dec 3 evening kept it): Yahoo's Dec 3 bars were revised by this morning
+  (zones and ADRs moved by 0.01 on 15 Launches rows) and ANF's "Retest held" of Dec 3 no longer reads; not told to the
+  user as a problem to fix. **First check on a live session**: an alert of one of these names fires with the price
+  under its 200 SMA (FUN over 12.31; POWL in its retest zone 149.16-168.26).
+- **Checked Dec 3 evening scan**: CBRS 3-SETUPS Ready, buy point 128.17 (closed 128.03, also on 2-POOL and START DAYS
+  confirmed); NEO Ready 18.29 (Launches row "In the base, day 18").
+- **Open, the user's call**: (a) **EP/GAP follow, agreed, NOT built** (the user: "ep/gap o want it to send alerts as
+  well", "ok. but if name in both list then it jsut does one"): a 1-EP/GAP name followed like a Launch from its EP day,
+  every buy point alerting once; today an EP under its 50 EMA leaves 3-SETUPS after 2 closes in a row under the 50 EMA
+  (CBRS would, on a Dec 3 close under ~124.4). (b) The 2-year check of the two rules was not run. (c) Why no live
+  "breakout" alert on Dec 2 when CBRS traded over 120.44 (3-SETUPS Ready that morning): not found, Dec 2's alerts.json
+  was overwritten and the runs kept no logs; offered: keep each day's alert record, and a "removed: why" line when a
+  name leaves 3-SETUPS. (d) The APPN Nov 5 read (top 56.38) for tools/expected_reads.txt.
+- **First things to check**: the Dec 3 evening scan: CBRS on 3-SETUPS (Triggered: base breakout of 128.13 on a close
+  over it; else Ready 128.13) and COHR's row with the retest level 245.73.
 
 ## Status of the session "Radar: FFIV missing from themes (Dec 3)" (Thu Dec 3 2026 ~11:40 AM ET - ; session_01PkbDamdzF1AC1bvnjAvu4s)
 
