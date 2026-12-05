@@ -50,6 +50,28 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: CALY base breakout (Dec 4)" (Fri Dec 4 2026 ~6:40 PM ET - Sat Dec 5; session_01PkbDajQtPxMABUE9YSiE9n)
+
+- **Answered, no change**: CALY Dec 4 (+5.4% to $18.22 on 2.1x, over its 1m/3m top $17.78) had no alert: last night it
+  was only on the Launches watch list (no Launches / 3-SETUPS / list row, so no base-breakout or list-breakout alert); the
+  watch list's launch alert needs a gap up and grade A (it opened -0.5%, crossed $17.78 at ~1:30 PM at +3%, +5% only in
+  the last 5 minutes). The evening scan put it on Launches (Launch day, cleared its 3-month base, C). Offered, no answer:
+  a rule for slow intraday breakouts of watch-list names (explain first).
+- **Review file (not code)**: review/alerts_2026-12-04.xlsx (+ the raw day log) on branch claude/eloquent-fermi-0tzlmx:
+  the 187 alerts of Dec 4 with what each stock did after (1-minute Yahoo bars). The day log (radar-data alerts.json) is
+  overwritten on the next trading day's first alerts run; the portal shows only today's. A nightly file was offered, no answer.
+- **LIVE (the user's "go live", Sat Dec 5 2026; main c882fc1, merge of test/dropped-ep): docs/index.html only.**
+  1. **↓ Dropped out: the chip names the box the alert fell out of** (⚡ EP, 🚀 Launch, 🎯 Pattern, ↩️ Pullback, 🔻 Short,
+     📈 Morning ...; was the tab, "Launches"). The user: "if pd was alerted inside ep box, if it drops it has to show from
+     which box its dropped from".
+  2. **The page sends no CATALYST GAP / A launch of its own for a stock that meets the job's power day / EP rules or had
+     that alert today** (jobEp; the log also hides such lines). PD Dec 4: opened $16.82 under its 21-day closing high
+     $17.00, so the page's old rule (gapOk: open over it) missed the power day and sent CATALYST GAP + A launch at 9:36
+     (and would again at 3:46 PM, $15.59); the job sent POWER DAY (out 9:53 $17.26); both dropped out. Replayed with
+     Playwright on the merged page: Dropped out has one PD line "⚡ EP · PD POWER DAY · out 9:53 AM at $17.26"; the page's
+     own alerts for PD: none (basebreak only, shown only after a catalyst alert). The page's own power / EP test (gapOk,
+     EPIV 3x / 6%) is unchanged. Rules workbook rows: Catalyst gap, Alert boxes. NOT SEEN ON A LIVE SESSION.
+
 ## Status of the session "Radar: CBRS base-high rule review (Dec 4)" (Fri Dec 4 2026 ~8 AM ET - ; session_01PkbDajidjj5PYMVJw1NFWS)
 
 - **LIVE (the user's "rule1 go live", Fri Dec 4 2026 ~8:40 AM ET; main ea12c14, merge of test/attempt-top-off; picks.yml
