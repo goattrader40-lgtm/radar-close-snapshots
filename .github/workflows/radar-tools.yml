@@ -49,7 +49,6 @@ jobs:
           if [ "${{ inputs.cmd }}" = "rvday" ]; then python3 radar/probe_rvday.py /tmp/probe_rvday.json SNDK LITE MXL INTC AMD NVDA CRWD AAPL TSLA PLTR MU COHR && python3 radar/publish.py "rvol replay" /tmp/probe_rvday.json; fi
           if [ "${{ inputs.cmd }}" = "rvlive" ]; then python3 radar/probe_rvlive.py /tmp/probe_rvlive.json SNDK LITE MXL INTC AMD NVDA CRWD AAPL TSLA PLTR MU COHR ORCL JPM XOM ANET VRT GE && python3 radar/publish.py "rvol live check" /tmp/probe_rvlive.json; fi
           if [ "${{ inputs.cmd }}" = "alpplan" ]; then python3 radar/probe_alpplan.py /tmp/probe_alpplan.json && python3 radar/publish.py "alpaca plan check" /tmp/probe_alpplan.json; fi
-          if [ "${{ inputs.cmd }}" = "alertlog" ]; then bash radar/alert_log.sh; fi
           if [ "${{ inputs.cmd }}" = "launch" ]; then
             pip install --quiet numba numpy pandas
             python3 scanner/fetch.py /tmp/bars.json.gz
