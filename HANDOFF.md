@@ -50,6 +50,28 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: parabolic short QNT/RGTI/INFQ (Dec 5)" (Sat Dec 5 2026; session_01PkbDajWR2fhkDdiY8sMfdm)
+
+- **Answered, no change**: no PARABOLIC SHORT on Fri Dec 4: QNT was on the Dec 3 list (need open $63.81) but opened $53.66
+  (-4.4%, "gap under 3%"); RGTI (+35% in 3) and INFQ (+39%) were never on it (rule 50%+ in 3, 130%+ over the 20-day low).
+- **LIVE (the user's "go live", Sat Dec 5 2026; main 4b9eb82, merge of test/blowoff-short): the BLOW-OFF SHORT, a new rule,
+  NOT studied on history** (the user said go live without the 2-year check; offered, unanswered). The user: "whole logic
+  was to [short] the day after blow off day when it opens lower then advances then fades"; "1st lower high then above
+  pdh, then pdh break down"; "i need only 1st alert on readout ... 2nd alert could be in log (and in box)"; "we go 5min
+  chart closing below". radar/para.py BLOWOFF / blowoff_row / check_blowoff; scanner/parabolic.py writes
+  setups/parabolic.json "blowoff" (3+ up closes, the last +10%+ and the biggest, 3x+ $ volume, $20M+, $5+, 15 biggest);
+  radar/alerts.py find_blowoff, keys SYM:parab (loud: push, four falling notes, voice "Blow-off short, I O N Q, lost
+  previous day high" / "lost V wap") and SYM:parab2 (_BO_QUIET: log + 🔻 only). The day: opens under the blow-off close,
+  trades over its high (PDH), a lower-high 5-minute candle wholly over the PDH, then a finished 5-minute candle closes
+  under PDH or VWAP (the one before at or over it) and undercuts the one before; one short a level, 2 a day; stop the
+  day's high; out at the close; no new short from 3:30. Replayed on Yahoo 1-minute bars of Dec 4 run by run: RGTI 12:35
+  alert (12:30 candle $12.10), IONQ 13:00 ($34.86), QNT 13:20 (VWAP $58.62); quiet 2nd: RGTI / IONQ 13:15 VWAP, QNT 14:50
+  PDH $56.27; INFQ none (never over $10.56). The user's reads all match except QNT 14:25 (TradingView closed it under
+  $57.23, Yahoo $57.25: "its ok"). Rules workbook row BLOW-OFF SHORT; legend in the Alerts text. The Watchlist's PARABOLIC
+  view shows the list (table "Blow-off shorts: the list for the next session", its Now column from alerts.json state
+  blowoff; went live the same day, Playwright: renders, no page errors). NOT SEEN LIVE: the first list comes from the next evening
+  scan (Friday's file was made before the change).
+
 ## Status at the end of the session "Radar: gap-day pullback to 1M high trigger (Dec 5)" (Sat Dec 5 2026; session_01PkbDajKnKHTYa7mKH6c63B)
 
 - **LIVE (the user's "go live", Sat Dec 5 2026; main 76c8ca2, from test/gapday-retest): the gap-day retest (new) and the

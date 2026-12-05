@@ -18,7 +18,10 @@ Writes setups/parabolic.json:
            {symbol, tv, date, time, kind "opening low" | "re-entry", entry, stop, status, exit, exit_date, pct, r}
            status: "open" (cover at the next close) -> "covered" (the next session's close) / "stopped next day" (its high
            reached the stop: out at the stop, at the open when it opened over it); "stopped" = the same day. A closed one
-           stays 10 sessions."""
+           stays 10 sessions.
+  blowoff  {SYM: {tv, name, close, high (the PDH tomorrow), day_pct, up_days, dvol_m, dvol_x}}: the blow-off gap-down short's
+           list (radar/para.py BLOWOFF: 3+ up closes, the last +10%+ and the biggest of them, 3x+ its $ volume, $20M+, $5+;
+           the 15 biggest gains), read by radar/alerts.py find_blowoff the next session"""
 import collections, datetime, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request, zoneinfo
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "radar"))
@@ -101,6 +104,16 @@ def build(bars, meta, asof, prev=None, alerts=None):
             m = meta.get(s) or {}
             r.pop("high", None)
             rows[s] = {"tv": f"{m.get('exchange', 'NASDAQ')}:{s}", "name": m.get("name", ""), **r}
+    # the blow-off list (radar/para.py BLOWOFF, the user Dec 5 2026): tomorrow's gap-down short candidates
+    bo = {}
+    for s, b in bars.items():
+        if not b or b[-1][0] != asof:
+            continue
+        r = para.blowoff_row(b[-25:])
+        if r:
+            m = meta.get(s) or {}
+            bo[s] = {"tv": f"{m.get('exchange', 'NASDAQ')}:{s}", "name": m.get("name", ""), **r}
+    bo = dict(sorted(bo.items(), key=lambda kv: -kv[1]["day_pct"])[:para.BLOWOFF["max_rows"]])
     shorts = [dict(x) for x in ((prev or {}).get("shorts") or [])]
     # the open shorts of an earlier session: the next session's bar decides (the stop first, else its close)
     for x in shorts:
@@ -138,7 +151,8 @@ def build(bars, meta, asof, prev=None, alerts=None):
     shorts = [x for x in shorts if x.get("status") == "open" or (x.get("exit_date") or x["date"]) >= keep_from]
     shorts.sort(key=lambda x: (x["date"], x.get("time") or ""), reverse=True)
     return {"date": asof, "made_at": datetime.datetime.now(NY).isoformat(timespec="seconds"), "rules": dict(para.RULES),
-            "rows": dict(sorted(rows.items(), key=lambda kv: -kv[1]["run20"])), "shorts": shorts}
+            "rows": dict(sorted(rows.items(), key=lambda kv: -kv[1]["run20"])), "shorts": shorts,
+            "blowoff_rules": dict(para.BLOWOFF), "blowoff": bo}
 
 
 def main():
@@ -175,7 +189,8 @@ def main():
     doc = build(bars, A, asof, prev, alerts)
     doc["stocks"] = sum(1 for b in bars.values() if b and b[-1][0] == asof)
     json.dump(doc, open(out_p, "w"), indent=1)
-    print(f"parabolic: {asof}, {doc['stocks']} stocks read, {len(doc['rows'])} on the list ({', '.join(list(doc['rows'])[:12])}), {len(doc['shorts'])} shorts followed")
+    print(f"parabolic: {asof}, {doc['stocks']} stocks read, {len(doc['rows'])} on the list ({', '.join(list(doc['rows'])[:12])}), {len(doc['shorts'])} shorts followed"
+          f"; blow-off list {len(doc['blowoff'])} ({', '.join(doc['blowoff'])})")
 
 
 if __name__ == "__main__":
