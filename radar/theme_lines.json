@@ -62,5 +62,29 @@
   "Neoclouds & AI Hosting": {
     "Neoclouds": "CRWV NBIS SHAZ",
     "Miners turned AI hosts": "IREN CIFR WULF HUT CORZ APLD CLSK MARA RIOT BTDR GLXY KEEL"
+  },
+  "Analog & Auto Semis": {
+    "Analog & mixed-signal": "TXN ADI MCHP",
+    "Auto & industrial": "NXPI ON STM",
+    "Power semis": "MPWR POWI DIOD ALGM",
+    "Mobile & edge": "QCOM SYNA"
+  },
+  "AI Software & Data": {
+    "Data platforms & databases": "SNOW MDB ESTC",
+    "Observability & cloud ops": "DDOG DT GTLB PD NTNX",
+    "AI apps & platforms": "PLTR AI ZETA"
+  },
+  "Small-cap Chips & Chip IP": {
+    "FPGA, timing & edge": "LSCC SITM AMBQ",
+    "Chip IP & design": "RMBS CEVA ADEA AIP PDFS",
+    "Equipment, packaging & power": "ACLS ASX AOSL"
+  },
+  "Nuclear & Uranium": {
+    "Uranium miners": "CCJ NXE DNN UEC UUUU",
+    "Reactors & fuel": "OKLO SMR NNE LEU XE"
+  },
+  "Defense Tech & Drones": {
+    "Drones": "AVAV KTOS UMAC ONDS RCAT",
+    "Defense electronics & AI": "MRCY BBAI"
   }
 }

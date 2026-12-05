@@ -22,6 +22,7 @@ os.makedirs(WORK, exist_ok=True); os.makedirs(OUT, exist_ok=True)
 NY = zoneinfo.ZoneInfo("America/New_York")
 MIN_MCAP = 300e6            # universe floor for group stats
 G_PCT, G_MCAP, G_VOL = 4.0, 700e6, 700_000   # gainer rule (defaults; the portal's filter boxes can change them)
+THEME_HEAVY_VOL, THEME_HEAVY_DVOL = 500_000, 50e6   # themes only: 500K+ shares is enough at $50M+ a day (Dec 4 2026)
 G_PRICE, G_ADR, G_DVOL = 5.0, 3.5, 30e6       # price >= $5, ADR% >= 3.5, 20-day avg $ volume >= $30M; plus close > 200-day SMA
 ADR_N, SMA_N, M3 = 20, 200, 63                 # ADR% = 20-day average of (high / low - 1), Qullamaggie's formula
 AVG_N = 30                  # sessions for average volume
@@ -73,7 +74,9 @@ T = [
  # Nov 20, 2026 (your OK): IT (Gartner: research subscriptions, not IT services) out of the core
  ("Software", "IT Services & Consulting", "IGV", "CTSH EPAM GLOB EXLS DXC INFY G ACN"),
  ("Software", "Payroll & HR Software", "IGV", "ADP PAYX PAYC PCTY"),
- ("Software", "AI Software & Data", "AIQ IGV", "PLTR SNOW DDOG MDB ESTC AI GTLB NOW PD NTNX DT"),
+ # Dec 4 2026 (the user: "now doesnt really in same group with plts and zeta, they are different business lines"): NOW only in
+ # Enterprise SaaS (workflow software; Finviz: Horizontal SaaS), out of AI Software & Data
+ ("Software", "AI Software & Data", "AIQ IGV", "PLTR SNOW DDOG MDB ESTC AI GTLB PD NTNX DT"),
  ("Software", "Cybersecurity", "CIBR HACK BUG", "CRWD PANW FTNT ZS NET OKTA S RBRK TENB QLYS SAIL NTSK RPD"),
  # Dec 3 2026 (the user: FFIV / AKAM "not cyber security ... you have industry group for them, then you have theme"): the
  # Network & App Delivery pack, each 0.65-0.72 with the rest (0.55-0.64 with the tech move removed), no theme fits
@@ -475,7 +478,15 @@ try:
         v = [hist[x][d][2] for d in win[-30:] if d in hist[x] and hist[x][d][2] is not None]
         return sum(v) / len(v) if v else 0
     incore = {x for m in core.values() for x in m}
-    liquid = [x for x in univ if (num(latest[x]["marketCap"]) or 0) >= G_MCAP and avgvol(x) >= G_VOL]
+    # a heavily traded stock with fewer shares (the user, Dec 4 2026: "only for groups & themes purposes if name trades above
+    # 50 million, we can drop share count to 500k ... so i see them, they wont be leader anyways"): 20-day averages, $50M+ a day
+    # and 500K+ shares; the launch list, the Watchlist and the group ranks / leader tags keep the 700K rule
+    def liq20(x):
+        v = [(hist[x][d][0], hist[x][d][2]) for d in win[-20:] if d in hist[x] and hist[x][d][0] and hist[x][d][2] is not None]
+        return (sum(b for _, b in v) / len(v), sum(a * b for a, b in v) / len(v)) if v else (0, 0)
+    def heavy(x):
+        sh, dv = liq20(x); return sh >= THEME_HEAVY_VOL and dv >= THEME_HEAVY_DVOL
+    liquid = [x for x in univ if (num(latest[x]["marketCap"]) or 0) >= G_MCAP and (avgvol(x) >= G_VOL or heavy(x))]
     # AI & semis: everything there moves with SMH, so an auto-added name must also track its group with the
     # semi trade's move taken out (the average of all AI & semis basket names), at SEMI_FLOOR or better
     cat_of = {th: c for c, th, _, _ in T}
