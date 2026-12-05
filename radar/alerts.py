@@ -135,6 +135,7 @@ TRIGGERS = {"power", "catalyst", "basebreak", "launch", "reversal", "laggard", "
             "ema50", "push", "pop", "gapbase", "gob1", "gob3", "gob5", "confirm", "s3", "ema21bl", "ep", "mbo", "mbo2", "epb10", "epb21", "epbgr", "gdb",
             "ebd",                # ebd: the earnings breakdown, the short side (the user, Nov 28 2026)
             "paras", "parar", "parac",      # parabolic shorts: the short, its re-entry, the cover at the next close
+            "parab", "parab2",              # the blow-off gap-down short: the 1st (loud), the 2nd (its line in the log and 🔻 only)
             "hve"}                          # on pace for its highest volume ever (the user, Dec 1 2026: "so i can position right")
 
 
@@ -187,7 +188,7 @@ KIND_WORDS = {"ebd": "earnings breakdown (short)", "ebdr": "earnings breakdown r
               "s3": "3-SETUPS trigger", "early": "early gap", "near": "gapping to the buy point", "ep": "episodic pivot",
               "mbo": "morning breakout", "mbo2": "breakout, not in trend",
               "parag": "parabolic gap up (short watch)", "paras": "parabolic short", "parar": "parabolic short re-entry",
-              "parac": "parabolic short: cover", "hve": "on pace for its highest volume ever", "hve950": "highest volume ever: the 9:50 check"}
+              "parac": "parabolic short: cover", "parab": "blow-off short", "parab2": "blow-off short (2nd)", "hve": "on pace for its highest volume ever", "hve950": "highest volume ever: the 9:50 check"}
 
 
 def kind_words(key, title=""):
@@ -2619,7 +2620,7 @@ def find_gapday(live, doc, now, sent, state, bars_of=None, fast=False):
     return out
 
 # ───────── parabolic shorts (the user, Nov 28 2026) ─────────
-PARA = {"date": None, "rows": {}, "shorts": [], "rules": {}}    # setups/parabolic.json (scanner/parabolic.py); main() fills it (--para)
+PARA = {"date": None, "rows": {}, "shorts": [], "rules": {}, "blowoff": {}}    # setups/parabolic.json (scanner/parabolic.py); main() fills it (--para)
 PARA_MAX_FETCH = 30                # charts read a run (the list is a few names a night)
 
 
@@ -2726,6 +2727,66 @@ def find_para(now, sent, state, bars_of=None, early=False):
             pct = 100 * (x["entry"] - last) / x["entry"]
             out.append((kc, f"{sym} PARABOLIC SHORT - COVER at the close ${last:.2f}",
                         f"{what}: the cover is today's close · now ${last:.2f}, {pct:+.1f}% on the short · stop ${x['stop']:.2f} not traded (today's high ${hi:.2f})", "high", tvs))
+    return out
+
+
+# ───────── the blow-off gap-down short (the user, Dec 5 2026; the rule: radar/para.py check_blowoff) ─────────
+_BO_QUIET = set()             # this run's 2nd blow-off shorts: their line in the log and the 🔻 box, no push, pop-up, sound or voice
+
+
+def find_blowoff(now, sent, state, bars_of=None):
+    """BLOW-OFF SHORT: a stock of last night's blow-off list (setups/parabolic.json "blowoff") the day after: it opened
+    under the blow-off close, traded over that day's high (PDH), made a lower high with a 5-minute candle wholly over the
+    PDH, then a finished 5-minute candle closed under the PDH or VWAP (after one at or over it) and undercut the candle
+    before. Two shorts a day at most, one a level; stop = the day's high; out at today's close. The 1st is loud (push, sound,
+    voice: "Blow-off short, Q N T, lost V wap"); the 2nd only a line in the log and the 🔻 box (the user, Dec 5 2026: "i
+    need only 1st alert on readout ... 2nd alert could be in log (and in box)"). A short is found again each run while its
+    stop is not traded, so it holds in 🔻; its stop traded = it leaves the box, no alert. Read on today's 1-minute chart"""
+    out, rows = [], PARA.get("blowoff") or {}
+    _BO_QUIET.clear()
+    bars_of = bars_of or chart_bars_today
+    nowm = now.hour * 60 + now.minute - 570
+    today = now.date().isoformat()
+    if nowm < 5 or not PARA.get("date") or PARA["date"] >= today:
+        return out
+    R = para.BLOWOFF
+    memo = state.setdefault("blowoff", {})
+    for sym, r in list(rows.items())[:R["max_rows"]]:
+        m = memo.setdefault(sym, {})
+        if m.get("off") or m.get("done"):
+            continue
+        bars = bars_of(sym)
+        if not bars:
+            continue
+        res = para.check_blowoff(bars, r["close"], r["high"], now_min=nowm, rules=R)
+        if res["open"] is None:
+            continue
+        m.update(open=round(res["open"], 4), gap=round(res["gap"], 1))
+        if not res["armed"]:
+            m.update(off=True, why=res["why"])
+            continue
+        if res["over_pdh"] is not None:
+            m["over_pdh"] = para.hhmm(res["over_pdh"])
+        tvs = r.get("tv") or sym
+        ctx = (f"blow-off day {PARA['date']}: +{r['day_pct']:.1f}% to ${r['close']:.2f} on {r['dvol_x']:.1f}x its $ volume, "
+               f"{r['up_days']} up closes in a row · opened ${res['open']:.2f} ({res['gap']:+.1f}%), over its high ${r['high']:.2f} from {m.get('over_pdh', '?')}")
+        for i, s in enumerate(res["shorts"][:2]):
+            key = f"{sym}:parab" + ("" if i == 0 else "2")
+            lvl = "previous day high" if s["level"] == "PDH" else "VWAP"
+            m.setdefault(s["level"], {"time": para.hhmm(s["end"] - 5), "px": round(s["px"], 4), "stop": round(s["stop"], 4), "n": i + 1})
+            if s["level"] in res["stopped"]:
+                m[s["level"]]["stopped"] = para.hhmm(res["stopped"][s["level"]])
+                continue
+            risk = 100 * (s["stop"] / s["px"] - 1)
+            out.append((key, f"{sym} BLOW-OFF SHORT{'' if i == 0 else ' 2nd'} - lost {lvl} ${s['px']:.2f}",
+                        f"the 5-minute candle {para.hhmm(s['end'] - 5)}-{para.hhmm(s['end'])} closed ${s['px']:.2f} under "
+                        + (f"the blow-off day's high ${r['high']:.2f}" if s["level"] == "PDH" else f"VWAP ${s['vwap']:.2f}")
+                        + f" after a lower high over it: short ${s['px']:.2f} · stop ${s['stop']:.2f}, the day's high: risk {risk:.1f}% · out at today's close"
+                        + (" · the 2nd short of the day (the other level)" if i else "") + f" · {ctx} · check the borrow first", "high", tvs))
+            if i:
+                _BO_QUIET.add(key)
+        if nowm >= R["last_entry_min"] and all(s["level"] in res["stopped"] for s in res["shorts"]):
+            m["done"] = True
     return out
 
 
@@ -3163,7 +3224,8 @@ def main():
     if "--para" in sys.argv:                             # last night's parabolic shorts list (setups/parabolic.json)
         try:
             d_ = json.load(open(sys.argv[sys.argv.index("--para") + 1]))
-            PARA.update(date=d_.get("date"), rows=d_.get("rows") or {}, shorts=d_.get("shorts") or [], rules=d_.get("rules") or {})
+            PARA.update(date=d_.get("date"), rows=d_.get("rows") or {}, shorts=d_.get("shorts") or [], rules=d_.get("rules") or {},
+                        blowoff=d_.get("blowoff") or {})
         except Exception as e:
             print(f"no parabolic shorts list: {e!r}", file=sys.stderr)
     _EP_ORH.clear()
@@ -3248,6 +3310,11 @@ def main():
         found += find_para(now, sent, state, early=early)
     except Exception as e:                              # never at the cost of the other alerts
         print(f"parabolic short alerts: {e!r}", file=sys.stderr)
+    if not early:
+        try:                                            # the blow-off gap-down short (the user, Dec 5 2026)
+            found += find_blowoff(now, sent, state)
+        except Exception as e:                          # never at the cost of the other alerts
+            print(f"blow-off short alerts: {e!r}", file=sys.stderr)
     # your rule for every alert (Nov 3 2026): the price at least 30% over the 52-week low, checked when it fires
     found = [a for a in found if over_low52(a[0].split(":")[0], live, low52_of(launch_p))]
     # 3-SETUPS triggers only over the 200 SMA (the user, Nov 3 2026: ECHO's base top 100.90 under its 200 SMA 106.63)
@@ -3534,7 +3601,7 @@ def main():
     # event, the stock's tie and the bellwether's own sentence about it; a GROUP MOVE of a linked theme with the theme's
     ev_sym, ev_theme = event_reasons(sys.argv[sys.argv.index("--events") + 1], today) if "--events" in sys.argv else ({}, {})
     mctx_ = None
-    out_ = [(a_, g_ or a_[0] in _LB_QUIET) for a_, g_ in out_]      # a list breakout after 9:45 under 2x: its line only
+    out_ = [(a_, g_ or a_[0] in _LB_QUIET or a_[0] in _BO_QUIET) for a_, g_ in out_]      # a list breakout after 9:45 under 2x: its line only
     for (key, title, msg, prio, tvs), is_grouped in out_:
         if key.startswith(("grp:", "thm:")):               # the move's context: who reported, what moves the other way
             try:
