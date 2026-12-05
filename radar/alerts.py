@@ -2283,8 +2283,8 @@ def find_epp(live, now, sent, state, bars_of=None, fast=False, day_bars_of=None)
                 continue
             lv, c0, l0 = p["level"], r["c0"], r["l0"]
             if play == "gr":                                  # the gap retest (the user, Dec 3 2026, ZS Nov 25)
-                if r.get("pc") is not None:
-                    out += eppgr_items(sym, r, p, charts[sym], nowm, price, tvs, sent, memo, first, day_bars_of or chart_bars_day)
+                out += eppgr_items(sym, r, p, charts[sym], nowm, price, tvs, sent, memo, first, day_bars_of or chart_bars_day,
+                                   op=q[5] if len(q) > 5 else None)
                 continue
             if play == "21" and r.get("pc") is not None:      # the user's 21 EMA rule of Dec 2 2026 (radar/epp.py check21)
                 out += epp21_items(sym, r, p, charts[sym], nowm, price, tvs, sent, memo, first, day_bars_of or chart_bars_day)
@@ -2430,51 +2430,57 @@ def epp21_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_o
     return out
 
 
-def eppgr_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_of=chart_bars_day):
-    """the gap retest's READY / BUY (the user, Dec 3 2026: "after an EP/earnings gap, the retest of the gap top = the buy"; ZS
-    EP Nov 23, the gap top $218.10 = the highest high of the 10 sessions before it; Nov 25 READY on the 9:50 candle, BUY on
-    the 11:00 15-minute candle $218.68, stop $214.54): radar/epp.py check21 with the gap top as the level and no gap zone;
-    off once the gap filled (a trade under the close before the EP day); the first touch day and its next morning"""
+def eppgr_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_of=chart_bars_day, op=None):
+    """the gap retest's READY / BUY on the days after the EP day (the user, Dec 3 2026: "after an EP/earnings gap, the retest of
+    the gap top = the buy", ZS Nov 25; Dec 5 2026, BOX Dec 3: both zones, 5-minute candles, the buy clears the zone):
+    radar/epp.py check_zone5 on the zones still waiting (p["zones"], the evening scan); a zone is off today when today OPENED
+    at or under its highest high ("retest days have to open above the gap"); any time of day (not the 3:55 candle); the first
+    touch day and its next morning (the 9:30 candle continuation)"""
     out, kr, kb = [], f"{sym}:eprgr", f"{sym}:epbgr"
-    lv, pc = p["level"], r["pc"]
-    prior = p.get("tlow") if p.get("first_touch") else None
-    carry, cont = None, p.get("cont")
+    Z = [z for z in (p.get("zones") or [p]) if z.get("status") == "wait" and z.get("level")]
+    zones = [(float(z["level"]), float(z.get("hc") or z["level"]), z.get("name") or "10 day", float(z.get("tol") or z["level"])) for z in Z]
+    if op:
+        under = [z for z in zones if op <= z[0]]
+        for z in under:
+            print(f"{sym}: EP pullback gap retest, the {z[2]} zone off (opened ${op:.2f} at or under ${z[0]:.2f})")
+        zones = [z for z in zones if op > z[0]]
+    if not zones:
+        memo[f"{sym}:offgr"] = True
+        return out
+    prior = min((float(z["tlow"]) for z in Z if z.get("first_touch") and z.get("tlow")), default=None)
+    carry, cont = None, next((z.get("cont") for z in Z if z.get("cont")), None)
     if cont:
-        kc = f"{sym}:carrygr"
+        kc = f"{sym}:carrygr5"
         if kc not in memo:
             yb = day_bars_of(sym, cont["date"])
-            memo[kc] = list(epp.carry21(yb, cont["level"], None) or []) if yb else None
-        carry = memo.get(kc) or None
-    # check21's touch = a low within TOL21 % over the level; the gap retest's own tolerance (TOLGR) is the same 1%
-    res = epp.check21(bars, lv, None, pc, prior_low=prior, now_min=nowm, carry=carry)
-    if res["off"]:
-        memo[f"{sym}:offgr"] = True
-        print(f"{sym}: EP pullback gap retest off (the gap filled: under ${pc:.2f})")
-        return out
-    ep = f"EP {r['ep']} (close ${r['c0']:.2f}), {r.get('days')} sessions ago; the gap line ${pc:.2f}"
+            cz = epp.carry5(yb, zones) if yb else None
+            memo[kc] = [cz[0], cz[1], list(cz[2])] if cz else None
+        carry = memo.get(kc)
+        carry = (carry[0], carry[1], tuple(carry[2])) if carry else None
+    res = epp.check_zone5(bars, zones, now_min=nowm, last_end=385, carry=carry)
+    zt = lambda z: f"its {z[2]} zone ${z[1]:.2f}-{z[0]:.2f}"
+    ep = f"EP {r['ep']} (close ${r['c0']:.2f}), {r.get('days')} sessions ago"
     if res["buy"]:
-        end, px, stop, vw, start, rule = res["buy"]
+        end, px, stop, start, ph, th, zb = res["buy"]
+        stop = min(x for x in (stop, prior) if x is not None)
         risk = 100 * (px / stop - 1)
         adr = _ADR.get(sym) or r.get("adr")
         title = f"{sym} EP PULLBACK BUY - GAP RETEST ${px:.2f}"
-        msg = (f"the {epp.hhmm(start)}-{epp.hhmm(end)} {rule} · the gap top ${lv:.2f} (the highest high of the 10 sessions before the EP day)"
-               f" · stop ${stop:.2f}, the low since the touch: risk {risk:.1f}%" + (f" = {risk / adr:.1f} ADR" if adr else "")
-               + f" · first sale ${px * (1 + first / 100):.2f} (+{first:g}%), then breakeven, the rest on a daily close under the 21 EMA"
-               + f" · {ep} · ready at {epp.hhmm(res['ready'][0])}")
+        msg = (f"the {epp.hhmm(start)}-{epp.hhmm(end)} 5-minute candle closed ${px:.2f} above the previous candle's high ${ph:.2f}, the last touch"
+               f" candle's high ${th:.2f} and {zt(zb)} (highest close - highest high)" + (" · the morning after the touch day" if start == 0 and carry else "")
+               + f" · stop ${stop:.2f}, the low since the touch: risk {risk:.1f}%" + (f" = {risk / adr:.1f} ADR" if adr else "")
+               + f" · first sale ${px * (1 + first / 100):.2f} (+{first:g}%), then breakeven, the rest on a daily close under the 21 EMA · {ep}")
         memo[kb] = {"stop": stop, "entry": px, "title": title, "msg": msg}
         out.append((kb, title, msg, "high", tvs))
         return out
-    if res["ready"] and kr not in sent:
-        t0, low0, how = res["ready"]
-        rule = ("the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch "
-                "candle's close"
-                + (f"; this morning (the day after the first touch) also the 9:30-9:45 candle itself: a close above ${carry[1]:.2f}"
-                   f" and ${carry[0]:.2f}" if carry and t0 < epp.CANDLE else ""))
+    if res["touch"] and kr not in sent:
+        t0, low0, zr = res["touch"]
         out.append((kr, f"{sym} EP PULLBACK READY - GAP RETEST",
-                    f"back at the gap top ${lv:.2f} (within 1%) on the {epp.hhmm(t0 // 5 * 5)} candle (low ${low0:.2f}) · now ${price:.2f}, VWAP ${res['vwap']:.2f} · {rule}"
-                    f" · stop: the low since the touch, now ${min(res['low'], prior) if prior else res['low']:.2f} · {ep}", "default", tvs))
+                    f"back at {zt(zr)} on the {epp.hhmm(t0)} 5-minute candle (low ${low0:.2f}; a touch = within {epp.GD_TOUCH_ADR:g} ADR over ${zr[0]:.2f},"
+                    f" up to ${zr[3]:.2f}) · now ${price:.2f} · the buy: the first 5-minute candle that closes above the previous candle's high,"
+                    f" the last touch candle's high and the zone's high ${zr[0]:.2f}, any time of day · stop: the low since the touch,"
+                    f" now ${min(x for x in (res['tlow'], prior, res['low']) if x is not None):.2f} · {ep}", "default", tvs))
     return out
-
 
 
 # ───────── the gap-day retest (the user, Dec 5 2026, BOX Dec 2; the rule: radar/epp.py check_gapday5) ─────────

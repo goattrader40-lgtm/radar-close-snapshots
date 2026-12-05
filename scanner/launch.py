@@ -3627,14 +3627,23 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_pat
             else:
                 p["status"] = "wait" if p["up"] else "flat"
             plays[name] = p
-        # the gap retest (the user, Dec 3 2026, ZS Nov 23-25: "retest of gap ... 218.11"): the gap top = the highest high of the
-        # 10 sessions before the EP day; the EP day opened over it. The 21 EMA play's rule with this level in place of the EMA
-        # (radar/epp.py check21 with no gap zone): the first touch day and its next morning, then used; out when the gap filled
-        # or a day closed under the gap top (Dec 5 2026)
-        LV = float(st.h[max(0, j - 10):j].max())
-        if st.o[j] > LV:
-            tolg = LV * (1 + epp.TOLGR / 100)
-            p, t = dict(level=fnum(LV, 4), up=True, tol=fnum(tolg, 4)), None
+        # the gap retest (the user, Dec 3 2026, ZS Nov 23-25: "retest of gap ... 218.11"; Dec 5 2026, BOX Dec 2-3): the zones the EP
+        # day gapped over, both used: the 10 and the 21 sessions before it (highest close - highest high), each only when the
+        # EP day opened over its highest high ("we use both, 1 month and 10 days"). Each zone on its own (radar/epp.py
+        # check_zone5, 5-minute candles): a touch = a low within epp.GD_TOUCH_ADR of the EP day's ADR over its highest high;
+        # the first touch day and its next morning, then used; out once a day from the EP day on CLOSES under its highest
+        # high or a day after it OPENS under it ("if any day closes below previous base high, it has to automatically block
+        # this trade"; "retest days have to open above the gap, otherwise its not valid"); late after n21 sessions
+        zs = []
+        for nm, n in (("10 day", 10), ("1 month", 21)):
+            hi_, hc_ = float(st.h[max(0, j - n):j].max()), float(st.c[max(0, j - n):j].max())
+            if st.o[j] > hi_ and all(abs(hi_ - z["hi"]) > 1e-9 for z in zs):
+                zs.append(dict(name=nm, hi=hi_, hc=hc_))
+            elif st.o[j] > hi_ and zs:
+                zs[0]["name"] = "10 day / 1 month"
+        for z in zs:
+            LV, tolg = z["hi"], z["hi"] * (1 + epp.GD_TOUCH_ADR * adr0 / 100)
+            p, t = dict(name=z["name"], level=fnum(LV, 4), hc=fnum(z["hc"], 4), up=True, tol=fnum(tolg, 4)), None
             tt = [q for q in range(j + 1, i + 1) if st.l[q] <= tolg]
             if tt:
                 p["first_touch"] = st.dates[tt[0]]
@@ -3643,25 +3652,28 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_pat
                     p["cont"] = dict(date=st.dates[i], level=fnum(LV, 4))
                 else:
                     t = tt[0] + 1
-            # a daily close under the base high from the EP day on blocks it (the user, Dec 5 2026: "if any day closes below
-            # previous base high, it has to automatically block this trade, bcs this trade start point is ep day"; a new EP is
-            # needed): out, whatever else
             cu = next((q for q in range(j, i + 1) if st.c[q] < LV), None)
-            if cu is not None:
-                p.update(status="out", closed_under=st.dates[cu])
+            ou = next((q for q in range(j + 1, i + 1) if st.o[q] <= LV), None)
+            if cu is not None or ou is not None:
+                p.update(status="out", **({"closed_under": st.dates[cu]} if cu is not None else {}),
+                         **({"opened_under": st.dates[ou]} if ou is not None else {}))
             elif t is not None:
                 p.update(status="used", touched=st.dates[t])
             elif days > n21:
                 p["status"] = "late"
-            elif i > j and float(st.l[j + 1:i + 1].min()) < PC:
-                p["status"] = "out"
             else:
                 p["status"] = "wait"
-            plays["pgr"] = p
+            z.update(p)
+        if zs:
+            # the row the page reads: the higher zone still waiting (or touched today), else the first; its zones in "zones"
+            live_ = [z for z in zs if z["status"] == "wait" or z.get("touched") == today]
+            top_ = max(live_ or zs, key=lambda z: z["hi"])
+            plays["pgr"] = dict({k: v for k, v in top_.items() if k not in ("hi",)},
+                                zones=[{k: v for k, v in z.items() if k != "hi"} for z in zs])
         if not any(p["status"] in ("wait", "flat") or p.get("touched") == today for p in plays.values()):
             if s in eplist:
                 why_not[s] = "10 EMA " + plays["p10"]["status"] + ", 21 EMA " + plays["p21"]["status"] + \
-                    (", gap retest " + plays["pgr"]["status"] if "pgr" in plays else ", no gap retest (opened under the 10-session high)")
+                    (", gap retest " + plays["pgr"]["status"] if "pgr" in plays else ", no gap retest (opened under its 10-day high)")
             continue
         r_ = S.get(s) or {}
         rows[s] = dict(ep=st.dates[j], c0=fnum(C0, 4), l0=fnum(L0, 4), pc=fnum(PC, 4), gt=fnum(GT, 4), gb=fnum(GB, 4),

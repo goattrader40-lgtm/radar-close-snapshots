@@ -273,7 +273,7 @@ def check21(bars, level, gap_top, gap_line, prior_low=None, now_min=None, carry=
 # at 9:45), BUY on the 9:55 candle $47.64 (a close over 9:50's high $47.43, the previous and the last touch candle), stop $46.85.
 GD_CANDLE = 5        # minutes of the gap-day candles
 GD_TOUCH_ADR = 0.25  # a low within this part of an ADR over a zone's highest high is a touch
-GD_LAST_END = 60     # the last buy candle ends at 10:30 (minutes after 9:30)
+GD_LAST_END = 95     # the last gap-day buy candle ends at 11:05 (minutes after 9:30; the user, Dec 5 2026: "gap day move time to 1105 am")
 # Then (the same day, after the replay of 19 gap days): "biib there is no pullback, 2min went straight up" (the 9:30 candle's
 # dip is no touch: BIIB Dec 3 opened $273.58, dipped to $271.00 in the first minutes and ran to $295); "we use both, 1 month
 # and 10 days.. at buy point it has to clear the zone for that buy touch" (GTLB Dec 2 touched its 1-month zone $52.37-54.24
@@ -293,48 +293,101 @@ def gd_zones(op, hi10, hc10, hi21, hc21, adr):
     return out
 
 
-def check_gapday5(bars, zones, pc, now_min=None):
-    """the gap day's 5-minute retest of the zones it gapped over (gd_zones); pc = yesterday's close (a trade under it before a
-    buy = off: the gap filled).
-    TOUCH = a 5-minute candle, from the 9:35 one on, whose low is at or under a zone's touch line (the deepest zone it reached
-    is the touched zone). BUY = the first 5-minute candle after a touch that CLOSES above the high of the candle before it,
-    above the high of the last touch candle and above the touched zone's highest high (it clears the zone), ending by 10:30.
-    Stop = the day's low. Only complete candles (now_min: the minutes after 9:30 that are out).
+def candles5(bars):
+    """{window: [open, high, low, close, [the 1-minute bars]]} of 5-minute candles"""
+    c = {}
+    for b in bars:
+        w = b[0] // GD_CANDLE
+        if w not in c:
+            c[w] = [b[1], b[2], b[3], b[4], [b]]
+        else:
+            c[w][1] = max(c[w][1], b[2]); c[w][2] = min(c[w][2], b[3]); c[w][3] = b[4]; c[w][4].append(b)
+    return c
+
+
+def touch_low(w, cd):
+    """the candle's low that counts for a touch: the 9:30 candle's only after its high (the user, Dec 5 2026: "930 candle can
+    be a touch but if it pulls down first then goes up" it is none: BIIB Dec 3 dipped to $271.00 in its first minutes, then
+    ran to $295); None when nothing counts"""
+    if w > 0:
+        return cd[2]
+    m = cd[4]
+    k = max(range(len(m)), key=lambda i: m[i][2])          # the minute of the candle's high (the first one)
+    after = [b[3] for b in m[k + 1:]]
+    return min(after) if after else None
+
+
+def check_zone5(bars, zones, pc=None, now_min=None, last_end=GD_LAST_END, carry=None):
+    """the 5-minute retest of the zones (gd_zones: (highest high, highest close, name, touch line)), on the gap day
+    (check_gapday5) and on the days after it (the live gap retest, eppgr_items; the user, Dec 5 2026: "buy lets do it same
+    5min, and make sure it is clearing the zone").
+    TOUCH = a 5-minute candle whose low (touch_low) is at or under a zone's touch line (the deepest zone it reached is the
+    touched zone). BUY = the first 5-minute candle after a touch that CLOSES above the high of the candle before it, above the
+    high of the last touch candle and above the touched zone's highest high (it clears the zone), ending by last_end.
+    carry (the morning after the touch day) = (yesterday's last touch candle's high, yesterday's last 5-minute candle's high,
+    the zone): the 9:30 candle itself is a BUY when it comes back into the touch zone and closes above both and the zone.
+    pc = yesterday's close on the gap day: a trade under it before a buy = off (the gap filled).
+    Stop = the lowest low since the first touch (the gap day: since the open, the day's low).
+    Only complete candles (now_min: the minutes after 9:30 that are out).
     Returns {"touch": (minute, low, zone) | None, "buy": (end, price, stop, start, prev_high, touch_high, zone) | None,
-    "off", "low"}"""
+    "off", "low", "tlow": the lowest low since the first touch}"""
     bars = sorted(b for b in bars if b and b[0] is not None and 0 <= b[0] < 390)
-    out = {"touch": None, "buy": None, "off": False, "low": None}
+    out = {"touch": None, "buy": None, "off": False, "low": None, "tlow": None}
     if now_min is not None:
         bars = [b for b in bars if b[0] < now_min]
     if not bars or not zones:
         return out
-    c = {}                                       # 5-minute candles: open, high, low, close
-    for b in bars:
-        w = b[0] // GD_CANDLE
-        if w not in c:
-            c[w] = [b[1], b[2], b[3], b[4]]
-        else:
-            c[w][1] = max(c[w][1], b[2]); c[w][2] = min(c[w][2], b[3]); c[w][3] = b[4]
+    c = candles5(bars)
     done = [w for w in sorted(c) if now_min is None or (w + 1) * GD_CANDLE <= now_min]
-    low, touch = None, None                      # touch = (the last touch candle's high, its zone)
+    low, tlow, touch = None, None, None          # touch = (the last touch candle's high, its zone)
     for w in done:
-        o, h, lo, cl = c[w]
-        if (w + 1) * GD_CANDLE > GD_LAST_END:
-            break                                # past 10:30: no buy today
+        o, h, lo, cl, _ = c[w]
+        if (w + 1) * GD_CANDLE > last_end:
+            break                                # past the last buy candle: no buy today
         low = lo if low is None else min(low, lo)
+        if tlow is not None:
+            tlow = min(tlow, lo)
         if pc and lo < pc:                       # the gap filled before a buy (this candle included)
-            out["off"] = True
-            out["low"] = low
+            out.update(off=True, low=low, tlow=tlow)
             return out
         prev = c.get(w - 1)
         if touch is not None and prev is not None and cl > prev[1] and cl > touch[0] and cl > touch[1][0]:
-            out["buy"] = ((w + 1) * GD_CANDLE, cl, low, w * GD_CANDLE, prev[1], touch[0], touch[1])
-            out["low"] = low
+            out.update(buy=((w + 1) * GD_CANDLE, cl, tlow, w * GD_CANDLE, prev[1], touch[0], touch[1]), low=low, tlow=tlow)
             return out
-        hit = [z for z in zones if lo <= z[3]]
-        if w > 0 and hit:                        # the 9:30 candle's dip is no touch (BIIB Dec 3)
+        tl = touch_low(w, c[w])
+        hit = [z for z in zones if tl is not None and tl <= z[3]]
+        if w == 0 and carry and hit and cl > carry[0] and cl > carry[1] and cl > carry[2][0]:
+            # the morning after the touch day: the 9:30 candle back in the touch zone closing above yesterday's highs
+            out.update(touch=(0, tl, carry[2]), buy=(GD_CANDLE, cl, lo, 0, carry[1], carry[0], carry[2]), low=low, tlow=lo)
+            return out
+        if hit:
             touch = (h, min(hit, key=lambda z: z[0]))
+            if tlow is None:
+                tlow = tl
             if out["touch"] is None:
-                out["touch"] = (w * GD_CANDLE, lo, touch[1])
-    out["low"] = low if low is not None else min(b[3] for b in bars)
+                out["touch"] = (w * GD_CANDLE, tl, touch[1])
+    out.update(low=low if low is not None else min(b[3] for b in bars), tlow=tlow)
     return out
+
+
+def check_gapday5(bars, zones, pc, now_min=None):
+    """the gap day (radar/alerts.py find_gapday): check_zone5 by 11:05, off under yesterday's close; stop = the day's low"""
+    r = check_zone5(bars, zones, pc=pc, now_min=now_min, last_end=GD_LAST_END)
+    if r["buy"]:
+        r["buy"] = r["buy"][:2] + (r["low"],) + r["buy"][3:]
+    return r
+
+
+def carry5(bars, zones):
+    """the touch day's last touch candle and last candle, for the next morning (check_zone5 carry): (the last touch candle's
+    high, the last 5-minute candle's high, its zone), or None"""
+    c = candles5(sorted(b for b in bars if b and 0 <= b[0] < 390))
+    last = None
+    for w in sorted(c):
+        tl = touch_low(w, c[w])
+        hit = [z for z in zones if tl is not None and tl <= z[3]]
+        if hit:
+            last = (c[w][1], min(hit, key=lambda z: z[0]))
+    if not last or not c:
+        return None
+    return (last[0], c[max(c)][1], last[1])
