@@ -50,6 +50,26 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: PD earnings/pre-market + blank Gainers (Dec 5)" (Sat Dec 5 2026; session_01PkbDaiwkjphQ2Kbz3th1ZR)
+
+- **Answered, no change**: PD Dec 4 was on the Pre-market list (8:55, Claude B); not on the Earnings tab because its
+  20-day $ volume was $21-23M (Earnings tab rule $30M+; the Pre-market list's is $20M: offered to align, no answer);
+  the job's POWER DAY fired 9:53 $17.26 (the user: "good that it sent alert"). Gainers & losers blank after the close
+  with "Above PDH: Yes": after the close stocks.json high_1d is the last session's own high, so close > it never passes;
+  fix offered, the user: "no need ... it shows now" (no change). ACM never on 1-EP/GAP: its EP day Nov 17 2026 (gap +9.7%,
+  +11.1%, ~2.9x) had ADR 3.31% (20 days incl. the day), under the 3.5% standard rule; every other test passed.
+- **LIVE (the user's "go live", Sat Dec 5 2026; main 8afb350, merge of test/grade-under-hi21): a gap-up under its
+  21-day closing high still gets its code grade, stated** (the user: "we still have to grade it, under its 21-day closing
+  high, but it could stated it so i know"). radar/codegrade.py: only when that is the one failed test (it is the last
+  one): the news grade straight (event "trend", or "laggard" -> W under the 200; no ⤴ reversal A+), the usual 5-8% gap /
+  extended rules; row field `under_hi21`, flag "under the 21-day closing high $x (graded, no alert)"; it stays
+  eligible false, so no grade alert (Claude's A/B okCode and the page's Code grade pop-up skip it). Pre-market tab Code
+  column: "under 21-day high $17.00" in place of "not eligible"; newsgap's text "code grade B (news B), under 21-day
+  high". Replayed from PD's stored Dec 4 numbers: "—" -> B; Playwright on the merged page: PD row "B · under 21-day high
+  $17.00", no page errors. The other Dec 4 case: CGAU (news C) -> C. Not replayed live (SEC / Yahoo blocked here);
+  replay.py --regress not run (no numba here; no scanner code touched). Rules workbook row "Code grade". NOT SEEN ON A
+  LIVE MORNING (first: Mon Dec 7 8:52).
+
 ## Status of the session "Radar: CALY base breakout (Dec 4)" (Fri Dec 4 2026 ~6:40 PM ET - Sat Dec 5; session_01PkbDajQtPxMABUE9YSiE9n)
 
 - **Answered, no change**: CALY Dec 4 (+5.4% to $18.22 on 2.1x, over its 1m/3m top $17.78) had no alert: last night it
