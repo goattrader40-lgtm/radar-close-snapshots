@@ -2465,7 +2465,7 @@ def eppgr_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_o
         stop = min(x for x in (stop, prior) if x is not None)
         risk = 100 * (px / stop - 1)
         adr = _ADR.get(sym) or r.get("adr")
-        title = f"{sym} EP PULLBACK BUY - GAP RETEST ${px:.2f}"
+        title = f"{sym} EP PULLBACK BUY - GAP RETEST ${px:.2f} · {epp.zone_tag(zb[2])}"
         msg = (f"the {epp.hhmm(start)}-{epp.hhmm(end)} 5-minute candle closed ${px:.2f} above the previous candle's high ${ph:.2f}, the last touch"
                f" candle's high ${th:.2f} and {zt(zb)}" + (" (the gap-down day's open or close - the day before's low)" if zb[2].endswith("gap-down") else " (highest close - highest high)") + (" · the morning after the touch day" if start == 0 and carry else "")
                + f" · stop ${stop:.2f}, the low since the touch: risk {risk:.1f}%" + (f" = {risk / adr:.1f} ADR" if adr else "") + f" · {ep}")
@@ -2474,7 +2474,7 @@ def eppgr_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_o
         return out
     if res["touch"] and kr not in sent:
         t0, low0, zr = res["touch"]
-        out.append((kr, f"{sym} EP PULLBACK READY - GAP RETEST",
+        out.append((kr, f"{sym} EP PULLBACK READY - GAP RETEST · {epp.zone_tag(zr[2])}",
                     f"back at {zt(zr)} on the {epp.hhmm(t0)} 5-minute candle (low ${low0:.2f}; a touch = within {epp.GD_TOUCH_ADR:g} ADR (at most {epp.GD_TOUCH_MAX_PCT:g}%) over ${zr[0]:.2f},"
                     f" up to ${zr[3]:.2f}) · now ${price:.2f} · the buy: the first 5-minute candle that closes above the previous candle's high,"
                     f" the last touch candle's high and the zone's high ${zr[0]:.2f}, any time of day · stop: the low since the touch,"
@@ -2601,7 +2601,7 @@ def find_gapday(live, doc, now, sent, state, bars_of=None, fast=False):
             # VWAP (the user, Dec 5 2026: "accepted, but alert i need to get even vwap not done, it can state buy, vwap still
             # under"; the 2-year check: over VWAP +1.07R, under +0.06R)
             uv = bool(vw and px <= vw)
-            title = f"{sym} GAP DAY RETEST BUY ${px:.2f}" + (" · UNDER VWAP" if uv else "")
+            title = f"{sym} GAP DAY RETEST BUY ${px:.2f} · {epp.zone_tag(zb[2])}" + (" · UNDER VWAP" if uv else "")
             msg = (f"the {epp.hhmm(start)}-{epp.hhmm(end)} 5-minute candle closed ${px:.2f} above the previous candle's high ${ph:.2f}"
                    f", the last touch candle's high ${th:.2f} and {zt(zb)} · opened ${op:.2f} (gap {gap:+.1f}%) over {zone}"
                    f" · stop ${stop:.2f}, today's low: risk {risk:.1f}%" + (f" = {risk / adr:.1f} ADR" if adr else "")
@@ -2611,7 +2611,7 @@ def find_gapday(live, doc, now, sent, state, bars_of=None, fast=False):
             out.append((kb, title, msg, "high", tvs))
         elif res["touch"] and kr not in sent and nowm <= epp.GD_LAST_END:
             t0, low0, zr = res["touch"]
-            out.append((kr, f"{sym} GAP DAY RETEST READY",
+            out.append((kr, f"{sym} GAP DAY RETEST READY · {epp.zone_tag(zr[2])}",
                         f"back at {zt(zr)} on the {epp.hhmm(t0)} 5-minute candle (low ${low0:.2f}; a touch = within {epp.GD_TOUCH_ADR:g} ADR (at most {epp.GD_TOUCH_MAX_PCT:g}%) over"
                         f" ${zr[0]:.2f}, up to ${zr[3]:.2f}) · opened ${op:.2f} (gap {gap:+.1f}%) · now ${price:.2f}"
                         f" · the buy: the first 5-minute candle that closes above the previous candle's high, the last touch candle's"

@@ -296,6 +296,12 @@ def gap_windows(o, h, l, c, dates, end):
     return out
 
 
+def zone_tag(name):
+    """the zone in an alert's title (the user, Dec 5 2026: "i want it wording say 1 month, so i know its more important than
+    lower time frame"): '1 MONTH' for the 1-month base, 'gap-down zone' for the lower one"""
+    return "1 MONTH" if str(name).startswith("1 month") else ("gap-down zone" if str(name).endswith("gap-down") else str(name))
+
+
 def base_zone(op, hi21, hc21, gaps, adr):
     """the zone the gap cleared, for both retests (the gap day and the days after the EP; the user, Dec 5 2026: "lowest is 1
     month base; anything lower than that has to have this kind of setup: clear gap zone as in PD/ZS"):
