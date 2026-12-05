@@ -1,0 +1,437 @@
+{
+ "built_at": "2026-12-01T10:22:08-05:00",
+ "stocks": 52,
+ "with_yahoo_now": {
+  "VICR": [
+   "C",
+   null,
+   "Deal / contract (headline)",
+   "Why Vicor\u2019s Patent Agreement Could Put AI Chip Rivals on the Defensive (Barrons.com 8:15 AM ET)",
+   "Barrons.com"
+  ],
+  "GSM": [
+   "C",
+   null,
+   "No company news",
+   "No SEC filing or company release since the last close",
+   null
+  ],
+  "CBRS": [
+   "C",
+   null,
+   "Deal / contract (headline)",
+   "Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference (GlobeNewswire 5:00 AM ET)",
+   "GlobeNewswire"
+  ],
+  "INFQ": [
+   "C",
+   null,
+   "Deal / contract (headline)",
+   "Infleqtion, Nvidia to Collaborate on Quantum Error Correction and Fault-Tolerant Computing (MT Newswires 5:58 AM ET)",
+   "MT Newswires"
+  ],
+  "AEHR": [
+   "C",
+   null,
+   "Deal / contract (headline)",
+   "Aehr Test Systems Receives First FOX-XP Production Wafer-Level Burn-In Order from OpenLight Photonics (ACCESS Newswire 7:30 AM ET)",
+   "ACCESS Newswire"
+  ],
+  "EMAT": [
+   "C",
+   null,
+   "No company news",
+   "No SEC filing or company release since the last close",
+   null
+  ],
+  "FAC": [
+   "C",
+   null,
+   "Deal / contract (headline)",
+   "Factorial Signs Joint Development Agreement with Top 10 Global Automaker to Advance Solstice\u2122 All-Solid-State Battery Technology (GlobeNewswire 7:45 AM ET); SEC: Filing, not classified: Filed since th",
+   "GlobeNewswire"
+  ],
+  "PURR": [
+   "C",
+   null,
+   "Sector move: Crypto & Digital Assets",
+   "7 Crypto & Digital Assets stocks gapping up 5%+ (HOOD, MSTR, COIN, CRCL, BMNR, ASST); no news since the last close, only routine filings (SCHEDULE 13G)",
+   null
+  ],
+  "HUT": [
+   "A",
+   null,
+   "Contract / agreement",
+   "Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models and Launches Its First In-House AI Data Center Build-Out Hut 8 will self-perform  ... ($7,200M = 107% of the market cap)",
+   "PR Newswire"
+  ],
+  "BULL": [
+   "C",
+   null,
+   "In the news (headline)",
+   "Webull Announces Plans for Weekend Equities Trading (Fiscal.ai 9:32 AM ET); no SEC filing or company release since the last close",
+   "Fiscal.ai"
+  ],
+  "KPLT": [
+   "C",
+   null,
+   "Filing, not classified",
+   "Filed since the close: 8-K 1.01,2.03,9.01. kplt-20261125 0001785424 FALSE 0001785424 2026-11-25 2026-11-25 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM",
+   "Fiscal.ai"
+  ],
+  "EVLV": [
+   "C",
+   null,
+   "No company news",
+   "No SEC filing or company release since the last close",
+   null
+  ],
+  "CNR": [
+   "C",
+   null,
+   "In the news (headline)",
+   "Update: Core Natural Resources Idles Leer South Mine Over Combustion Concerns (MT Newswires 9:57 AM ET); no SEC filing or company release since the last close",
+   "MT Newswires"
+  ],
+  "REF": [
+   "B",
+   null,
+   "Offering / dilution",
+   "Filed since the close: S-1. ",
+   "Fiscal.ai"
+  ],
+  "GLXY": [
+   "C",
+   null,
+   "Earlier news (Mon Nov 30): Takeover / sale talk",
+   "Galaxy Digital-Led Investor Group to Acquire 3.2 Billion SKY Tokens (Fiscal.ai Nov 30 2:01 PM ET); today: Sector move: Neoclouds & AI Hosting: 6 Neoclouds & AI Hosting stocks gapping up 5%+ (HUT, CIFR",
+   null
+  ],
+  "BRUN": [
+   "C",
+   null,
+   "Sector move: Software",
+   "4 Software stocks gapping up 5%+ (RELY, ADEA, KPLT); with their own news: ADEA (Buyback); no SEC filing or company release since the last close",
+   null
+  ],
+  "BE": [
+   "C",
+   null,
+   "Deal / contract (headline)",
+   "Market Chatter: SpaceX to Deploy Bloom Energy Systems to Power AI Data Center in Texas (MT Newswires 4:19 AM ET)",
+   "MT Newswires"
+  ],
+  "MSTR": [
+   "C",
+   null,
+   "Sector move: Crypto & Digital Assets",
+   "7 Crypto & Digital Assets stocks gapping up 5%+ (HOOD, COIN, CRCL, BMNR, PURR, ASST); headline: How Anthropic Is Boosting Strategy and Crypto Stocks a Day After Causing Panic (Barrons.com 8:38 AM ET);",
+   "Barrons.com"
+  ],
+  "PLUG": [
+   "C",
+   null,
+   "Sector move: Fuel Cells & On-site Power",
+   "3 Fuel Cells & On-site Power stocks gapping up 5%+ (BE, FCEL); with their own news: BE (Deal / contract (headline)); no news since the last close, only routine filings (4)",
+   null
+  ],
+  "EPRX": [
+   "C",
+   null,
+   "No company news",
+   "No SEC filing or company release since the last close",
+   null
+  ],
+  "COIN": [
+   "C",
+   null,
+   "Sector move: Crypto & Digital Assets",
+   "7 Crypto & Digital Assets stocks gapping up 5%+ (HOOD, MSTR, CRCL, BMNR, PURR, ASST); headline: Robinhood, Coinbase Surge As Bitcoin Dodges Anthropic Bullet (Investor's Business Daily 9:37 AM ET); its",
+   "Investor's Business Daily"
+  ],
+  "MLTX": [
+   "C",
+   null,
+   "FDA / trial (headline)",
+   "MoonLake Shoots For The Moon, Then Settles, On A Key FDA Move (Investor's Business Daily 9:51 AM ET); SEC: Filing, not classified: Filed since the close: 8-K 8.01. false 0001821586 0001821586 2026-11-",
+   "Investor's Business Daily"
+  ],
+  "OPTU": [
+   "C",
+   null,
+   "Analyst downgrade (headline)",
+   "Raymond James Downgrades Optimum Communications to Underperform From Market Perform (MT Newswires 7:12 AM ET); SEC: Filing, not classified: Filed since the close: 8-K 2.04,9.01. optu-20261201 false 00",
+   "MT Newswires"
+  ],
+  "KEEL": [
+   "C",
+   null,
+   "Sector move: Neoclouds & AI Hosting",
+   "6 Neoclouds & AI Hosting stocks gapping up 5%+ (HUT, GLXY, CIFR, MARA, BTDR); with their own news: HUT (Contract / agreement); no SEC filing or company release since the last close",
+   null
+  ],
+  "FCEL": [
+   "C",
+   null,
+   "Earlier news (Mon Nov 30): Earnings",
+   "FuelCell Energy to Release Fourth Quarter and Fiscal Year 2026 Results on December 17, 2026 (Fiscal.ai Nov 30 9:01 AM ET); today: Sector move: Fuel Cells & On-site Power: 3 Fuel Cells & On-site Power ",
+   null
+  ],
+  "EMBC": [
+   "C",
+   null,
+   "No company news",
+   "No news since the last close, only routine filings (4)",
+   null
+  ],
+  "DBVT": [
+   "C",
+   null,
+   "No company news",
+   "No SEC filing or company release since the last close",
+   null
+  ],
+  "ZVRA": [
+   "C",
+   null,
+   "Earlier news (Fri Nov 27): Earnings",
+   "Zevra Therapeutics Reports Q4 Earnings Beat (Fiscal.ai Nov 27 5:32 PM ET); today: No company news: No news since the last close, only routine filings (4)",
+   null
+  ],
+  "ASST": [
+   "C",
+   null,
+   "Sector move: Crypto & Digital Assets",
+   "7 Crypto & Digital Assets stocks gapping up 5%+ (HOOD, MSTR, COIN, CRCL, BMNR, PURR); no SEC filing or company release since the last close",
+   null
+  ],
+  "LVWR": [
+   "B",
+   null,
+   "Executive change",
+   "lvwr-20261123 0001898795 false 0001898795 2026-11-23 2026-11-23 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 8-K CURRENT REPORT Pursuant to Section 13 or 15(d) of the S",
+   "Fiscal.ai"
+  ],
+  "HOOD": [
+   "C",
+   null,
+   "Sector move: Crypto & Digital Assets",
+   "7 Crypto & Digital Assets stocks gapping up 5%+ (MSTR, COIN, CRCL, BMNR, PURR, ASST); headline: Robinhood shares jump as broker prepares to introduce weekend stock trading (Proactive 9:29 AM ET); no n",
+   "Proactive"
+  ],
+  "SBET": [
+   "C",
+   null,
+   "Sector move: Crypto Treasuries",
+   "4 Crypto Treasuries stocks gapping up 5%+ (MSTR, BMNR, ASST); no SEC filing or company release since the last close",
+   null
+  ],
+  "OPTX": [
+   "C",
+   null,
+   "Deal / contract (headline)",
+   "Syntec Optics (Nasdaq: OPTX) Wins New Space Order, Expands Production Line as America's Lead in Space Technology Strengthens (GlobeNewswire 8:40 AM ET)",
+   "GlobeNewswire"
+  ],
+  "BTDR": [
+   "C",
+   null,
+   "Sector move: Neoclouds & AI Hosting",
+   "6 Neoclouds & AI Hosting stocks gapping up 5%+ (HUT, GLXY, CIFR, MARA, KEEL); with their own news: HUT (Contract / agreement); no SEC filing or company release since the last close",
+   null
+  ],
+  "ADEA": [
+   "C",
+   null,
+   "Buyback",
+   "Adeia Announces $150 Million Increase to Share Repurchase Authorization (GlobeNewswire 8:05 AM ET, the company's release) ($150M = 9% of the market cap)",
+   "GlobeNewswire"
+  ],
+  "CRCL": [
+   "C",
+   null,
+   "Sector move: Crypto & Digital Assets",
+   "7 Crypto & Digital Assets stocks gapping up 5%+ (HOOD, MSTR, COIN, BMNR, PURR, ASST); no news since the last close, only routine filings (4)",
+   null
+  ],
+  "BMNR": [
+   "C",
+   null,
+   "Sector move: Crypto & Digital Assets",
+   "7 Crypto & Digital Assets stocks gapping up 5%+ (HOOD, MSTR, COIN, CRCL, PURR, ASST); headline: Bitmine Adds 7,640 ETH as Tom Lee Says AI Security Fears Could Speed Move to Blockchain (CryptoProwl Nov",
+   "CryptoProwl"
+  ],
+  "ETRA": [
+   "C",
+   null,
+   "No company news",
+   "No SEC filing or company release since the last close",
+   null
+  ],
+  "NIO": [
+   "C",
+   null,
+   "Earnings",
+   "earnings release (numbers not read)",
+   "GlobeNewswire"
+  ],
+  "AMBQ": [
+   "C",
+   null,
+   "No company news",
+   "No SEC filing or company release since the last close",
+   null
+  ],
+  "YPF": [
+   "C",
+   null,
+   "Earlier news (Mon Nov 30): Earnings",
+   "revenue +41% y/y (SEC Nov 30 7:55 AM ET); today: No company news: No SEC filing or company release since the last close",
+   null
+  ],
+  "HIVE": [
+   "C",
+   null,
+   "No company news",
+   "No SEC filing or company release since the last close",
+   null
+  ],
+  "MARA": [
+   "C",
+   null,
+   "Earlier news (Sun Nov 29): Deal / contract",
+   "MARA Holdings, Inc. Selects Anchorage Digital Bank as Bitcoin Custodian (Fiscal.ai Nov 29 9:02 PM ET); today: Sector move: Neoclouds & AI Hosting: 6 Neoclouds & AI Hosting stocks gapping up 5%+ (HUT, ",
+   null
+  ],
+  "MXL": [
+   "C",
+   null,
+   "No company news",
+   "No SEC filing or company release since the last close",
+   null
+  ],
+  "UMC": [
+   "C",
+   null,
+   "Earlier news (Fri Nov 27): Takeover / sale talk",
+   "United Microelectronics Acquires NT$17 Billion of Production Facilities (Fiscal.ai Nov 27 5:02 AM ET); today: No company news: No SEC filing or company release since the last close",
+   null
+  ],
+  "CIFR": [
+   "C",
+   null,
+   "Sector move: Neoclouds & AI Hosting",
+   "6 Neoclouds & AI Hosting stocks gapping up 5%+ (HUT, GLXY, MARA, BTDR, KEEL); with their own news: HUT (Contract / agreement); no SEC filing or company release since the last close",
+   null
+  ],
+  "CBSH": [
+   "C",
+   null,
+   "No company news",
+   "No SEC filing or company release since the last close",
+   null
+  ],
+  "FIVN": [
+   "C",
+   null,
+   "In the news (headline)",
+   "Advia Credit Union Cuts Call Abandonment by 74% and Frees Up Agents for High-Value Member Interactions with Five9 (Business Wire 9:00 AM ET); no news since the last close, only routine filings (4)",
+   "Business Wire"
+  ],
+  "REAX": [
+   "C",
+   null,
+   "In the news (headline)",
+   "Real REMAX Group Inc. Launches AI-Powered Leo Pro Platform (Fiscal.ai 9:02 AM ET); no SEC filing or company release since the last close",
+   "Fiscal.ai"
+  ],
+  "RBRK": [
+   "C",
+   "C",
+   "Earnings beat + raise",
+   "revenue beat +7.2%; revenue +32% y/y (last q +38%: slower); guidance raised; guide +2.4% vs street",
+   "Business Wire"
+  ],
+  "PCVX": [
+   "C",
+   "C",
+   "Positive trial data",
+   "Vaxcyte Announces Positive Topline Safety, Tolerability and Post-Dose 3 IgG Results from VAX-31 Infant Phase 2 Dose-Finding Study At All Doses Evaluated, VAX-31 Was Well Tolerated and Demonstrated a S",
+   "GlobeNewswire"
+  ],
+  "RELY": [
+   "C",
+   "\u2014",
+   "Sector move: Software",
+   "4 Software stocks gapping up 5%+ (ADEA, KPLT, BRUN); with their own news: ADEA (Buyback); no news since the last close, only routine filings (144, 4)",
+   null
+  ]
+ },
+ "kept_only_differs_from_run1": {},
+ "no_yahoo_no_kept_differs_from_run1": {
+  "VICR": [
+   [
+    "C",
+    null,
+    "Deal / contract (headline)",
+    "Why Vicor\u2019s Patent Agreement Could Put AI Chip Rivals on the Defensive (Barrons.com 8:15 AM ET)",
+    "Barrons.com"
+   ],
+   [
+    "C",
+    null,
+    "In the news (headline)",
+    "Vicor Announces New Vertical Power Delivery (VPD) Patent License (Fiscal.ai Nov 30 6:01 PM ET); no SEC filing or company release since the last close",
+    "Fiscal.ai"
+   ]
+  ],
+  "INFQ": [
+   [
+    "C",
+    null,
+    "Deal / contract (headline)",
+    "Infleqtion, Nvidia to Collaborate on Quantum Error Correction and Fault-Tolerant Computing (MT Newswires 5:58 AM ET)",
+    "MT Newswires"
+   ],
+   [
+    "C",
+    null,
+    "In the news (headline)",
+    "Infleqtion to Install Sqale Quantum Computer at NVIDIA Accelerated Quantum Research Center (Fiscal.ai 9:02 AM ET); no SEC filing or company release since the last close",
+    "Fiscal.ai"
+   ]
+  ],
+  "MLTX": [
+   [
+    "C",
+    null,
+    "FDA / trial (headline)",
+    "MoonLake Shoots For The Moon, Then Settles, On A Key FDA Move (Investor's Business Daily 9:51 AM ET); SEC: Filing, not classified: Filed since the close: 8-K 8.01. false 0001821586 0001821586 2026-11-",
+    "Investor's Business Daily"
+   ],
+   [
+    "C",
+    null,
+    "Filing, not classified",
+    "Filed since the close: 8-K 8.01. false 0001821586 0001821586 2026-11-30 2026-11-30 iso4217:USD xbrli:shares iso4217:USD xbrli:shares UNITED STATES SECURITIES AND EXCHANGE CO",
+    "Fiscal.ai"
+   ]
+  ],
+  "OPTX": [
+   [
+    "C",
+    null,
+    "Deal / contract (headline)",
+    "Syntec Optics (Nasdaq: OPTX) Wins New Space Order, Expands Production Line as America's Lead in Space Technology Strengthens (GlobeNewswire 8:40 AM ET)",
+    "GlobeNewswire"
+   ],
+   [
+    "C",
+    null,
+    "No company news",
+    "No news since the last close, only routine filings (ARS, DEF 14A)",
+    null
+   ]
+  ]
+ }
+}

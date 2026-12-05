@@ -1,0 +1,577 @@
+{
+ "days": 18,
+ "entries": 650,
+ "wire_items": 105,
+ "own_releases": 84,
+ "rows": [
+  {
+   "date": "2026-11-04",
+   "symbol": "NRIX",
+   "direction": "down",
+   "logged": [
+    "C",
+    "Filing, not classified",
+    "C"
+   ],
+   "claude": "",
+   "new": null,
+   "title": "Nurix Therapeutics Announces Sanofi's Decision to Discontinue SAR448272 Program",
+   "url": "https://www.globenewswire.com/news-release/2026/11/03/3394742/0/en/nurix-therapeutics-announces-sanofi-s-decision-to-discontinue-development-of-stat6-degrader-sar448272.html"
+  },
+  {
+   "date": "2026-11-04",
+   "symbol": "POWL",
+   "direction": "down",
+   "logged": [
+    "C",
+    "Filing, not classified",
+    "C"
+   ],
+   "claude": "",
+   "new": null,
+   "title": "Powell Industries Declares Quarterly Cash Dividend",
+   "url": "https://www.globenewswire.com/news-release/2026/11/03/3394815/0/en/powell-industries-declares-quarterly-cash-dividend.html"
+  },
+  {
+   "date": "2026-11-06",
+   "symbol": "VSTM",
+   "direction": "down",
+   "logged": [
+    "C",
+    "Filing, not classified",
+    "C"
+   ],
+   "claude": "",
+   "new": null,
+   "title": "Verastem Oncology Reports Third Quarter 2026 Financial Results",
+   "url": "https://www.businesswire.com/newsroom/industry/health/biotechnology"
+  },
+  {
+   "date": "2026-11-09",
+   "symbol": "ARWR",
+   "direction": "down",
+   "logged": [
+    "C",
+    "Sector move: Biotechnology",
+    "C"
+   ],
+   "claude": "C",
+   "new": null,
+   "title": "Arrowhead Pharmaceuticals Presents Plozasiran Data at AHA Scientific Sessions 2026",
+   "url": "https://www.businesswire.com/newsroom/industry/health/pharmaceutical"
+  },
+  {
+   "date": "2026-11-10",
+   "symbol": "FA",
+   "direction": "down",
+   "logged": [
+    "C",
+    "Filing, not classified",
+    "C"
+   ],
+   "claude": "",
+   "new": null,
+   "title": "First Advantage Announces Secondary Offering of 15 Million Shares",
+   "url": "https://www.globenewswire.com/news-release/2026/11/09/3399064/0/en/first-advantage-announces-launch-of-secondary-offering-of-common-stock.html"
+  },
+  {
+   "date": "2026-11-10",
+   "symbol": "MXL",
+   "direction": "down",
+   "logged": [
+    "C",
+    "Sector move: Optics & CPO",
+    "C"
+   ],
+   "claude": null,
+   "new": null,
+   "title": "MaxLinear Unveils Jeju\u2122 Custom PMIC for 1.6T Optical DSPs",
+   "url": "https://www.businesswire.com/newsroom/industry/technology/telecommunications"
+  },
+  {
+   "date": "2026-11-10",
+   "symbol": "VIAV",
+   "direction": "down",
+   "logged": [
+    "C",
+    "Sector move: Optics & CPO",
+    "C"
+   ],
+   "claude": null,
+   "new": null,
+   "title": "VIAVI Joins ORBIT Consortium to Bring Digital Twin Technology to Private 5G on Blackpool's Trams and Buses",
+   "url": "https://www.prnewswire.com/news-releases/viavi-joins-orbit-consortium-to-bring-digital-twin-technology-to-private-5g-on-blackpools-trams-and-buses-302934300.html"
+  },
+  {
+   "date": "2026-11-11",
+   "symbol": "LSCC",
+   "direction": "up",
+   "logged": [
+    "C",
+    "Sector move: Analog & Auto Semis",
+    "\u2014"
+   ],
+   "claude": "C",
+   "new": null,
+   "title": "Lattice Semiconductor and NXP Semiconductors Announce PCIe Companion Solution for Industrial Edge",
+   "url": "https://www.businesswire.com/newsroom/industry/technology/semiconductor"
+  },
+  {
+   "date": "2026-11-12",
+   "symbol": "VRT",
+   "direction": "down",
+   "logged": [
+    "C",
+    "Sector move: Data Center Power & Cooling",
+    "C"
+   ],
+   "claude": null,
+   "new": null,
+   "title": "Vertiv Launches Integrated Liquid Cooling Ecosystem with Dow and Solenis",
+   "url": "https://www.prnewswire.com/news-releases/data-center-cooling-market-to-reach-us-42-bn-by-2031--growing-at-16-5-cagr-as-ai-racks-push-cooling-from-air-to-liquid-wissen-research-302936853.html"
+  },
+  {
+   "date": "2026-11-13",
+   "symbol": "TNDM",
+   "direction": "up",
+   "logged": [
+    "C",
+    "FDA / trial (headline)",
+    "\u2014"
+   ],
+   "claude": null,
+   "new": null,
+   "title": "Tandem Diabetes Care Receives FDA Clearance for Tubeless Tandem Mobi System",
+   "url": "https://www.businesswire.com/newsroom/industry/technology/software"
+  },
+  {
+   "date": "2026-11-16",
+   "symbol": "BE",
+   "direction": "down",
+   "logged": [
+    "C",
+    "Sector move: Electrical Equipment",
+    "C"
+   ],
+   "claude": "",
+   "new": null,
+   "title": "Bloom Energy Supports Louisiana Disaster Relief Efforts",
+   "url": "https://www.businesswire.com/newsroom/industry/energy"
+  },
+  {
+   "date": "2026-11-17",
+   "symbol": "SITE",
+   "direction": "up",
+   "logged": [
+    "C",
+    "Deal / contract (headline)",
+    "\u2014"
+   ],
+   "claude": "B",
+   "new": null,
+   "title": "SiteOne Landscape Supply to Join S&P SmallCap 600",
+   "url": "https://www.prnewswire.com/news-releases/siteone-landscape-supply-set-to-join-sp-smallcap-600-302941130.html"
+  },
+  {
+   "date": "2026-11-20",
+   "symbol": "ERAS",
+   "direction": "down",
+   "logged": [
+    "C",
+    "FDA / trial (headline)",
+    "C"
+   ],
+   "claude": null,
+   "new": [
+    "C",
+    "Positive trial data"
+   ],
+   "reason": "Erasca Reports Positive Phase 1 Clinical Data for Pan-RAS Molecular Glue ERAS-0015",
+   "title": "Erasca Reports Positive Phase 1 Clinical Data for Pan-RAS Molecular Glue ERAS-0015",
+   "at": "2026-11-20T12:32:22Z",
+   "url": "https://www.globenewswire.com/news-release/2026/11/20/3407349/0/en/erasca-reports-broad-and-robust-phase-1-clinical-efficacy-and-favorable-safety-data-for-pan-ras-molecular-glue-eras-0015.html",
+   "eligible": true,
+   "mcap_b": 6.06
+  },
+  {
+   "date": "2026-11-20",
+   "symbol": "GH",
+   "direction": "down",
+   "logged": [
+    "C",
+    "Sector move: Biotechnology",
+    "C"
+   ],
+   "claude": "",
+   "new": null,
+   "title": "Guardant Health Launches Guardant Reveal\u00ae Ultra for MRD Testing",
+   "url": "https://www.businesswire.com/newsroom/industry/health/oncology"
+  },
+  {
+   "date": "2026-11-23",
+   "symbol": "MRNA",
+   "direction": "up",
+   "logged": [
+    "C",
+    "Earlier news (Wed Nov 18): Deal / contract",
+    "\u2014"
+   ],
+   "claude": null,
+   "new": null,
+   "title": "Moderna Legal Representative Participates in AI Governance Series",
+   "url": "https://www.globenewswire.com/news-release/2026/11/20/3407506/0/en/pli-and-aaa-launch-ai-governance-series-to-help-corporate-counsel-close-the-implementation-gap.html"
+  },
+  {
+   "date": "2026-11-23",
+   "symbol": "SG",
+   "direction": "up",
+   "logged": [
+    "C",
+    "Analyst upgrade (headline)",
+    "\u2014"
+   ],
+   "claude": "",
+   "new": null,
+   "title": "Sweetgreen to Present at Morgan Stanley Global Consumer & Retail Conference",
+   "url": "https://www.businesswire.com/newsroom/industry/health"
+  },
+  {
+   "date": "2026-11-25",
+   "symbol": "SAIL",
+   "direction": "down",
+   "logged": [
+    "C",
+    "Sector move: Cybersecurity",
+    "C"
+   ],
+   "claude": "",
+   "new": null,
+   "title": "SailPoint Releases 2027 Identity Security Predictions",
+   "url": "https://www.prnewswire.com/news-releases/sailpoint-unveils-2027-identity-security-predictions-the-era-of-ungoverned-agentic-ai-ends-as-legal-baselines-executive-accountability-and-intent-redefine-the-enterprise-302948770.html"
+  },
+  {
+   "date": "2026-11-25",
+   "symbol": "VIAV",
+   "direction": "down",
+   "logged": [
+    "C",
+    "Sector move: Optics & CPO",
+    "C"
+   ],
+   "claude": "",
+   "new": null,
+   "title": "Viavi Solutions Participates in ITRI's New 6G-FORMOSA Testing Platform",
+   "url": "https://www.prnewswire.com/news-releases/itri-lanza-6g-formosa-para-avanzar-en-las-pruebas-globales-de-6g-302950396.html"
+  },
+  {
+   "date": "2026-11-30",
+   "symbol": "SMMT",
+   "direction": "up",
+   "logged": [
+    "C",
+    "FDA / trial (headline)",
+    "\u2014"
+   ],
+   "claude": "C",
+   "new": [
+    "B",
+    "Positive trial data"
+   ],
+   "reason": "Summit Therapeutics Announces Positive Topline Results from Phase III HARMONi-3 Trial",
+   "title": "Summit Therapeutics Announces Positive Topline Results from Phase III HARMONi-3 Trial",
+   "at": "2026-11-30T12:31:46Z",
+   "url": "https://www.businesswire.com/newsroom/industry/health/oncology",
+   "eligible": false,
+   "mcap_b": 16.32
+  }
+ ],
+ "contracts": [
+  {
+   "date": "2026-11-04",
+   "symbol": "HCA",
+   "direction": "up",
+   "logged": [
+    "C",
+    "Filing, not classified"
+   ],
+   "claude": "C",
+   "new": [
+    "C",
+    "Filing, not classified"
+   ],
+   "reason": "Filed since the close: 4, 424B5. ",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/860730/000119312526445831/"
+   ]
+  },
+  {
+   "date": "2026-11-04",
+   "symbol": "NRIX",
+   "direction": "down",
+   "logged": [
+    "C",
+    "Filing, not classified"
+   ],
+   "claude": "",
+   "new": [
+    "C",
+    "Filing, not classified"
+   ],
+   "reason": "Filed since the close: 144, 8-K 8.01. nrix-20261103 0001549595 false 11/3/2026 1600 Sierra Point Parkway Brisbane California 0001549595 2026-11-03 2026-11-03 UNITED STATES SECURI",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1549595/000154959526000055/nrix-20261103.htm"
+   ]
+  },
+  {
+   "date": "2026-11-04",
+   "symbol": "POWL",
+   "direction": "down",
+   "logged": [
+    "C",
+    "Filing, not classified"
+   ],
+   "claude": "",
+   "new": [
+    "C",
+    "No company news"
+   ],
+   "reason": "No SEC filing or company release since the last close",
+   "sources": []
+  },
+  {
+   "date": "2026-11-05",
+   "symbol": "CIEN",
+   "direction": "down",
+   "logged": [
+    "C",
+    "Filing, not classified"
+   ],
+   "claude": null,
+   "new": [
+    "C",
+    "No company news"
+   ],
+   "reason": "No news since the last close, only routine filings (4)",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/936395/000103255326000048/"
+   ]
+  },
+  {
+   "date": "2026-11-05",
+   "symbol": "HPE",
+   "direction": "down",
+   "logged": [
+    "C",
+    "Filing, not classified"
+   ],
+   "claude": null,
+   "new": [
+    "C",
+    "Filing, not classified"
+   ],
+   "reason": "Filed since the close: 8-K 7.01. hpe-20261104 0001645590 false 0001645590 2026-11-04 2026-11-04 0001645590 us-gaap:CommonStockMember 2026-11-04 2026-11-04 0001645590 us-gaap",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000087/hpe-20261104.htm"
+   ]
+  },
+  {
+   "date": "2026-11-05",
+   "symbol": "LITE",
+   "direction": "down",
+   "logged": [
+    "C",
+    "Filing, not classified"
+   ],
+   "claude": "",
+   "new": [
+    "C",
+    "Filing, not classified"
+   ],
+   "reason": "Filed since the close: 425. ",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1633978/000119312526448735/"
+   ]
+  },
+  {
+   "date": "2026-11-05",
+   "symbol": "PENG",
+   "direction": "down",
+   "logged": [
+    "C",
+    "Filing, not classified"
+   ],
+   "claude": "",
+   "new": [
+    "C",
+    "No company news"
+   ],
+   "reason": "No news since the last close, only routine filings (4)",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1616533/000194497026000033/"
+   ]
+  },
+  {
+   "date": "2026-11-05",
+   "symbol": "ULCC",
+   "direction": "up",
+   "logged": [
+    "C",
+    "Filing, not classified"
+   ],
+   "claude": "",
+   "new": [
+    "C",
+    "No company news"
+   ],
+   "reason": "No news since the last close, only routine filings (3)",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1670076/000216349426000004/"
+   ]
+  },
+  {
+   "date": "2026-11-06",
+   "symbol": "GRAL",
+   "direction": "up",
+   "logged": [
+    "C",
+    "Filing, not classified"
+   ],
+   "claude": "C",
+   "new": [
+    "C",
+    "No company news"
+   ],
+   "reason": "No news since the last close, only routine filings (10-Q)",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/"
+   ]
+  },
+  {
+   "date": "2026-11-06",
+   "symbol": "NCNO",
+   "direction": "down",
+   "logged": [
+    "C",
+    "Filing, not classified"
+   ],
+   "claude": null,
+   "new": [
+    "C",
+    "No company news"
+   ],
+   "reason": "No news since the last close, only routine filings (4)",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1902733/000190273326000115/"
+   ]
+  },
+  {
+   "date": "2026-11-06",
+   "symbol": "VSTM",
+   "direction": "down",
+   "logged": [
+    "C",
+    "Filing, not classified"
+   ],
+   "claude": "",
+   "new": [
+    "C",
+    "Filing, not classified"
+   ],
+   "reason": "Filed since the close: 10-Q, 4, 8-K 7.01,9.01, S-3ASR, S-8. Delivering Novel Therapies for RAS/MAPK Pathway - Driven Cancers CORPORATE PRESENTATION NOVEMBER 2026 2 FORWARD - LOOKING STATEMENTS This pr",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1526119/000110465926123386/tm2628982d2_ex99-1.htm"
+   ]
+  },
+  {
+   "date": "2026-11-09",
+   "symbol": "FTAI",
+   "direction": "up",
+   "logged": [
+    "C",
+    "Filing, not classified"
+   ],
+   "claude": null,
+   "new": [
+    "C",
+    "Filing, not classified"
+   ],
+   "reason": "Filed since the close: 8-K 1.01,9.01. false 0001590364 0001590364 2026-11-06 2026-11-06 0001590364 ftai:Nine50FixedRateResetSeriesDCumulativePerpetualRedeemablePreferredSharesMem",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1590364/000114036126042548/ef20085046_8k.htm"
+   ]
+  },
+  {
+   "date": "2026-11-10",
+   "symbol": "FA",
+   "direction": "down",
+   "logged": [
+    "C",
+    "Filing, not classified"
+   ],
+   "claude": "",
+   "new": [
+    "C",
+    "Filing, not classified"
+   ],
+   "reason": "Filed since the close: FWP. ",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1210677/000119312526453889/"
+   ]
+  },
+  {
+   "date": "2026-11-12",
+   "symbol": "ALKS",
+   "direction": "down",
+   "logged": [
+    "C",
+    "Filing, not classified"
+   ],
+   "claude": "",
+   "new": [
+    "C",
+    "Filing, not classified"
+   ],
+   "reason": "Filed since the close: 8-K 1.01. 8-K False 0001520262 Alkermes plc. 0001520262 2026-11-06 2026-11-06 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1520262/000119312526456888/alks-20261106.htm"
+   ]
+  },
+  {
+   "date": "2026-11-18",
+   "symbol": "PRVA",
+   "direction": "up",
+   "logged": [
+    "C",
+    "Filing, not classified"
+   ],
+   "claude": null,
+   "new": [
+    "C",
+    "Filing, not classified"
+   ],
+   "reason": "Filed since the close: 8-K 7.01,9.01. Privia Health Reports Strong Results in the 2025 Performance Year of the Medicare Shared Savings Program Privia Health\u2019s Ten ACOs Delivered ",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1759655/000175965526000087/ex-991prpriviaacos2025mssp.htm"
+   ]
+  },
+  {
+   "date": "2026-11-24",
+   "symbol": "AMD",
+   "direction": "down",
+   "logged": [
+    "C",
+    "Filing, not classified"
+   ],
+   "claude": "C",
+   "new": [
+    "C",
+    "Filing, not classified"
+   ],
+   "reason": "Filed since the close: S-3ASR. ",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/2488/000119312526472370/"
+   ]
+  }
+ ],
+ "errors": []
+}
