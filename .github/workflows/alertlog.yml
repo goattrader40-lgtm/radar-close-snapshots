@@ -11,8 +11,6 @@ on:
     - cron: "30 1 * * 2-6"     # 9:30 PM EDT / 8:30 PM EST
     - cron: "0 10 * * 1-5"     # 6:00 AM EDT / 5:00 AM EST, before the day job's first run
   workflow_dispatch:
-  push:                        # TEST ONLY: removed before going live
-    branches: [test/alert-log]
 
 permissions:
   contents: write
