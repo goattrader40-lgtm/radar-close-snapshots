@@ -50,7 +50,7 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
-## Status of the session "Radar: parabolic short QNT/RGTI/INFQ (Dec 5)" (Sat Dec 5 2026; session_01PkbDajWR2fhkDdiY8sMfdm)
+## Status at the end of the session "Radar: parabolic short QNT/RGTI/INFQ (Dec 5)" (Sat Dec 5 2026; session_01PkbDajWR2fhkDdiY8sMfdm)
 
 - **Answered, no change**: no PARABOLIC SHORT on Fri Dec 4: QNT was on the Dec 3 list (need open $63.81) but opened $53.66
   (-4.4%, "gap under 3%"); RGTI (+35% in 3) and INFQ (+39%) were never on it (rule 50%+ in 3, 130%+ over the 20-day low).
@@ -69,7 +69,19 @@ alone.
   PDH $56.27; INFQ none (never over $10.56). The user's reads all match except QNT 14:25 (TradingView closed it under
   $57.23, Yahoo $57.25: "its ok"). Rules workbook row BLOW-OFF SHORT; legend in the Alerts text. The Watchlist's PARABOLIC
   view shows the list (table "Blow-off shorts: the list for the next session", its Now column from alerts.json state
-  blowoff; went live the same day, Playwright: renders, no page errors). NOT SEEN LIVE: the first list comes from the next evening
+  blowoff; went live the same day, Playwright: renders, no page errors). Alerts filed like the parabolic shorts (key kind
+  para*: Short filter, 🔻 box, the Watchlist tab's bar; a traded stop = ↓ Dropped out).
+- **Agreed, how the user reads it** (Dec 5): only the 1st short is read out; the 2nd in the log and 🔻 only; "we go 5min
+  chart closing below" (a finished 5-minute candle's close, never inside the candle); no volume rule on the short day
+  (a 2x pace at the alert would have cut RGTI and IONQ, 1.8x at 12:30-12:55; the user: "i was talking about the day
+  before"). The day-before volume stays 3x: asked "do you think 2.5x would do better?", answered: no data to tell, keep
+  3x until the history check. The agreed Dec 4 reads live in radar/para.py's comments (tools/examples.txt is the Launches
+  engine's format: not added there).
+- **Open**: the history check of the blow-off short (offered twice, with 2x / 2.5x / 3x for the blow-off day's volume; no
+  answer); re-run Friday's evening scan so Monday Dec 7 has a blow-off list (offered, no answer: it rebuilds every
+  evening list from Friday's close). **First things to check**: Mon Dec 7 evening, setups/parabolic.json has "blowoff"
+  and the PARABOLIC view's Blow-off table fills; Tue Dec 8, the first live blow-off shorts (voice "Blow-off short, ...",
+  the 2nd quiet in 🔻, the table's Now column). NOT SEEN LIVE: the first list comes from the next evening
   scan (Friday's file was made before the change).
 
 ## Status at the end of the session "Radar: gap-day pullback to 1M high trigger (Dec 5)" (Sat Dec 5 2026; session_01PkbDajKnKHTYa7mKH6c63B)
@@ -362,6 +374,8 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- BLOW-OFF SHORT (live Dec 5, not studied): the history check with 2x / 2.5x / 3x blow-off volume, waiting for the user's
+  go; first list Mon Dec 7 evening, first live shorts Tue Dec 8 ["Radar: parabolic short QNT/RGTI/INFQ (Dec 5)", above].
 - NEXT (the user, Dec 5 2026, "put gtlb in notes"): a SHORT alert for GTLB-type gaps: a gap that opened over its 1-month
   base, fell through the zone and never reclaimed it (GTLB Dec 2: opened $58.51 over $52.37-54.24, low $49.29 by 10:20,
   back only to $53.30 by 11:05; the gap retest then off). Then the 10 / 21 EMA EP plays. ["Radar: gap-day pullback to 1M
