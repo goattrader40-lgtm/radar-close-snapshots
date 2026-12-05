@@ -92,13 +92,14 @@ alone.
     EMA): after the EP 401 buys +0.53R a trade, +212R (old 10-day zone 464, +0.33R, +154R; 15-minute with the new zone
     +0.06R); gap day 183 buys +0.77R (old 209, +0.76R; over VWAP +1.14R, under -0.02R). Tried and dropped: skipping a BUY
     within 0.3 ADR of the day's high (+0.22R vs +0.33R). Rules workbook rows and the EP pullbacks legend updated.
-  - The portal reads them aloud (the user's words): the EP day "E P retest buy, 1 month, Z S, volume 3.1 times" (no VWAP
-    words: "ep days busy days"; before this it fell back to "Episodic pivot"), after it "E P pullback retest buy, 1 month,
-    Z S" (no volume); READY says "ready", a gap-down zone "gap-down". After going live the close scan (scanner.yml) was
+  - The portal reads them aloud (the user's words, second version): the EP day READY "E P retest ready, Z S, 1 month",
+    BUY "E P retest buy, Z S, volume 3.1 times" (no zone word, no VWAP words: "ep days busy days"); after the EP "E P
+    pullback ready, Z S, 1 month" / "E P pullback buy, Z S, 1 month" (no volume); a gap-down zone says "gap-down" in
+    place of "1 month". (Before: it fell back to "Episodic pivot"; the first version put the zone before the ticker.) After going live the close scan (scanner.yml) was
     re-run by hand for Dec 4 so setups/ep_pullback.json has the new zones (44 "1 month", 7 gap-down: IONQ Nov 13 waiting,
     touched Dec 4; ZS / BOX used; GTLB / PD out: the EP day closed under the zone top).
-  - The read-out went live later the same day (the user's "go live"; main dee8c9a). Main commits: 76c8ca2 (the rules),
-    dee8c9a (the read-out). Test only: nothing left on test/gapday-retest (all merged). Study tools (nothing live reads
+  - The read-out went live later the same day (the user's "go live"; main dee8c9a), the second wording too
+    (main 1bac099). Main commits: 76c8ca2 (the rules), dee8c9a and 1bac099 (the read-out). Test only: nothing left on test/gapday-retest (all merged). Study tools (nothing live reads
     them): scanner/probe_gapretest5.py / probe_gapretest6.py (radar/study.sh "raw gapretest5" / "raw gapretest6"), and
     radar/probe_minbars.py: radar-tools.yml "bars DATE SYM ..." (its own step; the run block is at GitHub's limit) puts a
     past day's 1-minute bars in radar-data probe_bars.json for replays.
