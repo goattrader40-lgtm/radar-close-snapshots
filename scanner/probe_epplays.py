@@ -19,7 +19,9 @@ rules for the daily part:
   p50   50 / 200 retest (scanner/probe_ep50.py): the EP day closed over both after a close under either; sessions 1-10;
         line = the higher one; touch = low within 1% over it; BUY = a candle closing above the previous candle's high, the
         last touch candle's close and the line (and VWAP: the live retest's check_level15); off 1.5 ADR under the line
-Each play's buy is read with 15-minute and 5-minute candles, with and without a close over VWAP; no buy in the last 15
+Each play's buy is read with 15-minute and 5-minute candles, with and without a close over VWAP, and with its own trigger
+or "HH" (the user, Dec 5 2026: the candle has to clear the previous candle's high and the touched candle's high: a close
+above both, the play's other tests kept); no buy in the last 15
 minutes (3:45-4:00); not modelled: p21 / pgr's next-morning continuation and the 3:45 PM backups.
 Stop = the day's low at the buy. Exits (the user, Dec 5 2026): 1/3 at +3R, then the stop at the buy price, the rest on the
 first daily close under the 21 EMA (from session 6 without the sale). The live combination of each play is checked
@@ -51,8 +53,9 @@ def candles(bars, size):
     return c
 
 
-def buy10(bars, level, c0, l0, floor, size, use_vw):
-    """epp.check play 10, any candle size, VWAP on / off: (end minute, price, stop) | 'off' | None"""
+def buy10(bars, level, c0, l0, floor, size, use_vw, hh=False):
+    """epp.check play 10, any candle size, VWAP on / off: (end minute, price, stop) | 'off' | None. hh: the user's trigger
+    (Dec 5 2026): the candle also closes above the previous candle's high and above the last touch candle's high"""
     vw, lows = vwap_lows(bars)
     jt = next((j for j, b in enumerate(bars) if b[3] <= level), None)
     jd = next((j for j, b in enumerate(bars) if b[3] < c0), None)
@@ -61,24 +64,32 @@ def buy10(bars, level, c0, l0, floor, size, use_vw):
     j0 = max(jt, jd)
     if lows[j0] < l0:
         return "off"
-    last = {}
-    for j, b in enumerate(bars):
-        last[b[0] // size] = j
-    for w in sorted(last):
+    cd = candles(bars, size)
+    touch_hi = None
+    for w in sorted(cd):
+        o, h, lo, c, j = cd[w]
+        prev = cd.get(w - 1)
+        ok_hh = not hh or (prev is not None and touch_hi is not None and c > prev[1] and c > touch_hi)
+        if lo <= level:
+            th = h
+        else:
+            th = None
         if w * size >= LAST_MIN:
             break
-        j = last[w]
         if j < j0:
+            if th is not None:
+                touch_hi = th
             continue
-        c = bars[j][4]
         if lows[j] < l0:
             return "off"
-        if c > level and (not use_vw or c > vw[j]) and c > lows[j] and c >= floor:
+        if c > level and (not use_vw or c > vw[j]) and c > lows[j] and c >= floor and ok_hh:
             return ((w + 1) * size, c, lows[j])
+        if th is not None:
+            touch_hi = th
     return "off" if lows[-1] < l0 else None
 
 
-def buy21(bars, level, gap_top, gap_line, size, use_vw, tol=epp.TOL21):
+def buy21(bars, level, gap_top, gap_line, size, use_vw, tol=epp.TOL21, hh=False):
     """epp.check21 without the continuation, any candle size, VWAP on / off"""
     vw, lows = vwap_lows(bars)
     t = level * (1 + tol / 100)
@@ -97,11 +108,11 @@ def buy21(bars, level, gap_top, gap_line, size, use_vw, tol=epp.TOL21):
                 and (not use_vw or cl > vw[j])):
             return ((w + 1) * size, cl, lows[j])
         if inr(lo):
-            last_touch = cl
+            last_touch = h if hh else cl
     return "off" if lows[-1] < gap_line else None
 
 
-def buy50(bars, level, top, bottom, size, use_vw):
+def buy50(bars, level, top, bottom, size, use_vw, hh=False):
     """epp.check_level15, any candle size, VWAP on / off"""
     vw, lows = vwap_lows(bars)
     c = candles(bars, size)
@@ -115,7 +126,7 @@ def buy50(bars, level, top, bottom, size, use_vw):
                 and cl > level and (not use_vw or cl > vw[j])):
             return ((w + 1) * size, cl, lows[j])
         if lo <= top:
-            last_touch = cl
+            last_touch = h if hh else cl
     return "off" if bottom and lows[-1] < bottom else None
 
 
@@ -220,8 +231,8 @@ def main():
     res, same = {}, collections.Counter()
     for play in ("p10", "p21", "pgr", "p50"):
         res[play] = {}
-        for size in (15, 5):
-            for use_vw in (True, False):
+        for size, use_vw, hh in [(sz, v, t) for t in (False, True) for sz in (15, 5) for v in (True, False)]:
+            if True:
                 T, cnt = [], collections.Counter()
                 for t in tries:
                     if t["play"] != play:
@@ -233,11 +244,11 @@ def main():
                         continue
                     bars = sorted(tuple(b) for b in bars if b and 0 <= b[0] < 390)
                     x = t["args"]
-                    got = (buy10(bars, x["level"], x["c0"], x["l0"], x["floor"], size, use_vw) if play == "p10"
+                    got = (buy10(bars, x["level"], x["c0"], x["l0"], x["floor"], size, use_vw, hh) if play == "p10"
                            else buy21(bars, x["level"], x["gap_top"], x["gap_line"], size, use_vw,
-                                      epp.TOLGR if play == "pgr" else epp.TOL21) if play in ("p21", "pgr")
-                           else buy50(bars, x["level"], x["top"], x["bottom"], size, use_vw))
-                    if (size, use_vw) == LIVE[play]:
+                                      epp.TOLGR if play == "pgr" else epp.TOL21, hh) if play in ("p21", "pgr")
+                           else buy50(bars, x["level"], x["top"], x["bottom"], size, use_vw, hh))
+                    if (size, use_vw) == LIVE[play] and not hh:
                         same[(play, live_same(play, bars, x, got))] += 1
                     if not isinstance(got, tuple):
                         cnt["off" if got == "off" else "no buy"] += 1
@@ -248,7 +259,7 @@ def main():
                         sc.update(sym=t["sym"], ep=t["ep"], day=a.st.dates[t["q"]], minute=got[0])
                         T.append(sc)
                         cnt["bought"] += 1
-                key = f"{size}min {'VWAP' if use_vw else 'no VWAP'}" + (" (live)" if (size, use_vw) == LIVE[play] else "")
+                key = ("HH " if hh else "") + f"{size}min {'VWAP' if use_vw else 'no VWAP'}" + (" (live)" if (size, use_vw) == LIVE[play] and not hh else "")
                 res[play][key] = dict(counts=dict(cnt), all=P50.summ(T),
                                       by_year={y: P50.summ([x for x in T if x["day"][:4] == y]) for y in sorted({x["day"][:4] for x in T})})
     out = dict(first=first, last=cal[-1], ep_days=neps, missing=nmiss, same_as_live={f"{k[0]} {'same' if k[1] else 'DIFFERENT'}": v for k, v in same.items()},
