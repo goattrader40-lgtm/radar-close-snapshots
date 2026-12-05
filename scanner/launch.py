@@ -3521,7 +3521,8 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_pat
     The gap retest (row pgr; the user, Dec 3 2026, ZS: EP Nov 23, the gap top 218.10 = the Nov 19 high, retested Nov 25, BUY
     on the 11:00 15-minute candle $218.68): the level = the highest high of the 10 sessions before the EP day, only when the
     EP day opened over it; the first touch (a low within epp.TOLGR % over it, or under it) within e21_max_sessions, the
-    touch day and its next morning (cont), then used; out once the gap filled (a trade under the close before the EP day).
+    touch day and its next morning (cont), then used; out once the gap filled (a trade under the close before the EP day) or a daily close from the EP day on is under the gap
+    top (Dec 5 2026: "if any day closes below previous base high, it has to automatically block this trade"; field closed_under).
     The stocks: the whole scan (each stock's newest EP day by the rule) AND every stock on tonight's 1-EP/GAP list
     (watchlist_path, setups/latest.json; its EP day = the list's 'added', a stock you added by hand with the date you chose),
     the user Dec 2 2026: "do ep pullback scans ep/gap list? it has to, it doesnt mean it has to take any, it has its own
@@ -3629,6 +3630,7 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_pat
         # the gap retest (the user, Dec 3 2026, ZS Nov 23-25: "retest of gap ... 218.11"): the gap top = the highest high of the
         # 10 sessions before the EP day; the EP day opened over it. The 21 EMA play's rule with this level in place of the EMA
         # (radar/epp.py check21 with no gap zone): the first touch day and its next morning, then used; out when the gap filled
+        # or a day closed under the gap top (Dec 5 2026)
         LV = float(st.h[max(0, j - 10):j].max())
         if st.o[j] > LV:
             tolg = LV * (1 + epp.TOLGR / 100)
@@ -3641,7 +3643,13 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_pat
                     p["cont"] = dict(date=st.dates[i], level=fnum(LV, 4))
                 else:
                     t = tt[0] + 1
-            if t is not None:
+            # a daily close under the base high from the EP day on blocks it (the user, Dec 5 2026: "if any day closes below
+            # previous base high, it has to automatically block this trade, bcs this trade start point is ep day"; a new EP is
+            # needed): out, whatever else
+            cu = next((q for q in range(j, i + 1) if st.c[q] < LV), None)
+            if cu is not None:
+                p.update(status="out", closed_under=st.dates[cu])
+            elif t is not None:
                 p.update(status="used", touched=st.dates[t])
             elif days > n21:
                 p["status"] = "late"
@@ -4056,7 +4064,7 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
     # not alert) and a stock that is liquid but for its price, from L["ep_watch_min_price"] up (its $10 is checked on the
     # live price). The same row as a watch row; no 200 SMA range (the EP alert has no 200 SMA rule). No other alert, list
     # or table reads it.
-    watch, watch_hc21, ep_watch, watch_hi21 = {}, {}, {}, {}
+    watch, watch_hc21, ep_watch, watch_hi21, watch_hc10, watch_hi10 = {}, {}, {}, {}, {}, {}
     for s, a in A.items():
         st = a.st
         i = len(st.dates) - 1
@@ -4076,6 +4084,8 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
         # it: the opening price has to be above the 21-day highest close"; WRBY Nov 5 opened 25.93 under 26.52)
         watch_hc21[s] = fnum(st.c[max(0, i - 20):i + 1].max())   # the highest close of the last 21 sessions
         watch_hi21[s] = fnum(st.h[max(0, i - 20):i + 1].max())   # and the highest point of the same 21 (the alerts' 1-month word, Dec 5 2026)
+        watch_hc10[s] = fnum(st.c[max(0, i - 9):i + 1].max())    # the same over the last 10 sessions (the gap-day retest's 10-day zone,
+        watch_hi10[s] = fnum(st.h[max(0, i - 9):i + 1].max())    # radar/alerts.py find_gapday; the user, Dec 5 2026)
         hh = st.h[max(0, i - 119):i + 1]
         kk = int(np.argmax(hh))
         days = hh.size - 1 - kk
@@ -4186,7 +4196,7 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
                # to carry them): the Resistance column you can add there (the user, Nov 21 2026)
                watch_resistance={s_: resistance(A[s_], len(A[s_].st.dates) - 1) for s_ in watch if s_ in A},
                # off the list by the 50 EMA / rising-EMA rule, still inside 62 sessions of their high: back on at a breakout
-               off_watch=sorted({x[0]: x for x in sorted(off_watch, key=lambda x: x[1])}.values()), watch=watch, ep_watch=ep_watch, watch_close_high_21d=watch_hc21, watch_high_21d=watch_hi21, groups=[g for g in G if g["status"] != "Not trending"],
+               off_watch=sorted({x[0]: x for x in sorted(off_watch, key=lambda x: x[1])}.values()), watch=watch, ep_watch=ep_watch, watch_close_high_21d=watch_hc21, watch_high_21d=watch_hi21, watch_close_high_10d=watch_hc10, watch_high_10d=watch_hi10, groups=[g for g in G if g["status"] != "Not trending"],
                catalyst_days=sorted([s, d, w] for (s, d), w in CATALYST_DAYS.items()),
                news_days=sorted([s, d, w] for (s, d), w in NEWS_DAYS.items()),
                # 3-SETUPS for the live alerts (desktop: every trigger; phone: Ready only); kept from the evening scan when

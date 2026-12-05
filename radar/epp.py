@@ -260,3 +260,71 @@ def check21(bars, level, gap_top, gap_line, prior_low=None, now_min=None, carry=
         out["off"] = True
     return out
 
+
+
+# ───────── the gap-day retest, the user's rule of Dec 5 2026 (BOX Dec 2) ─────────
+# "trigger when gap up day pulls back to base high in gap day, then we buy at 1st candle (5min) closing above the high of
+# candle touched (or went below, or within percentage of gap)"; "i will stick with 5min on ep day itself, its fast moving
+# days"; "no need for vwap on this trade, its specifically for ep/power day only/gap day.. only by 1030"; the zone "1month or
+# 10 day, but it has to be true gap between opening price and that 10 day or 1month" (highest high and highest close, "same
+# logic as we have for all retests"); "check we should go by adr%"; the buy: "5min candle clearing previous candle high, plus
+# last touched candle's high.. very simple". The day after the EP day is the live gap retest above (check21, 15 minutes).
+# BOX Dec 2 2026: opened $48.50 over its 10-day / 1-month high $47.58 (highest close $46.78), touched 9:40-9:50 (low $46.85
+# at 9:45), BUY on the 9:55 candle $47.64 (a close over 9:50's high $47.43, the previous and the last touch candle), stop $46.85.
+GD_CANDLE = 5        # minutes of the gap-day candles
+GD_TOUCH_ADR = 0.25  # a low within this part of an ADR over the zone's highest high is a touch
+GD_LAST_END = 60     # the last buy candle ends at 10:30 (minutes after 9:30)
+
+
+def gd_level(op, hi10, hc10, hi21, hc21):
+    """the zone the gap day opened over: (highest high, highest close, "1 month" / "10 day"), the 1-month one when the open
+    cleared it, else the 10-day one; None when the open is not over the 10-day highest high (no true gap)"""
+    if op and hi21 and op > hi21:
+        return hi21, hc21, "1 month"
+    if op and hi10 and op > hi10:
+        return hi10, hc10, "10 day"
+    return None
+
+
+def check_gapday5(bars, top, pc, now_min=None):
+    """the gap day's 5-minute retest of the zone it gapped over. top = the zone's highest high + GD_TOUCH_ADR of an ADR (a low
+    at or under it = a touch); pc = yesterday's close (a trade under it before a buy = off: the gap filled).
+    TOUCH = a 5-minute candle whose low is at or under top. BUY = the first 5-minute candle after a touch that CLOSES above
+    the high of the candle before it and above the high of the last touch candle, ending by 10:30. Stop = the day's low.
+    Only complete candles (now_min: the minutes after 9:30 that are out).
+    Returns {"touch": (minute, low) | None, "buy": (end, price, stop, start, prev_high, touch_high) | None, "off", "low"}"""
+    bars = sorted(b for b in bars if b and b[0] is not None and 0 <= b[0] < 390)
+    out = {"touch": None, "buy": None, "off": False, "low": None}
+    if now_min is not None:
+        bars = [b for b in bars if b[0] < now_min]
+    if not bars:
+        return out
+    c = {}                                       # 5-minute candles: open, high, low, close
+    for b in bars:
+        w = b[0] // GD_CANDLE
+        if w not in c:
+            c[w] = [b[1], b[2], b[3], b[4]]
+        else:
+            c[w][1] = max(c[w][1], b[2]); c[w][2] = min(c[w][2], b[3]); c[w][3] = b[4]
+    done = [w for w in sorted(c) if now_min is None or (w + 1) * GD_CANDLE <= now_min]
+    low, touch_high = None, None
+    for w in done:
+        o, h, lo, cl = c[w]
+        if (w + 1) * GD_CANDLE > GD_LAST_END and out["buy"] is None:
+            break                                # past 10:30: no buy today
+        low = lo if low is None else min(low, lo)
+        if pc and lo < pc:                       # the gap filled before a buy (this candle included)
+            out["off"] = True
+            out["low"] = low
+            return out
+        prev = c.get(w - 1)
+        if touch_high is not None and prev is not None and cl > prev[1] and cl > touch_high:
+            out["buy"] = ((w + 1) * GD_CANDLE, cl, low, w * GD_CANDLE, prev[1], touch_high)
+            out["low"] = low
+            return out
+        if lo <= top:
+            touch_high = h
+            if out["touch"] is None:
+                out["touch"] = (w * GD_CANDLE, lo)
+    out["low"] = low if low is not None else min(b[3] for b in bars)
+    return out

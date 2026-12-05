@@ -132,7 +132,7 @@ MAX_TRIGGERS = 15             # triggers a run that always get their own push (a
 # the buys (the user, Nov 3 2026: "so it gets my attention"); everything else is a heads-up. The 21 EMA retest alone is a
 # heads-up (the user: "21 ema retest is not a strong sign by itself"); with the breakout level under it (ema21bl) a trigger
 TRIGGERS = {"power", "catalyst", "basebreak", "launch", "reversal", "laggard", "breakout", "retest", "reclaimbo2",
-            "ema50", "push", "pop", "gapbase", "gob1", "gob3", "gob5", "confirm", "s3", "ema21bl", "ep", "mbo", "mbo2", "epb10", "epb21", "epbgr",
+            "ema50", "push", "pop", "gapbase", "gob1", "gob3", "gob5", "confirm", "s3", "ema21bl", "ep", "mbo", "mbo2", "epb10", "epb21", "epbgr", "gdb",
             "ebd",                # ebd: the earnings breakdown, the short side (the user, Nov 28 2026)
             "paras", "parar", "parac",      # parabolic shorts: the short, its re-entry, the cover at the next close
             "hve"}                          # on pace for its highest volume ever (the user, Dec 1 2026: "so i can position right")
@@ -178,7 +178,7 @@ def short(a):
 
 # a few words for each kind, for the group-move lines (RPD 21 EMA + breakout level 3:46)
 KIND_WORDS = {"ebd": "earnings breakdown (short)", "ebdr": "earnings breakdown ready (short)", "ebdr2": "earnings breakdown ready (short)", "epr10": "EP pullback ready (10 EMA)", "epb10": "EP pullback buy (10 EMA)", "epr21": "EP pullback ready (21 EMA)",
-              "epb21": "EP pullback buy (21 EMA)", "eprgr": "EP pullback ready (gap retest)", "epbgr": "EP pullback buy (gap retest)", "retest": "retest holding", "zone": "in the retest zone", "ema21": "21 EMA retest", "ema21bl": "21 EMA + breakout level",
+              "epb21": "EP pullback buy (21 EMA)", "eprgr": "EP pullback ready (gap retest)", "epbgr": "EP pullback buy (gap retest)", "gdr": "gap-day retest ready", "gdb": "gap-day retest buy", "retest": "retest holding", "zone": "in the retest zone", "ema21": "21 EMA retest", "ema21bl": "21 EMA + breakout level",
               "ema21zone": "at the 21 EMA", "breakout": "breakout", "touch": "touched the buy point", "confirm": "breakout confirmed",
               "power": "power day", "catalyst": "catalyst gap", "basebreak": "base high cleared", "launch": "launch",
               "reversal": "reversal launch", "laggard": "laggard launch", "reclaimbo": "back over its breakout level",
@@ -2476,6 +2476,85 @@ def eppgr_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_o
     return out
 
 
+
+# ───────── the gap-day retest (the user, Dec 5 2026, BOX Dec 2; the rule: radar/epp.py check_gapday5) ─────────
+# On the EP / power day itself, by 10:30: a 5%+ gap on a volume pace of 2.2x+ ($10+, opened over the 50 EMA: the EP alert's
+# gap rules WITHOUT its 1-month test: "all ep has to be above 1 month.. this one doesnt have to be") that opened over the
+# zone of the last 10 sessions or of the last 21 (highest high and highest close; the 1-month one when the open cleared it);
+# READY = the 5-minute candle whose low comes within 0.25 ADR over the zone's highest high (or under it); BUY = the first
+# 5-minute candle after it that closes above the previous candle's high and the last touch candle's high, by 10:30; stop =
+# the day's low; off once it trades under yesterday's close. The days after it: the live gap retest (find_epp, play "gr").
+GD_FETCH_PCT = 5.0                 # a name's 1-minute chart is read when its price is within this % over its touch line, or once READY
+GD_MAX_FETCH = 30                  # charts read a run
+
+
+def find_gapday(live, doc, now, sent, state, bars_of=None, fast=False):
+    """GAP DAY RETEST READY / BUY for today's gap-ups (the rule above). A BUY is found again every run while the price holds
+    over its stop, so it stays in its box. The 1-minute check (fast) only reads the names already READY."""
+    out, rows = [], live.get("rows") or {}
+    bars_of = bars_of or chart_bars_today
+    nowm = now.hour * 60 + now.minute - 570
+    if nowm < epp.GD_CANDLE:
+        return out
+    memo = state.setdefault("gd", {})
+    h10, c10 = doc.get("watch_high_10d") or {}, doc.get("watch_close_high_10d") or {}
+    h21, c21 = doc.get("watch_high_21d") or {}, doc.get("watch_close_high_21d") or {}
+    fetched = 0
+    for sym, w, only_ep in ep_names(doc):
+        kr, kb = f"{sym}:gdr", f"{sym}:gdb"
+        q = rows.get(sym)
+        if not q or len(q) < 6 or not q[0] or not q[5] or q[4] is None:
+            continue
+        price, chg, rv, op, tvs = q[0], q[1], q[4], q[5], w[10]
+        if kb in sent:                                  # bought today: in its box while over its stop
+            b = memo.get(kb)
+            if b and price > b["stop"]:
+                out.append((kb, b["title"], b["msg"], "high", tvs))
+            continue
+        if nowm > epp.GD_LAST_END + epp.GD_CANDLE or memo.get(f"{sym}:off") or (fast and kr not in sent):
+            continue
+        prev = price / (1 + chg / 100)
+        gap, s50 = (op / prev - 1) * 100, w[4]
+        if gap < EP_GAP or rv < EP_RV or op < EP_MIN_PRICE or (s50 and op <= s50):
+            continue
+        lv = epp.gd_level(op, h10.get(sym), c10.get(sym), h21.get(sym), c21.get(sym))
+        if not lv:
+            continue
+        hi, hc, span = lv
+        adr = _ADR.get(sym) or 0
+        top = hi * (1 + epp.GD_TOUCH_ADR * adr / 100)
+        if kr not in sent and price > top * (1 + GD_FETCH_PCT / 100):
+            continue
+        if fetched >= GD_MAX_FETCH:
+            continue
+        bars, fetched = bars_of(sym), fetched + 1
+        if not bars:
+            continue
+        res = epp.check_gapday5(bars, top, prev, now_min=nowm)
+        zone = f"its {span} zone ${hc:.2f}-{hi:.2f} (highest close - highest high)"
+        if res["off"]:
+            memo[f"{sym}:off"] = True
+            print(f"{sym}: gap-day retest off (the gap filled: under ${prev:.2f})")
+            continue
+        if res["buy"]:
+            end, px, stop, start, ph, th = res["buy"]
+            risk = 100 * (px / stop - 1)
+            title = f"{sym} GAP DAY RETEST BUY ${px:.2f}"
+            msg = (f"the {epp.hhmm(start)}-{epp.hhmm(end)} 5-minute candle closed ${px:.2f} above the previous candle's high ${ph:.2f}"
+                   f" and the last touch candle's high ${th:.2f} · opened ${op:.2f} (gap {gap:+.1f}%) over {zone}"
+                   f" · stop ${stop:.2f}, today's low: risk {risk:.1f}%" + (f" = {risk / adr:.1f} ADR" if adr else "")
+                   + f" · touched at {epp.hhmm(res['touch'][0])} (low ${res['touch'][1]:.2f}) · vol {rv:.1f}x for the time of day")
+            memo[kb] = {"stop": stop, "entry": px, "title": title, "msg": msg}
+            out.append((kb, title, msg, "high", tvs))
+        elif res["touch"] and kr not in sent and nowm <= epp.GD_LAST_END:
+            t0, low0 = res["touch"]
+            out.append((kr, f"{sym} GAP DAY RETEST READY",
+                        f"back at {zone} on the {epp.hhmm(t0)} 5-minute candle (low ${low0:.2f}; a touch = within {epp.GD_TOUCH_ADR:g} ADR over"
+                        f" ${hi:.2f}, up to ${top:.2f}) · opened ${op:.2f} (gap {gap:+.1f}%) · now ${price:.2f}"
+                        f" · the buy: the first 5-minute candle that closes above the previous candle's high and the last touch candle's"
+                        f" high, by 10:30 · stop: today's low, now ${res['low']:.2f} · off under yesterday's close ${prev:.2f}", "default", tvs))
+    return out
+
 # ───────── parabolic shorts (the user, Nov 28 2026) ─────────
 PARA = {"date": None, "rows": {}, "shorts": [], "rules": {}}    # setups/parabolic.json (scanner/parabolic.py); main() fills it (--para)
 PARA_MAX_FETCH = 30                # charts read a run (the list is a few names a night)
@@ -3088,6 +3167,10 @@ def main():
             found += find_epp(live, now, sent, state, fast=fast)
         except Exception as e:                          # never at the cost of the other alerts
             print(f"EP pullback alerts: {e!r}", file=sys.stderr)
+        try:
+            found += find_gapday(live, doc, now, sent, state, fast=fast)
+        except Exception as e:                          # never at the cost of the other alerts
+            print(f"gap-day retest alerts: {e!r}", file=sys.stderr)
         try:                                            # the 15-minute retest / reclaim buy wins over the 3:45 PM one (same key)
             r15 = find_retest15(live, doc, now, sent, state, fast=fast)
             k15 = {a[0] for a in r15}
