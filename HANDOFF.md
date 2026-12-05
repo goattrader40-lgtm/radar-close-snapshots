@@ -50,7 +50,7 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
-## Status of the session "Radar: gap-day pullback to 1M high trigger (Dec 5)" (Sat Dec 5 2026; session_01PkbDajKnKHTYa7mKH6c63B)
+## Status at the end of the session "Radar: gap-day pullback to 1M high trigger (Dec 5)" (Sat Dec 5 2026; session_01PkbDajKnKHTYa7mKH6c63B)
 
 - **LIVE (the user's "go live", Sat Dec 5 2026; main 76c8ca2, from test/gapday-retest): the gap-day retest (new) and the
   after-EP gap retest (changed) share one rule set** (radar/epp.py base_zone / touch_line / check_zone5; radar/alerts.py
@@ -75,6 +75,15 @@ alone.
     Z S" (no volume); READY says "ready", a gap-down zone "gap-down". After going live the close scan (scanner.yml) was
     re-run by hand for Dec 4 so setups/ep_pullback.json has the new zones (44 "1 month", 7 gap-down: IONQ Nov 13 waiting,
     touched Dec 4; ZS / BOX used; GTLB / PD out: the EP day closed under the zone top).
+  - The read-out went live later the same day (the user's "go live"; main dee8c9a). Main commits: 76c8ca2 (the rules),
+    dee8c9a (the read-out). Test only: nothing left on test/gapday-retest (all merged). Study tools (nothing live reads
+    them): scanner/probe_gapretest5.py / probe_gapretest6.py (radar/study.sh "raw gapretest5" / "raw gapretest6"), and
+    radar/probe_minbars.py: radar-tools.yml "bars DATE SYM ..." (its own step; the run block is at GitHub's limit) puts a
+    past day's 1-minute bars in radar-data probe_bars.json for replays.
+  - Answered, no change: PD Dec 4 (the user's "2nd level base", Nov 17): counting Nov 17 doesn't move the zone top; under
+    the new rule PD's zone is the Nov 20 gap-down $15.52-15.72 and it never touched (low $15.90, touch line $15.89). BOX
+    Dec 3: the buy clears the LAST touch candle's high (11:05 $48.17 under the first touch candle's $48.18): the code is
+    right. A 1- or 2-minute buy trigger on the gap day: a few cents on the examples, the user "a- we keep 5min".
   - FIRST CHECKS Mon Dec 7: launch.json has watch_gapdowns; setups/ep_pullback.json pgr zones named "1 month" or "Nov 5
     gap-down"; any GAP DAY RETEST / GAP RETEST alert reads as agreed.
 - **New open items (the user's order):** 1) a short alert for GTLB-type gaps (opened over the 1-month base, fell through it
@@ -603,6 +612,10 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- NEXT (the user, Dec 5 2026, "put gtlb in notes"): a SHORT alert for GTLB-type gaps: a gap that opened over its 1-month
+  base, fell through the zone and never reclaimed it (GTLB Dec 2: opened $58.51 over $52.37-54.24, low $49.29 by 10:20,
+  back only to $53.30 by 11:05; the gap retest then off). Then the 10 / 21 EMA EP plays. ["Radar: gap-day pullback to 1M
+  high trigger (Dec 5)"]
 - Moved to the archive on Dec 4 (check there before raising one):
   - Not done, the user's call: the 700K-share floor keeps liquid high-priced stocks out of automatic theme adds (CPAY, RS,
     IBP ...); first check: the Dec 3 evening scan shows App Delivery & Edge Networks and LSCC / RMBS in Small-cap Chips
