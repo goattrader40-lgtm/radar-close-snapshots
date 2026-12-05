@@ -293,11 +293,11 @@ def gd_zones(op, hi10, hc10, hi21, hc21, adr):
     return out
 
 
-def candles5(bars):
-    """{window: [open, high, low, close, [the 1-minute bars]]} of 5-minute candles"""
+def candles5(bars, size=GD_CANDLE):
+    """{window: [open, high, low, close, [the 1-minute bars]]} of 5-minute candles (size: minutes, 15 for the study)"""
     c = {}
     for b in bars:
-        w = b[0] // GD_CANDLE
+        w = b[0] // size
         if w not in c:
             c[w] = [b[1], b[2], b[3], b[4], [b]]
         else:
@@ -317,7 +317,7 @@ def touch_low(w, cd):
     return min(after) if after else None
 
 
-def check_zone5(bars, zones, pc=None, now_min=None, last_end=GD_LAST_END, carry=None):
+def check_zone5(bars, zones, pc=None, now_min=None, last_end=GD_LAST_END, carry=None, size=GD_CANDLE):
     """the 5-minute retest of the zones (gd_zones: (highest high, highest close, name, touch line)), on the gap day
     (check_gapday5) and on the days after it (the live gap retest, eppgr_items; the user, Dec 5 2026: "buy lets do it same
     5min, and make sure it is clearing the zone").
@@ -337,12 +337,12 @@ def check_zone5(bars, zones, pc=None, now_min=None, last_end=GD_LAST_END, carry=
         bars = [b for b in bars if b[0] < now_min]
     if not bars or not zones:
         return out
-    c = candles5(bars)
-    done = [w for w in sorted(c) if now_min is None or (w + 1) * GD_CANDLE <= now_min]
+    c = candles5(bars, size)
+    done = [w for w in sorted(c) if now_min is None or (w + 1) * size <= now_min]
     low, tlow, touch = None, None, None          # touch = (the last touch candle's high, its zone)
     for w in done:
         o, h, lo, cl, _ = c[w]
-        if (w + 1) * GD_CANDLE > last_end:
+        if (w + 1) * size > last_end:
             break                                # past the last buy candle: no buy today
         low = lo if low is None else min(low, lo)
         if tlow is not None:
@@ -352,20 +352,20 @@ def check_zone5(bars, zones, pc=None, now_min=None, last_end=GD_LAST_END, carry=
             return out
         prev = c.get(w - 1)
         if touch is not None and prev is not None and cl > prev[1] and cl > touch[0] and cl > touch[1][0]:
-            out.update(buy=((w + 1) * GD_CANDLE, cl, tlow, w * GD_CANDLE, prev[1], touch[0], touch[1]), low=low, tlow=tlow)
+            out.update(buy=((w + 1) * size, cl, tlow, w * size, prev[1], touch[0], touch[1]), low=low, tlow=tlow)
             return out
         tl = touch_low(w, c[w])
         hit = [z for z in zones if tl is not None and tl <= z[3]]
         if w == 0 and carry and hit and cl > carry[0] and cl > carry[1] and cl > carry[2][0]:
             # the morning after the touch day: the 9:30 candle back in the touch zone closing above yesterday's highs
-            out.update(touch=(0, tl, carry[2]), buy=(GD_CANDLE, cl, lo, 0, carry[1], carry[0], carry[2]), low=low, tlow=lo)
+            out.update(touch=(0, tl, carry[2]), buy=(size, cl, lo, 0, carry[1], carry[0], carry[2]), low=low, tlow=lo)
             return out
         if hit:
             touch = (h, min(hit, key=lambda z: z[0]))
             if tlow is None:
                 tlow = tl
             if out["touch"] is None:
-                out["touch"] = (w * GD_CANDLE, tl, touch[1])
+                out["touch"] = (w * size, tl, touch[1])
     out.update(low=low if low is not None else min(b[3] for b in bars), tlow=tlow)
     return out
 
@@ -378,10 +378,10 @@ def check_gapday5(bars, zones, pc, now_min=None):
     return r
 
 
-def carry5(bars, zones):
+def carry5(bars, zones, size=GD_CANDLE):
     """the touch day's last touch candle and last candle, for the next morning (check_zone5 carry): (the last touch candle's
     high, the last 5-minute candle's high, its zone), or None"""
-    c = candles5(sorted(b for b in bars if b and 0 <= b[0] < 390))
+    c = candles5(sorted(b for b in bars if b and 0 <= b[0] < 390), size)
     last = None
     for w in sorted(c):
         tl = touch_low(w, c[w])

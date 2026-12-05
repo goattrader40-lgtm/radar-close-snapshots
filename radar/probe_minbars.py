@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One past day's minute bars for a few stocks, to read the chart (the gap-day retest, Dec 5 2026: BOX Dec 2).
 
-  python3 radar/probe_bars.py <out.json> DATE SYM ... [DATE SYM ...]   (needs ALPACA_KEY_ID / ALPACA_SECRET)
+  python3 radar/probe_minbars.py <out.json> DATE SYM ... [DATE SYM ...]   (needs ALPACA_KEY_ID / ALPACA_SECRET)
   -> {"days": {DATE: {"SYM": {"min": [[minute after 9:30, open, high, low, close, volume], ...] (9:30-4:00, SIP, raw),
                             "daily": [[date, open, high, low, close, volume], ...] (the 40 sessions up to DATE)}}}}
 Test only: nothing reads it.
