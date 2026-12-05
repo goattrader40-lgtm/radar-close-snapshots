@@ -71,6 +71,25 @@ alone.
      Playwright on the merged page: Dropped out has one PD line "⚡ EP · PD POWER DAY · out 9:53 AM at $17.26"; the page's
      own alerts for PD: none (basebreak only, shown only after a catalyst alert). The page's own power / EP test (gapOk,
      EPIV 3x / 6%) is unchanged. Rules workbook rows: Catalyst gap, Alert boxes. NOT SEEN ON A LIVE SESSION.
+- **LIVE (the user's "go live...", Sat Dec 5 2026; main 26377d7, merge of test/month-high; picks.yml rebuilt): the 1-month
+  word in the NEWS GAP (9:20), EARLY power-day / EP gap (9:31) and POWER DAY / EPISODIC PIVOT alerts and their BACK ON, and
+  their voice.** The user: "priority is at 920 or 931 to know if stocks opening above 1 month high"; "yes 1 month high!!!"
+  (PD Dec 4: highest close $17.00 and highest point $17.40, both Nov 4; the code's 20-session high $17.09 left Nov 4 out);
+  "we are only doing these dont touch anything else". Both levels over the last 21 sessions: scanner/launch.py writes
+  launch.json `watch_high_21d` next to `watch_close_high_21d` (a launch.json without it: max(20-session high, close high)).
+  Title tag (radar/alerts.py m1_tag): ABOVE 1M HIGH / ABOVE 1M CLOSE / BELOW 1M on the pre-market price (newsgap.py, the
+  batch title "NEWS GAPS (2): PD BELOW 1M, S ABOVE 1M HIGH"), the opening price (EARLY: "OPENED ..."), the alert's price;
+  the text adds "1 month (21 sessions): closing high $x, high $y". Voice (docs/index.html m1Say, epMoreSay), short for the
+  busy 9:31 / 9:35 ("we trying make voice shorter", "volume is for 935"): "News gap, S, up 9.5 percent, above 1 month
+  high"; "Power gap, S, above 1 month high" (9:31, no volume); from 9:35 ("after 935 voice can says ... rs, and
+  leader/laggard and top theme or whatever the theme ranking"): "Power day, S, above 1 month high, volume 16 times, R S 96,
+  laggard, top theme Cybersecurity, number 1" (theme_tag: the stock's top leader / leader / follower / laggard tag in the
+  group its alert names, from the group rank rows). The page's own POWER DAY / EP lines carry the same tag and theme text.
+  Replayed (Dec 3 evening launch.json + 21-session highs from Yahoo): PD 9:20 / 9:31 BELOW 1M, 9:36 $17.41 ABOVE 1M HIGH
+  (1 cent), 9:53 $17.26 ABOVE 1M CLOSE; S ABOVE 1M HIGH all day, "laggard". launchdry on the branch: watch_high_21d for
+  all 989 names (Dec 4 close: PD 16.23 / 17.49, S 31.89 / 32.30). Other alerts' text and voice unchanged (KD breakout
+  checked); the 20-session 1-month high of the other rules unchanged. Rules workbook row "1-month word". NOT SEEN ON A
+  LIVE SESSION: first real check Mon Dec 7 9:20 / 9:31.
 
 ## Status of the session "Radar: CBRS base-high rule review (Dec 4)" (Fri Dec 4 2026 ~8 AM ET - ; session_01PkbDajidjj5PYMVJw1NFWS)
 
