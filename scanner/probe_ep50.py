@@ -34,6 +34,7 @@ from epp import vwap_lows  # noqa: E402
 
 TOL, WIN, SALE, DEPTH_ADR, FAIL_ADR = 1.0, 10, 10.0, 1.5, 1.0
 BACKUP_MIN = 375                     # 3:45 PM
+SALE_R = float(os.environ.get('SALE_R') or 0)   # SALE_R=3: 1/3 sold at +3R (the user, Dec 5 2026), else at +10%
 
 
 def load_raw(paths):
@@ -69,7 +70,7 @@ def score(a, k, buy, stop, after):
     n, risk = c.size, buy - stop
     if risk <= 0:
         return None
-    first = buy * (1 + SALE / 100)
+    first = buy + SALE_R * risk if SALE_R else buy * (1 + SALE / 100)      # the first sale: +3R (the user's) or +10%
     sold, parts, out = False, [], None
     for b in after:
         if b[3] <= stop:
