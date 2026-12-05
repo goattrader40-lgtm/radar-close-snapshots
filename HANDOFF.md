@@ -67,8 +67,9 @@ alone.
   day's high; out at the close; no new short from 3:30. Replayed on Yahoo 1-minute bars of Dec 4 run by run: RGTI 12:35
   alert (12:30 candle $12.10), IONQ 13:00 ($34.86), QNT 13:20 (VWAP $58.62); quiet 2nd: RGTI / IONQ 13:15 VWAP, QNT 14:50
   PDH $56.27; INFQ none (never over $10.56). The user's reads all match except QNT 14:25 (TradingView closed it under
-  $57.23, Yahoo $57.25: "its ok"). Rules workbook row BLOW-OFF SHORT; legend in the Alerts text. Not on the Watchlist's
-  PARABOLIC list view (the blow-off list is in the file only). NOT SEEN LIVE: the first list comes from the next evening
+  $57.23, Yahoo $57.25: "its ok"). Rules workbook row BLOW-OFF SHORT; legend in the Alerts text. The Watchlist's PARABOLIC
+  view shows the list (table "Blow-off shorts: the list for the next session", its Now column from alerts.json state
+  blowoff; went live the same day, Playwright: renders, no page errors). NOT SEEN LIVE: the first list comes from the next evening
   scan (Friday's file was made before the change).
 
 ## Status at the end of the session "Radar: gap-day pullback to 1M high trigger (Dec 5)" (Sat Dec 5 2026; session_01PkbDajKnKHTYa7mKH6c63B)

@@ -1147,6 +1147,24 @@
           <tbody></tbody>
         </table>
       </div>
+      <h3 class="tgr-sub">Blow-off shorts: the list for the next session</h3>
+      <p class="tgr-note" id="bo-note"></p>
+      <div class="tgr-scroll">
+        <table class="tgr-table" id="bo-table">
+          <thead><tr>
+            <th><button class="tgr-th" data-sort="symbol">Ticker</button></th>
+            <th><button class="tgr-th" data-sort="nowr" title="During the session, from the 🔻 alerts: opened lower (armed), over the PDH (waiting for the lower high and the 5-minute close under the PDH or VWAP), SHORT 1 / 2 (time, price / stop), stopped, or no trade (opened at or over the close)">Now</button></th>
+            <th class="num"><button class="tgr-th" data-sort="close" title="The blow-off day's close: the next day has to open under it">Close</button></th>
+            <th class="num"><button class="tgr-th" data-sort="high" title="The blow-off day's high (PDH): the next day has to trade over it, make a lower high with a 5-minute candle wholly over it, then close a 5-minute candle back under it (or under VWAP)">PDH</button></th>
+            <th class="num"><button class="tgr-th" data-sort="day_pct" title="The blow-off day's gain: 10%+ and the biggest of its up days">Day</button></th>
+            <th class="num"><button class="tgr-th" data-sort="up_days" title="Closes up in a row: 3+">Up days</button></th>
+            <th class="num"><button class="tgr-th" data-sort="dvol_x" title="The blow-off day's $ volume over its 20-session average: 3x+">Vol</button></th>
+            <th class="num"><button class="tgr-th" data-sort="dvol_m" title="$ traded on the blow-off day, millions: $20M+">$ vol (M)</button></th>
+            <th class="c2"><button class="tgr-th" data-sort="name">Name</button></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
       <h3 class="tgr-sub">Shorts: followed to the cover</h3>
       <p class="tgr-note" id="para-st-note"></p>
       <div class="tgr-scroll">
@@ -4246,6 +4264,35 @@ defCalc('industry_perf', {
         h('td', 'num', fPrice(r.need_open)), h('td', 'num', p1(r.gap_need, true)), h('td', 'num', num(r.dvol_m) === null ? '—' : Math.round(r.dvol_m).toLocaleString('en-US')), h('td', 'c2', r.name || '—'));
       tb.append(tr);
     });
+    /* the blow-off shorts' list (Dec 5 2026; radar/para.py check_blowoff, radar/alerts.py find_blowoff): what each did today */
+    { const BT = $('#bo-table'), bt = BT.querySelector('tbody'); bt.replaceChildren();
+      const bmem = (S0 && S0.blowoff) || {};
+      const boNow = (m) => {
+        if (!live) return ['waiting for the open', 4, ''];
+        if (!m || m.open === undefined) return ['not read yet', 4, ''];
+        if (m.off) return ['no trade today: ' + (m.why || 'opened up'), 6, ''];
+        const sh = ['PDH', 'VWAP'].map((l) => m[l] ? Object.assign({ lvl: l }, m[l]) : null).filter(Boolean).sort((a, c) => a.n - c.n);
+        const on = sh.filter((x) => !x.stopped);
+        if (on.length) return [on.map((x) => 'SHORT ' + x.n + ' ' + x.time + ' lost ' + x.lvl + ' ' + fPrice(x.px) + ' / stop ' + fPrice(x.stop)).join(' · '), 0, 'short'];
+        if (sh.length) return [sh.map((x) => 'short ' + x.n + ' ' + x.time + ' stopped ' + x.stopped).join(' · '), 5, ''];
+        if (m.over_pdh) return ['over the PDH from ' + m.over_pdh + ': waiting for the lower high and the break', 1, 'warn'];
+        return ['opened lower ' + (m.gap > 0 ? '+' : '') + Number(m.gap).toFixed(1) + '%: waiting to trade over the PDH', 2, ''];
+      };
+      const ball = !PARAD ? [] : Object.entries(PARAD.blowoff || {}).map(([s, d]) => { const [now, nowr, tn] = boNow(bmem[s]); return Object.assign({ symbol: s, now, nowr, tn }, d); });
+      const brows = ball.filter((r) => !lq || r.symbol.includes(lq));
+      $('#bo-note').textContent = !PARAD ? '' : !PARAD.blowoff ? 'The first blow-off list comes with the next evening scan.'
+        : ball.length + (ball.length === 1 ? ' stock' : ' stocks') + ' had a blow-off day at the ' + fDate(PARAD.date) + ' close (3+ up closes, the last +10%+ and the biggest, 3x+ its $ volume). The short the next day: it opens under that close, trades over the PDH, makes a lower high with a 5-minute candle wholly over it, then a 5-minute candle closes under the PDH or VWAP and undercuts the candle before; stop the day\'s high, out at the close. Two a day at most: the 1st is read out, the 2nd goes in the 🔻 box and the log quietly.';
+      sortRows(BT, brows, { key: 'nowr', dir: 1 }, ['symbol', 'now', 'name'], '');
+      if (PARAD && PARAD.blowoff && !brows.length) noRows(bt, 9, lq ? 'No "' + lq + '" in this list.' : 'No blow-off day at the last close.');
+      brows.forEach((r) => {
+        const tr = h('tr'), key = tkCell(r.symbol, r.tv);
+        wlTags(key, r.symbol);
+        const nw = h('td', 'nw' + (r.tn === 'short' ? ' tgr-dn' : ''), r.now); if (r.nowr <= 1) nw.style.fontWeight = '600'; if (r.tn === 'warn') nw.style.color = 'var(--color-warn)';
+        tr.append(key, nw, h('td', 'num', fPrice(r.close)), h('td', 'num', fPrice(r.high)), h('td', 'num', p1(r.day_pct, true)), h('td', 'num', String(r.up_days)),
+          h('td', 'num', num(r.dvol_x) === null ? '—' : Number(r.dvol_x).toFixed(1) + '×'), h('td', 'num', num(r.dvol_m) === null ? '—' : Math.round(r.dvol_m).toLocaleString('en-US')), h('td', 'c2', r.name || '—'));
+        bt.append(tr);
+      });
+    }
     /* the shorts, followed to the cover (the evening scan); today's own come from the alerts until tonight's scan */
     const B = $('#para-st'), bb = B.querySelector('tbody'); bb.replaceChildren();
     const st = ((PARAD && PARAD.shorts) || []).map((x) => Object.assign({}, x));
