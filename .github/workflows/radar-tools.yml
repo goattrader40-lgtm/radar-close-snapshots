@@ -226,6 +226,7 @@ jobs:
             python3 radar/ath.py /tmp/stocks.json /tmp/ath_test.json ${CMD#ath } && python3 radar/publish.py "all-time highs test" /tmp/ath_test.json;;
           esac
           case "$CMD" in long\ *) python3 radar/probe_long.py /tmp/long_bars.json ${CMD#long } && python3 radar/publish.py "long history" /tmp/long_bars.json;; esac
+          case "$CMD" in bars\ *) python3 radar/probe_bars.py /tmp/probe_bars.json ${CMD#bars } && python3 radar/publish.py "minute bars" /tmp/probe_bars.json;; esac   # "bars DATE SYM ..." (test only)
           case "$CMD" in replay\ *) python3 radar/probe_replay.py /tmp/probe_replay.json ${CMD#replay } && python3 radar/publish.py "alert replay" /tmp/probe_replay.json;; esac
           case "$CMD" in orh|orh\ *|bars6y|raw\ *|gapdown|gapdaily|gapticks|gapnews|paraall|start2|hve|hvol|hvedry) bash radar/study.sh "$CMD";; esac   # test-only study commands
           bash radar/tools_event.sh   # the event links
