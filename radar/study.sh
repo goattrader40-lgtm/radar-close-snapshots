@@ -57,6 +57,13 @@ case "$CMD" in
     mkdir -p /tmp/rd && git show origin/radar-data:stocks.json > /tmp/rd/stocks.json && git show origin/radar-data:themes.json > /tmp/rd/themes.json
     python3 scanner/probe_gapretest5.py --bars /tmp/bars.json.gz --stocks /tmp/rd/stocks.json --out /tmp/probe_gapretest5.json
     python3 radar/publish.py "EP gap retest 5 vs 15 minutes study" /tmp/probe_gapretest5.json;;
+  raw\ gapretest6)                # test/gapday-retest: the gap retests, old rule vs the new zone rule of Dec 5 2026 (scanner/probe_gapretest6.py)
+    pip install --quiet numba numpy pandas
+    python3 scanner/fetch.py /tmp/bars.json.gz
+    git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data
+    mkdir -p /tmp/rd && git show origin/radar-data:stocks.json > /tmp/rd/stocks.json && git show origin/radar-data:themes.json > /tmp/rd/themes.json
+    python3 scanner/probe_gapretest6.py --bars /tmp/bars.json.gz --stocks /tmp/rd/stocks.json --out /tmp/probe_gapretest6.json
+    python3 radar/publish.py "EP gap retest: old vs new zone study" /tmp/probe_gapretest6.json;;
   raw\ *)
     R="${CMD#raw }"
     python3 radar/probe_raw.py "history/$R.json" "/tmp/raw_$R.json.gz"

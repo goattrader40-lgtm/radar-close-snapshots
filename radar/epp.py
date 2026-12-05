@@ -272,29 +272,45 @@ def check21(bars, level, gap_top, gap_line, prior_low=None, now_min=None, carry=
 # BOX Dec 2 2026: opened $48.50 over its 10-day / 1-month high $47.58 (highest close $46.78), touched 9:40-9:50 (low $46.85
 # at 9:45), BUY on the 9:55 candle $47.64 (a close over 9:50's high $47.43, the previous and the last touch candle), stop $46.85.
 GD_CANDLE = 5        # minutes of the gap-day candles
-GD_TOUCH_ADR = 0.25  # a low within this part of an ADR over a zone's highest high is a touch
-GD_LAST_END = 95     # the last gap-day buy candle ends at 11:05 (minutes after 9:30; the user, Dec 5 2026: "gap day move time to 1105 am")
-GR_HOD_ADR = 0.3      # after the EP day: a BUY candle closing within 0.3 ADR of the day's high so far is skipped and the
-                      # engine reads on (the user, Dec 5 2026, ZS Nov 25: 'buying at the high of the day doesnt make sense at all')
-# Then (the same day, after the replay of 19 gap days): "biib there is no pullback, 2min went straight up" (the 9:30 candle's
-# dip is no touch: BIIB Dec 3 opened $273.58, dipped to $271.00 in the first minutes and ran to $295); "we use both, 1 month
-# and 10 days.. at buy point it has to clear the zone for that buy touch" (GTLB Dec 2 touched its 1-month zone $52.37-54.24
-# at 9:35 and fell to $49.29: its 10:25 close $50.17 cleared no zone, no buy).
+GD_TOUCH_ADR = 0.25  # a low within this part of an ADR over a zone's highest high is a touch,
+GD_TOUCH_MAX_PCT = 1.0  # but at most 1% over it (the user, Dec 5 2026, ZS Nov 23: a 6% ADR made the band 1.5%, the 10:10 low
+                        # $223.35 a touch 1.5% over the zone; "even for 4 ADRs it would make 1%")
+GD_LAST_END = 105    # the last gap-day buy candle ends at 11:15 (minutes after 9:30; the user, Dec 5 2026: 11:05, then ZS Nov 23
+                     # "11:15 is the buy time": the 11:10-11:15 candle $221.21)
 
 
-def gd_zones(op, hi10, hc10, hi21, hc21, adr):
-    """the zone the open gapped over (the gap day): [(highest high, highest close, "1 month" / "10 day", touch line)]: the 1-month
-    one when the open cleared it, else the 10-day one (when the open cleared that); [] = no play"""
+def touch_line(hi, adr):
+    """the touch line over a zone's highest high: 0.25 ADR, at most 1%"""
+    return hi * (1 + min(GD_TOUCH_ADR * (adr or 0), GD_TOUCH_MAX_PCT) / 100)
+
+
+def gap_windows(o, h, l, c, dates, end):
+    """the unfilled gap-down areas of the 21 sessions up to `end` (included): a day q whose high is under the day before's low;
+    the area = the gap-down day's open or close (the higher) - the day before's low; unfilled = no high since reached that low.
+    [(top, bottom, date of the gap-down day)]"""
     out = []
-    for hi, hc, name in ((hi10, hc10, "10 day"), (hi21, hc21, "1 month")):
-        if op and hi and hc and op > hi:
-            if out and abs(hi - out[0][0]) < 1e-9:  # the same highest high: one zone, both names
-                out[0] = (out[0][0], out[0][1], "10 day / 1 month", out[0][3])
-            else:
-                out.append((hi, hc, name, hi * (1 + GD_TOUCH_ADR * (adr or 0) / 100)))
-    # the open over both and the 1-month zone higher: the 1-month zone only (the user, Dec 5 2026, "agreed"; the 2-year check: a
-    # fall through it to the 10-day zone, 20 buys, -0.42R; GTLB Dec 2: $52.37-54.24, not $47.57-47.83)
-    return out[-1:]
+    for q in range(max(1, end - 19), end + 1):
+        top = float(l[q - 1])
+        if float(h[q]) < top and float(max(h[q:end + 1])) < top:
+            out.append((top, float(max(o[q], c[q])), str(dates[q])))
+    return out
+
+
+def base_zone(op, hi21, hc21, gaps, adr):
+    """the zone the gap cleared, for both retests (the gap day and the days after the EP; the user, Dec 5 2026: "lowest is 1
+    month base; anything lower than that has to have this kind of setup: clear gap zone as in PD/ZS"):
+      the 1-month base (highest close - highest high of the last 21 sessions) when the open cleared its high;
+      else the highest unfilled gap-down area of those 21 sessions under the open (gap_windows: PD Dec 4 $15.52-15.72, the Nov 20
+      gap down; ZS Nov 23 $216.62-220.07, the Nov 5 gap down);
+      else none (no play).
+    [(highest high or the area's top, highest close or the area's bottom, name, touch line)]"""
+    if op and hi21 and hc21 and op > hi21:
+        return [(float(hi21), float(hc21), "1 month", touch_line(hi21, adr))]
+    g = [x for x in (gaps or []) if op and x[0] < op]
+    if g:
+        top, bot, d = max(g, key=lambda x: x[0])
+        return [(top, bot, f"gap area ({d} gap down)", touch_line(top, adr))]
+    return []
 
 
 def candles5(bars, size=GD_CANDLE):
@@ -322,7 +338,7 @@ def touch_low(w, cd):
 
 
 def check_zone5(bars, zones, pc=None, now_min=None, last_end=GD_LAST_END, carry=None, size=GD_CANDLE, hod_adr=None, adr=None):
-    """the 5-minute retest of the zones (gd_zones: (highest high, highest close, name, touch line)), on the gap day
+    """the 5-minute retest of the zones (base_zone: (highest high, highest close, name, touch line)), on the gap day
     (check_gapday5) and on the days after it (the live gap retest, eppgr_items; the user, Dec 5 2026: "buy lets do it same
     5min, and make sure it is clearing the zone").
     TOUCH = a 5-minute candle whose low (touch_low) is at or under a zone's touch line (the deepest zone it reached is the
@@ -331,7 +347,7 @@ def check_zone5(bars, zones, pc=None, now_min=None, last_end=GD_LAST_END, carry=
     carry (the morning after the touch day) = (yesterday's last touch candle's high, yesterday's last 5-minute candle's high,
     the zone): the 9:30 candle itself is a BUY when it comes back into the touch zone and closes above both and the zone.
     pc = yesterday's close on the gap day: a trade under it before a buy = off (the gap filled).
-    hod_adr, adr (the days after the EP day: GR_HOD_ADR): a BUY candle closing within hod_adr ADRs of the day's high so far
+    hod_adr, adr (study only; tried Dec 5 2026 and dropped: the 2-year check +0.22R a trade vs +0.33R): a BUY candle closing within hod_adr ADRs of the day's high so far
     (this candle's high included) is skipped (out["skipped"]) and the check reads on: a later touch, a later BUY (ZS Nov 25
     2026: 9:50 $223.53 was 0.29 ADR under the day's high $227.71, skipped; 10:35 $218.54 bought). Not the 9:30 continuation.
     Stop = the lowest low since the first touch (the gap day: since the open, the day's low).

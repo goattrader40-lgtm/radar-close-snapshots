@@ -2457,12 +2457,7 @@ def eppgr_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_o
             memo[kc] = [cz[0], cz[1], list(cz[2])] if cz else None
         carry = memo.get(kc)
         carry = (carry[0], carry[1], tuple(carry[2])) if carry else None
-    adr0 = float(r.get("adr0") or 0) or (100 * (zones[0][3] / zones[0][0] - 1) / epp.GD_TOUCH_ADR)   # the EP day's ADR
-    res = epp.check_zone5(bars, zones, now_min=nowm, last_end=385, carry=carry, hod_adr=epp.GR_HOD_ADR, adr=adr0)
-    for s0, cl0, hod0 in res["skipped"]:
-        if f"{sym}:skipgr{s0}" not in memo:
-            memo[f"{sym}:skipgr{s0}"] = True
-            print(f"{sym}: EP pullback gap retest, the {epp.hhmm(s0)} candle ${cl0:.2f} skipped: within {epp.GR_HOD_ADR:g} ADR of the day's high ${hod0:.2f}")
+    res = epp.check_zone5(bars, zones, now_min=nowm, last_end=385, carry=carry)
     zt = lambda z: f"its {z[2]} zone ${z[1]:.2f}-{z[0]:.2f}"
     ep = f"EP {r['ep']} (close ${r['c0']:.2f}), {r.get('days')} sessions ago"
     if res["buy"]:
@@ -2480,9 +2475,9 @@ def eppgr_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_o
     if res["touch"] and kr not in sent:
         t0, low0, zr = res["touch"]
         out.append((kr, f"{sym} EP PULLBACK READY - GAP RETEST",
-                    f"back at {zt(zr)} on the {epp.hhmm(t0)} 5-minute candle (low ${low0:.2f}; a touch = within {epp.GD_TOUCH_ADR:g} ADR over ${zr[0]:.2f},"
+                    f"back at {zt(zr)} on the {epp.hhmm(t0)} 5-minute candle (low ${low0:.2f}; a touch = within {epp.GD_TOUCH_ADR:g} ADR (at most {epp.GD_TOUCH_MAX_PCT:g}%) over ${zr[0]:.2f},"
                     f" up to ${zr[3]:.2f}) · now ${price:.2f} · the buy: the first 5-minute candle that closes above the previous candle's high,"
-                    f" the last touch candle's high and the zone's high ${zr[0]:.2f}, any time of day, not within {epp.GR_HOD_ADR:g} ADR of the day's high · stop: the low since the touch,"
+                    f" the last touch candle's high and the zone's high ${zr[0]:.2f}, any time of day · stop: the low since the touch,"
                     f" now ${min(x for x in (res['tlow'], prior, res['low']) if x is not None):.2f} · {ep}", "default", tvs))
     return out
 
@@ -2559,8 +2554,8 @@ def find_gapday(live, doc, now, sent, state, bars_of=None, fast=False):
     if nowm < epp.GD_CANDLE:
         return out
     memo = state.setdefault("gd", {})
-    h10, c10 = doc.get("watch_high_10d") or {}, doc.get("watch_close_high_10d") or {}
     h21, c21 = doc.get("watch_high_21d") or {}, doc.get("watch_close_high_21d") or {}
+    gaps = doc.get("watch_gapdowns") or {}             # the unfilled gap-down areas of the last 21 sessions (scanner/launch.py)
     fetched = 0
     for sym, w, only_ep in ep_names(doc):
         kr, kb = f"{sym}:gdr", f"{sym}:gdb"
@@ -2580,7 +2575,7 @@ def find_gapday(live, doc, now, sent, state, bars_of=None, fast=False):
         if gap < EP_GAP or rv < EP_RV or op < EP_MIN_PRICE or (s50 and op <= s50):
             continue
         adr = _ADR.get(sym) or 0
-        zones = epp.gd_zones(op, h10.get(sym), c10.get(sym), h21.get(sym), c21.get(sym), adr)
+        zones = epp.base_zone(op, h21.get(sym), c21.get(sym), gaps.get(sym), adr)
         if not zones:
             continue
         top = max(z[3] for z in zones)                 # the higher zone's touch line
@@ -2593,7 +2588,7 @@ def find_gapday(live, doc, now, sent, state, bars_of=None, fast=False):
             continue
         res = epp.check_gapday5(bars, zones, prev, now_min=nowm)
         zt = lambda z: f"its {z[2]} zone ${z[1]:.2f}-{z[0]:.2f}"
-        zone = " and ".join(zt(z) for z in zones) + " (highest close - highest high)"
+        zone = " and ".join(zt(z) for z in zones) + (" (the gap-down area)" if zones[0][2].startswith("gap") else " (highest close - highest high)")
         if res["off"]:
             memo[f"{sym}:off"] = True
             print(f"{sym}: gap-day retest off (the gap filled: under ${prev:.2f})")
@@ -2617,7 +2612,7 @@ def find_gapday(live, doc, now, sent, state, bars_of=None, fast=False):
         elif res["touch"] and kr not in sent and nowm <= epp.GD_LAST_END:
             t0, low0, zr = res["touch"]
             out.append((kr, f"{sym} GAP DAY RETEST READY",
-                        f"back at {zt(zr)} on the {epp.hhmm(t0)} 5-minute candle (low ${low0:.2f}; a touch = within {epp.GD_TOUCH_ADR:g} ADR over"
+                        f"back at {zt(zr)} on the {epp.hhmm(t0)} 5-minute candle (low ${low0:.2f}; a touch = within {epp.GD_TOUCH_ADR:g} ADR (at most {epp.GD_TOUCH_MAX_PCT:g}%) over"
                         f" ${zr[0]:.2f}, up to ${zr[3]:.2f}) · opened ${op:.2f} (gap {gap:+.1f}%) · now ${price:.2f}"
                         f" · the buy: the first 5-minute candle that closes above the previous candle's high, the last touch candle's"
                         f" high and the zone's high ${zr[0]:.2f}, by 10:30 · stop: today's low, now ${res['low']:.2f} · off under yesterday's close ${prev:.2f}", "default", tvs))
