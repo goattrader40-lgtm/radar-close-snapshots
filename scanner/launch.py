@@ -3518,12 +3518,11 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_pat
       out     the guard broke (10 EMA: a close under the floor or a trade under the EP day's low; 21 EMA: a trade under the
               EP day's low)
       late    past the sessions limit without a touch
-    The gap retest (row pgr; the user, Dec 3 2026, ZS: EP Nov 23, the gap top 218.10 = the Nov 19 high, retested Nov 25):
-    the zone = the 10 sessions before the EP day (highest close - highest high), only when the EP day opened over its high
-    (Dec 5 2026: the 1-month zone above it was dropped, -0.10R a trade); the first touch (a low within 0.25 ADR over the
-    high, or under it) within e21_max_sessions, the touch day and its next morning (cont), then used; out once a daily
-    close from the EP day on is under the high (closed_under: "if any day closes below previous base high, it has to
-    automatically block this trade") or a later day opens at or under it (opened_under: a new EP is needed). The BUY is
+    The gap retest (row pgr; the user, Dec 3 2026, ZS: EP Nov 23, retested Nov 25; Dec 5 2026): the zone = radar/epp.py base_zone
+    (the 1-month base when the EP day opened over its high, else the highest unfilled gap-down area of the 21 sessions before
+    under the open, else none); the first touch (a low within 0.25 ADR, at most 1%, over its top, or under it) within
+    e21_max_sessions, the touch day and its next morning (cont), then used; out once a daily close from the EP day on is under
+    the top (closed_under) or a later day opens at or under it (opened_under: a new EP is needed). The BUY is
     the 5-minute candle rule in radar/epp.py check_zone5 (the same as the gap-day retest).
     The stocks: the whole scan (each stock's newest EP day by the rule) AND every stock on tonight's 1-EP/GAP list
     (watchlist_path, setups/latest.json; its EP day = the list's 'added', a stock you added by hand with the date you chose),
