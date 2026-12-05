@@ -2483,6 +2483,58 @@ def eppgr_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_o
     return out
 
 
+
+# ───────── one alert for the same retest (the user, Dec 5 2026: "we need get one alert if both alerts"; "for exact same alert,
+# then i agree") ─────────
+# A stock's base-breakout retest BUY (:retest, :reclaimbo2: 15 minutes or 3:45 PM) and its EP gap retest BUY (:epbgr) are the
+# same retest when their levels overlap or lie within SAME_RT_ADR of an ADR of each other: the first one of the day is the
+# alert, the later one only a log line. Different levels (ZS Nov 23 2026: base top $267.87, gap zone $218.10) = both alert.
+SAME_RT_ADR = 0.25
+RT_KINDS = {"retest": "base", "reclaimbo2": "base", "epbgr": "gap"}
+
+
+def rt_level(sym, kind, doc):
+    """(low, high) of the level a retest BUY is on, or None"""
+    if RT_KINDS.get(kind) == "gap":
+        p = ((EPP.get("rows") or {}).get(sym) or {}).get("pgr") or {}
+        zs = [z for z in (p.get("zones") or [p]) if z.get("level")]
+        return (min(float(z.get("hc") or z["level"]) for z in zs), max(float(z["level"]) for z in zs)) if zs else None
+    for r in doc.get("launches", []) + doc.get("laggards", []) + s3_rows(doc):
+        if r.get("symbol") == sym:
+            if kind == "retest" and r.get("retest_level"):
+                return (float(r["retest_level"]), float(r.get("retest_level_wick") or r["retest_level"]))
+            if kind == "reclaimbo2" and r.get("reclaim_level"):
+                return (float(r["reclaim_level"]), float(r["reclaim_level"]))
+    return None
+
+
+def same_retest(found, doc, state):
+    """found without the later BUY of a retest already alerted today on the same level (the other kind); logged"""
+    first = state.setdefault("rt_first", {})          # symbol -> [kind group, low, high, key] of today's first retest BUY
+    out = []
+    for a in found:
+        sym, kind = (a[0].split(":", 1) + [""])[:2]
+        g = RT_KINDS.get(kind)
+        if not g:
+            out.append(a)
+            continue
+        lv = rt_level(sym, kind, doc)
+        f = first.get(sym)
+        if f is None:
+            if lv:
+                first[sym] = [g, lv[0], lv[1], a[0]]
+            out.append(a)
+            continue
+        if f[3] == a[0] or f[0] == g or not lv:
+            out.append(a)
+            continue
+        tol = (_ADR.get(sym) or 5.0) * SAME_RT_ADR / 100 * max(lv[1], f[2])
+        if lv[0] <= f[2] + tol and f[1] <= lv[1] + tol:
+            print(f"{a[0]}: the same retest as {f[3]} (levels ${lv[0]:.2f}-{lv[1]:.2f} and ${f[1]:.2f}-{f[2]:.2f}): one alert, this one only logged")
+            continue
+        out.append(a)
+    return out
+
 # ───────── the gap-day retest (the user, Dec 5 2026, BOX Dec 2; the rule: radar/epp.py check_gapday5) ─────────
 # On the EP / power day itself, by 10:30: a 5%+ gap on a volume pace of 2.2x+ ($10+, opened over the 50 EMA: the EP alert's
 # gap rules WITHOUT its 1-month test: "all ep has to be above 1 month.. this one doesnt have to be") that opened over the
@@ -3183,6 +3235,10 @@ def main():
             found = [a for a in found if a[0] not in k15] + r15
         except Exception as e:                          # never at the cost of the other alerts
             print(f"15-minute retest alerts: {e!r}", file=sys.stderr)
+        try:
+            found = same_retest(found, doc, state)
+        except Exception as e:                          # never at the cost of the other alerts
+            print(f"same retest: {e!r}", file=sys.stderr)
     try:                                                # parabolic shorts: the GAP UP heads-up from 9:31, the rest from 9:35
         found += find_para(now, sent, state, early=early)
     except Exception as e:                              # never at the cost of the other alerts
