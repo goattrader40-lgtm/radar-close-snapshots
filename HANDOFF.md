@@ -70,6 +70,11 @@ alone.
     EMA): after the EP 401 buys +0.53R a trade, +212R (old 10-day zone 464, +0.33R, +154R; 15-minute with the new zone
     +0.06R); gap day 183 buys +0.77R (old 209, +0.76R; over VWAP +1.14R, under -0.02R). Tried and dropped: skipping a BUY
     within 0.3 ADR of the day's high (+0.22R vs +0.33R). Rules workbook rows and the EP pullbacks legend updated.
+  - The portal reads them aloud (the user's words): the EP day "E P retest buy, 1 month, Z S, volume 3.1 times" (no VWAP
+    words: "ep days busy days"; before this it fell back to "Episodic pivot"), after it "E P pullback retest buy, 1 month,
+    Z S" (no volume); READY says "ready", a gap-down zone "gap-down". After going live the close scan (scanner.yml) was
+    re-run by hand for Dec 4 so setups/ep_pullback.json has the new zones (44 "1 month", 7 gap-down: IONQ Nov 13 waiting,
+    touched Dec 4; ZS / BOX used; GTLB / PD out: the EP day closed under the zone top).
   - FIRST CHECKS Mon Dec 7: launch.json has watch_gapdowns; setups/ep_pullback.json pgr zones named "1 month" or "Nov 5
     gap-down"; any GAP DAY RETEST / GAP RETEST alert reads as agreed.
 - **New open items (the user's order):** 1) a short alert for GTLB-type gaps (opened over the 1-month base, fell through it
