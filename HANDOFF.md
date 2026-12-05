@@ -128,27 +128,6 @@ alone.
   (ZS Nov 25 9:50 $223.53 stopped), needs a better idea than the dropped skip. Parked: zone = "the base the gap cleared"
   beyond 21 sessions (PD's 2nd-level base).
 
-## Status of the session "Radar: FFIV alert check (Dec 5)" (Sat Dec 5 2026; session_01PkbDam8SzPBkCEqJ9bSaSb)
-
-- **Answered, no change**: FFIV Dec 4: no alert (not in the 187 of the day log); its buy point was the base top $483.30
-  (Oct 12), Dec 4 high $397.93 under Dec 3's $399.48. FFIV Dec 3 (EP day: gap +7.3%, +18.1%, 3.5x, opened $356.01 over its
-  21-day closing high $333.29): by the rules the job's EPISODIC PIVOT fires once over the 50 EMA $364.70 (not a power day:
-  gap under 8%, 3.5x under 4x), but not confirmable: Dec 3's day log was overwritten. Dec 4 was no retest: low $366.42,
-  retest zone $312.87-$338.34. The user wants short direct answers to exactly what was asked (no extra offers).
-- **LIVE (the user's "go live", Sat Dec 5 2026; main 3bf9f8f, merge of test/alert-log): the alert log, every day's alerts
-  in one Excel file.** The user: "in 5 days i want to be able to see every alerts, type in excel ... not only that day";
-  "would it be in portal, i just click opens excel". New job .github/workflows/alertlog.yml (8:30 / 9:30 PM ET Mon-Fri and
-  6:00 AM ET as a backup; workflow_dispatch) runs radar/alert_log.sh -> radar/alert_log.py: copies radar-data alerts.json
-  to logs/alerts/days/YYYY-MM-DD.json on main (its own date; a copy with fewer items never replaces a saved one) and
-  rebuilds logs/alerts/alerts_log.xlsx from every saved day (All alerts: date, time, symbol, type from alerts.py
-  KIND_WORDS + MORE_WORDS, heads-up / trigger, BACK ON, the price in the text, title, full text, chart link; Count by
-  type; Notes). Not in it: the page's own alerts, eod_alerts.py's evening heads-ups, the summary batch lines. Seeded with
-  Fri Dec 4 (185 alerts). Alerts tab: button "📥 Alert log (Excel)" (raw.githubusercontent main link, served as a
-  download). radar-tools.yml is unchanged: its run block is at GitHub's 21,000-character expression limit (one more line
-  fails to parse), so new tool commands need a script file. Tested: the job on the test branch built the file; Playwright
-  on the page; on main the job ran (no change, Dec 4 saved) and the link downloads. Rules workbook row "Alert log". FIRST
-  REAL DAY: Mon Dec 7 evening (check logs/alerts/days/2026-12-07.json and the Excel's 2 days).
-
 ## The user's ground rules
 
 1. **No change without an explicit go.** Explain the reasoning first and get it agreed ("dont do anything without
@@ -381,6 +360,8 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
   back only to $53.30 by 11:05; the gap retest then off). Then the 10 / 21 EMA EP plays. ["Radar: gap-day pullback to 1M
   high trigger (Dec 5)"]
 - Moved to the archive on Dec 5 (check there before raising one):
+  - First real day of the alert log (Excel): Mon Dec 7 evening, logs/alerts/days/2026-12-07.json and the Excel's 2 days
+    ["Radar: FFIV alert check (Dec 5)"].
   - Not seen on a live morning yet, first Mon Dec 7: the code grade of a gap-up under its 21-day closing high (8:52); the
     1-month word in NEWS GAP 9:20 / EARLY 9:31 / POWER DAY / EP alerts and their voice; the Dropped-out box chip and no
     page CATALYST GAP for job EPs ["Radar: PD earnings/pre-market + blank Gainers (Dec 5)", "Radar: CALY base breakout (Dec 4)"].
