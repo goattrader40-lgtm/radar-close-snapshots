@@ -114,6 +114,62 @@ def score(a, k, buy, stop, after):
                 stopped5=bool(any(lo[j] <= buy - risk for j in range(k + 1, min(k + 6, n))) or any(b[3] <= buy - risk for b in after)))
 
 
+def score3(a, k, buy, stop, after, ema):
+    """the user's plan (Dec 5 2026: "cut 1/3 in 3r rest breakeven/trail ema"): 1/3 at +3R, then the stop at the buy price; the
+    rest (and, before the 3R sale, all of it) out on the first daily close under the EMA (ema: a.e10 or a.e21) from the day
+    after the buy, or at the stop. R = (1/3 x 3R + 2/3 x the exit) / risk; without the sale the whole exit."""
+    c, h, lo, o = a.st.c, a.st.h, a.st.l, a.st.o
+    n, risk = c.size, buy - stop
+    if risk <= 0:
+        return None
+    t3, sold, out = buy + 3 * risk, False, None
+    for b in after:
+        if b[3] <= stop:
+            out = stop
+            break
+        if not sold and b[2] >= t3:
+            sold, stop = True, buy
+    if out is None:
+        for j in range(k + 1, n):
+            if lo[j] <= stop:
+                out = min(stop, o[j])
+                break
+            if not sold and h[j] >= t3:
+                sold, stop = True, buy
+                if lo[j] <= stop:
+                    out = stop
+                    break
+            if c[j] < ema[j]:
+                out = c[j]
+                break
+    if out is None:
+        return None
+    return dict(r3=(3 / 3 + 2 * (out - buy) / 3 / risk) if sold else (out - buy) / risk, sold3=sold)
+
+
+def vwap_at(bars, end):
+    """VWAP of the day at the end of the buy candle (minutes after 9:30)"""
+    pv = v = 0.0
+    for b in bars:
+        if b[0] >= end:
+            break
+        pv += (b[2] + b[3] + b[4]) / 3 * (b[5] or 0)
+        v += b[5] or 0
+    return pv / v if v else None
+
+
+def summ3(xs, key):
+    if not xs:
+        return None
+    R = np.array([x[key] for x in xs])
+    eq = np.cumsum(R)
+    dd = float((np.maximum.accumulate(np.concatenate([[0], eq])) - np.concatenate([[0], eq])).max())
+    srt = np.sort(R)[::-1]
+    return dict(n=len(xs), win=round(100 * float(np.mean(R > 0))), avg_r=round(float(R.mean()), 2), total_r=round(float(R.sum()), 1),
+                avg_r_without_top5=round(float(srt[5:].mean()), 2) if len(srt) > 5 else None, worst_drop_r=round(dd, 1),
+                hit3r=round(100 * float(np.mean([x[key.replace("r3", "sold3")] for x in xs]))))
+
+
 def summ(xs):
     if not xs:
         return None
@@ -236,6 +292,11 @@ def main():
                 res_counts[size]["open trade or no risk"] += 1
                 continue
             res_counts[size]["BUY"] += 1
+            vw = vwap_at(bars, end)
+            s10, s21 = score3(a, day, px, stop, [x for x in bars if x[0] >= end], a.e10), score3(a, day, px, stop, [x for x in bars if x[0] >= end], a.e21)
+            if not s10 or not s21:
+                continue
+            sc.update(r3_10=s10["r3"], sold3_10=s10["sold3"], r3_21=s21["r3"], sold3_21=s21["sold3"], over_vwap=bool(vw and px > vw))
             R[size].append(dict(sc, sym=e["sym"], ep=st.dates[e["j"]], zone=z[2], gap=e["gap"], day=st.dates[day],
                                 at=epp.hhmm(end - size), buy=round(px, 2), stop=round(stop, 2), cont=day > k))
     # the gap day itself (5 minutes, by 11:05)
@@ -249,7 +310,10 @@ def main():
         if r["buy"]:
             end, px, stop = r["buy"][0], r["buy"][1], r["buy"][2]
             sc = score(a, j, px, stop, [x for x in b0 if x[0] >= end])
-            if sc:
+            s10, s21 = score3(a, j, px, stop, [x for x in b0 if x[0] >= end], a.e10), score3(a, j, px, stop, [x for x in b0 if x[0] >= end], a.e21)
+            if sc and s10 and s21:
+                vw = vwap_at(b0, end)
+                sc.update(r3_10=s10["r3"], sold3_10=s10["sold3"], r3_21=s21["r3"], sold3_21=s21["sold3"], over_vwap=bool(vw and px > vw))
                 G.append(dict(sc, sym=e["sym"], ep=a.st.dates[j], day=a.st.dates[j], at=epp.hhmm(end - 5), buy=round(px, 2), stop=round(stop, 2)))
     by_year = lambda xs: {y: summ([t for t in xs if t["day"][:4] == y]) for y in sorted({t["day"][:4] for t in xs})}
     out = {"made_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "first": first, "last": cal[-1],
@@ -259,6 +323,12 @@ def main():
            "buys_5min_1month_zone": summ([t for t in R[5] if t["zone"] == "1 month"]), "buys_15min_1month_zone": summ([t for t in R[15] if t["zone"] == "1 month"]),
            "by_year_5": by_year(R[5]), "by_year_15": by_year(R[15]),
            "gap_day_5min_by_1105": summ(G),
+           "plan3r": {name: {f"{part}_trail{e}": summ3([x for x in xs if part == "all" or (part == "over_vwap") == x["over_vwap"]], f"r3_{e}")
+                             for part in ("all", "over_vwap", "under_vwap") for e in ("10", "21")}
+                      for name, xs in (("after_ep_5min", R[5]), ("after_ep_15min", R[15]), ("after_ep_5min_10day_zone", [x for x in R[5] if x["zone"] == "10 day"]),
+                                       ("after_ep_15min_10day_zone", [x for x in R[15] if x["zone"] == "10 day"]), ("gap_day_5min", G))},
+           "plan10pct_by_vwap": {name: {"over_vwap": summ([x for x in xs if x["over_vwap"]]), "under_vwap": summ([x for x in xs if not x["over_vwap"]])}
+                                 for name, xs in (("after_ep_5min", R[5]), ("after_ep_15min", R[15]), ("gap_day_5min", G))},
            "trades_5": sorted(R[5], key=lambda t: t["day"]), "trades_15": sorted(R[15], key=lambda t: t["day"]),
            "trades_gap_day": sorted(G, key=lambda t: t["day"])}
     print(json.dumps({k: v for k, v in out.items() if not k.startswith("trades")}, indent=1))
