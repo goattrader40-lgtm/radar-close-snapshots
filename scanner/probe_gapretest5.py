@@ -314,7 +314,8 @@ def main():
             if sc and s10 and s21:
                 vw = vwap_at(b0, end)
                 sc.update(r3_10=s10["r3"], sold3_10=s10["sold3"], r3_21=s21["r3"], sold3_21=s21["sold3"], over_vwap=bool(vw and px > vw))
-                G.append(dict(sc, sym=e["sym"], ep=a.st.dates[j], day=a.st.dates[j], at=epp.hhmm(end - 5), buy=round(px, 2), stop=round(stop, 2)))
+                G.append(dict(sc, sym=e["sym"], ep=a.st.dates[j], day=a.st.dates[j], at=epp.hhmm(end - 5), buy=round(px, 2), stop=round(stop, 2),
+                              zone=r["buy"][6][2], both=len(e["zones"]) > 1))
     by_year = lambda xs: {y: summ([t for t in xs if t["day"][:4] == y]) for y in sorted({t["day"][:4] for t in xs})}
     out = {"made_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "first": first, "last": cal[-1],
            "counts": dict(counts), "counts_5": dict(res_counts[5]), "counts_15": dict(res_counts[15]),
@@ -327,6 +328,11 @@ def main():
                              for part in ("all", "over_vwap", "under_vwap") for e in ("10", "21")}
                       for name, xs in (("after_ep_5min", R[5]), ("after_ep_15min", R[15]), ("after_ep_5min_10day_zone", [x for x in R[5] if x["zone"] == "10 day"]),
                                        ("after_ep_15min_10day_zone", [x for x in R[15] if x["zone"] == "10 day"]), ("gap_day_5min", G))},
+           "gap_day_by_zone": {f"{zn}{'' if b is None else (' (both zones)' if b else ' (one zone)')}": {
+                                   "plan10pct": summ(xs), "trail21": summ3(xs, "r3_21"), "trail10": summ3(xs, "r3_10"),
+                                   "trail21_over_vwap": summ3([x for x in xs if x["over_vwap"]], "r3_21")}
+                               for zn, b in (("10 day", None), ("1 month", None), ("10 day", True))
+                               for xs in [[x for x in G if x["zone"] == zn and (b is None or x["both"] == b)]] if xs},
            "plan10pct_by_vwap": {name: {"over_vwap": summ([x for x in xs if x["over_vwap"]]), "under_vwap": summ([x for x in xs if not x["over_vwap"]])}
                                  for name, xs in (("after_ep_5min", R[5]), ("after_ep_15min", R[15]), ("gap_day_5min", G))},
            "trades_5": sorted(R[5], key=lambda t: t["day"]), "trades_15": sorted(R[15], key=lambda t: t["day"]),
