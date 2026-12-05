@@ -41,7 +41,23 @@ def outcome(a, j):
             if c[k] < a.e21[k]:
                 r = (c[k] - e) / risk
                 break
-    return dict(ran10=bool(h[j + 1:j + 21].max(initial=0) >= e * 1.1), ran20=bool(h[j + 1:j + 21].max(initial=0) >= e * 1.2),
+    # the user's management (Dec 5 2026): bought at the close, stop under the day's low; 1/3 sold at +3R, then the stop on
+    # the rest at breakeven; the rest out on a daily close under the 21 EMA (r_u21) or the 10 EMA (r_u10). Daily bars: a day
+    # that reaches both the stop and +3R counts as the stop first; a gap under the stop fills at the open
+    def user(ema):
+        if risk <= 0:
+            return None
+        tgt, sold, sl = e + 3 * risk, False, stop
+        for k in range(j + 1, n):
+            if lo[k] <= sl:
+                px = min(sl, o[k])
+                return (1 / 3 * 3 + 2 / 3 * (px - e) / risk) if sold else (px - e) / risk
+            if not sold and h[k] >= tgt:
+                sold, sl = True, e
+            if c[k] < ema[k]:
+                return (1 / 3 * 3 + 2 / 3 * (c[k] - e) / risk) if sold else (c[k] - e) / risk
+        return None
+    return dict(r_u21=user(a.e21), r_u10=user(a.e10), ran10=bool(h[j + 1:j + 21].max(initial=0) >= e * 1.1), ran20=bool(h[j + 1:j + 21].max(initial=0) >= e * 1.2),
                 fail5=bool((c[j + 1:j + 6] < lo[j]).any()), r20=100 * (c[j + 20] / e - 1) if j + 20 < n else None, r=r)
 
 
@@ -52,7 +68,10 @@ def summ(rows):
     rr = [x["r"] for x in rows if x["r"] is not None]
     return dict(n=len(rows), ran10=round(100 * np.mean([x["ran10"] for x in rows])), ran20=round(100 * np.mean([x["ran20"] for x in rows])),
                 fail5=round(100 * np.mean([x["fail5"] for x in rows])), med20=round(float(np.median(r20)), 1) if r20 else None,
-                avg_r=round(float(np.mean(rr)), 2) if rr else None, win=round(100 * float(np.mean(np.array(rr) > 0))) if rr else None,
+                avg_r=round(float(np.mean(rr)), 2) if rr else None,
+                **{f"you_{m}": (lambda v: dict(avg_r=round(float(np.mean(v)), 2), win=round(100 * float(np.mean(np.array(v) > 0))),
+                                               total_r=round(float(np.sum(v))), halves=[round(float(np.mean(x)), 2) for x in np.array_split(np.array(v), 2)])
+                                if v else None)([x["r_" + m] for x in rows if x.get("r_" + m) is not None]) for m in ("u21", "u10")}, win=round(100 * float(np.mean(np.array(rr) > 0))) if rr else None,
                 halves_avg_r=[round(float(np.mean(h_)), 2) if len(h_) else None for h_ in np.array_split(np.array(rr), 2)] if rr else None)
 
 
