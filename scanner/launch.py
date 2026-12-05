@@ -92,7 +92,7 @@ from screens import roll_mean  # noqa: E402
 
 L = dict(off_200=2, bo_adr=0, bo_rv=1, leg_adr=1.25, flag_adr_min=1.25, flag_adr_max=4, min_sessions=60, rest_days=40, power_rv=3, power_gap=8, power_chg=10, power_ext200=10 ** 6, aplus_gap=6, leg_pause=5, late_leg=4, min_chg=5, min_clpos=0.5, min_rv=1.5, max_ext200=10 ** 6, min_above_low52=30, rv_big=3, gap_big=3, chg_big=10, base_days=20,
          near_high=70, neglect_days=40, neglect_depth=25, follow_days=120, dedupe_days=20, ep_gap=5, ep_watch_min_price=7, watch_under200=25,
-         near_gap=2, near_rv=1.2, flag_run_adr=4, flag_max_days=22, flag_relax_rv=1.3, flag_relax_drop=0.5, flag_vol_avg=1.1, try_adr=0.2, max_run_pct=0, pennant_low=0.0, pennant_max_days=15, pennant_drop_adr=1.0, pennant_squeeze=0.5, flag_legs=1, flag_surf=3, flag_down_days=3, flag_days=4, caution_pct=0.5, tight_near=0.85, tight_close_last=0.5, inner_span=20, inner_big=20, inner_far=25, base_spans=(63, 21), attempt_top=0, attempt_min_adr=0.5, attempt_big=1, retest_days=20, retest_first=1, retest_need_ema=0, retest_pull_adr=1.5, retest_away_adr=1.25, retest_away_high=0, bo_decisive=0, catalyst_launch=1, cat_rv=2, reversal_launch=1, rev_rv=2, rev_chg=8, off_days=62, off_adr=3.2, s3_ready_adr=0.7, s3_min_adr=4, s3_start_u200=1, s3_start_stay=1, gob_min_adr=4, gob_min_shares=600000, gob_min_dv=30, gob_min_mcap=700, gob_rv=1, gob_rv20=2, leg_decisive=0.5, dry_max=0.85, pop_tight=0.8, tight_body=0.5, rest_body=0.5,
+         near_gap=2, near_rv=1.2, flag_run_adr=4, flag_max_days=22, flag_relax_rv=1.3, flag_relax_drop=0.5, flag_vol_avg=1.1, try_adr=0.2, max_run_pct=0, pennant_low=0.0, pennant_max_days=15, pennant_drop_adr=1.0, pennant_squeeze=0.5, flag_legs=1, flag_surf=3, flag_down_days=3, flag_days=4, caution_pct=0.5, tight_near=0.85, tight_close_last=0.5, inner_span=20, inner_big=20, inner_far=25, base_spans=(63, 21), attempt_top=0, attempt_min_adr=0.5, attempt_big=1, retest_days=20, retest_first=1, retest_need_ema=0, retest_pull_adr=1.5, retest_away_adr=1.25, retest_away_high=1, bo_decisive=0, catalyst_launch=1, cat_rv=2, reversal_launch=1, rev_rv=2, rev_chg=8, off_days=62, off_adr=3.2, s3_ready_adr=0.7, s3_min_adr=4, s3_start_u200=1, s3_start_stay=1, gob_min_adr=4, gob_min_shares=600000, gob_min_dv=30, gob_min_mcap=700, gob_rv=1, gob_rv20=2, leg_decisive=0.5, dry_max=0.85, pop_tight=0.8, tight_body=0.5, rest_body=0.5,
          lag_rv=2, lag_under200=60,
          # max_ext200 / power_ext200 = no limit (the user, Nov 10 2026: "it can be a launch.. I don't have any rule like that",
          # "stocks can keep going up"; XNCR Nov 4 2026, 79% over its 200 SMA the day before; was 28% / 50% for a power day)
@@ -2068,6 +2068,15 @@ def follow(a, i0, i, pick=False):
     # (ANF Oct 23 2026: low 152.73, close 155.82 over 153.41; SPOT Oct 28: low 536.74, close 538.40 over 536.98).
     # It has to be a pullback (RPD Oct 26 2026 opened at its level and ran 20%: the confirmation, no retest). Confluence: the 10, 21 or 50 EMA at the level too (within an ADR of it), the low
     # at it and the close above it (SPOT: the 21 EMA $536.18)
+    def advanced(s0, e, ak):
+        """it advanced first, between days s0 and e (e not counted): the highest point 1.25 ADRs over the level's wick top
+        (the user, Dec 5 2026: "base highest point to new breakout's highest point", apples to apples; NTSK Dec 1-2 2026:
+        26.71 -> 29.30 = +9.7%, under 1.25 x 8.2%; the 2-year check: 2,053 retests -0.38R vs 1,849 -0.49R by the close).
+        retest_away_high 0 = the old test: a close 1.25 ADRs over the bodies' top"""
+        if L["retest_away_high"]:                    # 2 = the highest point over the bodies' top (a study)
+            return bool(st.h[s0:e].max(initial=0) >= rlv[2 if L["retest_away_high"] == 1 else 1] * (1 + L["retest_away_adr"] * ak / 100))
+        return bool(c[s0:e].max(initial=0) >= rlv[1] * (1 + L["retest_away_adr"] * ak / 100))
+
     def touch_on(k):
         """the retest's try on day k: 3+ sessions after the breakout (a dip in the first two is the breakout settling at
         the base high, not a retest: GMAB Sep 24 2026), a real pullback (the low 1.5+ ADRs under the high since the
@@ -2079,10 +2088,7 @@ def follow(a, i0, i, pick=False):
                     # (a down day's own high counts: it came before the low. APPN Oct 16 2026 opened 44.33, up to 45.00, down
                     # to 40.18, closed 41.17: the user, "appn october 16th and 19th")
                     and st.l[k] <= max(st.h[rlv[0]:k].max(), st.h[k] if c[k] < st.o[k] else 0) * (1 - L["retest_pull_adr"] * ak / 100)
-                    # the advance first: a close 1.25 ADRs over the level (bodies' top); retest_away_high 1 = the highest
-                    # point over the wick top instead (a study only, Dec 5 2026: NTSK Dec 1-2)
-                    and (c[rlv[0]:k].max() >= rlv[1] * (1 + L["retest_away_adr"] * ak / 100) if not L["retest_away_high"]
-                         else st.h[rlv[0]:k].max() >= rlv[2] * (1 + L["retest_away_adr"] * ak / 100)))
+                    and advanced(rlv[0], k, ak))      # it advanced first (the highest point 1.25 ADRs over the wick top)
 
     def retest_on(k):
         ak = _adr(st, k)
@@ -2148,7 +2154,7 @@ def follow(a, i0, i, pick=False):
     def bo_reclaim(k_):
         m = under_since(k_ - 1)
         return bool(m is not None and 2 <= k_ - m <= 5 and c[k_] > rlv[1] and all(c[x] > a.e50[x] for x in range(m, k_ + 1))
-                    and c[rlv[0] + 1:m].max(initial=0) >= rlv[1] * (1 + 1.25 * _adr(st, m) / 100))   # it advanced first
+                    and advanced(rlv[0] + 1, m, _adr(st, m)))   # it advanced first
     reclaim_bo = bool(rlv and bo_reclaim(i) and not any(bo_reclaim(x) for x in range(rlv[0] + 2, i)))
 
     # ... and after ONE close under the level, when the day back over it stays in the retest zone (its low) without the dip a
@@ -2160,16 +2166,16 @@ def follow(a, i0, i, pick=False):
         ak = _adr(st, k_)
         return bool(m is not None and k_ - m == 1 and c[k_] > rlv[1] and c[k_] > a.e50[k_] and c[m] > a.e50[m] and c[k_] > a.e21[k_]
                     and rlv[1] * (1 - 1.5 * ak / 100) <= st.l[k_] <= max(rlv[2], rlv[1] * (1 + ak / 400))
-                    and c[rlv[0]:m].max(initial=0) >= rlv[1] * (1 + 1.25 * ak / 100))
+                    and advanced(rlv[0], m, ak))
     reclaim1 = bool(rlv and not reclaim_bo and not retest and bo_reclaim1(i))
     m_bo = under_since(i - 1) if reclaim_bo else None
     m_now = under_since(i)
     # tomorrow's: under the level now (within 5 sessions), holding over the 50 EMA, no reclaim of this breakout yet
     # (tomorrow's reclaim needs 2+ closes under by then: today at least the 2nd; the stock advanced first; within 5 sessions)
     reclaim_level = rlv[1] if (m_now is not None and 1 <= i - m_now <= 4 and all(c[x] > a.e50[x] for x in range(m_now, i + 1))
-                               and c[rlv[0] + 1:m_now].max(initial=0) >= rlv[1] * (1 + 1.25 * _adr(st, m_now) / 100)
+                               and advanced(rlv[0] + 1, m_now, _adr(st, m_now))
                                and not any(bo_reclaim(x) for x in range(rlv[0] + 2, i + 1))) else None
-    if rlv and reclaim_level is None and m_now == i and c[i] > a.e50[i] and c[rlv[0]:i].max(initial=0) >= rlv[1] * (1 + 1.25 * adr / 100):
+    if rlv and reclaim_level is None and m_now == i and c[i] > a.e50[i] and advanced(rlv[0], i, adr):
         reclaim_level = rlv[1]        # the 1st close under today: tomorrow back over it is the one-close reclaim (CAI Aug 18 2026)
     # the 50 EMA undercut & reclaim (an entry, like the 21 EMA one): the 2 closes before under the 50 EMA (no depth limit,
     # your OK Nov 1 2026), today the low under it and under the open, the close back over it in the upper half of the day,
@@ -2627,9 +2633,10 @@ def follow(a, i0, i, pick=False):
         retest_from=st.dates[rlv[0]] if rlv else None, retest_zone=zone, tight_days=tight, tight_level=fnum(tlv) if tight >= 2 else None,
         tight_high=fnum(tight_hi) if tight >= 2 and tight_hi else None, tight_close_high=fnum(hc) if tight >= 2 and hc else None,
         # for the retest alerts during the day (radar/alerts.py), with the zone: the low has to get this far under the
-        # high since the breakout (a real pullback, 1.5 ADRs), and whether it already closed 1.25 ADRs away from the level
+        # high since the breakout (a real pullback, 1.5 ADRs), and whether it already advanced 1.25 ADRs (its highest point over
+        # the level's wick top, Dec 5 2026; was a close over the bodies' top)
         retest_need_low=fnum(st.h[rlv[0]:i + 1].max() * (1 - 1.5 * adr / 100)) if zone else None,
-        retest_away=bool(c[rlv[0]:i + 1].max() >= rlv[1] * (1 + 1.25 * adr / 100)) if zone else None,
+        retest_away=advanced(rlv[0], i + 1, adr) if zone else None,
         retest_tried=st.dates[first] if first is not None else None,
         retest_low=fnum(st.l[rlv[0] + 1:i + 1].min()) if zone and i > rlv[0] else None,          # tomorrow's low has to undercut it,
         retest_testing=bool(zone and first is not None and (c[first:i + 1] > a.e21[first:i + 1]).all()),   # unless testing over the 21 EMA

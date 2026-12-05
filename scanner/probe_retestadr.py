@@ -23,14 +23,9 @@ sys.path.insert(0, HERE)
 import launch  # noqa: E402
 
 L = launch.L
-VARIANTS = [("current: close 1.25 ADR over / low 1.5 ADR under the high", 1.25, 1.5, 0),
-            ("highs: highest point 1.25 ADR over the wick top / 1.5", 1.25, 1.5, 1),
-            ("close 1.0 / 1.5", 1.0, 1.5, 0),
-            ("close 1.25 / 1.0", 1.25, 1.0, 0),
-            ("close 1.0 / 1.0", 1.0, 1.0, 0),
-            ("highs 1.0 / 1.0", 1.0, 1.0, 1),
-            ("no advance test / 1.0", 0.0, 1.0, 0),
-            ("no advance test / 1.5", 0.0, 1.5, 0)]
+VARIANTS = [("current: close 1.25 ADR over the bodies' top / 1.5", 1.25, 1.5, 0),
+            ("highest point 1.25 ADR over the wick top / 1.5 (every use: retest, breakout U&R, retest_away)", 1.25, 1.5, 1),
+            ("highest point 1.25 ADR over the bodies' top / 1.5 (every use)", 1.25, 1.5, 2)]
 
 
 def outcome(a, j):
@@ -71,8 +66,9 @@ def retests(A, keys):
             f = launch.follow(a, i0, j)
             if f["lost_50ema"]:
                 break
-            if f["stage"].startswith("Retest"):
-                out[(s, j)] = outcome(a, j)
+            for kind in ("Retest", "Breakout undercut & reclaim"):
+                if f["stage"].startswith(kind):
+                    out[(kind, s, j)] = outcome(a, j)
     return out
 
 
@@ -93,8 +89,9 @@ def main():
             base = got
         new = [v for k, v in got.items() if k not in base]
         res[name] = dict(all=summ(list(got.values())), same=summ([v for k, v in got.items() if k in base]), new=summ(new),
-                         dropped=len([k for k in base if k not in got]),
-                         new_examples=[f"{s} {A[s].st.dates[j]}" for s, j in sorted(k for k in got if k not in base)][:40])
+                         dropped=summ([v for k, v in base.items() if k not in got]),
+                         by_kind={kd: summ([v for k, v in got.items() if k[0] == kd]) for kd in ("Retest", "Breakout undercut & reclaim")},
+                         new_examples=[f"{kd} {s} {A[s].st.dates[j]}" for kd, s, j in sorted(k for k in got if k not in base)][:40])
         print(name, res[name]["all"], "new", res[name]["new"], flush=True)
     L.update(keep)
     json.dump(dict(launches=len(keys), first=min(dates), last=max(dates), variants=res), open(a_.out, "w"), indent=1)
