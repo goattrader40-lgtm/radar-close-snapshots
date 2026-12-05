@@ -272,32 +272,41 @@ def check21(bars, level, gap_top, gap_line, prior_low=None, now_min=None, carry=
 # BOX Dec 2 2026: opened $48.50 over its 10-day / 1-month high $47.58 (highest close $46.78), touched 9:40-9:50 (low $46.85
 # at 9:45), BUY on the 9:55 candle $47.64 (a close over 9:50's high $47.43, the previous and the last touch candle), stop $46.85.
 GD_CANDLE = 5        # minutes of the gap-day candles
-GD_TOUCH_ADR = 0.25  # a low within this part of an ADR over the zone's highest high is a touch
+GD_TOUCH_ADR = 0.25  # a low within this part of an ADR over a zone's highest high is a touch
 GD_LAST_END = 60     # the last buy candle ends at 10:30 (minutes after 9:30)
+# Then (the same day, after the replay of 19 gap days): "biib there is no pullback, 2min went straight up" (the 9:30 candle's
+# dip is no touch: BIIB Dec 3 opened $273.58, dipped to $271.00 in the first minutes and ran to $295); "we use both, 1 month
+# and 10 days.. at buy point it has to clear the zone for that buy touch" (GTLB Dec 2 touched its 1-month zone $52.37-54.24
+# at 9:35 and fell to $49.29: its 10:25 close $50.17 cleared no zone, no buy).
 
 
-def gd_level(op, hi10, hc10, hi21, hc21):
-    """the zone the gap day opened over: (highest high, highest close, "1 month" / "10 day"), the 1-month one when the open
-    cleared it, else the 10-day one; None when the open is not over the 10-day highest high (no true gap)"""
-    if op and hi21 and op > hi21:
-        return hi21, hc21, "1 month"
-    if op and hi10 and op > hi10:
-        return hi10, hc10, "10 day"
-    return None
+def gd_zones(op, hi10, hc10, hi21, hc21, adr):
+    """the zones the open gapped over: [(highest high, highest close, "1 month" / "10 day", touch line)], the 10-day one and the
+    1-month one, each only when the open is over its highest high (a true gap); one when both are the same; [] = no play"""
+    out = []
+    for hi, hc, name in ((hi10, hc10, "10 day"), (hi21, hc21, "1 month")):
+        if op and hi and hc and op > hi:
+            if out and abs(hi - out[0][0]) < 1e-9:  # the same highest high: one zone, both names
+                out[0] = (out[0][0], out[0][1], "10 day / 1 month", out[0][3])
+            else:
+                out.append((hi, hc, name, hi * (1 + GD_TOUCH_ADR * (adr or 0) / 100)))
+    return out
 
 
-def check_gapday5(bars, top, pc, now_min=None):
-    """the gap day's 5-minute retest of the zone it gapped over. top = the zone's highest high + GD_TOUCH_ADR of an ADR (a low
-    at or under it = a touch); pc = yesterday's close (a trade under it before a buy = off: the gap filled).
-    TOUCH = a 5-minute candle whose low is at or under top. BUY = the first 5-minute candle after a touch that CLOSES above
-    the high of the candle before it and above the high of the last touch candle, ending by 10:30. Stop = the day's low.
-    Only complete candles (now_min: the minutes after 9:30 that are out).
-    Returns {"touch": (minute, low) | None, "buy": (end, price, stop, start, prev_high, touch_high) | None, "off", "low"}"""
+def check_gapday5(bars, zones, pc, now_min=None):
+    """the gap day's 5-minute retest of the zones it gapped over (gd_zones); pc = yesterday's close (a trade under it before a
+    buy = off: the gap filled).
+    TOUCH = a 5-minute candle, from the 9:35 one on, whose low is at or under a zone's touch line (the deepest zone it reached
+    is the touched zone). BUY = the first 5-minute candle after a touch that CLOSES above the high of the candle before it,
+    above the high of the last touch candle and above the touched zone's highest high (it clears the zone), ending by 10:30.
+    Stop = the day's low. Only complete candles (now_min: the minutes after 9:30 that are out).
+    Returns {"touch": (minute, low, zone) | None, "buy": (end, price, stop, start, prev_high, touch_high, zone) | None,
+    "off", "low"}"""
     bars = sorted(b for b in bars if b and b[0] is not None and 0 <= b[0] < 390)
     out = {"touch": None, "buy": None, "off": False, "low": None}
     if now_min is not None:
         bars = [b for b in bars if b[0] < now_min]
-    if not bars:
+    if not bars or not zones:
         return out
     c = {}                                       # 5-minute candles: open, high, low, close
     for b in bars:
@@ -307,10 +316,10 @@ def check_gapday5(bars, top, pc, now_min=None):
         else:
             c[w][1] = max(c[w][1], b[2]); c[w][2] = min(c[w][2], b[3]); c[w][3] = b[4]
     done = [w for w in sorted(c) if now_min is None or (w + 1) * GD_CANDLE <= now_min]
-    low, touch_high = None, None
+    low, touch = None, None                      # touch = (the last touch candle's high, its zone)
     for w in done:
         o, h, lo, cl = c[w]
-        if (w + 1) * GD_CANDLE > GD_LAST_END and out["buy"] is None:
+        if (w + 1) * GD_CANDLE > GD_LAST_END:
             break                                # past 10:30: no buy today
         low = lo if low is None else min(low, lo)
         if pc and lo < pc:                       # the gap filled before a buy (this candle included)
@@ -318,13 +327,14 @@ def check_gapday5(bars, top, pc, now_min=None):
             out["low"] = low
             return out
         prev = c.get(w - 1)
-        if touch_high is not None and prev is not None and cl > prev[1] and cl > touch_high:
-            out["buy"] = ((w + 1) * GD_CANDLE, cl, low, w * GD_CANDLE, prev[1], touch_high)
+        if touch is not None and prev is not None and cl > prev[1] and cl > touch[0] and cl > touch[1][0]:
+            out["buy"] = ((w + 1) * GD_CANDLE, cl, low, w * GD_CANDLE, prev[1], touch[0], touch[1])
             out["low"] = low
             return out
-        if lo <= top:
-            touch_high = h
+        hit = [z for z in zones if lo <= z[3]]
+        if w > 0 and hit:                        # the 9:30 candle's dip is no touch (BIIB Dec 3)
+            touch = (h, min(hit, key=lambda z: z[0]))
             if out["touch"] is None:
-                out["touch"] = (w * GD_CANDLE, lo)
+                out["touch"] = (w * GD_CANDLE, lo, touch[1])
     out["low"] = low if low is not None else min(b[3] for b in bars)
     return out
