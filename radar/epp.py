@@ -309,7 +309,12 @@ def base_zone(op, hi21, hc21, gaps, adr):
     g = [x for x in (gaps or []) if op and x[0] < op]
     if g:
         top, bot, d = max(g, key=lambda x: x[0])
-        return [(top, bot, f"gap area ({d} gap down)", touch_line(top, adr))]
+        try:
+            import datetime
+            d = datetime.date.fromisoformat(d[:10]).strftime("%b %d").replace(" 0", " ")   # "Nov 5"
+        except ValueError:
+            pass
+        return [(top, bot, f"{d} gap-down", touch_line(top, adr))]
     return []
 
 

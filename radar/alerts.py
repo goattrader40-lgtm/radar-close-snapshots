@@ -2467,7 +2467,7 @@ def eppgr_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_o
         adr = _ADR.get(sym) or r.get("adr")
         title = f"{sym} EP PULLBACK BUY - GAP RETEST ${px:.2f}"
         msg = (f"the {epp.hhmm(start)}-{epp.hhmm(end)} 5-minute candle closed ${px:.2f} above the previous candle's high ${ph:.2f}, the last touch"
-               f" candle's high ${th:.2f} and {zt(zb)} (highest close - highest high)" + (" · the morning after the touch day" if start == 0 and carry else "")
+               f" candle's high ${th:.2f} and {zt(zb)}" + (" (the gap-down day's open or close - the day before's low)" if zb[2].endswith("gap-down") else " (highest close - highest high)") + (" · the morning after the touch day" if start == 0 and carry else "")
                + f" · stop ${stop:.2f}, the low since the touch: risk {risk:.1f}%" + (f" = {risk / adr:.1f} ADR" if adr else "") + f" · {ep}")
         memo[kb] = {"stop": stop, "entry": px, "title": title, "msg": msg}
         out.append((kb, title, msg, "high", tvs))
@@ -2588,7 +2588,7 @@ def find_gapday(live, doc, now, sent, state, bars_of=None, fast=False):
             continue
         res = epp.check_gapday5(bars, zones, prev, now_min=nowm)
         zt = lambda z: f"its {z[2]} zone ${z[1]:.2f}-{z[0]:.2f}"
-        zone = " and ".join(zt(z) for z in zones) + (" (the gap-down area)" if zones[0][2].startswith("gap") else " (highest close - highest high)")
+        zone = " and ".join(zt(z) for z in zones) + (" (the gap-down day's open or close - the day before's low)" if zones[0][2].endswith("gap-down") else " (highest close - highest high)")
         if res["off"]:
             memo[f"{sym}:off"] = True
             print(f"{sym}: gap-day retest off (the gap filled: under ${prev:.2f})")
@@ -2615,7 +2615,7 @@ def find_gapday(live, doc, now, sent, state, bars_of=None, fast=False):
                         f"back at {zt(zr)} on the {epp.hhmm(t0)} 5-minute candle (low ${low0:.2f}; a touch = within {epp.GD_TOUCH_ADR:g} ADR (at most {epp.GD_TOUCH_MAX_PCT:g}%) over"
                         f" ${zr[0]:.2f}, up to ${zr[3]:.2f}) · opened ${op:.2f} (gap {gap:+.1f}%) · now ${price:.2f}"
                         f" · the buy: the first 5-minute candle that closes above the previous candle's high, the last touch candle's"
-                        f" high and the zone's high ${zr[0]:.2f}, by 10:30 · stop: today's low, now ${res['low']:.2f} · off under yesterday's close ${prev:.2f}", "default", tvs))
+                        f" high and the zone's high ${zr[0]:.2f}, by {epp.hhmm(epp.GD_LAST_END)} · stop: today's low, now ${res['low']:.2f} · off under yesterday's close ${prev:.2f}", "default", tvs))
     return out
 
 # ───────── parabolic shorts (the user, Nov 28 2026) ─────────
