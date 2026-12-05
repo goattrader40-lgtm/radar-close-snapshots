@@ -19,6 +19,8 @@
 set -e
 CMD="$1"
 case "$CMD" in
+  "orh retestnov")   # the same, only Nov 1 2026 on, each changed buy point listed
+    RETEST_SINCE=2026-11-01 bash scanner/retestadr.sh;;
   "orh retestadr")   # the retest ADR study (test/retest-adr only, Dec 5 2026; the workflow file is at its size limit)
     bash scanner/retestadr.sh;;
   hvol)     # every stock's record volume (radar/hvol.py) -> radar-data hvol.json (the Saturday job's run, by hand)

@@ -99,6 +99,10 @@ def main():
     a_ = ap.parse_args()
     A, groups, GS, cal, S = launch.load(a_.bars, a_.stocks)
     keys = sorted({(s, i) for s, i, k, gs, gn in launch.detect(A, groups, GS, cal, S)})
+    since = os.environ.get("RETEST_SINCE")       # only the buy points from this day on, each listed (the user, Dec 5 2026)
+    if since:
+        VARIANTS[:] = VARIANTS[:2]
+        keys = [(s, i) for s, i in keys if A[s].st.dates[min(i + 61, A[s].st.c.size - 1)] >= since]
     keep = {k: L[k] for k in ("retest_away_adr", "retest_pull_adr", "retest_away_high")}
     res, base, dates = {}, None, [d for a in A.values() for d in (a.st.dates[0], a.st.dates[-1])]
     for name, aw, pl, hi in VARIANTS:
@@ -111,6 +115,17 @@ def main():
                          dropped=summ([v for k, v in base.items() if k not in got]),
                          by_kind={kd: summ([v for k, v in got.items() if k[0] == kd]) for kd in ("Retest", "Breakout undercut & reclaim")},
                          new_examples=[f"{kd} {s} {A[s].st.dates[j]}" for kd, s, j in sorted(k for k in got if k not in base)][:40])
+        if since:
+            def row(k, v, tag):
+                kd, s_, j = k
+                st_ = A[s_].st
+                return dict(change=tag, kind=kd, sym=s_, day=st_.dates[j], close=round(float(st_.c[j]), 2), low=round(float(st_.l[j]), 2),
+                            r_21ema=None if v["r_u21"] is None else round(v["r_u21"], 2), r_10ema=None if v["r_u10"] is None else round(v["r_u10"], 2),
+                            best_pct_20d=round(100 * (st_.h[j + 1:j + 21].max(initial=st_.c[j]) / st_.c[j] - 1), 1))
+            res[name]["list"] = sorted([row(k, v, "added") for k, v in got.items() if k not in base and A[k[1]].st.dates[k[2]] >= since]
+                                       + [row(k, v, "dropped") for k, v in base.items() if k not in got and A[k[1]].st.dates[k[2]] >= since],
+                                       key=lambda r: (r["day"], r["sym"]))
+            res[name]["same_since"] = len([k for k in got if k in base and A[k[1]].st.dates[k[2]] >= since])
         print(name, res[name]["all"], "new", res[name]["new"], flush=True)
     L.update(keep)
     json.dump(dict(launches=len(keys), first=min(dates), last=max(dates), variants=res), open(a_.out, "w"), indent=1)
