@@ -4999,6 +4999,17 @@ defCalc('industry_perf', {
     return m;
   };
   const wWhy = (w) => 'W since ' + fDate(w.date).replace(/, \d{4}$/, '') + (w.news ? ' (' + w.news + ' news' + (w.catalyst ? ': ' + w.catalyst : '') + ')' : '');
+  /* GitHub's job's power day / EP rules (radar/alerts.py find, the user, Nov 21 2026): a 5%+ gap on a 2.2x+ pace (power: 8%+,
+     up 10%+, 3x+), over the 50 EMA, $10+, over the highest close of the last 21 sessions (opened under it: the job also needs
+     the 3-minute opening range high). A stock that meets them gets the job's alert, not this page's catalyst gap or A launch */
+  const jobEp = (doc, r) => {
+    const w = (doc.watch || {})[r.symbol] || [], s50 = w[4], hc21 = (doc.watch_close_high_21d || {})[r.symbol], R = doc.rules || {};
+    const base = r.gap !== null && (!s50 || r.price > s50) && r.price >= 10 && (!hc21 || r.price > hc21);
+    /* or it had its power day / EP alert today already (the job's or this page's): no catalyst gap after it fades */
+    const re = new RegExp('^' + r.symbol.replace('.', '\\.') + ':(power|ep)(back\\d{4})?$');
+    let had = false; try { had = ((SRV && SRV.date === todayNY() && SRV.items) || []).some((it) => re.test(it.key)) || loadDay('sent', '[]').some((k) => re.test(k)); } catch (e) { /* no record */ }
+    return had || base && ((r.rv >= 2.2 && r.gap >= 5) || (r.rv >= (R.power_rv || 4) && r.gap >= (R.power_gap || 8) && r.chg >= (R.power_chg || 10)));
+  };
   const liveAlerts = () => {
     const doc = st('launch').status === 'ok' ? st('launch').data : null;
     if (!doc || !LIVE_ON || !LIVE || !LIVE.rows) return [];
@@ -5030,7 +5041,7 @@ defCalc('industry_perf', {
       if (power) out.push([r.symbol + ':power', pre + r.symbol + ' POWER DAY' + (r.earnings ? ' on earnings' : ''), facts + crossed + neglect + ' · ' + (r.group || 'no group') + post, r.tv_symbol]);
       else if (r.epiv) out.push([r.symbol + ':ep', pre + r.symbol + ' EPISODIC PIVOT' + (r.earnings ? ' on earnings' : ''),
         facts + ' · over its 1-month high ' + fPrice(r.pivot) + crossed + neglect + ' · grade so far ' + r.grade + ' · ' + (r.group || 'no group') + post, r.tv_symbol]);
-      else {
+      else if (!jobEp(doc, r)) {
         if (r.ep) out.push([r.symbol + ':catalyst', pre + r.symbol + ' CATALYST GAP: ' + (r.earnings ? 'earnings' : 'news? (no earnings)') + ', over its 50 EMA & 200 SMA',
           facts + crossed + neglect + ' · base high ' + fPrice(r.pivot) + (r.bo ? ' cleared (grade so far ' + r.grade + ')' : ' not cleared yet: 2nd alert when it is') + ' · ' + (r.group || 'no group') + post, r.tv_symbol]);
         if ((r.grade === 'A+' || r.grade === 'A') && (r.chg >= R.min_chg && r.rv >= R.min_rv)) out.push([r.symbol + ':launch', pre + r.symbol + ' ' + r.grade + ' launch', facts + (r.earnings ? ' · EARNINGS' : '') + ' · through its base high ' + fPrice(r.pivot) + crossed + ' · ' + (r.group || 'no group') + post, r.tv_symbol]);
@@ -5736,6 +5747,13 @@ defCalc('industry_perf', {
         log = log.concat(srv).map((x, i) => [x, i]).sort((a, c) => (mnOf(c[0]) - mnOf(a[0])) || (a[1] - c[1])).map((p) => p[0]);
       }
     } catch (e) { PART_ERR['GitHub record'] = String((e && e.message) || e).slice(0, 140); }
+    /* one alert a stock for its gap (the user, Dec 5 2026, PD Dec 4: the job's POWER DAY and this page's own CATALYST GAP both
+       showed, and both dropped out): a power day / EP stands for the stock's catalyst gap and A launch, as in GitHub's job */
+    try {
+      const keyAt = (x) => { const i = x.lastIndexOf(TABMARK); return i >= 0 ? x.slice(i + 3) : ''; };
+      const epSyms = new Set(log.map(keyAt).filter((k) => /^[^:]+:(power|ep)(back\d{4})?$/.test(k)).map((k) => k.split(':')[0]));
+      if (epSyms.size) log = log.filter((x) => { const m = /^([^:]+):(catalyst|launch)$/.exec(keyAt(x)); return !(m && epSyms.has(m[1])); });
+    } catch (e) { /* keep the log as it is */ }
     const q = ($('#ln-alert-search').value || '').trim().toUpperCase();
     const ldoc = st('launch').status === 'ok' ? st('launch').data : null;
     const lag = new Set(ldoc ? (ldoc.laggards || []).map((r) => r.symbol) : []);
@@ -5990,7 +6008,7 @@ defCalc('industry_perf', {
     const newsLink = (u) => { const a = h('a', 'al-news', '📰 news'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.title = u; a.addEventListener('click', (e) => e.stopPropagation()); return a; };
     const lineEl = (o, text, cls, more, where) => {
       const li = h('li', [cls || '', o.trig ? 'al-trig' : '', o.sym ? 'al-click' : '', more ? 'al-pm' : ''].filter(Boolean).join(' '));
-      if (o.tab) li.append(h('span', 'al-src', SHORT[o.tab]));
+      if (o.src || o.tab) li.append(h('span', 'al-src', o.src || SHORT[o.tab]));
       const u = urlOf(text);
       li.append(document.createTextNode(u ? text.replace(' · 📰 ' + u, '') : text));
       if (u) { li.append(' '); li.append(newsLink(u)); }
@@ -6107,7 +6125,10 @@ defCalc('industry_perf', {
         const isEbd = (o) => / EARNINGS BREAKDOWN /.test(o.head);       /* also a READY line or a stepped-down short in 👀 */
         const outNote = (x) => { const l = lostOf(lineKey(x)); return l ? ' · out ' + hm12(l.at) + (l.price ? ' at ' + fPrice(l.price) : '') + ' · ' + (typeof l.why === 'string' && / /.test(l.why) ? l.why : /:para/.test(lineKey(x)) ? 'its stop (the day\'s high at the short) was traded' : /:epb(10|21|gr)$/.test(lineKey(x)) ? 'its stop (today\'s low at the buy) was hit'
           : boxOf0(x) === 'd' ? (l.why === 'stop' ? 'its stop (the first candle\'s high) was hit: out for the day' : 'back over its first candle\'s low') : 'on'.includes(boxOf0(x)) ? 'no longer meets your settings for this box' : 'no longer meets its box\'s rule') : ''; };
-        lines.forEach((o) => list.append(lineEl(code === 'm' ? Object.assign({}, o, { tab: '' }) : o, code === 'z' ? o.head.replace(' EARNINGS BREAKDOWN', '') + outNote(o.x) : code === 'd' ? (boxTag(o.x) + o.head).replace(' EARNINGS BREAKDOWN', '') : boxTag(o.x) + o.head,
+        /* ↓ Dropped out: the chip says the box the alert fell out of (the user, Dec 5 2026: PD's power day read "Launches", "it was ep") */
+        const FROM = { touch: '↩️ Pullback', o: '📈 Morning', n: '📊 Not in trend', p: '🎯 Pattern', l: '🚀 Launch', e: '⚡ EP', b: '↩️ Pullback', d: '🔻 Short', h: '👀 Heads-up', m: '⏰ Pre-market', t: '🔥 Themes', g: '👥 Groups' };
+        const fromOf = (x) => FROM[/:touch$/.test(lineKey(x)) ? 'touch' : boxOf0(x)] || '';
+        lines.forEach((o) => list.append(lineEl(code === 'm' ? Object.assign({}, o, { tab: '' }) : code === 'z' && fromOf(o.x) ? Object.assign({}, o, { src: fromOf(o.x) }) : o, code === 'z' ? o.head.replace(' EARNINGS BREAKDOWN', '') + outNote(o.x) : code === 'd' ? (boxTag(o.x) + o.head).replace(' EARNINGS BREAKDOWN', '') : boxTag(o.x) + o.head,
           (o.star ? 'al-star' : '') + (isEbd(o) || code === 'z' ? ' al-wrap' : ''), code === 'm')));
         if (!lines.length) list.append(h('li', 'al-none', 'None yet'));
         if ((code === 'z' || code === 'h' || code === 'p' || code === 'e') && lines.length) {
