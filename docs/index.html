@@ -466,7 +466,7 @@
       <div class="tgr-card" id="themes-card">
         <div class="tgr-cardhead"><h2 id="themes-h">Themes</h2></div>
         <details class="tgr-legend tgr-more" data-key="themes"><summary>About this table (ranks, vs ETF, strength)</summary>
-        <p class="tgr-note">Ranked across all themes; click any column to sort. <b>vs ETF</b> = the theme's move minus its area's main ETF (SMH for AI &amp; semis, IGV for software…), so it shows which themes lead or lag their area. Pick "By area" in Layout to see each area under its main ETF. Your baskets, each with any extra names that pass the same co-movement test, plus auto groups the test found on its own. Only liquid names count and show: market cap $700M+, 20-day average volume 700K+ shares, 20-day average $ volume $20M+. Strength = how tightly the whole group moves together: <span class="tgr-sdot s1"></span>0.6+ tight pack (Cybersecurity is 0.63), <span class="tgr-sdot s2"></span>0.45–0.6, <span class="tgr-sdot s3"></span>looser. Click a theme to list its names, or an industry chip to jump to that industry. <b>Rank</b> = after each close, every theme is ranked against all the other themes (and every industry against the other industries) on its stocks' median 1-, 3- and 6-month moves, the way Qullamaggie ranks groups; ▲▼ = places gained or lost in a week. <b>Tier</b>: <span class="tgr-up">★ Top</span> = the top 3%, <span class="tgr-up">Strong</span> = the top 3–10%. In 2 years of data, 5%+ gap-ups in a Top group ran 20%+ within 20 days 44% of the time (Strong 37%, the rest 28–29%), launches 35% (Strong 31%, the rest 21–23%); below the top 10% no group did better than the bottom half, so there is no tier there.</p>
+        <p class="tgr-note">Ranked across all themes; click any column to sort. <b>vs ETF</b> = the theme's move minus its area's main ETF (SMH for AI &amp; semis, IGV for software…), so it shows which themes lead or lag their area. Pick "By area" in Layout to see each area under its main ETF. Your baskets, each with any extra names that pass the same co-movement test, plus auto groups the test found on its own. Only liquid names count and show: market cap $700M+, 20-day average volume 700K+ shares (500K+ is enough at $50M+ a day), 20-day average $ volume $20M+. Strength = how tightly the whole group moves together: <span class="tgr-sdot s1"></span>0.6+ tight pack (Cybersecurity is 0.63), <span class="tgr-sdot s2"></span>0.45–0.6, <span class="tgr-sdot s3"></span>looser. Click a theme to list its names, or an industry chip to jump to that industry. <b>Rank</b> = after each close, every theme is ranked against all the other themes (and every industry against the other industries) on its stocks' median 1-, 3- and 6-month moves, the way Qullamaggie ranks groups; ▲▼ = places gained or lost in a week. <b>Tier</b>: <span class="tgr-up">★ Top</span> = the top 3%, <span class="tgr-up">Strong</span> = the top 3–10%. In 2 years of data, 5%+ gap-ups in a Top group ran 20%+ within 20 days 44% of the time (Strong 37%, the rest 28–29%), launches 35% (Strong 31%, the rest 21–23%); below the top 10% no group did better than the bottom half, so there is no tier there.</p>
         </details>
         <div class="tgr-scroll">
           <table class="tgr-table" id="theme-table">
@@ -1530,7 +1530,7 @@ defCalc('theme_perf', {
     const tally = (rs, k) => Object.entries(rs.reduce((o, r) => ((o[r[k]] = (o[r[k]] || 0) + 1), o), {})).sort((a, b) => b[1] - a[1]).map(([n, c]) => n + ' (' + c + ')').join(' | ');
     const bySym = new Map(stocks.map((r) => [r.symbol, r]));
     return themes.map((t) => {
-      const liquid = (s) => { const r = bySym.get(s); return !!r && v(r.mcap_b) >= 0.7 && v(r.avg_vol_20) >= 700000 && v(r.dvol_20_m) >= 20; };   /* 20-day volume and $ (Nov 2 2026) */
+      const liquid = (s) => { const r = bySym.get(s); return !!r && v(r.mcap_b) >= 0.7 && v(r.dvol_20_m) >= 20 && (v(r.avg_vol_20) >= 700000 || (v(r.avg_vol_20) >= 500000 && v(r.dvol_20_m) >= 50)); };   /* 20-day volume and $ (Nov 2 2026); 500K+ shares at $50M+ a day (Dec 4 2026) */
       const coreSyms = String(t.members || '').split(' ').filter(liquid);
       const extSyms = String(t.ext || '').split(' ').filter(liquid);
       const rs = coreSyms.concat(extSyms).map((s) => bySym.get(s));
@@ -1636,8 +1636,8 @@ defCalc('industry_perf', {
     return true;
   };
   const LIST_MAX = 600;
-  /* themes show liquid names only: market cap $700M+, 20-day average volume 700K+ shares, 20-day average $ volume $20M+ */
-  const liquidRow = (r) => { const n = (x) => (x === null || x === undefined || x === '' ? null : Number(x)); return (n(r.mcap_b) ?? 0) >= 0.7 && (n(r.avg_vol_20) ?? 0) >= 700000 && (n(r.dvol_20_m) ?? 0) >= 20; };
+  /* themes show liquid names only: market cap $700M+, 20-day average volume 700K+ shares (500K+ at $50M+ a day, Dec 4 2026), 20-day average $ volume $20M+ */
+  const liquidRow = (r) => { const n = (x) => (x === null || x === undefined || x === '' ? null : Number(x)); return (n(r.mcap_b) ?? 0) >= 0.7 && (n(r.dvol_20_m) ?? 0) >= 20 && ((n(r.avg_vol_20) ?? 0) >= 700000 || ((n(r.avg_vol_20) ?? 0) >= 500000 && (n(r.dvol_20_m) ?? 0) >= 50)); };
 
   /* ───────── helpers ───────── */
   const $ = (s) => document.querySelector(s);
