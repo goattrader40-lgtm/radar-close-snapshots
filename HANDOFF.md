@@ -87,6 +87,11 @@ alone.
   shown, plus theme is wrong (old one)": Software · other #40/211 (#8/47, no tag) -> AI Software & Data #32/117 #1/10, Top
   leader; also PVH, AEO, NTAP, PATH moved off "· other". Playwright on the merged page: GTLB row as above, no page errors.
   Rules workbook row "Earnings tab" (G2).
+- **LIVE (the user's "Go live", Sun Dec 6 2026; merge of test/excel-retest-sheet): the alert log Excel's sheet "Breakout &
+  retest"** (the user: "add to excel, so i dont ask again"): base high (bodies' top = the level; wick high = zone top),
+  breakout (a close over the wick high), band, zone (1.5 ADR under the bodies' top to the wick high), pullback candidate (a
+  close 1.25 ADR over the bodies' top, then a low 1.5 ADR under the high), touch, 15-minute BUY, 3:45 PM backup, retest
+  held, with PTRN Dec 2-4. Keep radar/alert_log.py in step with scanner/launch.py and radar/epp.py check_level15.
 - **Answered**: read-out order (now in the Excel sheet); PTRN Dec 4 RETEST BUY (15-min) came at 11:19 for the 10:00
   candle (closed $21.75 over the 9:45 high $21.50, the last touch close $21.24, the level $21.36, VWAP): the rule went live
   10:32 AM and the day job ran its 8:24 AM code until another session restarted it at 11:19 (one-time, go-live day).
