@@ -279,6 +279,33 @@ def build_xlsx(out_dir):
                  "A stock gets a power day OR an episodic pivot in one check, never both; an EP can be followed later by a power day, not the reverse."]:
         ro.append(["", line])
     ro.column_dimensions["A"].width, ro.column_dimensions["B"].width, ro.column_dimensions["C"].width = 7, 95, 90
+    # the base breakout and its retest, with PTRN Dec 2-4 2026 (the user, Dec 6 2026: "base breakout retest explain, add to
+    # excel, so i dont ask again, with your example it was clear"); from scanner/launch.py (rlv, retest zone, retest_try) and
+    # radar/epp.py check_level15: keep in step when those rules change
+    br = wb.create_sheet("Breakout & retest")
+    br.append(["Step", "Rule", "PTRN example (broke out Dec 2 2026, retest Dec 4; ADR 7%)"])
+    for c in br[1]:
+        c.font, c.fill = bold, fill
+    for line in [
+        ("Base high: bodies' top", "The highest candle body of the base (each day the higher of its open and close). THIS is the breakout level every retest rule uses", "$21.36"),
+        ("Base high: wick high", "The highest point of the base. Only the top of the band / zone", "$22.19"),
+        ("Breakout", "A CLOSE over the wick high (within 0.5% over it = a breakout with caution). A close over the bodies' top but under the wick high is NOT a breakout: the level does not change", "Dec 2: closed over $22.19"),
+        ("Band (the level)", "Bodies' top to wick high", "$21.36 - $22.19"),
+        ("Retest zone (where a touch counts)", "From 1.5 ADR under the bodies' top up to the wick high: the band plus room for a dip a bit under the base (an undercut)", "$19.12 - $22.19"),
+        ("Pullback candidate", "After the breakout it CLOSED 1.25 ADR or more over the bodies' top, then the pullback's low is 1.5 ADR or more under the highest high since the breakout; from the day after the breakout", "Met: the zone was armed for Dec 4"),
+        ("Touch", "A low into the zone (at or under the wick high)", "9:30 candle low $20.96"),
+        ("Off for the day", "A low under the zone's bottom before a buy", "Low $20.71 stayed over $19.12: still on"),
+        ("Heads-up", "The price in the zone: 'pulling back to its breakout level' (+ the 10 / 21 / 50 EMA when they sit at the level)", "9:35 $21.48: + 10 EMA & 21 EMA"),
+        ("15-minute BUY (from 10:00)", "The first 15-minute candle after a touch candle that CLOSES over: the previous candle's high, the last touch candle's close, the bodies' top and VWAP. Stop = the lowest low since the touch", "10:00 candle closed $21.75 over $21.50 (9:45 high), $21.24 (last touch close), $21.36, VWAP: BUY, stop $20.71"),
+        ("3:45 PM backup", "No 15-minute BUY that day: the price holding over the bodies' top and the 21 EMA into the close (says over or UNDER VWAP)", "Not needed: the 15-minute BUY came first (one buy a day)"),
+        ("Retest held (evening scan)", "The day CLOSES back over the bodies' top and the 21 EMA (over the 10 EMA, unless the low tested the 21 EMA and reclaimed it)", "Dec 4 closed $22.74, over $21.36"),
+        ("Only the highest CLOSE counts for holding", "Holding = closes over the bodies' top ($21.36); a close over the wick high ($22.19) is not needed", ""),
+    ]:
+        br.append(list(line))
+    for row in br.iter_rows(min_row=2):
+        for c in row:
+            c.alignment = Alignment(wrap_text=True, vertical="top")
+    br.column_dimensions["A"].width, br.column_dimensions["B"].width, br.column_dimensions["C"].width = 30, 90, 60
     path = os.path.join(out_dir, "alerts_log.xlsx")
     wb.save(path)
     print(f"{path}: {len(rows)} alerts, {len(days)} days")
