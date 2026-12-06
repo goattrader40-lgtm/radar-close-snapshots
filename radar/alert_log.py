@@ -16,7 +16,8 @@ keeps its kind and says BACK ON. Not in it: the portal's own alerts (they live i
 heads-ups (eod_alerts.py, sent after the close, not kept in alerts.json); the batch lines ("12 more heads-ups") are left
 out because each of their alerts has its own row.
 """
-import collections, json, os, re, sys
+import collections, datetime, json, os, re, subprocess, sys
+from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -61,6 +62,82 @@ def price_of(msg, title):
     return None
 
 
+REPO = os.path.dirname(HERE)
+
+
+def morning_launch(date):
+    """the evening scan's launch.json the alerts of that date used: the last version committed before 9:25 AM ET that day
+    (git history of setups/launch.json; the job fetches a few days of it), else the file on disk, else None"""
+    at = datetime.datetime.fromisoformat(date + "T09:25").replace(tzinfo=ZoneInfo("America/New_York")).isoformat()
+    try:
+        sha = subprocess.run(["git", "-C", REPO, "log", "-1", "--format=%H", f"--before={at}", "--", "setups/launch.json"],
+                             capture_output=True, text=True, check=True).stdout.strip()
+        if sha:
+            return json.loads(subprocess.run(["git", "-C", REPO, "show", f"{sha}:setups/launch.json"],
+                                             capture_output=True, text=True, check=True).stdout)
+    except (subprocess.CalledProcessError, ValueError, OSError):
+        pass
+    path = os.path.join(REPO, "setups", "launch.json")
+    if os.path.exists(path):
+        print(f"{date}: no launch.json from before that morning in the git history: the ranks are from the file on disk")
+        return json.load(open(path))
+    return None
+
+
+def ranks_of(doc, syms):
+    """{symbol: [theme or group, its rank text, RS]} as the alerts saw them (the user, Dec 6 2026: "tickers theme as a column,
+    and rs of ticker, and rating of group"). The group: the best-ranked of the stock's themes and its industry group, as the
+    portal's Group rank column; an industry's '· other' leftover group only for a stock with no ranked theme (as the Earnings
+    tab, Dec 6 2026); an industry group that is the same pack as a theme shows the theme"""
+    gr = (doc or {}).get("group_rank") or {}
+    rows, rs = gr.get("rows") or [], gr.get("rs") or {}
+    themes = {r["group"]: r for r in rows if r.get("kind") == "theme"}
+    member = collections.defaultdict(list)
+    for r in rows:
+        for s in set(str(r.get("order_all") or r.get("order") or "").split()):
+            member[s].append(themes.get(r.get("same_as")) or r if r.get("kind") == "ind" and r.get("same_as") else r)
+    eff = lambda g: min(g["pct"], 89.9) if g.get("loose") else g["pct"]
+    out = {}
+    for s in syms:
+        c = sorted(member.get(s, []), key=lambda g: (-eff(g), g["rank"]))
+        g = c[0] if c else None
+        if g and g.get("loose"):
+            g = next((x for x in c if x.get("kind") == "theme"), g)
+        txt = ""
+        if g:
+            txt = ("★ Top " if g.get("tier") == "Top" else "Strong " if g.get("tier") == "Strong" else "") + f"#{g['rank']}/{g['of']}"
+        out[s] = [g["group"] if g else "", txt, rs.get(s)]
+    return out
+
+
+def end_of_day(day, key, kind, title):
+    """('Dropped', 'h:mm AM', price) / ('Held', '', None) / ('heads-up', '', None) / ('', '', None): where a trigger stood at
+    the close, from the job's own check (alerts.json lost / hold; the portal's ↓ Dropped out box shows the same). VERX Dec 4
+    2026: breakout 9:35 $19.14, back under its buy point $18.66 at 3:14 PM ($18.64): Dropped"""
+    sym, base, back = kind_of(key)
+    if sym in ("grp", "thm") or back:
+        return ("", "", None)
+    # a failed try: the portal files it under ↓ Dropped out ("touched its buy point, back under", a gap out of base OUT at
+    # 9:50 or under the base high at the opening print, an HVE pace faded at 9:50); an HVE CONFIRMED at 9:50 stays in ⚡
+    if base in ("touch", "gobopen") or (base == "gob950" and " gap out of base: OUT" in title) or (base == "hve950" and "faded" in title):
+        return ("Dropped", "", None)
+    if base == "hve950":
+        return ("Held", "", None)
+    if kind != "trigger":
+        return ("heads-up", "", None)
+    if "lost" not in day:                           # a day saved before Dec 6 2026: the state wasn't kept
+        return ("", "", None)
+    lost = (day.get("lost") or {}).get(key) or ((day.get("ebd_stopped") or {}).get(key) if base.startswith("ebd") else None)
+    if lost:
+        at = lost.get("at", "") if isinstance(lost, dict) else ""
+        hm = ""
+        if at:
+            h, m = map(int, at.split(":")[:2])
+            hm = f"{(h % 12) or 12}:{m:02d} {'AM' if h < 12 else 'PM'}"
+        return ("Dropped", hm, lost.get("price") if isinstance(lost, dict) else None)
+    return ("Held", "", None)
+
+
 def rows_of(day):
     out = []
     for it in day.get("items") or []:
@@ -72,7 +149,9 @@ def rows_of(day):
         out.append({"date": day.get("date"), "time": it.get("time") or "", "symbol": "" if sym == "grp" else sym,
                     "type": type_words(key, title), "kind": it.get("kind") or "",
                     "back": back, "title": title, "price": None if sym == "grp" else price_of(msg, title),
-                    "text": msg, "key": key, "tv": it.get("tv") or ""})
+                    "text": msg, "key": key, "tv": it.get("tv") or "",
+                    "rank": (day.get("ranks") or {}).get(sym) or ["", "", None],
+                    "eod": end_of_day(day, key, it.get("kind") or "", title)})
     return out
 
 
@@ -82,9 +161,14 @@ def save_day(src, out_dir):
     if not date or not re.match(r"\d{4}-\d{2}-\d{2}$", date):
         sys.exit(f"{src}: no date")
     keep = {"date": date, "items": day.get("items") or [], "log": day.get("log") or []}
+    # where each trigger stood at the close (the job's hold check; Dec 6 2026) and the ranks the alerts saw
+    for k in ("lost", "back", "hold", "ebd_stopped"):
+        keep[k] = day.get(k) or {}
     path = os.path.join(out_dir, "days", date + ".json")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     old = json.load(open(path)) if os.path.exists(path) else None
+    syms = sorted({kind_of(it.get("key") or "")[0] for it in keep["items"]} - {"grp", "thm", "summary", ""})
+    keep["ranks"] = (old or {}).get("ranks") or ranks_of(morning_launch(date), syms)
     if old and len(old.get("items") or []) > len(keep["items"]):
         print(f"{date}: the saved copy has more alerts ({len(old['items'])} vs {len(keep['items'])}): kept")
         return False
@@ -108,20 +192,24 @@ def build_xlsx(out_dir):
     wb = Workbook()
     ws = wb.active
     ws.title = "All alerts"
-    head = ["Date", "Time (ET)", "Symbol", "Alert type", "Heads-up / Trigger", "Back on?", "Price in the alert", "Alert title",
-            "Full alert text", "Chart"]
-    widths = [11, 9, 9, 34, 12, 9, 11, 60, 90, 9]
+    head = ["Date", "Time (ET)", "Symbol", "Alert type", "Heads-up / Trigger", "Back on?", "Price in the alert",
+            "End of day", "Dropped at", "Dropped price", "Theme / group", "Group rank", "RS", "Alert title", "Full alert text", "Chart"]
+    widths = [11, 9, 9, 34, 12, 9, 11, 10, 10, 10, 30, 14, 6, 60, 90, 9]
     ws.append(head)
     bold, fill = Font(bold=True), PatternFill("solid", fgColor="DDEBF7")
     for c in ws[1]:
         c.font, c.fill = bold, fill
     for r in rows:
+        eod, rk = r["eod"], r["rank"]
         ws.append([r["date"], r["time"], r["symbol"], r["type"], r["kind"], "BACK ON" if r["back"] else "", r["price"],
-                   r["title"], r["text"], "chart" if r["tv"] else ""])
+                   eod[0], eod[1], eod[2], rk[0], rk[1], rk[2], r["title"], r["text"], "chart" if r["tv"] else ""])
+        n = ws.max_row
         if r["tv"]:
-            c = ws.cell(row=ws.max_row, column=10)
+            c = ws.cell(row=n, column=16)
             c.hyperlink, c.font = "https://www.tradingview.com/chart/?symbol=" + r["tv"], Font(color="0563C1", underline="single")
-        ws.cell(row=ws.max_row, column=7).number_format = "0.00"
+        ws.cell(row=n, column=7).number_format = ws.cell(row=n, column=10).number_format = "0.00"
+        if eod[0] in ("Dropped", "Held"):
+            ws.cell(row=n, column=8).font = Font(bold=True, color="C00000" if eod[0] == "Dropped" else "2E7D32")
     for i, w in enumerate(widths, 1):
         ws.column_dimensions[get_column_letter(i)].width = w
     ws.freeze_panes = "D2"
@@ -150,6 +238,12 @@ def build_xlsx(out_dir):
         "Filter: the arrows on the header row (e.g. Symbol = FFIV, or Alert type = episodic pivot).",
         "Price in the alert: the price its text gives (the 'now' price when it says one); empty for group moves.",
         "BACK ON: the alert met its rules again later that day (its first alert has its own row).",
+        "End of day: where a trigger stood at the close (the job's own check, the same as the portal's boxes): Dropped = out of its",
+        "box (Dropped at / Dropped price: when it last fell out), Held = still meeting its rules; heads-up = not tracked. A failed",
+        "try ('touched its buy point, back under', a gap out of base OUT) is Dropped. Days saved before Dec 7 2026 have it only from Dec 4 on.",
+        "Theme / group, Group rank, RS: as the alerts saw them (the evening scan before that morning): the best-ranked of the",
+        "stock's themes and its industry group (an industry's '· other' leftover group only with no ranked theme); ★ Top = top 3%,",
+        "Strong = 3-10%. RS = market rank 1-99.",
         "Not in it: the portal's own alerts (they live in the browser only), the evening heads-ups sent after the close,",
         "and the batch lines ('12 more heads-ups'): each of their alerts has its own row.",
         "The saved day files (logs/alerts/days) keep each day's full log too."]:
