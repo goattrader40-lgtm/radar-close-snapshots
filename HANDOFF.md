@@ -92,6 +92,16 @@ alone.
   breakout (a close over the wick high), band, zone (1.5 ADR under the bodies' top to the wick high), pullback candidate (a
   close 1.25 ADR over the bodies' top, then a low 1.5 ADR under the high), touch, 15-minute BUY, 3:45 PM backup, retest
   held, with PTRN Dec 2-4. Keep radar/alert_log.py in step with scanner/launch.py and radar/epp.py check_level15.
+- **AGREED, NOT BUILT (the user, Dec 6 2026; next: "test it" + 2-year check, both agreed): FLAT TOP BREAKOUT and the
+  flat-top band for retests** (PTRN: "that purple zone is the retest zone, wick is way disconnected from base"). (1) flat top
+  = 3+ tries of one ceiling inside the base, a try = a high within 0.25 ADR of it (ADR, not %; days in a row = one try, as
+  flat_touches); (2) a lone wick day (poked higher once, closed back in the base, never tried again) is left out whole: PTRN
+  Nov 12 (H 22.19, O 21.09, C 20.95); (3) band = the tries' highest close (bottom) to their highest high / body (top): PTRN
+  $20.71 (Nov 23 close) - $21.00 (Nov 13); (4) alert FLAT TOP BREAKOUT when the price trades over the band top, no gap
+  needed, the volume pace stated, no minimum: PTRN Dec 1 (opened 20.32, closed 21.36, 0.7x); (5) the retest rules on this
+  band, touch zone = band +/- X ADR: test X = 0.25 and 0.5 against today's (1.5 under / 0.25 over); PTRN Dec 4 low 20.71.
+  Today's code: launch rlv (scanner/launch.py ~1826) takes the day before the breakout into the bodies' top (PTRN $21.36 =
+  Dec 1's close). The user trades 4%+ ADR names only (FYI; retests start at 3.5%).
 - **Answered**: read-out order (now in the Excel sheet); PTRN Dec 4 RETEST BUY (15-min) came at 11:19 for the 10:00
   candle (closed $21.75 over the 9:45 high $21.50, the last touch close $21.24, the level $21.36, VWAP): the rule went live
   10:32 AM and the day job ran its 8:24 AM code until another session restarted it at 11:19 (one-time, go-live day).
@@ -366,6 +376,8 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 - Stale code comments (comment-only fix, needs a go): scanner/launch.py "from 25% under to 50% over the 200 SMA (over 28%:
   power days only)" and radar/alerts.py find_early "at most 28% over it (50% for a power-day gap)"; live: 60% under, no
   upper limit ["Radar: TradingView alerts question (Dec 5)", above].
+- NEXT (agreed Dec 6, not built): FLAT TOP BREAKOUT + flat-top retest band, zone 0.25 / 0.5 ADR, then the 2-year check
+  ["Radar: TradingView alerts question (Dec 5)", above].
 - Moved to the archive on Dec 5 (check there before raising one):
   - First checks Mon Dec 7 of the gap-day / after-EP gap retest: launch.json watch_gapdowns, ep_pullback.json zones named
     "1 month" / "gap-down", GAP DAY RETEST / GAP RETEST alerts; on watch: the gap-down area (few trades) after a month live,
