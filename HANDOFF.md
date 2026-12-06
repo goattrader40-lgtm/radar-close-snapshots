@@ -81,9 +81,12 @@ alone.
   59 heads-up (VERX breakout Dropped, PD power Dropped, S power Held; S Cybersecurity ★ Top #1/113 RS 96). "Read-out order"
   sheet (the user: "put that into excel in new sheet so i dont ask next time"): the portal's voice order from docs/index.html
   announce() / BOX_RANK: keep it in step when that changes. The job ran on main (success). FIRST CHECK Mon Dec 7 evening.
-- **Test only, waiting for "go live": test/er-theme-tag** (Earnings tab: the tag under the ticker; a "· other" group never
-  beats a ranked theme in Group rank: GTLB Software · other #40/211 -> AI Software & Data #32/117 #1/10, Top leader; 4 more
-  rows: PVH, AEO, NTAP, PATH; Earnings tab only).
+- **LIVE (the user's "earning tab thing go live", Sun Dec 6 2026; main 04ed31b, merge of test/er-theme-tag): the Earnings
+  tab shows the tag under the ticker (as the other tabs, addRole), and its Group rank column shows a ranked theme over an
+  industry's "· other" leftover group (docs/index.html grBestEr; the other tabs keep grBest)**. The user, GTLB: "its tag not
+  shown, plus theme is wrong (old one)": Software · other #40/211 (#8/47, no tag) -> AI Software & Data #32/117 #1/10, Top
+  leader; also PVH, AEO, NTAP, PATH moved off "· other". Playwright on the merged page: GTLB row as above, no page errors.
+  Rules workbook row "Earnings tab" (G2).
 - **Answered**: read-out order (now in the Excel sheet); PTRN Dec 4 RETEST BUY (15-min) came at 11:19 for the 10:00
   candle (closed $21.75 over the 9:45 high $21.50, the last touch close $21.24, the level $21.36, VWAP): the rule went live
   10:32 AM and the day job ran its 8:24 AM code until another session restarted it at 11:19 (one-time, go-live day).
