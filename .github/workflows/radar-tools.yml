@@ -255,3 +255,12 @@ jobs:
           git config user.name "radar-bot"; git config user.email "radar-bot@users.noreply.github.com"
           python3 scanner/fetch.py /tmp/bars.json.gz
           python3 scanner/probe_failhigh.py --bars /tmp/bars.json.gz --out /tmp/probe_failhigh.json && python3 radar/publish.py "fail-high short check" /tmp/probe_failhigh.json
+      - name: Stuck short check (test only, Dec 6 2026)
+        if: ${{ inputs.cmd == 'stuckshort' }}
+        env:
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        run: |
+          git config user.name "radar-bot"; git config user.email "radar-bot@users.noreply.github.com"
+          python3 scanner/fetch.py /tmp/bars.json.gz
+          python3 scanner/probe_stuckshort.py --bars /tmp/bars.json.gz --out /tmp/probe_stuckshort.json && python3 radar/publish.py "stuck short check" /tmp/probe_stuckshort.json
