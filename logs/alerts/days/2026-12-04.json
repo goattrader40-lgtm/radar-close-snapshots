@@ -2110,5 +2110,857 @@
   "15:45 BRKR 21 EMA RETEST holding into the close: back over the 21 EMA $60.16 (the last close's) at $60.86 \u00b7 the buy: at the close, if it holds over it \u00b7 -1.0% \u00b7 vol 1.1x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-11-30) \u00b7 today's low $59.09 under it",
   "15:49 AGIO touched its buy point, back under: traded up to $33.21 today, over the buy point $33.12, now $33.12 (+0.0%) \u00b7 not a breakout yet: that alert comes when it trades over $33.12 at a check \u00b7 +1.2% \u00b7 vol 0.7x \u00b7 3-SETUPS Ready (from 2-POOL 2026-12-02)",
   "15:50 BHVN 21 EMA RETEST holding into the close: back over the 21 EMA $14.30 (the last close's) at $14.45 \u00b7 the buy: at the close, if it holds over it \u00b7 +0.1% \u00b7 vol 0.8x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-11-25) \u00b7 today's low $14.05 under it"
- ]
+ ],
+ "lost": {
+  "BLLN:breakout": {
+   "at": "09:36",
+   "price": 105.81
+  },
+  "S:hve": {
+   "at": "09:37",
+   "price": 31.44
+  },
+  "NXPI:confirm": {
+   "at": "09:39",
+   "price": 280.25
+  },
+  "TOST:breakout": {
+   "at": "09:44",
+   "price": 35.98
+  },
+  "PINS:breakout": {
+   "at": "09:45",
+   "price": 21.66
+  },
+  "PD:power": {
+   "at": "09:53",
+   "price": 17.26
+  },
+  "MIR:breakout": {
+   "at": "09:57",
+   "price": 19.66
+  },
+  "NAMS:breakout": {
+   "at": "10:03",
+   "price": 26.1
+  },
+  "TTD:ep": {
+   "at": "10:04",
+   "price": 15.94
+  },
+  "DBX:breakout": {
+   "at": "10:04",
+   "price": 38.17
+  },
+  "CHYM:gapbase": {
+   "at": "10:05",
+   "price": 35.51
+  },
+  "PRCH:breakout": {
+   "at": "10:05",
+   "price": 22.29
+  },
+  "KYMR:breakout": {
+   "at": "10:12",
+   "price": 179.4
+  },
+  "ARXS:confirm": {
+   "at": "10:19",
+   "price": 56.33
+  },
+  "TTAN:catalyst": {
+   "at": "11:04",
+   "price": 80.69
+  },
+  "CWK:breakout": {
+   "at": "11:09",
+   "price": 14.11
+  },
+  "TOST:gob3": {
+   "at": "11:19",
+   "price": 35.98
+  },
+  "TOST:gapbase": {
+   "at": "11:19",
+   "price": 35.98
+  },
+  "MBGL:breakout": {
+   "at": "11:19",
+   "price": 24.81
+  },
+  "WING:reclaimbo2": {
+   "at": "11:31",
+   "price": 165.6
+  },
+  "ANRO:breakout": {
+   "at": "12:00",
+   "price": 33.48
+  },
+  "VVV:breakout": {
+   "at": "12:05",
+   "price": 39.41
+  },
+  "KD:breakout": {
+   "at": "12:20",
+   "price": 17.95
+  },
+  "COMP:breakout": {
+   "at": "12:30",
+   "price": 11.2
+  },
+  "GMAB:breakout": {
+   "at": "13:00",
+   "price": 58.62
+  },
+  "PENN:breakout": {
+   "at": "13:15",
+   "price": 18.62
+  },
+  "HPQ:breakout": {
+   "at": "13:25",
+   "price": 32.42
+  },
+  "PINS:gapbase": {
+   "at": "14:00",
+   "price": 21.54
+  },
+  "PINS:gob3": {
+   "at": "14:00",
+   "price": 21.54
+  },
+  "QNT:breakout": {
+   "at": "14:55",
+   "price": 56.29
+  },
+  "VEEV:ebdr": {
+   "at": "15:00",
+   "price": null,
+   "why": "late"
+  },
+  "VERX:breakout": {
+   "at": "15:14",
+   "price": 18.64
+  },
+  "TMDX:breakout": {
+   "at": "15:40",
+   "price": 98.71
+  },
+  "TGTX:breakout": {
+   "at": "15:45",
+   "price": 71.23
+  },
+  "JHX:breakout": {
+   "at": "15:49",
+   "price": 28.43
+  },
+  "AGIO:breakout": {
+   "at": "15:49",
+   "price": 33.12
+  },
+  "DFTX:breakout": {
+   "at": "15:52",
+   "price": 35.94
+  },
+  "RYTM:breakout": {
+   "at": "15:58",
+   "price": 121.65
+  }
+ },
+ "back": {
+  "ARXS:confirm": {
+   "at": "10:05",
+   "price": 56.48
+  },
+  "PD:power": {
+   "at": "09:48",
+   "price": 17.38
+  },
+  "NAMS:breakout": {
+   "at": "10:02",
+   "price": 26.24
+  },
+  "ELAN:breakout": {
+   "at": "09:42",
+   "price": 27.54
+  },
+  "TOST:breakout": {
+   "at": "09:42",
+   "price": 36.04
+  },
+  "TNGX:breakout": {
+   "at": "14:25",
+   "price": 27.41
+  },
+  "INTA:breakout": {
+   "at": "15:36",
+   "price": 47.41
+  },
+  "KYMR:breakout": {
+   "at": "09:59",
+   "price": 180.7
+  },
+  "RPD:breakout": {
+   "at": "15:57",
+   "price": 18.58
+  },
+  "TTD:ep": {
+   "at": "09:54",
+   "price": 15.99
+  },
+  "COMP:breakout": {
+   "at": "12:25",
+   "price": 11.21
+  },
+  "CHYM:gapbase": {
+   "at": "10:01",
+   "price": 35.67
+  },
+  "KD:breakout": {
+   "at": "11:51",
+   "price": 18.04
+  },
+  "VIRT:breakout": {
+   "at": "15:53",
+   "price": 60.73
+  },
+  "DBX:breakout": {
+   "at": "10:03",
+   "price": 38.28
+  },
+  "HPQ:breakout": {
+   "at": "13:10",
+   "price": 32.49
+  },
+  "TTAN:catalyst": {
+   "at": "10:57",
+   "price": 80.67
+  },
+  "AMTM:breakout": {
+   "at": "15:19",
+   "price": 25.6
+  },
+  "RYTM:breakout": {
+   "at": "15:56",
+   "price": 122.04
+  },
+  "VVV:breakout": {
+   "at": "11:57",
+   "price": 39.49
+  },
+  "QNT:breakout": {
+   "at": "10:39",
+   "price": 57.14
+  },
+  "CWK:breakout": {
+   "at": "11:08",
+   "price": 14.14
+  },
+  "DXC:gapbase": {
+   "at": "16:00",
+   "price": 15.75
+  },
+  "DXC:gob3": {
+   "at": "16:00",
+   "price": 15.75
+  },
+  "SPHR:breakout": {
+   "at": "14:55",
+   "price": 140.53
+  },
+  "CELH:breakout": {
+   "at": "15:56",
+   "price": 33.76
+  },
+  "PENN:breakout": {
+   "at": "11:57",
+   "price": 18.64
+  },
+  "TGTX:breakout": {
+   "at": "15:31",
+   "price": 71.3
+  },
+  "ATEN:confirm": {
+   "at": "15:23",
+   "price": 36.02
+  },
+  "PINS:gapbase": {
+   "at": "13:35",
+   "price": 21.85
+  },
+  "DFTX:breakout": {
+   "at": "14:40",
+   "price": 36.19
+  },
+  "XPO:gapbase": {
+   "at": "13:45",
+   "price": 197.85
+  },
+  "FTDR:breakout": {
+   "at": "15:10",
+   "price": 95.33
+  },
+  "ACM:breakout": {
+   "at": "15:53",
+   "price": 86.04
+  },
+  "VERX:breakout": {
+   "at": "15:13",
+   "price": 18.67
+  },
+  "FBIN:breakout": {
+   "at": "15:57",
+   "price": 49.47
+  },
+  "PTRN:retest": {
+   "at": "15:45",
+   "price": 22.45
+  },
+  "BIP:retest": {
+   "at": "15:45",
+   "price": 46.41
+  },
+  "CSQR:breakout": {
+   "at": "16:00",
+   "price": 16.75
+  },
+  "JHX:breakout": {
+   "at": "15:48",
+   "price": 28.45
+  },
+  "POWL:retest": {
+   "at": "15:55",
+   "price": 169.11
+  }
+ },
+ "hold": {
+  "at": "16:10",
+  "keys": [
+   "DXC:gapbase",
+   "DOCU:power",
+   "S:power",
+   "ELAN:breakout",
+   "PGNY:breakout",
+   "DLTR:breakout",
+   "RPD:breakout",
+   "FTDR:breakout",
+   "CELH:breakout",
+   "DXC:gob3",
+   "INTA:breakout",
+   "FBIN:breakout",
+   "VCEL:breakout",
+   "TNGX:breakout",
+   "XPO:gapbase",
+   "VIRT:breakout",
+   "AMTM:breakout",
+   "SPHR:breakout",
+   "PTRN:retest",
+   "ATEN:confirm",
+   "XPO:gob3",
+   "ACM:breakout",
+   "BIP:retest",
+   "CSQR:breakout",
+   "ENOV:reclaimbo2",
+   "CBRL:reclaimbo2",
+   "POWL:retest",
+   "DPC:ema21bl"
+  ],
+  "now": [
+   "ACM:breakout",
+   "ALH:retest",
+   "AMRX:retest",
+   "AMTM:breakout",
+   "ANF:retest",
+   "ATEN:confirm",
+   "BIP:retest",
+   "BOBS:retest",
+   "CBRL:reclaimbo2",
+   "CBRL:retest",
+   "CELH:breakout",
+   "CRWD:retest",
+   "CSQR:breakout",
+   "CYRX:retest",
+   "DLTR:breakout",
+   "DLTR:retest",
+   "DOCU:power",
+   "DXC:gapbase",
+   "DXC:gob3",
+   "ELAN:breakout",
+   "ENOV:reclaimbo2",
+   "FBIN:breakout",
+   "FTDR:breakout",
+   "FTDR:retest",
+   "INTA:breakout",
+   "KOD:retest",
+   "KSS:retest",
+   "LIND:retest",
+   "MWH:retest",
+   "PGNY:breakout",
+   "POWL:retest",
+   "PPLI:retest",
+   "PTRN:retest",
+   "QNT:retest",
+   "RPD:breakout",
+   "S:power",
+   "SAIL:retest",
+   "SBH:ema50",
+   "SONO:retest",
+   "SPHR:breakout",
+   "TNGX:breakout",
+   "TVTX:retest",
+   "U:retest",
+   "VCEL:breakout",
+   "VIRT:breakout",
+   "XNCR:retest",
+   "XPO:gapbase",
+   "XPO:gob3"
+  ]
+ },
+ "ebd_stopped": {},
+ "ranks": {
+  "ACM": [
+   "Construction & Engineering \u00b7 other",
+   "#52/213",
+   93
+  ],
+  "ADEA": [
+   "Small-cap Chips & Chip IP",
+   "#89/113",
+   4
+  ],
+  "ADMA": [
+   "Biotechnology \u00b7 other",
+   "#25/213",
+   97
+  ],
+  "AGIO": [
+   "Biotechnology \u00b7 other",
+   "#25/213",
+   74
+  ],
+  "AMN": [
+   "Health Care Providers \u00b7 other",
+   "#67/213",
+   47
+  ],
+  "AMTM": [
+   "Aerospace & Defense (all)",
+   "#148/213",
+   88
+  ],
+  "ANRO": [
+   "Biotechnology \u00b7 other",
+   "#25/213",
+   82
+  ],
+  "ARXS": [
+   "Aerospace & Defense (all)",
+   "#148/213",
+   91
+  ],
+  "ATEN": [
+   "App Delivery & Edge Networks",
+   "#31/113",
+   93
+  ],
+  "AVAH": [
+   "Health Care Providers \u00b7 other",
+   "#67/213",
+   54
+  ],
+  "BHVN": [
+   "Biotechnology \u00b7 other",
+   "#25/213",
+   50
+  ],
+  "BIP": [
+   "Multi-Utilities \u00b7 other",
+   "#153/213",
+   93
+  ],
+  "BLLN": [
+   "Biotechnology \u00b7 other",
+   "#25/213",
+   59
+  ],
+  "BRKR": [
+   "Medical Devices & Supplies \u00b7 other",
+   "#59/213",
+   75
+  ],
+  "CBRL": [
+   "Hospitality & Leisure \u00b7 other",
+   "#56/213",
+   94
+  ],
+  "CELH": [
+   "Beverages \u00b7 other",
+   "#36/213",
+   88
+  ],
+  "CGAU": [
+   "Gold Miners",
+   "#53/113",
+   59
+  ],
+  "CHYM": [
+   "Consumer Lending \u00b7 other",
+   "#200/213",
+   94
+  ],
+  "COMP": [
+   "Software \u00b7 other",
+   "#48/213",
+   87
+  ],
+  "CSQR": [
+   "Fixed & Integrated Telecom \u00b7 other",
+   "#105/213",
+   70
+  ],
+  "CWK": [
+   "Real Estate Services",
+   "#103/213",
+   66
+  ],
+  "DBX": [
+   "Software: Collaboration & Work Management",
+   "#62/213",
+   84
+  ],
+  "DFTX": [
+   "Biotechnology \u00b7 other",
+   "#25/213",
+   62
+  ],
+  "DG": [
+   "Retail",
+   "#9/113",
+   79
+  ],
+  "DLTR": [
+   "Retail",
+   "#9/113",
+   92
+  ],
+  "DOCU": [
+   "Software: Collaboration & Work Management",
+   "#62/213",
+   79
+  ],
+  "DPC": [
+   "Machinery \u00b7 other",
+   "#99/213",
+   65
+  ],
+  "DXC": [
+   "IT Services & Consulting",
+   "\u2605 Top #2/113",
+   95
+  ],
+  "ELAN": [
+   "Pharmaceuticals \u00b7 other",
+   "#20/213",
+   86
+  ],
+  "ENOV": [
+   "Machinery \u00b7 other",
+   "#99/213",
+   95
+  ],
+  "FBIN": [
+   "Building Products",
+   "Strong #11/113",
+   90
+  ],
+  "FIVN": [
+   "Enterprise SaaS",
+   "#80/113",
+   17
+  ],
+  "FRSH": [
+   "Software: Collaboration & Work Management",
+   "#62/213",
+   44
+  ],
+  "FTDR": [
+   "Consumer Services \u00b7 other",
+   "#136/213",
+   92
+  ],
+  "FUN": [
+   "Hospitality & Leisure \u00b7 other",
+   "#56/213",
+   38
+  ],
+  "GH": [
+   "Genomics & Diagnostics",
+   "#49/113",
+   68
+  ],
+  "GLOB": [
+   "IT Services & Consulting",
+   "\u2605 Top #2/113",
+   78
+  ],
+  "GMAB": [
+   "Biotechnology \u00b7 other",
+   "#25/213",
+   null
+  ],
+  "HPQ": [
+   "Computers & Hardware \u00b7 other",
+   "#95/213",
+   81
+  ],
+  "HRB": [
+   "Consumer Services \u00b7 other",
+   "#136/213",
+   44
+  ],
+  "INFQ": [
+   "Quantum Computing",
+   "#66/113",
+   37
+  ],
+  "INTA": [
+   "Vertical & Financial Software",
+   "#55/113",
+   null
+  ],
+  "IT": [
+   "IT Services \u00b7 other",
+   "#38/213",
+   45
+  ],
+  "JHX": [
+   "Building Materials \u00b7 other",
+   "#122/213",
+   74
+  ],
+  "KD": [
+   "IT Services & Consulting",
+   "\u2605 Top #2/113",
+   97
+  ],
+  "KYMR": [
+   "Biotechnology \u00b7 other",
+   "#25/213",
+   99
+  ],
+  "LEGN": [
+   "Biotechnology \u00b7 other",
+   "#25/213",
+   7
+  ],
+  "MBGL": [
+   "Professional Services \u00b7 other",
+   "#46/213",
+   95
+  ],
+  "MIR": [
+   "Electronic Components & Instruments \u00b7 other",
+   "#24/213",
+   79
+  ],
+  "MMYT": [
+   "Hospitality & Leisure \u00b7 other",
+   "#56/213",
+   73
+  ],
+  "NAMS": [
+   "Biotechnology \u00b7 other",
+   "#25/213",
+   64
+  ],
+  "NIQ": [
+   "Software \u00b7 other",
+   "#48/213",
+   48
+  ],
+  "NUE": [
+   "Steel",
+   "#90/113",
+   51
+  ],
+  "NXPI": [
+   "Analog & Auto Semis",
+   "#64/113",
+   75
+  ],
+  "PATK": [
+   "RVs & Boats",
+   "#57/113",
+   68
+  ],
+  "PD": [
+   "AI Software & Data",
+   "#65/113",
+   63
+  ],
+  "PENN": [
+   "Hospitality & Leisure \u00b7 other",
+   "#56/213",
+   70
+  ],
+  "PGNY": [
+   "Health Care Providers \u00b7 other",
+   "#67/213",
+   null
+  ],
+  "PINS": [
+   "Internet Media & Services \u00b7 other",
+   "#121/213",
+   69
+  ],
+  "POWL": [
+   "Data Center Power & Cooling",
+   "#88/113",
+   58
+  ],
+  "PRCH": [
+   "Software \u00b7 other",
+   "#48/213",
+   89
+  ],
+  "PTRN": [
+   "Software \u00b7 other",
+   "#48/213",
+   91
+  ],
+  "QNT": [
+   "Quantum Computing",
+   "#66/113",
+   81
+  ],
+  "REAL": [
+   "Specialty Retail \u00b7 other",
+   "#50/213",
+   74
+  ],
+  "RHI": [
+   "Staffing & Employment Services",
+   "#119/213",
+   36
+  ],
+  "RPD": [
+   "Cybersecurity",
+   "\u2605 Top #1/113",
+   99
+  ],
+  "RYTM": [
+   "Biotechnology \u00b7 other",
+   "#25/213",
+   95
+  ],
+  "S": [
+   "Cybersecurity",
+   "\u2605 Top #1/113",
+   96
+  ],
+  "SBH": [
+   "Specialty Retail \u00b7 other",
+   "#50/213",
+   77
+  ],
+  "SNOW": [
+   "AI Software & Data",
+   "#65/113",
+   43
+  ],
+  "SPHR": [
+   "Hospitality & Leisure \u00b7 other",
+   "#56/213",
+   66
+  ],
+  "TGTX": [
+   "Biotechnology \u00b7 other",
+   "#25/213",
+   96
+  ],
+  "TMDX": [
+   "Medical Devices & Supplies \u00b7 other",
+   "#59/213",
+   94
+  ],
+  "TNGX": [
+   "Biotechnology \u00b7 other",
+   "#25/213",
+   93
+  ],
+  "TOST": [
+   "Payments",
+   "#34/213",
+   88
+  ],
+  "TRI": [
+   "Info Services & Staffing",
+   "#43/113",
+   64
+  ],
+  "TRU": [
+   "Financial Data & Stock Exchanges",
+   "#71/213",
+   50
+  ],
+  "TTAN": [
+   "Software: Vertical & Industry",
+   "#108/213",
+   14
+  ],
+  "TTD": [
+   "Software \u00b7 other",
+   "#48/213",
+   55
+  ],
+  "VCEL": [
+   "Biotechnology \u00b7 other",
+   "#25/213",
+   99
+  ],
+  "VEEV": [
+   "Vertical & Financial Software",
+   "#55/113",
+   null
+  ],
+  "VERX": [
+   "Vertical & Financial Software",
+   "#55/113",
+   97
+  ],
+  "VIRT": [
+   "Capital Markets \u00b7 other",
+   "#154/213",
+   74
+  ],
+  "VSXY": [
+   "Specialty Retail \u00b7 other",
+   "#50/213",
+   23
+  ],
+  "VVV": [
+   "Specialty Retail \u00b7 other",
+   "#50/213",
+   90
+  ],
+  "WAY": [
+   "Health Information Services",
+   "#90/213",
+   73
+  ],
+  "WING": [
+   "Hospitality & Leisure \u00b7 other",
+   "#56/213",
+   82
+  ],
+  "WK": [
+   "Software: Finance & Banking",
+   "#139/213",
+   39
+  ],
+  "XPO": [
+   "Transports & Freight",
+   "#51/113",
+   58
+  ]
+ }
 }
