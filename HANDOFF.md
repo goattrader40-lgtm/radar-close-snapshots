@@ -99,7 +99,9 @@ alone.
   Nov 12 (H 22.19, O 21.09, C 20.95); (3) band = the tries' highest close (bottom) to their highest high / body (top): PTRN
   $20.71 (Nov 23 close) - $21.00 (Nov 13); (4) alert FLAT TOP BREAKOUT when the price trades over the band top, no gap
   needed, the volume pace stated, no minimum: PTRN Dec 1 (opened 20.32, closed 21.36, 0.7x); (5) the retest rules on this
-  band, touch zone = band +/- X ADR: test X = 0.25 and 0.5 against today's (1.5 under / 0.25 over); PTRN Dec 4 low 20.71.
+  band, touch zone = the band top down to X ADR under the band bottom (the low has to reach the band top: nothing over it
+  counts; the user: "it has to touch top so adr only for bottom"): test X = 0.25 and 0.5 against today's (1.5 under / 0.25
+  over); PTRN Dec 4 low 20.71.
   Today's code: launch rlv (scanner/launch.py ~1826) takes the day before the breakout into the bodies' top (PTRN $21.36 =
   Dec 1's close). The user trades 4%+ ADR names only (FYI; retests start at 3.5%).
 - **Answered**: read-out order (now in the Excel sheet); PTRN Dec 4 RETEST BUY (15-min) came at 11:19 for the 10:00
