@@ -1992,6 +1992,15 @@ defCalc('industry_perf', {
     const eff = (g) => (g.loose ? Math.min(g.pct, 89.9) : g.pct);     /* a loose group can't outrank a Top / Strong one */
     return c.sort((a, b) => eff(b) - eff(a) || a.rank - b.rank)[0] || null;
   };
+  /* the Earnings tab's best group (the user, Dec 6 2026, GTLB: "theme is wrong"): as grBest, but an industry's "· other"
+     leftover group (loose: the stocks that move with no business-line group) only shows when the stock has no ranked theme.
+     GTLB: Software · other #40/211 (GTLB #8/47, no tag) outranked its theme AI Software & Data #32/117 (GTLB #1, top leader) */
+  const grBestEr = (sym) => {
+    const g = grBest(sym); if (!g || !g.loose) return g;
+    const s = GRS.get(sym);
+    const th = String((s && s.themes) || '').split(' | ').filter(Boolean).map((t) => grOf('theme', t)).filter(Boolean);
+    return th.sort((a, b) => b.pct - a.pct || a.rank - b.rank)[0] || g;
+  };
   /* Trend (your rule, Nov 3 2026), first match wins: Negative (under the 21 EMA), Reclaim (back over the 21 after a close
      under it), Turn up (the 5 EMA crosses over the 10, that day), Up (10 > 21 > 50, over the 21 and 50, the 10 and 21
      rising), Resting (10 > 21 > 50, the 10 or 21 not rising); the positive ones need 10 > 21 > 50 and the 50 higher
@@ -6395,6 +6404,7 @@ defCalc('industry_perf', {
     /* the stock: ticker, name, day and time, the release */
     const tk = h('td', 'name');
     const a = h('a', 'tgr-tk', r.sym); a.href = tv(r.sym); a.target = TVTAB; tk.append(a);
+    addRole(tk, r.sym);      /* top leader / leader / follower / mid level / laggard, as on the other tabs (the user, Dec 6 2026) */
     if (r.rel_url) { const rl = h('a', '', ' 📄'); rl.href = r.rel_url; rl.target = '_blank'; rl.rel = 'noopener'; rl.title = 'The press release (SEC filing ' + (r.rel_filed || '').replace('T', ' ') + ' ET)'; rl.style.textDecoration = 'none'; tk.append(rl); }
     /* short: "Tue AM" = before the open, "Mon PM" = after the close; the full day and time on hover / long press */
     const wd = new Date(r.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' });
@@ -6450,7 +6460,7 @@ defCalc('industry_perf', {
     const mv = erPct(r.move); if (r.px_kind) mv.append(h('span', 'tgr-lbl', r.px_kind + (r.px_time ? ' ' + r.px_time : '')));
     if (r.px) mv.title = '$' + r.px + ' (' + r.px_kind + ')';
     /* group rank, RS */
-    const g = grBest(r.sym); const gc = grStockCell(g, r.sym, false);
+    const g = grBestEr(r.sym); const gc = grStockCell(g, r.sym, false);
     const rsv = num(rsAll[r.sym]); const rs = h('td', 'num' + (rsv !== null && rsv >= 97 ? ' tgr-up' : ''), rsv === null ? '—' : (rsv >= 97 ? '★ ' : '') + rsv);
     /* the levels at the end */
     const v200 = erPct(r.vs200, 'er-end'), v50 = erPct(r.vs50);
@@ -6472,7 +6482,7 @@ defCalc('industry_perf', {
       case 'eps_growth': return r.eps_turn ? 9999 : n(r.eps_growth);
       case 'guide': { const g = r.guide; if (!g || !g.dir || g.dir === 'none') return null; return (ER_GDIR[g.dir] ?? 1) * 1000 + (n(g.vs_street) || 0); }
       case 'guide_growth': return r.guide ? n(r.guide.growth) : null;
-      case 'grank': { const g = grBest(r.sym); return g ? g.pct : null; }
+      case 'grank': { const g = grBestEr(r.sym); return g ? g.pct : null; }
       case 'rs': return n(rsAll[r.sym]);
       case 'trend': return trendN(r.sym);
       default: return n(r[k]);
