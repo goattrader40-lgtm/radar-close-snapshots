@@ -1,0 +1,1132 @@
+{
+"built_at": "2026-12-04T08:36:16-05:00",
+"day": "2026-12-04",
+"window": [
+"2026-12-03T16:00:00-05:00",
+"2026-12-04T08:35:59.437806-05:00"
+],
+"news": {
+"ALVO": {
+"news": "C",
+"catalyst": "Earnings",
+"reason": "revenue -2% y/y",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1898416/000117184326007899/exh_991.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 17.26,
+"pm_last": 4.1392,
+"dropped": "20-day average $ volume under $20M",
+"evidence": "filing",
+"headline": {
+"kind": "FDA / trial",
+"title": "Alvotech Receives U.S. FDA Approval for AVT06, its Biosimilar to Eylea\u00ae",
+"source": "GlobeNewswire",
+"url": "https://finance.yahoo.com/healthcare/articles/alvotech-receives-u-fda-approval-083000692.html",
+"at": "3:30 AM ET",
+"ts": "2026-12-04T03:30-05:00"
+}
+},
+"PD": {
+"news": "B",
+"catalyst": "Earnings + raise",
+"reason": "revenue +1% y/y (last q +1%: same); guidance raised; guide +0.0% vs street",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1568100/000156810026000049/ex991-pagerdutyq3fy27earni.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 12.87,
+"pm_last": 16.57,
+"dropped": "",
+"evidence": "filing",
+"headline": {
+"kind": "Earnings",
+"title": "PagerDuty Announces Third Quarter Fiscal 2027 Financial Results",
+"source": "Business Wire",
+"url": "https://finance.yahoo.com/markets/stocks/articles/pagerduty-announces-third-quarter-fiscal-210500754.html",
+"at": "Dec 3 4:05 PM ET",
+"ts": "2026-12-03T16:05-05:00"
+}
+},
+"S": {
+"news": "A",
+"catalyst": "Earnings beat + raise",
+"reason": "revenue beat +1.5%; revenue +22% y/y (last q +21%: same); guidance raised; guide -0.0% vs street",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1583708/000158370826000062/sentineloneq327exhibit991.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 11.4,
+"pm_last": 29.6,
+"dropped": "",
+"evidence": "filing",
+"headline": {
+"kind": "Earnings",
+"title": "SentinelOne Announces Third Quarter Fiscal Year 2027 Financial Results",
+"source": "Business Wire",
+"url": "https://finance.yahoo.com/markets/stocks/articles/sentinelone-announces-third-quarter-fiscal-210500930.html",
+"at": "Dec 3 4:05 PM ET",
+"ts": "2026-12-03T16:05-05:00"
+}
+},
+"SWBI": {
+"news": "A",
+"catalyst": "Earnings + raise",
+"reason": "revenue +22% y/y (last q +32%: slower); guidance raised; guide +27.9% vs street",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1092796/000119312526486945/swbi-ex99_1.htm"
+],
+"inflection": "Deterioration",
+"inflection_score": 5,
+"direction": "up",
+"gap_pct": 10.89,
+"pm_last": 18.22,
+"dropped": "20-day average $ volume under $20M",
+"evidence": "filing",
+"headline": {
+"kind": "Deal / contract",
+"title": "Smith & Wesson Lifts Sales Outlook on Higher Orders, Savage Arms Deal",
+"source": "The Wall Street Journal",
+"url": "https://finance.yahoo.com/m/7c43d2d9-b3e3-3299-a763-12dab619cb20/smith-%26-wesson-lifts-sales.html",
+"at": "Dec 3 5:18 PM ET",
+"ts": "2026-12-03T17:18-05:00"
+}
+},
+"QNC": {
+"news": "C",
+"catalyst": "Sector move: Semiconductors & Chip Equipment",
+"reason": "3 Semiconductors & Chip Equipment stocks gapping down 5%+ (CBRS, LAES); with their own news: LAES (Buying a company); headline: Aegis Advances Work with Quantum eMotion on Post-Quantum Security for Battery Storage Communications as NSA Urges Immediate Post-Quantum Migration (TMX Newsfile 4:00 AM ET); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://finance.yahoo.com/energy/articles/aegis-advances-quantum-emotion-post-090000598.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -10.11,
+"pm_last": 1.69,
+"dropped": "market cap under $0.7B",
+"evidence": "none",
+"headline": {
+"kind": "In the news",
+"title": "Aegis Advances Work with Quantum eMotion on Post-Quantum Security for Battery Storage Communications as NSA Urges Immediate Post-Quantum Migration",
+"source": "TMX Newsfile",
+"url": "https://finance.yahoo.com/energy/articles/aegis-advances-quantum-emotion-post-090000598.html",
+"at": "4:00 AM ET",
+"ts": "2026-12-04T04:00-05:00"
+}
+},
+"GWRE": {
+"news": "B",
+"catalyst": "Earnings beat",
+"reason": "revenue beat +1.3%; revenue +15% y/y (last q +15%: same); guide -28.3% vs street",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1528396/000152839626000080/gwreex991earningsrelease10.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -9.63,
+"pm_last": 136.8,
+"dropped": "",
+"evidence": "filing",
+"headline": {
+"kind": "Earnings",
+"title": "Guidewire Announces First Quarter Fiscal Year 2027 Financial Results",
+"source": "PR Newswire",
+"url": "https://finance.yahoo.com/markets/stocks/articles/guidewire-announces-first-quarter-fiscal-210500503.html",
+"at": "Dec 3 4:05 PM ET",
+"ts": "2026-12-03T16:05-05:00"
+}
+},
+"PATH": {
+"news": "B",
+"catalyst": "Earnings beat",
+"reason": "revenue beat +4.2%; revenue +12% y/y (last q +13%: slower); guide -3.1% vs street",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1734722/000173472226000053/path-20261031xex991.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -9.61,
+"pm_last": 10.35,
+"dropped": "under 20% over the 52-week low",
+"evidence": "filing",
+"headline": {
+"kind": "Earnings",
+"title": "UiPath Reports Third Quarter Fiscal 2027 Financial Results",
+"source": "Business Wire",
+"url": "https://finance.yahoo.com/technology/articles/uipath-reports-third-quarter-fiscal-211000773.html",
+"at": "Dec 3 4:10 PM ET",
+"ts": "2026-12-03T16:10-05:00"
+}
+},
+"DOCU": {
+"news": "B",
+"catalyst": "Earnings beat + raise",
+"reason": "revenue beat +0.9%; revenue +10% y/y (last q +9%: same); guidance raised; guide +0.1% vs street",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1261333/000126133326000108/q327ex-991er.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 9.49,
+"pm_last": 84.0,
+"dropped": "",
+"evidence": "filing",
+"headline": {
+"kind": "Earnings",
+"title": "Docusign Announces Third Quarter Fiscal 2027 Financial Results; Company Increases Fiscal Year 2027 Guidance for Revenue, ARR and IAM's Percentage of Total ARR",
+"source": "PR Newswire",
+"url": "https://finance.yahoo.com/markets/stocks/articles/docusign-announces-third-quarter-fiscal-210500443.html",
+"at": "Dec 3 4:05 PM ET",
+"ts": "2026-12-03T16:05-05:00"
+}
+},
+"TTD": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 9.47,
+"pm_last": 16.18,
+"dropped": "",
+"evidence": "none"
+},
+"CEVA": {
+"news": "C",
+"catalyst": "Sector move: AI & Semis",
+"reason": "25 AI & Semis stocks gapping down 5%+ (ARM, LITE, COHR, ALAB, ENTG, CRDO, ...); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -8.16,
+"pm_last": 24.5568,
+"dropped": "20-day average volume under 700K",
+"evidence": "none"
+},
+"DIOD": {
+"news": "C",
+"catalyst": "Sector move: Semis: Analog, Auto & Power",
+"reason": "4 Semis: Analog, Auto & Power stocks gapping down 5%+ (VICR, POWI, WOLF); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -8.15,
+"pm_last": 81.35,
+"dropped": "20-day average volume under 700K",
+"evidence": "none"
+},
+"STLN": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -8.08,
+"pm_last": 3.07,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"VEEV": {
+"news": "C",
+"catalyst": "Earnings beat",
+"reason": "revenue beat +1.9%; revenue +18% y/y (last q +18%: same); guide +0.8% vs street",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -8.04,
+"pm_last": 245.83,
+"dropped": "",
+"evidence": "filing",
+"headline": {
+"kind": "Earnings",
+"title": "Veeva Announces Fiscal 2027 Third Quarter Results",
+"source": "PR Newswire",
+"url": "https://finance.yahoo.com/healthcare/articles/veeva-announces-fiscal-2027-third-210500302.html",
+"at": "Dec 3 4:05 PM ET",
+"ts": "2026-12-03T16:05-05:00"
+}
+},
+"IPX": {
+"news": "C",
+"catalyst": "Sector move: Mining & Metals",
+"reason": "3 Mining & Metals stocks gapping down 5%+ (SIND, CTGO); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -7.7,
+"pm_last": 13.3,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"SVC": {
+"news": "C",
+"catalyst": "Filing, not classified",
+"reason": "Filed since the close: 8-K 7.01,8.01,9.01, DEFA14A. Two Newton Place 255 Washington Street, Suite 300 Newton, Massachusetts 02458 617-964-8389 svcreit.com Service Properties Trust Announces th",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/945394/000110465926134357/tm2631213d1_ex99-1.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.6,
+"pm_last": 5.66,
+"dropped": "market cap under $0.7B",
+"evidence": "none",
+"headline": {
+"kind": "In the news",
+"title": "Service Properties Trust Declares Nomination Notice from Blackwells Capital Invalid",
+"source": "Fiscal.ai",
+"url": "https://www.businesswire.com/newsroom/industry/construction-property/reit",
+"at": "Dec 3 5:31 PM ET",
+"ts": "2026-12-03T17:31-05:00"
+}
+},
+"CRWV": {
+"news": "C",
+"catalyst": "Earlier news (Thu Dec 3): Deal / contract",
+"reason": "CoreWeave Secures $4.3 Billion Project Loan Backed by Meta Contract (Fiscal.ai Dec 3 2:01 PM ET); today: Sector move: Neoclouds & AI Hosting: 4 Neoclouds & AI Hosting stocks gapping down 5%+ (NBIS, WULF, BTDR); no news since the last close, only routine filings (4)",
+"flags": "",
+"sources": [
+"https://www.moomoo.com/news/post/1006538115/have-two-emerging-cloud-providers-been-mispriced-by-the-market",
+"https://www.sec.gov/Archives/edgar/data/1769628/000176962826000483/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -7.36,
+"pm_last": 50.6,
+"dropped": "",
+"evidence": "none",
+"earlier": {
+"label": "Thu Dec 3",
+"date": "2026-12-03",
+"kind": "Deal / contract",
+"text": "CoreWeave Secures $4.3 Billion Project Loan Backed by Meta Contract",
+"source": "Fiscal.ai",
+"url": "https://www.moomoo.com/news/post/1006538115/have-two-emerging-cloud-providers-been-mispriced-by-the-market",
+"at": "Dec 3 2:01 PM ET"
+}
+},
+"ARM": {
+"news": "C",
+"catalyst": "Sector move: AI & Semis",
+"reason": "25 AI & Semis stocks gapping down 5%+ (LITE, COHR, ALAB, ENTG, CRDO, MTSI, ...); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -7.32,
+"pm_last": 166.48,
+"dropped": "",
+"evidence": "none"
+},
+"LVWR": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.22,
+"pm_last": 1.93,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"MXL": {
+"news": "C",
+"catalyst": "Sector move: Optics & CPO",
+"reason": "8 Optics & CPO stocks gapping down 5%+ (LITE, COHR, MTSI, TSEM, SMTC, TTMI, ...); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -6.77,
+"pm_last": 47.8,
+"dropped": "",
+"evidence": "none"
+},
+"AXTI": {
+"news": "C",
+"catalyst": "Sector move: Optics & CPO",
+"reason": "8 Optics & CPO stocks gapping down 5%+ (LITE, COHR, MTSI, TSEM, SMTC, TTMI, ...); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -6.74,
+"pm_last": 38.58,
+"dropped": "",
+"evidence": "none"
+},
+"CBRS": {
+"news": "C",
+"catalyst": "Sector move: Semiconductors & Chip Equipment",
+"reason": "3 Semiconductors & Chip Equipment stocks gapping down 5%+ (LAES, QNC); with their own news: LAES (Buying a company); no news since the last close, only routine filings (4)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/2021728/000119312526486987/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -6.51,
+"pm_last": 119.7,
+"dropped": "",
+"evidence": "none"
+},
+"COHR": {
+"news": "C",
+"catalyst": "Sector move: Optics & CPO",
+"reason": "8 Optics & CPO stocks gapping down 5%+ (LITE, MTSI, TSEM, SMTC, TTMI, MXL, ...); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -6.42,
+"pm_last": 252.77,
+"dropped": "",
+"evidence": "none"
+},
+"AEVA": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -6.28,
+"pm_last": 11.5,
+"dropped": "20-day average $ volume under $20M",
+"evidence": "none"
+},
+"SIND": {
+"news": "C",
+"catalyst": "Sector move: Mining & Metals",
+"reason": "3 Mining & Metals stocks gapping down 5%+ (IPX, CTGO); headline: Sinda Ltd. Reports Continued High-Grade Drilling Intercepts at Caracol: 3,319 g/t AgEq over 2.20 Meters Downhole, including 5,217 g/t AgEq over 1.20 Meters Downhole (Business Wire Dec 3 4:16 PM ET); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://finance.yahoo.com/markets/commodities/articles/sinda-ltd-reports-continued-high-211600001.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -6.25,
+"pm_last": 9.9,
+"dropped": "20-day average volume under 700K",
+"evidence": "none",
+"headline": {
+"kind": "In the news",
+"title": "Sinda Ltd. Reports Continued High-Grade Drilling Intercepts at Caracol: 3,319 g/t AgEq over 2.20 Meters Downhole, including 5,217 g/t AgEq over 1.20 Meters Downhole",
+"source": "Business Wire",
+"url": "https://finance.yahoo.com/markets/commodities/articles/sinda-ltd-reports-continued-high-211600001.html",
+"at": "Dec 3 4:16 PM ET",
+"ts": "2026-12-03T16:16-05:00"
+}
+},
+"NBIS": {
+"news": "C",
+"catalyst": "Sector move: Neoclouds & AI Hosting",
+"reason": "4 Neoclouds & AI Hosting stocks gapping down 5%+ (CRWV, WULF, BTDR); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -6.21,
+"pm_last": 107.72,
+"dropped": "",
+"evidence": "none"
+},
+"ALAB": {
+"news": "C",
+"catalyst": "Sector move: Semis: AI Connectivity & Interconnect",
+"reason": "5 Semis: AI Connectivity & Interconnect stocks gapping down 5%+ (CRDO, MTSI, SMTC, MXL); no news since the last close, only routine filings (4)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1736297/000183053226000013/",
+"https://www.sec.gov/Archives/edgar/data/1736297/000113472726000015/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -6.08,
+"pm_last": 204.27,
+"dropped": "",
+"evidence": "none"
+},
+"FRHC": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -6.05,
+"pm_last": 165.0,
+"dropped": "20-day average volume under 700K",
+"evidence": "none"
+},
+"VICR": {
+"news": "C",
+"catalyst": "Sector move: Semis: Analog, Auto & Power",
+"reason": "4 Semis: Analog, Auto & Power stocks gapping down 5%+ (DIOD, POWI, WOLF); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -6.04,
+"pm_last": 147.51,
+"dropped": "",
+"evidence": "none"
+},
+"ARQQ": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.95,
+"pm_last": 24.5,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"TSEM": {
+"news": "C",
+"catalyst": "Sector move: Optics & CPO",
+"reason": "8 Optics & CPO stocks gapping down 5%+ (LITE, COHR, MTSI, SMTC, TTMI, MXL, ...); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.9,
+"pm_last": 136.56,
+"dropped": "",
+"evidence": "none"
+},
+"SIMO": {
+"news": "C",
+"catalyst": "Sector move: AI & Semis",
+"reason": "25 AI & Semis stocks gapping down 5%+ (ARM, LITE, COHR, ALAB, ENTG, CRDO, ...); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.83,
+"pm_last": 158.05,
+"dropped": "",
+"evidence": "none"
+},
+"SITM": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No news since the last close, only routine filings (144)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1451809/000195004726011827/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.82,
+"pm_last": 444.98,
+"dropped": "",
+"evidence": "none"
+},
+"LPL": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.76,
+"pm_last": 2.535,
+"dropped": "20-day average $ volume under $20M",
+"evidence": "none"
+},
+"CRDO": {
+"news": "C",
+"catalyst": "After earnings (Dec 1)",
+"reason": "Reported Tue Dec 1 after the close: revenue beat +1.6%, EPS beat +6.0%, revenue +102% y/y, -0.9% after hours; no new filing since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.75,
+"pm_last": 107.02,
+"dropped": "",
+"evidence": "none"
+},
+"FORM": {
+"news": "C",
+"catalyst": "Sector move: Semi Test & Packaging",
+"reason": "7 Semi Test & Packaging stocks gapping down 5%+ (ENTG, ONTO, CAMT, KLIC, ACMR, COHU); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.73,
+"pm_last": 81.67,
+"dropped": "",
+"evidence": "none"
+},
+"VNET": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.65,
+"pm_last": 2.17,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"WOLF": {
+"news": "C",
+"catalyst": "Sector move: Semis: Analog, Auto & Power",
+"reason": "4 Semis: Analog, Auto & Power stocks gapping down 5%+ (VICR, DIOD, POWI); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.65,
+"pm_last": 20.87,
+"dropped": "",
+"evidence": "none"
+},
+"COHU": {
+"news": "C",
+"catalyst": "Sector move: Semi Test & Packaging",
+"reason": "7 Semi Test & Packaging stocks gapping down 5%+ (ENTG, ONTO, FORM, CAMT, KLIC, ACMR); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.63,
+"pm_last": 44.24,
+"dropped": "",
+"evidence": "none"
+},
+"FCEL": {
+"news": "C",
+"catalyst": "Sector move: AI Infrastructure",
+"reason": "6 AI Infrastructure stocks gapping down 5%+ (NBIS, CRWV, INIO, WULF, BTDR); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.58,
+"pm_last": 10.5,
+"dropped": "",
+"evidence": "none"
+},
+"WULF": {
+"news": "C",
+"catalyst": "Sector move: Neoclouds & AI Hosting",
+"reason": "4 Neoclouds & AI Hosting stocks gapping down 5%+ (NBIS, CRWV, BTDR); headline: Market Chatter: Anthropic Data Center Partner TeraWulf Plans $5 Billion Bond Sale (MT Newswires 4:35 AM ET); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://finance.yahoo.com/technology/ai/articles/market-chatter-anthropic-data-center-093519609.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.58,
+"pm_last": 12.18,
+"dropped": "",
+"evidence": "none",
+"headline": {
+"kind": "In the news",
+"title": "Market Chatter: Anthropic Data Center Partner TeraWulf Plans $5 Billion Bond Sale",
+"source": "MT Newswires",
+"url": "https://finance.yahoo.com/technology/ai/articles/market-chatter-anthropic-data-center-093519609.html",
+"at": "4:35 AM ET",
+"ts": "2026-12-04T04:35-05:00"
+}
+},
+"ACMR": {
+"news": "C",
+"catalyst": "Sector move: Semi Test & Packaging",
+"reason": "7 Semi Test & Packaging stocks gapping down 5%+ (ENTG, ONTO, FORM, CAMT, KLIC, COHU); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.55,
+"pm_last": 43.4,
+"dropped": "",
+"evidence": "none"
+},
+"BELFB": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.54,
+"pm_last": 221.0,
+"dropped": "20-day average volume under 700K",
+"evidence": "none"
+},
+"IQMX": {
+"news": "C",
+"catalyst": "Earnings",
+"reason": "earnings release (numbers not read)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/2113060/000119312526487765/d180996dex991.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.53,
+"pm_last": 8.71,
+"dropped": "20-day average volume under 700K",
+"evidence": "filing"
+},
+"CGAU": {
+"news": "C",
+"catalyst": "In the news (headline)",
+"reason": "Kestrel Gold Reports Field Program Updates from Centerra Gold's 2026 Exploration Program at QCM, British Columbia (ACCESS Newswire 8:00 AM ET); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://finance.yahoo.com/markets/commodities/articles/kestrel-gold-reports-field-program-130000944.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.49,
+"pm_last": 21.13,
+"dropped": "",
+"evidence": "none",
+"headline": {
+"kind": "In the news",
+"title": "Kestrel Gold Reports Field Program Updates from Centerra Gold's 2026 Exploration Program at QCM, British Columbia",
+"source": "ACCESS Newswire",
+"url": "https://finance.yahoo.com/markets/commodities/articles/kestrel-gold-reports-field-program-130000944.html",
+"at": "8:00 AM ET",
+"ts": "2026-12-04T08:00-05:00"
+}
+},
+"CTGO": {
+"news": "C",
+"catalyst": "Sector move: Mining & Metals",
+"reason": "3 Mining & Metals stocks gapping down 5%+ (SIND, IPX); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.49,
+"pm_last": 10.5,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"ONTO": {
+"news": "C",
+"catalyst": "Sector move: Semi Test & Packaging",
+"reason": "7 Semi Test & Packaging stocks gapping down 5%+ (ENTG, FORM, CAMT, KLIC, ACMR, COHU); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.47,
+"pm_last": 192.0,
+"dropped": "",
+"evidence": "none"
+},
+"AMBQ": {
+"news": "C",
+"catalyst": "Sector move: AI & Semis",
+"reason": "25 AI & Semis stocks gapping down 5%+ (ARM, LITE, COHR, ALAB, ENTG, CRDO, ...); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.46,
+"pm_last": 44.5,
+"dropped": "20-day average volume under 700K",
+"evidence": "none"
+},
+"BTDR": {
+"news": "C",
+"catalyst": "Sector move: Neoclouds & AI Hosting",
+"reason": "4 Neoclouds & AI Hosting stocks gapping down 5%+ (NBIS, CRWV, WULF); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.45,
+"pm_last": 3.6403,
+"dropped": "",
+"evidence": "none"
+},
+"ORCL": {
+"news": "C",
+"catalyst": "Earlier news (Wed Dec 2): Deal / contract",
+"reason": "Celonis Announces Strategic Partnership with Oracle for Cloud Infrastructure (Fiscal.ai Dec 2 6:31 AM ET); today: In the news (headline): Oracle Shares Decline Amid Market Concerns Over OpenAI Performance (Fiscal.ai 8:01 AM ET); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://newsfilter.io/articles/celonis-unveils-enterprise-ai-platform-for-reinventing-business-operations-de27ac06ccc45a9d9a06dbe13d2552fe",
+"https://www.moomoo.com/hans/news/post/1006706331/nvidia-oracle-and-other-ai-stocks-fall-as-new-questions"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.4,
+"pm_last": 101.86,
+"dropped": "under 20% over the 52-week low",
+"evidence": "none",
+"headline": {
+"kind": "In the news",
+"title": "Oracle Shares Decline Amid Market Concerns Over OpenAI Performance",
+"source": "Fiscal.ai",
+"url": "https://www.moomoo.com/hans/news/post/1006706331/nvidia-oracle-and-other-ai-stocks-fall-as-new-questions",
+"at": "8:01 AM ET",
+"ts": "2026-12-04T08:01-05:00"
+},
+"earlier": {
+"label": "Wed Dec 2",
+"date": "2026-12-02",
+"kind": "Deal / contract",
+"text": "Celonis Announces Strategic Partnership with Oracle for Cloud Infrastructure",
+"source": "Fiscal.ai",
+"url": "https://newsfilter.io/articles/celonis-unveils-enterprise-ai-platform-for-reinventing-business-operations-de27ac06ccc45a9d9a06dbe13d2552fe",
+"at": "Dec 2 6:31 AM ET"
+}
+},
+"CSQR": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.36,
+"pm_last": 15.88,
+"dropped": "",
+"evidence": "none"
+},
+"LITE": {
+"news": "C",
+"catalyst": "Earlier news (Wed Dec 2): Earnings",
+"reason": "Market Reaction to Marvell Technology Earnings Highlights Lumentum Acquisition Concerns (Fiscal.ai Dec 2 11:01 AM ET); today: Sector move: Optics & CPO: 8 Optics & CPO stocks gapping down 5%+ (COHR, MTSI, TSEM, SMTC, TTMI, MXL, ...); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://www.moomoo.com/news/post/1006426116/unusual-options-activity-marvell-technology-down-6-6-premarket-the"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.33,
+"pm_last": 580.0,
+"dropped": "",
+"evidence": "none",
+"earlier": {
+"label": "Wed Dec 2",
+"date": "2026-12-02",
+"kind": "Earnings",
+"text": "Market Reaction to Marvell Technology Earnings Highlights Lumentum Acquisition Concerns",
+"source": "Fiscal.ai",
+"url": "https://www.moomoo.com/news/post/1006426116/unusual-options-activity-marvell-technology-down-6-6-premarket-the",
+"at": "Dec 2 11:01 AM ET"
+}
+},
+"INIO": {
+"news": "C",
+"catalyst": "Sector move: AI Infrastructure",
+"reason": "6 AI Infrastructure stocks gapping down 5%+ (NBIS, CRWV, WULF, BTDR, FCEL); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.25,
+"pm_last": 14.99,
+"dropped": "",
+"evidence": "none"
+},
+"UCTT": {
+"news": "C",
+"catalyst": "Sector move: Semi Materials & Subsystems",
+"reason": "3 Semi Materials & Subsystems stocks gapping down 5%+ (ENTG, AXTI); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.25,
+"pm_last": 38.29,
+"dropped": "",
+"evidence": "none"
+},
+"AGX": {
+"news": "B",
+"catalyst": "Earnings",
+"reason": "revenue +64% y/y (last q +62%: faster)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/100591/000110465926134320/agx-ex99d1.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.19,
+"pm_last": 332.46,
+"dropped": "20-day average volume under 700K",
+"evidence": "filing",
+"headline": {
+"kind": "Earnings",
+"title": "Argan, Inc. Reports Third Quarter Fiscal 2027 Results",
+"source": "Business Wire",
+"url": "https://finance.yahoo.com/markets/stocks/articles/argan-inc-reports-third-quarter-210500100.html",
+"at": "Dec 3 4:05 PM ET",
+"ts": "2026-12-03T16:05-05:00"
+}
+},
+"SMTC": {
+"news": "C",
+"catalyst": "Sector move: Optics & CPO",
+"reason": "8 Optics & CPO stocks gapping down 5%+ (LITE, COHR, MTSI, TSEM, TTMI, MXL, ...); its own: After earnings (Nov 23): Reported Mon Nov 23 after the close: EPS beat +3.3%, revenue +58% y/y, -0.8% after hours; no new filing since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.18,
+"pm_last": 107.5,
+"dropped": "",
+"evidence": "none"
+},
+"BTQ": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.17,
+"pm_last": 2.75,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"KLIC": {
+"news": "C",
+"catalyst": "Sector move: Semi Test & Packaging",
+"reason": "7 Semi Test & Packaging stocks gapping down 5%+ (ENTG, ONTO, FORM, CAMT, ACMR, COHU); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.15,
+"pm_last": 61.47,
+"dropped": "",
+"evidence": "none"
+},
+"ENTG": {
+"news": "C",
+"catalyst": "Sector move: Semi Test & Packaging",
+"reason": "7 Semi Test & Packaging stocks gapping down 5%+ (ONTO, FORM, CAMT, KLIC, ACMR, COHU); headline: Entegris Projects Increased Material Usage for Advanced Semiconductor Technologies (Fiscal.ai 7:31 AM ET); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://www.moomoo.com/hans/news/post/1006704518/global-research-selection-goldman-sachs-2027-semiconductor-outlook-ai-investment"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.14,
+"pm_last": 162,
+"dropped": "",
+"evidence": "none",
+"headline": {
+"kind": "In the news",
+"title": "Entegris Projects Increased Material Usage for Advanced Semiconductor Technologies",
+"source": "Fiscal.ai",
+"url": "https://www.moomoo.com/hans/news/post/1006704518/global-research-selection-goldman-sachs-2027-semiconductor-outlook-ai-investment",
+"at": "7:31 AM ET",
+"ts": "2026-12-04T07:31-05:00"
+}
+},
+"TTMI": {
+"news": "C",
+"catalyst": "Sector move: Optics & CPO",
+"reason": "8 Optics & CPO stocks gapping down 5%+ (LITE, COHR, MTSI, TSEM, SMTC, MXL, ...); headline: TTM Technologies Expands RF Portfolio with 21 New Surface-Mount Components (Fiscal.ai 7:32 AM ET); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://www.streetinsider.com/Corporate+News/TTM+Technologies+adds+21+RF+surface-mount+components+for+mil-aero+use/27437220.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.14,
+"pm_last": 69.7032,
+"dropped": "",
+"evidence": "none",
+"headline": {
+"kind": "In the news",
+"title": "TTM Technologies Expands RF Portfolio with 21 New Surface-Mount Components",
+"source": "Fiscal.ai",
+"url": "https://www.streetinsider.com/Corporate+News/TTM+Technologies+adds+21+RF+surface-mount+components+for+mil-aero+use/27437220.html",
+"at": "7:32 AM ET",
+"ts": "2026-12-04T07:32-05:00"
+}
+},
+"CAMT": {
+"news": "C",
+"catalyst": "Sector move: Semi Test & Packaging",
+"reason": "7 Semi Test & Packaging stocks gapping down 5%+ (ENTG, ONTO, FORM, KLIC, ACMR, COHU); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.11,
+"pm_last": 99.26,
+"dropped": "20-day average volume under 700K",
+"evidence": "none"
+},
+"LAES": {
+"news": "B",
+"catalyst": "Buying a company",
+"reason": "SEALSQ Provides Update regarding its LOI to Acquire QuintessenceLabs (GlobeNewswire 1:30 AM ET, the company's release)",
+"flags": "the company's release on a newswire: no SEC filing on it yet",
+"sources": [
+"https://finance.yahoo.com/technology/ai/articles/sealsq-provides-regarding-loi-acquire-063000764.html",
+"https://www.sec.gov/Archives/edgar/data/1951222/000211488826000021/",
+"https://www.sec.gov/Archives/edgar/data/1951222/000211543126000013/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.1,
+"pm_last": 3.35,
+"dropped": "",
+"evidence": "release",
+"headline": {
+"kind": "Takeover / sale talk",
+"title": "SEALSQ Provides Update regarding its LOI to Acquire QuintessenceLabs",
+"source": "GlobeNewswire",
+"url": "https://finance.yahoo.com/technology/ai/articles/sealsq-provides-regarding-loi-acquire-063000764.html",
+"at": "1:30 AM ET",
+"ts": "2026-12-04T01:30-05:00"
+}
+},
+"BWLP": {
+"news": "C",
+"catalyst": "Earnings",
+"reason": "earnings release (numbers not read)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1649313/000121390026126426/ea031444901ex99-1.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.08,
+"pm_last": 22.25,
+"dropped": "20-day average volume under 700K",
+"evidence": "filing"
+},
+"POWI": {
+"news": "C",
+"catalyst": "Sector move: Semis: Analog, Auto & Power",
+"reason": "4 Semis: Analog, Auto & Power stocks gapping down 5%+ (VICR, DIOD, WOLF); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.05,
+"pm_last": 42.5,
+"dropped": "",
+"evidence": "none"
+},
+"MTSI": {
+"news": "C",
+"catalyst": "Sector move: Optics & CPO",
+"reason": "8 Optics & CPO stocks gapping down 5%+ (LITE, COHR, TSEM, SMTC, TTMI, MXL, ...); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.03,
+"pm_last": 235.39,
+"dropped": "",
+"evidence": "none"
+}
+}
+}

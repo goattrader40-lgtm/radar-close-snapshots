@@ -1,0 +1,258 @@
+{
+ "from": "2026-10-22T00:00:00-05:00",
+ "to": "2026-12-02T00:00:00-05:00",
+ "symbols": [
+  "SGRY"
+ ],
+ "alpaca": {
+  "ok": true,
+  "n": 11,
+  "secs": 0.0,
+  "items": [
+   {
+    "created_at": "2026-11-20T23:02:05Z",
+    "headline": "Surgery Partners, Inc. Announces Results of Consent Solicitation",
+    "summary": "Surgery Partners, Inc. reported the results of a consent solicitation conducted by its subsidiary, Surgery Center Holdings, Inc., for its 7.250% Senior Notes due 2032.",
+    "source": "fiscal.ai",
+    "author": "",
+    "url": "https://www.globenewswire.com/news-release/2026/11/20/3407866/36929/en/surgery-partners-inc-announces-expiration-and-results-of-consent-solicitation-relating-to-surgery-center-holdings-inc-s-7-250-senior-notes-due-2032.html",
+    "symbols": [
+     "SGRY"
+    ]
+   },
+   {
+    "created_at": "2026-11-18T14:32:43Z",
+    "headline": "Surgery Partners, Inc. Announces Increased Consent Fee in Consent Solicitation",
+    "summary": "Surgery Partners, Inc. has amended its ongoing consent solicitation for its subsidiary's 7.250% Senior Notes due 2032 to increase the consent fee offered to holders.",
+    "source": "fiscal.ai",
+    "author": "",
+    "url": "https://www.globenewswire.com/news-release/2026/11/18/3405548/36929/en/surgery-partners-inc-announces-increased-consent-fee-in-consent-solicitation-relating-to-surgery-center-holdings-inc-s-7-250-senior-notes-due-2032.html",
+    "symbols": [
+     "SGRY"
+    ]
+   },
+   {
+    "created_at": "2026-11-16T14:32:21Z",
+    "headline": "Surgery Partners, Inc. Announces Commencement of Consent Solicitation for Senior Notes",
+    "summary": "Surgery Partners, Inc. has initiated a consent solicitation for its subsidiary's $1.225 billion in outstanding 7.250% Senior Notes due 2032.",
+    "source": "fiscal.ai",
+    "author": "",
+    "url": "https://www.globenewswire.com/news-release/2026/11/16/3403407/36929/en/surgery-partners-inc-announces-commencement-of-consent-solicitation-relating-to-surgery-center-holdings-inc-s-7-250-senior-notes-due-2032.html",
+    "symbols": [
+     "SGRY"
+    ]
+   },
+   {
+    "created_at": "2026-11-11T12:33:08Z",
+    "headline": "Mizuho Securities Downgrades Surgery Partners to Neutral",
+    "summary": "Mizuho Securities has downgraded Surgery Partners from Outperform to Neutral, setting a price target of $25.",
+    "source": "fiscal.ai",
+    "author": "",
+    "url": "https://www.marketscreener.com/news/mizuho-securities-downgrades-surgery-partners-to-neutral-from-outperform-25-price-target-ce785edbda80f224",
+    "symbols": [
+     "SGRY"
+    ]
+   },
+   {
+    "created_at": "2026-11-10T14:35:21Z",
+    "headline": "RBC Raises Price Target on Surgery Partners to $25 From $23.50",
+    "summary": "RBC Capital Markets has increased its price target for Surgery Partners, Inc. while maintaining a Sector Perform rating.",
+    "source": "fiscal.ai",
+    "author": "",
+    "url": "https://www.marketscreener.com/news/rbc-raises-price-target-on-surgery-partners-to-25-from-23-50-keeps-sector-perform-rating-ce785edadc88f724",
+    "symbols": [
+     "SGRY"
+    ]
+   },
+   {
+    "created_at": "2026-11-09T14:33:34Z",
+    "headline": "Surgery Partners Receives Updated Acquisition Offer from HealthSpan",
+    "summary": "Surgery Partners has received an updated acquisition proposal from HealthSpan Partners valued at $25 per share.",
+    "source": "fiscal.ai",
+    "author": "",
+    "url": "https://www.marketscreener.com/news/surgery-partners-receives-updated-acquisition-offer-from-healthspan-of-25-per-share-ce785fd3dc88f02d",
+    "symbols": [
+     "SGRY"
+    ]
+   },
+   {
+    "created_at": "2026-11-02T19:03:04Z",
+    "headline": "TD Cowen Downgrades Surgery Partners to Hold",
+    "summary": "TD Cowen has downgraded Surgery Partners, Inc. from \"Buy\" to \"Hold,\" setting a price target of $23.50.",
+    "source": "fiscal.ai",
+    "author": "",
+    "url": "https://www.marketscreener.com/news/td-cowen-downgrades-surgery-partners-to-hold-from-buy-price-target-is-23-50-ce785fd8d088ff20",
+    "symbols": [
+     "SGRY"
+    ]
+   },
+   {
+    "created_at": "2026-10-28T18:02:47Z",
+    "headline": "UBS Downgrades Surgery Partners to Neutral",
+    "summary": "UBS downgraded Surgery Partners, Inc. from Buy to Neutral, setting a price target of $23.50.",
+    "source": "fiscal.ai",
+    "author": "",
+    "url": "https://www.marketscreener.com/news/ubs-downgrades-surgery-partners-to-neutral-from-buy-price-target-is-23-50-ce785cd2dc8df220",
+    "symbols": [
+     "SGRY"
+    ]
+   },
+   {
+    "created_at": "2026-10-27T13:32:40Z",
+    "headline": "Kaskela Law Launches Investigation into Surgery Partners, Inc. Buyout",
+    "summary": "Kaskela Law has initiated an investigation into the fairness of a proposed buyout involving Surgery Partners, Inc.",
+    "source": "fiscal.ai",
+    "author": "",
+    "url": "https://natlawreview.com/press-releases/sgry-shareholder-buyout-investigation-kaskela-law-investigating-proposed",
+    "symbols": [
+     "SGRY"
+    ]
+   },
+   {
+    "created_at": "2026-10-26T22:02:14Z",
+    "headline": "HealthSpan Partners to Acquire Surgery Partners for $5.7 Billion",
+    "summary": "Surgery Partners, Inc. has entered into a definitive agreement to be acquired by HealthSpan Partners in an all-cash transaction valued at approximately $5.7 billion.",
+    "source": "fiscal.ai",
+    "author": "",
+    "url": "https://www.fidelity.com/news/article/mergers-and-acquisitions/202610260900BIZWIRE_USPR_____20261025_BW658025",
+    "symbols": [
+     "SGRY"
+    ]
+   },
+   {
+    "created_at": "2026-10-26T01:03:37Z",
+    "headline": "Bon Secours Mercy Health Reportedly Nears $6 Billion Acquisition of Surgery Partners",
+    "summary": "Reports indicate that Bon Secours Mercy Health is in advanced discussions to acquire Surgery Partners, Inc. in a deal valued at approximately $6 billion.",
+    "source": "fiscal.ai",
+    "author": "",
+    "url": "https://ucapital.com/en/news/breaking/17691058",
+    "symbols": [
+     "SGRY"
+    ]
+   }
+  ]
+ },
+ "yahoo": {
+  "SGRY": [
+   {
+    "at": "2026-11-20T17:49:00-05:00",
+    "title": "Surgery Partners, Inc. Announces Expiration and Results of Consent Solicitation Relating to Surgery Center Holdings, Inc.\u2019s 7.250% Senior Notes due 2032",
+    "publisher": "GlobeNewswire",
+    "link": "https://finance.yahoo.com/healthcare/articles/surgery-partners-inc-announces-expiration-224900969.html",
+    "tickers": [
+     "SGRY"
+    ]
+   },
+   {
+    "at": "2026-11-18T07:30:00-05:00",
+    "title": "Surgery Partners, Inc. Announces Increased Consent Fee in Consent Solicitation Relating to Surgery Center Holdings, Inc.\u2019s 7.250% Senior Notes due 2032",
+    "publisher": "GlobeNewswire",
+    "link": "https://finance.yahoo.com/healthcare/articles/surgery-partners-inc-announces-increased-123000610.html",
+    "tickers": [
+     "SGRY"
+    ]
+   },
+   {
+    "at": "2026-11-16T07:30:00-05:00",
+    "title": "Surgery Partners, Inc. Announces Commencement of Consent Solicitation Relating to Surgery Center Holdings, Inc.\u2019s 7.250% Senior Notes due 2032",
+    "publisher": "GlobeNewswire",
+    "link": "https://finance.yahoo.com/healthcare/articles/surgery-partners-inc-announces-commencement-123000673.html",
+    "tickers": [
+     "SGRY"
+    ]
+   },
+   {
+    "at": "2026-11-13T16:10:48-05:00",
+    "title": "The Deal Behind Mizuho\u2019s Downgrade of Surgery Partners (SGRY)",
+    "publisher": "Insider Monkey",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/deal-behind-mizuho-downgrade-surgery-211048170.html",
+    "tickers": [
+     "SGRY",
+     "^GSPC",
+     "^IXIC",
+     "CL=F",
+     "^DJI"
+    ]
+   },
+   {
+    "at": "2026-11-11T16:23:11-05:00",
+    "title": "What Really Drove HCA Stock Higher?",
+    "publisher": "Trefis",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/really-drove-hca-stock-higher-212311596.html",
+    "tickers": [
+     "HCA",
+     "THC",
+     "UHS",
+     "CYH",
+     "EHC",
+     "SGRY"
+    ]
+   },
+   {
+    "at": "2026-11-11T05:10:02-05:00",
+    "title": "Mizuho Securities Downgrades Surgery Partners to Neutral From Outperform, $25 Price Target",
+    "publisher": "MT Newswires",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/mizuho-securities-downgrades-surgery-partners-101002226.html",
+    "tickers": [
+     "SGRY"
+    ]
+   },
+   {
+    "at": "2026-11-10T13:08:17-05:00",
+    "title": "Surgery Partners Could See Revised Rival Offer, RBC Says",
+    "publisher": "MT Newswires",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/surgery-partners-could-see-revised-180817166.html",
+    "tickers": [
+     "SGRY",
+     "UNH"
+    ]
+   },
+   {
+    "at": "2026-11-10T07:45:10-05:00",
+    "title": "RBC Raises Price Target on Surgery Partners to $25 From $23.50, Keeps Sector Perform Rating",
+    "publisher": "MT Newswires",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/rbc-raises-price-target-surgery-124510923.html",
+    "tickers": [
+     "SGRY"
+    ]
+   },
+   {
+    "at": "2026-11-10T04:08:55-05:00",
+    "title": "Surgery Partners (SGRY) Stock Could Be 13% Overvalued On Cash Flow",
+    "publisher": "Simply Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/surgery-partners-sgry-stock-could-090855424.html",
+    "tickers": [
+     "SGRY"
+    ]
+   },
+   {
+    "at": "2026-11-09T17:35:08-05:00",
+    "title": "Surgery Partners (SGRY) Beats Q3 Earnings Estimates",
+    "publisher": "Zacks",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/surgery-partners-sgry-beats-q3-223508827.html",
+    "tickers": [
+     "SGRY",
+     "LFWD"
+    ]
+   },
+   {
+    "at": "2026-11-09T16:48:47-05:00",
+    "title": "Surgery Partners: Q3 Earnings Snapshot",
+    "publisher": "Associated Press",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/surgery-partners-q3-earnings-snapshot-214847740.html",
+    "tickers": [
+     "SGRY"
+    ]
+   },
+   {
+    "at": "2026-11-09T16:10:00-05:00",
+    "title": "Surgery Partners, Inc. Announces Third Quarter 2026 Results",
+    "publisher": "GlobeNewswire",
+    "link": "https://finance.yahoo.com/healthcare/articles/surgery-partners-inc-announces-third-211000952.html",
+    "tickers": [
+     "SGRY"
+    ]
+   }
+  ]
+ }
+}

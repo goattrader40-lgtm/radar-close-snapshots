@@ -1,0 +1,160 @@
+{
+ "asof": "2026-12-01T08:35-05:00",
+ "from": "2026-11-30T16:00-05:00",
+ "stocks": {
+  "INFQ": {
+   "name": "Infleqtion Inc.",
+   "mcap_b": 1.65,
+   "themes": "Quantum Computing",
+   "group": "Quantum Computing",
+   "industry": "Software",
+   "filings": [],
+   "headlines": []
+  },
+  "NVDA": {
+   "name": "NVIDIA Corporation",
+   "mcap_b": 3676.45,
+   "themes": "AI Chips & CPUs",
+   "group": null,
+   "industry": "Semiconductors & Chip Equipment",
+   "filings": [],
+   "headlines": [
+    {
+     "at": "2026-11-30T11:31:30Z",
+     "title": "Sereact, MS Direct, and BESTSECRET Launch NVIDIA-Powered Robotics for Fashion Returns",
+     "source": "fiscal.ai",
+     "symbols": [
+      "NVDA"
+     ],
+     "url": "https://www.globenewswire.com/news-release/2026/11/30/3411665/0/en/sereact-ms-direct-and-bestsecret-start-live-operations-of-nvidia-powered-dual-arm-returns-handling-program-for-fashion.html",
+     "mentions": true,
+     "list": false,
+     "noise": false,
+     "kind": "In the news"
+    },
+    {
+     "at": "2026-11-30T11:31:30Z",
+     "title": "NVIDIA CEO Jensen Huang Scheduled to Testify Before Senate Banking Committee",
+     "source": "fiscal.ai",
+     "symbols": [
+      "NVDA"
+     ],
+     "url": "https://www.moomoo.com/th/news/post/1006127780/nvidia-hearings-payroll-data-what-to-watch-this-week-wsj",
+     "mentions": true,
+     "list": false,
+     "noise": false,
+     "kind": "In the news"
+    },
+    {
+     "at": "2026-11-30T13:01:53Z",
+     "title": "Corsair Gaming and NVIDIA Collaborate on Enterprise XR and AI Infrastructure",
+     "source": "fiscal.ai",
+     "symbols": [
+      "NVDA"
+     ],
+     "url": "https://www.marketscreener.com/news/corsair-gaming-nvidia-team-up-on-enterprise-xr-and-ai-infrastructure-ce7851dedf89f32c",
+     "mentions": true,
+     "list": false,
+     "noise": false,
+     "kind": "Deal / contract"
+    },
+    {
+     "at": "2026-11-30T14:31:21Z",
+     "title": "NVIDIA Expands National Security and Export Control Compliance Programs",
+     "source": "fiscal.ai",
+     "symbols": [
+      "NVDA"
+     ],
+     "url": "https://www.globenewswire.com/news-release/2026/11/30/3411956/0/en/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs.html",
+     "mentions": true,
+     "list": false,
+     "noise": false,
+     "kind": "In the news"
+    },
+    {
+     "at": "2026-11-30T16:01:31Z",
+     "title": "Serve Robotics Expands Collaboration with NVIDIA",
+     "source": "fiscal.ai",
+     "symbols": [
+      "NVDA"
+     ],
+     "url": "https://www.globenewswire.com/news-release/2026/11/30/3411879/0/en/serve-robotics-advances-physical-ai-services-with-nvidia.html",
+     "mentions": true,
+     "list": false,
+     "noise": false,
+     "kind": "Deal / contract"
+    },
+    {
+     "at": "2026-11-30T19:01:22Z",
+     "title": "NVIDIA Announces Massive AI Infrastructure Buildout in Israel",
+     "source": "fiscal.ai",
+     "symbols": [
+      "NVDA"
+     ],
+     "url": "https://www.moomoo.com/news/post/1006162635/nvidia-and-partners-power-israel-s-ai-infrastructure-buildout",
+     "mentions": true,
+     "list": false,
+     "noise": false,
+     "kind": "In the news"
+    },
+    {
+     "at": "2026-12-01T11:31:51Z",
+     "title": "NVIDIA Unveils Nemotron 4 Open Model Family",
+     "source": "fiscal.ai",
+     "symbols": [
+      "NVDA"
+     ],
+     "url": "https://www.globenewswire.com/news-release/2026/12/01/3412678/0/en/nvidia-open-models-advance-frontier-for-enterprises-and-industries.html",
+     "mentions": true,
+     "list": false,
+     "noise": false,
+     "kind": "In the news"
+    },
+    {
+     "at": "2026-12-01T11:31:51Z",
+     "title": "NVIDIA Launches Space Computing Platform with SpaceX",
+     "source": "fiscal.ai",
+     "symbols": [
+      "NVDA"
+     ],
+     "url": "https://www.globenewswire.com/news-release/2026/12/01/3412679/0/en/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex.html",
+     "mentions": true,
+     "list": false,
+     "noise": false,
+     "kind": "In the news"
+    },
+    {
+     "at": "2026-12-01T11:31:51Z",
+     "title": "NVIDIA Announces New Infrastructure and Software for AI Agents",
+     "source": "fiscal.ai",
+     "symbols": [
+      "NVDA"
+     ],
+     "url": "https://www.globenewswire.com/news-release/2026/12/01/3412681/0/en/nvidia-and-us-technology-leaders-make-agents-faster-and-safer.html",
+     "mentions": true,
+     "list": false,
+     "noise": false,
+     "kind": "In the news"
+    },
+    {
+     "at": "2026-12-01T12:31:32Z",
+     "title": "NVIDIA Announces U.S. Manufacturing Expansion and New Training Initiatives",
+     "source": "fiscal.ai",
+     "symbols": [
+      "NVDA"
+     ],
+     "url": "https://www.globenewswire.com/news-release/2026/12/01/3412680/0/en/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers.html",
+     "mentions": true,
+     "list": false,
+     "noise": false,
+     "kind": "In the news"
+    }
+   ]
+  }
+ },
+ "find": {
+  "word": "Infleqtion|INFQ",
+  "headlines_read": 926,
+  "hits": []
+ }
+}

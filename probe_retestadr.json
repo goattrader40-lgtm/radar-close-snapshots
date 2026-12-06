@@ -1,0 +1,874 @@
+{
+ "launches": 735,
+ "first": "2024-12-05",
+ "last": "2026-12-04",
+ "variants": {
+  "current: close 1.25 ADR over the bodies' top / 1.5": {
+   "all": {
+    "n": 412,
+    "ran10": 38,
+    "ran20": 14,
+    "fail5": 54,
+    "med20": -5.3,
+    "avg_r": -1.24,
+    "you_u21": {
+     "avg_r": -1.01,
+     "win": 21,
+     "total_r": -391,
+     "halves": [
+      -1.61,
+      -0.41
+     ]
+    },
+    "you_u10": {
+     "avg_r": -0.71,
+     "win": 24,
+     "total_r": -285,
+     "halves": [
+      -1.31,
+      -0.11
+     ]
+    },
+    "win": 9,
+    "halves_avg_r": [
+     -1.93,
+     -0.53
+    ]
+   },
+   "same": {
+    "n": 412,
+    "ran10": 38,
+    "ran20": 14,
+    "fail5": 54,
+    "med20": -5.3,
+    "avg_r": -1.24,
+    "you_u21": {
+     "avg_r": -1.01,
+     "win": 21,
+     "total_r": -391,
+     "halves": [
+      -1.61,
+      -0.41
+     ]
+    },
+    "you_u10": {
+     "avg_r": -0.71,
+     "win": 24,
+     "total_r": -285,
+     "halves": [
+      -1.31,
+      -0.11
+     ]
+    },
+    "win": 9,
+    "halves_avg_r": [
+     -1.93,
+     -0.53
+    ]
+   },
+   "new": {
+    "n": 0
+   },
+   "dropped": {
+    "n": 0
+   },
+   "by_kind": {
+    "Retest": {
+     "n": 370,
+     "ran10": 36,
+     "ran20": 13,
+     "fail5": 57,
+     "med20": -5.8,
+     "avg_r": -1.29,
+     "you_u21": {
+      "avg_r": -1.07,
+      "win": 21,
+      "total_r": -376,
+      "halves": [
+       -1.71,
+       -0.43
+      ]
+     },
+     "you_u10": {
+      "avg_r": -0.78,
+      "win": 24,
+      "total_r": -282,
+      "halves": [
+       -1.4,
+       -0.16
+      ]
+     },
+     "win": 9,
+     "halves_avg_r": [
+      -2.04,
+      -0.54
+     ]
+    },
+    "Breakout undercut & reclaim": {
+     "n": 42,
+     "ran10": 52,
+     "ran20": 29,
+     "fail5": 33,
+     "med20": -2.2,
+     "avg_r": -0.71,
+     "you_u21": {
+      "avg_r": -0.42,
+      "win": 19,
+      "total_r": -15,
+      "halves": [
+       -0.62,
+       -0.21
+      ]
+     },
+     "you_u10": {
+      "avg_r": -0.07,
+      "win": 26,
+      "total_r": -3,
+      "halves": [
+       -0.52,
+       0.37
+      ]
+     },
+     "win": 8,
+     "halves_avg_r": [
+      -0.93,
+      -0.49
+     ]
+    }
+   },
+   "new_examples": [],
+   "list": [],
+   "same_since": 138
+  },
+  "highest point 1.25 ADR over the wick top / 1.5 (every use: retest, breakout U&R, retest_away)": {
+   "all": {
+    "n": 472,
+    "ran10": 38,
+    "ran20": 14,
+    "fail5": 54,
+    "med20": -3.5,
+    "avg_r": -1.17,
+    "you_u21": {
+     "avg_r": -0.95,
+     "win": 21,
+     "total_r": -420,
+     "halves": [
+      -1.47,
+      -0.42
+     ]
+    },
+    "you_u10": {
+     "avg_r": -0.5,
+     "win": 25,
+     "total_r": -226,
+     "halves": [
+      -0.86,
+      -0.13
+     ]
+    },
+    "win": 9,
+    "halves_avg_r": [
+     -1.77,
+     -0.56
+    ]
+   },
+   "same": {
+    "n": 387,
+    "ran10": 37,
+    "ran20": 15,
+    "fail5": 55,
+    "med20": -5.2,
+    "avg_r": -1.23,
+    "you_u21": {
+     "avg_r": -1.0,
+     "win": 21,
+     "total_r": -365,
+     "halves": [
+      -1.63,
+      -0.37
+     ]
+    },
+    "you_u10": {
+     "avg_r": -0.69,
+     "win": 25,
+     "total_r": -260,
+     "halves": [
+      -1.32,
+      -0.06
+     ]
+    },
+    "win": 9,
+    "halves_avg_r": [
+     -1.98,
+     -0.49
+    ]
+   },
+   "new": {
+    "n": 85,
+    "ran10": 42,
+    "ran20": 9,
+    "fail5": 49,
+    "med20": 0.6,
+    "avg_r": -0.86,
+    "you_u21": {
+     "avg_r": -0.71,
+     "win": 21,
+     "total_r": -55,
+     "halves": [
+      -0.68,
+      -0.74
+     ]
+    },
+    "you_u10": {
+     "avg_r": 0.42,
+     "win": 26,
+     "total_r": 34,
+     "halves": [
+      1.31,
+      -0.5
+     ]
+    },
+    "win": 9,
+    "halves_avg_r": [
+     -0.77,
+     -0.95
+    ]
+   },
+   "dropped": {
+    "n": 25,
+    "ran10": 40,
+    "ran20": 4,
+    "fail5": 44,
+    "med20": -6.9,
+    "avg_r": -1.28,
+    "you_u21": {
+     "avg_r": -1.14,
+     "win": 13,
+     "total_r": -26,
+     "halves": [
+      -1.26,
+      -1.02
+     ]
+    },
+    "you_u10": {
+     "avg_r": -1.04,
+     "win": 12,
+     "total_r": -25,
+     "halves": [
+      -1.15,
+      -0.92
+     ]
+    },
+    "win": 9,
+    "halves_avg_r": [
+     -1.26,
+     -1.3
+    ]
+   },
+   "by_kind": {
+    "Retest": {
+     "n": 422,
+     "ran10": 37,
+     "ran20": 13,
+     "fail5": 55,
+     "med20": -3.7,
+     "avg_r": -1.22,
+     "you_u21": {
+      "avg_r": -1.0,
+      "win": 21,
+      "total_r": -399,
+      "halves": [
+       -1.57,
+       -0.43
+      ]
+     },
+     "you_u10": {
+      "avg_r": -0.53,
+      "win": 25,
+      "total_r": -218,
+      "halves": [
+       -0.91,
+       -0.16
+      ]
+     },
+     "win": 9,
+     "halves_avg_r": [
+      -1.88,
+      -0.56
+     ]
+    },
+    "Breakout undercut & reclaim": {
+     "n": 50,
+     "ran10": 48,
+     "ran20": 24,
+     "fail5": 42,
+     "med20": -2.2,
+     "avg_r": -0.66,
+     "you_u21": {
+      "avg_r": -0.48,
+      "win": 18,
+      "total_r": -21,
+      "halves": [
+       -0.59,
+       -0.37
+      ]
+     },
+     "you_u10": {
+      "avg_r": -0.17,
+      "win": 26,
+      "total_r": -8,
+      "halves": [
+       -0.46,
+       0.12
+      ]
+     },
+     "win": 9,
+     "halves_avg_r": [
+      -0.73,
+      -0.59
+     ]
+    }
+   },
+   "new_examples": [
+    "Breakout undercut & reclaim CNC 2026-11-13",
+    "Breakout undercut & reclaim DOCU 2026-08-19",
+    "Breakout undercut & reclaim FLR 2026-08-27",
+    "Breakout undercut & reclaim G 2026-10-30",
+    "Breakout undercut & reclaim GCT 2026-08-28",
+    "Breakout undercut & reclaim MDB 2026-08-19",
+    "Breakout undercut & reclaim ODD 2026-09-24",
+    "Breakout undercut & reclaim SIG 2026-11-10",
+    "Breakout undercut & reclaim SMTC 2026-09-29",
+    "Breakout undercut & reclaim SONO 2026-11-23",
+    "Breakout undercut & reclaim TTD 2026-11-18",
+    "Breakout undercut & reclaim URBN 2026-09-03",
+    "Retest ABSI 2026-09-24",
+    "Retest ASO 2026-09-14",
+    "Retest CERT 2026-11-12",
+    "Retest CGON 2026-11-23",
+    "Retest CNH 2026-11-10",
+    "Retest CNH 2026-11-11",
+    "Retest CON 2026-08-11",
+    "Retest CON 2026-08-12",
+    "Retest DELL 2026-09-10",
+    "Retest DLTR 2026-11-27",
+    "Retest DLTR 2026-11-30",
+    "Retest DLTR 2026-12-02",
+    "Retest DOCN 2026-09-28",
+    "Retest DOCU 2026-09-08",
+    "Retest DOCU 2026-09-10",
+    "Retest DOCU 2026-09-17",
+    "Retest DOCU 2026-09-18",
+    "Retest DOCU 2026-09-21",
+    "Retest DOCU 2026-10-02",
+    "Retest DOCU 2026-10-08",
+    "Retest DUOL 2026-11-05",
+    "Retest DUOL 2026-11-09",
+    "Retest DUOL 2026-11-10",
+    "Retest DUOL 2026-11-11",
+    "Retest EFOR 2026-10-02",
+    "Retest EFOR 2026-10-05",
+    "Retest EFOR 2026-10-08",
+    "Retest EFX 2026-11-06"
+   ],
+   "list": [
+    {
+     "change": "dropped",
+     "kind": "Breakout undercut & reclaim",
+     "sym": "MANE",
+     "day": "2026-11-03",
+     "close": 133.61,
+     "low": 131.02,
+     "r_21ema": -1.0,
+     "r_10ema": -1.0,
+     "best_pct_20d": 17.2
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "DUOL",
+     "day": "2026-11-05",
+     "close": 157.02,
+     "low": 153.01,
+     "r_21ema": -1.0,
+     "r_10ema": -1.0,
+     "best_pct_20d": 10.2
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "HAE",
+     "day": "2026-11-05",
+     "close": 124.11,
+     "low": 121.22,
+     "r_21ema": -1.02,
+     "r_10ema": -1.02,
+     "best_pct_20d": 3.4
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "EFX",
+     "day": "2026-11-06",
+     "close": 189.59,
+     "low": 186.99,
+     "r_21ema": -1.17,
+     "r_10ema": -1.17,
+     "best_pct_20d": 1.3
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "POOL",
+     "day": "2026-11-06",
+     "close": 211.7,
+     "low": 207.47,
+     "r_21ema": -1.0,
+     "r_10ema": 0.16,
+     "best_pct_20d": 6.6
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "DUOL",
+     "day": "2026-11-09",
+     "close": 154.25,
+     "low": 153.0,
+     "r_21ema": 1.0,
+     "r_10ema": 1.0,
+     "best_pct_20d": 12.2
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "ENOV",
+     "day": "2026-11-09",
+     "close": 28.54,
+     "low": 26.74,
+     "r_21ema": -1.08,
+     "r_10ema": -1.08,
+     "best_pct_20d": 3.9
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "TGTX",
+     "day": "2026-11-09",
+     "close": 63.38,
+     "low": 54.6,
+     "r_21ema": null,
+     "r_10ema": -0.0,
+     "best_pct_20d": 13.1
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "CNH",
+     "day": "2026-11-10",
+     "close": 12.26,
+     "low": 12.05,
+     "r_21ema": -1.0,
+     "r_10ema": -1.0,
+     "best_pct_20d": 2.9
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "DUOL",
+     "day": "2026-11-10",
+     "close": 156.67,
+     "low": 153.46,
+     "r_21ema": -1.0,
+     "r_10ema": -1.0,
+     "best_pct_20d": 10.5
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "EFX",
+     "day": "2026-11-10",
+     "close": 188.23,
+     "low": 183.33,
+     "r_21ema": -1.0,
+     "r_10ema": -1.0,
+     "best_pct_20d": 1.9
+    },
+    {
+     "change": "added",
+     "kind": "Breakout undercut & reclaim",
+     "sym": "SIG",
+     "day": "2026-11-10",
+     "close": 120.34,
+     "low": 116.07,
+     "r_21ema": -1.0,
+     "r_10ema": -0.5,
+     "best_pct_20d": 1.0
+    },
+    {
+     "change": "dropped",
+     "kind": "Retest",
+     "sym": "SIG",
+     "day": "2026-11-10",
+     "close": 120.34,
+     "low": 116.07,
+     "r_21ema": -1.0,
+     "r_10ema": -0.5,
+     "best_pct_20d": 1.0
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "ZLAB",
+     "day": "2026-11-10",
+     "close": 26.43,
+     "low": 26.15,
+     "r_21ema": -1.79,
+     "r_10ema": -1.79,
+     "best_pct_20d": 1.2
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "CNH",
+     "day": "2026-11-11",
+     "close": 12.49,
+     "low": 12.16,
+     "r_21ema": -1.0,
+     "r_10ema": -1.0,
+     "best_pct_20d": 1.0
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "DUOL",
+     "day": "2026-11-11",
+     "close": 164.12,
+     "low": 152.15,
+     "r_21ema": -1.0,
+     "r_10ema": -1.0,
+     "best_pct_20d": 5.5
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "EFX",
+     "day": "2026-11-11",
+     "close": 188.41,
+     "low": 185.25,
+     "r_21ema": -1.0,
+     "r_10ema": -1.0,
+     "best_pct_20d": 1.8
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "ZLAB",
+     "day": "2026-11-11",
+     "close": 26.42,
+     "low": 25.3,
+     "r_21ema": -1.0,
+     "r_10ema": -1.0,
+     "best_pct_20d": 1.2
+    },
+    {
+     "change": "dropped",
+     "kind": "Retest",
+     "sym": "AZTA",
+     "day": "2026-11-12",
+     "close": 43.86,
+     "low": 43.52,
+     "r_21ema": -1.0,
+     "r_10ema": -1.0,
+     "best_pct_20d": 17.3
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "CERT",
+     "day": "2026-11-12",
+     "close": 11.9,
+     "low": 11.29,
+     "r_21ema": -1.0,
+     "r_10ema": -0.54,
+     "best_pct_20d": 2.3
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "ENOV",
+     "day": "2026-11-12",
+     "close": 27.64,
+     "low": 27.26,
+     "r_21ema": 1.0,
+     "r_10ema": 1.0,
+     "best_pct_20d": 7.2
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "ERAS",
+     "day": "2026-11-12",
+     "close": 15.78,
+     "low": 15.16,
+     "r_21ema": -1.0,
+     "r_10ema": -1.0,
+     "best_pct_20d": 23.6
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "YOU",
+     "day": "2026-11-12",
+     "close": 56.79,
+     "low": 54.87,
+     "r_21ema": -1.0,
+     "r_10ema": -1.0,
+     "best_pct_20d": 3.9
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "ZLAB",
+     "day": "2026-11-12",
+     "close": 26.04,
+     "low": 25.84,
+     "r_21ema": -1.45,
+     "r_10ema": -1.45,
+     "best_pct_20d": 0.0
+    },
+    {
+     "change": "added",
+     "kind": "Breakout undercut & reclaim",
+     "sym": "CNC",
+     "day": "2026-11-13",
+     "close": 71.27,
+     "low": 68.51,
+     "r_21ema": -1.0,
+     "r_10ema": -1.0,
+     "best_pct_20d": 6.6
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "EFX",
+     "day": "2026-11-13",
+     "close": 188.12,
+     "low": 187.3,
+     "r_21ema": 0.18,
+     "r_10ema": 0.18,
+     "best_pct_20d": 2.0
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "ERAS",
+     "day": "2026-11-13",
+     "close": 15.66,
+     "low": 14.12,
+     "r_21ema": -1.0,
+     "r_10ema": -0.36,
+     "best_pct_20d": 24.5
+    },
+    {
+     "change": "dropped",
+     "kind": "Retest",
+     "sym": "KTB",
+     "day": "2026-11-13",
+     "close": 81.56,
+     "low": 78.08,
+     "r_21ema": null,
+     "r_10ema": -0.84,
+     "best_pct_20d": 4.1
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "YOU",
+     "day": "2026-11-13",
+     "close": 57.21,
+     "low": 56.87,
+     "r_21ema": -1.0,
+     "r_10ema": -1.0,
+     "best_pct_20d": 2.6
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "TGTX",
+     "day": "2026-11-16",
+     "close": 62.76,
+     "low": 62.02,
+     "r_21ema": -1.0,
+     "r_10ema": -1.0,
+     "best_pct_20d": 14.3
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "KVYO",
+     "day": "2026-11-17",
+     "close": 22.1,
+     "low": 21.84,
+     "r_21ema": -1.0,
+     "r_10ema": -1.0,
+     "best_pct_20d": 14.2
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "TGTX",
+     "day": "2026-11-17",
+     "close": 62.71,
+     "low": 61.5,
+     "r_21ema": null,
+     "r_10ema": 1.35,
+     "best_pct_20d": 14.4
+    },
+    {
+     "change": "dropped",
+     "kind": "Retest",
+     "sym": "ITT",
+     "day": "2026-11-18",
+     "close": 208.92,
+     "low": 203.94,
+     "r_21ema": -1.0,
+     "r_10ema": -0.53,
+     "best_pct_20d": 11.9
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "KVYO",
+     "day": "2026-11-18",
+     "close": 22.1,
+     "low": 21.56,
+     "r_21ema": -1.0,
+     "r_10ema": -1.0,
+     "best_pct_20d": 14.2
+    },
+    {
+     "change": "added",
+     "kind": "Breakout undercut & reclaim",
+     "sym": "TTD",
+     "day": "2026-11-18",
+     "close": 15.52,
+     "low": 14.77,
+     "r_21ema": -1.0,
+     "r_10ema": -1.0,
+     "best_pct_20d": 4.9
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "KVYO",
+     "day": "2026-11-20",
+     "close": 22.24,
+     "low": 20.78,
+     "r_21ema": null,
+     "r_10ema": null,
+     "best_pct_20d": 13.5
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "CGON",
+     "day": "2026-11-23",
+     "close": 83.51,
+     "low": 80.24,
+     "r_21ema": 1.0,
+     "r_10ema": 1.0,
+     "best_pct_20d": 13.7
+    },
+    {
+     "change": "added",
+     "kind": "Breakout undercut & reclaim",
+     "sym": "SONO",
+     "day": "2026-11-23",
+     "close": 17.9,
+     "low": 17.24,
+     "r_21ema": -1.0,
+     "r_10ema": -1.0,
+     "best_pct_20d": 8.0
+    },
+    {
+     "change": "dropped",
+     "kind": "Retest",
+     "sym": "AZTA",
+     "day": "2026-11-25",
+     "close": 46.78,
+     "low": 44.8,
+     "r_21ema": null,
+     "r_10ema": null,
+     "best_pct_20d": 10.0
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "FROG",
+     "day": "2026-11-25",
+     "close": 104.85,
+     "low": 95.64,
+     "r_21ema": null,
+     "r_10ema": null,
+     "best_pct_20d": 17.0
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "POOL",
+     "day": "2026-11-25",
+     "close": 217.52,
+     "low": 210.91,
+     "r_21ema": null,
+     "r_10ema": -0.52,
+     "best_pct_20d": 3.7
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "DLTR",
+     "day": "2026-11-27",
+     "close": 148.53,
+     "low": 146.48,
+     "r_21ema": -1.0,
+     "r_10ema": -1.0,
+     "best_pct_20d": 3.2
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "DLTR",
+     "day": "2026-11-30",
+     "close": 147.31,
+     "low": 145.36,
+     "r_21ema": -1.0,
+     "r_10ema": -1.0,
+     "best_pct_20d": 4.0
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "DLTR",
+     "day": "2026-12-02",
+     "close": 147.69,
+     "low": 141.52,
+     "r_21ema": null,
+     "r_10ema": null,
+     "best_pct_20d": 3.8
+    },
+    {
+     "change": "added",
+     "kind": "Retest",
+     "sym": "GTLB",
+     "day": "2026-12-03",
+     "close": 54.14,
+     "low": 51.65,
+     "r_21ema": null,
+     "r_10ema": null,
+     "best_pct_20d": 4.6
+    }
+   ],
+   "same_since": 132
+  }
+ }
+}

@@ -1,0 +1,1612 @@
+{
+ "made_at": "2026-11-30T18:30:06+00:00",
+ "first": "2025-09-22",
+ "last": "2026-11-27",
+ "candidate_days": 170,
+ "with_news": 46,
+ "earnings": 35,
+ "launches": {
+  "current": 2704,
+  "catalyst_with_news": 32,
+  "catalyst_without_news": 82,
+  "current_absorbed": 0
+ },
+ "launch_day_orh": {
+  "current": {
+   "n": 2490,
+   "win": 39,
+   "avg": 3.2,
+   "med": -1.7,
+   "ran20": 26,
+   "ran50": 5,
+   "broke_orh_pct": 92
+  },
+  "catalyst_with_news": {
+   "n": 13,
+   "win": 8,
+   "avg": -4.8,
+   "med": -5.5,
+   "ran20": 0,
+   "ran50": 0,
+   "broke_orh_pct": 41
+  },
+  "catalyst_without_news": {
+   "n": 50,
+   "win": 10,
+   "avg": -3.3,
+   "med": -5.0,
+   "ran20": 6,
+   "ran50": 2,
+   "broke_orh_pct": 61
+  },
+  "absorbed": null
+ },
+ "buy_points": {
+  "current": {
+   "breakout": {
+    "n": 1956,
+    "ran10": 47,
+    "ran20": 21,
+    "fail5": 37,
+    "med20": -1.0
+   },
+   "all": {
+    "n": 6812,
+    "ran10": 48,
+    "ran20": 22,
+    "fail5": 45,
+    "med20": -0.9
+   },
+   "breakout, 1x+ volume": {
+    "n": 1388,
+    "ran10": 49,
+    "ran20": 22,
+    "fail5": 34,
+    "med20": -1.2
+   },
+   "breakout, caution (within 0.5%)": {
+    "n": 355,
+    "ran10": 42,
+    "ran20": 16,
+    "fail5": 46,
+    "med20": -0.0
+   },
+   "breakout, 0.5+ ADR over": {
+    "n": 730,
+    "ran10": 49,
+    "ran20": 23,
+    "fail5": 28,
+    "med20": -2.2
+   },
+   "falling range": {
+    "n": 119,
+    "ran10": 45,
+    "ran20": 24,
+    "fail5": 41,
+    "med20": -3.1
+   },
+   "falling range, 1x+ volume": {
+    "n": 84,
+    "ran10": 43,
+    "ran20": 25,
+    "fail5": 46,
+    "med20": -4.8
+   },
+   "21 EMA undercut": {
+    "n": 666,
+    "ran10": 52,
+    "ran20": 26,
+    "fail5": 46,
+    "med20": -2.1
+   },
+   "21 EMA undercut, volume under 1x": {
+    "n": 371,
+    "ran10": 51,
+    "ran20": 25,
+    "fail5": 50,
+    "med20": -1.4
+   },
+   "21 EMA retest": {
+    "n": 592,
+    "ran10": 48,
+    "ran20": 26,
+    "fail5": 45,
+    "med20": -0.4
+   },
+   "21 EMA retest, volume under 1x": {
+    "n": 442,
+    "ran10": 47,
+    "ran20": 26,
+    "fail5": 50,
+    "med20": -0.5
+   },
+   "retest": {
+    "n": 2068,
+    "ran10": 47,
+    "ran20": 21,
+    "fail5": 52,
+    "med20": -0.9
+   },
+   "retest, 1x+ volume": {
+    "n": 766,
+    "ran10": 50,
+    "ran20": 22,
+    "fail5": 46,
+    "med20": -2.2
+   },
+   "flag": {
+    "n": 746,
+    "ran10": 52,
+    "ran20": 23,
+    "fail5": 40,
+    "med20": 0.1
+   },
+   "flag, 1x+ volume": {
+    "n": 213,
+    "ran10": 55,
+    "ran20": 30,
+    "fail5": 35,
+    "med20": 0.5
+   },
+   "flag, volume not dried up": {
+    "n": 184,
+    "ran10": 50,
+    "ran20": 24,
+    "fail5": 40,
+    "med20": -1.6
+   },
+   "flag, decisive (over 0.5%)": {
+    "n": 594,
+    "ran10": 54,
+    "ran20": 26,
+    "fail5": 37,
+    "med20": 0.8
+   },
+   "21 EMA undercut, 1x+ volume": {
+    "n": 295,
+    "ran10": 53,
+    "ran20": 27,
+    "fail5": 41,
+    "med20": -2.9
+   },
+   "follow-through": {
+    "n": 158,
+    "ran10": 39,
+    "ran20": 13,
+    "fail5": 49,
+    "med20": -0.5
+   },
+   "follow-through, 1x+ volume": {
+    "n": 85,
+    "ran10": 42,
+    "ran20": 14,
+    "fail5": 42,
+    "med20": 0.3
+   },
+   "retest, volume under 1x": {
+    "n": 1302,
+    "ran10": 46,
+    "ran20": 21,
+    "fail5": 55,
+    "med20": -0.5
+   },
+   "breakout, 0.5%+ but under 0.5 ADR": {
+    "n": 871,
+    "ran10": 48,
+    "ran20": 21,
+    "fail5": 41,
+    "med20": -0.3
+   },
+   "breakout, 3rd try (ascending triangle)": {
+    "n": 51,
+    "ran10": 45,
+    "ran20": 31,
+    "fail5": 37,
+    "med20": -7.7
+   },
+   "flag, volume dried up the 2 days before": {
+    "n": 562,
+    "ran10": 52,
+    "ran20": 23,
+    "fail5": 40,
+    "med20": 0.7
+   },
+   "breakout, double": {
+    "n": 258,
+    "ran10": 47,
+    "ran20": 21,
+    "fail5": 34,
+    "med20": -2.3
+   },
+   "follow-through, volume under 1x": {
+    "n": 73,
+    "ran10": 36,
+    "ran20": 11,
+    "fail5": 56,
+    "med20": -1.8
+   },
+   "flag, volume under 1x": {
+    "n": 533,
+    "ran10": 50,
+    "ran20": 21,
+    "fail5": 41,
+    "med20": 0.1
+   },
+   "21 EMA retest, 1x+ volume": {
+    "n": 150,
+    "ran10": 51,
+    "ran20": 24,
+    "fail5": 33,
+    "med20": 0.1
+   },
+   "pop": {
+    "n": 121,
+    "ran10": 52,
+    "ran20": 20,
+    "fail5": 50,
+    "med20": -1.0
+   },
+   "pop, volume under 1x": {
+    "n": 91,
+    "ran10": 53,
+    "ran20": 23,
+    "fail5": 51,
+    "med20": -0.2
+   },
+   "breakout, volume under 1x": {
+    "n": 568,
+    "ran10": 43,
+    "ran20": 17,
+    "fail5": 44,
+    "med20": -0.5
+   },
+   "flag, caution (within 0.5% over its line)": {
+    "n": 152,
+    "ran10": 43,
+    "ran20": 14,
+    "fail5": 50,
+    "med20": -3.1
+   },
+   "push": {
+    "n": 386,
+    "ran10": 43,
+    "ran20": 21,
+    "fail5": 53,
+    "med20": -2.7
+   },
+   "push, 1x+ volume": {
+    "n": 153,
+    "ran10": 46,
+    "ran20": 24,
+    "fail5": 48,
+    "med20": -3.1
+   },
+   "push, volume under 1x": {
+    "n": 233,
+    "ran10": 41,
+    "ran20": 19,
+    "fail5": 56,
+    "med20": -0.8
+   },
+   "pop, 1x+ volume": {
+    "n": 30,
+    "ran10": 50,
+    "ran20": 10,
+    "fail5": 50,
+    "med20": -4.3
+   },
+   "falling range, volume under 1x": {
+    "n": 35,
+    "ran10": 49,
+    "ran20": 20,
+    "fail5": 29,
+    "med20": 1.0
+   },
+   "per_launch": 2.52,
+   "launches_with_one": 67
+  },
+  "catalyst_with_news": {
+   "retest": {
+    "n": 26,
+    "ran10": 19,
+    "ran20": 4,
+    "fail5": 73,
+    "med20": -2.5
+   },
+   "all": {
+    "n": 86,
+    "ran10": 24,
+    "ran20": 3,
+    "fail5": 59,
+    "med20": -3.3
+   },
+   "retest, 1x+ volume": {
+    "n": 10,
+    "ran10": 30,
+    "ran20": 10,
+    "fail5": 70,
+    "med20": -3.2
+   },
+   "21 EMA undercut": {
+    "n": 5,
+    "ran10": 20,
+    "ran20": 0,
+    "fail5": 80,
+    "med20": -4.5
+   },
+   "21 EMA undercut, volume under 1x": {
+    "n": 4,
+    "ran10": 25,
+    "ran20": 0,
+    "fail5": 75,
+    "med20": -2.4
+   },
+   "pop": {
+    "n": 4,
+    "ran10": 50,
+    "ran20": 0,
+    "fail5": 50,
+    "med20": 0.5
+   },
+   "pop, 1x+ volume": {
+    "n": 1,
+    "ran10": 0,
+    "ran20": 0,
+    "fail5": 0,
+    "med20": -7.0
+   },
+   "flag": {
+    "n": 12,
+    "ran10": 33,
+    "ran20": 0,
+    "fail5": 33,
+    "med20": -4.7
+   },
+   "flag, volume under 1x": {
+    "n": 9,
+    "ran10": 33,
+    "ran20": 0,
+    "fail5": 33,
+    "med20": -8.9
+   },
+   "flag, volume not dried up": {
+    "n": 2,
+    "ran10": 0,
+    "ran20": 0,
+    "fail5": 0,
+    "med20": -16.1
+   },
+   "flag, decisive (over 0.5%)": {
+    "n": 9,
+    "ran10": 33,
+    "ran20": 0,
+    "fail5": 22,
+    "med20": -0.5
+   },
+   "breakout": {
+    "n": 22,
+    "ran10": 18,
+    "ran20": 5,
+    "fail5": 59,
+    "med20": -7.3
+   },
+   "breakout, 1x+ volume": {
+    "n": 15,
+    "ran10": 7,
+    "ran20": 0,
+    "fail5": 67,
+    "med20": -5.8
+   },
+   "breakout, caution (within 0.5%)": {
+    "n": 5,
+    "ran10": 0,
+    "ran20": 0,
+    "fail5": 60,
+    "med20": -21.1
+   },
+   "follow-through": {
+    "n": 2,
+    "ran10": 0,
+    "ran20": 0,
+    "fail5": 50,
+    "med20": -15.4
+   },
+   "follow-through, volume under 1x": {
+    "n": 2,
+    "ran10": 0,
+    "ran20": 0,
+    "fail5": 50,
+    "med20": -15.4
+   },
+   "flag, volume dried up the 2 days before": {
+    "n": 10,
+    "ran10": 40,
+    "ran20": 0,
+    "fail5": 40,
+    "med20": 0.7
+   },
+   "flag, caution (within 0.5% over its line)": {
+    "n": 3,
+    "ran10": 33,
+    "ran20": 0,
+    "fail5": 67,
+    "med20": -13.6
+   },
+   "21 EMA retest": {
+    "n": 9,
+    "ran10": 33,
+    "ran20": 0,
+    "fail5": 67,
+    "med20": 4.4
+   },
+   "21 EMA retest, volume under 1x": {
+    "n": 8,
+    "ran10": 25,
+    "ran20": 0,
+    "fail5": 75,
+    "med20": 3.5
+   },
+   "breakout, 0.5%+ but under 0.5 ADR": {
+    "n": 12,
+    "ran10": 33,
+    "ran20": 8,
+    "fail5": 58,
+    "med20": -4.0
+   },
+   "retest, volume under 1x": {
+    "n": 16,
+    "ran10": 12,
+    "ran20": 0,
+    "fail5": 75,
+    "med20": -0.6
+   },
+   "push": {
+    "n": 6,
+    "ran10": 33,
+    "ran20": 17,
+    "fail5": 33,
+    "med20": -3.1
+   },
+   "push, volume under 1x": {
+    "n": 5,
+    "ran10": 40,
+    "ran20": 20,
+    "fail5": 40,
+    "med20": -8.4
+   },
+   "pop, volume under 1x": {
+    "n": 3,
+    "ran10": 67,
+    "ran20": 0,
+    "fail5": 67,
+    "med20": 7.9
+   },
+   "flag, 1x+ volume": {
+    "n": 3,
+    "ran10": 33,
+    "ran20": 0,
+    "fail5": 33,
+    "med20": 1.9
+   },
+   "breakout, 0.5+ ADR over": {
+    "n": 5,
+    "ran10": 0,
+    "ran20": 0,
+    "fail5": 60,
+    "med20": 2.3
+   },
+   "push, 1x+ volume": {
+    "n": 1,
+    "ran10": 0,
+    "ran20": 0,
+    "fail5": 0,
+    "med20": 9.2
+   },
+   "21 EMA undercut, 1x+ volume": {
+    "n": 1,
+    "ran10": 0,
+    "ran20": 0,
+    "fail5": 100,
+    "med20": -4.5
+   },
+   "breakout, volume under 1x": {
+    "n": 7,
+    "ran10": 43,
+    "ran20": 14,
+    "fail5": 43,
+    "med20": -8.7
+   },
+   "breakout, double": {
+    "n": 1,
+    "ran10": 0,
+    "ran20": 0,
+    "fail5": 100,
+    "med20": 2.3
+   },
+   "21 EMA retest, 1x+ volume": {
+    "n": 1,
+    "ran10": 100,
+    "ran20": 0,
+    "fail5": 0,
+    "med20": 16.9
+   },
+   "per_launch": 2.69,
+   "launches_with_one": 75
+  },
+  "catalyst_without_news": {
+   "retest": {
+    "n": 76,
+    "ran10": 33,
+    "ran20": 18,
+    "fail5": 66,
+    "med20": -4.7
+   },
+   "all": {
+    "n": 244,
+    "ran10": 39,
+    "ran20": 20,
+    "fail5": 53,
+    "med20": -4.2
+   },
+   "retest, 1x+ volume": {
+    "n": 30,
+    "ran10": 37,
+    "ran20": 23,
+    "fail5": 57,
+    "med20": -5.0
+   },
+   "retest, volume under 1x": {
+    "n": 46,
+    "ran10": 30,
+    "ran20": 15,
+    "fail5": 72,
+    "med20": -4.4
+   },
+   "breakout": {
+    "n": 72,
+    "ran10": 49,
+    "ran20": 25,
+    "fail5": 44,
+    "med20": -1.0
+   },
+   "breakout, volume under 1x": {
+    "n": 25,
+    "ran10": 32,
+    "ran20": 20,
+    "fail5": 56,
+    "med20": -4.8
+   },
+   "breakout, 0.5+ ADR over": {
+    "n": 28,
+    "ran10": 57,
+    "ran20": 32,
+    "fail5": 36,
+    "med20": 0.0
+   },
+   "flag": {
+    "n": 19,
+    "ran10": 26,
+    "ran20": 11,
+    "fail5": 53,
+    "med20": -1.9
+   },
+   "flag, volume under 1x": {
+    "n": 14,
+    "ran10": 36,
+    "ran20": 14,
+    "fail5": 43,
+    "med20": -1.4
+   },
+   "flag, volume dried up the 2 days before": {
+    "n": 12,
+    "ran10": 33,
+    "ran20": 8,
+    "fail5": 50,
+    "med20": -1.2
+   },
+   "flag, decisive (over 0.5%)": {
+    "n": 14,
+    "ran10": 36,
+    "ran20": 14,
+    "fail5": 50,
+    "med20": -0.8
+   },
+   "21 EMA undercut": {
+    "n": 22,
+    "ran10": 32,
+    "ran20": 18,
+    "fail5": 45,
+    "med20": -10.9
+   },
+   "21 EMA undercut, volume under 1x": {
+    "n": 11,
+    "ran10": 36,
+    "ran20": 27,
+    "fail5": 45,
+    "med20": -13.5
+   },
+   "breakout, 1x+ volume": {
+    "n": 47,
+    "ran10": 57,
+    "ran20": 28,
+    "fail5": 38,
+    "med20": 1.0
+   },
+   "breakout, 0.5%+ but under 0.5 ADR": {
+    "n": 36,
+    "ran10": 44,
+    "ran20": 17,
+    "fail5": 47,
+    "med20": -2.7
+   },
+   "breakout, double": {
+    "n": 8,
+    "ran10": 50,
+    "ran20": 12,
+    "fail5": 50,
+    "med20": -4.7
+   },
+   "push": {
+    "n": 26,
+    "ran10": 42,
+    "ran20": 19,
+    "fail5": 58,
+    "med20": -2.8
+   },
+   "push, volume under 1x": {
+    "n": 15,
+    "ran10": 20,
+    "ran20": 13,
+    "fail5": 67,
+    "med20": -4.8
+   },
+   "breakout, 3rd try (ascending triangle)": {
+    "n": 5,
+    "ran10": 40,
+    "ran20": 40,
+    "fail5": 40,
+    "med20": -6.4
+   },
+   "21 EMA retest": {
+    "n": 22,
+    "ran10": 50,
+    "ran20": 27,
+    "fail5": 41,
+    "med20": -4.5
+   },
+   "21 EMA retest, volume under 1x": {
+    "n": 11,
+    "ran10": 27,
+    "ran20": 9,
+    "fail5": 55,
+    "med20": -4.8
+   },
+   "flag, caution (within 0.5% over its line)": {
+    "n": 5,
+    "ran10": 0,
+    "ran20": 0,
+    "fail5": 60,
+    "med20": -6.0
+   },
+   "breakout, caution (within 0.5%)": {
+    "n": 8,
+    "ran10": 38,
+    "ran20": 38,
+    "fail5": 62,
+    "med20": -3.7
+   },
+   "follow-through": {
+    "n": 2,
+    "ran10": 50,
+    "ran20": 50,
+    "fail5": 50,
+    "med20": -4.6
+   },
+   "follow-through, volume under 1x": {
+    "n": 2,
+    "ran10": 50,
+    "ran20": 50,
+    "fail5": 50,
+    "med20": -4.6
+   },
+   "flag, 1x+ volume": {
+    "n": 5,
+    "ran10": 0,
+    "ran20": 0,
+    "fail5": 80,
+    "med20": -6.0
+   },
+   "flag, volume not dried up": {
+    "n": 7,
+    "ran10": 14,
+    "ran20": 14,
+    "fail5": 57,
+    "med20": -6.0
+   },
+   "21 EMA undercut, 1x+ volume": {
+    "n": 11,
+    "ran10": 27,
+    "ran20": 9,
+    "fail5": 45,
+    "med20": -10.9
+   },
+   "push, 1x+ volume": {
+    "n": 11,
+    "ran10": 73,
+    "ran20": 27,
+    "fail5": 45,
+    "med20": -0.6
+   },
+   "falling range": {
+    "n": 3,
+    "ran10": 0,
+    "ran20": 0,
+    "fail5": 33,
+    "med20": -16.2
+   },
+   "falling range, 1x+ volume": {
+    "n": 1,
+    "ran10": 0,
+    "ran20": 0,
+    "fail5": 100,
+    "med20": -16.2
+   },
+   "21 EMA retest, 1x+ volume": {
+    "n": 11,
+    "ran10": 73,
+    "ran20": 45,
+    "fail5": 27,
+    "med20": 5.6
+   },
+   "pop": {
+    "n": 2,
+    "ran10": 50,
+    "ran20": 0,
+    "fail5": 100,
+    "med20": 1.3
+   },
+   "pop, volume under 1x": {
+    "n": 1,
+    "ran10": 100,
+    "ran20": 0,
+    "fail5": 100,
+    "med20": 3.9
+   },
+   "pop, 1x+ volume": {
+    "n": 1,
+    "ran10": 0,
+    "ran20": 0,
+    "fail5": 100,
+    "med20": -1.3
+   },
+   "falling range, volume under 1x": {
+    "n": 2,
+    "ran10": 0,
+    "ran20": 0,
+    "fail5": 0,
+    "med20": -18.5
+   },
+   "per_launch": 2.98,
+   "launches_with_one": 84
+  }
+ },
+ "by_base": {
+  "120 sessions": {
+   "n": 19,
+   "orh": {
+    "n": 6,
+    "win": 0,
+    "avg": -6.6,
+    "med": -7.2,
+    "ran20": 0,
+    "ran50": 0,
+    "broke_orh_pct": 32
+   },
+   "buy_points": {
+    "n": 57,
+    "ran10": 26,
+    "ran20": 5,
+    "fail5": 61,
+    "med20": -3.2
+   }
+  },
+  "63 sessions": {
+   "n": 7,
+   "orh": {
+    "n": 5,
+    "win": 0,
+    "avg": -5.3,
+    "med": -5.5,
+    "ran20": 0,
+    "ran50": 0,
+    "broke_orh_pct": 71
+   },
+   "buy_points": {
+    "n": 12,
+    "ran10": 17,
+    "ran20": 0,
+    "fail5": 42,
+    "med20": 1.9
+   }
+  },
+  "21 sessions": {
+   "n": 6,
+   "orh": {
+    "n": 2,
+    "win": 50,
+    "avg": 1.8,
+    "med": 1.8,
+    "ran20": 0,
+    "ran50": 0,
+    "broke_orh_pct": 33
+   },
+   "buy_points": {
+    "n": 17,
+    "ran10": 24,
+    "ran20": 0,
+    "fail5": 65,
+    "med20": -6.8
+   }
+  }
+ },
+ "rule_change_nov1": {
+  "before": 2615,
+  "now": 2704,
+  "added": 101,
+  "dropped": 12,
+  "reversal": 74,
+  "power": 25,
+  "power_faded": 25,
+  "launch_day_orh": {
+   "reversal": {
+    "n": 69,
+    "win": 72,
+    "avg": 15.9,
+    "med": 6.6,
+    "ran20": 61,
+    "ran50": 26,
+    "broke_orh_pct": 95
+   },
+   "power": {
+    "n": 17,
+    "win": 12,
+    "avg": -3.6,
+    "med": -4.9,
+    "ran20": 29,
+    "ran50": 0,
+    "broke_orh_pct": 68
+   },
+   "dropped": {
+    "n": 10,
+    "win": 50,
+    "avg": 10.3,
+    "med": 4.0,
+    "ran20": 60,
+    "ran50": 30,
+    "broke_orh_pct": 83
+   },
+   "all_now": {
+    "n": 2490,
+    "win": 39,
+    "avg": 3.2,
+    "med": -1.7,
+    "ran20": 26,
+    "ran50": 5,
+    "broke_orh_pct": 92
+   }
+  },
+  "buy_points": {
+   "reversal": {
+    "n": 226,
+    "ran10": 57,
+    "ran20": 35,
+    "fail5": 41,
+    "med20": -1.8
+   },
+   "power": {
+    "n": 98,
+    "ran10": 66,
+    "ran20": 37,
+    "fail5": 39,
+    "med20": 1.2
+   },
+   "dropped": {
+    "n": 62,
+    "ran10": 66,
+    "ran20": 48,
+    "fail5": 55,
+    "med20": -2.1
+   }
+  },
+  "examples": [
+   [
+    "2026-06-01",
+    "ARM",
+    "other",
+    10.4,
+    15.7,
+    1.7
+   ],
+   [
+    "2026-06-02",
+    "LEGN",
+    "reversal",
+    -0.5,
+    42.2,
+    5.8
+   ],
+   [
+    "2026-06-09",
+    "ALHC",
+    "reversal",
+    -0.7,
+    25.1,
+    2.3
+   ],
+   [
+    "2026-06-12",
+    "ELVN",
+    "reversal",
+    -1.5,
+    14.3,
+    5.9
+   ],
+   [
+    "2026-06-25",
+    "KYMR",
+    "power",
+    8.9,
+    16.6,
+    4.6
+   ],
+   [
+    "2026-06-26",
+    "SLS",
+    "reversal",
+    -1.5,
+    17.7,
+    2.5
+   ],
+   [
+    "2026-06-30",
+    "VSAT",
+    "reversal",
+    -0.3,
+    17.1,
+    2.0
+   ],
+   [
+    "2026-07-01",
+    "PRGS",
+    "reversal",
+    -1.5,
+    16.6,
+    3.9
+   ],
+   [
+    "2026-07-24",
+    "IP",
+    "reversal",
+    -0.4,
+    11.2,
+    2.4
+   ],
+   [
+    "2026-07-28",
+    "TRU",
+    "reversal",
+    -0.4,
+    8.5,
+    2.5
+   ],
+   [
+    "2026-07-29",
+    "NP",
+    "reversal",
+    -1.7,
+    10.1,
+    2.1
+   ],
+   [
+    "2026-08-04",
+    "ADEA",
+    "reversal",
+    -10.8,
+    12.3,
+    2.4
+   ],
+   [
+    "2026-08-05",
+    "DT",
+    "power",
+    12.7,
+    11.3,
+    4.5
+   ],
+   [
+    "2026-08-05",
+    "TVTX",
+    "power",
+    10.7,
+    12.0,
+    4.8
+   ],
+   [
+    "2026-08-07",
+    "FIVN",
+    "reversal",
+    -3.2,
+    19.8,
+    2.4
+   ],
+   [
+    "2026-08-07",
+    "TNDM",
+    "reversal",
+    -7.5,
+    19.1,
+    2.7
+   ],
+   [
+    "2026-08-10",
+    "FSLY",
+    "reversal",
+    -2.2,
+    20.9,
+    2.4
+   ],
+   [
+    "2026-08-21",
+    "VIRT",
+    "reversal",
+    -0.9,
+    11.0,
+    2.1
+   ],
+   [
+    "2026-08-25",
+    "PURR",
+    "reversal",
+    -1.2,
+    11.6,
+    2.1
+   ],
+   [
+    "2026-08-26",
+    "BHVN",
+    "reversal",
+    -1.0,
+    17.9,
+    8.3
+   ],
+   [
+    "2026-09-01",
+    "NVAX",
+    "reversal",
+    -1.8,
+    8.0,
+    2.1
+   ],
+   [
+    "2026-09-02",
+    "CNH",
+    "reversal",
+    -0.3,
+    9.2,
+    2.6
+   ],
+   [
+    "2026-09-02",
+    "VRNS",
+    "reversal",
+    -0.0,
+    10.4,
+    4.5
+   ],
+   [
+    "2026-09-10",
+    "SWKS",
+    "reversal",
+    -0.6,
+    9.8,
+    2.0
+   ],
+   [
+    "2026-09-16",
+    "BBNX",
+    "reversal",
+    -3.2,
+    15.3,
+    6.7
+   ],
+   [
+    "2026-09-24",
+    "VCYT",
+    "reversal",
+    -0.4,
+    10.8,
+    2.1
+   ],
+   [
+    "2026-10-09",
+    "HUM",
+    "power",
+    16.4,
+    11.6,
+    3.9
+   ],
+   [
+    "2026-10-21",
+    "CRL",
+    "reversal",
+    -0.5,
+    9.3,
+    2.8
+   ],
+   [
+    "2026-10-23",
+    "CART",
+    "reversal",
+    -0.6,
+    9.2,
+    5.1
+   ],
+   [
+    "2026-10-23",
+    "GMAB",
+    "reversal",
+    -0.4,
+    9.5,
+    2.9
+   ],
+   [
+    "2026-10-26",
+    "RPD",
+    "reversal",
+    -0.2,
+    20.3,
+    3.3
+   ],
+   [
+    "2026-10-28",
+    "BEAM",
+    "reversal",
+    -1.2,
+    15.6,
+    2.9
+   ],
+   [
+    "2026-10-28",
+    "REPL",
+    "reversal",
+    -0.7,
+    23.1,
+    3.6
+   ],
+   [
+    "2026-10-29",
+    "FLS",
+    "reversal",
+    -0.4,
+    11.9,
+    2.4
+   ],
+   [
+    "2026-10-30",
+    "GDDY",
+    "reversal",
+    -2.1,
+    10.7,
+    2.3
+   ],
+   [
+    "2026-11-04",
+    "BRKR",
+    "power",
+    15.7,
+    12.9,
+    3.3
+   ],
+   [
+    "2026-11-04",
+    "RYTM",
+    "reversal",
+    -0.6,
+    28.0,
+    5.4
+   ],
+   [
+    "2026-11-05",
+    "VCEL",
+    "power",
+    11.1,
+    13.9,
+    4.3
+   ],
+   [
+    "2026-11-05",
+    "VERX",
+    "power",
+    14.4,
+    10.5,
+    3.7
+   ],
+   [
+    "2026-11-17",
+    "ACM",
+    "power",
+    9.7,
+    11.1,
+    3.2
+   ]
+  ],
+  "dropped_examples": [
+   [
+    "2026-04-22",
+    "ARM",
+    2.6,
+    12.0
+   ],
+   [
+    "2026-05-21",
+    "ARM",
+    4.0,
+    16.2
+   ],
+   [
+    "2026-05-11",
+    "GLW",
+    3.8,
+    10.9
+   ],
+   [
+    "2025-11-05",
+    "HAPN",
+    4.6,
+    7.8
+   ],
+   [
+    "2026-06-02",
+    "HPE",
+    34.2,
+    19.5
+   ],
+   [
+    "2026-05-28",
+    "INFQ",
+    2.3,
+    14.9
+   ],
+   [
+    "2026-01-05",
+    "KTOS",
+    7.1,
+    13.4
+   ],
+   [
+    "2026-06-22",
+    "KYMR",
+    2.7,
+    10.0
+   ],
+   [
+    "2026-04-22",
+    "NVTS",
+    5.2,
+    20.5
+   ],
+   [
+    "2026-01-12",
+    "NXT",
+    0.1,
+    8.7
+   ],
+   [
+    "2026-05-06",
+    "SANM",
+    3.7,
+    7.5
+   ],
+   [
+    "2026-11-06",
+    "VCEL",
+    0.0,
+    5.5
+   ]
+  ]
+ },
+ "check": {
+  "GMAB 2026-08-07": null,
+  "GMAB raw Aug 5-8": []
+ },
+ "examples": [
+  [
+   "2026-04-30",
+   "SUPN",
+   5.3,
+   7.7,
+   63,
+   "news",
+   "Vanguard Reports 5.66% Stake in Supernus Pharmaceuticals"
+  ],
+  [
+   "2026-05-01",
+   "NVT",
+   15.0,
+   11.2,
+   120,
+   "earnings",
+   "nVent Electric Reports First Quarter 2026 Financial Results"
+  ],
+  [
+   "2026-05-05",
+   "ROK",
+   13.5,
+   8.9,
+   120,
+   "earnings",
+   "Rockwell Automation Reports Fiscal Second-Quarter 2026 Financial Results"
+  ],
+  [
+   "2026-05-06",
+   "CVS",
+   6.0,
+   7.6,
+   120,
+   "earnings",
+   "CVS Health Reports Strong First Quarter 2026 Results and Raises Full-Year Guidance"
+  ],
+  [
+   "2026-05-07",
+   "KLIC",
+   13.0,
+   4.7,
+   120,
+   "earnings",
+   "Kulicke & Soffa Reports Second Quarter Fiscal 2026 Financial Results"
+  ],
+  [
+   "2026-05-07",
+   "ORA",
+   7.0,
+   6.7,
+   21,
+   "earnings",
+   "Ormat Technologies Reports Q1 2026 Financial Results"
+  ],
+  [
+   "2026-05-08",
+   "BIDU",
+   5.3,
+   0.8,
+   21,
+   "news",
+   "Baidu Subsidiary Kunlun Core Initiates STAR Market IPO Coaching"
+  ],
+  [
+   "2026-05-14",
+   "STAA",
+   21.7,
+   8.9,
+   120,
+   "earnings",
+   "STAAR Surgical Reports Strong First Quarter 2026 Financial Results"
+  ],
+  [
+   "2026-05-14",
+   "VIK",
+   9.4,
+   5.5,
+   120,
+   "earnings",
+   "Viking Announces CEO Transition and First Quarter 2026 Financial Results"
+  ],
+  [
+   "2026-07-24",
+   "WKC",
+   10.3,
+   5.2,
+   120,
+   "earnings",
+   "World Kinect Corporation Raises 2026 Adjusted EPS Guidance"
+  ],
+  [
+   "2026-07-28",
+   "ICLR",
+   5.2,
+   6.8,
+   120,
+   "news",
+   "ICON plc Announces Multi-Year Collaboration with Anthropic to Integrate AI into Clinical Trials"
+  ],
+  [
+   "2026-07-30",
+   "BAX",
+   17.4,
+   8.0,
+   120,
+   "earnings",
+   "Baxter Reports Second-Quarter 2026 Results"
+  ],
+  [
+   "2026-07-30",
+   "GKOS",
+   11.5,
+   4.2,
+   120,
+   "earnings",
+   "Glaukos Announces Second Quarter 2026 Financial Results"
+  ],
+  [
+   "2026-07-30",
+   "ST",
+   7.2,
+   4.3,
+   21,
+   "earnings",
+   "Sensata Technologies Reports Second Quarter 2026 Financial Results and Provides Third Quarter Outlook"
+  ],
+  [
+   "2026-07-31",
+   "MMSI",
+   5.1,
+   2.0,
+   120,
+   "earnings",
+   "Merit Medical Reports Second Quarter 2026 Results and Updates Full-Year 2026 Guidance"
+  ],
+  [
+   "2026-08-05",
+   "ANET",
+   10.3,
+   3.6,
+   120,
+   "earnings",
+   "Arista Networks Reports Second Quarter 2026 Financial Results"
+  ],
+  [
+   "2026-08-05",
+   "QLYS",
+   23.2,
+   13.8,
+   120,
+   "earnings",
+   "Qualys Reports Second Quarter 2026 Financial Results"
+  ],
+  [
+   "2026-08-06",
+   "DNOW",
+   8.5,
+   8.2,
+   63,
+   "earnings",
+   "DNOW Inc. Reports Second Quarter 2026 Financial Results"
+  ],
+  [
+   "2026-08-06",
+   "RDW",
+   14.2,
+   10.4,
+   21,
+   "earnings",
+   "Redwire Corporation Reports Second Quarter 2026 Financial Results"
+  ],
+  [
+   "2026-08-07",
+   "CARG",
+   10.0,
+   7.2,
+   120,
+   "news",
+   "RBC Capital Adjusts Price Target on CarGurus to $42"
+  ],
+  [
+   "2026-08-10",
+   "EMBJ",
+   8.0,
+   1.1,
+   63,
+   "earnings",
+   "Embraer Reports Second Quarter 2026 Financial Results and Updates Guidance"
+  ],
+  [
+   "2026-08-11",
+   "RPD",
+   10.5,
+   15.2,
+   120,
+   "earnings",
+   "Rapid7 Reports Second Quarter 2026 Financial Results"
+  ],
+  [
+   "2026-08-14",
+   "NU",
+   13.0,
+   9.3,
+   63,
+   "earnings",
+   "Nubank Reports Q2 2026 Financial Results"
+  ],
+  [
+   "2026-08-27",
+   "NTNX",
+   8.9,
+   6.8,
+   120,
+   "earnings",
+   "Nutanix Reports Fourth Quarter and Fiscal Year 2026 Financial Results"
+  ],
+  [
+   "2026-09-08",
+   "PHVS",
+   16.2,
+   7.3,
+   120,
+   "earnings",
+   "Pharvaris Announces Positive Topline Results from CHAPTER-3 Phase 3 Study of Deucrictibant XR"
+  ],
+  [
+   "2026-09-08",
+   "QCOM",
+   6.9,
+   3.2,
+   21,
+   "news",
+   "Adobe Migrates AI Workloads to HUMAIN Platform Accelerated by Qualcomm"
+  ],
+  [
+   "2026-10-23",
+   "RNG",
+   14.6,
+   5.0,
+   120,
+   "earnings",
+   "RingCentral Reports Q3 2026 Financial Results"
+  ],
+  [
+   "2026-10-27",
+   "RCL",
+   6.9,
+   5.5,
+   21,
+   "earnings",
+   "Royal Caribbean Group Reports Third Quarter 2026 Financial Results"
+  ],
+  [
+   "2026-10-30",
+   "BTSG",
+   8.4,
+   11.1,
+   63,
+   "earnings",
+   "BrightSpring Health Services Reports Third Quarter 2026 Financial Results and Increases Full Year Guidance"
+  ],
+  [
+   "2026-11-04",
+   "SMG",
+   7.7,
+   8.7,
+   63,
+   "earnings",
+   "Scotts Miracle-Gro Declares Quarterly Cash Dividend"
+  ],
+  [
+   "2026-11-05",
+   "ACHC",
+   15.3,
+   7.9,
+   63,
+   "earnings",
+   "Acadia Healthcare Reports Third Quarter 2026 Financial Results"
+  ],
+  [
+   "2026-11-09",
+   "VIR",
+   7.7,
+   11.8,
+   120,
+   "earnings",
+   "Vir Biotechnology Announces Positive Topline Results from Phase 3 ECLIPSE 1 Trial"
+  ]
+ ]
+}

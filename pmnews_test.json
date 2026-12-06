@@ -1,0 +1,946 @@
+{
+"built_at": "2026-12-01T08:39:07-05:00",
+"day": "2026-12-01",
+"window": [
+"2026-11-30T16:00:00-05:00",
+"2026-12-01T08:06:00-05:00"
+],
+"news": {
+"CBRS": {
+"news": "C",
+"catalyst": "Deal / contract (headline)",
+"reason": "Cerebras Systems and NVIDIA Announce Multiyear Strategic Collaboration for Disaggregated AI Inference (Fiscal.ai 7:31 AM ET)",
+"flags": "headline only: no SEC filing on it yet",
+"sources": [
+"https://www.globenewswire.com/news-release/2026/12/01/3412674/0/en/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 18.21,
+"pm_last": 117.69,
+"dropped": "gap-up under the 50 EMA",
+"headline": {
+"kind": "Deal / contract",
+"title": "Cerebras Systems and NVIDIA Announce Multiyear Strategic Collaboration for Disaggregated AI Inference",
+"source": "Fiscal.ai",
+"url": "https://www.globenewswire.com/news-release/2026/12/01/3412674/0/en/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference.html",
+"at": "7:31 AM ET",
+"ts": "2026-12-01T07:31-05:00"
+}
+},
+"RBRK": {
+"news": "C",
+"catalyst": "Earnings beat + raise",
+"reason": "revenue beat +7.2%; revenue +32% y/y (last q +38%: slower); guidance raised; guide +2.4% vs street",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1943896/000194389626000063/rubrikinc-991pressrelease1.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -16.14,
+"pm_last": 98.01,
+"dropped": "",
+"headline": {
+"kind": "Earnings",
+"title": "Rubrik Reports Third Quarter Fiscal Year 2027 Financial Results",
+"source": "Fiscal.ai",
+"url": "https://www.businesswire.com/newsroom/subject/earnings",
+"at": "Nov 30 6:01 PM ET",
+"ts": "2026-11-30T18:01-05:00"
+}
+},
+"VICR": {
+"news": "C",
+"catalyst": "In the news (headline)",
+"reason": "Vicor Announces New Vertical Power Delivery (VPD) Patent License (Fiscal.ai Nov 30 6:01 PM ET); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://www.globenewswire.com/news-release/2026/11/30/3412431/0/en/vicor-announces-new-vpd-license.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 15.29,
+"pm_last": 159.5,
+"dropped": "gap-up under the 50 EMA",
+"headline": {
+"kind": "In the news",
+"title": "Vicor Announces New Vertical Power Delivery (VPD) Patent License",
+"source": "Fiscal.ai",
+"url": "https://www.globenewswire.com/news-release/2026/11/30/3412431/0/en/vicor-announces-new-vpd-license.html",
+"at": "Nov 30 6:01 PM ET",
+"ts": "2026-11-30T18:01-05:00"
+}
+},
+"FAC": {
+"news": "C",
+"catalyst": "Filing, not classified",
+"reason": "Filed since the close: 8-K 7.01,9.01. fac-20261201 FALSE 0002049662 0002049662 2026-12-01 2026-12-01 0002049662 us-gaap:CommonClassAMember 2026-12-01 2026-12-01 0002049662 fac:Se",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/2049662/000162828026076332/fac-20261201.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 13.31,
+"pm_last": 3.9997,
+"dropped": "market cap under $0.7B"
+},
+"INFQ": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 12.95,
+"pm_last": 8.2343,
+"dropped": "gap-up under the 50 EMA"
+},
+"PCVX": {
+"news": "C",
+"catalyst": "Positive trial data",
+"reason": "EX-99.1 EX-99.1 Vaxcyte Announces Positive Topline Safety, Tolerability and Post-Dose 3 IgG Results from VAX-31 Infant Phase 2 Dose-Finding Study At All Doses Evaluated, VAX-31 Was Well Tolerated and ",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1649094/000119312526482980/d171432dex991.htm"
+],
+"inflection": "New business",
+"inflection_score": 5,
+"direction": "down",
+"gap_pct": -10.82,
+"pm_last": 58.0,
+"dropped": "",
+"headline": {
+"kind": "FDA / trial",
+"title": "Vaxcyte Announces Positive Topline Safety, Tolerability and Post-Dose 3 IgG Results from VAX-31 Infant Phase 2 Dose-Finding Study",
+"source": "Fiscal.ai",
+"url": "https://www.globenewswire.com/news-release/2026/12/01/3412718/0/en/vaxcyte-announces-positive-topline-safety-tolerability-and-post-dose-3-igg-results-from-vax-31-infant-phase-2-dose-finding-study.html",
+"at": "7:32 AM ET",
+"ts": "2026-12-01T07:32-05:00"
+}
+},
+"CEPU": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 10.22,
+"pm_last": 12.3226,
+"dropped": "20-day average volume under 700K"
+},
+"AEHR": {
+"news": "C",
+"catalyst": "Sector move: AI & Semis",
+"reason": "6 AI & Semis stocks gapping up 5%+ (UMC, MTSI, MXL, ICHR, POET); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 9.36,
+"pm_last": 50.69,
+"dropped": "gap-up under the 50 EMA"
+},
+"ETRA": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 9.02,
+"pm_last": 11.0,
+"dropped": "market cap under $0.7B"
+},
+"ASST": {
+"news": "C",
+"catalyst": "Sector move: Crypto & Digital Assets",
+"reason": "8 Crypto & Digital Assets stocks gapping up 5%+ (HOOD, MSTR, COIN, CRCL, BMNR, XXI, ...); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 8.88,
+"pm_last": 16.19,
+"dropped": "gap-up under the 50 EMA"
+},
+"SBET": {
+"news": "C",
+"catalyst": "Sector move: Crypto Treasuries",
+"reason": "5 Crypto Treasuries stocks gapping up 5%+ (MSTR, BMNR, XXI, ASST); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.99,
+"pm_last": 5.0,
+"dropped": "under 20% over the 52-week low"
+},
+"HUT": {
+"news": "A",
+"catalyst": "Contract / agreement",
+"reason": "Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models and Launches Its First In-House AI Data Center Build-Out Hut 8 will self-perform  ... ($7,200M = 107% of the market cap)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1964789/000110465926133026/tm2630922d1_ex99-1.htm",
+"https://www.sec.gov/Archives/edgar/data/1964789/000110465926132818/tm2630556d1_ex99-1.htm"
+],
+"inflection": "New business",
+"inflection_score": 7,
+"direction": "up",
+"gap_pct": 7.79,
+"pm_last": 60.74,
+"dropped": "gap-up under the 50 EMA",
+"headline": {
+"kind": "Deal / contract",
+"title": "Hut 8 Signs $7.2 Billion Data Center Lease Agreement",
+"source": "Fiscal.ai",
+"url": "https://newsfilter.io/articles/hut-8-signs-18-year-7-2-billion-lease-with-a-developer-of-frontier-ai-models-and-09267a2ddba059e1891b3f8d7e59da28",
+"at": "7:32 AM ET",
+"ts": "2026-12-01T07:32-05:00"
+}
+},
+"REF": {
+"news": "B",
+"catalyst": "Offering / dilution",
+"reason": "Filed since the close: S-1. ",
+"flags": "dilution: S-1",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1787117/000162828026076228/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -7.71,
+"pm_last": 18.8,
+"dropped": "20-day average volume under 700K"
+},
+"FCEL": {
+"news": "C",
+"catalyst": "Earlier news (Mon Nov 30): Earnings",
+"reason": "FuelCell Energy to Release Fourth Quarter and Fiscal Year 2026 Results on December 17, 2026 (Fiscal.ai Nov 30 9:01 AM ET); today: Sector move: AI Infrastructure: 10 AI Infrastructure stocks gapping up 5%+ (BE, STRL, HUT, GLXY, CIFR, MARA, ...); with their own news: HUT (Contract / agreement); no SEC filing or company rel",
+"flags": "",
+"sources": [
+"https://www.globenewswire.com/news-release/2026/11/30/3411838/8041/en/fuelcell-energy-to-release-fourth-quarter-and-fiscal-year-2026-results-conference-call-on-december-17-2026.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.53,
+"pm_last": 8.9899,
+"dropped": "market cap under $0.7B",
+"earlier": {
+"label": "Mon Nov 30",
+"date": "2026-11-30",
+"kind": "Earnings",
+"text": "FuelCell Energy to Release Fourth Quarter and Fiscal Year 2026 Results on December 17, 2026",
+"source": "Fiscal.ai",
+"url": "https://www.globenewswire.com/news-release/2026/11/30/3411838/8041/en/fuelcell-energy-to-release-fourth-quarter-and-fiscal-year-2026-results-conference-call-on-december-17-2026.html",
+"at": "Nov 30 9:01 AM ET"
+}
+},
+"WYFI": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.42,
+"pm_last": 8.2499,
+"dropped": "market cap under $0.7B"
+},
+"COIN": {
+"news": "C",
+"catalyst": "Sector move: Crypto & Digital Assets",
+"reason": "8 Crypto & Digital Assets stocks gapping up 5%+ (HOOD, MSTR, CRCL, BMNR, XXI, PURR, ...); headline: Coinbase Global, Inc. Appoints Saqib Baig as Chief Accounting Officer (Fiscal.ai Nov 30 6:01 PM ET); its own: Executive change: coin-20261130 0001679788 FALSE 0001679788 2026-09-29 2026-09-29 0001679788 2026-11-30 2026-11-30 UNITED STATES SECURITIES AND EXCHANGE COMMI",
+"flags": "",
+"sources": [
+"https://newsfilter.io/articles/coinbase-global-inc-8-k-item-5-02-b269bd4eb9815efcb99d5a994e90e0b7",
+"https://www.sec.gov/Archives/edgar/data/1679788/000167978826000125/coin-20261130.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.4,
+"pm_last": 111.6,
+"dropped": "under 20% over the 52-week low",
+"headline": {
+"kind": "In the news",
+"title": "Coinbase Global, Inc. Appoints Saqib Baig as Chief Accounting Officer",
+"source": "Fiscal.ai",
+"url": "https://newsfilter.io/articles/coinbase-global-inc-8-k-item-5-02-b269bd4eb9815efcb99d5a994e90e0b7",
+"at": "Nov 30 6:01 PM ET",
+"ts": "2026-11-30T18:01-05:00"
+}
+},
+"PURR": {
+"news": "C",
+"catalyst": "Sector move: Crypto & Digital Assets",
+"reason": "8 Crypto & Digital Assets stocks gapping up 5%+ (HOOD, MSTR, COIN, CRCL, BMNR, XXI, ...); no news since the last close, only routine filings (SCHEDULE 13G)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/2078856/000110465926132852/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.36,
+"pm_last": 8.31,
+"dropped": "gap-up under the 50 EMA"
+},
+"MSTR": {
+"news": "C",
+"catalyst": "Sector move: Crypto & Digital Assets",
+"reason": "8 Crypto & Digital Assets stocks gapping up 5%+ (HOOD, COIN, CRCL, BMNR, XXI, PURR, ...); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.3,
+"pm_last": 85.36,
+"dropped": "gap-up under the 50 EMA"
+},
+"BRUN": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.24,
+"pm_last": 4.59,
+"dropped": "market cap under $0.7B"
+},
+"GLXY": {
+"news": "C",
+"catalyst": "Earlier news (Mon Nov 30): Takeover / sale talk",
+"reason": "Galaxy Digital-Led Investor Group to Acquire 3.2 Billion SKY Tokens (Fiscal.ai Nov 30 2:01 PM ET); today: Sector move: Neoclouds & AI Hosting: 7 Neoclouds & AI Hosting stocks gapping up 5%+ (HUT, CIFR, MARA, CLSK, BTDR, KEEL); with their own news: HUT (Contract / agreement); no SEC filing or company re",
+"flags": "",
+"sources": [
+"https://www.prnewswire.com/news-releases/sky-frontier-foundation-announces-galaxy-digital-led-investor-group-has-signed-agreement-to-acquire-3-2-billion-sky-tokens-to-enable-repayment-of-largest-stusds-borrowing-position-302952731.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.23,
+"pm_last": 12.75,
+"dropped": "gap-up under the 50 EMA",
+"earlier": {
+"label": "Mon Nov 30",
+"date": "2026-11-30",
+"kind": "Takeover / sale talk",
+"text": "Galaxy Digital-Led Investor Group to Acquire 3.2 Billion SKY Tokens",
+"source": "Fiscal.ai",
+"url": "https://www.prnewswire.com/news-releases/sky-frontier-foundation-announces-galaxy-digital-led-investor-group-has-signed-agreement-to-acquire-3-2-billion-sky-tokens-to-enable-repayment-of-largest-stusds-borrowing-position-302952731.html",
+"at": "Nov 30 2:01 PM ET"
+}
+},
+"DCTH": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.05,
+"pm_last": 21.7,
+"dropped": "20-day average $ volume under $20M"
+},
+"EMBC": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No news since the last close, only routine filings (4)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1872789/000094787126001069/",
+"https://www.sec.gov/Archives/edgar/data/1872789/000094787126001070/",
+"https://www.sec.gov/Archives/edgar/data/1872789/000094787126001071/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.92,
+"pm_last": 8.5,
+"dropped": "market cap under $0.7B"
+},
+"HOOD": {
+"news": "C",
+"catalyst": "Sector move: Crypto & Digital Assets",
+"reason": "8 Crypto & Digital Assets stocks gapping up 5%+ (MSTR, COIN, CRCL, BMNR, XXI, PURR, ...); headline: Robinhood Plans January Launch of Weekend Trading for Stocks (Fiscal.ai Nov 30 10:01 PM ET); no news since the last close, only routine filings (4)",
+"flags": "",
+"sources": [
+"https://www.moomoo.com/news/post/1006172153/robinhood-plans-january-launch-of-weekend-trading-in-stocks-and",
+"https://www.sec.gov/Archives/edgar/data/1783879/000110465926132872/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.84,
+"pm_last": 74.05,
+"dropped": "gap-up under the 50 EMA",
+"headline": {
+"kind": "In the news",
+"title": "Robinhood Plans January Launch of Weekend Trading for Stocks",
+"source": "Fiscal.ai",
+"url": "https://www.moomoo.com/news/post/1006172153/robinhood-plans-january-launch-of-weekend-trading-in-stocks-and",
+"at": "Nov 30 10:01 PM ET",
+"ts": "2026-11-30T22:01-05:00"
+}
+},
+"ZVRA": {
+"news": "C",
+"catalyst": "Earlier news (Fri Nov 27): Earnings",
+"reason": "Zevra Therapeutics Reports Q4 Earnings Beat (Fiscal.ai Nov 27 5:32 PM ET); today: No company news: No news since the last close, only routine filings (4)",
+"flags": "",
+"sources": [
+"https://www.moomoo.com/stock/ZVRA-US?chain_id=Name1K9-3FXPhg.1lf7c00&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A59%2C%22f%22%3A%22www.moomoo.com%2Foptions%2FASND261120C300000-US%2Fcommunity%22%7D",
+"https://www.sec.gov/Archives/edgar/data/1434647/000143464726000089/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -6.77,
+"pm_last": 8.7262,
+"dropped": "market cap under $0.7B",
+"earlier": {
+"label": "Fri Nov 27",
+"date": "2026-11-27",
+"kind": "Earnings",
+"text": "Zevra Therapeutics Reports Q4 Earnings Beat",
+"source": "Fiscal.ai",
+"url": "https://www.moomoo.com/stock/ZVRA-US?chain_id=Name1K9-3FXPhg.1lf7c00&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A59%2C%22f%22%3A%22www.moomoo.com%2Foptions%2FASND261120C300000-US%2Fcommunity%22%7D",
+"at": "Nov 27 5:32 PM ET"
+}
+},
+"EROC": {
+"news": "C",
+"catalyst": "Sector move: Electrical Equipment",
+"reason": "3 Electrical Equipment stocks gapping up 5%+ (TE, FAC); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.76,
+"pm_last": 6.0,
+"dropped": "under 20% over the 52-week low"
+},
+"CRCL": {
+"news": "C",
+"catalyst": "Sector move: Crypto & Digital Assets",
+"reason": "8 Crypto & Digital Assets stocks gapping up 5%+ (HOOD, MSTR, COIN, BMNR, XXI, PURR, ...); no news since the last close, only routine filings (4)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1876042/000187604226000318/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.6,
+"pm_last": 51.5,
+"dropped": "under 20% over the 52-week low"
+},
+"STDN": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.58,
+"pm_last": 8.75,
+"dropped": "20-day average volume under 700K"
+},
+"AGLT": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.53,
+"pm_last": 8.65,
+"dropped": ""
+},
+"KEEL": {
+"news": "C",
+"catalyst": "Sector move: Neoclouds & AI Hosting",
+"reason": "7 Neoclouds & AI Hosting stocks gapping up 5%+ (HUT, GLXY, CIFR, MARA, CLSK, BTDR); with their own news: HUT (Contract / agreement); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.52,
+"pm_last": 1.6191,
+"dropped": "gap-up under the 50 EMA"
+},
+"BMNR": {
+"news": "C",
+"catalyst": "Sector move: Crypto & Digital Assets",
+"reason": "8 Crypto & Digital Assets stocks gapping up 5%+ (HOOD, MSTR, COIN, CRCL, XXI, PURR, ...); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.48,
+"pm_last": 14.3,
+"dropped": "gap-up under the 50 EMA"
+},
+"BTDR": {
+"news": "C",
+"catalyst": "Sector move: Neoclouds & AI Hosting",
+"reason": "7 Neoclouds & AI Hosting stocks gapping up 5%+ (HUT, GLXY, CIFR, MARA, CLSK, KEEL); with their own news: HUT (Contract / agreement); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.2,
+"pm_last": 3.77,
+"dropped": "gap-up under the 50 EMA"
+},
+"SFIX": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.18,
+"pm_last": 2.75,
+"dropped": "market cap under $0.7B"
+},
+"EMAT": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.1,
+"pm_last": 0.87,
+"dropped": "market cap under $0.7B"
+},
+"BE": {
+"news": "C",
+"catalyst": "Sector move: AI Infrastructure",
+"reason": "10 AI Infrastructure stocks gapping up 5%+ (STRL, HUT, GLXY, CIFR, MARA, CLSK, ...); with their own news: HUT (Contract / agreement); headline: SpaceX to Deploy Bloom Energy Systems for Texas AI Data Center (Fiscal.ai 6:32 AM ET); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://www.marketscreener.com/news/spacex-to-deploy-bloom-energy-systems-to-power-ai-data-center-in-texas-ce7851dfda8af421"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.0,
+"pm_last": 205.0469,
+"dropped": "gap-up under the 50 EMA",
+"headline": {
+"kind": "In the news",
+"title": "SpaceX to Deploy Bloom Energy Systems for Texas AI Data Center",
+"source": "Fiscal.ai",
+"url": "https://www.marketscreener.com/news/spacex-to-deploy-bloom-energy-systems-to-power-ai-data-center-in-texas-ce7851dfda8af421",
+"at": "6:32 AM ET",
+"ts": "2026-12-01T06:32-05:00"
+}
+},
+"XXI": {
+"news": "C",
+"catalyst": "Sector move: Crypto & Digital Assets",
+"reason": "8 Crypto & Digital Assets stocks gapping up 5%+ (HOOD, MSTR, COIN, CRCL, BMNR, PURR, ...); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.7,
+"pm_last": 4.45,
+"dropped": "20-day average $ volume under $20M"
+},
+"ICHR": {
+"news": "C",
+"catalyst": "Sector move: AI & Semis",
+"reason": "6 AI & Semis stocks gapping up 5%+ (UMC, MTSI, MXL, AEHR, POET); headline: Ichor Announces Participation in 15th Annual NYC Summit (Fiscal.ai Nov 30 5:32 PM ET); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://www.businesswire.com/newsroom/industry/energy"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.63,
+"pm_last": 28.5,
+"dropped": "gap-up under the 50 EMA",
+"headline": {
+"kind": "In the news",
+"title": "Ichor Announces Participation in 15th Annual NYC Summit",
+"source": "Fiscal.ai",
+"url": "https://www.businesswire.com/newsroom/industry/energy",
+"at": "Nov 30 5:32 PM ET",
+"ts": "2026-11-30T17:32-05:00"
+}
+},
+"NEXA": {
+"news": "C",
+"catalyst": "Earlier news (Mon Nov 30): Earnings",
+"reason": "UBS Issues Positive Outlook on Nexa Resources (Fiscal.ai Nov 30 3:31 PM ET); today: No company news: No SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://www.avanza.se/nyheter-bevaka-app.html?a=%2Fnyheter%2Fmystiskt-rally-i-norsk-rederiaktie-2026-11-30"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.63,
+"pm_last": 11.4923,
+"dropped": "20-day average $ volume under $20M",
+"earlier": {
+"label": "Mon Nov 30",
+"date": "2026-11-30",
+"kind": "Earnings",
+"text": "UBS Issues Positive Outlook on Nexa Resources",
+"source": "Fiscal.ai",
+"url": "https://www.avanza.se/nyheter-bevaka-app.html?a=%2Fnyheter%2Fmystiskt-rally-i-norsk-rederiaktie-2026-11-30",
+"at": "Nov 30 3:31 PM ET"
+}
+},
+"MTSI": {
+"news": "C",
+"catalyst": "Sector move: Optics & CPO",
+"reason": "3 Optics & CPO stocks gapping up 5%+ (MXL, POET); no news since the last close, only routine filings (4)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1493594/000090445426000644/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.56,
+"pm_last": 236.3,
+"dropped": "gap-up under the 50 EMA"
+},
+"SECZ": {
+"news": "C",
+"catalyst": "In the news (headline)",
+"reason": "Securitize Joins MSCI USA Small Cap Index (Fiscal.ai Nov 30 5:32 PM ET); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://www.morningstar.com/news/pr-newswire/20261130fl07758/securitize-joins-msci-usa-small-cap-index"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.51,
+"pm_last": 7.09,
+"dropped": "20-day average $ volume under $20M",
+"headline": {
+"kind": "In the news",
+"title": "Securitize Joins MSCI USA Small Cap Index",
+"source": "Fiscal.ai",
+"url": "https://www.morningstar.com/news/pr-newswire/20261130fl07758/securitize-joins-msci-usa-small-cap-index",
+"at": "Nov 30 5:32 PM ET",
+"ts": "2026-11-30T17:32-05:00"
+}
+},
+"USAS": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.43,
+"pm_last": 2.3405,
+"dropped": "20-day average $ volume under $20M"
+},
+"PRGS": {
+"news": "C",
+"catalyst": "Filing, not classified",
+"reason": "Filed since the close: 8-K 5.02,7.01,9.01. Progress Software Announces CEO Succession Loren Jarrett Named President & Chief Executive Officer Yogesh Gupta Retires; Will Serve as Advis",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/876167/000155278126000571/e26461_ex99-1.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.39,
+"pm_last": 40.0,
+"dropped": "20-day average volume under 700K",
+"headline": {
+"kind": "In the news",
+"title": "Progress Software Announces CEO Succession",
+"source": "Fiscal.ai",
+"url": "https://www.globenewswire.com/news-release/2026/11/30/3412460/0/en/progress-software-announces-ceo-succession.html",
+"at": "Nov 30 5:31 PM ET",
+"ts": "2026-11-30T17:31-05:00"
+}
+},
+"CBSH": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.37,
+"pm_last": 51.25,
+"dropped": "ADR under 3%"
+},
+"ICL": {
+"news": "C",
+"catalyst": "Earlier news (Fri Nov 27): Earnings",
+"reason": "revenue +3% y/y (SEC Nov 27 6:02 AM ET); today: No company news: No SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/941221/000117891326005387/exhibit_99-1.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.34,
+"pm_last": 4.54,
+"dropped": "20-day average $ volume under $20M",
+"earlier": {
+"label": "Fri Nov 27",
+"date": "2026-11-27",
+"kind": "Earnings",
+"text": "revenue +3% y/y",
+"source": "SEC",
+"url": "https://www.sec.gov/Archives/edgar/data/941221/000117891326005387/exhibit_99-1.htm",
+"at": "Nov 27 6:02 AM ET"
+}
+},
+"EPRX": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.34,
+"pm_last": 7.1,
+"dropped": "market cap under $0.7B"
+},
+"TE": {
+"news": "C",
+"catalyst": "Sector move: Electrical Equipment",
+"reason": "3 Electrical Equipment stocks gapping up 5%+ (EROC, FAC); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.31,
+"pm_last": 1.3585,
+"dropped": "market cap under $0.7B"
+},
+"CLSK": {
+"news": "C",
+"catalyst": "Sector move: Neoclouds & AI Hosting",
+"reason": "7 Neoclouds & AI Hosting stocks gapping up 5%+ (HUT, GLXY, CIFR, MARA, BTDR, KEEL); with their own news: HUT (Contract / agreement); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.29,
+"pm_last": 5.37,
+"dropped": "gap-up under the 50 EMA"
+},
+"STRL": {
+"news": "C",
+"catalyst": "Sector move: AI Infrastructure",
+"reason": "10 AI Infrastructure stocks gapping up 5%+ (BE, HUT, GLXY, CIFR, MARA, CLSK, ...); with their own news: HUT (Contract / agreement); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.21,
+"pm_last": 296.56,
+"dropped": "gap-up under the 50 EMA"
+},
+"MXL": {
+"news": "C",
+"catalyst": "Sector move: Optics & CPO",
+"reason": "3 Optics & CPO stocks gapping up 5%+ (MTSI, POET); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.2,
+"pm_last": 49.6221,
+"dropped": "gap-up under the 50 EMA"
+},
+"RCAT": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.19,
+"pm_last": 2.4405,
+"dropped": "market cap under $0.7B"
+},
+"ITRG": {
+"news": "C",
+"catalyst": "Earlier news (Fri Nov 27): Earnings",
+"reason": "revenue +2% y/y (SEC Nov 27 11:13 AM ET); today: No company news: No SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1722387/000106299326006301/exhibit99-1.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.16,
+"pm_last": 1.63,
+"dropped": "market cap under $0.7B",
+"earlier": {
+"label": "Fri Nov 27",
+"date": "2026-11-27",
+"kind": "Earnings",
+"text": "revenue +2% y/y",
+"source": "SEC",
+"url": "https://www.sec.gov/Archives/edgar/data/1722387/000106299326006301/exhibit99-1.htm",
+"at": "Nov 27 11:13 AM ET"
+}
+},
+"UMC": {
+"news": "C",
+"catalyst": "Earlier news (Fri Nov 27): Takeover / sale talk",
+"reason": "United Microelectronics Acquires NT$17 Billion of Production Facilities (Fiscal.ai Nov 27 5:02 AM ET); today: Sector move: AI & Semis: 6 AI & Semis stocks gapping up 5%+ (MTSI, MXL, AEHR, ICHR, POET); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://www.marketscreener.com/news/united-microelectronics-acquires-nt-17-billion-of-production-facilities-ce7851d9dd8ff624"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.14,
+"pm_last": 14.51,
+"dropped": "gap-up under the 50 EMA",
+"earlier": {
+"label": "Fri Nov 27",
+"date": "2026-11-27",
+"kind": "Takeover / sale talk",
+"text": "United Microelectronics Acquires NT$17 Billion of Production Facilities",
+"source": "Fiscal.ai",
+"url": "https://www.marketscreener.com/news/united-microelectronics-acquires-nt-17-billion-of-production-facilities-ce7851d9dd8ff624",
+"at": "Nov 27 5:02 AM ET"
+}
+},
+"REAX": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.14,
+"pm_last": 10.03,
+"dropped": "market cap under $0.7B"
+},
+"RELY": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No news since the last close, only routine filings (144, 4)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1782170/000139225926000009/",
+"https://www.sec.gov/Archives/edgar/data/1782170/000195004726011637/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.13,
+"pm_last": 23.55,
+"dropped": ""
+},
+"CIFR": {
+"news": "C",
+"catalyst": "Sector move: Neoclouds & AI Hosting",
+"reason": "7 Neoclouds & AI Hosting stocks gapping up 5%+ (HUT, GLXY, MARA, CLSK, BTDR, KEEL); with their own news: HUT (Contract / agreement); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.06,
+"pm_last": 6.64,
+"dropped": "gap-up under the 50 EMA"
+},
+"POET": {
+"news": "C",
+"catalyst": "Sector move: Optics & CPO",
+"reason": "3 Optics & CPO stocks gapping up 5%+ (MTSI, MXL); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.04,
+"pm_last": 4.2438,
+"dropped": "gap-up under the 50 EMA"
+},
+"MARA": {
+"news": "C",
+"catalyst": "Sector move: Neoclouds & AI Hosting",
+"reason": "7 Neoclouds & AI Hosting stocks gapping up 5%+ (HUT, GLXY, CIFR, CLSK, BTDR, KEEL); with their own news: HUT (Contract / agreement); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.03,
+"pm_last": 6.06,
+"dropped": "gap-up under the 50 EMA"
+}
+}
+}
