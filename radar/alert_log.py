@@ -193,8 +193,8 @@ def build_xlsx(out_dir):
     ws = wb.active
     ws.title = "All alerts"
     head = ["Date", "Time (ET)", "Symbol", "Alert type", "Heads-up / Trigger", "Back on?", "Price in the alert",
-            "End of day", "Dropped at", "Dropped price", "Theme / group", "Group rank", "RS", "Alert title", "Full alert text", "Chart"]
-    widths = [11, 9, 9, 34, 12, 9, 11, 10, 10, 10, 30, 14, 6, 60, 90, 9]
+            "End of day", "Theme / group", "Group rank", "RS", "Alert title", "Full alert text", "Chart"]
+    widths = [11, 9, 9, 34, 12, 9, 11, 10, 30, 14, 6, 60, 90, 9]
     ws.append(head)
     bold, fill = Font(bold=True), PatternFill("solid", fgColor="DDEBF7")
     for c in ws[1]:
@@ -202,12 +202,12 @@ def build_xlsx(out_dir):
     for r in rows:
         eod, rk = r["eod"], r["rank"]
         ws.append([r["date"], r["time"], r["symbol"], r["type"], r["kind"], "BACK ON" if r["back"] else "", r["price"],
-                   eod[0], eod[1], eod[2], rk[0], rk[1], rk[2], r["title"], r["text"], "chart" if r["tv"] else ""])
+                   eod[0], rk[0], rk[1], rk[2], r["title"], r["text"], "chart" if r["tv"] else ""])
         n = ws.max_row
         if r["tv"]:
-            c = ws.cell(row=n, column=16)
+            c = ws.cell(row=n, column=14)
             c.hyperlink, c.font = "https://www.tradingview.com/chart/?symbol=" + r["tv"], Font(color="0563C1", underline="single")
-        ws.cell(row=n, column=7).number_format = ws.cell(row=n, column=10).number_format = "0.00"
+        ws.cell(row=n, column=7).number_format = "0.00"
         if eod[0] in ("Dropped", "Held"):
             ws.cell(row=n, column=8).font = Font(bold=True, color="C00000" if eod[0] == "Dropped" else "2E7D32")
     for i, w in enumerate(widths, 1):
@@ -239,7 +239,7 @@ def build_xlsx(out_dir):
         "Price in the alert: the price its text gives (the 'now' price when it says one); empty for group moves.",
         "BACK ON: the alert met its rules again later that day (its first alert has its own row).",
         "End of day: where a trigger stood at the close (the job's own check, the same as the portal's boxes): Dropped = out of its",
-        "box (Dropped at / Dropped price: when it last fell out), Held = still meeting its rules; heads-up = not tracked. A failed",
+        "box, Held = still meeting its rules; heads-up = not tracked. A failed",
         "try ('touched its buy point, back under', a gap out of base OUT) is Dropped. Days saved before Dec 7 2026 have it only from Dec 4 on.",
         "Theme / group, Group rank, RS: as the alerts saw them (the evening scan before that morning): the best-ranked of the",
         "stock's themes and its industry group (an industry's '· other' leftover group only with no ranked theme); ★ Top = top 3%,",
@@ -249,6 +249,36 @@ def build_xlsx(out_dir):
         "The saved day files (logs/alerts/days) keep each day's full log too."]:
         nt.append([line])
     nt.column_dimensions["A"].width = 130
+    # the portal's voice order (the user, Dec 6 2026: "put that into excel in new sheet so i dont ask next time"); from
+    # docs/index.html announce() / BOX_RANK: keep in step when the read-out order changes
+    ro = wb.create_sheet("Read-out order")
+    ro.append(["Order", "What is read", "Example"])
+    for c in ro[1]:
+        c.font, c.fill = bold, fill
+    for line in [
+        (1, "⚡ Power day / Episodic pivot / HVE (on pace, confirmed) / EP pullback", "Power day, S, above 1 month high, volume 16 times, R S 96"),
+        (2, "A stock with 2+ triggers in different boxes in the same check, volume 1x+: ONE line naming them (highest volume first)",
+         "A B C, episodic pivot and pattern breakout, Base top, 151.25, volume 4.1 times (a power day is named 'episodic pivot' here)"),
+        (3, "Start days", "Start day, W K, volume 1.8 times"),
+        (4, "Theme moving up (3+ morning breakouts in one theme)", "Theme moving up, Cybersecurity, 3 breakouts"),
+        (5, "🔻 Earnings breakdown shorts, then 🔻 parabolic / blow-off shorts", "Blow-off short, I O N Q, lost previous day high"),
+        (6, "📈 Morning breakouts, then breakouts not in trend", "Morning breakout, A R M, above 1 month, volume 1.8 times"),
+        (7, "🚀 Launching now", "Launching now, two stars, K D, volume 3.1 times"),
+        (8, "🎯 Pattern breakouts", "Pattern breakout, M H K, Base top, 151.25, volume 4.1 times, base 5 days"),
+        (9, "↩️ Pullback entries (retests)", "Pullback entry, P T R N"),
+        (10, "👥 Group moves", "Group move, Cybersecurity"),
+        (11, "👀 Heads-ups", "News gap, S, up 9.5 percent, above 1 month high"),
+        (12, "⏰ Pre-market", "Pre-market. Claude B grades are in ..."),
+    ]:
+        ro.append(list(line))
+    ro.append([])
+    for line in ["Inside the same step: more stars first, then the order above.",
+                 "Only the first 3 lines of one check are read, then 'And N more'. The sounds play first (at most 3 kinds), then the voice.",
+                 "The phone push (GitHub's job) is separate: one push a stock a check, its loudest alert first (a trigger before a heads-up),",
+                 "e.g. 'PD POWER DAY on earnings + START DAY'.",
+                 "A stock gets a power day OR an episodic pivot in one check, never both; an EP can be followed later by a power day, not the reverse."]:
+        ro.append(["", line])
+    ro.column_dimensions["A"].width, ro.column_dimensions["B"].width, ro.column_dimensions["C"].width = 7, 95, 90
     path = os.path.join(out_dir, "alerts_log.xlsx")
     wb.save(path)
     print(f"{path}: {len(rows)} alerts, {len(days)} days")
