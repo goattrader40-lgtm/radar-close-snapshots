@@ -52,7 +52,7 @@ alone.
 
 ## Status at the end of the session "Radar: TradingView alerts question (Dec 5)" (Sat Dec 5 - Sun Dec 6 2026; session_01PkbDahuMMr8Vvg7L2qQjhr)
 
-- **Nothing changed, nothing on a test branch.** Questions only.
+- Questions first; later the alert log columns went live (below).
 - **Answered**: TradingView has watchlist alerts (one condition checks every name of a list; about 2 on Premium, 10 Expert,
   15 Ultimate), but it doesn't scan the whole market and alert on its own: a screen has to be copied to a watchlist by hand.
 - **Answered (the 9:20 / 9:31 gap alerts and the 1-month word)**: they check the launch watch list + ep_watch (Dec 3
@@ -69,6 +69,24 @@ alone.
   in the last 10 days goes over yesterday's high 9:35-3:30, up 3%+ on the day, volume pace 1.5x+, once a day, with the 1M
   tag (maybe after the 5-minute opening range high). It would also cover CALY Dec 4. No 2-year check needed (an alert).
   Build on a test branch, replay FTNT and CALY Dec 4 first.
+- **LIVE (the user's "Go live", Sun Dec 6 2026; main 22239dd, merge of test/alertlog-cols): the alert log Excel
+  (logs/alerts/alerts_log.xlsx) gets End of day, Theme / group, Group rank and RS columns, and a sheet "Read-out order".**
+  The user: "i need to see tickers theme as a column, and rs of ticker, and rating of group, and column if end of day that
+  trigger dropped out or kept" (VERX Dec 4 dropped out, no column showed it); "i didnt asked dropped time column, dropped at
+  columns. Delete them". radar/alert_log.py: the day file now keeps the job's lost / back / hold / ebd_stopped and a ranks
+  snapshot (the launch.json committed before 9:25 AM ET that day: the ranks the alerts saw; radar/alert_log.sh fetches 8
+  days of main's history). End of day = Dropped / Held / heads-up as the portal's boxes (a failed try, "touched its buy point,
+  back under", gob950 OUT, gobopen, hve950 faded = Dropped; hve950 CONFIRMED = Held). Theme / group = the best-ranked of its
+  themes and industry group, a "· other" group only with no ranked theme. Dec 4 re-saved with its state: 71 Dropped, 29 Held,
+  59 heads-up (VERX breakout Dropped, PD power Dropped, S power Held; S Cybersecurity ★ Top #1/113 RS 96). "Read-out order"
+  sheet (the user: "put that into excel in new sheet so i dont ask next time"): the portal's voice order from docs/index.html
+  announce() / BOX_RANK: keep it in step when that changes. The job ran on main (success). FIRST CHECK Mon Dec 7 evening.
+- **Test only, waiting for "go live": test/er-theme-tag** (Earnings tab: the tag under the ticker; a "· other" group never
+  beats a ranked theme in Group rank: GTLB Software · other #40/211 -> AI Software & Data #32/117 #1/10, Top leader; 4 more
+  rows: PVH, AEO, NTAP, PATH; Earnings tab only).
+- **Answered**: read-out order (now in the Excel sheet); PTRN Dec 4 RETEST BUY (15-min) came at 11:19 for the 10:00
+  candle (closed $21.75 over the 9:45 high $21.50, the last touch close $21.24, the level $21.36, VWAP): the rule went live
+  10:32 AM and the day job ran its 8:24 AM code until another session restarted it at 11:19 (one-time, go-live day).
 
 ## Status at the end of the session "Radar: parabolic short QNT/RGTI/INFQ (Dec 5)" (Sat Dec 5 2026; session_01PkbDajWR2fhkDdiY8sMfdm)
 
