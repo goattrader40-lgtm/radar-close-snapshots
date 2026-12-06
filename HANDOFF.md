@@ -104,50 +104,6 @@ alone.
   the 2nd quiet in 🔻, the table's Now column). NOT SEEN LIVE: the first list comes from the next evening
   scan (Friday's file was made before the change).
 
-## Status at the end of the session "Radar: gap-day pullback to 1M high trigger (Dec 5)" (Sat Dec 5 2026; session_01PkbDajKnKHTYa7mKH6c63B)
-
-- **LIVE (the user's "go live", Sat Dec 5 2026; main 76c8ca2, from test/gapday-retest): the gap-day retest (new) and the
-  after-EP gap retest (changed) share one rule set** (radar/epp.py base_zone / touch_line / check_zone5; radar/alerts.py
-  find_gapday, eppgr_items; scanner/launch.py write_ep_pullback row pgr and launch.json watch_gapdowns).
-  - Zone = the 1-month base (highest close - highest high of the 21 sessions before) when the open cleared its high; else the
-    highest unfilled gap-down area of those 21 sessions under the open (the gap-down day's open or close, the higher, up to
-    the day before's low: PD Dec 4 $15.52-15.72, ZS Nov 23 $216.62-220.07); else no play. The user: "lowest is 1 month
-    base; anything lower than that has to have this kind of setup: clear gap zone as in PD/ZS". The plain 10-day zone is gone.
-  - Touch = a low within 0.25 ADR, at most 1%, over the zone's top (ZS: 6% ADR made it 1.5%); the 9:30 candle only after its
-    high. BUY = the first 5-minute candle closing above the previous candle's high, the last touch candle's high and the
-    zone's top. Gap day: by 11:15 (ZS Nov 23 "11:15 is the buy time": 11:10 candle $221.21), stop the day's low, off under
-    yesterday's close, the title says UNDER VWAP when under it. After the EP: any time, 5 minutes (the user chose 5 over
-    15), the next-morning 9:30 continuation, off on a close under the zone / an open under it / used / 30 sessions.
-  - Titles name the zone: "· 1 MONTH" or "· gap-down zone" ("so i know its more important"). READY and BUY only, no
-    trade-management text. One alert when a base-breakout retest BUY on the same level came first that day (same_retest).
-  - 2-year check (scanner/probe_gapretest6.py, radar-data probe_gapretest6.json; 1/3 at 3R, breakeven, rest under the 21
-    EMA): after the EP 401 buys +0.53R a trade, +212R (old 10-day zone 464, +0.33R, +154R; 15-minute with the new zone
-    +0.06R); gap day 183 buys +0.77R (old 209, +0.76R; over VWAP +1.14R, under -0.02R). Tried and dropped: skipping a BUY
-    within 0.3 ADR of the day's high (+0.22R vs +0.33R). Rules workbook rows and the EP pullbacks legend updated.
-  - The portal reads them aloud (the user's words, second version): the EP day READY "E P retest ready, Z S, 1 month",
-    BUY "E P retest buy, Z S, volume 3.1 times" (no zone word, no VWAP words: "ep days busy days"); after the EP "E P
-    pullback ready, Z S, 1 month" / "E P pullback buy, Z S, 1 month" (no volume); a gap-down zone says "gap-down" in
-    place of "1 month". (Before: it fell back to "Episodic pivot"; the first version put the zone before the ticker.) After going live the close scan (scanner.yml) was
-    re-run by hand for Dec 4 so setups/ep_pullback.json has the new zones (44 "1 month", 7 gap-down: IONQ Nov 13 waiting,
-    touched Dec 4; ZS / BOX used; GTLB / PD out: the EP day closed under the zone top).
-  - The read-out went live later the same day (the user's "go live"; main dee8c9a), the second wording too
-    (main 1bac099). Main commits: 76c8ca2 (the rules), dee8c9a and 1bac099 (the read-out). Test only: nothing left on test/gapday-retest (all merged). Study tools (nothing live reads
-    them): scanner/probe_gapretest5.py / probe_gapretest6.py (radar/study.sh "raw gapretest5" / "raw gapretest6"), and
-    radar/probe_minbars.py: radar-tools.yml "bars DATE SYM ..." (its own step; the run block is at GitHub's limit) puts a
-    past day's 1-minute bars in radar-data probe_bars.json for replays.
-  - Answered, no change: PD Dec 4 (the user's "2nd level base", Nov 17): counting Nov 17 doesn't move the zone top; under
-    the new rule PD's zone is the Nov 20 gap-down $15.52-15.72 and it never touched (low $15.90, touch line $15.89). BOX
-    Dec 3: the buy clears the LAST touch candle's high (11:05 $48.17 under the first touch candle's $48.18): the code is
-    right. A 1- or 2-minute buy trigger on the gap day: a few cents on the examples, the user "a- we keep 5min".
-  - FIRST CHECKS Mon Dec 7: launch.json has watch_gapdowns; setups/ep_pullback.json pgr zones named "1 month" or "Nov 5
-    gap-down"; any GAP DAY RETEST / GAP RETEST alert reads as agreed.
-- **New open items (the user's order):** 1) a short alert for GTLB-type gaps (opened over the 1-month base, fell through it
-  and never reclaimed: GTLB Dec 2 $58.51 open, zone $52.37-54.24, low $49.29); 2) the 10 EMA / 21 EMA EP plays (the
-  archived session's proposals: 10 EMA 5-minute with VWAP, 21 EMA add VWAP). On watch: the gap-down area is few trades (24
-  gap day, 32 after the EP: +0.14R) - review after a month live; 5-minute after-EP buys 9:45-10:30 were the weakest slice
-  (ZS Nov 25 9:50 $223.53 stopped), needs a better idea than the dropped skip. Parked: zone = "the base the gap cleared"
-  beyond 21 sessions (PD's 2nd-level base).
-
 ## The user's ground rules
 
 1. **No change without an explicit go.** Explain the reasoning first and get it agreed ("dont do anything without
@@ -385,6 +341,9 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
   power days only)" and radar/alerts.py find_early "at most 28% over it (50% for a power-day gap)"; live: 60% under, no
   upper limit ["Radar: TradingView alerts question (Dec 5)", above].
 - Moved to the archive on Dec 5 (check there before raising one):
+  - First checks Mon Dec 7 of the gap-day / after-EP gap retest: launch.json watch_gapdowns, ep_pullback.json zones named
+    "1 month" / "gap-down", GAP DAY RETEST / GAP RETEST alerts; on watch: the gap-down area (few trades) after a month live,
+    the weak 9:45-10:30 after-EP buys ["Radar: gap-day pullback to 1M high trigger (Dec 5)"].
   - First real day of the alert log (Excel): Mon Dec 7 evening, logs/alerts/days/2026-12-07.json and the Excel's 2 days
     ["Radar: FFIV alert check (Dec 5)"].
   - Not seen on a live morning yet, first Mon Dec 7: the code grade of a gap-up under its 21-day closing high (8:52); the
