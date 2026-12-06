@@ -50,6 +50,26 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status at the end of the session "Radar: TradingView alerts question (Dec 5)" (Sat Dec 5 - Sun Dec 6 2026; session_01PkbDahuMMr8Vvg7L2qQjhr)
+
+- **Nothing changed, nothing on a test branch.** Questions only.
+- **Answered**: TradingView has watchlist alerts (one condition checks every name of a list; about 2 on Premium, 10 Expert,
+  15 Ultimate), but it doesn't scan the whole market and alert on its own: a screen has to be copied to a watchlist by hand.
+- **Answered (the 9:20 / 9:31 gap alerts and the 1-month word)**: they check the launch watch list + ep_watch (Dec 3
+  evening: 870 + 134 names), not every stock. The list is built from the previous day's close: liquid ($10+, $20M+ and
+  700K+ a day, ADR 3.5%+), no more than 60% under the 200 SMA, **no upper limit** (power_ext200 = no limit, the user Nov 10);
+  a stock that launched in the last 20 days is on ep_watch (no 200 SMA rule). 9:20 NEWS GAP: 5%+ pre-market with its own
+  news (8%+ with none, $10+); 9:31 EARLY: a 5%+ gap. Claude first said "25% under to 50% over" from a stale code comment
+  and corrected it (open item below).
+- **S Dec 4** got the alerts: 9:20 NEWS GAP +9.5% $29.09, 9:31 EARLY power-day gap +10% opened over its 21-day closing
+  high $26.58, 9:35 POWER DAY, 9:36 HVE (the 1M title word went live the next day). **FTNT Dec 4** got none: on ep_watch
+  (launched Dec 3, B, buy point $197.13), pre-market +1.5% $167.10, opened $169.72 (+3%, under the 5% gap rule), closed
+  $178.25 +8.3% on 1.8x: a day-long move over yesterday's high that nothing watches.
+- **Proposed, waiting for the user's numbers (explain first, no code)**: a 2ND DAY BREAKOUT alert: a stock that broke out
+  in the last 10 days goes over yesterday's high 9:35-3:30, up 3%+ on the day, volume pace 1.5x+, once a day, with the 1M
+  tag (maybe after the 5-minute opening range high). It would also cover CALY Dec 4. No 2-year check needed (an alert).
+  Build on a test branch, replay FTNT and CALY Dec 4 first.
+
 ## Status at the end of the session "Radar: parabolic short QNT/RGTI/INFQ (Dec 5)" (Sat Dec 5 2026; session_01PkbDajWR2fhkDdiY8sMfdm)
 
 - **Answered, no change**: no PARABOLIC SHORT on Fri Dec 4: QNT was on the Dec 3 list (need open $63.81) but opened $53.66
@@ -359,6 +379,11 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
   base, fell through the zone and never reclaimed it (GTLB Dec 2: opened $58.51 over $52.37-54.24, low $49.29 by 10:20,
   back only to $53.30 by 11:05; the gap retest then off). Then the 10 / 21 EMA EP plays. ["Radar: gap-day pullback to 1M
   high trigger (Dec 5)"]
+- OFFERED (the user's numbers needed): a 2ND DAY BREAKOUT alert over yesterday's high (FTNT Dec 4, CALY Dec 4)
+  ["Radar: TradingView alerts question (Dec 5)", above].
+- Stale code comments (comment-only fix, needs a go): scanner/launch.py "from 25% under to 50% over the 200 SMA (over 28%:
+  power days only)" and radar/alerts.py find_early "at most 28% over it (50% for a power-day gap)"; live: 60% under, no
+  upper limit ["Radar: TradingView alerts question (Dec 5)", above].
 - Moved to the archive on Dec 5 (check there before raising one):
   - First real day of the alert log (Excel): Mon Dec 7 evening, logs/alerts/days/2026-12-07.json and the Excel's 2 days
     ["Radar: FFIV alert check (Dec 5)"].
