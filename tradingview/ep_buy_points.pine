@@ -3,6 +3,8 @@
 // EP Buy Points: the radar's EP-day buy points as TradingView alerts (Dec 7 2026).
 // Same rules as the radar (radar/alerts.py, radar/epp.py, scanner/launch.py), one switch per alert:
 //   1+2  EP / POWER DAY         EP day, the live price from 9:31 (the radar: 9:35); ONE alert a stock a day (POWER DAY when it meets those rules)
+//   1+2b ORH BREAKOUT           an EP / power day stock: the first 1-minute candle that CLOSES over the 3- or 5-minute
+//                               opening range high (the setting), from 9:33 / 9:35; once a day; stop the day's low
 //   3    GAP DAY RETEST BUY     EP day, 5-minute candles, the last buy candle 11:55-12:00 (the radar: 11:15)
 //   4    EP PULLBACK BUY 10 EMA sessions 1-10 after the EP day, 15-minute candle
 //   5    EP PULLBACK BUY 21 EMA sessions 1-30 after the EP day, 15-minute candle
@@ -18,6 +20,8 @@ indicator("EP Buy Points", overlay = true)
 // ───────── switches (turn each alert on / off) ─────────
 gA = "Alerts on / off"
 onEP  = input.bool(true, "1+2  EP / POWER DAY (one alert)",  group = gA)
+onORB = input.bool(true, "1+2b ORH BREAKOUT (EP / power day stocks)", group = gA)
+orbMin = input.int(5, "1+2b opening range (minutes)", options = [3, 5], group = gA)
 onGD  = input.bool(true, "3    GAP DAY RETEST BUY",         group = gA)
 onP10 = input.bool(true, "4    EP PULLBACK BUY - 10 EMA",   group = gA)
 onP21 = input.bool(true, "5    EP PULLBACK BUY - 21 EMA",   group = gA)
@@ -266,6 +270,27 @@ if onEP and epOk and not epShown and barstate.isconfirmed
     epMark := true
 plotshape(epMark and isPower, "Power day", shape.labelup, location.belowbar, color.purple, text = "PWR", textcolor = color.white, size = size.tiny)
 plotshape(epMark and not isPower, "EP", shape.labelup, location.belowbar, color.blue, text = "EP", textcolor = color.white, size = size.tiny)
+
+// ═════════ 1+2b ORH BREAKOUT (the user, Dec 7 2026): an EP / power day stock (its alert above rang today, or it meets
+// those rules now), the first 1-minute candle that CLOSES over the opening range high (the highest high of the first 3 or
+// 5 minutes, the setting), from 9:33 / 9:35. Once a day. Stop = the day's low. ═════════
+var float orbH = na
+if newDay
+    orbH := high
+else if inRTH and mins < orbMin
+    orbH := math.max(orbH, high)
+var bool orbDone = false
+if newDay
+    orbDone := false
+orbBuy = false
+if onORB and inRTH and barstate.isconfirmed and not orbDone and mins >= orbMin and close > orbH and (epShown or epOk)
+    orbBuy := true
+    orbDone := true
+    alert(syminfo.ticker + " ORH BREAKOUT (" + str.tostring(orbMin) + "-min) " + f_px(close) + " · the " + f_hhmm(mins) + " 1-minute candle closed over the " +
+         str.tostring(orbMin) + "-minute opening range high " + f_px(orbH) + " · " + (isPower ? "power day" : "EP") + " gap " + str.tostring(gapT, "#.0") +
+         "% · vol " + str.tostring(pace, "#.0") + "x · stop " + f_px(lowNow) + " (the day's low)", alert.freq_once_per_bar_close)
+plotshape(orbBuy, "ORH breakout", shape.triangleup, location.belowbar, color.lime, text = "ORB", textcolor = color.lime, size = size.small)
+plot(onORB and showLv and inRTH and mins >= orbMin and (epShown or epOk) and not orbDone[1] ? orbH : na, "1+2b opening range high", color.lime, 1, plot.style_linebr)
 
 // ═════════ 5- and 15-minute candles built from the 1-minute bars ═════════
 w5 = int(mins / 5)
