@@ -14,13 +14,16 @@ The short script's rule as it is now (Dec 7), default settings, 5-minute candles
   SHORT = the first close under the pivot's low; then nothing new until a close over the short candle's high.
   "Shown" = the short closes at or under the opening-range high (the 9:30 candle's high), as with the default
   "No short above the opening-range high".
-Filters compared (a short that fails a filter is simply not a short; the rule carries on unchanged):
+Filters compared:
   A   = a lower high first: the highest high since the first pivot of the run is not on the candle right before
         the short (at least one candle in between topped lower).
   E5  = the short closes under the 5-period EMA of the 5-minute closes; E9 = under the 9-period EMA.
         The EMAs run over the day's candles, seeded with the prior daily close (the chart's EMA carries over from
         the day before), so they are close to, not exactly, the chart's.
-  Combinations: A and E5, A and E9, A or E9.
+  D   = the user's back-to-back pivots (Dec 7): when the new pivot came on the candle right after the pivot it
+        replaced, the short must close under both pivots' lows (D_low) or under both pivots' bodies (D_body).
+  Each filter is run as its own rule: a candle that fails it is no short and the rule carries on (the pivot stays,
+  a later close under it can still be the short). Stuck / Gap-stuck / Engulf are other types: not tested here.
 Days: stocks in play (the day's volume 2x+ its 20-day average, ADR 3.5%+, price $5+, $5M+ a day), 2 years.
 Each short is scored to the close: entry = the short candle's close, stop = over the pivot's high (or the short
   candle's high if higher), 0.1% leeway; stopped = a later candle trades over it (-1R), else out at the 4 PM close.
@@ -44,13 +47,16 @@ def ema_series(cs, seed, n):
     return out
 
 
-def shorts_of_day(cs, prev_close):
+def shorts_of_day(cs, prev_close, filt):
+    """the rule with one filter: a candle that closes under the pivot's low but fails the filter is no short and the
+    rule carries on (the pivot stays, a later close can still be the short)"""
     if not cs or cs[0][0] != "09:30":
         return []
     orh = cs[0][2]
     e5 = ema_series(cs, prev_close, 5)
     e9 = ema_series(cs, prev_close, 9)
-    piv = None          # (low, close, high, k)
+    piv = None          # (low, close, high, k, body low)
+    prv = None          # the pivot it replaced
     run_start = None    # the first pivot of the run
     holding, lvl = False, None
     out = []
@@ -64,16 +70,19 @@ def shorts_of_day(cs, prev_close):
             continue
         if piv:
             if c < piv[0]:
-                seg = range(run_start, k)
-                top = max(seg, key=lambda j: (cs[j][2], j))
-                out.append({"k": k, "time": tm, "entry": c, "short_high": h, "piv_high": piv[2], "above_orh": c > orh,
-                            "A": top < k - 1, "E5": c < e5[k], "E9": c < e9[k],
-                            "top_time": cs[top][0], "ema5": round(e5[k], 2), "ema9": round(e9[k], 2)})
-                holding, lvl, piv, run_start = True, h, None, None
+                b2b = prv is not None and piv[3] == prv[3] + 1
+                top = max(range(run_start, k), key=lambda j: (cs[j][2], j))
+                ok = {"none": True, "A": top < k - 1, "E5": c < e5[k], "E9": c < e9[k],
+                      "D_low": (not b2b) or c < min(piv[0], prv[0]),
+                      "D_body": (not b2b) or c < min(piv[4], prv[4])}[filt]
+                if ok:
+                    out.append({"k": k, "time": tm, "entry": c, "short_high": h, "piv_high": piv[2], "above_orh": c > orh,
+                                "b2b": b2b, "top_time": cs[top][0], "ema5": round(e5[k], 2), "ema9": round(e9[k], 2)})
+                    holding, lvl, piv, prv, run_start = True, h, None, None, None
             elif c > piv[1] and l > piv[0] and (h > piv[2] or k != piv[3] + 1) and c > body_top:
-                piv = (l, c, h, k)
+                prv, piv = piv, (l, c, h, k, min(o, c))
         elif l > pl and h > ph and c > pc and c > body_top:
-            piv = (l, c, h, k)
+            piv, prv = (l, c, h, k, min(o, c)), None
             run_start = k
     return out
 
@@ -96,9 +105,8 @@ def score(cs, s):
             "best_r": round((e - low) / risk, 2), "to_close_pct": round((e - close) / e * 100, 2)}
 
 
-FILTERS = [("no filter", lambda r: True), ("A lower high first", lambda r: r["A"]), ("E5 under EMA 5", lambda r: r["E5"]),
-           ("E9 under EMA 9", lambda r: r["E9"]), ("A and E5", lambda r: r["A"] and r["E5"]), ("A and E9", lambda r: r["A"] and r["E9"]),
-           ("A or E9", lambda r: r["A"] or r["E9"])]
+FILTERS = [("none", "no filter (now)"), ("A", "A lower high first"), ("E5", "under EMA 5"), ("E9", "under EMA 9"),
+           ("D_low", "D back-to-back pivots: under both lows"), ("D_body", "D back-to-back pivots: under both bodies")]
 
 
 def main():
@@ -136,22 +144,23 @@ def main():
             cs = cs_all.get(e["symbol"])
             if not cs:
                 continue
-            for s in shorts_of_day(cs, prev_close.get((e["symbol"], day))):
-                sc = score(cs, s)
-                if not sc:
-                    continue
-                row = dict(symbol=e["symbol"], date=day, **{k: v for k, v in s.items() if k != "k"}, **sc)
-                if (e["symbol"], day) in EXAMPLES:
-                    examples.append(row)
-                if not e.get("example_only"):
-                    shorts.append(row)
+            for fk, _ in FILTERS:
+                for s in shorts_of_day(cs, prev_close.get((e["symbol"], day)), fk):
+                    sc = score(cs, s)
+                    if not sc:
+                        continue
+                    row = dict(filter=fk, symbol=e["symbol"], date=day, **{k: v for k, v in s.items() if k != "k"}, **sc)
+                    if (e["symbol"], day) in EXAMPLES:
+                        examples.append(row)
+                    if not e.get("example_only"):
+                        shorts.append(row)
     print(f"{n_days} days, {len(shorts)} shorts", flush=True)
     groups = {}
     for scope, sf in [("shown", lambda r: not r["above_orh"]), ("shown, by 10:30", lambda r: not r["above_orh"] and r["time"] < "10:30"),
                       ("shown, 10:30 on", lambda r: not r["above_orh"] and r["time"] >= "10:30"), ("all, shown and hidden", lambda r: True)]:
-        for name, f in FILTERS:
+        for fk, name in FILTERS:
             key = f"{scope} | {name}"
-            groups[key] = summary([r for r in shorts if sf(r) and f(r)])
+            groups[key] = summary([r for r in shorts if r["filter"] == fk and sf(r)])
             print(key, groups[key], flush=True)
     for r in examples:
         print("example:", json.dumps(r), flush=True)
