@@ -282,3 +282,12 @@ jobs:
           git config user.name "radar-bot"; git config user.email "radar-bot@users.noreply.github.com"
           python3 scanner/fetch.py /tmp/bars.json.gz
           python3 scanner/probe_buyafterpivot.py --bars /tmp/bars.json.gz --out /tmp/probe_buyafterpivot.json && python3 radar/publish.py "after pivot check" /tmp/probe_buyafterpivot.json
+      - name: Engulf at the day high check (test only, Dec 7 2026)
+        if: ${{ inputs.cmd == 'engulfday' }}
+        env:
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        run: |
+          git config user.name "radar-bot"; git config user.email "radar-bot@users.noreply.github.com"
+          python3 scanner/fetch.py /tmp/bars.json.gz
+          python3 scanner/probe_engulfday.py --bars /tmp/bars.json.gz --out /tmp/probe_engulfday.json && python3 radar/publish.py "engulf day high check" /tmp/probe_engulfday.json
