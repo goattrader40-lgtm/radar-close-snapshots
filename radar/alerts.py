@@ -585,7 +585,7 @@ def news_of(doc, sym, n=170):
     """(kind, text, tag) of a stock's news today for the EARLY and POWER DAY lines (the user, Dec 7 2026, RBLX: the 9:31 and
     9:35 alerts said only "news? no earnings" while the BofA upgrade was known since 6:48 AM): the 8:45 read when it has the
     stock (as the Pre-market tab's News column and the NEWS GAP alert), else the code's own news; kind "own" / "sector" /
-    None (nothing to say: the alert keeps "news?"); tag " (8:45)" for the 8:45 read"""
+    None (nothing found: the alert says "no news found", not "news?"); tag " (8:45)" for the 8:45 read"""
     cg = (doc.get("_code_news") or {}).get(sym)
     r8 = read_845((doc.get("_pm845") or {}).get(sym))
     kind, txt, tag = (r8[0], r8[1], " (8:45)") if r8 else (("own", own_news(cg), "") if own_news(cg) else (None, "", ""))
@@ -651,7 +651,7 @@ def find_early(live, doc, now=None):
         # its news (the user, Dec 7 2026, RBLX: "news? no earnings" while the BofA upgrade was known): the 8:45 read, else the code's
         nk, ntx, ntag = (None, "", "") if under50 or earn else news_of(doc, sym)
         out.append((f"{sym}:early", f"{sym} EARLY: {what}" + ("" if under50 else " on earnings" if earn else " on news" if nk == "own"
-                    else " (sector news, no earnings)" if nk == "sector" else " (news? no earnings)") + m1t.replace(" · ", " · OPENED ", 1),
+                    else " (sector news, no earnings)" if nk == "sector" else " (no news found)") + m1t.replace(" · ", " · OPENED ", 1),
                     f"gap {gap:+.1f}% · ${price:.2f} ({chg:+.1f}%)"
                     + (f" · {'news' if nk == 'own' else 'sector news'}{ntag}: {ntx}" if nk else "")
                     + (f" · was under its {' & '.join(under)}, now above the 50 EMA & 200 SMA" if under and price > s50 and over200 else "")
@@ -817,9 +817,12 @@ def find(live, doc, now=None):
                         "high", tvs))
             continue
         if shape and rv >= R["rv_big"]:
-            out.append((f"{sym}:catalyst", f"{sym} CATALYST GAP: " + ("earnings" if earn else "news? (no earnings)")
-                        + ", over its 50 EMA & 200 SMA", f"{facts} · ${price:.2f}{crossed}{neglect} · base high ${pivot:.2f} "
-                        + (f"cleared (grade so far {g})" if price > pivot else "not cleared yet: 2nd alert when it is") + f" · theme {theme}", "high", tvs))
+            # its news as in the EARLY / POWER DAY lines (the user, Dec 7 2026: "if there's no news, it cannot say news")
+            nk, ntx, ntag = (None, "", "") if earn else news_of(doc, sym)
+            out.append((f"{sym}:catalyst", f"{sym} CATALYST GAP: " + ("earnings" if earn else "news" if nk == "own" else "sector news" if nk == "sector"
+                        else "no news found") + ", over its 50 EMA & 200 SMA", f"{facts} · ${price:.2f}{crossed}{neglect} · base high ${pivot:.2f} "
+                        + (f"cleared (grade so far {g})" if price > pivot else "not cleared yet: 2nd alert when it is") + f" · theme {theme}"
+                        + (f" · {'news' if nk == 'own' else 'sector news'}{ntag}: {ntx}" if nk else ""), "high", tvs))
         # a reversal launch (your rule, Nov 1 2026; GDDY Oct 30): it opened under yesterday's close and now trades up 8%+ on
         # a volume pace of 2x+, over its 1-month high (the previous 20 sessions' highest high, wicks and bodies) and 30%+
         # over its 52-week low; the top half of today's range is checked on today's 1-minute chart before it goes out (main)
