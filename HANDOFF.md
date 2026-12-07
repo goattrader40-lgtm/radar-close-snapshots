@@ -86,6 +86,26 @@ alone.
   EARLY: power-day gap on news", 9:35 POWER DAY + the news line; MOD / TDS / LEU unchanged, SHOP / FFIV / WGS / PD still
   "news?"; agreed examples same as main. Rules workbook: NEWS GAP row and the code news row.
 - **First check**: the next analyst-upgrade gapper of 5%+ on the watch list gets its NEWS GAP at 9:20-9:29 and "on news" at 9:31.
+- **Outage Dec 7, 2:25-3:13 PM ET: no live prices, no alerts.** The day job hit its time limit at 2:30 PM and started its copy
+  as every day; GitHub never started it (run 47900855188 "queued" with no job, as every run made on the repo 2:22-2:30 PM:
+  2 Follow picks, a pages build; cancel and force-cancel both refused: "not queued yet"). A new day job started by hand at
+  3:13 PM ran at once (the stuck run doesn't block the radar-day group); picks.yml re-run by hand too.
+- **LIVE (the user's "go live", Mon Dec 7 2026; main b9703c3, merge of test/alert-handover 1e5a2e4): the Alert guard**
+  (.github/workflows/watchdog.yml, radar/watchdog.py; the user: "how we can fix this that this kind of stuff doesnt happen
+  no more", "I want you to fix it", no phone message). Every 10 minutes (cron */10 13-21 UTC Mon-Fri; the script keeps
+  9:35 AM-4:05 PM ET on trading days): live.json 12+ minutes old and no radar-day run in progress (or asked for in the last
+  8 minutes) -> starts radar-day mode=day. No message, a log line only. Tested on the Dec 7 times (2:40 PM: starts it;
+  2:32: waits; a running job: left alone; weekend / pre-market / after 4:05: nothing); first manual run on main: success.
+  FIRST CHECK: its scheduled runs show in Actions ("Alert guard") every ~10 minutes Tue Dec 8.
+- **Answered, no change (SAIL Dec 7)**: EP gap retest READY 14:00 (13:55 candle, low $24.42, zone $23.91-24.41), BUY 14:15
+  ($24.52 over 14:10's prior high $24.45, stop $24.33); the rule has no VWAP (Dec 3 / Dec 5). The base-breakout retest
+  heads-up 14:05 ($24.39, level $23.91-24.41, 10 EMA $24.04): its BUY = a 15-minute close over the previous candle's high,
+  the last touch close, $23.91 and VWAP, or the 3:45 PM backup; a log line only (the same level as the 14:15 gap BUY). The EP
+  10 / 21 EMA plays were off: low $24.33 under the EP day's low $24.53.
+- **Open (the user, Dec 7: explain first)**: the EP gap retest BUY's 5-minute candle must be part of a 15-minute candle that
+  did not touch the zone (SAIL 14:15: its 14:00-14:15 candle was still in the zone). A buy-point change: show SAIL Dec 7,
+  BOX Dec 3, ZS Nov 25 with it, then ask about the 2-year check (radar-tools `bars` for those days failed on Dec 7 at the
+  bars step; re-run). Also offered, no answer: the news line in CATALYST GAP alerts.
 
 ## Status at the end of the session "Radar: SHOP episodic pivot timing (Dec 7)" (Mon Dec 7 2026; session_01PkbDak8iaUT37B5DwxDno3)
 
