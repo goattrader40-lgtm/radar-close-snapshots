@@ -44,26 +44,8 @@ _BRIEF = {}               # symbol -> its line in the combined alert (find_newsg
 LOW_GAP, LOW_VOL = 8.0, 3.0       # low priority: a gap under LOW_GAP% on a pre-market volume under LOW_VOL% of its average day
 _LOW = set()              # the low-priority symbols of this scan (find_newsgap fills it)
 _M1 = {}                  # symbol -> 'ABOVE 1M HIGH' / 'ABOVE 1M CLOSE' / 'BELOW 1M' (find_newsgap fills it)
-NO_NEWS_845 = ("No clear news", "No new company news", "No company news", "No news")   # the 8:45 grading's "nothing found" labels
-
-
-def read_845(r):
-    """Claude's 8:45 read of a gap-up (a radar-data premarket.json row of today's scan): ("own", "catalyst: reason") for
-    company news, ("sector", "catalyst: reason") for no company news with a theme behind the move ("Post-quantum security
-    theme: No company news; cybersecurity stocks are rallying after ..."), ("none", label) for nothing found ("No clear news"),
-    or None when the grading has no read of it (not graded, a gap-down): then the code's news decides, as before"""
-    r = r or {}
-    c, why = str(r.get("catalyst") or "").strip(), str(r.get("reason") or "").strip()
-    if (r.get("direction") or "up") != "up" or not (c or why):
-        return None
-    if not c or c in NO_NEWS_845:
-        return ("none", c or "No clear news")
-    txt = c + (": " + (why[:197] + "..." if len(why) > 200 else why) if why else "")
-    # the grading says there is no company news, or calls it a sector theme (NET Dec 3 2026: "Cloudflare co-signed the joint
-    # tech-company statement ...; a sector theme, no company financial news")
-    if re.search(r"\bno (new )?company (financial )?news\b|\bsector theme\b", why, re.I):
-        return ("sector", txt)
-    return ("own", txt)
+NO_NEWS_845 = alerts.NO_NEWS_845      # the 8:45 grading's "nothing found" labels
+read_845 = alerts.read_845          # Claude's 8:45 read (radar/alerts.py; an analyst action = its own news since Dec 7 2026, RBLX)
 
 
 def vol_pct(q, avg):
@@ -94,6 +76,9 @@ def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None, mcap=None, p
         r8 = read_845(pm845.get(sym))                   # the 8:45 grading's read wins, as on the Pre-market tab's News column
         if r8:
             nw = r8[1] if r8[0] == "own" else ""
+            if nw and alerts.ANALYST_845.search(nw.split(":")[0]):     # the analyst's reason from the code's headline (RBLX Dec 7 2026)
+                nw = nw.rstrip(".") + alerts.analyst_why(news.get(sym), nw)
+                r8 = (r8[0], nw)
             how[sym] = r8
         vp = vol_pct(q, avg_vol.get(sym))
         if q[0] < alerts.EP_MIN_PRICE:                  # under $10: real news and a high pre-market volume
@@ -149,7 +134,11 @@ def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None, mcap=None, p
         if sect:                                        # "No company news; cybersecurity stocks are rallying after ...": the part after it
             why_ = re.sub(r"^No (new )?company news( found)?[^;.]*[;.]\s*", "", why_, flags=re.I)
         head = (why_ if r8 else why_.split(" (")[0]).split(";")[0].strip()     # the code's "(source time)"; the 8:45 text keeps its own brackets
+        aw = alerts.analyst_why(news.get(sym), head) if r8 and nw and alerts.ANALYST_845.search(str(r_.get("catalyst") or "")) else ""
         head = head[:BRIEF_NEWS - 3].rstrip() + "..." if len(head) > BRIEF_NEWS else head
+        if aw:                                          # the analyst's reason stays whole: the start of the text gives way to it
+            head = (head[:max(20, BRIEF_NEWS - len(aw)) - 3].rstrip() + "...").replace("......", "...") if len(head) + len(aw) > BRIEF_NEWS else head.rstrip(".")
+            head += aw
         kind = str(r_.get("catalyst") or "").strip() if r8 else label.replace(" (headline)", "")
         _BRIEF[sym] = (f"{sym} {chg:+.1f}%" + (f" · {cgr}" if cgr else "") + ": "
                        + ((kind + tag + (": " + head if head else "")) if nw

@@ -860,6 +860,8 @@ KINDS = [("Analyst upgrade", r"\bupgrad"), ("Analyst downgrade", r"\bdowngrad"),
          ("Investment", r"\b(?:strategic |equity |minority )+investment\b|\binvests? \$|\bto invest \$|\$[\d.,]+ ?(?:million|billion|[mb])\b (?:strategic |equity )*investment\b|\btakes? .{0,20}stake in\b"),
          ("Deal / contract", r"\b(?:agreement|deal|contract|orders?|award\w*|partnership|partners? with|collaborat\w*|selected|selects|chosen|chooses|taps?|deploys?|to deploy|inks?|signs?|wins?|role in|supply)\b"),
          ("Earnings", r"\b(?:results|earnings|Q[1-4]|quarter|guidance|outlook)\b")]
+# the reason an analyst gave, at the end of a headline ("..., Citing AI Game Development Tools"; "... Says AI Tools Could Spark a Game Boom")
+WHY_ANALYST = re.compile(r",?\s*\b(citing|cites|says|sees|amid|thanks to|due to)\b\s+(.{4,120})$", re.I)
 RANK = ["Takeover / sale talk", "FDA / trial", "Offering", "Deal / contract", "Buyback", "Settlement", "Investment", "Earnings", "Analyst upgrade",
         "Analyst downgrade", "In the news", "Analyst note"]
 WHY = re.compile(r"what'?s (?:going on|happening)|why is|here'?s why|trading (?:higher|lower)|shares (?:rise|jump|surge|soar|climb|rebound|fall|drop|slide|sink|tumble)|"
@@ -1055,6 +1057,18 @@ def best_headline(sym, name, arts, kinds=None):
     # (AMD Nov 6: "AMD Shares Rebound 7% Premarket After 17% Rout", not last night's "CEO addresses AI concerns")
     key = lambda x: (x[0], x[1]) if x[2] not in MINOR else (x[0], not WHY.search(x[3]), -datetime.datetime.fromisoformat(x[1].replace("Z", "+00:00")).timestamp())
     _, at, kind, t, n = min(got, key=key)
+    # an analyst action: the analyst's reason from a later report of it when the first one gives none (the user, Dec 7 2026, RBLX:
+    # "Roblox stock jumps on BofA upgrade to Buy" at 6:48 AM; "... Bank of America Upgrades Stock to Buy, Citing AI Game Development
+    # Tools" at 7:01 was kept but never shown): "Roblox stock jumps on BofA upgrade to Buy, citing AI Game Development Tools"
+    # every headline of it counts here, also one the opinion filter keeps out ("... Upgrades Stock to Buy" reads "stocks to buy")
+    if kind.startswith("Analyst") and not WHY_ANALYST.search(t):
+        rx = dict(KINDS)[kind]
+        for x in sorted(arts, key=lambda a: a.get("created_at") or ""):
+            x_ = (x.get("headline") or "").strip()
+            m = WHY_ANALYST.search(x_) if x_ != t and re.search(rx, x_, re.I) and mentions(x_, sym, name) else None
+            if m:
+                t = t.rstrip(". ") + f", {m.group(1).lower()} {m.group(2).strip()}"
+                break
     when = datetime.datetime.fromisoformat(at.replace("Z", "+00:00")).astimezone(NY)
     return {"kind": kind, "title": t, "source": n["source"] if n.get("via") == "yahoo" else (n.get("source") or "news").capitalize(), "url": n.get("url") or "",
             "at": when.strftime("%-I:%M %p").replace("AM", "AM ET").replace("PM", "PM ET") if when.date() == datetime.datetime.now(NY).date()

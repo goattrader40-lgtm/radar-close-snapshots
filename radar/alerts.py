@@ -538,6 +538,64 @@ def own_news(r):
     return c + (": " + (why[:157] + "..." if len(why) > 160 else why) if why else "")
 
 
+# ───────── the stock's news in the gap alerts: Claude's 8:45 read first, else the code's (the user, Dec 3 and Dec 7 2026) ─────────
+NO_NEWS_845 = ("No clear news", "No new company news", "No company news", "No news")   # the 8:45 grading's "nothing found" labels
+# an analyst action is the stock's own news (the user, Dec 7 2026, RBLX +7.0% at 9:21 on "BofA upgrade": the 8:45 reason ended
+# "no company news", so it read as a SECTOR NEWS gap, which needs 8%+, and no NEWS GAP alert went out; "ok makes sense do it")
+ANALYST_845 = re.compile(r"\b(upgrad\w*|downgrad\w*|initiat\w*|price target|analysts?)\b", re.I)
+# the reason an analyst gave, from a headline ("Roblox Shares Rise 6.11% as Bank of America Upgrades Stock to Buy, Citing AI Game
+# Development Tools"; radar/codegrade.py best_headline adds it to the first report when that one has none)
+WHY_ANALYST = re.compile(r",?\s*\b(citing|cites|says|sees|amid|thanks to|due to)\b\s+(.{4,120})$", re.I)
+
+
+def read_845(r):
+    """Claude's 8:45 read of a gap-up (a radar-data premarket.json row of today's scan): ("own", "catalyst: reason") for
+    company news, ("sector", "catalyst: reason") for no company news with a theme behind the move ("Post-quantum security
+    theme: No company news; cybersecurity stocks are rallying after ..."), ("none", label) for nothing found ("No clear news"),
+    or None when the grading has no read of it (not graded, a gap-down): then the code's news decides. An analyst action
+    (upgrade, downgrade, initiation, price target) is the stock's own news, whatever the reason says (RBLX Dec 7 2026)"""
+    r = r or {}
+    c, why = str(r.get("catalyst") or "").strip(), str(r.get("reason") or "").strip()
+    if (r.get("direction") or "up") != "up" or not (c or why):
+        return None
+    if not c or c in NO_NEWS_845:
+        return ("none", c or "No clear news")
+    txt = c + (": " + (why[:197] + "..." if len(why) > 200 else why) if why else "")
+    if ANALYST_845.search(c):                          # its own news: without the grading's "; no company news" at the end
+        return ("own", re.sub(r"[;,.]?\s*no (new )?company (financial )?news\.?$", "", txt, flags=re.I))
+    # the grading says there is no company news, or calls it a sector theme (NET Dec 3 2026: "Cloudflare co-signed the joint
+    # tech-company statement ...; a sector theme, no company financial news")
+    if re.search(r"\bno (new )?company (financial )?news\b|\bsector theme\b", why, re.I):
+        return ("sector", txt)
+    return ("own", txt)
+
+
+def analyst_why(code_row, txt=""):
+    """", citing AI Game Development Tools": the analyst's reason from the code's headline of the day (its row's headline,
+    then its reason), for an analyst action whose text doesn't give one yet; else ''"""
+    r = code_row or {}
+    for t in (str((r.get("headline") or {}).get("title") or ""), str(r.get("reason") or "").split(" (")[0]):
+        m = WHY_ANALYST.search(t.strip())
+        if m and m.group(2).lower()[:20] not in txt.lower():
+            return f", {m.group(1).lower()} {m.group(2).strip()}"
+    return ""
+
+
+def news_of(doc, sym, n=170):
+    """(kind, text, tag) of a stock's news today for the EARLY and POWER DAY lines (the user, Dec 7 2026, RBLX: the 9:31 and
+    9:35 alerts said only "news? no earnings" while the BofA upgrade was known since 6:48 AM): the 8:45 read when it has the
+    stock (as the Pre-market tab's News column and the NEWS GAP alert), else the code's own news; kind "own" / "sector" /
+    None (nothing to say: the alert keeps "news?"); tag " (8:45)" for the 8:45 read"""
+    cg = (doc.get("_code_news") or {}).get(sym)
+    r8 = read_845((doc.get("_pm845") or {}).get(sym))
+    kind, txt, tag = (r8[0], r8[1], " (8:45)") if r8 else (("own", own_news(cg), "") if own_news(cg) else (None, "", ""))
+    if kind not in ("own", "sector"):
+        return None, "", ""
+    if kind == "own" and ANALYST_845.search(txt.split(":")[0]):
+        txt = txt.rstrip(".") + analyst_why(cg, txt)
+    return kind, (txt[:n - 3].rstrip() + "..." if len(txt) > n else txt), tag
+
+
 def find_early(live, doc, now=None):
     """the early heads-up, 9:31-9:34 (every minute): the shape of a big gap-up from the first minutes' prices, before
     the volume pace means anything (the opening auction is most of the first minutes' volume). The full alert follows
@@ -590,8 +648,12 @@ def find_early(live, doc, now=None):
             f" · opened over its 21-day closing high ${hc21:.2f}" if op > hc21
             else f" · opened {100 * (1 - op / hc21):.1f}% under its 21-day closing high ${hc21:.2f}: the alert needs the {EP_ORH_MIN}-minute opening range high and that level")
         m1t, m1d = m1_tag(doc, sym, op, w) if what in ("power-day gap", "EP gap") else ("", "")     # by the opening price
-        out.append((f"{sym}:early", f"{sym} EARLY: {what}" + ("" if under50 else " on earnings" if earn else " (news? no earnings)") + m1t.replace(" · ", " · OPENED ", 1),
+        # its news (the user, Dec 7 2026, RBLX: "news? no earnings" while the BofA upgrade was known): the 8:45 read, else the code's
+        nk, ntx, ntag = (None, "", "") if under50 or earn else news_of(doc, sym)
+        out.append((f"{sym}:early", f"{sym} EARLY: {what}" + ("" if under50 else " on earnings" if earn else " on news" if nk == "own"
+                    else " (sector news, no earnings)" if nk == "sector" else " (news? no earnings)") + m1t.replace(" · ", " · OPENED ", 1),
                     f"gap {gap:+.1f}% · ${price:.2f} ({chg:+.1f}%)"
+                    + (f" · {'news' if nk == 'own' else 'sector news'}{ntag}: {ntx}" if nk else "")
                     + (f" · was under its {' & '.join(under)}, now above the 50 EMA & 200 SMA" if under and price > s50 and over200 else "")
                     + (f" · under its 50 EMA ${s50:.2f}: a start-day candidate" if under50 else "")
                     + ("" if not under50 else " · its news: in its NEWS GAP alert before the open" if nw and sym in (doc.get("_newsgap") or ())
@@ -743,8 +805,10 @@ def find(live, doc, now=None):
                         f" · after its catalyst gap over the 50 EMA & 200 SMA · theme {theme}", "high", tvs))
         if power:
             m1t, m1d = m1_tag(doc, sym, price, w)
+            nk, ntx, ntag = (None, "", "") if earn else news_of(doc, sym)     # its news, at the end (the voice reads the RS / theme before it)
             out.append((f"{sym}:power", f"{sym} POWER DAY" + (" on earnings" if earn else "") + m1t,
-                        f"{facts} · ${price:.2f}{lv21}{m1d}{s2txt}{crossed}{neglect} · theme {theme}{theme_tag(doc, sym, w)}", "high", tvs))
+                        f"{facts} · ${price:.2f}{lv21}{m1d}{s2txt}{crossed}{neglect} · theme {theme}{theme_tag(doc, sym, w)}"
+                        + (f" · {'news' if nk == 'own' else 'sector news'}{ntag}: {ntx}" if nk else ""), "high", tvs))
             continue
         if ep:                                                     # stands for this stock's catalyst gap, A launch and laggard launch
             m1t, m1d = m1_tag(doc, sym, price, w)
@@ -3224,6 +3288,7 @@ def main():
     if "--premarket" in sys.argv:
         try:
             pm = json.load(open(sys.argv[sys.argv.index("--premarket") + 1]))
+            doc["_pm845"] = {r["symbol"]: r for r in pm if r.get("scan_date") == now.date().isoformat()}    # the 8:45 read, for news_of
             doc["_news_today"] = {r["symbol"]: r["grade"] + ": " + (r.get("catalyst") or "") for r in pm
                                   if r.get("scan_date") == now.date().isoformat() and r.get("grade") in ("A", "B") and r.get("direction") == "up"}
             # every graded gap-down of this morning, any letter: the earnings breakdown alert says it
