@@ -3,8 +3,9 @@
 
   python3 scanner/probe_engulfday.py --bars BARS.json.gz --out OUT.json      (needs ALPACA_KEY_ID / ALPACA_SECRET)
 
-ENGULF-DAY-HIGH as built (the user's RBLX Dec 7 9:40): a red candle with a higher high and a lower low than the
-candle before (a miss of up to 0.05 x the 20-day ADR on either still counts), closing lower than the candle before,
+ENGULF-DAY-HIGH (the user's RBLX Dec 7 9:40): a red candle with a real higher high and a lower low than the
+candle before (a miss of up to 0.05 x the 20-day ADR on the low only still counts: HUT Dec 7 10:25, a high 3 cents
+under the candle before, is no engulf), closing lower than the candle before,
 whose high comes within 0.1 x ADR of the day's high so far (the earlier candles' highs); not the day's first candle;
 the first one a day. 5-minute candles (Alpaca SIP, 9:30-16:00).
 "Pivot waiting" = the short script's pivot rule run through the day ("All shorts": a close under the pivot's low is a
@@ -42,7 +43,7 @@ def engulfs_of_day(cs, adr, needs_pivot):
         day_high = max(x[2] for x in cs[:k])
         waiting = piv is not None
         right_after = waiting and piv[3] == k - 1
-        if c < o and h >= ph - tol and l <= pl + tol and c < pc and h >= day_high - 0.1 * adr:
+        if c < o and h > ph and l <= pl + tol and c < pc and h >= day_high - 0.1 * adr:
             if not needs_pivot or waiting:
                 return [{"k": k, "time": tm, "entry": c, "candle_high": h, "day_high": max(day_high, h),
                          "pivot": "right before" if right_after else "waiting" if waiting else "none",
