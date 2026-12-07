@@ -60,7 +60,7 @@ Alerts, each stock and kind once a day (alerts.json keeps what was sent, on the 
   zone        a heads-up: a launch being followed pulls back into the retest zone of its last breakout (from 1.5 ADRs
               under the top of the broken base's bodies to a quarter ADR over its wick top; a FLAT TOP's band, flattop below:
               from the band top down to 1.5 ADR under the band bottom, as today; nothing over the band top), after a real pullback (1.5
-              ADRs off the high since) and having closed 1.25 ADRs away first; with the 10 / 21 / 50 EMA there if they are
+              ADRs off the high since) and its highest wick since the breakout 1.25 ADRs away first (Dec 7 2026, was a close); with the 10 / 21 / 50 EMA there if they are
               (GMAB Oct 2 2026: down to 33.72 under its 34.63 level, the 21 EMA 34.39 there)
   retest      the 15-minute BUY (find_retest15, radar/epp.py check_level15; the user, Dec 4 2026): after today's low
               touched that zone, the first 15-minute candle closing above the previous candle's high, the last touch

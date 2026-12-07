@@ -2085,14 +2085,17 @@ def follow(a, i0, i, pick=False):
         """the retest's try on day k: 3+ sessions after the breakout (a dip in the first two is the breakout settling at
         the base high, not a retest: GMAB Sep 24 2026), a real pullback (the low 1.5+ ADRs under the high since the
         breakout: drifting at the base high is consolidating, GMAB Sep 23 - Oct 1), after closing 1.25+ ADRs away from
-        the level, the low at the level (undercut and reclaim: GMAB Oct 2, from 35.90 down to 33.72 under 34.63)"""
+        the level, the low at the level (undercut and reclaim: GMAB Oct 2, from 35.90 down to 33.72 under 34.63).
+        "Away" is measured to the highest WICK since the breakout, not the highest close (the user, Dec 7 2026, LSCC: Dec 3
+        broke its 135.61 body top, high 155.74, closed 143.97: "from the base top body to the highest wick"; with closes it
+        was never away, 148.63 needed, and the Dec 4 / Dec 7 retests had no alert)"""
         ak = _adr(st, k)
         return bool(rlv and L["retest_first"] <= k - rlv[0] <= L["retest_days"]
                     and zlo(ak) <= st.l[k] <= zhi(ak)
                     # (a down day's own high counts: it came before the low. APPN Oct 16 2026 opened 44.33, up to 45.00, down
                     # to 40.18, closed 41.17: the user, "appn october 16th and 19th")
                     and st.l[k] <= max(st.h[rlv[0]:k].max(), st.h[k] if c[k] < st.o[k] else 0) * (1 - 1.5 * ak / 100)
-                    and c[rlv[0]:k].max() >= rlv[1] * (1 + 1.25 * ak / 100))
+                    and st.h[rlv[0]:k].max() >= rlv[1] * (1 + 1.25 * ak / 100))     # the wick, not the close (Dec 7 2026)
 
     def retest_on(k):
         ak = _adr(st, k)
@@ -2637,9 +2640,10 @@ def follow(a, i0, i, pick=False):
         retest_from=st.dates[rlv[0]] if rlv else None, retest_zone=zone, tight_days=tight, tight_level=fnum(tlv) if tight >= 2 else None,
         tight_high=fnum(tight_hi) if tight >= 2 and tight_hi else None, tight_close_high=fnum(hc) if tight >= 2 and hc else None,
         # for the retest alerts during the day (radar/alerts.py), with the zone: the low has to get this far under the
-        # high since the breakout (a real pullback, 1.5 ADRs), and whether it already closed 1.25 ADRs away from the level
+        # high since the breakout (a real pullback, 1.5 ADRs), and whether its highest wick since the breakout already got
+        # 1.25 ADRs away from the level (the wick, not the close: the user, Dec 7 2026, LSCC)
         retest_need_low=fnum(st.h[rlv[0]:i + 1].max() * (1 - 1.5 * adr / 100)) if zone else None,
-        retest_away=bool(c[rlv[0]:i + 1].max() >= rlv[1] * (1 + 1.25 * adr / 100)) if zone else None,
+        retest_away=bool(st.h[rlv[0]:i + 1].max() >= rlv[1] * (1 + 1.25 * adr / 100)) if zone else None,
         retest_tried=st.dates[first] if first is not None else None,
         retest_low=fnum(st.l[rlv[0] + 1:i + 1].min()) if zone and i > rlv[0] else None,          # tomorrow's low has to undercut it,
         retest_testing=bool(zone and first is not None and (c[first:i + 1] > a.e21[first:i + 1]).all()),   # unless testing over the 21 EMA

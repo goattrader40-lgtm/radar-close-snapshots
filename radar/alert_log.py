@@ -292,7 +292,7 @@ def build_xlsx(out_dir):
         ("Breakout", "A CLOSE over the wick high (within 0.5% over it = a breakout with caution). A close over the bodies' top but under the wick high is NOT a breakout: the level does not change", "Dec 2: closed over $22.19"),
         ("Band (the level)", "Bodies' top to wick high", "$21.36 - $22.19"),
         ("Retest zone (where a touch counts)", "From 1.5 ADR under the bodies' top up to the wick high: the band plus room for a dip a bit under the base (an undercut)", "$19.12 - $22.19"),
-        ("Pullback candidate", "After the breakout it CLOSED 1.25 ADR or more over the bodies' top, then the pullback's low is 1.5 ADR or more under the highest high since the breakout; from the day after the breakout", "Met: the zone was armed for Dec 4"),
+        ("Pullback candidate", "After the breakout its highest WICK got 1.25 ADR or more over the bodies' top (since Dec 7 2026; was a close, LSCC), then the pullback's low is 1.5 ADR or more under the highest high since the breakout; from the day after the breakout", "Met: the zone was armed for Dec 4"),
         ("Touch", "A low into the zone (at or under the wick high)", "9:30 candle low $20.96"),
         ("Off for the day", "A low under the zone's bottom before a buy", "Low $20.71 stayed over $19.12: still on"),
         ("Heads-up", "The price in the zone: 'pulling back to its breakout level' (+ the 10 / 21 / 50 EMA when they sit at the level)", "9:35 $21.48: + 10 EMA & 21 EMA"),
