@@ -83,7 +83,7 @@ jobs:
             python3 radar/publish.py "3-SETUPS check" /tmp/probe_setups3.json
           fi
           if [ "${{ inputs.cmd }}" = "setupsdry" ]; then
-            # the new 3-SETUPS on tonight's Watchlist lists (not saved to main): published as radar-data setups_dry.json
+            # tonight's 3-SETUPS, not saved to main: radar-data setups_dry.json (+ ep_days.json)
             pip install --quiet numba numpy pandas
             python3 scanner/fetch.py /tmp/bars.json.gz
             git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data
