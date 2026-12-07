@@ -50,6 +50,29 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status at the end of the session "Radar: SHOP episodic pivot timing (Dec 7)" (Mon Dec 7 2026; session_01PkbDak8iaUT37B5DwxDno3)
+
+- **Answered, no change (SHOP Dec 7)**: the EPISODIC PIVOT came at 9:43 because SHOP opened under its 21-day closing high
+  ($152.06, opened ~1.9% under), so the rule (Nov 21, KD Nov 4) needs the price over that level AND over the 3-minute opening
+  range high ($153.35 = the highest HIGH of the 9:30-9:32 1-minute bars, not a close). 9:35 $151.41 under both (CATALYST
+  GAP); 9:42 $152.83 over the level, under the ORH: the alert then was "2nd trigger: base high $152.59 cleared", not the EP;
+  9:43 $153.50 over both. The alerts read the live price (inside the candle), not a 3-minute candle's close: the user saw the
+  break on the 9:42-9:45 candle at 9:45. Asked the user to check their first 3-minute candle's high is $153.35 (no answer).
+  A finished-candle rule for the EP would be a rule change (offered, not asked for).
+- **LIVE (the user's "go live", Mon Dec 7 2026; main 5e73104, merge of test/ep-days; 290d32a): the column "Days since EP"**
+  (the user: "make me column, shows days since ep (if its premarket it has to count yesterday as well)", in the Pre-market
+  tab, the pre-market scanner and the Watchlist; "i only need first 20 days"; "do column"). scanner/launch.py write_ep_days
+  (evening scan, with --watchlist) -> setups/ep_days.json {date, max_days 20, rows: symbol -> [EP day, sessions to that
+  close]}: the 1-EP/GAP rule (EP-GAPUP-BREAKOUT or EP-UNDER-50) on every stock of the scan, plus the 1-EP/GAP list's day
+  (hand adds), the newer. docs/index.html epAgo + catalog column 'epdays' (every stock table's "+ Add a column", so also +
+  Filter); 0d = the EP is the last close, +1 on a weekday after the file's date (pre-market included: Friday's EP reads 1d on
+  Monday); past 20 blank; hover = the EP day. Market holidays are not known to the page (a holiday weekday adds 1 early).
+  A display only. Tested on the setupsdry run (Friday's close, 64 stocks): Pre-market scanner DOCU 1d, IONQ/RGTI/PANW/SAIL/
+  FFIV 2d, HPQ 7d; Watchlist DLTR 8d, LIND 5d, TMDX/FROG 20d; no page errors, also on the merged page. setups/ep_days.json
+  was committed from that dry run so it works today; tonight's scan rewrites it. radar-tools setupsdry now also publishes
+  ep_days.json to radar-data (dry only; its Run step is at GitHub's 21000-character expression limit: a comment was shortened
+  to make room). Rules workbook row "Days since EP". FIRST CHECK: Tue Dec 8 pre-market, the column reads Monday's EPs as 1d.
+
 ## Status at the end of the session "Radar: flat top breakout + retest band (Dec 6)" (Sun Dec 6 - Mon Dec 7 2026; session_01PkbDaicvuzNiEzUigmVFCf)
 
 - **LIVE (the user's "go live", Mon Dec 7 2026; main 7ba863b, merge of test/flat-top): the FLAT TOP BREAKOUT and its
