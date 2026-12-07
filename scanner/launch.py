@@ -3882,16 +3882,19 @@ def flat_touches(a, i, top, look=45, tol=1.5, need=3):
 
 def flat_top(a, i, look=None):
     """the FLAT TOP at the close of day i (the user, Dec 6 2026, PTRN: "that purple zone is the retest zone, wick is way
-    disconnected from base"): 3+ tries (L flat_need) of the same ceiling inside the base, a try = a high within 0.25 ADR
-    (L flat_try_adr, ADRs not %: the ADR of day i) of the ceiling; days in a row in that zone are one try (as flat_touches;
-    a try is counted once the stock has traded under the zone, not on the way down through it). The ceiling = the highest
-    high of the last 45 sessions (L flat_look), leaving out a LONE WICK whole (the whole candle): one day that poked more
-    than 0.25 ADR over every other high, closed back at or under them and was never tried again (PTRN Nov 12 2026: H 22.19,
-    O 21.09, C 20.95; the other days are taken as if it wasn't there). The BAND = the tries' highest close (bottom) to their
-    highest high (top). PTRN at the Nov 30 2026 close (ADR 5.97%: the zone 20.69-21.00): Nov 11-16 (Nov 12 left out),
-    Nov 18-19, Nov 23-24 = 3 tries, band 20.71 (Nov 23 close) - 21.00 (Nov 13). Only while the close is at or under the
-    band top (the breakout is the trade over it: radar/alerts.py find_flat_top). dict(n, bottom, top, tries, wick, wick_high)
-    or None"""
+    disconnected from base"): 3+ tries (L flat_need) of the same ceiling INSIDE THE BASE. The base starts at its high, the
+    day the advance ended (the highest high of the last 45 sessions, L flat_look): the days before it are the advance, not
+    the base (the user, Dec 7 2026: "12 November was advancing ... from November 5th all the way to November 12th", "inside the
+    base from November 16 all the way to November 30th"; counting from 45 days back took Sep 11 / Sep 22 2026, an older base,
+    and the Nov 11 advance day for 3 tries of 20.74 and called the Nov 12 gap a flat top breakout). A LONE WICK is left out
+    whole (the whole candle): the base's high day poked more than 0.25 ADR over every high after it, closed back at or under
+    them and was never tried again (PTRN Nov 12 2026: H 22.19, O 21.09, C 20.95); the base then starts the day after it.
+    The ceiling = the highest high of the base; a try = a high within 0.25 ADR of it (L flat_try_adr, ADRs not %: the ADR of
+    day i); days in a row in that zone are one try (as flat_touches), the base's first day included. The BAND = the tries'
+    highest close (bottom) to their highest high (top). PTRN at the Nov 30 2026 close (ADR 5.97%: the zone 20.69-21.00): Nov
+    13-16, Nov 18-19, Nov 23-24 = 3 tries, band 20.71 (Nov 23 close) - 21.00 (Nov 13). Only while the close is at or under
+    the band top (the breakout is the trade over it: radar/alerts.py find_flat_top). dict(n, bottom, top, tries, wick,
+    wick_high, base_from) or None"""
     st = a.st
     look = look or L["flat_look"]
     lo = max(0, i - look + 1)
@@ -3899,31 +3902,32 @@ def flat_top(a, i, look=None):
         return None
     adr = _adr(st, i)
     h = st.h
-    days = list(range(lo, i + 1))
-    ks = lo + int(np.argmax(h[lo:i + 1]))
-    rest = [k for k in days if k != ks]
-    h2 = float(max(h[k] for k in rest))
+    ks = lo + int(np.argmax(h[lo:i + 1]))               # the base's high: the end of the advance
+    if ks >= i:
+        return None
     wick = None
-    if ks < i and h[ks] > h2 * (1 + L["flat_try_adr"] * adr / 100) and st.c[ks] <= h2:
-        wick, days = ks, rest                           # the lone wick: left out whole
+    h2 = float(h[ks + 1:i + 1].max())
+    if h[ks] > h2 * (1 + L["flat_try_adr"] * adr / 100) and st.c[ks] <= h2:
+        wick = ks                                       # the lone wick: left out whole, the base from the day after
+    days = list(range(ks + 1 if wick is not None else ks, i + 1))
     top = float(max(h[k] for k in days))
     z0 = top * (1 - L["flat_try_adr"] * adr / 100)
-    runs, cur, under = [], None, False
+    runs, cur = [], None
     for k in days:
         if h[k] >= z0:
-            if cur is None and under:
-                cur = [k]
+            if cur is None:
+                cur = []
                 runs.append(cur)
-            elif cur is not None:
-                cur.append(k)
+            cur.append(k)
         else:
-            cur, under = None, True
+            cur = None
     if len(runs) < L["flat_need"] or st.c[i] > top:
         return None
     tk = [k for r_ in runs for k in r_]
     return dict(n=len(runs), bottom=fnum(max(float(st.c[k]) for k in tk)), top=fnum(top), zone_adr=L["flat_zone_adr"],
                 tries=[st.dates[r_[0]] if len(r_) == 1 else f"{st.dates[r_[0]]}/{st.dates[r_[-1]]}" for r_ in runs],
-                wick=st.dates[wick] if wick is not None else None, wick_high=fnum(h[wick]) if wick is not None else None)
+                wick=st.dates[wick] if wick is not None else None, wick_high=fnum(h[wick]) if wick is not None else None,
+                base_from=st.dates[days[0]])
 
 
 def flat_break(a, j):
