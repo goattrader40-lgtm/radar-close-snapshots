@@ -15,7 +15,7 @@
 //      Create ONE alert on the indicator: Condition "EP Buy Points" -> "Any alert() function call".
 //      The volume pace needs 5+ sessions of 1-minute history on the chart (20 is the radar's).
 // ═══════════════════════════════════════════════════════════════════════════════════════════════
-indicator("EP Buy Points", overlay = true)
+indicator("EP Buy Points", overlay = true, max_bars_back = 500, max_lines_count = 50)
 
 // ───────── switches (turn each alert on / off) ─────────
 gA = "Alerts on / off"
