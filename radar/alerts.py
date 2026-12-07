@@ -25,7 +25,7 @@ Alerts, each stock and kind once a day (alerts.json keeps what was sent, on the 
   launch      A+ or A off the watch list (setups/launch.json, from the last close), graded like the portal's
               Launching today: volume pace 3x+ and above its base high (the previous 20 days' high), with a 3%+
               gap or a 10%+ day; A+ = a 6%+ gap jumping from under the 200 SMA. Also needs: up 5%+, opened up,
-              above the 200 SMA, and the day before at most 28% over it. A faded high-volume gap that held its
+              above the 200 SMA (no limit over it since Nov 10 2026). A faded high-volume gap that held its
               base (a delayed launch) gets that day's volume and gap.
   breakout    a launch being followed clears its buy point (the nearest of: your MSF pattern's pivot, the flag
               trendline, the smaller or the larger base's top), whatever the volume (a base top: the close has to hold
@@ -543,8 +543,8 @@ def find_early(live, doc, now=None):
     the volume pace means anything (the opening auction is most of the first minutes' volume). The full alert follows
     from 9:35 if the volume confirms. Big gaps only, 5%+ (smaller ones are noise this early), with the shapes the
     9:35 alerts judge, minus the volume: a power-day gap (10%+), a catalyst gap (from under the 50 EMA or 200 SMA to
-    over both), a launch gap (through the base high, up 5%+); above the 200 SMA, and the day before at most 28% over
-    it (50% for a power-day gap). And, with no shape at all, a gap of EARLY_UNDER50_GAP%+ on a $10+ stock still under its
+    over both), a launch gap (through the base high, up 5%+); above the 200 SMA (no limit over it
+    since Nov 10 2026; the power-day / EP gap has no 200 SMA rule). And, with no shape at all, a gap of EARLY_UNDER50_GAP%+ on a $10+ stock still under its
     50 EMA: "big gap under its 50 EMA", a start-day candidate (the user, Dec 1 2026)."""
     R, rows, out = doc["rules"], live["rows"], []
     now = now or datetime.datetime.now(NY)

@@ -92,6 +92,15 @@ alone.
   breakout (a close over the wick high), band, zone (1.5 ADR under the bodies' top to the wick high), pullback candidate (a
   close 1.25 ADR over the bodies' top, then a low 1.5 ADR under the high), touch, 15-minute BUY, 3:45 PM backup, retest
   held, with PTRN Dec 2-4. Keep radar/alert_log.py in step with scanner/launch.py and radar/epp.py check_level15.
+- **LIVE (the user's "fix it", Sun Dec 6 2026; main c4ada2e): code notes only, no rule changed**: the stale 200 SMA
+  comments in scanner/launch.py (watch list) and radar/alerts.py (header, find_early) now say the live rule: no upper limit
+  since Nov 10, down to 60% under, the power-day / EP gap has no 200 SMA rule.
+- **Decided (the user, Dec 6 2026: "power day part of episodic pivot")**: no change; a power day keeps the words "episodic
+  pivot" in its read-out / combined line.
+- 2ND DAY BREAKOUT proposal as told to the user Dec 6 (FTNT daily: Dec 3 O159.03 H170.31 C164.58 2.0x, a 7.6% gap, no EP
+  because 2.0x < 2.2x; Dec 4 O171.17 H179.28 C178.25 1.9x): stocks launched / EP-gapped in the last 10 days, trigger over
+  the previous day's high after the 5-minute opening-range high breaks, 9:35-3:30, up 3%+, pace 1.5x+, once a day. Waiting
+  for the user's numbers and "test it".
 - **AGREED, NOT BUILT (the user, Dec 6 2026; next: "test it" + 2-year check, both agreed): FLAT TOP BREAKOUT and the
   flat-top band for retests** (PTRN: "that purple zone is the retest zone, wick is way disconnected from base"). (1) flat top
   = 3+ tries of one ceiling inside the base, a try = a high within 0.25 ADR of it (ADR, not %; days in a row = one try, as
@@ -375,9 +384,6 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
   high trigger (Dec 5)"]
 - OFFERED (the user's numbers needed): a 2ND DAY BREAKOUT alert over yesterday's high (FTNT Dec 4, CALY Dec 4)
   ["Radar: TradingView alerts question (Dec 5)", above].
-- Stale code comments (comment-only fix, needs a go): scanner/launch.py "from 25% under to 50% over the 200 SMA (over 28%:
-  power days only)" and radar/alerts.py find_early "at most 28% over it (50% for a power-day gap)"; live: 60% under, no
-  upper limit ["Radar: TradingView alerts question (Dec 5)", above].
 - NEXT (agreed Dec 6, not built): FLAT TOP BREAKOUT + flat-top retest band, zone 0.25 / 0.5 ADR, then the 2-year check
   ["Radar: TradingView alerts question (Dec 5)", above].
 - Moved to the archive on Dec 5 (check there before raising one):

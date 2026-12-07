@@ -4143,8 +4143,9 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
         r.update(gap_fields(s, a, last))
         r["resistance"] = resistance(a, last, r.get("buy_point"))
         rows.append(r)
-    # watch list for the intraday trigger: liquid, from 25% under to 50% over the 200 SMA (over 28%: power days
-    # only; under it: only once it trades back above it, e.g. a catalyst gap), no launch in 20 days
+    # watch list for the intraday trigger: liquid, no upper limit over the 200 SMA (power_ext200 / max_ext200 = no limit:
+    # the user, Nov 10 2026, "I don't have any rule like that"), down to 60% under it (lag_under200; under the 200 SMA the
+    # trigger alerts only a power day / EP or once it trades back above it, e.g. a catalyst gap), no launch in 20 days
     launched = {r["symbol"] for r in rows + lag if r["sessions"] < L["dedupe_days"] and not r["first_exit"] and r["grade"] != "You"}
     leaders = collections.defaultdict(set)              # theme -> A / B launches of the last 10 sessions (for followers)
     for r in rows:
