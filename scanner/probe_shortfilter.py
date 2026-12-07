@@ -22,6 +22,7 @@ Filters compared:
         the day before), so they are close to, not exactly, the chart's.
   D   = the user's back-to-back pivots (Dec 7): when the new pivot came on the candle right after the pivot it
         replaced, the short must close under both pivots' lows (D_low) or under both pivots' bodies (D_body).
+        D_low_E9 / D_low_E5 = D_low and a close under the 9 / 5 EMA (the user asked to see them together).
   Each filter is run as its own rule: a candle that fails it is no short and the rule carries on (the pivot stays,
   a later close under it can still be the short). Stuck / Gap-stuck / Engulf are other types: not tested here.
 Days: stocks in play (the day's volume 2x+ its 20-day average, ADR 3.5%+, price $5+, $5M+ a day), 2 years.
@@ -74,7 +75,9 @@ def shorts_of_day(cs, prev_close, filt):
                 top = max(range(run_start, k), key=lambda j: (cs[j][2], j))
                 ok = {"none": True, "A": top < k - 1, "E5": c < e5[k], "E9": c < e9[k],
                       "D_low": (not b2b) or c < min(piv[0], prv[0]),
-                      "D_body": (not b2b) or c < min(piv[4], prv[4])}[filt]
+                      "D_body": (not b2b) or c < min(piv[4], prv[4]),
+                      "D_low_E9": ((not b2b) or c < min(piv[0], prv[0])) and c < e9[k],
+                      "D_low_E5": ((not b2b) or c < min(piv[0], prv[0])) and c < e5[k]}[filt]
                 if ok:
                     out.append({"k": k, "time": tm, "entry": c, "short_high": h, "piv_high": piv[2], "above_orh": c > orh,
                                 "b2b": b2b, "top_time": cs[top][0], "ema5": round(e5[k], 2), "ema9": round(e9[k], 2)})
@@ -106,7 +109,8 @@ def score(cs, s):
 
 
 FILTERS = [("none", "no filter (now)"), ("A", "A lower high first"), ("E5", "under EMA 5"), ("E9", "under EMA 9"),
-           ("D_low", "D back-to-back pivots: under both lows"), ("D_body", "D back-to-back pivots: under both bodies")]
+           ("D_low", "back-to-back pivots: under both lows"), ("D_body", "back-to-back pivots: under both bodies"),
+           ("D_low_E9", "back-to-back under both lows AND under EMA 9"), ("D_low_E5", "back-to-back under both lows AND under EMA 5")]
 
 
 def main():
