@@ -1290,7 +1290,8 @@ FT_MIN_ADR = 4.0              # the FLAT TOP BREAKOUT is for 4%+ ADR stocks (the
 def find_flat_top(live, doc, now=None):
     """FLAT TOP BREAKOUT (the user, Dec 6 2026, PTRN): a stock whose last close was at or under its flat top's band top
     (scanner/launch.py flat_top: 3+ tries of the same ceiling, a lone wick left out whole, the band = the tries' highest close
-    to their highest high) trades over the band top during the day. No gap needed, no opening range rule, no volume minimum:
+    to their highest high) trades over the band top during the day. Only a flat top under a LONE WICK (the extra case: without
+    a wick the flat top is the base high and the engine's own breakout alerts have it, unchanged; the user, Dec 7 2026). No gap needed, no opening range rule, no volume minimum:
     the volume pace is in the text. Every stock the list breakouts read (gob_rows: Launches, 3-SETUPS, the list stocks), ADR
     4%+. PTRN Dec 1 2026: opened 20.32, over 21.00 (band 20.71-21.00, the Nov 12 wick 22.19 left out), closed 21.36 on 0.7x.
     Found again every check while the price holds over the band top (back under = dropped out)"""
@@ -1301,7 +1302,7 @@ def find_flat_top(live, doc, now=None):
     for r in gob_rows(doc):
         ft, sym = r.get("flat_top"), r.get("symbol")
         q = rows.get(sym)
-        if not ft or not q or not q[0] or (r.get("adr_pct") or 0) < FT_MIN_ADR:
+        if not ft or not ft.get("wick") or not q or not q[0] or (r.get("adr_pct") or 0) < FT_MIN_ADR:
             continue
         price, chg, rv = q[0], q[1], (q[4] if len(q) > 4 else None)
         top, bot = float(ft["top"]), float(ft["bottom"])

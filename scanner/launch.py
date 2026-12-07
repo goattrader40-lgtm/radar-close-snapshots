@@ -2658,7 +2658,7 @@ def follow(a, i0, i, pick=False):
         gap_base_level=fnum(gb[0]) if gb else None, gap_base_pattern=gb[1] if gb else None,
         gap_base_flat=flat_touches(a, i, gb[0]) if gb else None,
         # tomorrow's FLAT TOP BREAKOUT (radar/alerts.py find_flat_top) and whether the retest level is a flat-top band
-        flat_top=flat_top(a, i), retest_flat=flat_rl,
+        flat_top=(lambda ft_: ft_ if ft_ and ft_.get("wick") else None)(flat_top(a, i)), retest_flat=flat_rl,
         pattern=pat, buy_point=fnum(bp) if bp else None, to_buy_point_pct=fnum(100 * (bp / c[i] - 1), 1) if bp else None,
         buy_point_top_date=top_date,
         base_breakout_today=bool(bo and bo[0] == i),
@@ -3933,14 +3933,16 @@ def flat_top(a, i, look=None):
 def flat_break(a, j):
     """the flat top a breakout on day j comes from: the latest day f in the last L flat_join sessions (f <= j) that closed
     over a flat top's band top (flat_top at the close before it) with every close since over it. The retest level is then
-    that band (rlv = (f, bottom, top, "flat")): PTRN closed 21.36 on Dec 1 2026 over 20.71-21.00, launched Dec 2: the
+    that band (rlv = (f, bottom, top, "flat")). Only a flat top under a LONE WICK: without one the flat top is the base top
+    and the engine's own base breakout and retest read it, unchanged (the user, Dec 7 2026: "we do have our engine reads flat
+    top breakout ... this is just extra thing"). PTRN closed 21.36 on Dec 1 2026 over 20.71-21.00, launched Dec 2: the
     retest level 20.71-21.00 from Dec 1 (not 21.36-22.19: the Nov 12 wick is left out). None if none"""
     c = a.st.c
     for f in range(j, max(0, j - L["flat_join"] + 1) - 1, -1):
         if f < 1:
             break
         ft = flat_top(a, f - 1)
-        if ft and c[f] > ft["top"] and (c[f:j + 1] > ft["top"]).all():
+        if ft and ft.get("wick") and c[f] > ft["top"] and (c[f:j + 1] > ft["top"]).all():
             return (f, float(ft["bottom"]), float(ft["top"]), "flat")
     return None
 

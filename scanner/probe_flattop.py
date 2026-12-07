@@ -84,7 +84,7 @@ def main():
             if h[j] <= c[j - 1]:
                 continue
             ft = launch.flat_top(a, j - 1)
-            if not ft or h[j] <= ft["top"]:
+            if not ft or not ft.get("wick") or h[j] <= ft["top"]:      # the live alert: a flat top under a lone wick only
                 continue
             top, bot, adr = float(ft["top"]), float(ft["bottom"]), float(st.adr[j - 1])
             buy = max(top, float(o[j]))
