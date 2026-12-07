@@ -2,7 +2,7 @@
 // ═══════════════════════════════════════════════════════════════════════════════════════════════
 // EP Buy Points: the radar's EP-day buy points as TradingView alerts (Dec 7 2026).
 // Same rules as the radar (radar/alerts.py, radar/epp.py, scanner/launch.py), one switch per alert:
-//   1+2  EP / POWER DAY         EP day, the live price; ONE alert a stock a day (POWER DAY when it meets those rules)
+//   1+2  EP / POWER DAY         EP day, the live price from 9:31 (the radar: 9:35); ONE alert a stock a day (POWER DAY when it meets those rules)
 //   3    GAP DAY RETEST BUY     EP day, 5-minute candles, the last buy candle 11:55-12:00 (the radar: 11:15)
 //   4    EP PULLBACK BUY 10 EMA sessions 1-10 after the EP day, 15-minute candle
 //   5    EP PULLBACK BUY 21 EMA sessions 1-30 after the EP day, 15-minute candle
@@ -39,7 +39,8 @@ TOUCH_ADR = 0.25            // gap day retest: a touch = a low within 0.25 ADR o
 TOUCH_MAX = 1.0             // at most 1%
 GD_LAST_END = 150           // gap day retest: the last buy candle ends 12:00 (minutes after 9:30; the radar: 105 = 11:15)
 GR_LAST_END = 385           // EP gap retest: any time of day, not the 3:55 candle
-ORH_MIN = 3                 // EP opened under its 21-day closing high: the 3-minute opening range high
+ORH_MIN = 3                 // EP opened under its 21-day closing high: the 3-minute opening range high (done at 9:33)
+EP_FROM = 1                 // EP / power day: from 9:31 (the user, Dec 7 2026; the radar: 9:35)
 TOL21 = 1.0                 // 21 EMA: a touch = within 1% over it
 N10 = 10                    // 10 EMA: within 10 sessions of the EP day
 N21 = 30                    // 21 EMA: within 30 sessions
@@ -228,7 +229,7 @@ if inRTH and barstate.isconfirmed
     if row >= 0
         matrix.set(curve, row, mins, cumNow)
 
-// ═════════ 1+2  EP / POWER DAY: ONE alert a stock a day, on the live price from 9:35 ═════════
+// ═════════ 1+2  EP / POWER DAY: ONE alert a stock a day, on the live price from 9:31 ═════════
 // gap 5%+, volume pace 2.2x+, over the 50 EMA, $10+, 30%+ over the 52-week low, over the highest close of the last 21
 // sessions; opened under that level -> also over the 3-minute opening range high (9:30-9:33).
 // It says POWER DAY when it also meets those rules (gap 8%+, up 10%+, pace 3x+), else EPISODIC PIVOT.
@@ -240,8 +241,8 @@ else if inRTH and mins < ORH_MIN
 gapT = 100 * (dOpen / yC - 1)
 chgT = 100 * (close / yC - 1)
 openedUnder = dOpen <= hc21
-epOk = inRTH and mins >= 5 and gapT >= EP_GAP and pace >= EP_RV and close > yE50 and close >= MIN_PX and over52 and close > hc21
-     and (not openedUnder or close > orh)
+epOk = inRTH and (mins >= EP_FROM or barstate.isconfirmed) and gapT >= EP_GAP and pace >= EP_RV and close > yE50 and close >= MIN_PX and over52 and close > hc21
+     and (not openedUnder or (mins >= ORH_MIN and close > orh))
 isPower = epOk and pace >= PW_RV and gapT >= PW_GAP and chgT >= PW_CHG
 varip bool epSent = false
 varip int epDay = 0
