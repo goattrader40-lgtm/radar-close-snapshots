@@ -1,0 +1,30 @@
+# The alert job's guard (the user, Dec 7 2026, after the alerts stopped 2:25-3:13 PM: GitHub never started the day job's
+# 2:30 PM handover copy). Every 10 minutes in the session: when the live prices are 12+ minutes old and no day job is
+# running, it starts the day job (radar/watchdog.py). No message.
+name: Alert guard
+
+on:
+  schedule:
+    - cron: "*/10 13-21 * * 1-5"   # every 10 minutes, 9:00 AM-5:50 PM EDT / 8:00 AM-4:50 PM EST; the script keeps 9:35 AM-4:05 PM ET
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: true
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Check the alerts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 radar/watchdog.py
