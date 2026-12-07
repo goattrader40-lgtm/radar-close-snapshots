@@ -264,7 +264,7 @@ def build_xlsx(out_dir):
         (5, "🔻 Earnings breakdown shorts, then 🔻 parabolic / blow-off shorts", "Blow-off short, I O N Q, lost previous day high"),
         (6, "📈 Morning breakouts, then breakouts not in trend", "Morning breakout, A R M, above 1 month, volume 1.8 times"),
         (7, "🚀 Launching now", "Launching now, two stars, K D, volume 3.1 times"),
-        (8, "🎯 Pattern breakouts", "Pattern breakout, M H K, Base top, 151.25, volume 4.1 times, base 5 days"),
+        (8, "🎯 Pattern breakouts (the FLAT TOP BREAKOUT is one of them, read in the same step)", "Pattern breakout, M H K, Base top, 151.25, volume 4.1 times, base 5 days / Flat top breakout, P T R N, volume 0.7 times"),
         (9, "↩️ Pullback entries (retests)", "Pullback entry, P T R N"),
         (10, "👥 Group moves", "Group move, Cybersecurity"),
         (11, "👀 Heads-ups", "News gap, S, up 9.5 percent, above 1 month high"),
@@ -283,7 +283,7 @@ def build_xlsx(out_dir):
     # excel, so i dont ask again, with your example it was clear"); from scanner/launch.py (rlv, retest zone, retest_try) and
     # radar/epp.py check_level15: keep in step when those rules change
     br = wb.create_sheet("Breakout & retest")
-    br.append(["Step", "Rule", "PTRN example (broke out Dec 2 2026, retest Dec 4; ADR 7%)"])
+    br.append(["Step", "Rule", "PTRN example (the engine's read before Dec 7 2026: broke out Dec 2, retest Dec 4; ADR 7%; from Dec 7 the flat top read below)"])
     for c in br[1]:
         c.font, c.fill = bold, fill
     for line in [
@@ -300,6 +300,15 @@ def build_xlsx(out_dir):
         ("3:45 PM backup", "No 15-minute BUY that day: the price holding over the bodies' top and the 21 EMA into the close (says over or UNDER VWAP)", "Not needed: the 15-minute BUY came first (one buy a day)"),
         ("Retest held (evening scan)", "The day CLOSES back over the bodies' top and the 21 EMA (over the 10 EMA, unless the low tested the 21 EMA and reclaimed it)", "Dec 4 closed $22.74, over $21.36"),
         ("Only the highest CLOSE counts for holding", "Holding = closes over the bodies' top ($21.36); a close over the wick high ($22.19) is not needed", ""),
+        ("", "", ""),
+        ("FLAT TOP UNDER A LONE WICK (live Dec 7 2026)", "The extra case: the engine waits for a close over the wick (PTRN Dec 2); the flat top under it breaks first. Then the band below replaces the bodies' top / wick high for the retest", "PTRN Dec 1 - Dec 4 2026"),
+        ("Flat top", "3+ tries of the same ceiling INSIDE the base (from the base's high, not the advance before it); a try = a high within 0.25 ADR of it; days in a row = one try", "Nov 13-16, Nov 18-19, Nov 23-24 (ceiling $21.00)"),
+        ("Lone wick (left out whole)", "The base's high day poked more than 0.25 ADR over every later high, closed back at or under them, never tried again", "Nov 12: H $22.19, O $21.09, C $20.95"),
+        ("Flat-top band (the retest level)", "The tries' highest close (bottom: the level the BUY / held closes over) to their highest high (top: where a touch starts)", "$20.71 (Nov 23 close) - $21.00 (Nov 13)"),
+        ("FLAT TOP BREAKOUT (the alert)", "The price trades over the band top, from a close at or under it; no gap, no opening range, no volume minimum (the pace in the text); ADR 4%+; read out in the 🎯 step", "Dec 1: first trade over $21.00 at 12:45 PM, closed $21.36 on 0.7x"),
+        ("Becomes the retest level", "A close over the band top, then the launch / base breakout within 5 sessions with every close held over the band top", "Dec 1 closed $21.36, Dec 2 launched: level $20.71-21.00 from Dec 1"),
+        ("Touch zone", "The band top down to 1.5 ADR under the band bottom (nothing over the band top counts); the other retest rules as above", "$21.00 down to $18.54"),
+        ("Touch / BUY", "As above, on the band", "9:33 low $20.96 (touch), 9:53 low $20.71; 10:00 candle closed $21.75 = BUY, stop $20.71"),
     ]:
         br.append(list(line))
     for row in br.iter_rows(min_row=2):
