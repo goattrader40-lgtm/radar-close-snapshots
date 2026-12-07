@@ -50,6 +50,37 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status at the end of the session "Radar: flat top breakout + retest band (Dec 6)" (Sun Dec 6 - Mon Dec 7 2026; session_01PkbDaicvuzNiEzUigmVFCf)
+
+- **LIVE (the user's "go live", Mon Dec 7 2026; main 7ba863b, merge of test/flat-top): the FLAT TOP BREAKOUT and its
+  retest on the flat-top band, ONLY the lone-wick case.** The user: "we do have our engine reads flat top breakout ... this
+  is just extra thing" (a flat top that IS the base high stays the engine's own base breakout + FLAT BASE tag, unchanged);
+  "12 November was advancing ... inside the base from November 16 all the way to November 30th" (tries count only inside the
+  base: from the base's high = the end of the advance, not a 45-day lookback, which had called PTRN Nov 12 a flat top
+  breakout of 20.74 from Sep 11 / Sep 22 / Nov 11); "everything stays as it" (the retest zone depth stays today's 1.5 ADR).
+  scanner/launch.py flat_top (3+ tries within 0.25 ADR inside the base, days in a row = one try, the lone wick = the base's
+  high day 0.25 ADR+ over every later high, closed back under, left out whole; band = the tries' highest close to their
+  highest high), flat_break (a close over the band top, then the launch / base breakout within 5 sessions, closes held:
+  rlv = the band, 4th field "flat"), zone = band top down to 1.5 ADR (L flat_zone_adr) under the band bottom, nothing over
+  the top; row fields flat_top (only with a wick) / retest_flat; S3_LIVE and gob_watch rows carry flat_top. radar/alerts.py
+  find_flat_top (key SYM:flattop, trigger, gob_rows = Launches, 3-SETUPS, list stocks; from 9:31; ADR 4%+; any volume,
+  the pace in the text; found again while over the band top, else Dropped), the retest texts say "(flat-top band)".
+  Portal: 🎯 box, its own "Flat top" tab, voice "Flat top breakout, P T R N, volume 0.7 times", BACK ON like breakouts,
+  end-of-day level "over the flat top $X", legend. Rules workbook rows A1 FLAT TOP BREAKOUT, B1 "Retest level after a
+  flat top breakout"; alert log sheets "Breakout & retest" (the flat-top block) and "Read-out order" (step 8).
+  PTRN: band $20.71-21.00 (tries Nov 13-16, 18-19, 23-24; Nov 12 wick $22.19 left out); Dec 1 first trade over $21.00 at
+  12:45 PM, closed $21.36 on 0.7x; retest level 20.71-21.00 from Dec 1 (was 21.36-22.19 from Dec 2); Dec 4 touch 9:33,
+  low $20.71 at 9:53, 10:00 15-minute candle closed $21.75 = BUY, stop $20.71. Agreed examples: all 520 days as on main.
+  2-year check (scanner/probe_flattop.py, radar-tools cmd `flattop` -> radar-data probe_flattop.json; Dec 2024 - Dec 2026,
+  4%+ ADR): 443 alerts, 0.9 a day (max 8), ran 10% / 20% in 20 days 52% / 27%, failed in 5 days 44% (closed over the band
+  34%); retest BUYs 65 (0.13 a day), 54% / 29%, fail 60%, about 0 R (zone 1.5; 0.25 and 0.5 were worse). Engine's own for
+  comparison: breakout 47% / 21% / 37%, retest 47% / 21% / 52%.
+- **First checks**: the Dec 7 evening scan's launch.json rows with flat_top (wick cases only); the first live FLAT TOP
+  BREAKOUT in 🎯 "Flat top" tab and its voice; the alert log Excel's sheets after the evening run.
+- Claude's mistakes this session (don't repeat): too many questions with jargon (zone, band, ADR) when the user's prompt
+  already answered them; a 45-day lookback instead of "inside the base"; firing on every flat top instead of only the extra
+  (wick) case.
+
 ## Status at the end of the session "Radar: TradingView alerts question (Dec 5)" (Sat Dec 5 - Sun Dec 6 2026; session_01PkbDahuMMr8Vvg7L2qQjhr)
 
 - Questions first; later the alert log columns went live (below).
@@ -101,7 +132,7 @@ alone.
   because 2.0x < 2.2x; Dec 4 O171.17 H179.28 C178.25 1.9x): stocks launched / EP-gapped in the last 10 days, trigger over
   the previous day's high after the 5-minute opening-range high breaks, 9:35-3:30, up 3%+, pace 1.5x+, once a day. Waiting
   for the user's numbers and "test it".
-- **AGREED, NOT BUILT (the user, Dec 6 2026; next: "test it" + 2-year check, both agreed): FLAT TOP BREAKOUT and the
+- **AGREED Dec 6, LIVE Dec 7 2026 (see the session above; only the lone-wick case, zone 1.5 ADR): FLAT TOP BREAKOUT and the
   flat-top band for retests** (PTRN: "that purple zone is the retest zone, wick is way disconnected from base"). (1) flat top
   = 3+ tries of one ceiling inside the base, a try = a high within 0.25 ADR of it (ADR, not %; days in a row = one try, as
   flat_touches); (2) a lone wick day (poked higher once, closed back in the base, never tried again) is left out whole: PTRN
@@ -384,8 +415,8 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
   high trigger (Dec 5)"]
 - OFFERED (the user's numbers needed): a 2ND DAY BREAKOUT alert over yesterday's high (FTNT Dec 4, CALY Dec 4)
   ["Radar: TradingView alerts question (Dec 5)", above].
-- NEXT (agreed Dec 6, not built): FLAT TOP BREAKOUT + flat-top retest band, zone 0.25 / 0.5 ADR, then the 2-year check
-  ["Radar: TradingView alerts question (Dec 5)", above].
+- FLAT TOP BREAKOUT (lone-wick case) + its retest band: LIVE Dec 7 2026; first live alert to check
+  ["Radar: flat top breakout + retest band (Dec 6)", above].
 - Moved to the archive on Dec 5 (check there before raising one):
   - First checks Mon Dec 7 of the gap-day / after-EP gap retest: launch.json watch_gapdowns, ep_pullback.json zones named
     "1 month" / "gap-down", GAP DAY RETEST / GAP RETEST alerts; on watch: the gap-down area (few trades) after a month live,
