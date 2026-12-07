@@ -1,6 +1,6 @@
 {
- "date": "2026-12-04",
- "made_at": "2026-12-05T17:25:40-05:00",
+ "date": "2026-12-07",
+ "made_at": "2026-12-07T16:34:04-05:00",
  "rules": {
   "up_days": 3,
   "gain3_pct": 50.0,
@@ -13,44 +13,7 @@
   "reentry": true,
   "max_gap_need_pct": 150.0
  },
- "rows": {
-  "GOVX": {
-   "tv": "NASDAQ:GOVX",
-   "name": "GeoVax Labs, Inc. Common Stock",
-   "close": 8.31,
-   "gain3": 191.6,
-   "up_days": 7,
-   "dvol_m": 182.0,
-   "lo20": 1.7,
-   "run20": 388.8,
-   "need_open": 8.56,
-   "gap_need": 3.0
-  },
-  "EHGO": {
-   "tv": "NASDAQ:EHGO",
-   "name": "Eshallgo International Inc Class A Ordinary Shares",
-   "close": 3.45,
-   "gain3": 137.9,
-   "up_days": 3,
-   "dvol_m": 128.6,
-   "lo20": 1.21,
-   "run20": 185.1,
-   "need_open": 5.0,
-   "gap_need": 44.9
-  },
-  "SPWR": {
-   "tv": "NASDAQ:SPWR",
-   "name": "SunPower Inc. Common Stock",
-   "close": 3.6,
-   "gain3": 81.8,
-   "up_days": 4,
-   "dvol_m": 25.8,
-   "lo20": 1.74,
-   "run20": 106.9,
-   "need_open": 5.0,
-   "gap_need": 38.9
-  }
- },
+ "rows": {},
  "shorts": [
   {
    "symbol": "BNAI",
@@ -115,5 +78,15 @@
    "r": 1.07
   }
  ],
- "stocks": 5488
+ "blowoff_rules": {
+  "up_days": 3,
+  "day_pct": 10.0,
+  "dvol_x": 3.0,
+  "min_dvol_m": 20.0,
+  "min_price": 5.0,
+  "max_rows": 15,
+  "last_entry_min": 360
+ },
+ "blowoff": {},
+ "stocks": 5378
 }
