@@ -68,6 +68,25 @@ alone.
   "on a pullback" tag reads the same field. 2-year check offered, not run (the user said go live).
   FIRST CHECK: tonight's scan, LSCC row retest_away true; Tue Dec 8 its retest alerts if it dips into $119.98-137.79.
 
+## Status at the end of the session "Radar: RBLX pre-market news (Dec 7)" (Mon Dec 7 2026; session_01PkbDajVfsYSGeA11SfQ1LS)
+
+- **Answered**: RBLX Dec 7 got no 9:20 NEWS GAP: +7.0% ($63.92) at 9:21 on "BofA upgrade"; the 8:45 reason ended "no company
+  news", so read_845 made it SECTOR news, which needs 8%+. Its 9:31 EARLY / 9:35 POWER DAY said only "news? no earnings".
+  The user: "the was company news realted to ai tools": no Roblox release that day (web check); the AI tools were BofA's
+  reason, in the 7:01 InvestorsHub headline "... Upgrades Stock to Buy, Citing AI Game Development Tools", kept in
+  news_seen.json but never shown (the opinion filter reads "Stock to Buy" as "stocks to buy"; the filter is unchanged).
+- **LIVE (the user's "go live", Mon Dec 7 2026; main 0c89611, merge of test/analyst-news 60ccd32)**: (A) an analyst action
+  (upgrade / downgrade / initiation / price target / analyst in the 8:45 catalyst) is the stock's own news (radar/alerts.py
+  read_845, moved there from newsgap.py; the grading's "; no company news" dropped); (B) the EARLY title says "on news" /
+  "(sector news, no earnings)" and its text and the end of the POWER DAY text carry the news (alerts.news_of: the 8:45 read,
+  else the code's own news; nothing found = "news?" as before; earnings and the under-50 EMA EARLY as before; CATALYST GAP
+  unchanged: offered, no answer); (C) radar/codegrade.py best_headline adds an analyst's reason from a later report of the
+  same action ("citing / says / sees / amid / thanks to / due to"), any of the day's headlines. Replay of Dec 7: 9:21 "RBLX
+  NEWS GAP +7.0% pre-market · ABOVE 1M HIGH" (news (8:45): BofA upgrade ..., citing AI Game Development Tools), 9:31 "RBLX
+  EARLY: power-day gap on news", 9:35 POWER DAY + the news line; MOD / TDS / LEU unchanged, SHOP / FFIV / WGS / PD still
+  "news?"; agreed examples same as main. Rules workbook: NEWS GAP row and the code news row.
+- **First check**: the next analyst-upgrade gapper of 5%+ on the watch list gets its NEWS GAP at 9:20-9:29 and "on news" at 9:31.
+
 ## Status at the end of the session "Radar: SHOP episodic pivot timing (Dec 7)" (Mon Dec 7 2026; session_01PkbDak8iaUT37B5DwxDno3)
 
 - **Answered, no change (SHOP Dec 7)**: the EPISODIC PIVOT came at 9:43 because SHOP opened under its 21-day closing high
