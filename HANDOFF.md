@@ -50,6 +50,24 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status at the end of the session "Radar: LSCC retest alerts question (Dec 7)" (Mon Dec 7 2026; session_01PkbDan6QyzJbyk6PyxLfa1)
+
+- **LIVE (the user's "go live", Mon Dec 7 2026; merge of test/retest-wick, e2b672e): the 1.25 ADR "away" bar of a breakout
+  counts the WICK too.** The user: "once it gets to 1.25 adr over the bases top body.. we dont wait for close, wick counts
+  too"; "we're just changing the bar for the breakout ... don't touch nothing else". Before: a CLOSE 1.25 ADR over the base's
+  body top (the breakout day or later); now the highest HIGH since the breakout (scanner/launch.py touch_on and retest_away:
+  c -> st.h, same window). Nothing else changed (zone, 1.5 ADR pullback, 15-minute BUY, 3:45 PM backup). The breakout
+  undercut & reclaim's own "closed 1.25+ ADRs" test (launch.py ~2182) was NOT changed. Texts: radar/alerts.py header,
+  radar/alert_log.py "Pullback candidate", portal legend, rules workbook "Retest held".
+  LSCC: Dec 3 broke its body top $135.61 (wick 137.03, 3-month high), high $155.74, closed $143.97; bar $148.55 (ADR 7.6%):
+  the close never got there, so no retest alert Dec 4 (low $135.21) or Dec 7. Now Dec 4 reads "Retest of the breakout level
+  135.61-137.03 held". Agreed examples changed (shown to the user before the go): GMAB Sep 24 retest held (wick 35.66 over
+  35.51, best close 35.22; the user had called it a retest) + Sep 25 push out of the 21 EMA; AEHR Feb 20 retest held (Feb 11
+  wick 37.49); DOCU Sep 8, 10 (64.95) and Sep 17, 18, 21, 23, 24, Oct 2, Oct 8 (68.52) retests held, Sep 28 21 EMA retest
+  entry gone (a retest in the base), Oct 8 push -> retest held; ALAB Oct 7 retest held (wick 401.74 over 394.21). The ★★★
+  "on a pullback" tag reads the same field. 2-year check offered, not run (the user said go live).
+  FIRST CHECK: tonight's scan, LSCC row retest_away true; Tue Dec 8 its retest alerts if it dips into $119.98-137.79.
+
 ## Status at the end of the session "Radar: SHOP episodic pivot timing (Dec 7)" (Mon Dec 7 2026; session_01PkbDak8iaUT37B5DwxDno3)
 
 - **Answered, no change (SHOP Dec 7)**: the EPISODIC PIVOT came at 9:43 because SHOP opened under its 21-day closing high
