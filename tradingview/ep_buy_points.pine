@@ -27,6 +27,11 @@ onP10 = input.bool(true, "4    EP PULLBACK BUY - 10 EMA",   group = gA)
 onP21 = input.bool(true, "5    EP PULLBACK BUY - 21 EMA",   group = gA)
 onGR  = input.bool(true, "6    EP GAP RETEST BUY",          group = gA)
 showLv = input.bool(true, "Show the levels on the chart", group = "Show")
+gL = "EP day lines (from the newest EP day, flat, to the right)"
+lnH = input.bool(true, "EP day high",  group = gL)
+lnL = input.bool(true, "EP day low",   group = gL)
+lnO = input.bool(true, "EP day open",  group = gL)
+lnC = input.bool(true, "EP day close", group = gL)
 
 if not (timeframe.isminutes and timeframe.multiplier == 1)
     runtime.error("EP Buy Points: use a 1-minute chart")
@@ -164,13 +169,18 @@ f_daily() =>
     [n, c0, l0, pc, gb, gt, fl, ok10, ok21, cont21, prior21, zh, zc, zm, ztl, okGR, contGR, priorGR] = f_ep(isEP, e10, e21, adr, fzHi, fzHc, fzMon)
     mHc = ta.highest(close, 21)
     mHi = ta.highest(high, 21)
+    eT = ta.valuewhen(isEP, time, 0)                 // the newest EP day (any age): its time, open, high, low, close
+    eO = ta.valuewhen(isEP, open, 0)
+    eH = ta.valuewhen(isEP, high, 0)
+    eL = ta.valuewhen(isEP, low, 0)
+    eC = ta.valuewhen(isEP, close, 0)
     // [1] = yesterday (the last close); the zone of TODAY uses today's open and older bars only
     [close[1], e50[1], lo52[1], mHc[1], mHi[1], adr[1], fzHi, fzHc, fzMon,
      n[1], c0[1], l0[1], pc[1], gb[1], gt[1], fl[1], ok10[1], ok21[1], cont21[1], prior21[1], e10[1], e10[2], e21[1], e21[2],
-     zh[1], zc[1], zm[1], ztl[1], okGR[1], contGR[1], priorGR[1]]
+     zh[1], zc[1], zm[1], ztl[1], okGR[1], contGR[1], priorGR[1], eT[1], eO[1], eH[1], eL[1], eC[1]]
 
 [yC, yE50, yLo52, hc21, hi21, yADR, tZHi, tZHc, tZM, epN, C0, L0, PC, GB, GT, FLOOR, p10ok, p21ok, p21cont, p21prior, yE10, yE10p, yE21, yE21p,
-     zHi, zHc, zMonth, zTL, grOk, grCont, grPrior] =
+     zHi, zHc, zMonth, zTL, grOk, grCont, grPrior, epT, epO, epH, epL, epC] =
      request.security(syminfo.tickerid, "D", f_daily(), lookahead = barmerge.lookahead_on)
 
 // ═════════ the session clock and today ═════════
@@ -522,3 +532,18 @@ plot(showLv and onP21 and inRTH and ep21Live ? yE21 : na, "#5 21 EMA level", col
 plot(showLv and onP21 and inRTH and ep21Live ? GT : na, "#5 gap zone top", color.new(color.red, 50), 1, plot.style_linebr)
 plot(showLv and onGR and inRTH and grLive ? zHi : na, "#6 zone high", color.teal, 1, plot.style_linebr)
 plot(showLv and onGR and inRTH and grLive ? zHc : na, "#6 zone low", color.new(color.teal, 50), 1, plot.style_linebr)
+
+// ───────── EP day lines (the user, Dec 7 2026): the newest EP day's high, low, open and close, flat lines from the EP day
+// to the right; a new EP day moves them. They show from the session after the EP day (the EP day's bar is done). ─────────
+var line xH = na
+var line xL = na
+var line xO = na
+var line xC = na
+f_epLine(ln, on, y, col, sty) =>
+    line.delete(ln)
+    on and not na(y) ? line.new(int(epT), y, int(epT) + 60000, y, xloc = xloc.bar_time, extend = extend.right, color = col, style = sty, width = 1) : na
+if not na(epT) and epT != nz(epT[1])
+    xH := f_epLine(xH, lnH, epH, color.green, line.style_solid)
+    xL := f_epLine(xL, lnL, epL, color.red, line.style_solid)
+    xO := f_epLine(xO, lnO, epO, color.orange, line.style_dashed)
+    xC := f_epLine(xC, lnC, epC, color.blue, line.style_dashed)
