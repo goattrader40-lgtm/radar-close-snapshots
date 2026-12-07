@@ -161,6 +161,27 @@ alone.
   already answered them; a 45-day lookback instead of "inside the base"; firing on every flat top instead of only the extra
   (wick) case.
 
+## Status at the end of the session "Radar: ADMA 21 EMA retest question (Dec 6)" (Sun Dec 6 - Mon Dec 7 2026; session_01PkbDahzwwwvEqohMCFKGGq)
+
+- **Answered, no change (ADMA Dec 4)**: its only alert was the 9:37 21 EMA heads-up ($13.22, 21 EMA $13.07). The code's read,
+  agreed by the user: base Nov 13-23, top $14.20 (Nov 18 wick), level $13.72 (bodies' top), breakout Nov 25 (close $14.23);
+  never advanced (needed a close at $14.60 = 1.25 ADR over $13.72), so no retest and no zone alert; Nov 30 failed (closed
+  $13.67, 3 cents over the breakout day's low $13.64, so the code didn't flag it; the user: "that's totally fine", a new base
+  now). The 21 EMA setup waits 3 days after the last high (Nov 30 $14.50): set Dec 3 evening, so Dec 1-3 touches got nothing.
+  The user's "5 days old" (a base top 5+ sessions old): they will think about it, no change. The zone, its 1.5 ADR undercut
+  room and the 1 ADR close that ends it were explained (Excel sheet "Breakout & retest"); the user's EP-band idea
+  ($13.21-13.77) was dropped by the user.
+- **LIVE (the user's "go live", Mon Dec 7 2026 4:59 PM ET; main 754d42f, fast-forward of test/ema21-drop): the 21 EMA
+  heads-up in true state at the close.** The user: "if it goes to the drop box, which means ... it's not valid". From 4:00 PM
+  the job (radar/alerts.py ema21_close) moves a today "at its 21 EMA in the base" heads-up whose stock closed under the 21 EMA
+  it was alerted on to ↓ Dropped out (alerts.json lost, why close21, price, ema21): line "out 4:00 PM at $12.97 · closed under
+  its 21 EMA $13.07", tab "👀 21 EMA heads-up"; the alert log Excel's End of day = Dropped (radar/alert_log.py); closed over
+  it = stays a heads-up. Replayed Dec 4 (Playwright on the page with Dec 4's alerts as today's, no page errors): ADMA, REAL
+  dropped; BRKR, BHVN, GH, BLLN stay. Rules workbook row "Alert boxes hold what holds". Went live after today's close, so
+  Mon Dec 7 ran the old code (it would have dropped PRM, ORKA, MAZE, ZETA, KTB, LION, GLOB, SEI, ABCL; ADMA stayed: 3:45 PM
+  "21 EMA RETEST holding" $13.08, closed $13.15 over $13.06). **FIRST CHECK: Tue Dec 8 after 4:00 PM**, alerts.json lost has
+  close21 entries and the portal's ↓ Dropped out shows them.
+
 ## Status at the end of the session "Radar: TradingView alerts question (Dec 5)" (Sat Dec 5 - Sun Dec 6 2026; session_01PkbDahuMMr8Vvg7L2qQjhr)
 
 - Questions first; later the alert log columns went live (below).
