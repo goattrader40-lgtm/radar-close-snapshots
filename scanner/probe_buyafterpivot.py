@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test of the user's buy idea (Dec 7 2026): the best BUY candles come right after a pivot candle.
+"""Test of the user's idea (Dec 7 2026): the best BUY (and SHORT) candles come right after a pivot candle.
 
   python3 scanner/probe_buyafterpivot.py --bars BARS.json.gz --out OUT.json      (needs ALPACA_KEY_ID / ALPACA_SECRET)
 
@@ -17,6 +17,12 @@ Compared:
   after_only   = the user's idea as its own rule: a close over the pivot's high only counts as a BUY when the
                  candle right before it is the pivot candle; otherwise no buy and the rule carries on (the pivot
                  stays, a new pivot can still form and the candle after it can be the buy).
+The short script is checked the same way, mirrored (pivot = higher low, higher high, higher close, a close over the
+  top of the candle before's body; SHORT = the first close under the pivot's low; then nothing new until a close
+  over the short candle's high). Only shorts that close at or under the opening-range high count ("shown", as with
+  the default "No short above the opening-range high"); hidden shorts still start the wait, as in the script.
+  Short stops: "pivot stop" = over the pivot's high (or the short candle's high if higher); "day-high stop" = over
+  the day's high so far.
 Days: stocks in play (the day's volume 2x+ its 20-day average, ADR 3.5%+, price $5+, $5M+ a day), 2 years.
 Each buy is scored to the close two ways: entry = the buy candle's close;
   "pivot stop" = under the pivot's low (or the buy candle's low if lower), 0.1% leeway;
@@ -58,6 +64,53 @@ def buys_of_day(cs, after_only):
         elif h < ph and l < pl and c < pc and c < body_bot:
             piv = (h, c, l, k)
     return out
+
+
+def shorts_of_day(cs, after_only):
+    if not cs or cs[0][0] != "09:30":
+        return []
+    orh = cs[0][2]
+    piv = None          # (low, close, high, k)
+    holding, lvl = False, None
+    out = []
+    for k in range(1, len(cs)):
+        tm, o, h, l, c = cs[k]
+        po, ph, pl, pc = cs[k - 1][1], cs[k - 1][2], cs[k - 1][3], cs[k - 1][4]
+        body_top = max(po, pc)
+        if holding and c > lvl:
+            holding = False
+        if holding:
+            continue
+        if piv:
+            if c < piv[0]:
+                gap = k - piv[3]
+                if not after_only or gap == 1:
+                    if c <= orh:
+                        out.append({"k": k, "time": tm, "entry": c, "short_high": h, "piv_high": piv[2], "after": gap,
+                                    "day_high": max(x[2] for x in cs[:k + 1])})
+                    holding, lvl, piv = True, h, None
+            elif c > piv[1] and l > piv[0] and (h > piv[2] or k != piv[3] + 1) and c > body_top:
+                piv = (l, c, h, k)
+        elif l > pl and h > ph and c > pc and c > body_top:
+            piv = (l, c, h, k)
+    return out
+
+
+def score_short(cs, b, stop):
+    e, k = b["entry"], b["k"]
+    risk = stop - e
+    if risk <= 0:
+        return None
+    stopped = None
+    low = e
+    for tm, o, h, l, c in cs[k + 1:]:
+        if h > stop * (1 + LEEWAY):
+            stopped = tm
+            break
+        low = min(low, l)
+    close = cs[-1][4]
+    return {"risk_pct": round(risk / e * 100, 2), "stopped": stopped, "r_result": round(-1.0 if stopped else (e - close) / risk, 2),
+            "best_r": round((e - low) / risk, 2), "to_close_pct": round((e - close) / e * 100, 2)}
 
 
 def score(cs, b, stop):
@@ -114,7 +167,17 @@ def main():
                         sc = score(cs, b, stop)
                         if not sc:
                             continue
-                        row = dict(rule=rule, stop=sk, symbol=e["symbol"], date=day, **{k: v for k, v in b.items() if k != "k"}, **sc)
+                        row = dict(side="buy", rule=rule, stop=sk, symbol=e["symbol"], date=day, **{k: v for k, v in b.items() if k != "k"}, **sc)
+                        if (e["symbol"], day) in EXAMPLES:
+                            examples.append(row)
+                        if not e.get("example_only"):
+                            rows.append(row)
+                for b in shorts_of_day(cs, rule == "after_only"):
+                    for sk, stop in (("pivot stop", max(b["piv_high"], b["short_high"])), ("day-high stop", b["day_high"])):
+                        sc = score_short(cs, b, stop)
+                        if not sc:
+                            continue
+                        row = dict(side="short", rule=rule, stop=sk, symbol=e["symbol"], date=day, **{k: v for k, v in b.items() if k != "k"}, **sc)
                         if (e["symbol"], day) in EXAMPLES:
                             examples.append(row)
                         if not e.get("example_only"):
@@ -127,12 +190,13 @@ def main():
              ("now, 2 candles after", lambda r: r["rule"] == "now" and r["after"] == 2),
              ("now, 3+ candles after", lambda r: r["rule"] == "now" and r["after"] >= 3),
              ("idea: only right after a pivot", lambda r: r["rule"] == "after_only")]
-    for sk in ("pivot stop", "day-low stop"):
-        for cn, cf in cuts:
-            for pn, pf in picks:
-                key = f"{sk} | {cn} | {pn}"
-                groups[key] = summary([r for r in rows if r["stop"] == sk and cf(r) and pf(r)])
-                print(key, groups[key], flush=True)
+    for side, sks in (("buy", ("pivot stop", "day-low stop")), ("short", ("pivot stop", "day-high stop"))):
+        for sk in sks:
+            for cn, cf in cuts:
+                for pn, pf in picks:
+                    key = f"{side} | {sk} | {cn} | {pn}".replace("every buy", "every buy" if side == "buy" else "every shown short")
+                    groups[key] = summary([r for r in rows if r["side"] == side and r["stop"] == sk and cf(r) and pf(r)])
+                    print(key, groups[key], flush=True)
     for r in examples:
         print("example:", json.dumps(r), flush=True)
     with open(a.out, "w") as f:
