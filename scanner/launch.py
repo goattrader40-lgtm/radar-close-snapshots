@@ -92,7 +92,7 @@ from screens import roll_mean  # noqa: E402
 
 L = dict(off_200=2, bo_adr=0, bo_rv=1, leg_adr=1.25, flag_adr_min=1.25, flag_adr_max=4, min_sessions=60, rest_days=40, power_rv=3, power_gap=8, power_chg=10, power_ext200=10 ** 6, aplus_gap=6, leg_pause=5, late_leg=4, min_chg=5, min_clpos=0.5, min_rv=1.5, max_ext200=10 ** 6, min_above_low52=30, rv_big=3, gap_big=3, chg_big=10, base_days=20,
          near_high=70, neglect_days=40, neglect_depth=25, follow_days=120, dedupe_days=20, ep_gap=5, ep_watch_min_price=7, watch_under200=25,
-         near_gap=2, near_rv=1.2, flag_run_adr=4, flag_max_days=22, flag_relax_rv=1.3, flag_relax_drop=0.5, flag_vol_avg=1.1, try_adr=0.2, max_run_pct=0, pennant_low=0.0, pennant_max_days=15, pennant_drop_adr=1.0, pennant_squeeze=0.5, flag_legs=1, flag_surf=3, flag_down_days=3, flag_days=4, caution_pct=0.5, tight_near=0.85, tight_close_last=0.5, inner_span=20, inner_big=20, inner_far=25, base_spans=(63, 21), attempt_top=0, attempt_min_adr=0.5, attempt_big=1, retest_days=20, retest_first=1, retest_need_ema=0, bo_decisive=0, catalyst_launch=1, cat_rv=2, reversal_launch=1, rev_rv=2, rev_chg=8, off_days=62, off_adr=3.2, s3_ready_adr=0.7, s3_min_adr=4, s3_start_u200=1, s3_start_stay=1, gob_min_adr=4, gob_min_shares=600000, gob_min_dv=30, gob_min_mcap=700, gob_rv=1, gob_rv20=2, leg_decisive=0.5, dry_max=0.85, pop_tight=0.8, tight_body=0.5, rest_body=0.5,
+         near_gap=2, near_rv=1.2, flag_run_adr=4, flag_max_days=22, flag_relax_rv=1.3, flag_relax_drop=0.5, flag_vol_avg=1.1, try_adr=0.2, max_run_pct=0, pennant_low=0.0, pennant_max_days=15, pennant_drop_adr=1.0, pennant_squeeze=0.5, flag_legs=1, flag_surf=3, flag_down_days=3, flag_days=4, caution_pct=0.5, tight_near=0.85, tight_close_last=0.5, inner_span=20, inner_big=20, inner_far=25, base_spans=(63, 21), attempt_top=0, attempt_min_adr=0.5, attempt_big=1, retest_days=20, retest_first=1, flat_try_adr=0.25, flat_need=3, flat_look=45, flat_zone_adr=0.5, flat_join=5, retest_need_ema=0, bo_decisive=0, catalyst_launch=1, cat_rv=2, reversal_launch=1, rev_rv=2, rev_chg=8, off_days=62, off_adr=3.2, s3_ready_adr=0.7, s3_min_adr=4, s3_start_u200=1, s3_start_stay=1, gob_min_adr=4, gob_min_shares=600000, gob_min_dv=30, gob_min_mcap=700, gob_rv=1, gob_rv20=2, leg_decisive=0.5, dry_max=0.85, pop_tight=0.8, tight_body=0.5, rest_body=0.5,
          lag_rv=2, lag_under200=60,
          # max_ext200 / power_ext200 = no limit (the user, Nov 10 2026: "it can be a launch.. I don't have any rule like that",
          # "stocks can keep going up"; XNCR Nov 4 2026, 79% over its 200 SMA the day before; was 28% / 50% for a power day)
@@ -1830,11 +1830,16 @@ def follow(a, i0, i, pick=False):
     # 43.76-46.41, low 43.15, was never seen): the 6- or 3-month high when the close cleared it, its bodies from 20 sessions
     # before that top. The level in play is the higher one while the close holds over its bodies, else the 20-day one (SPOT
     # Oct 28 2026 at 536.98 under its older 565.00; ACN Oct 7 2026 at 195.00 under 199.65): chosen after the loop
+    fb0 = flat_break(a, i0) if rlv else None
+    if fb0:
+        rlv = fb0                    # the flat-top band (flat_break): the retest level, the wick left out
     rlv_hi = None
     if rlv:
         for n_ in BASES[:2]:
             if i0 >= n_ and c[i0] > st.h[i0 - n_:i0].max() > rlv[2] * 1.001:
                 k_ = i0 - n_ + int(np.argmax(st.h[i0 - n_:i0]))
+                if fb0 and (flat_top(a, fb0[0] - 1) or {}).get("wick") == st.dates[k_]:
+                    break            # the higher top is the flat top's lone wick: left out (PTRN Nov 12 2026, 22.19)
                 rlv_hi = (i0, min(body(max(0, k_ - 20), i0), float(st.h[k_])), float(st.h[k_]))
                 break
     rlv0 = rlv
@@ -1917,6 +1922,7 @@ def follow(a, i0, i, pick=False):
             b = b[:2]
             bo, lvl = (j, b[0], b[1]), b[0]
             rlv = (j, min(body(max(0, b[1] - 20), max(b[1] + 1, j - 3)), b[0]), float(b[0]))   # the base's bodies, not the push into it
+            rlv = flat_break(a, j) or rlv                 # a flat top broken in the last 5 sessions: its band (flat_break)
             # a close more than 0.5% over the top is a breakout and a new leg; within 0.5% (but over it) a breakout with
             # caution, still the same leg until it follows through (GMAB 2026: Aug 14 0.47%, Sep 18 0.23%; ARM Apr 17
             # 0.02%; CAI Oct 27 2.4%: a breakout, leg 4)
@@ -2068,6 +2074,13 @@ def follow(a, i0, i, pick=False):
     # (ANF Oct 23 2026: low 152.73, close 155.82 over 153.41; SPOT Oct 28: low 536.74, close 538.40 over 536.98).
     # It has to be a pullback (RPD Oct 26 2026 opened at its level and ran 20%: the confirmation, no retest). Confluence: the 10, 21 or 50 EMA at the level too (within an ADR of it), the low
     # at it and the close above it (SPOT: the 21 EMA $536.18)
+    # the touch zone: from 1.5 ADRs under the bodies' top up to the wick top (at least a quarter ADR over the bodies' top);
+    # on a flat-top band (flat_break): from the band top down to L flat_zone_adr ADRs under the band bottom, nothing over the
+    # band top (the user, Dec 6 2026: "it has to touch top so adr only for bottom"; PTRN Dec 4 2026, low 20.71 in 20.71-21.00)
+    flat_rl = bool(rlv and len(rlv) > 3)
+    zlo = lambda ak: rlv[1] * (1 - (L["flat_zone_adr"] if flat_rl else 1.5) * ak / 100)
+    zhi = lambda ak: rlv[2] if flat_rl else max(rlv[2], rlv[1] * (1 + ak / 400))
+
     def touch_on(k):
         """the retest's try on day k: 3+ sessions after the breakout (a dip in the first two is the breakout settling at
         the base high, not a retest: GMAB Sep 24 2026), a real pullback (the low 1.5+ ADRs under the high since the
@@ -2075,7 +2088,7 @@ def follow(a, i0, i, pick=False):
         the level, the low at the level (undercut and reclaim: GMAB Oct 2, from 35.90 down to 33.72 under 34.63)"""
         ak = _adr(st, k)
         return bool(rlv and L["retest_first"] <= k - rlv[0] <= L["retest_days"]
-                    and rlv[1] * (1 - 1.5 * ak / 100) <= st.l[k] <= max(rlv[2], rlv[1] * (1 + ak / 400))
+                    and zlo(ak) <= st.l[k] <= zhi(ak)
                     # (a down day's own high counts: it came before the low. APPN Oct 16 2026 opened 44.33, up to 45.00, down
                     # to 40.18, closed 41.17: the user, "appn october 16th and 19th")
                     and st.l[k] <= max(st.h[rlv[0]:k].max(), st.h[k] if c[k] < st.o[k] else 0) * (1 - 1.5 * ak / 100)
@@ -2156,7 +2169,7 @@ def follow(a, i0, i, pick=False):
         m = under_since(k_ - 1)
         ak = _adr(st, k_)
         return bool(m is not None and k_ - m == 1 and c[k_] > rlv[1] and c[k_] > a.e50[k_] and c[m] > a.e50[m] and c[k_] > a.e21[k_]
-                    and rlv[1] * (1 - 1.5 * ak / 100) <= st.l[k_] <= max(rlv[2], rlv[1] * (1 + ak / 400))
+                    and zlo(ak) <= st.l[k_] <= zhi(ak)
                     and c[rlv[0]:m].max(initial=0) >= rlv[1] * (1 + 1.25 * ak / 100))
     reclaim1 = bool(rlv and not reclaim_bo and not retest and bo_reclaim1(i))
     m_bo = under_since(i - 1) if reclaim_bo else None
@@ -2214,7 +2227,7 @@ def follow(a, i0, i, pick=False):
                 and c[i] <= a.e21[i] * (1 + 1.5 * adr / 100):
             ema21_watch = "retest"
     # tomorrow's zone, for the heads-up during the day (the buy alert itself waits for the close): until a retest held
-    zone = [fnum(rlv[1] * (1 - 1.5 * adr / 100)), fnum(max(rlv[2], rlv[1] * (1 + adr / 400)))] \
+    zone = [fnum(zlo(adr)), fnum(zhi(adr))] \
         if rlv and (held or i == rlv[0]) and L["retest_first"] - 1 <= i - rlv[0] < L["retest_days"] else None
     # the push out of the 10 / 21 EMA with a gap, within 5 sessions of the retest's first touch, held or not: the day
     # before still at the EMAs (closing within an ADR of the 10 EMA, over the 50 EMA), it opens over that day's candle
@@ -2418,7 +2431,7 @@ def follow(a, i0, i, pick=False):
         stage = f"Push out of the 21 EMA with a gap, after the retest of {rlv[1]:.2f}" + (f"-{rlv[2]:.2f}" if rlv[2] > rlv[1] * 1.001 else "") \
             + (f", on light volume ({a.rv[i]:.2f}x)" if a.rv[i] < 1 else "")
     elif retest:
-        lv_txt = f"{rlv[1]:.2f}" if rlv[2] <= rlv[1] * 1.001 else f"{rlv[1]:.2f}-{rlv[2]:.2f} (bodies-wicks)"
+        lv_txt = f"{rlv[1]:.2f}" if rlv[2] <= rlv[1] * 1.001 else f"{rlv[1]:.2f}-{rlv[2]:.2f} " + ("(flat-top band)" if flat_rl else "(bodies-wicks)")
         stage = f"Retest of the breakout level {lv_txt} held" + (" + confluence: " + " & ".join(retest_ema) if retest_ema else "")
     elif hl2_k1 is not None:
         stage = (f"2nd higher low in the base (entry, strong): the 1st low {st.l[hl2_k1]:.2f} ({st.dates[hl2_k1]}) held the {hl2_ema}, "
@@ -2644,6 +2657,8 @@ def follow(a, i0, i, pick=False):
         price=fnum(c[i]), chg_today_pct=fnum(a.chg[i], 1), rel_vol_today=fnum(a.rv[i], 1),
         gap_base_level=fnum(gb[0]) if gb else None, gap_base_pattern=gb[1] if gb else None,
         gap_base_flat=flat_touches(a, i, gb[0]) if gb else None,
+        # tomorrow's FLAT TOP BREAKOUT (radar/alerts.py find_flat_top) and whether the retest level is a flat-top band
+        flat_top=flat_top(a, i), retest_flat=flat_rl,
         pattern=pat, buy_point=fnum(bp) if bp else None, to_buy_point_pct=fnum(100 * (bp / c[i] - 1), 1) if bp else None,
         buy_point_top_date=top_date,
         base_breakout_today=bool(bo and bo[0] == i),
@@ -3047,6 +3062,7 @@ def gob_watch(A, today, wl, removed_starts=None):
         out.append(dict(symbol=sym, tv=x["tv"] or run.tv_symbol(sym, st.exchange), gw=True, lists=x["lists"], sw=bool(x.get("sw")),
                         gap_base_level=gl, gap_base_pattern=f.get("gap_base_pattern") if gl == was else "Base top",
                         gap_base_flat=f.get("gap_base_flat") if gl == was else flat_touches(a, last, gl), gap_base_ok=True, price=fnum(c),
+                        flat_top=f.get("flat_top"),
                         adr_pct=fnum(float(f.get("adr_pct") or st.adr[last]), 2), ema50=fnum(e50),
                         sma200=None if np.isnan(s200) else fnum(s200)))
     return out
@@ -3189,7 +3205,7 @@ S3_LIVE = ("adr_pct", "buy_point", "buy_point_top_date", "day_open", "price", "e
            "last_breakout_days_ago", "last_breakout_top", "last_breakout_date", "late", "leg", "pattern", "flag_shape",
            "push_level", "reclaim_level", "retest_away", "retest_level", "retest_level_wick", "retest_need_low", "retest_zone",
            "retest_from", "retest_tried", "retest_low", "retest_testing", "breakouts", "sessions", "vol_build",
-           "gap_base_level", "gap_base_pattern", "gap_base_ok", "gap_base_flat", "off_high_pct")
+           "gap_base_level", "gap_base_pattern", "gap_base_ok", "gap_base_flat", "off_high_pct", "flat_top", "retest_flat")
 
 
 def setups3(A, today, wl, prev=(), removed=None, removed_starts=None):
@@ -3862,6 +3878,67 @@ def flat_touches(a, i, top, look=45, tol=1.5, need=3):
     if len(t) < need:
         return None
     return dict(n=len(t), lo=fnum(min(h for _, h in t)), hi=fnum(max(h for _, h in t)), since=st.dates[t[0][0]])
+
+
+def flat_top(a, i, look=None):
+    """the FLAT TOP at the close of day i (the user, Dec 6 2026, PTRN: "that purple zone is the retest zone, wick is way
+    disconnected from base"): 3+ tries (L flat_need) of the same ceiling inside the base, a try = a high within 0.25 ADR
+    (L flat_try_adr, ADRs not %: the ADR of day i) of the ceiling; days in a row in that zone are one try (as flat_touches;
+    a try is counted once the stock has traded under the zone, not on the way down through it). The ceiling = the highest
+    high of the last 45 sessions (L flat_look), leaving out a LONE WICK whole (the whole candle): one day that poked more
+    than 0.25 ADR over every other high, closed back at or under them and was never tried again (PTRN Nov 12 2026: H 22.19,
+    O 21.09, C 20.95; the other days are taken as if it wasn't there). The BAND = the tries' highest close (bottom) to their
+    highest high (top). PTRN at the Nov 30 2026 close (ADR 5.97%: the zone 20.69-21.00): Nov 11-16 (Nov 12 left out),
+    Nov 18-19, Nov 23-24 = 3 tries, band 20.71 (Nov 23 close) - 21.00 (Nov 13). Only while the close is at or under the
+    band top (the breakout is the trade over it: radar/alerts.py find_flat_top). dict(n, bottom, top, tries, wick, wick_high)
+    or None"""
+    st = a.st
+    look = look or L["flat_look"]
+    lo = max(0, i - look + 1)
+    if i - lo < 5:
+        return None
+    adr = _adr(st, i)
+    h = st.h
+    days = list(range(lo, i + 1))
+    ks = lo + int(np.argmax(h[lo:i + 1]))
+    rest = [k for k in days if k != ks]
+    h2 = float(max(h[k] for k in rest))
+    wick = None
+    if ks < i and h[ks] > h2 * (1 + L["flat_try_adr"] * adr / 100) and st.c[ks] <= h2:
+        wick, days = ks, rest                           # the lone wick: left out whole
+    top = float(max(h[k] for k in days))
+    z0 = top * (1 - L["flat_try_adr"] * adr / 100)
+    runs, cur, under = [], None, False
+    for k in days:
+        if h[k] >= z0:
+            if cur is None and under:
+                cur = [k]
+                runs.append(cur)
+            elif cur is not None:
+                cur.append(k)
+        else:
+            cur, under = None, True
+    if len(runs) < L["flat_need"] or st.c[i] > top:
+        return None
+    tk = [k for r_ in runs for k in r_]
+    return dict(n=len(runs), bottom=fnum(max(float(st.c[k]) for k in tk)), top=fnum(top), zone_adr=L["flat_zone_adr"],
+                tries=[st.dates[r_[0]] if len(r_) == 1 else f"{st.dates[r_[0]]}/{st.dates[r_[-1]]}" for r_ in runs],
+                wick=st.dates[wick] if wick is not None else None, wick_high=fnum(h[wick]) if wick is not None else None)
+
+
+def flat_break(a, j):
+    """the flat top a breakout on day j comes from: the latest day f in the last L flat_join sessions (f <= j) that closed
+    over a flat top's band top (flat_top at the close before it) with every close since over it. The retest level is then
+    that band (rlv = (f, bottom, top, "flat")): PTRN closed 21.36 on Dec 1 2026 over 20.71-21.00, launched Dec 2: the
+    retest level 20.71-21.00 from Dec 1 (not 21.36-22.19: the Nov 12 wick is left out). None if none"""
+    c = a.st.c
+    for f in range(j, max(0, j - L["flat_join"] + 1) - 1, -1):
+        if f < 1:
+            break
+        ft = flat_top(a, f - 1)
+        if ft and c[f] > ft["top"] and (c[f:j + 1] > ft["top"]).all():
+            return (f, float(ft["bottom"]), float(ft["top"]), "flat")
+    return None
 
 
 def gap_base_fields(a, i, prev=None):

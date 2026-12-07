@@ -50,11 +50,16 @@ Alerts, each stock and kind once a day (alerts.json keeps what was sent, on the 
               half of the day: the 50 EMA undercut & reclaim holding into the close (AEHR Mar 31 2026). The buy is the close
   touch       a launch being followed traded over its buy point (today's high) but is back under it at the check: not a
               breakout, a heads-up (LION Oct 29 2026 touched $12.98 at 1:26 PM and fell back between two 5-minute updates)
+  flattop     FLAT TOP BREAKOUT (find_flat_top; the user, Dec 6 2026, PTRN Dec 1): the price trades over a flat top's band
+              top (3+ tries of the same ceiling within 0.25 ADR, a lone wick left out whole; band = the tries' highest close to
+              their highest high: PTRN $20.71-21.00) from a close at or under it; any volume (the pace in the text), no gap, no
+              opening range rule; ADR 4%+; Launches, 3-SETUPS and the list stocks. Its retests use the band (zone above)
   confirm     in the 3 sessions after a base breakout, it opens and trades above the base top on 2x+ volume
   pop         the entry inside a base: after its resting time (the volume dried up, surfing the 10 & 21 EMA) and a
               tight candle, it opens above that candle's open and close and above the rising 10 & 21 EMA (ANF Oct 5 2026)
   zone        a heads-up: a launch being followed pulls back into the retest zone of its last breakout (from 1.5 ADRs
-              under the top of the broken base's bodies to a quarter ADR over its wick top), after a real pullback (1.5
+              under the top of the broken base's bodies to a quarter ADR over its wick top; a FLAT TOP's band, flattop below:
+              from the band top down to 0.5 ADR under the band bottom, nothing over the band top), after a real pullback (1.5
               ADRs off the high since) and having closed 1.25 ADRs away first; with the 10 / 21 / 50 EMA there if they are
               (GMAB Oct 2 2026: down to 33.72 under its 34.63 level, the 21 EMA 34.39 there)
   retest      the 15-minute BUY (find_retest15, radar/epp.py check_level15; the user, Dec 4 2026): after today's low
@@ -136,6 +141,7 @@ TRIGGERS = {"power", "catalyst", "basebreak", "launch", "reversal", "laggard", "
             "ebd",                # ebd: the earnings breakdown, the short side (the user, Nov 28 2026)
             "paras", "parar", "parac",      # parabolic shorts: the short, its re-entry, the cover at the next close
             "parab", "parab2",              # the blow-off gap-down short: the 1st (loud), the 2nd (its line in the log and 🔻 only)
+            "flattop",                      # FLAT TOP BREAKOUT (the user, Dec 6 2026)
             "hve"}                          # on pace for its highest volume ever (the user, Dec 1 2026: "so i can position right")
 
 
@@ -147,7 +153,7 @@ TRIGGERS = {"power", "catalyst", "basebreak", "launch", "reversal", "laggard", "
 # line in the log only, quiet (the user, Nov 30 2026: "do it as others like morning ... just once back on then quiet",
 # "i want log line for those 2 boxes back on"; PANW Nov 30 2026 came back in 🎯 at 9:41 and could have rung again)
 BACK_EP = ("power", "ep")
-BACK_PATTERN = ("breakout", "confirm", "gapbase", "gob1", "gob3", "gob5", "basebreak", "pop", "s3")
+BACK_PATTERN = ("breakout", "flattop", "confirm", "gapbase", "gob1", "gob3", "gob5", "basebreak", "pop", "s3")
 BACK_PATTERN_RV = 1.5
 BACK_EVERY = 15
 BACK_RE = re.compile(r"^(" + "|".join(BACK_EP + BACK_PATTERN) + r")back\d{4}$")
@@ -180,7 +186,7 @@ def short(a):
 # a few words for each kind, for the group-move lines (RPD 21 EMA + breakout level 3:46)
 KIND_WORDS = {"ebd": "earnings breakdown (short)", "ebdr": "earnings breakdown ready (short)", "ebdr2": "earnings breakdown ready (short)", "epr10": "EP pullback ready (10 EMA)", "epb10": "EP pullback buy (10 EMA)", "epr21": "EP pullback ready (21 EMA)",
               "epb21": "EP pullback buy (21 EMA)", "eprgr": "EP pullback ready (gap retest)", "epbgr": "EP pullback buy (gap retest)", "gdr": "gap-day retest ready", "gdb": "gap-day retest buy", "retest": "retest holding", "zone": "in the retest zone", "ema21": "21 EMA retest", "ema21bl": "21 EMA + breakout level",
-              "ema21zone": "at the 21 EMA", "breakout": "breakout", "touch": "touched the buy point", "confirm": "breakout confirmed",
+              "ema21zone": "at the 21 EMA", "breakout": "breakout", "flattop": "flat top breakout", "touch": "touched the buy point", "confirm": "breakout confirmed",
               "power": "power day", "catalyst": "catalyst gap", "basebreak": "base high cleared", "launch": "launch",
               "reversal": "reversal launch", "laggard": "laggard launch", "reclaimbo": "back over its breakout level",
               "reclaimbo2": "breakout undercut & reclaim", "ema50back": "back over the 50 EMA", "ema50": "50 EMA undercut & reclaim",
@@ -835,7 +841,7 @@ def find(live, doc, now=None):
             z, lvb = r.get("retest_zone"), r.get("retest_level")
             if z and lvb and r.get("retest_away") and (now.hour, now.minute) >= (9, 35):
                 lvw, adr = r.get("retest_level_wick") or lvb, r.get("adr_pct") or 5.0
-                lv = f"${lvb:.2f}" + (f"-${lvw:.2f} (bodies-wicks)" if lvw > lvb * 1.001 else "")
+                lv = f"${lvb:.2f}" + (f"-${lvw:.2f} " + ("(flat-top band)" if r.get("retest_flat") else "(bodies-wicks)") if lvw > lvb * 1.001 else "")
                 emas = [(n, e) for n, e in (("10 EMA", r.get("ema10")), ("21 EMA", r.get("ema21")), ("50 EMA", r.get("ema50")))
                         if e and lvb * (1 - adr / 100) <= e <= lvw * (1 + adr / 100)]
                 conf = (" · at the " + " & ".join(f"{n} (${e:.2f} at the last close)" for n, e in emas)) if emas else ""
@@ -1275,6 +1281,41 @@ def find_list_breakout(live, doc, now=None):
                     + (" · a start day today" if r.get("sw") else f" · on {', '.join(r.get('lists') or ['your lists'])}")
                     + (f" · still under its 200 SMA ${s200:.2f}" if s200 and price <= s200 else "")
                     + (f" · still under its 50 EMA ${e50:.2f}" if e50 and price <= e50 else ""), "default", r.get("tv") or sym))
+    return out
+
+
+FT_MIN_ADR = 4.0              # the FLAT TOP BREAKOUT is for 4%+ ADR stocks (the user, Dec 6 2026: "I only trade 4%+ ADR stocks"; the list breakouts' gap_base_ok)
+
+
+def find_flat_top(live, doc, now=None):
+    """FLAT TOP BREAKOUT (the user, Dec 6 2026, PTRN): a stock whose last close was at or under its flat top's band top
+    (scanner/launch.py flat_top: 3+ tries of the same ceiling, a lone wick left out whole, the band = the tries' highest close
+    to their highest high) trades over the band top during the day. No gap needed, no opening range rule, no volume minimum:
+    the volume pace is in the text. Every stock the list breakouts read (gob_rows: Launches, 3-SETUPS, the list stocks), ADR
+    4%+. PTRN Dec 1 2026: opened 20.32, over 21.00 (band 20.71-21.00, the Nov 12 wick 22.19 left out), closed 21.36 on 0.7x.
+    Found again every check while the price holds over the band top (back under = dropped out)"""
+    out, rows = [], live.get("rows") or {}
+    now = now or datetime.datetime.now(NY)
+    if now.hour * 60 + now.minute < 571:
+        return out
+    for r in gob_rows(doc):
+        ft, sym = r.get("flat_top"), r.get("symbol")
+        q = rows.get(sym)
+        if not ft or not q or not q[0] or (r.get("adr_pct") or 0) < FT_MIN_ADR:
+            continue
+        price, chg, rv = q[0], q[1], (q[4] if len(q) > 4 else None)
+        top, bot = float(ft["top"]), float(ft["bottom"])
+        if not ((r.get("price") or 0) <= top < price):
+            continue
+        md = lambda d: datetime.date.fromisoformat(d).strftime("%b %-d")
+        tries = ", ".join(md(t.split("/")[0]) + ("-" + md(t.split("/")[1]) if "/" in t else "") for t in ft.get("tries") or [])
+        out.append((f"{sym}:flattop", f"{sym} FLAT TOP BREAKOUT ${price:.2f}" + (f" · vol {rv:.1f}x" if rv is not None else ""),
+                    f"${price:.2f} over the flat top ${top:.2f} (band ${bot:.2f}-${top:.2f}, {ft['n']} tries: {tries}"
+                    + (f"; the {md(ft['wick'])} wick ${ft['wick_high']:.2f} left out" if ft.get("wick") else "") + ")"
+                    + (f" · {chg:+.1f}%" if chg is not None else "") + (f" · vol {rv:.1f}x for the time of day" if rv is not None else "")
+                    + f" · retests: the band, the touch zone ${top:.2f} down to {ft.get('zone_adr', 0.5):g} ADR under ${bot:.2f}"
+                    + (" · a start day today" if r.get("sw") else f" · on {', '.join(r.get('lists') or ['your lists'])}" if r.get("gw") else ""),
+                    "default", r.get("tv") or sym))
     return out
 
 
@@ -2370,7 +2411,7 @@ def find_retest15(live, doc, now, sent, state, bars_of=None, fast=False):
         end, px, stop, vw, start, ph, lt = res["buy"]
         risk = 100 * (px / stop - 1)
         lvw = r.get("retest_level_wick") or lv
-        lvs = f"${lv:.2f}" + (f"-${lvw:.2f}" if key.endswith(":retest") and lvw > lv * 1.001 else "")
+        lvs = f"${lv:.2f}" + (f"-${lvw:.2f}" + (" (flat-top band)" if r.get("retest_flat") else "") if key.endswith(":retest") and lvw > lv * 1.001 else "")
         what = ("RETEST BUY" if key.endswith(":retest") else "BREAKOUT UNDERCUT & RECLAIM BUY")
         out.append((key, f"{sym} {what} (15-min) ${px:.2f}",
                     f"the {epp.hhmm(start)}-{epp.hhmm(end)} 15-minute candle closed ${px:.2f} over the previous candle's high ${ph:.2f},"
@@ -3272,6 +3313,10 @@ def main():
             state["lb_orh"] = {k: v for k, v in _LB_ORH.items() if v}
         except Exception as e:                          # never at the cost of the other alerts
             print(f"list breakouts: {e!r}", file=sys.stderr)
+        try:
+            found += find_flat_top(live, doc, now)
+        except Exception as e:                          # never at the cost of the other alerts
+            print(f"flat top breakouts: {e!r}", file=sys.stderr)
     if early:                                           # + the followed names the watch list leaves out (Launches, the Watchlist's lists)
         try:
             lists_doc = json.load(open(sys.argv[sys.argv.index("--lists") + 1])) if "--lists" in sys.argv else None
