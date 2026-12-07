@@ -97,7 +97,7 @@ jobs:
             python3 radar/publish.py "3-SETUPS check" /tmp/probe_setups3.json
           fi
           if [ "${{ inputs.cmd }}" = "setupsdry" ]; then
-            # the new 3-SETUPS on tonight's Watchlist lists (not saved to main): published as radar-data setups_dry.json
+            # tonight's 3-SETUPS, not saved to main: radar-data setups_dry.json (+ ep_days.json)
             pip install --quiet numba numpy pandas
             python3 scanner/fetch.py /tmp/bars.json.gz
             git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data
@@ -107,7 +107,7 @@ jobs:
             python3 scanner/launch.py --bars /tmp/bars.json.gz --stocks /tmp/rd/stocks.json --out /tmp/launch_dry.json --picks setups/picks.json --watchlist /tmp/wl/latest.json
             cp /tmp/resistance.json /tmp/resistance_dry.json || true
             cp /tmp/dip.json /tmp/dip_dry.json || echo '{}' > /tmp/dip_dry.json
-            cp /tmp/wl/latest.json /tmp/setups_dry.json && python3 radar/publish.py "setups dry run" /tmp/setups_dry.json /tmp/launch_dry.json /tmp/resistance_dry.json /tmp/dip_dry.json
+            cp /tmp/wl/latest.json /tmp/setups_dry.json && python3 radar/publish.py "setups dry run" /tmp/setups_dry.json /tmp/launch_dry.json /tmp/resistance_dry.json /tmp/dip_dry.json /tmp/ep_days.json
           fi
           case "$CMD" in launchdry\ *)
             # the launch build with test picks (not saved to main): python3 -c writes them added at this time yesterday

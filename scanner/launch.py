@@ -3520,6 +3520,43 @@ def write_dip(path, A, cal):
     print(f"dip: {len(rows)} stocks, {sum(1 for r in rows.values() if r[3] and 5 <= r[0] <= 9)} with a 20-day high 5-9 sessions ago")
 
 
+EP_DAYS_MAX = 20     # the "Days since EP" column shows the first 20 sessions after an EP (the user, Dec 7 2026: "i only need first 20 days")
+
+
+def write_ep_days(path, A, cal, watchlist_path=None):
+    """setups/ep_days.json: each stock's newest EP day of the last EP_DAYS_MAX sessions, for the portal's column "Days since EP"
+    (the user, Dec 7 2026: "make me column, shows days since ep (if its premarket it has to count yesterday as well)", in the
+    Pre-market tab, the pre-market scanner and the Watchlist; "do column"). An EP day = the 1-EP/GAP rule (scanner/screens.py
+    EP-GAPUP-BREAKOUT or EP-UNDER-50: a gap over 5%, volume 2x+, a close up 5%+), on every stock of the scan, not only the
+    ones still on the list; a stock on tonight's 1-EP/GAP list counts its list day too (a hand add: the EP day you chose), the
+    newer of the two. rows: symbol -> [EP day, sessions from it to tonight's close (0 = tonight)]. The page adds 1 from the
+    next morning (pre-market included: yesterday's EP reads 1) and shows nothing past EP_DAYS_MAX. A display only: no rule,
+    buy point or alert reads it."""
+    cfg = json.load(open(os.path.join(HERE, "settings.json")))
+    today, rows = cal[-1], {}
+    eplist = {}
+    try:
+        if watchlist_path:
+            eplist = {r["symbol"]: r.get("added") for r in (json.load(open(watchlist_path)).get("lists") or {}).get("1-EP/GAP") or []}
+    except Exception as e:
+        print("ep days: 1-EP/GAP not read:", repr(e))
+    for s, a in A.items():
+        st = a.st
+        i = len(st.dates) - 1
+        if st.dates[i] != today or i < 2:
+            continue
+        j = next((q for q in range(i, max(i - EP_DAYS_MAX, 1) - 1, -1)
+                  if {"EP-GAPUP-BREAKOUT", "EP-UNDER-50"} & set(st.screens(q, cfg))), None)
+        jl = st.pos.get(eplist.get(s)) if s in eplist else None
+        if jl is not None and i - jl <= EP_DAYS_MAX and (j is None or jl > j):
+            j = jl
+        if j is not None:
+            rows[s] = [st.dates[j], i - j]
+    with open(path, "w") as f:
+        json.dump({"date": today, "max_days": EP_DAYS_MAX, "rows": rows}, f, separators=(",", ":"))
+    print("ep days:", len(rows), "stocks with an EP in the last", EP_DAYS_MAX, "sessions")
+
+
 def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_path=None):
     """setups/ep_pullback.json: tomorrow's EP pullbacks (the user, Nov 23 2026: "show this live, this 10 EMA and 21 EMA things
     as they happen"; the full evening list is the plan, the Watchlist's live view the "watch now"). For each stock its newest
@@ -4471,6 +4508,10 @@ def main():
                               a.watchlist)
         except Exception as e:
             print("ep pullback data failed:", repr(e))
+        try:                                     # the "Days since EP" column (every stock table's column list): its own file
+            write_ep_days(os.path.join(os.path.dirname(os.path.abspath(a.out)), "ep_days.json"), A, cal, a.watchlist)
+        except Exception as e:
+            print("ep days failed:", repr(e))
     if a.backtest:
         try:
             srows = json.load(open(a.stocks)) if a.stocks else None

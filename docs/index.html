@@ -6859,6 +6859,18 @@ defCalc('industry_perf', {
       (over ? ' · the price is over it now (' + p1(off, true) + ')' : off !== null ? ' · the price is ' + p1(off, true) + ' from it' : '');
     return cNum(v, v + 'd', v === 0 ? 'tgr-up' : '', tip);
   };
+  /* sessions since the stock's newest EP day (the user, Dec 7 2026: "make me column, shows days since ep (if its premarket it
+     has to count yesterday as well)", "i only need first 20 days", "do column"): setups/ep_days.json from the evening scan
+     (scanner/launch.py write_ep_days: the 1-EP/GAP rule on every stock, and the 1-EP/GAP list's day), [EP day, sessions to the
+     last close]; 0d = the EP day is the last close; from the next weekday morning (pre-market included) one session more, so
+     yesterday's EP reads 1d. Past 20 sessions, or no EP: blank. A display only */
+  const epAgo = (s) => {
+    const r = EPD && EPD.rows ? EPD.rows[s] : null;
+    if (!r) return cNum(null, '', '', EPD ? 'No EP in the last ' + (EPD.max_days || 20) + ' sessions' : 'The EP days are not loaded yet');
+    const t = todayNY(), wd = new Date(t + 'T12:00:00Z').getUTCDay(), v = r[1] + (t > EPD.date && wd >= 1 && wd <= 5 ? 1 : 0);
+    if (v > (EPD.max_days || 20)) return cNum(null, '', '', 'EP day ' + fDate(r[0]) + ': more than ' + (EPD.max_days || 20) + ' sessions ago');
+    return cNum(v, v + 'd', v <= 1 ? 'tgr-up' : '', 'EP day ' + fDate(r[0]) + (v === 0 ? ' (the last close)' : ': ' + v + (v === 1 ? ' session' : ' sessions') + ' since'));
+  };
   /* the EMA stack at the live price (trendOf's EMAs) and the 200 SMA: {a: 10 > 21, b: 21 > 50, c: 50 > 200, txt} */
   const stackOf = (s) => {
     const x = trendOf(s), r = SK(s); if (!x || !x.t || x.t.some((v) => v === null || v === undefined)) return null;
@@ -6955,6 +6967,7 @@ defCalc('industry_perf', {
        hc62_ago at the last close; in the session a price over that close reads 0, else one session more */
     ['d21h', 'Days 21H', 'Price', 'Sessions since the highest close of the last 21 sessions (0 = at the high; in the session a price over it reads 0). Hover a cell for the high, its date and how far under it. As a filter: ≤ 3 = made the high within 3 days', [], (s) => hiAgo(s, 21)],
     ['d62h', 'Days 62H', 'Price', 'Sessions since the highest close of the last 62 sessions (0 = at the high; in the session a price over it reads 0). Hover a cell for the high, its date and how far under it. As a filter: ≤ 5 = made the high within 5 days', [], (s) => hiAgo(s, 62)],
+    ['epdays', 'Days since EP', 'Price', 'Sessions since its newest EP day (the 1-EP/GAP rule: a gap over 5%, volume 2x+, a close up 5%+; or its day on the 1-EP/GAP list). 0d = the EP was the last close; the next morning, pre-market included, it reads 1d. Only the first 20 sessions; blank = no EP in them. Hover for the EP day', ['ep_days'], (s) => epAgo(s)],
     ['emastack', 'EMA stack (live)', 'Trend', 'The 10, 21 and 50 EMA at the live price (as the Trend column) and the 200 SMA: which is over which', [], (s) => { const k = stackOf(s); return cTxt(k ? k.txt : null); }],
     ['rel_vol', 'Rel vol', 'Volume', 'Relative volume at the time of day (live in the session)', ['rel_vol', 'rv', 'rv_today'], (s) => { const v = num((SK(s) || {}).rel_vol); return cNum(v, fX(v)); }],
     ['adr', 'ADR%', 'Volume', 'Average daily range of the last 20 sessions (red under 3.5%: a launch day needs 3.5%+)', ['adr', 'adr_20', 'adr_pct'], (s) => { const v = num((SK(s) || {}).adr_20); return cNum(v, fAdr(v), v !== null && v < 3.5 ? 'tgr-dn' : ''); }],
@@ -7472,7 +7485,7 @@ defCalc('industry_perf', {
   let PMN = null;     /* the 8:05 / 8:35 news runs (radar/codegrade.py news -> pmnews.json): the News column before 8:45 */
   let CGL = null;     /* the code grader's daily log: its W (laggard watch) names for the W-crossed-the-200 alerts */
   let LEV = null;     /* today's 1- / 2- / 5-minute opening ranges of the movers (radar/levels.py): the + Filter "Above ORH" */
-  let PICKS = null, GRPS = {}, SRV = null, LNBT = null, REV = null, EARN = null, ETF = null, PML = null, LIVE = null, LIVE_ON = false, BASE = null, lastSha = null, lastBuilt = null, lastCheck = null, loadErr = null, lastMain = 0;
+  let PICKS = null, GRPS = {}, SRV = null, LNBT = null, REV = null, EARN = null, ETF = null, PML = null, LIVE = null, LIVE_ON = false, EPD = null, BASE = null, lastSha = null, lastBuilt = null, lastCheck = null, loadErr = null, lastMain = 0;
   const REVOF = (sym) => (REV && REV.rows ? REV.rows[sym] : null);
   const fTime = (iso) => { const d = new Date(iso); return isNaN(d) ? '—' : d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }); };
   const nyNow = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value])); return { wd: p.weekday, m: Number(p.hour) * 60 + Number(p.minute) }; };
@@ -7560,6 +7573,7 @@ defCalc('industry_perf', {
           lastMain = Date.now();
           const [st2, ln2] = await Promise.all([getMain('setups/latest.json').catch(() => null), getMain('setups/launch.json').catch(() => null)]);
           PICKS = await getMain('setups/picks.json').catch(() => PICKS);
+          EPD = await getMain('setups/ep_days.json').catch(() => EPD);
           PMR = await getMain('premarket/rules.json').catch(() => PMR);
           MBI[0].S = await getMain('alerts/morning.json').catch(() => MBI[0].S); MBI[1].S = await getMain('alerts/morning2.json').catch(() => MBI[1].S);
           ERS = await getMain('earnings/rules.json').catch(() => ERS);
@@ -7578,6 +7592,7 @@ defCalc('industry_perf', {
       lastMain = Date.now();
       const [ln, lnbt] = await Promise.all([getMain('setups/launch.json').catch(() => null), getMain('setups/launch_backtest.json').catch(() => null)]);
       PICKS = await getMain('setups/picks.json').catch(() => PICKS);
+      EPD = await getMain('setups/ep_days.json').catch(() => EPD);     /* the Days since EP column (evening scan) */
       PMR = await getMain('premarket/rules.json').catch(() => PMR);   /* your rules for the graded list (none saved yet = the defaults) */
       MBI[0].S = await getMain('alerts/morning.json').catch(() => MBI[0].S); MBI[1].S = await getMain('alerts/morning2.json').catch(() => MBI[1].S);    /* your morning breakout settings (none saved yet = the defaults) */
       ERS = await getMain('earnings/rules.json').catch(() => ERS);    /* your Earnings tab rules (none saved yet = the defaults) */
