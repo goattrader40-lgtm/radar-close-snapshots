@@ -5926,6 +5926,9 @@ defCalc('industry_perf', {
       if (/:hve950$/.test(lineKey(x))) return / pace faded at /.test(x) ? ['z', ''] : ['e', ''];
       /* the exchange's opening print was under the base high: no gap out of base after all (AZTA Dec 1 2026) */
       if (/:gobopen$/.test(lineKey(x))) return ['z', ''];
+      /* the 21 EMA heads-up that closed under its 21 EMA (GitHub's job at the close: lost, why close21; the user, Dec 7 2026,
+         ADMA Dec 4 2026: 9:37 at $13.22, closed $12.97 under $13.06: "if it goes to the drop box ... it's not valid") */
+      if (/:ema21zone$/.test(lineKey(x)) && (lostOf(lineKey(x)) || {}).why === 'close21') return ['z', ''];
       if (!b || !'lepbond'.includes(b)) return [b, ''];
       if (!x.startsWith('🔔 ')) return /:epr(10|21|gr)$/.test(lineKey(x)) ? ['e', ''] : ['h', ''];     /* a heads-up: 👀 (an EP pullback READY: ⚡, the user's "same box") */
       const k = lineKey(x), sym = symK(x), lost = !!lostOf(k);
@@ -5946,6 +5949,8 @@ defCalc('industry_perf', {
     const boxOf = (x) => place(x)[0];
     const hm12 = (hm) => { const [H, M] = String(hm).split(':').map(Number); return ((H % 12) || 12) + ':' + String(M).padStart(2, '0') + ' ' + (H < 12 ? 'AM' : 'PM'); };
     const holdNote = (x) => {
+      const l21 = /:ema21zone$/.test(lineKey(x)) ? lostOf(lineKey(x)) : null;
+      if (l21 && l21.why === 'close21') return ' · ↓ closed ' + fPrice(l21.price) + ' under its 21 EMA' + (l21.ema21 ? ' ' + fPrice(l21.ema21) : '') + ': down to ↓ Dropped out';
       if (!x.startsWith('🔔 ') || !'lepbond'.includes(boxOf0(x) || 'x') || /:(mbo2?|ebd)back/.test(lineKey(x)) || BACKK.test(lineKey(x).split(':')[1] || '')) return '';
       const k = lineKey(x), l = lostOf(k), bk = backOf(k), st = place(x)[1], when = (v) => hm12(v.at) + (v.price ? ' (' + fPrice(v.price) + ')' : '');
       if (/:ebdr2?$/.test(k)) return !l ? '' : l.why === 'fired' ? ' · ↓ the low broke at ' + hm12(l.at) + ': see its SHORT alert'
@@ -6218,7 +6223,7 @@ defCalc('industry_perf', {
         const list = h('ul', '');
         /* 🔻: the box's name says "Earnings breakdown"; the line says the rest whole ("KEYS READY -11.2% · SHORT UNDER $244.46 · TIGHT STOP"), not cut after the name */
         const isEbd = (o) => / EARNINGS BREAKDOWN /.test(o.head);       /* also a READY line or a stepped-down short in 👀 */
-        const outNote = (x) => { const l = lostOf(lineKey(x)); return l ? ' · out ' + hm12(l.at) + (l.price ? ' at ' + fPrice(l.price) : '') + ' · ' + (typeof l.why === 'string' && / /.test(l.why) ? l.why : /:para/.test(lineKey(x)) ? 'its stop (the day\'s high at the short) was traded' : /:epb(10|21|gr)$/.test(lineKey(x)) ? 'its stop (today\'s low at the buy) was hit'
+        const outNote = (x) => { const l = lostOf(lineKey(x)); return l ? ' · out ' + hm12(l.at) + (l.price ? ' at ' + fPrice(l.price) : '') + ' · ' + (l.why === 'close21' ? 'closed under its 21 EMA' + (l.ema21 ? ' ' + fPrice(l.ema21) : '') : typeof l.why === 'string' && / /.test(l.why) ? l.why : /:para/.test(lineKey(x)) ? 'its stop (the day\'s high at the short) was traded' : /:epb(10|21|gr)$/.test(lineKey(x)) ? 'its stop (today\'s low at the buy) was hit'
           : boxOf0(x) === 'd' ? (l.why === 'stop' ? 'its stop (the first candle\'s high) was hit: out for the day' : 'back over its first candle\'s low') : 'on'.includes(boxOf0(x)) ? 'no longer meets your settings for this box' : 'no longer meets its box\'s rule') : ''; };
         /* ↓ Dropped out: the chip says the box the alert fell out of (the user, Dec 5 2026: PD's power day read "Launches", "it was ep") */
         const FROM = { touch: '↩️ Pullback', o: '📈 Morning', n: '📊 Not in trend', p: '🎯 Pattern', l: '🚀 Launch', e: '⚡ EP', b: '↩️ Pullback', d: '🔻 Short', h: '👀 Heads-up', m: '⏰ Pre-market', t: '🔥 Themes', g: '👥 Groups' };
@@ -6235,9 +6240,9 @@ defCalc('industry_perf', {
           const EK = { power: 'power', ep: 'ep', epr10: 'epp', epb10: 'epp', epr21: 'epp', epb21: 'epp', eprgr: 'epp', epbgr: 'epp', gdr: 'epp', gdb: 'epp', hve: 'hve', hve950: 'hve' };
           const PK = { breakout: 'bo', basebreak: 'bo', flattop: 'flat', confirm: 'conf', gapbase: 'gob', gob1: 'gob', gob3: 'gob', gob5: 'gob', gob950: 'gob', gob2x: 'gob', gobopen: 'gob', pop: 'pop', s3: 's3', trend: 'trend' };
           const HK = { start: 'start', newsgap: 'news', early: 'early', near: 'early', ema21zone: 'e21', zone: 'zone', reclaimbo: 'back', rangebo: 'range', gob950: 'gob', gob2x: 'gob', ebdr: 'short', ebdr2: 'short', parag: 'short' };
-          const TY = code === 'e' ? [['power', 'Power day'], ['ep', 'EP'], ['epp', 'EP pullback'], ['hve', 'HVE'], ['other', 'Other']] : code === 'p' ? [['bo', 'Breakout'], ['flat', 'Flat top'], ['conf', 'Breakout confirmed'], ['gob', 'Gap out of base'], ['pop', 'Pop'], ['s3', '3-SETUPS'], ['trend', 'TREND'], ['other', 'Other']] : code === 'z' ? [['touch', 'Touched buy point'], ['o', '📈 Morning'], ['n', '📊 Not in trend'], ['p', '🎯 Pattern'], ['l', '🚀 Launch'], ['e', '⚡ EP'], ['b', '↩️ Pullback'], ['d', '🔻 Short']]
+          const TY = code === 'e' ? [['power', 'Power day'], ['ep', 'EP'], ['epp', 'EP pullback'], ['hve', 'HVE'], ['other', 'Other']] : code === 'p' ? [['bo', 'Breakout'], ['flat', 'Flat top'], ['conf', 'Breakout confirmed'], ['gob', 'Gap out of base'], ['pop', 'Pop'], ['s3', '3-SETUPS'], ['trend', 'TREND'], ['other', 'Other']] : code === 'z' ? [['touch', 'Touched buy point'], ['e21', '👀 21 EMA heads-up'], ['o', '📈 Morning'], ['n', '📊 Not in trend'], ['p', '🎯 Pattern'], ['l', '🚀 Launch'], ['e', '⚡ EP'], ['b', '↩️ Pullback'], ['d', '🔻 Short']]
             : [['start', 'Start day'], ['news', 'News gap'], ['early', 'Early gap'], ['e21', '21 EMA'], ['zone', 'Retest zone'], ['back', 'Back over level'], ['range', 'Falling range'], ['gob', 'Gap out of base'], ['short', 'Short ready'], ['other', 'Other']];
-          const tyOf = code === 'e' ? (x) => (/^[^—]* POWER DAY/.test(x) ? 'power' : EK[lineKey(x).split(':')[1] || ''] || 'other') : code === 'p' ? (x) => PK[lineKey(x).split(':')[1] || ''] || 'other' : code === 'z' ? (x) => (/:touch$/.test(lineKey(x)) ? 'touch' : boxOf0(x)) : (x) => HK[lineKey(x).split(':')[1] || ''] || 'other';
+          const tyOf = code === 'e' ? (x) => (/^[^—]* POWER DAY/.test(x) ? 'power' : EK[lineKey(x).split(':')[1] || ''] || 'other') : code === 'p' ? (x) => PK[lineKey(x).split(':')[1] || ''] || 'other' : code === 'z' ? (x) => (/:touch$/.test(lineKey(x)) ? 'touch' : /:ema21zone$/.test(lineKey(x)) ? 'e21' : boxOf0(x)) : (x) => HK[lineKey(x).split(':')[1] || ''] || 'other';
           const TKEY = code === 'e' ? 'radar-alerts-eptype' : code === 'p' ? 'radar-alerts-pattype' : code === 'z' ? 'radar-alerts-droptype' : 'radar-alerts-headtype';
           const n = {}; lines.forEach((o) => { const t = tyOf(o.x); n[t] = (n[t] || 0) + 1; });
           let cur = 'all'; try { cur = localStorage.getItem(TKEY) || 'all'; } catch (e) { /* private window */ }

@@ -77,6 +77,9 @@ Alerts, each stock and kind once a day (alerts.json keeps what was sent, on the 
               falling line (ARM Apr 8 2026)
   ema21zone   a heads-up: a stock set up for a 21 EMA entry in its base (scanner/launch.py ema21_watch) trades down to its
               21 EMA (a quarter ADR over it or under it)
+              At the close (from 4:00 PM) one that closed under that 21 EMA moves to the portal's ↓ Dropped out (the user,
+              Dec 7 2026, ADMA Dec 4 2026: heads-up 9:37 at $13.22, the 21 EMA $13.06, closed $12.97: "if it goes to the drop
+              box, which means ... it's not valid"); closed over it, it stays a heads-up (ema21_close)
   ema21       from 3:45 PM: today's low went under the 21 EMA and under the open, and it trades back over it in the upper
               half of the day: the 21 EMA retest holding into the close (after a controlled pullback, the closes held
               over it: TTAN Oct 29 2026, ARM May 18) or the undercut & reclaim (after 2 closes under it, strong: SMCI Jun
@@ -1701,6 +1704,31 @@ def update_holding(state, found, live, doc, now):
     now_ = sorted({a[0] for a in found if is_trigger(a[0], a[1]) and not a[0].startswith(("grp:", "thm:", "summary:"))})
     state["hold"] = {"at": t, "keys": held, "now": now_}
     return out
+
+
+def ema21_close(state, live, doc, now):
+    """the 21 EMA heads-up in true state at the close (the user, Dec 7 2026: ADMA Dec 4 2026, "at its 21 EMA in the base"
+    9:37 at $13.22, the 21 EMA $13.06, closed $12.97 under it and stayed in 👀 Heads-ups: "if it goes to the drop box,
+    which means ... it's not valid"): from 4:00 PM, a stock that got it today and closed under the 21 EMA it was alerted
+    on (the last close's: a close under it is under today's 21 EMA too) goes to ↓ Dropped out (alerts.json lost, why
+    close21, with the close and that 21 EMA); closed over it, it stays a heads-up. Not during the day: the heads-up
+    itself fires at or under the 21 EMA. Its buy (the close back over it from 3:45 PM) is a trigger, checked as always"""
+    if (now.hour, now.minute) < (16, 0):
+        return
+    lost = state.setdefault("lost", {})
+    for it in state.get("items", []):
+        key = it.get("key", "")
+        if not key.endswith(":ema21zone"):
+            continue
+        sym = key.split(":")[0]
+        q, e21 = (live.get("rows") or {}).get(sym), row_of(doc, sym).get("ema21")
+        if not q or not q[0] or not e21:
+            continue
+        px = round(q[0], 2)
+        if px < e21:
+            lost.setdefault(key, {"at": f"{now:%H:%M}", "price": px, "why": "close21", "ema21": round(e21, 2)})
+        elif (lost.get(key) or {}).get("why") == "close21":
+            del lost[key]
 
 
 # ───────── morning breakouts (the user, Nov 9 2026) ─────────
@@ -3762,6 +3790,10 @@ def main():
                 print(f"{now:%H:%M} {title}: {msg}")
         except Exception as e:                      # never at the cost of the alerts
             print(f"holding not updated: {e!r}", file=sys.stderr)
+        try:
+            ema21_close(state, live, doc, now)      # the 21 EMA heads-ups at the close: under it = ↓ Dropped out
+        except Exception as e:
+            print(f"21 EMA close check not done: {e!r}", file=sys.stderr)
     state["ep_orh"] = dict(_EP_ORH)
     json.dump(state, open(state_p, "w"), indent=1)
     print(f"alerts: {len(out_)} new, {len(state['sent'])} today" + ("" if topic else " (no NTFY_TOPIC: logged, not sent)"))

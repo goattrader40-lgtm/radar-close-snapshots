@@ -123,6 +123,11 @@ def end_of_day(day, key, kind, title):
         return ("Dropped", "", None)
     if base == "hve950":
         return ("Held", "", None)
+    # the 21 EMA heads-up that closed under its 21 EMA (the user, Dec 7 2026, ADMA Dec 4 2026 closed $12.97 under $13.06):
+    # the job moves it to ↓ Dropped out at the close (alerts.py ema21_close: lost, why close21)
+    l21 = (day.get("lost") or {}).get(key) if base == "ema21zone" else None
+    if isinstance(l21, dict) and l21.get("why") == "close21":
+        return ("Dropped", "", l21.get("price"))
     if kind != "trigger":
         return ("heads-up", "", None)
     if "lost" not in day:                           # a day saved before Dec 6 2026: the state wasn't kept
@@ -240,7 +245,8 @@ def build_xlsx(out_dir):
         "BACK ON: the alert met its rules again later that day (its first alert has its own row).",
         "End of day: where a trigger stood at the close (the job's own check, the same as the portal's boxes): Dropped = out of its",
         "box, Held = still meeting its rules; heads-up = not tracked. A failed",
-        "try ('touched its buy point, back under', a gap out of base OUT) is Dropped. Days saved before Dec 7 2026 have it only from Dec 4 on.",
+        "try ('touched its buy point, back under', a gap out of base OUT) is Dropped, and so is a 21 EMA heads-up",
+        "('at its 21 EMA') that closed under its 21 EMA (from Dec 7 2026). Days saved before Dec 7 2026 have it only from Dec 4 on.",
         "Theme / group, Group rank, RS: as the alerts saw them (the evening scan before that morning): the best-ranked of the",
         "stock's themes and its industry group (an industry's '· other' leftover group only with no ranked theme); ★ Top = top 3%,",
         "Strong = 3-10%. RS = market rank 1-99.",
