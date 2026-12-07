@@ -33,14 +33,32 @@ VARS = (0.25, 0.5, 1.5)
 LAST_BAR = 375                       # 3:45 PM
 
 
+def cat(a, j, e, lo):
+    """the 2-year check's own measures (scanner/probe_catalyst.py, the engine's signals): bought at e on day j, low lo"""
+    st = a.st
+    h, c, n = st.h, st.c, st.c.size
+    return dict(ran10=bool(h[j + 1:j + 21].max(initial=0) >= e * 1.1), ran20=bool(h[j + 1:j + 21].max(initial=0) >= e * 1.2),
+                fail5=bool((c[j + 1:j + 6] < lo).any()), r20=100 * (c[j + 20] / e - 1) if j + 20 < n else None)
+
+
+def csum(xs):
+    xs = [x for x in xs if "ran10" in x]
+    if not xs:
+        return None
+    r20 = [x["r20"] for x in xs if x["r20"] is not None]
+    return dict(n=len(xs), ran10=round(100 * np.mean([x["ran10"] for x in xs])), ran20=round(100 * np.mean([x["ran20"] for x in xs])),
+                fail5=round(100 * np.mean([x["fail5"] for x in xs])), med20=round(float(np.median(r20)), 1) if r20 else None)
+
+
 def summ(xs):
     if not xs:
         return None
     R = np.array([x["r"] for x in xs])
+    top1 = np.sort(R)[:max(1, int(len(R) * 0.99))]
     eq = np.cumsum(R)
     dd = float((np.maximum.accumulate(np.concatenate([[0], eq])) - np.concatenate([[0], eq])).max())
     return dict(n=len(xs), win=round(100 * float(np.mean(R > 0))), avg_r=round(float(R.mean()), 2), med_r=round(float(np.median(R)), 2),
-                total_r=round(float(R.sum()), 1), worst_drop_r=round(dd, 1), sold10=round(100 * float(np.mean([x["sold"] for x in xs]))),
+                total_r=round(float(R.sum()), 1), avg_r_no_top1pct=round(float(top1.mean()), 2), worst_drop_r=round(dd, 1), sold10=round(100 * float(np.mean([x["sold"] for x in xs]))),
                 risk=round(float(np.median([x["risk"] for x in xs])), 1), stopped5=round(100 * float(np.mean([x["stopped5"] for x in xs]))))
 
 
@@ -74,6 +92,7 @@ def main():
                      gap=bool(o[j] > top), closed_over=bool(c[j] > top), rv=round(float(a.rv[j]), 2),
                      over50=bool(c[j - 1] > a.e50[j - 1]))
             sc = P5.score(a, j, buy, float(l[j]), []) if l[j] < buy else None
+            x.update(cat(a, j, float(c[j]), float(l[j])))      # as the engine's signals: bought at the close
             if sc:
                 x.update(r=sc["r"], sold=sc["sold"], risk=sc["risk"], stopped5=sc["stopped5"], ret=sc["ret"], maxg20=sc["maxg20"])
             bos.append(x)
@@ -139,7 +158,7 @@ def main():
                 rc[v]["buy, not scored"] += 1
                 continue
             rc[v]["buy " + t["how"]] += 1
-            res[v].append(dict(sym=x["sym"], breakout=x["day"], day=st.dates[k], px=round(px, 2), stop=round(stop, 2), band=[x["bottom"], x["top"]],
+            res[v].append(dict(**cat(a, k, px, stop), sym=x["sym"], breakout=x["day"], day=st.dates[k], px=round(px, 2), stop=round(stop, 2), band=[x["bottom"], x["top"]],
                                adr=x["adr"], how=t["how"], time=t["time"], r=round(sc["r"], 2), sold=sc["sold"], risk=round(sc["risk"], 1),
                                stopped5=sc["stopped5"], ret=sc["ret"]))
     nd = len(days_in)
@@ -147,7 +166,7 @@ def main():
     def bsum(xs):
         xs_ = [x for x in xs if "r" in x]
         s = summ(xs_) or {}
-        s.update(breakouts=len(xs), per_day=round(len(xs) / nd, 2), max_day=max(collections.Counter(x["day"] for x in xs).values()) if xs else 0,
+        s.update(engine_measures_at_the_close=csum(xs), breakouts=len(xs), per_day=round(len(xs) / nd, 2), max_day=max(collections.Counter(x["day"] for x in xs).values()) if xs else 0,
                  closed_over=round(100 * float(np.mean([x["closed_over"] for x in xs]))) if xs else None,
                  gap=round(100 * float(np.mean([x["gap"] for x in xs]))) if xs else None,
                  wick=round(100 * float(np.mean([bool(x["wick"]) for x in xs]))) if xs else None)
@@ -155,7 +174,7 @@ def main():
 
     def rsum(xs):
         s = summ(xs) or {}
-        s.update(buys=len(xs), per_day=round(len(xs) / nd, 3), by15=sum(1 for x in xs if x["how"] == "15-min"))
+        s.update(engine_measures=csum(xs), buys=len(xs), per_day=round(len(xs) / nd, 3), by15=sum(1 for x in xs if x["how"] == "15-min"))
         return s
     out = dict(
         about=__doc__, sessions=nd, first=first, last=cal[-1], counts=dict(counts),
@@ -166,7 +185,7 @@ def main():
         retests={str(v): dict(counts=dict(rc[v]), all_35=rsum(res[v]), adr4=rsum([t for t in res[v] if t["adr"] >= 4]))
                  for v in VARS},
         ptrn=[x for x in bos if x["sym"] == "PTRN"][-3:] + [t for v in VARS for t in res[v] if t["sym"] == "PTRN"][-3:],
-        breakout_list=sorted(bos, key=lambda x: x["day"])[-400:],
+        breakout_list=sorted(bos, key=lambda x: x["day"]),
         trades={str(v): sorted(res[v], key=lambda t: t["day"]) for v in VARS})
     json.dump(out, open(a_.out, "w"), default=lambda o: o.item() if hasattr(o, "item") else str(o))
     print(json.dumps(out["breakouts"]["adr4"]), json.dumps({v: out["retests"][v]["adr4"] for v in out["retests"]}), flush=True)
