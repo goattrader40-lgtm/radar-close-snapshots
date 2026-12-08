@@ -11,6 +11,11 @@
 //   6    EP GAP RETEST BUY      sessions 1-30 after the EP day, 5-minute candles (the EP day's zone), at most 2 touch days;
 //                               a zone that doesn't hold (a close under it) hands over to the next zone below it
 // The zone of #3 and #6: the HIGHEST base the open cleared (6-month, 3-month, 1-month, else the gap-down area); a box.
+//   On the EP day itself (intraday) the purple box shows LIVE, the minute the EP / POWER DAY rules are met (gap, volume
+//   pace ...); if the day doesn't close as an EP, it is gone the next morning.
+// The resistance zone above the EP day (orange box): the first base over the EP day's high: 1-month, 3-month, 6-month,
+//   52-week, 2-year, 4-year, all-time high (bodies' top - highest high); live on the EP day (moves with the day's high),
+//   then fixed; ended on the first daily close over it. None at an all-time high.
 // BUY only (no READY alerts).
 // USE (daily chart: the zone boxes and the EP day lines only): a 1-minute or 5-minute chart, regular hours (RTH), US stocks. Every touch, low, VWAP and the opening range are read
 //      on 1-minute bars (on a 5-minute chart the script fetches the minutes inside each candle); the 5- and 15-minute
@@ -31,6 +36,7 @@ onP10 = input.bool(true, "4    EP PULLBACK BUY - 10 EMA",   group = gA)
 onP21 = input.bool(true, "5    EP PULLBACK BUY - 21 EMA",   group = gA)
 onGR  = input.bool(true, "6    EP GAP RETEST BUY",          group = gA)
 showLv = input.bool(true, "Show the levels on the chart", group = "Show")
+showRes = input.bool(true, "Resistance zone above the EP day", group = "Show")
 gL = "EP day lines (from the newest EP day, flat, to the right)"
 lnH = input.bool(true, "EP day high",  group = gL)
 lnL = input.bool(true, "EP day low",   group = gL)
@@ -105,6 +111,24 @@ f_zone() =>
                     rHi := top
                     rHc := math.max(open[k], close[k])
     [rHi, rHc, kind]
+
+// the resistance zone over a high (the user, Dec 8 2026): the first base whose highest high is over it, in the order
+// 1-month, 3-month, 6-month, 52-week, 2-year, 4-year, all-time (hs / bs: each base's highest high / bodies' top, before
+// the day). Named after the longest base with that same high (LSCC Dec 3 2026: 6-month = 52-week high $157.01).
+f_res(float hRef, float[] hs, float[] bs) =>
+    int k = -1
+    for i = 0 to array.size(hs) - 1
+        x = array.get(hs, i)
+        if k < 0 and not na(x) and x > hRef
+            k := i
+    int lab = k
+    if k >= 0 and k < array.size(hs) - 1
+        for i = k + 1 to array.size(hs) - 1
+            if array.get(hs, i) == array.get(hs, k)
+                lab := i
+    float rh = k < 0 ? na : array.get(hs, k)
+    float rb = k < 0 ? na : math.min(nz(array.get(bs, lab), array.get(bs, k)), rh)
+    [rh, rb, lab]
 
 // the newest EP day of the last 30 sessions and its plays, as of THIS day's close (scanner/launch.py write_ep_pullback)
 f_ep(isEP, e10, e21, adr, zHi, zHc, zMon, H6, B6, H3, B3, H1, C1) =>
@@ -244,13 +268,35 @@ f_daily() =>
     eH = ta.valuewhen(isEP, high, 0)
     eL = ta.valuewhen(isEP, low, 0)
     eC = ta.valuewhen(isEP, close, 0)
+    // the resistance zone over the EP day's high: the bases before each day (the live EP day reads them too)
+    lh12 = ta.highest(high, 252)[1]
+    lb12 = ta.highest(math.max(open, close), 252)[1]
+    lh24 = ta.highest(high, 504)[1]
+    lb24 = ta.highest(math.max(open, close), 504)[1]
+    lh48 = ta.highest(high, 1008)[1]
+    lb48 = ta.highest(math.max(open, close), 1008)[1]
+    lhA = ta.max(high)[1]
+    lbA = ta.max(math.max(open, close))[1]
+    [rH, rB, rK] = f_res(high, array.from(sH1, sH3, sH6, lh12, lh24, lh48, lhA), array.from(sC1, sB3, sB6, lb12, lb24, lb48, lbA))
+    var float rTop = na
+    var bool rDone = true
+    if isEP
+        rTop := rH
+        rDone := na(rH)                              // an all-time high: no resistance
+    else if not rDone and close > rTop
+        rDone := true                                // a daily close over it: cleared
+    eRH = ta.valuewhen(isEP, rH, 0)
+    eRB = ta.valuewhen(isEP, rB, 0)
+    eRK = ta.valuewhen(isEP, rK, 0)
     // [1] = yesterday (the last close); the zone of TODAY uses today's open and older bars only
     [close[1], e50[1], lo52[1], mHc[1], mHi[1], adr[1], fzHi, fzHc, fzMon,
      n[1], c0[1], l0[1], pc[1], gb[1], gt[1], fl[1], ok10[1], ok21[1], cont21[1], prior21[1], e10[1], e10[2], e21[1], e21[2],
-     zh[1], zc[1], zm[1], ztl[1], okGR[1], contGR[1], priorGR[1], et[1], eT[1], eO[1], eH[1], eL[1], eC[1]]
+     zh[1], zc[1], zm[1], ztl[1], okGR[1], contGR[1], priorGR[1], et[1], eT[1], eO[1], eH[1], eL[1], eC[1],
+     sH1, sC1, sH3, sB3, sH6, sB6, lh12, lb12, lh24, lb24, lh48, lb48, lhA, lbA, eRH[1], eRB[1], eRK[1], rDone[1]]
 
 [yC, yE50, yLo52, hc21, hi21, yADR, tZHi, tZHc, tZM, epN, C0, L0, PC, GB, GT, FLOOR, p10ok, p21ok, p21cont, p21prior, yE10, yE10p, yE21, yE21p,
-     zHi, zHc, zMonth, zTL, grOk, grCont, grPrior, zEpT, epT, epO, epH, epL, epC] =
+     zHi, zHc, zMonth, zTL, grOk, grCont, grPrior, zEpT, epT, epO, epH, epL, epC,
+     q1H, q1B, q3H, q3B, q6H, q6B, q12H, q12B, q24H, q24B, q48H, q48B, qAH, qAB, epRH, epRB, epRK, epRDone] =
      request.security(syminfo.tickerid, "D", f_daily(), lookahead = barmerge.lookahead_on)
 
 // ═════════ the 1-minute engine ═════════
@@ -268,11 +314,14 @@ f_hhmm(m) =>
     str.tostring(hh > 12 ? hh - 12 : hh) + ":" + str.tostring((570 + m) % 60, "00")
 f_px(x) => "$" + str.tostring(x, "#.00")
 f_zname(k) => k == 6 ? "6 MONTH" : k == 3 ? "3 MONTH" : k == 1 ? "1 MONTH" : "gap-down zone"
+f_rname(k) => k == 0 ? "1 MONTH" : k == 1 ? "3 MONTH" : k == 2 ? "6 MONTH" : k == 3 ? "52-WEEK HIGH" : k == 4 ? "2-YEAR HIGH" : k == 5 ? "4-YEAR HIGH" : "ALL-TIME HIGH"
 
 // the state (kept from minute to minute)
 var int lastM = na
 var float dOpen = na
 var float dLow = na
+var float dHigh = na
+var bool epToday = false                // the EP / POWER DAY rules were met today (the live EP day: its boxes show)
 var float cumPV = 0.0
 var float cumVV = 0.0
 var matrix<float> curve = matrix.new<float>(NPACE, NSLOT, na)
@@ -365,6 +414,8 @@ if nI > 0
             if nd
                 dOpen := o
                 dLow := l
+                dHigh := h
+                epToday := false
                 cumPV := 0.0
                 cumVV := 0.0
                 row := (row + 1) % NPACE
@@ -398,6 +449,7 @@ if nI > 0
                 grTLow := na
             // today so far
             dLow := math.min(dLow, l)
+            dHigh := math.max(dHigh, h)
             lowNow = dLow
             cumPV += v * (h + l + c) / 3
             cumVV += v
@@ -433,6 +485,8 @@ if nI > 0
                      "x for the time of day · 21-day closing high " + f_px(hc21) + (openedUnder ? " (opened under it; 3-min ORH " + f_px(orh) + ")" : "") +
                      " · stop: the day's low " + f_px(lowNow), alert.freq_all)
                 sent += "EP;"
+            if epOk and conf
+                epToday := true
             if onEP and epOk and conf and not epShown
                 epShown := true
                 mkEP := true
@@ -611,22 +665,88 @@ var box bxGD = na
 if isIntra and onGD and showLv and cRTH and cm == 0 and not na(tZHi) and 100 * (open / yC - 1) >= EP_GAP and open >= MIN_PX and open > yE50
     bxGD := box.new(time, tZHi, time + GD_LAST_END * 60000, tZHc, xloc = xloc.bar_time, bgcolor = color.new(color.green, 85),
          border_color = color.green, text = "#3 " + f_zname(tZM), text_size = size.small, text_color = color.green, text_halign = text.align_left)
+// a new session on an intraday chart
+var int lastCm = na
+dayStart = isIntra and cRTH and (na(lastCm) or lastCm < 0 or lastCm >= 390 or cm < lastCm)
+lastCm := cm
+var int dayT = na
+if dayStart
+    dayT := time
 var box bxGR = na
 var int bxKey = na
+var box bxLive = na                                    // #6 box drawn live on the EP day (the user, Dec 8 2026)
 grBox = onGR and showLv and epN >= 1 and grOk and not na(zHi)
 if grBox and (na(bxGR) or bxKey != zEpT)
     if not na(bxGR)                                    // a newer EP: the old zone box stays, ended here
         box.set_extend(bxGR, extend.none)
         box.set_right(bxGR, time)
-    bxGR := box.new(zEpT, zHi, zEpT + 60000, zHc, xloc = xloc.bar_time, extend = extend.right, bgcolor = color.new(color.purple, 85),
-         border_color = color.purple, text = "#6 " + f_zname(zMonth) + " retest zone", text_size = size.small, text_color = color.purple,
-         text_halign = text.align_left)
+    zText = "#6 " + f_zname(zMonth) + " retest zone"
+    if not na(bxLive) and epN == 1                     // yesterday's live box: the EP is confirmed, it stays
+        bxGR := bxLive
+        box.set_top(bxGR, zHi)
+        box.set_bottom(bxGR, zHc)
+        box.set_text(bxGR, zText)
+        bxLive := na
+    else
+        bxGR := box.new(zEpT, zHi, zEpT + 60000, zHc, xloc = xloc.bar_time, extend = extend.right, bgcolor = color.new(color.purple, 85),
+             border_color = color.purple, text = zText, text_size = size.small, text_color = color.purple, text_halign = text.align_left)
     bxKey := zEpT
 else if not grBox and not na(bxGR)                     // the zone is done (2 touch days, a close under it, 30 sessions):
     box.set_extend(bxGR, extend.none)                  // the box stays on the chart, ended here
     box.set_right(bxGR, time)
     bxGR := na
     bxKey := na
+if dayStart and not na(bxLive)                         // yesterday didn't close as an EP: its live box goes
+    box.delete(bxLive)
+    bxLive := na
+if isIntra and onGR and showLv and epToday and na(bxLive) and not na(tZHi)
+    bxLive := box.new(dayT, tZHi, dayT + 60000, tZHc, xloc = xloc.bar_time, extend = extend.right, bgcolor = color.new(color.purple, 85),
+         border_color = color.purple, text = "#6 " + f_zname(tZM) + " retest zone (EP today, live)", text_size = size.small,
+         text_color = color.purple, text_halign = text.align_left)
+
+// ───────── the resistance zone above the EP day (the user, Dec 8 2026) ─────────
+// Live on the EP day (intraday): the first base over the day's high so far; it moves up when the high clears it. From the
+// next session: fixed at the EP day's high, from the EP day to the right, until a daily close over it (then ended, kept).
+var box bxR = na
+var int bxRKey = na
+var box bxRLive = na
+resOn = showRes and showLv and not na(epT) and not na(epRH) and not epRDone
+if resOn and (na(bxR) or bxRKey != epT)
+    if not na(bxR)
+        box.set_extend(bxR, extend.none)
+        box.set_right(bxR, time)
+    rText = "resistance: " + f_rname(epRK) + " " + f_px(epRB) + "-" + f_px(epRH)
+    if not na(bxRLive) and epN == 1
+        bxR := bxRLive
+        box.set_top(bxR, epRH)
+        box.set_bottom(bxR, epRB)
+        box.set_text(bxR, rText)
+        bxRLive := na
+    else
+        bxR := box.new(int(epT), epRH, int(epT) + 60000, epRB, xloc = xloc.bar_time, extend = extend.right, bgcolor = color.new(color.orange, 85),
+             border_color = color.orange, text = rText, text_size = size.small, text_color = color.orange, text_halign = text.align_left)
+    bxRKey := int(epT)
+else if not resOn and not na(bxR)                      // cleared (a daily close over it): the box stays, ended here
+    box.set_extend(bxR, extend.none)
+    box.set_right(bxR, time)
+    bxR := na
+    bxRKey := na
+if dayStart and not na(bxRLive)
+    box.delete(bxRLive)
+    bxRLive := na
+if isIntra and showRes and showLv and epToday and not na(dHigh)
+    [lRH, lRB, lRK] = f_res(dHigh, array.from(q1H, q3H, q6H, q12H, q24H, q48H, qAH), array.from(q1B, q3B, q6B, q12B, q24B, q48B, qAB))
+    lText = "resistance: " + f_rname(lRK) + " " + f_px(lRB) + "-" + f_px(lRH) + " (EP today, live)"
+    if na(lRH)                                         // the day's high is an all-time high: no resistance
+        box.delete(bxRLive)
+        bxRLive := na
+    else if na(bxRLive)
+        bxRLive := box.new(dayT, lRH, dayT + 60000, lRB, xloc = xloc.bar_time, extend = extend.right, bgcolor = color.new(color.orange, 85),
+             border_color = color.orange, text = lText, text_size = size.small, text_color = color.orange, text_halign = text.align_left)
+    else
+        box.set_top(bxRLive, lRH)
+        box.set_bottom(bxRLive, lRB)
+        box.set_text(bxRLive, lText)
 
 // ───────── EP day lines (the user, Dec 7 2026): the newest EP day's high, low, open and close, flat lines from the EP day
 // to the right; a new EP day moves them. They show from the session after the EP day (the EP day's bar is done). ─────────
