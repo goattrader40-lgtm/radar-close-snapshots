@@ -16,10 +16,10 @@
 //   pace ...); if the day doesn't close as an EP, it is gone the next morning.
 //   The purple box (the highest zone) and the dashed 1-month box under it stay until a daily close under their bottom
 //   (PD Dec 4 2026: $15.52-15.72); the #6 buy keeps its own rules (no buy after a close under the zone's top).
-// The resistance zones above the EP day (orange boxes): the resistance = the first swing high over the EP day's high
-//   (each swing high higher than the ones nearer in time, then the 4-year and all-time high), and the upper resistance =
-//   the next one (FTNT Dec 3 2026: 2 MONTH $185.00-186.32, then 2 MONTH / ATH $196.73-197.13); live on the EP day (they
-//   move with the day's high), then fixed; each ended on the first daily close over it. None at an all-time high.
+// The resistance zones above the EP day (orange boxes): the resistance and the upper resistance = the first two swing
+//   highs over the EP day's high and every close since (each higher than the ones nearer in time, the whole history, then
+//   the all-time high), as of the last close: a cleared one is gone and the next one moves up, a high made after the EP
+//   day counts (ZS Dec 8 2026: $302.75-309.58, the Dec 3 high); live on the EP day (over the day's high so far).
 // BUY only (no READY alerts).
 // USE (daily chart: the zone boxes and the EP day lines only): a 1-minute or 5-minute chart, regular hours (RTH), US stocks. Every touch, low, VWAP and the opening range are read
 //      on 1-minute bars (on a 5-minute chart the script fetches the minutes inside each candle); the 5- and 15-minute
@@ -128,10 +128,12 @@ f_zone() =>
 NLV = 8
 f_age(k) => k <= 21 ? "1 MONTH" : k <= 42 ? "2 MONTH" : k <= 63 ? "3 MONTH" : k <= 126 ? "6 MONTH" : k <= 252 ? "1 YEAR" :
      str.tostring(math.ceil(k / 252)) + " YEAR"
-f_levels(h12, h24, h48, hA, bA) =>
+f_levels(h12, h24, h48, hA, bA, float postRef) =>
     var float[] pvH = array.new_float()               // the swing highs so far (confirmed 3 days later), oldest first
     var float[] pvB = array.new_float()
     var int[] pvI = array.new_int()
+    var int[] pvT = array.new_int()
+    var float[] pvC = array.new_float()                // the highest close of the swing day and the days next to it
     float[] lh = array.new_float()
     float[] lb = array.new_float()
     string[] ln = array.new_string()
@@ -170,6 +172,73 @@ f_levels(h12, h24, h48, hA, bA) =>
         array.push(pvH, high[3])
         array.push(pvB, math.min(math.max(open[2], close[2], open[3], close[3], open[4], close[4]), high[3]))
         array.push(pvI, bar_index - 3)
+        array.push(pvT, time[3])
+        array.push(pvC, math.min(math.max(close[2], close[3], close[4]), high[3]))
+    // the resistance and upper resistance at THIS day's close after an EP (postRef = the EP high or the highest close
+    // since, the higher): the first two swing highs over it, walking back from this day (the 2 newest days with at least
+    // one day after them first, then the confirmed ones), each higher than the ones nearer in time, then the all-time
+    // high. Highs made after the EP day count (ZS Dec 8 2026: the Dec 3 high $309.58, zone $302.75-309.58), a cleared one
+    // (a close over it) is gone. [high, body top, name, its day]
+    float aH = na
+    float aB = na
+    string aN = ""
+    int aT = na
+    float aC = na
+    float bH = na
+    float bB = na
+    string bN = ""
+    int bT = na
+    float bC = na
+    if bar_index > 10 and not na(postRef) and (na(hA) or postRef < hA)
+        float[] fh = array.new_float()
+        float[] fb = array.new_float()
+        string[] fn = array.new_string()
+        int[] ft = array.new_int()
+        float[] fc = array.new_float()
+        float run = postRef
+        for k = 1 to 2
+            hk = high[k]
+            bool piv = hk > math.max(high[k + 1], high[k + 2], high[k + 3]) and hk >= high[0] and (k == 1 or hk >= high[1])
+            if piv and hk > run and array.size(fh) < 2
+                run := hk
+                array.push(fh, hk)
+                array.push(fb, math.min(math.max(open[k - 1], close[k - 1], open[k], close[k], open[k + 1], close[k + 1]), hk))
+                array.push(fn, f_age(k) + (hk >= hA ? " / ATH" : hk >= h12 ? " / 52W" : ""))
+                array.push(ft, time[k])
+                array.push(fc, math.min(math.max(close[k - 1], close[k], close[k + 1]), hk))
+        n2 = array.size(pvH)
+        if n2 > 0
+            for q = n2 - 1 to 0
+                if array.size(fh) >= 2
+                    break
+                hk = array.get(pvH, q)
+                if hk > run
+                    k = bar_index - array.get(pvI, q)
+                    run := hk
+                    array.push(fh, hk)
+                    array.push(fb, array.get(pvB, q))
+                    array.push(fn, f_age(k) + (hk >= hA ? " / ATH" : hk >= h48 and k <= 1008 ? " / 4Y" : hk >= h24 and k <= 504 ? " / 2Y" :
+                         hk >= h12 and k <= 252 ? " / 52W" : ""))
+                    array.push(ft, array.get(pvT, q))
+                    array.push(fc, array.get(pvC, q))
+        if array.size(fh) < 2 and not na(hA) and hA > run
+            array.push(fh, hA)
+            array.push(fb, bA)
+            array.push(fn, "ALL-TIME HIGH")
+            array.push(ft, int(na))
+            array.push(fc, bA)
+        if array.size(fh) >= 1
+            aH := array.get(fh, 0)
+            aB := array.get(fb, 0)
+            aN := array.get(fn, 0)
+            aT := array.get(ft, 0)
+            aC := array.get(fc, 0)
+        if array.size(fh) >= 2
+            bH := array.get(fh, 1)
+            bB := array.get(fb, 1)
+            bN := array.get(fn, 1)
+            bT := array.get(ft, 1)
+            bC := array.get(fc, 1)
     while array.size(lh) < NLV
         array.push(lh, na)
         array.push(lb, na)
@@ -177,7 +246,7 @@ f_levels(h12, h24, h48, hA, bA) =>
     [array.get(lh, 0), array.get(lh, 1), array.get(lh, 2), array.get(lh, 3), array.get(lh, 4), array.get(lh, 5), array.get(lh, 6),
      array.get(lh, 7), array.get(lb, 0), array.get(lb, 1), array.get(lb, 2), array.get(lb, 3), array.get(lb, 4), array.get(lb, 5),
      array.get(lb, 6), array.get(lb, 7), array.get(ln, 0), array.get(ln, 1), array.get(ln, 2), array.get(ln, 3), array.get(ln, 4),
-     array.get(ln, 5), array.get(ln, 6), array.get(ln, 7)]
+     array.get(ln, 5), array.get(ln, 6), array.get(ln, 7), aH, aB, aN, aT, aC, bH, bB, bN, bT, bC]
 // the first two levels over a high: the resistance and the upper resistance
 f_two(href, float[] hs, float[] bs, string[] ns) =>
     int k1 = -1
@@ -356,39 +425,44 @@ f_daily() =>
     lhA = ta.max(high)[1]
     lbA = ta.max(math.max(open, close))[1]
     hsArr = array.from(sH1, sH3, sH6, lh12, lh24, lh48, lhA)
-    [L1H, L2H, L3H, L4H, L5H, L6H, L7H, L8H, L1B, L2B, L3B, L4B, L5B, L6B, L7B, L8B, L1N, L2N, L3N, L4N, L5N, L6N, L7N, L8N] =
-         f_levels(lh12, lh24, lh48, lhA, lbA)
-    [d1H, d1B, d1N, d2H, d2B, d2N] = f_two(high, array.from(L1H, L2H, L3H, L4H, L5H, L6H, L7H, L8H),
-         array.from(L1B, L2B, L3B, L4B, L5B, L6B, L7B, L8B), array.from(L1N, L2N, L3N, L4N, L5N, L6N, L7N, L8N))
+    var float hcSince = na                           // the EP high, then the highest close since (a level under it is cleared)
+    if isEP
+        hcSince := high
+    else if not na(hcSince)
+        hcSince := math.max(hcSince, close)
+    [L1H, L2H, L3H, L4H, L5H, L6H, L7H, L8H, L1B, L2B, L3B, L4B, L5B, L6B, L7B, L8B, L1N, L2N, L3N, L4N, L5N, L6N, L7N, L8N,
+         R1H, R1B, R1N, R1T, R1C, R2H, R2B, R2N, R2T, R2C] = f_levels(lh12, lh24, lh48, lhA, lbA, hcSince)
+    // the TEST ZONE (the user, Dec 8 2026, ZS: "that resistance zone already broke out, now it should show as highest
+    // close and highest wick ... as a test zone"): a resistance cleared by a daily close over it becomes a test zone from
+    // its highest close to its highest wick (ZS: $260.45-267.87, Oct 26-27, cleared Dec 3 at $302.75), until a daily close
+    // under it; a higher one cleared later takes its place, a new EP clears it
+    var float tzH = na
+    var float tzC = na
+    var int tzT = na
+    var string tzN = ""
+    var bool tzOn = false
+    if isEP
+        tzOn := false
+    else if not na(R2H[1]) and close > R2H[1]
+        tzH := R2H[1]
+        tzC := R2C[1]
+        tzT := R2T[1]
+        tzN := R2N[1]
+        tzOn := true
+    else if not na(R1H[1]) and close > R1H[1]
+        tzH := R1H[1]
+        tzC := R1C[1]
+        tzT := R1T[1]
+        tzN := R1N[1]
+        tzOn := true
+    else if tzOn and close < tzC
+        tzOn := false
     // what kind of high the day's high is (the user, Dec 8 2026: "EP H / 1M ... EP H / 52W"): the longest base it is over
     int hk = -1
     for i = 0 to array.size(hsArr) - 1
         x = array.get(hsArr, i)
         if not na(x) and high > x
             hk := i
-    // the EP day's resistance and upper resistance (over its high), each until a daily close over its top
-    var float R1H = na
-    var float R1B = na
-    var string R1N = ""
-    var bool R1Done = true
-    var float R2H = na
-    var float R2B = na
-    var string R2N = ""
-    var bool R2Done = true
-    if isEP
-        R1H := d1H
-        R1B := d1B
-        R1N := d1N
-        R1Done := na(d1H)                            // an all-time high: no resistance
-        R2H := d2H
-        R2B := d2B
-        R2N := d2N
-        R2Done := na(d2H)
-    else
-        if not R1Done and close > R1H
-            R1Done := true                           // a daily close over it: cleared
-        if not R2Done and close > R2H
-            R2Done := true
     eHK = ta.valuewhen(isEP, hk, 0)
     var bool eHBeat = false                          // a day after the EP day traded over its high
     var float eHi = na
@@ -422,11 +496,11 @@ f_daily() =>
     [close[1], e50[1], lo52[1], mHc[1], mHi[1], adr[1], fzHi, fzHc, fzMon,
      n[1], c0[1], l0[1], pc[1], gb[1], gt[1], fl[1], ok10[1], ok21[1], cont21[1], prior21[1], e10[1], e10[2], e21[1], e21[2],
      zh[1], zc[1], zm[1], ztl[1], okGR[1], contGR[1], priorGR[1], et[1], eT[1], eO[1], eH[1], eL[1], eC[1],
-     L1H, L2H, L3H, L4H, L5H, L6H, L7H, L8H, L1B, L2B, L3B, L4B, L5B, L6B, L7B, L8B, L1N, L2N, L3N, L4N, L5N, L6N, L7N, L8N, R1H[1], R1B[1], R1N[1], R1Done[1], R2H[1], R2B[1], R2N[1], R2Done[1], eHK[1], eHBeat[1], e1H[1], e1C[1], eZH[1], eZB[1], eZK[1], zDone[1], oDone[1]]
+     L1H, L2H, L3H, L4H, L5H, L6H, L7H, L8H, L1B, L2B, L3B, L4B, L5B, L6B, L7B, L8B, L1N, L2N, L3N, L4N, L5N, L6N, L7N, L8N, R1H[1], R1B[1], R1N[1], R1T[1], R2H[1], R2B[1], R2N[1], R2T[1], tzH[1], tzC[1], tzT[1], tzN[1], tzOn[1], eHK[1], eHBeat[1], e1H[1], e1C[1], eZH[1], eZB[1], eZK[1], zDone[1], oDone[1]]
 
 [yC, yE50, yLo52, hc21, hi21, yADR, tZHi, tZHc, tZM, epN, C0, L0, PC, GB, GT, FLOOR, p10ok, p21ok, p21cont, p21prior, yE10, yE10p, yE21, yE21p,
      zHi, zHc, zMonth, zTL, grOk, grCont, grPrior, zEpT, epT, epO, epH, epL, epC,
-     tL1H, tL2H, tL3H, tL4H, tL5H, tL6H, tL7H, tL8H, tL1B, tL2B, tL3B, tL4B, tL5B, tL6B, tL7B, tL8B, tL1N, tL2N, tL3N, tL4N, tL5N, tL6N, tL7N, tL8N, epR1H, epR1B, epR1N, epR1Done, epR2H, epR2B, epR2N, epR2Done, epHK, epHBeat, ep1H, ep1C, epZH, epZB, epZK, epZDone, ep1Done] =
+     tL1H, tL2H, tL3H, tL4H, tL5H, tL6H, tL7H, tL8H, tL1B, tL2B, tL3B, tL4B, tL5B, tL6B, tL7B, tL8B, tL1N, tL2N, tL3N, tL4N, tL5N, tL6N, tL7N, tL8N, epR1H, epR1B, epR1N, epR1T, epR2H, epR2B, epR2N, epR2T, epTzH, epTzC, epTzT, epTzN, epTzOn, epHK, epHBeat, ep1H, ep1C, epZH, epZB, epZK, epZDone, ep1Done] =
      request.security(syminfo.tickerid, "D", f_daily(), lookahead = barmerge.lookahead_on)
 
 // ═════════ the 1-minute engine ═════════
@@ -823,7 +897,7 @@ f_endBox(bx, txt) =>
     box.set_text(bx, txt)
 if grBox and (na(bxGR) or bxKey != int(epT))
     if not na(bxGR)                                    // a newer EP: the old zone box stays, ended here
-        f_endBox(bxGR, "#6 " + f_zname(nz(bxKZ)) + " zone")
+        f_endBox(bxGR, "#6 " + f_zname(nz(bxKZ)) + (nz(bxKZ) == 0 ? "" : " zone"))
     if not na(bxLive) and epN == 1                     // yesterday's live box: the EP is confirmed, it stays
         bxGR := bxLive
         box.set_top(bxGR, epZH)
@@ -835,7 +909,7 @@ if grBox and (na(bxGR) or bxKey != int(epT))
     bxKey := int(epT)
     bxKZ := int(epZK)
 else if not grBox and not na(bxGR)                     // broken down (a daily close under it): the box stays, ended here
-    f_endBox(bxGR, "#6 " + f_zname(nz(bxKZ)) + " zone")
+    f_endBox(bxGR, "#6 " + f_zname(nz(bxKZ)) + (nz(bxKZ) == 0 ? "" : " zone"))
     bxGR := na
     bxKey := na
 if dayStart and not na(bxLive)                         // yesterday didn't close as an EP: its live box goes
@@ -864,12 +938,14 @@ else if not oneOn and not na(bx1M)
     bx1Key := na
 
 // ───────── the resistance zones above the EP day (the user, Dec 8 2026) ─────────
-// The resistance (the first level over the EP day's high) and the upper resistance (the next one), orange, from the EP
-// day to the right, each until a daily close over its top (then ended, kept with its name). Live on the EP day (intraday):
-// over the day's high so far, moving up when the high clears one; from the next session the EP day's own.
+// The resistance and the upper resistance, orange: the first two swing highs over the EP day's high and every close since
+// (f_levels), from their own day to the right, as of the last close: a cleared one (a close over it) is gone and the next
+// one moves up; a high made after the EP day counts (ZS: the Dec 3 high, $302.75-309.58). Live on the EP day (intraday):
+// over the day's high so far. A new EP replaces them.
 var box bxR = na
 var box bxR2 = na
-var int bxRKey = na
+var float kR1 = na
+var float kR2 = na
 var string bxRTxt = na
 var string bxR2Txt = na
 var box bxRLive = na
@@ -879,25 +955,36 @@ var string r2LiveTxt = na
 f_rTxt(up, n, b, h) => (up ? "upper resistance: " : "resistance: ") + n + " " + f_px(b) + "-" + f_px(h)
 f_rNew(t, h, b) => box.new(t, h, t + 60000, b, xloc = xloc.bar_time, extend = extend.right, bgcolor = color.new(color.orange, 85),
      border_color = color.orange, text_size = size.small, text_color = color.orange, text_halign = text.align_left)
-resNew = not na(epT) and bxRKey != int(epT)
-r1On = showRes and showLv and not epToday and not na(epT) and not na(epR1H) and not epR1Done
-r2On = showRes and showLv and not epToday and not na(epT) and not na(epR2H) and not epR2Done
-if resNew or not r1On
-    if not na(bxR)
-        f_endBox(bxR, bxRTxt)
-        bxR := na
-if resNew or not r2On
-    if not na(bxR2)
-        f_endBox(bxR2, bxR2Txt)
-        bxR2 := na
-if resNew
-    bxRKey := int(epT)
+r1On = showRes and showLv and not epToday and not na(epT) and not na(epR1H)
+r2On = showRes and showLv and not epToday and not na(epT) and not na(epR2H)
+if not na(bxR) and (not r1On or epR1H != kR1)          // cleared, moved, or a new EP: the old box goes
+    box.delete(bxR)
+    bxR := na
+if not na(bxR2) and (not r2On or epR2H != kR2)
+    box.delete(bxR2)
+    bxR2 := na
 if r1On and na(bxR)
-    bxR := f_rNew(int(epT), epR1H, epR1B)
+    bxR := f_rNew(na(epR1T) ? int(epT) : int(epR1T), epR1H, epR1B)
     bxRTxt := f_rTxt(false, epR1N, epR1B, epR1H)
+    kR1 := epR1H
 if r2On and na(bxR2)
-    bxR2 := f_rNew(int(epT), epR2H, epR2B)
+    bxR2 := f_rNew(na(epR2T) ? int(epT) : int(epR2T), epR2H, epR2B)
     bxR2Txt := f_rTxt(true, epR2N, epR2B, epR2H)
+    kR2 := epR2H
+// the test zone: a cleared resistance, its highest close to its highest wick (blue), from its day to the right, until a
+// daily close under it (then gone); a new EP clears it
+var box bxTZ = na
+var float kTZ = na
+var string bxTZTxt = na
+tzOnC = showRes and showLv and not epToday and not na(epT) and epTzOn and not na(epTzH)
+if not na(bxTZ) and (not tzOnC or epTzH != kTZ)
+    box.delete(bxTZ)
+    bxTZ := na
+if tzOnC and na(bxTZ)
+    bxTZ := box.new(na(epTzT) ? int(epT) : int(epTzT), epTzH, (na(epTzT) ? int(epT) : int(epTzT)) + 60000, epTzC, xloc = xloc.bar_time,
+         extend = extend.right, bgcolor = color.new(color.blue, 85), border_color = color.blue)
+    bxTZTxt := "test zone (broken resistance " + epTzN + ") " + f_px(epTzC) + "-" + f_px(epTzH)
+    kTZ := epTzH
 if dayStart                                            // yesterday's live boxes: from today the EP day's own (above)
     box.delete(bxRLive)
     box.delete(bxR2Live)
@@ -949,6 +1036,7 @@ if not epToday and not na(epT) and (newEP or (na(xH) and na(xC) and na(bxEL)))
 var label lbP = na
 var label lbR = na
 var label lbR2 = na
+var label lbTZ = na
 var label lbH = na
 var label lbB = na
 f_ptag(txt, y, col, sty) => label.new(bar_index + 3, y, txt, xloc = xloc.bar_index, style = sty, color = col,
@@ -961,9 +1049,10 @@ f_tag(lb, bx, txt, col) =>
 if barstate.islast
     bP = not na(bxLive) ? bxLive : bxGR
     pTxt = not na(bxLive) ? "#6 " + f_zname(tZM) + " retest zone " + f_px(tZHc) + "-" + f_px(tZHi) + " (EP today)" :
-         "#6 " + f_zname(epZK) + " zone " + f_px(epZB) + "-" + f_px(epZH)
+         "#6 " + f_zname(epZK) + (epZK == 0 ? " " : " zone ") + f_px(epZB) + "-" + f_px(epZH)
     lbP := f_tag(lbP, bP, pTxt, color.purple)
     lbR := f_tag(lbR, not na(bxRLive) ? bxRLive : bxR, not na(bxRLive) ? rLiveTxt : bxRTxt, color.orange)
+    lbTZ := f_tag(lbTZ, bxTZ, bxTZTxt, color.blue)
     lbR2 := f_tag(lbR2, not na(bxR2Live) ? bxR2Live : bxR2, not na(bxR2Live) ? r2LiveTxt : bxR2Txt, color.orange)
     lb1 := f_tag(lb1, bx1M, "#6 1 MONTH zone " + f_px(ep1C) + "-" + f_px(ep1H), color.purple)
     // the EP day lines' tags, right of the latest candle, filled like the chart's own price tags (the user, Dec 8 2026:
