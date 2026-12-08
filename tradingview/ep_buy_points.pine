@@ -10,8 +10,10 @@
 //   5    EP PULLBACK BUY 21 EMA sessions 1-30 after the EP day, 15-minute candle
 //   6    EP GAP RETEST BUY      sessions 1-30 after the EP day, 5-minute candles (the EP day's zone)
 // BUY only (no READY alerts).
-// USE: a 1-MINUTE chart, regular hours (RTH), US stocks. Every touch, low, VWAP and the opening range are read on the
-//      1-minute bars; the 5- and 15-minute candles are built from them (9:30, 9:35 ... / 9:30, 9:45 ...), as the radar does.
+// USE: a 1-minute or 5-minute chart, regular hours (RTH), US stocks. Every touch, low, VWAP and the opening range are read
+//      on 1-minute bars (on a 5-minute chart the script fetches the minutes inside each candle); the 5- and 15-minute
+//      candles are built from them (9:30, 9:35 ... / 9:30, 9:45 ...), as the radar does. ALERTS: make them on the 1-minute
+//      chart (on a 5-minute chart a buy can come up to 4 minutes later, when its candle closes).
 //      Create ONE alert on the indicator: Condition "EP Buy Points" -> "Any alert() function call".
 //      The volume pace needs 5+ sessions of 1-minute history on the chart (20 is the radar's).
 // ═══════════════════════════════════════════════════════════════════════════════════════════════
@@ -33,8 +35,8 @@ lnL = input.bool(true, "EP day low",   group = gL)
 lnO = input.bool(true, "EP day open",  group = gL)
 lnC = input.bool(true, "EP day close", group = gL)
 
-if not (timeframe.isminutes and timeframe.multiplier == 1)
-    runtime.error("EP Buy Points: use a 1-minute chart")
+if not (timeframe.isminutes and timeframe.multiplier <= 5)
+    runtime.error("EP Buy Points: use a 1-minute or 5-minute chart")
 
 // ───────── the radar's numbers (live Dec 7 2026) ─────────
 EP_GAP = 5.0                // EP: gap %
@@ -183,45 +185,67 @@ f_daily() =>
      zHi, zHc, zMonth, zTL, grOk, grCont, grPrior, epT, epO, epH, epL, epC] =
      request.security(syminfo.tickerid, "D", f_daily(), lookahead = barmerge.lookahead_on)
 
-// ═════════ the session clock and today ═════════
+// ═════════ the 1-minute engine ═════════
+// Every rule reads 1-minute bars. On a 1-minute chart they are the chart's bars; on a 2-5 minute chart the script fetches the
+// 1-minute bars inside each candle (request.security_lower_tf) and steps through them one by one, so the markers land on
+// the same minutes. The 5- and 15-minute candles of the rules are built from the minutes (9:30, 9:35 ... / 9:30, 9:45 ...).
 NY = "America/New_York"
-mins = hour(time, NY) * 60 + minute(time, NY) - 570        // minutes after 9:30 at this 1-minute bar's start
-inRTH = mins >= 0 and mins < 390
-newDay = inRTH and (na(mins[1]) or mins[1] >= 390 or mins[1] < 0 or mins < mins[1])
+is1 = timeframe.isminutes and timeframe.multiplier == 1
+[aT, aO, aH, aL, aC, aV] = request.security_lower_tf(syminfo.tickerid, "1", [time, open, high, low, close, volume])
+nI = is1 ? 1 : array.size(aT)
+
 f_hhmm(m) =>
-    h = int((570 + m) / 60)
-    str.tostring(h > 12 ? h - 12 : h) + ":" + str.tostring((570 + m) % 60, "00")
+    hh = int((570 + m) / 60)
+    str.tostring(hh > 12 ? hh - 12 : hh) + ":" + str.tostring((570 + m) % 60, "00")
 f_px(x) => "$" + str.tostring(x, "#.00")
 
+// the state (kept from minute to minute)
+var int lastM = na
 var float dOpen = na
 var float dLow = na
 var float cumPV = 0.0
 var float cumVV = 0.0
-if newDay
-    dOpen := open
-    dLow := low
-    cumPV := 0.0
-    cumVV := 0.0
-lowNow = newDay ? low : math.min(dLow, low)                // today's low so far
-pvNow = (newDay ? 0.0 : cumPV) + volume * hlc3
-vvNow = (newDay ? 0.0 : cumVV) + volume
-vwapNow = vvNow > 0 ? pvNow / vvNow : close                 // VWAP on the 1-minute bars (the radar's)
-if inRTH
-    dLow := lowNow
-    cumPV := pvNow
-    cumVV := vvNow
-over52 = close >= yLo52 * (1 + LOW52_PCT / 100)
-
-// volume pace for the time of day: today's volume so far vs the average at the same minute of the last 20 sessions
 var matrix<float> curve = matrix.new<float>(NPACE, NSLOT, na)
 var int row = -1
 var float cumV = 0.0
-if newDay
-    row := (row + 1) % NPACE
-    for j = 0 to NSLOT - 1
-        matrix.set(curve, row, j, na)
-    cumV := 0.0
-cumNow = (newDay ? 0.0 : cumV) + volume
+var float orh = na                      // the 3-minute opening range high (EP opened under its 21-day closing high)
+var float orbH = na                     // the 3- or 5-minute opening range high (1+2b)
+var bool orbDone = false
+var bool epShown = false
+var int cw5 = -1
+var float h5 = na
+var float l5 = na
+var float prevH5 = na
+var float tlow5 = na                    // the 9:30 candle's touch low: only the lows after its high (BIIB Dec 3 2026)
+var int cw15 = -1
+var float h15 = na
+var float l15 = na
+var float prevH15 = na
+var float gdTL = na                     // #3
+var bool gdOff = true
+var float gdTouchH = na
+var bool p10Touch = false               // #4
+var bool p10Dip = false
+var bool p10Ready = false
+var bool p10Off = false
+var float y21TouchC = na                // #5: yesterday's last touch 15-minute candle's close / last 15-minute high
+var float y21LastH = na
+var float t21TouchC = na
+var float t21LastH = na
+var bool p21Seen = false
+var bool p21Off = false
+var float p21LastTouch = na
+var float yGRTouchH = na                // #6: yesterday's last touch 5-minute candle's high / last 5-minute high
+var float yGRLastH = na
+var float tGRTouchH = na
+var float tGRLastH = na
+var bool grOff = false
+var float grTouchH = na
+var float grTLow = na
+// alerts already sent today (live only; a 2-5 minute chart re-reads its minutes on every tick)
+varip string sent = ""
+varip int sentDay = 0
+
 f_avgAt(s) =>
     float sm = 0.0
     int n = 0
@@ -233,305 +257,286 @@ f_avgAt(s) =>
                     sm += v
                     n += 1
     n >= 5 ? sm / n : na
-frac = barstate.isrealtime and not barstate.isconfirmed ? math.max(0.1, math.min(1.0, (timenow - time) / 60000.0)) : 1.0
-expPrev = mins > 0 ? f_avgAt(mins - 1) : 0.0
-expEnd = f_avgAt(mins)
-expNow = na(expEnd) ? na : nz(expPrev) + (expEnd - nz(expPrev)) * frac
-pace = na(expNow) or expNow <= 0 ? na : cumNow / expNow
-if inRTH and barstate.isconfirmed
-    cumV := cumNow
-    if row >= 0
-        matrix.set(curve, row, mins, cumNow)
 
-// ═════════ 1+2  EP / POWER DAY: ONE alert a stock a day, on the live price from 9:31 ═════════
-// gap 5%+, volume pace 2.2x+, over the 50 EMA, $10+, 30%+ over the 52-week low, over the highest close of the last 21
-// sessions; opened under that level -> also over the 3-minute opening range high (9:30-9:33).
-// It says POWER DAY when it also meets those rules (gap 8%+, up 10%+, pace 3x+), else EPISODIC PIVOT.
-var float orh = na
-if newDay
-    orh := high
-else if inRTH and mins < ORH_MIN
-    orh := math.max(orh, high)
-gapT = 100 * (dOpen / yC - 1)
-chgT = 100 * (close / yC - 1)
-openedUnder = dOpen <= hc21
-epOk = inRTH and (mins >= EP_FROM or barstate.isconfirmed) and gapT >= EP_GAP and pace >= EP_RV and close > yE50 and close >= MIN_PX and over52 and close > hc21
-     and (not openedUnder or (mins >= ORH_MIN and close > orh))
-isPower = epOk and pace >= PW_RV and gapT >= PW_GAP and chgT >= PW_CHG
-varip bool epSent = false
-varip int epDay = 0
-dayKey = year(time, NY) * 10000 + month(time, NY) * 100 + dayofmonth(time, NY)
-if epDay != dayKey
-    epDay := dayKey
-    epSent := false
-var bool epShown = false
-if newDay
-    epShown := false
-epMark = false
-if onEP and epOk and not epSent
-    m1 = close > hi21 ? "ABOVE 1M HIGH" : close > hc21 ? "ABOVE 1M CLOSE" : "BELOW 1M"
-    alert(syminfo.ticker + " " + (isPower ? "POWER DAY" : "EPISODIC PIVOT") + " · " + m1 + " · " + f_px(close) + " (" +
-         str.tostring(chgT, "#.0") + "%) · gap " + str.tostring(gapT, "#.0") + "% · vol " + str.tostring(pace, "#.0") +
-         "x for the time of day · 21-day closing high " + f_px(hc21) + (openedUnder ? " (opened under it; 3-min ORH " + f_px(orh) + ")" : "") +
-         " · stop: the day's low " + f_px(lowNow), alert.freq_all)
-    epSent := true
-if onEP and epOk and not epShown and barstate.isconfirmed
-    epShown := true
-    epMark := true
-plotshape(epMark and isPower, "Power day", shape.labelup, location.belowbar, color.purple, text = "PWR", textcolor = color.white, size = size.tiny)
-plotshape(epMark and not isPower, "EP", shape.labelup, location.belowbar, color.blue, text = "EP", textcolor = color.white, size = size.tiny)
-
-// ═════════ 1+2b ORH BREAKOUT (the user, Dec 7 2026): an EP / power day stock (its alert above rang today, or it meets
-// those rules now), the first 1-minute candle that CLOSES over the opening range high (the highest high of the first 3 or
-// 5 minutes, the setting), from 9:33 / 9:35. Once a day. Stop = the day's low. ═════════
-var float orbH = na
-if newDay
-    orbH := high
-else if inRTH and mins < orbMin
-    orbH := math.max(orbH, high)
-var bool orbDone = false
-if newDay
-    orbDone := false
-orbBuy = false
-if onORB and inRTH and barstate.isconfirmed and not orbDone and mins >= orbMin and close > orbH and (epShown or epOk)
-    orbBuy := true
-    orbDone := true
-    alert(syminfo.ticker + " ORH BREAKOUT (" + str.tostring(orbMin) + "-min) " + f_px(close) + " · the " + f_hhmm(mins) + " 1-minute candle closed over the " +
-         str.tostring(orbMin) + "-minute opening range high " + f_px(orbH) + " · " + (isPower ? "power day" : "EP") + " gap " + str.tostring(gapT, "#.0") +
-         "% · vol " + str.tostring(pace, "#.0") + "x · stop " + f_px(lowNow) + " (the day's low)", alert.freq_once_per_bar_close)
-plotshape(orbBuy, "ORH breakout", shape.triangleup, location.belowbar, color.lime, text = "ORB", textcolor = color.lime, size = size.small)
-plot(onORB and showLv and inRTH and mins >= orbMin and (epShown or epOk) and not orbDone[1] ? orbH : na, "1+2b opening range high", color.lime, 1, plot.style_linebr)
-
-// ═════════ 5- and 15-minute candles built from the 1-minute bars ═════════
-w5 = int(mins / 5)
-w15 = int(mins / 15)
-var int cw5 = -1
-var float h5 = na
-var float l5 = na
-var float prevH5 = na
-var float tlow5 = na        // the 9:30 candle's touch low: only the lows after its high (the user, Dec 5 2026, BIIB Dec 3)
-var int cw15 = -1
-var float h15 = na
-var float l15 = na
-var float prevH15 = na
-if inRTH
-    if newDay or w5 != cw5
-        prevH5 := newDay ? na : h5
-        cw5 := w5
-        h5 := high
-        l5 := low
-        tlow5 := na
-    else
-        if high > h5
-            tlow5 := na                          // a new high: only the lows after it count
-        else
-            tlow5 := na(tlow5) ? low : math.min(tlow5, low)
-        h5 := math.max(h5, high)
-        l5 := math.min(l5, low)
-    if newDay or w15 != cw15
-        prevH15 := newDay ? na : h15
-        cw15 := w15
-        h15 := high
-        l15 := low
-    else
-        h15 := math.max(h15, high)
-        l15 := math.min(l15, low)
-end5 = inRTH and barstate.isconfirmed and (mins + 1) % 5 == 0       // this 1-minute bar closes a 5-minute candle
-end15 = inRTH and barstate.isconfirmed and (mins + 1) % 15 == 0     // ... a 15-minute candle
-touchLow5 = w5 == 0 ? tlow5 : l5
-
-// ═════════ #3 GAP DAY RETEST BUY (today is the gap day) ═════════
-// The stocks: gap 5%+, volume pace 2.2x+, open $10+ and over the 50 EMA. The zone the gap cleared (above).
-// TOUCH = a 5-minute candle whose low (the 9:30 candle: only after its high) is at or under the touch line (0.25 ADR, at
-// most 1%, over the zone's high). BUY = the first 5-minute candle after a touch that CLOSES above the previous candle's
-// high, the last touch candle's high and the zone's high, ending by 12:00. A trade under yesterday's close = off.
-// Stop = today's low. UNDER VWAP in the alert when under it.
-var float gdTL = na
-var bool gdOff = true
-var float gdTouchH = na
-if newDay
-    gdTL := na(tZHi) ? na : tZHi * (1 + math.min(TOUCH_ADR * nz(yADR), TOUCH_MAX) / 100)
-    gdOff := na(tZHi) or dOpen < MIN_PX or dOpen <= yE50 or 100 * (dOpen / yC - 1) < EP_GAP
-    gdTouchH := na
-gdBuy = false
-if end5 and not gdOff and mins + 1 <= GD_LAST_END
-    if l5 < yC
-        gdOff := true                                              // the gap filled
-    else if not na(gdTouchH) and not na(prevH5) and close > prevH5 and close > gdTouchH and close > tZHi and pace >= EP_RV and over52
-        gdBuy := true
-        gdOff := true                                              // one buy a day
-    else if not na(touchLow5) and touchLow5 <= gdTL
-        gdTouchH := h5
-if gdBuy and onGD
-    alert(syminfo.ticker + " GAP DAY RETEST BUY " + f_px(close) + " · " + (tZM ? "1 MONTH" : "gap-down zone") + (close <= vwapNow ? " · UNDER VWAP" : "") +
-         " · the " + f_hhmm(w5 * 5) + "-" + f_hhmm(w5 * 5 + 5) + " candle closed over the previous candle's high " + f_px(prevH5) +
-         ", the last touch candle's high " + f_px(gdTouchH) + " and the zone " + f_px(tZHc) + "-" + f_px(tZHi) + " · stop " + f_px(lowNow) +
-         " (today's low) · VWAP " + f_px(vwapNow) + " · vol " + str.tostring(pace, "#.0") + "x", alert.freq_once_per_bar_close)
-plotshape(gdBuy and onGD, "Gap day retest BUY", shape.triangleup, location.belowbar, color.green, text = "GD", textcolor = color.green, size = size.small)
-
-lastW = w15 >= 25                                                  // the 3:45-4:00 candle: no EP pullback buy
-
-// ═════════ #4 EP PULLBACK BUY - 10 EMA ═════════
-// The EP day 1-10 sessions back, the 10 EMA rising, no touch yet since the EP day, no close under the floor (1.25 ADR under
-// the EP close) and no trade under the EP day's low. READY (not alerted) = a 1-minute low at or under the 10 EMA (its value
-// at the last close) and a trade under the EP day's close, today's low still over the EP day's low. BUY = the first
-// 15-minute candle from READY on that closes over the 10 EMA and VWAP and not under the floor; not the 3:45 candle.
-// Today's low under the EP day's low = off. Stop = today's low.
 ep10Live = epN >= 1 and p10ok and yE10 > yE10p
-var bool p10Touch = false
-var bool p10Dip = false
-var bool p10Ready = false
-var bool p10Off = false
-if newDay
-    p10Touch := false
-    p10Dip := false
-    p10Ready := false
-    p10Off := false
-p10Buy = false
-if inRTH and barstate.isconfirmed and ep10Live and not p10Off
-    if low <= yE10
-        p10Touch := true
-    if low < C0
-        p10Dip := true
-    if not p10Ready and p10Touch and p10Dip
-        if lowNow < L0
-            p10Off := true
-        else
-            p10Ready := true
-    if p10Ready and end15 and not lastW and not p10Off
-        if lowNow < L0
-            p10Off := true
-        else if close > yE10 and close > vwapNow and close >= FLOOR
-            p10Buy := true
-            p10Off := true                                          // one buy
-if p10Buy and onP10 and over52
-    alert(syminfo.ticker + " EP PULLBACK BUY - 10 EMA " + f_px(close) + " · the " + f_hhmm(w15 * 15) + "-" + f_hhmm(w15 * 15 + 15) +
-         " candle closed over the 10 EMA " + f_px(yE10) + " and VWAP " + f_px(vwapNow) + " · stop " + f_px(lowNow) + " (today's low) · first sale " +
-         f_px(close * 1.1) + " (+10%), then breakeven, the rest on a daily close under the 21 EMA · EP " + str.tostring(epN) +
-         " sessions ago (close " + f_px(C0) + ", low " + f_px(L0) + ")", alert.freq_once_per_bar_close)
-plotshape(p10Buy and onP10 and over52, "EP pullback BUY 10 EMA", shape.triangleup, location.belowbar, color.orange, text = "10", textcolor = color.orange, size = size.small)
-
-// ═════════ #5 EP PULLBACK BUY - 21 EMA ═════════
-// The EP day 1-30 sessions back, the 21 EMA rising, the gap intact (never a trade under the close before the EP day), the
-// first touch day or its next morning. In range = a low within 1% over the 21 EMA (its value at the last close) or at or
-// under the gap zone's top. BUY = the first 15-minute candle after a touch that CLOSES above the previous 15-minute
-// candle's high and above the last touch candle's close, any time of day (not the 3:45 candle). The morning after the
-// first touch day: the 9:30-9:45 candle is a BUY when it is in range and closes above yesterday's last 15-minute candle's
-// high and yesterday's last touch candle's close. A trade under the gap line = off. Stop = the lowest low since the touch.
 ep21Live = epN >= 1 and p21ok and yE21 > yE21p
 inr21(lo) => lo <= yE21 * (1 + TOL21 / 100) or lo <= GT
-var float y21TouchC = na                 // yesterday's last touch 15-minute candle's close
-var float y21LastH = na                  // yesterday's last 15-minute candle's high
-var float t21TouchC = na
-var float t21LastH = na
-var bool p21Seen = false
-var bool p21Off = false
-var float p21LastTouch = na
-if newDay
-    y21TouchC := t21TouchC
-    y21LastH := t21LastH
-    t21TouchC := na
-    t21LastH := na
-    p21Seen := false
-    p21Off := false
-    p21LastTouch := na
-p21Buy = false
-p21Why = ""
-if inRTH and barstate.isconfirmed and ep21Live and not p21Off
-    if not p21Seen and inr21(low)
-        p21Seen := true
-        if lowNow < PC
-            p21Off := true
-    if end15 and not p21Off
-        if lowNow < PC
-            p21Off := true
-        else if w15 == 0 and p21cont and inr21(l15) and not na(y21LastH) and not na(y21TouchC) and close > y21LastH and close > y21TouchC
-            p21Buy := true
-            p21Why := "the morning after the first touch: in the zone, closed over yesterday's last 15-minute high " + f_px(y21LastH) + " and last touch close " + f_px(y21TouchC)
-        else if not na(p21LastTouch) and not na(prevH15) and not lastW and close > prevH15 and close > p21LastTouch
-            p21Buy := true
-            p21Why := "closed over the previous 15-minute candle's high " + f_px(prevH15) + " and the last touch candle's close " + f_px(p21LastTouch)
-        else if inr21(l15)
-            p21LastTouch := close
-        if p21Buy
-            p21Off := true                                          // one buy
-// today's 15-minute candles, kept for tomorrow's continuation morning
-if end15 and epN >= 1 and p21ok
-    t21LastH := h15
-    if inr21(l15)
-        t21TouchC := close
-p21Stop = na(p21prior) ? lowNow : math.min(lowNow, p21prior)
-if p21Buy and onP21 and over52
-    alert(syminfo.ticker + " EP PULLBACK BUY - 21 EMA " + f_px(close) + " · the " + f_hhmm(w15 * 15) + "-" + f_hhmm(w15 * 15 + 15) + " 15-minute candle " +
-         p21Why + " · 21 EMA " + f_px(yE21) + ", gap zone " + f_px(GB) + "-" + f_px(GT) + " · stop " + f_px(p21Stop) + " (the low since the touch) · first sale " +
-         f_px(close * 1.1) + " (+10%), then breakeven, the rest on a daily close under the 21 EMA · EP " + str.tostring(epN) + " sessions ago, gap line " + f_px(PC),
-         alert.freq_once_per_bar_close)
-plotshape(p21Buy and onP21 and over52, "EP pullback BUY 21 EMA", shape.triangleup, location.belowbar, color.red, text = "21", textcolor = color.red, size = size.small)
 
-// ═════════ #6 EP GAP RETEST BUY (the days after the EP day) ═════════
-// The EP day's zone (1-month base, else the gap-down area), 1-30 sessions after it, no close under the zone's high and no
-// open at or under it since, today opened over it, the first touch day or its next morning. TOUCH = a 5-minute candle
-// whose low (the 9:30 candle: only after its high) is at or under the touch line (0.25 ADR, at most 1%, over the zone's
-// high; the EP day's ADR). BUY = the first 5-minute candle after a touch that CLOSES above the previous candle's high, the
-// last touch candle's high and the zone's high, any time of day (not the 3:55 candle). The morning after the touch day:
-// the 9:30 candle back in the zone closing above yesterday's last touch candle's high, yesterday's last candle's high and
-// the zone's high. Stop = the lowest low since the first touch.
-grLive = epN >= 1 and grOk and not na(zHi) and dOpen > zHi
-var float yGRTouchH = na                 // yesterday's last touch 5-minute candle's high
-var float yGRLastH = na                  // yesterday's last 5-minute candle's high
-var float tGRTouchH = na
-var float tGRLastH = na
-var bool grOff = false
-var float grTouchH = na
-var float grTLow = na
-if newDay
-    yGRTouchH := tGRTouchH
-    yGRLastH := tGRLastH
-    tGRTouchH := na
-    tGRLastH := na
-    grOff := false
-    grTouchH := na
-    grTLow := na
-grBuy = false
-grWhy = ""
-if end5 and grLive and not grOff and mins + 1 <= GR_LAST_END
-    if not na(grTLow)
-        grTLow := math.min(grTLow, l5)
-    hit = not na(touchLow5) and touchLow5 <= zTL
-    if not na(grTouchH) and not na(prevH5) and close > prevH5 and close > grTouchH and close > zHi
-        grBuy := true
-        grWhy := "closed over the previous candle's high " + f_px(prevH5) + ", the last touch candle's high " + f_px(grTouchH) + " and the zone's high " + f_px(zHi)
-    else if w5 == 0 and grCont and hit and not na(yGRTouchH) and not na(yGRLastH) and close > yGRTouchH and close > yGRLastH and close > zHi
-        grBuy := true
-        grTLow := l5
-        grWhy := "the morning after the touch: back in the zone, closed over yesterday's last touch candle's high " + f_px(yGRTouchH) + " and last candle's high " + f_px(yGRLastH)
-    else if hit
-        grTouchH := h5
-        if na(grTLow)
-            grTLow := touchLow5
-    if grBuy
-        grOff := true                                               // one buy
-// today's 5-minute candles, kept for tomorrow's continuation morning
-if end5 and epN >= 1 and grOk
-    tGRLastH := h5
-    if not na(touchLow5) and touchLow5 <= zTL
-        tGRTouchH := h5
-grStop = na(grPrior) ? grTLow : math.min(nz(grTLow, grPrior), grPrior)
-if grBuy and onGR and over52
-    alert(syminfo.ticker + " EP PULLBACK BUY - GAP RETEST " + f_px(close) + " · " + (zMonth ? "1 MONTH" : "gap-down zone") + " · the " +
-         f_hhmm(w5 * 5) + "-" + f_hhmm(w5 * 5 + 5) + " candle " + grWhy + " · zone " + f_px(zHc) + "-" + f_px(zHi) + " · stop " + f_px(grStop) +
-         " (the low since the touch) · EP " + str.tostring(epN) + " sessions ago", alert.freq_once_per_bar_close)
-plotshape(grBuy and onGR and over52, "EP gap retest BUY", shape.triangleup, location.belowbar, color.teal, text = "GR", textcolor = color.teal, size = size.small)
+// what this chart candle shows
+bool mkEP = false
+bool mkPWR = false
+bool mkORB = false
+bool mkGD = false
+bool mk10 = false
+bool mk21 = false
+bool mkGR = false
+float pace = na
+float vwNow = na
+float gapT = na
+bool grLiveNow = false
+
+if nI > 0
+    for i = 0 to nI - 1
+        t = is1 ? time : array.get(aT, i)
+        o = is1 ? open : array.get(aO, i)
+        h = is1 ? high : array.get(aH, i)
+        l = is1 ? low : array.get(aL, i)
+        c = is1 ? close : array.get(aC, i)
+        v = is1 ? volume : array.get(aV, i)
+        conf = is1 ? barstate.isconfirmed : (i < nI - 1 or barstate.isconfirmed)   // a finished minute
+        m = hour(t, NY) * 60 + minute(t, NY) - 570                                   // minutes after 9:30
+        rth = m >= 0 and m < 390
+        dk = year(t, NY) * 10000 + month(t, NY) * 100 + dayofmonth(t, NY)
+        if sentDay != dk
+            sentDay := dk
+            sent := ""
+        if rth
+            nd = na(lastM) or lastM < 0 or lastM >= 390 or m < lastM                  // the first minute of a session
+            if nd
+                dOpen := o
+                dLow := l
+                cumPV := 0.0
+                cumVV := 0.0
+                row := (row + 1) % NPACE
+                for j = 0 to NSLOT - 1
+                    matrix.set(curve, row, j, na)
+                cumV := 0.0
+                orh := h
+                orbH := h
+                orbDone := false
+                epShown := false
+                gdTL := na(tZHi) ? na : tZHi * (1 + math.min(TOUCH_ADR * nz(yADR), TOUCH_MAX) / 100)
+                gdOff := na(tZHi) or o < MIN_PX or o <= yE50 or 100 * (o / yC - 1) < EP_GAP
+                gdTouchH := na
+                p10Touch := false
+                p10Dip := false
+                p10Ready := false
+                p10Off := false
+                y21TouchC := t21TouchC
+                y21LastH := t21LastH
+                t21TouchC := na
+                t21LastH := na
+                p21Seen := false
+                p21Off := false
+                p21LastTouch := na
+                yGRTouchH := tGRTouchH
+                yGRLastH := tGRLastH
+                tGRTouchH := na
+                tGRLastH := na
+                grOff := false
+                grTouchH := na
+                grTLow := na
+            // today so far
+            dLow := math.min(dLow, l)
+            lowNow = dLow
+            cumPV += v * (h + l + c) / 3
+            cumVV += v
+            vw = cumVV > 0 ? cumPV / cumVV : c
+            vwNow := vw
+            cumV += v
+            frac = conf ? 1.0 : math.max(0.1, math.min(1.0, (timenow - t) / 60000.0))
+            eP = m > 0 ? f_avgAt(m - 1) : 0.0
+            eE = f_avgAt(m)
+            eN = na(eE) ? na : nz(eP) + (eE - nz(eP)) * frac
+            pc_ = na(eN) or eN <= 0 ? na : cumV / eN
+            pace := pc_
+            if conf and row >= 0
+                matrix.set(curve, row, m, cumV)
+            if not nd and m < ORH_MIN
+                orh := math.max(orh, h)
+            if not nd and m < orbMin
+                orbH := math.max(orbH, h)
+            g = 100 * (dOpen / yC - 1)
+            gapT := g
+            chg = 100 * (c / yC - 1)
+            o52 = c >= yLo52 * (1 + LOW52_PCT / 100)
+            openedUnder = dOpen <= hc21
+
+            // ── 1+2 EP / POWER DAY: one alert a day, the live price from 9:31 ──
+            epOk = (m >= EP_FROM or conf) and g >= EP_GAP and pc_ >= EP_RV and c > yE50 and c >= MIN_PX and o52 and c > hc21
+                 and (not openedUnder or (m >= ORH_MIN and c > orh))
+            pw = epOk and pc_ >= PW_RV and g >= PW_GAP and chg >= PW_CHG
+            if onEP and epOk and barstate.isrealtime and not str.contains(sent, "EP;")
+                m1 = c > hi21 ? "ABOVE 1M HIGH" : c > hc21 ? "ABOVE 1M CLOSE" : "BELOW 1M"
+                alert(syminfo.ticker + " " + (pw ? "POWER DAY" : "EPISODIC PIVOT") + " · " + m1 + " · " + f_px(c) + " (" +
+                     str.tostring(chg, "#.0") + "%) · gap " + str.tostring(g, "#.0") + "% · vol " + str.tostring(pc_, "#.0") +
+                     "x for the time of day · 21-day closing high " + f_px(hc21) + (openedUnder ? " (opened under it; 3-min ORH " + f_px(orh) + ")" : "") +
+                     " · stop: the day's low " + f_px(lowNow), alert.freq_all)
+                sent += "EP;"
+            if onEP and epOk and conf and not epShown
+                epShown := true
+                mkEP := true
+                mkPWR := pw
+
+            // ── 1+2b ORH BREAKOUT: the first 1-minute close over the 3- / 5-minute opening range high ──
+            if onORB and conf and not orbDone and m >= orbMin and c > orbH and (epShown or epOk)
+                orbDone := true
+                mkORB := true
+                if barstate.isrealtime and not str.contains(sent, "ORB;")
+                    alert(syminfo.ticker + " ORH BREAKOUT (" + str.tostring(orbMin) + "-min) " + f_px(c) + " · the " + f_hhmm(m) +
+                         " 1-minute candle closed over the " + str.tostring(orbMin) + "-minute opening range high " + f_px(orbH) + " · " +
+                         (pw ? "power day" : "EP") + " gap " + str.tostring(g, "#.0") + "% · vol " + str.tostring(pc_, "#.0") +
+                         "x · stop " + f_px(lowNow) + " (the day's low)", alert.freq_all)
+                    sent += "ORB;"
+
+            // ── the 5- and 15-minute candles ──
+            w5 = int(m / 5)
+            w15 = int(m / 15)
+            if nd or w5 != cw5
+                prevH5 := nd ? na : h5
+                cw5 := w5
+                h5 := h
+                l5 := l
+                tlow5 := na
+            else
+                tlow5 := h > h5 ? na : (na(tlow5) ? l : math.min(tlow5, l))
+                h5 := math.max(h5, h)
+                l5 := math.min(l5, l)
+            if nd or w15 != cw15
+                prevH15 := nd ? na : h15
+                cw15 := w15
+                h15 := h
+                l15 := l
+            else
+                h15 := math.max(h15, h)
+                l15 := math.min(l15, l)
+            e5 = conf and (m + 1) % 5 == 0                 // this minute closes a 5-minute candle
+            e15 = conf and (m + 1) % 15 == 0               // ... a 15-minute candle
+            tl5 = w5 == 0 ? tlow5 : l5
+            lastW = w15 >= 25                              // the 3:45-4:00 candle: no EP pullback buy
+
+            // ── #3 GAP DAY RETEST BUY (the EP day): 5-minute candle, by 12:00, off under yesterday's close ──
+            if e5 and not gdOff and m + 1 <= GD_LAST_END
+                if l5 < yC
+                    gdOff := true
+                else if not na(gdTouchH) and not na(prevH5) and c > prevH5 and c > gdTouchH and c > tZHi and pc_ >= EP_RV and o52
+                    gdOff := true
+                    if onGD
+                        mkGD := true
+                        if barstate.isrealtime and not str.contains(sent, "GD;")
+                            alert(syminfo.ticker + " GAP DAY RETEST BUY " + f_px(c) + " · " + (tZM ? "1 MONTH" : "gap-down zone") + (c <= vw ? " · UNDER VWAP" : "") +
+                                 " · the " + f_hhmm(w5 * 5) + "-" + f_hhmm(w5 * 5 + 5) + " candle closed over the previous candle's high " + f_px(prevH5) +
+                                 ", the last touch candle's high " + f_px(gdTouchH) + " and the zone " + f_px(tZHc) + "-" + f_px(tZHi) + " · stop " +
+                                 f_px(lowNow) + " (today's low) · VWAP " + f_px(vw) + " · vol " + str.tostring(pc_, "#.0") + "x", alert.freq_all)
+                            sent += "GD;"
+                else if not na(tl5) and tl5 <= gdTL
+                    gdTouchH := h5
+
+            // ── #4 EP PULLBACK BUY - 10 EMA ──
+            if conf and ep10Live and not p10Off
+                if l <= yE10
+                    p10Touch := true
+                if l < C0
+                    p10Dip := true
+                if not p10Ready and p10Touch and p10Dip
+                    if lowNow < L0
+                        p10Off := true
+                    else
+                        p10Ready := true
+                if p10Ready and e15 and not lastW and not p10Off
+                    if lowNow < L0
+                        p10Off := true
+                    else if c > yE10 and c > vw and c >= FLOOR
+                        p10Off := true
+                        if onP10 and o52
+                            mk10 := true
+                            if barstate.isrealtime and not str.contains(sent, "P10;")
+                                alert(syminfo.ticker + " EP PULLBACK BUY - 10 EMA " + f_px(c) + " · the " + f_hhmm(w15 * 15) + "-" + f_hhmm(w15 * 15 + 15) +
+                                     " candle closed over the 10 EMA " + f_px(yE10) + " and VWAP " + f_px(vw) + " · stop " + f_px(lowNow) +
+                                     " (today's low) · first sale " + f_px(c * 1.1) + " (+10%), then breakeven, the rest on a daily close under the 21 EMA · EP " +
+                                     str.tostring(epN) + " sessions ago (close " + f_px(C0) + ", low " + f_px(L0) + ")", alert.freq_all)
+                                sent += "P10;"
+
+            // ── #5 EP PULLBACK BUY - 21 EMA ──
+            if conf and ep21Live and not p21Off
+                if not p21Seen and inr21(l)
+                    p21Seen := true
+                    if lowNow < PC
+                        p21Off := true
+                if e15 and not p21Off
+                    string why = na
+                    if lowNow < PC
+                        p21Off := true
+                    else if w15 == 0 and p21cont and inr21(l15) and not na(y21LastH) and not na(y21TouchC) and c > y21LastH and c > y21TouchC
+                        why := "the morning after the first touch: in the zone, closed over yesterday's last 15-minute high " + f_px(y21LastH) +
+                             " and last touch close " + f_px(y21TouchC)
+                    else if not na(p21LastTouch) and not na(prevH15) and not lastW and c > prevH15 and c > p21LastTouch
+                        why := "closed over the previous 15-minute candle's high " + f_px(prevH15) + " and the last touch candle's close " + f_px(p21LastTouch)
+                    else if inr21(l15)
+                        p21LastTouch := c
+                    if not na(why)
+                        p21Off := true
+                        if onP21 and o52
+                            mk21 := true
+                            stop21 = na(p21prior) ? lowNow : math.min(lowNow, p21prior)
+                            if barstate.isrealtime and not str.contains(sent, "P21;")
+                                alert(syminfo.ticker + " EP PULLBACK BUY - 21 EMA " + f_px(c) + " · the " + f_hhmm(w15 * 15) + "-" + f_hhmm(w15 * 15 + 15) +
+                                     " 15-minute candle " + why + " · 21 EMA " + f_px(yE21) + ", gap zone " + f_px(GB) + "-" + f_px(GT) + " · stop " +
+                                     f_px(stop21) + " (the low since the touch) · first sale " + f_px(c * 1.1) +
+                                     " (+10%), then breakeven, the rest on a daily close under the 21 EMA · EP " + str.tostring(epN) +
+                                     " sessions ago, gap line " + f_px(PC), alert.freq_all)
+                                sent += "P21;"
+            if e15 and epN >= 1 and p21ok                      // today's 15-minute candles, for tomorrow's continuation
+                t21LastH := h15
+                if inr21(l15)
+                    t21TouchC := c
+
+            // ── #6 EP GAP RETEST BUY (the days after the EP day) ──
+            grLive = epN >= 1 and grOk and not na(zHi) and dOpen > zHi
+            grLiveNow := grLive
+            if e5 and grLive and not grOff and m + 1 <= GR_LAST_END
+                if not na(grTLow)
+                    grTLow := math.min(grTLow, l5)
+                hit = not na(tl5) and tl5 <= zTL
+                string why = na
+                if not na(grTouchH) and not na(prevH5) and c > prevH5 and c > grTouchH and c > zHi
+                    why := "closed over the previous candle's high " + f_px(prevH5) + ", the last touch candle's high " + f_px(grTouchH) +
+                         " and the zone's high " + f_px(zHi)
+                else if w5 == 0 and grCont and hit and not na(yGRTouchH) and not na(yGRLastH) and c > yGRTouchH and c > yGRLastH and c > zHi
+                    grTLow := l5
+                    why := "the morning after the touch: back in the zone, closed over yesterday's last touch candle's high " + f_px(yGRTouchH) +
+                         " and last candle's high " + f_px(yGRLastH)
+                else if hit
+                    grTouchH := h5
+                    if na(grTLow)
+                        grTLow := tl5
+                if not na(why)
+                    grOff := true
+                    if onGR and o52
+                        mkGR := true
+                        stopGR = na(grPrior) ? grTLow : math.min(nz(grTLow, grPrior), grPrior)
+                        if barstate.isrealtime and not str.contains(sent, "GR;")
+                            alert(syminfo.ticker + " EP PULLBACK BUY - GAP RETEST " + f_px(c) + " · " + (zMonth ? "1 MONTH" : "gap-down zone") + " · the " +
+                                 f_hhmm(w5 * 5) + "-" + f_hhmm(w5 * 5 + 5) + " candle " + why + " · zone " + f_px(zHc) + "-" + f_px(zHi) + " · stop " +
+                                 f_px(stopGR) + " (the low since the touch) · EP " + str.tostring(epN) + " sessions ago", alert.freq_all)
+                            sent += "GR;"
+            if e5 and epN >= 1 and grOk                        // today's 5-minute candles, for tomorrow's continuation
+                tGRLastH := h5
+                if not na(tl5) and tl5 <= zTL
+                    tGRTouchH := h5
+        lastM := m
+
+// ───────── the marks ─────────
+plotshape(mkEP and mkPWR, "Power day", shape.labelup, location.belowbar, color.purple, text = "PWR", textcolor = color.white, size = size.tiny)
+plotshape(mkEP and not mkPWR, "EP", shape.labelup, location.belowbar, color.blue, text = "EP", textcolor = color.white, size = size.tiny)
+plotshape(mkORB, "ORH breakout", shape.triangleup, location.belowbar, color.lime, text = "ORB", textcolor = color.lime, size = size.small)
+plotshape(mkGD, "Gap day retest BUY", shape.triangleup, location.belowbar, color.green, text = "GD", textcolor = color.green, size = size.small)
+plotshape(mk10, "EP pullback BUY 10 EMA", shape.triangleup, location.belowbar, color.orange, text = "10", textcolor = color.orange, size = size.small)
+plotshape(mk21, "EP pullback BUY 21 EMA", shape.triangleup, location.belowbar, color.red, text = "21", textcolor = color.red, size = size.small)
+plotshape(mkGR, "EP gap retest BUY", shape.triangleup, location.belowbar, color.teal, text = "GR", textcolor = color.teal, size = size.small)
 
 // ───────── the levels on the chart ─────────
-gdShow = showLv and onGD and inRTH and not na(tZHi) and mins < GD_LAST_END and gapT >= EP_GAP
+cm = hour(time, NY) * 60 + minute(time, NY) - 570
+cRTH = cm >= 0 and cm < 390
+plot(showLv and onORB and cRTH and epShown and cm >= orbMin and not orbDone[1] ? orbH : na, "1+2b opening range high", color.lime, 1, plot.style_linebr)
+gdShow = showLv and onGD and cRTH and not na(tZHi) and cm < GD_LAST_END and nz(gapT) >= EP_GAP and not gdOff
 plot(gdShow ? tZHi : na, "#3 zone high", color.green, 1, plot.style_linebr)
 plot(gdShow ? tZHc : na, "#3 zone low", color.new(color.green, 50), 1, plot.style_linebr)
-plot(showLv and onP10 and inRTH and ep10Live ? yE10 : na, "#4 10 EMA level", color.orange, 1, plot.style_linebr)
-plot(showLv and onP21 and inRTH and ep21Live ? yE21 : na, "#5 21 EMA level", color.red, 1, plot.style_linebr)
-plot(showLv and onP21 and inRTH and ep21Live ? GT : na, "#5 gap zone top", color.new(color.red, 50), 1, plot.style_linebr)
-plot(showLv and onGR and inRTH and grLive ? zHi : na, "#6 zone high", color.teal, 1, plot.style_linebr)
-plot(showLv and onGR and inRTH and grLive ? zHc : na, "#6 zone low", color.new(color.teal, 50), 1, plot.style_linebr)
+plot(showLv and onP10 and cRTH and ep10Live ? yE10 : na, "#4 10 EMA level", color.orange, 1, plot.style_linebr)
+plot(showLv and onP21 and cRTH and ep21Live ? yE21 : na, "#5 21 EMA level", color.red, 1, plot.style_linebr)
+plot(showLv and onP21 and cRTH and ep21Live ? GT : na, "#5 gap zone top", color.new(color.red, 50), 1, plot.style_linebr)
+plot(showLv and onGR and cRTH and grLiveNow ? zHi : na, "#6 zone high", color.teal, 1, plot.style_linebr)
+plot(showLv and onGR and cRTH and grLiveNow ? zHc : na, "#6 zone low", color.new(color.teal, 50), 1, plot.style_linebr)
 
 // ───────── EP day lines (the user, Dec 7 2026): the newest EP day's high, low, open and close, flat lines from the EP day
 // to the right; a new EP day moves them. They show from the session after the EP day (the EP day's bar is done). ─────────
