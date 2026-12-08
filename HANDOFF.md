@@ -168,24 +168,6 @@ alone.
   reason); (3) the flush line is thin: RPD 76% out vs FROG 73% in; (4) watch Tue Dec 8 for the first alerts and the first
   list the evening scan writes by itself.
 
-## Status at the end of the session "Radar: LSCC retest alerts question (Dec 7)" (Mon Dec 7 2026; session_01PkbDan6QyzJbyk6PyxLfa1)
-
-- **LIVE (the user's "go live", Mon Dec 7 2026; merge of test/retest-wick, e2b672e): the 1.25 ADR "away" bar of a breakout
-  counts the WICK too.** The user: "once it gets to 1.25 adr over the bases top body.. we dont wait for close, wick counts
-  too"; "we're just changing the bar for the breakout ... don't touch nothing else". Before: a CLOSE 1.25 ADR over the base's
-  body top (the breakout day or later); now the highest HIGH since the breakout (scanner/launch.py touch_on and retest_away:
-  c -> st.h, same window). Nothing else changed (zone, 1.5 ADR pullback, 15-minute BUY, 3:45 PM backup). The breakout
-  undercut & reclaim's own "closed 1.25+ ADRs" test (launch.py ~2182) was NOT changed. Texts: radar/alerts.py header,
-  radar/alert_log.py "Pullback candidate", portal legend, rules workbook "Retest held".
-  LSCC: Dec 3 broke its body top $135.61 (wick 137.03, 3-month high), high $155.74, closed $143.97; bar $148.55 (ADR 7.6%):
-  the close never got there, so no retest alert Dec 4 (low $135.21) or Dec 7. Now Dec 4 reads "Retest of the breakout level
-  135.61-137.03 held". Agreed examples changed (shown to the user before the go): GMAB Sep 24 retest held (wick 35.66 over
-  35.51, best close 35.22; the user had called it a retest) + Sep 25 push out of the 21 EMA; AEHR Feb 20 retest held (Feb 11
-  wick 37.49); DOCU Sep 8, 10 (64.95) and Sep 17, 18, 21, 23, 24, Oct 2, Oct 8 (68.52) retests held, Sep 28 21 EMA retest
-  entry gone (a retest in the base), Oct 8 push -> retest held; ALAB Oct 7 retest held (wick 401.74 over 394.21). The ★★★
-  "on a pullback" tag reads the same field. 2-year check offered, not run (the user said go live).
-  FIRST CHECK: tonight's scan, LSCC row retest_away true; Tue Dec 8 its retest alerts if it dips into $119.98-137.79.
-
 ## The user's ground rules
 
 1. **No change without an explicit go.** Explain the reasoning first and get it agreed ("dont do anything without
@@ -428,6 +410,8 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 - FLAT TOP BREAKOUT (lone-wick case) + its retest band: LIVE Dec 7 2026; first live alert to check
   ["Radar: flat top breakout + retest band (Dec 6)", above].
 - Moved to the archive on Dec 8 (check there before raising one; the "above" in the items above now means the archive):
+  - LSCC Launch retest after the wick rule: first check, LSCC retest_away true in the Dec 7 evening scan, Tue Dec 8 retest
+    alerts if it dips into $119.98-137.79 ["Radar: LSCC retest alerts question (Dec 7)"].
   - EP gap retest BUY 15-minute rule (SAIL Dec 7, BOX Dec 3, ZS Nov 25): 2-year check recommended, waiting for the user's
     yes; first checks of the Alert guard (watchdog) and NEWS GAP on analyst upgrades ["Radar: RBLX pre-market news (Dec 7)"].
   - Days since EP column first check (Tue Dec 8 pre-market, Monday's EPs read 1d); a finished-candle EP rule offered, not
