@@ -1,0 +1,2916 @@
+{
+ "date": "2026-12-08",
+ "items": [
+  {
+   "key": "SAIL:newsgap",
+   "time": "09:20",
+   "title": "SAIL NEWS GAP +6.1% pre-market \u00b7 BELOW 1M",
+   "msg": "$25.00 (+6.1%) pre-market at 09:25 \u00b7 news (8:45): Q3 beat + ARR guide raise: Q3 total ARR $1.30B, +25% y/y and above its $1,288-1,292M guide, SaaS ARR +37% to $916M, AI-driven ARR over $120M, revenue +17% to $329M; FY27 ARR guide raised to $1,385-1,395M from $1,375-1,385M. \u00b7 code grade C (news B), under 21-day high \u00b7 pre-market volume 573,633 shares = 10% of its average day \u00b7 over its 50 EMA $21.37 \u00b7 over its 200 SMA $16.76 \u00b7 base high $27.86 not cleared \u00b7 1 month (21 sessions): closing high $27.46, high $27.86 \u00b7 before the open: its own alerts follow from 9:31",
+   "tv": "NASDAQ:SAIL",
+   "kind": "heads-up",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "BKV:newsgap",
+   "time": "09:20",
+   "title": "BKV NEWS GAP +13.1% pre-market \u00b7 BELOW 1M",
+   "msg": "$12.94 (+13.1%) pre-market at 09:25 \u00b7 news: Deal / contract (headline): SM Energy to Exit South Texas in $2 Billion Deal With BKV (Oilprice.com Dec 7 8:50 PM ET); SEC: Filing, not classified: Filed since the close: 8-K 7.01,9.01.... \u00b7 code news C \u00b7 pre-market volume 360,074 shares = 20% of its average day \u00b7 under its 50 EMA $19.79 \u00b7 under its 200 SMA $25.20 \u00b7 base high $19.57 not cleared \u00b7 1 month (21 sessions): closing high $19.27, high $19.57 \u00b7 before the open: its own alerts follow from 9:31",
+   "tv": "NYSE:BKV",
+   "kind": "heads-up",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "summary:newsgap0920",
+   "time": "09:20",
+   "title": "NEWS GAPS (2): BKV BELOW 1M, SAIL BELOW 1M",
+   "msg": "BKV +13.1% \u00b7 code news C: Deal / contract: SM Energy to Exit South Texas in $2 Billion Deal With BKV\nSAIL +6.1% \u00b7 code grade C (news B), under 21-day high: Q3 beat + ARR guide raise (8:45): Q3 total ARR $1.30B, +25% y/y and above its $1,288-1,292M guide, SaaS ARR +37% to $916M...",
+   "tv": "",
+   "kind": "summary",
+   "groups": []
+  },
+  {
+   "key": "SAIL:gapbase",
+   "time": "09:31",
+   "title": "SAIL GAP OUT OF BASE + EARLY: power-day gap on earnings \u00b7 OPENED BELOW 1M",
+   "msg": "opened $26.01, +6.6% over its base high $24.41 (Base top) \u00b7 now $25.44 (+7.9%) \u00b7 vol 36.0x for the time of day \u00b7 on 1-EP/GAP, 2-POOL \u00b7 the entry: over the 3-minute opening range high, the stop its low; out at 9:50 if the volume pace isn't 1x \u00b7 the 1-min range $25.01-$26.14\n+ EARLY: power-day gap on earnings \u00b7 OPENED BELOW 1M: gap +10.3% \u00b7 $25.44 (+7.9%) \u00b7 opened 5.3% under its 21-day closing high $27.46: the alert needs the 3-minute opening range high and that level \u00b7 1 month (21 sessions): closing high $27.46, high $27.86 \u00b7 base high $27.86 not cleared \u00b7 vol 36.0x so far (rough: the opening auction) \u00b7 the full alert from 9:35 if the volume confirms (3x+ and up 10%+) \u00b7 theme \u2605 Top Cybersecurity #1/117 \u00b7 #10 of 15 in it \u00b7 RS 97 \u2605 \u00b7 CYBERSECURITY MOVE: also RBRK early gap 09:31",
+   "tv": "NASDAQ:SAIL",
+   "kind": "trigger",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cybersecurity"
+   ]
+  },
+  {
+   "key": "BOBS:early",
+   "time": "09:31",
+   "title": "BOBS EARLY: EP gap (no news found) \u00b7 OPENED BELOW 1M",
+   "msg": "gap +6.3% \u00b7 $19.73 (-0.6%) \u00b7 opened 1.4% under its 21-day closing high $21.41: the alert needs the 3-minute opening range high and that level \u00b7 1 month (21 sessions): closing high $21.41, high $21.75 \u00b7 base high $21.75 not cleared \u00b7 the full alert from 9:35 if the volume confirms (2.2x+) \u00b7 theme Specialty Retail \u00b7 other #83/211 \u00b7 #7 of 23 in it \u00b7 RS 88",
+   "tv": "NYSE:BOBS",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "CHTR:early",
+   "time": "09:31",
+   "title": "CHTR EARLY: launch gap (no news found)",
+   "msg": "gap +5.9% \u00b7 $168.77 (+5.5%) \u00b7 base high $161.67 cleared \u00b7 vol 8.9x so far (rough: the opening auction) \u00b7 the full alert from 9:35 if the volume confirms (3x+) \u00b7 theme Fixed & Integrated Telecom \u00b7 other #102/211 \u00b7 #1 of 5 in it \u00b7 RS 91",
+   "tv": "NASDAQ:CHTR",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "FUN:early",
+   "time": "09:31",
+   "title": "FUN EARLY: big gap under its 50 EMA, NO NEWS",
+   "msg": "gap +9.8% \u00b7 $11.15 (-1.0%) \u00b7 under its 50 EMA $11.16: a start-day candidate \u00b7 NO NEWS of its own found \u00b7 under its 200 SMA $16.11 \u00b7 base high $12.67 not cleared \u00b7 a heads-up only: its own alerts (START DAY, a breakout, a power day once over the 50 EMA) follow from 9:35 if it meets them \u00b7 theme Hospitality & Leisure \u00b7 other #51/211 \u00b7 #6 of 19 in it \u00b7 RS 33",
+   "tv": "NYSE:FUN",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "HOG:early",
+   "time": "09:31",
+   "title": "HOG EARLY: EP gap (no news found) \u00b7 OPENED BELOW 1M",
+   "msg": "gap +7.9% \u00b7 $32.04 (-0.1%) \u00b7 opened 1.3% under its 21-day closing high $35.05: the alert needs the 3-minute opening range high and that level \u00b7 1 month (21 sessions): closing high $35.05, high $35.38 \u00b7 base high $35.38 not cleared \u00b7 the full alert from 9:35 if the volume confirms (2.2x+) \u00b7 theme Automobiles \u00b7 other #122/211 \u00b7 #1 of 4 in it \u00b7 RS 80",
+   "tv": "NYSE:HOG",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "KVYO:early",
+   "time": "09:31",
+   "title": "KVYO EARLY: EP gap (no news found) \u00b7 OPENED BELOW 1M",
+   "msg": "gap +5.7% \u00b7 $22.77 (+0.4%) \u00b7 opened 2.4% under its 21-day closing high $24.55: the alert needs the 3-minute opening range high and that level \u00b7 1 month (21 sessions): closing high $24.55, high $25.23 \u00b7 base high $25.23 not cleared \u00b7 vol 2.6x so far (rough: the opening auction) \u00b7 the full alert from 9:35 if the volume confirms (2.2x+) \u00b7 theme Software: Marketing & Ad Tech #11/211 \u00b7 #3 of 7 in it \u00b7 RS 95",
+   "tv": "NYSE:KVYO",
+   "kind": "heads-up",
+   "groups": [
+    "Enterprise SaaS",
+    "Software: Marketing & Ad Tech"
+   ]
+  },
+  {
+   "key": "RBRK:early",
+   "time": "09:31",
+   "title": "RBRK EARLY: power-day gap (no news found) \u00b7 OPENED BELOW 1M",
+   "msg": "gap +9.6% \u00b7 $112.53 (+1.9%) \u00b7 was under its 50 EMA, now above the 50 EMA & 200 SMA \u00b7 opened 1.3% under its 21-day closing high $122.65: the alert needs the 3-minute opening range high and that level \u00b7 1 month (21 sessions): closing high $122.65, high $123.65 \u00b7 base high $123.65 not cleared \u00b7 vol 2.2x so far (rough: the opening auction) \u00b7 the full alert from 9:35 if the volume confirms (3x+ and up 10%+) \u00b7 theme \u2605 Top Cybersecurity #1/117 \u00b7 #15 of 15 in it \u00b7 RS 92 \u00b7 CYBERSECURITY MOVE: also SAIL newsgap 09:20",
+   "tv": "NYSE:RBRK",
+   "kind": "heads-up",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cybersecurity"
+   ]
+  },
+  {
+   "key": "SEI:early",
+   "time": "09:31",
+   "title": "SEI EARLY: EP gap (no news found) \u00b7 OPENED BELOW 1M",
+   "msg": "gap +7.2% \u00b7 $65.23 (-0.1%) \u00b7 opened 6.3% under its 21-day closing high $74.71: the alert needs the 3-minute opening range high and that level \u00b7 1 month (21 sessions): closing high $74.71, high $76.53 \u00b7 base high $76.53 not cleared \u00b7 vol 1.5x so far (rough: the opening auction) \u00b7 the full alert from 9:35 if the volume confirms (2.2x+) \u00b7 theme Small-cap Oilfield Services #57/117 \u00b7 #1 of 5 in it \u00b7 RS 71",
+   "tv": "NYSE:SEI",
+   "kind": "heads-up",
+   "groups": [
+    "Small-cap Oilfield Services"
+   ]
+  },
+  {
+   "key": "VIA:early",
+   "time": "09:31",
+   "title": "VIA EARLY: EP gap (no news found) \u00b7 OPENED BELOW 1M",
+   "msg": "gap +8.0% \u00b7 $41.97 (+1.1%) \u00b7 opened 6.9% under its 21-day closing high $48.14: the alert needs the 3-minute opening range high and that level \u00b7 1 month (21 sessions): closing high $48.14, high $48.37 \u00b7 base high $48.37 not cleared \u00b7 vol 2.3x so far (rough: the opening auction) \u00b7 the full alert from 9:35 if the volume confirms (2.2x+) \u00b7 theme Software \u00b7 other #22/211 \u00b7 #28 of 46 in it \u00b7 RS 97 \u2605",
+   "tv": "NYSE:VIA",
+   "kind": "heads-up",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "ZETA:early",
+   "time": "09:31",
+   "title": "ZETA EARLY: EP gap (no news found) \u00b7 OPENED BELOW 1M",
+   "msg": "gap +5.1% \u00b7 $33.87 (+0.9%) \u00b7 opened 6.6% under its 21-day closing high $37.74: the alert needs the 3-minute opening range high and that level \u00b7 1 month (21 sessions): closing high $37.74, high $38.80 \u00b7 base high $38.80 not cleared \u00b7 vol 1.3x so far (rough: the opening auction) \u00b7 the full alert from 9:35 if the volume confirms (2.2x+) \u00b7 theme Software \u00b7 other #22/211 \u00b7 #19 of 46 in it \u00b7 RS 93",
+   "tv": "NYSE:ZETA",
+   "kind": "heads-up",
+   "groups": [
+    "AI Software & Data"
+   ],
+   "grouped": true
+  },
+  {
+   "key": "HAWK:early",
+   "time": "09:31",
+   "title": "HAWK EARLY: EP gap (no news found) \u00b7 OPENED BELOW 1M",
+   "msg": "gap +6.5% \u00b7 $18.03 (+0.3%) \u00b7 under its 200 SMA $20.19 \u00b7 opened 6.0% under its 21-day closing high $20.38: the alert needs the 3-minute opening range high and that level \u00b7 1 month (21 sessions): closing high $20.38, high $21.02 \u00b7 base high $21.02 not cleared \u00b7 vol 1.2x so far (rough: the opening auction) \u00b7 the full alert from 9:35 if the volume confirms (2.2x+) \u00b7 theme Software \u00b7 other #22/211 \u00b7 #7 of 46 in it \u00b7 RS 59",
+   "tv": "NYSE:HAWK",
+   "kind": "heads-up",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "KSS:early",
+   "time": "09:31",
+   "title": "KSS EARLY: EP gap (no news found) \u00b7 OPENED BELOW 1M",
+   "msg": "gap +5.1% \u00b7 $25.09 (-0.5%) \u00b7 opened 4.5% under its 21-day closing high $27.77: the alert needs the 3-minute opening range high and that level \u00b7 1 month (21 sessions): closing high $27.77, high $28.78 \u00b7 base high $28.78 not cleared \u00b7 the full alert from 9:35 if the volume confirms (2.2x+) \u00b7 theme General & Online Retail \u00b7 other #76/211 \u00b7 #4 of 9 in it \u00b7 RS 94",
+   "tv": "NYSE:KSS",
+   "kind": "heads-up",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "MOD:early",
+   "time": "09:31",
+   "title": "MOD EARLY: power-day gap (no news found) \u00b7 OPENED ABOVE 1M HIGH",
+   "msg": "gap +10.0% \u00b7 $192.59 (+1.9%) \u00b7 under its 200 SMA $209.02 \u00b7 opened over its 21-day closing high $189.06 \u00b7 1 month (21 sessions): closing high $189.06, high $207.54 \u00b7 base high $207.54 not cleared \u00b7 vol 5.7x so far (rough: the opening auction) \u00b7 the full alert from 9:35 if the volume confirms (3x+ and up 10%+) \u00b7 theme Data Center Power & Cooling #80/117 \u00b7 #1 of 14 in it \u00b7 RS 58",
+   "tv": "NYSE:MOD",
+   "kind": "heads-up",
+   "groups": [
+    "Data Center Power & Cooling"
+   ],
+   "grouped": true
+  },
+  {
+   "key": "SAIL:early",
+   "time": "09:31",
+   "title": "SAIL EARLY: power-day gap on earnings \u00b7 OPENED BELOW 1M",
+   "msg": "gap +10.3% \u00b7 $25.44 (+7.9%) \u00b7 opened 5.3% under its 21-day closing high $27.46: the alert needs the 3-minute opening range high and that level \u00b7 1 month (21 sessions): closing high $27.46, high $27.86 \u00b7 base high $27.86 not cleared \u00b7 vol 36.0x so far (rough: the opening auction) \u00b7 the full alert from 9:35 if the volume confirms (3x+ and up 10%+) \u00b7 theme \u2605 Top Cybersecurity #1/117 \u00b7 #10 of 15 in it \u00b7 RS 97 \u2605 \u00b7 CYBERSECURITY MOVE: also RBRK early gap 09:31",
+   "tv": "NASDAQ:SAIL",
+   "kind": "heads-up",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cybersecurity"
+   ],
+   "grouped": true
+  },
+  {
+   "key": "summary:0931",
+   "time": "09:31",
+   "title": "5 more heads-ups (in the portal's alert log)",
+   "msg": "VIA EARLY $41.97 \u00b7 ZETA EARLY $33.87 \u00b7 HAWK EARLY $18.03 \u00b7 KSS EARLY $25.09 \u00b7 MOD EARLY $192.59",
+   "tv": "",
+   "kind": "summary",
+   "groups": []
+  },
+  {
+   "key": "KD:gapbase",
+   "time": "09:32",
+   "title": "KD GAP OUT OF BASE",
+   "msg": "opened $18.00, +3.5% over its base high $17.39 (Base top) \u00b7 now $17.57 (+1.2%) \u00b7 vol 1.2x for the time of day \u00b7 launched 2026-11-04 (A+) \u00b7 the entry: over the 3-minute opening range high, the stop its low; out at 9:50 if the volume pace isn't 1x \u00b7 the 1-min range $17.48-$17.54",
+   "tv": "NYSE:KD",
+   "kind": "trigger",
+   "groups": [
+    "IT Services & Consulting",
+    "IT Consulting & Outsourcing"
+   ]
+  },
+  {
+   "key": "CHTR:ep",
+   "time": "09:35",
+   "title": "CHTR EPISODIC PIVOT \u00b7 ABOVE 1M HIGH",
+   "msg": "+7.2% \u00b7 gap +5.8% \u00b7 vol 4.4x for the time of day \u00b7 $171.50 over its 21-day closing high $160.02 \u00b7 1 month (21 sessions): closing high $160.02, high $161.67 \u00b7 33% under its 52-week high ($254.11), after a 40% correction \u00b7 grade so far A \u00b7 theme Fixed & Integrated Telecom \u00b7 other #102/211 \u00b7 #1 of 5 in it \u00b7 RS 91 \u00b7 top leader in it",
+   "tv": "NASDAQ:CHTR",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "SONO:breakout",
+   "time": "09:35",
+   "title": "SONO C breakout: Ascending triangle",
+   "msg": "$19.60 over the buy point $19.54 \u00b7 1st breakout since the launch, group not top 10% Household Durables \u00b7 other #73/211 \u00b7 also pushed out of the 10 & 21 EMA with a gap (opened over yesterday's candle) \u00b7 +3.0% \u00b7 vol 3.2x for the time of day \u00b7 base 17 days \u00b7 would be leg 2 \u00b7 launched 2026-11-11 (A)",
+   "tv": "NASDAQ:SONO",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "DBX:breakout",
+   "time": "09:35",
+   "title": "DBX C breakout: Base top",
+   "msg": "$38.31 over the base top $38.22 (set 2026-10-26; nothing traded above it for 500 sessions; decisive with a close more than 0.5% over it, $38.41: within 0.5% a breakout with caution) \u00b7 late (3rd+ breakout or 50+ sessions on), group not top 10% Software: Collaboration & Work Management #24/211, volume building \u00b7 +0.8% \u00b7 vol 0.8x for the time of day (light) \u00b7 base 30 days \u00b7 would be leg 4 (late) \u00b7 launched 2026-05-08 (A+)",
+   "tv": "NASDAQ:DBX",
+   "kind": "trigger",
+   "groups": [
+    "Enterprise SaaS",
+    "Software: Collaboration & Work Management"
+   ]
+  },
+  {
+   "key": "HNGE:breakout",
+   "time": "09:35",
+   "title": "HNGE C breakout: Pop out of the consolidation (in base)",
+   "msg": "$119.77 over the buy point $119.04 \u00b7 2nd breakout since the launch, group not top 10% unranked \u00b7 +0.6% \u00b7 vol 0.3x for the time of day (light) \u00b7 would be leg 2 \u00b7 3-SETUPS Ready (from 2-POOL 2026-10-05)",
+   "tv": "NYSE:HNGE",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "XPO:confirm",
+   "time": "09:35",
+   "title": "XPO breakout confirmed",
+   "msg": "opened $200.72 and trades $199.34 above the base top $197.67 (broken 2026-12-04) \u00b7 +1.0% \u00b7 vol 2.9x for the time of day",
+   "tv": "NYSE:XPO",
+   "kind": "trigger",
+   "groups": [
+    "Transports & Freight",
+    "Trucking"
+   ]
+  },
+  {
+   "key": "SAIL:reclaimbo",
+   "time": "09:35",
+   "title": "SAIL back over its breakout level",
+   "msg": "$25.08 over the breakout level $23.91 after closing under it \u00b7 the buy: the close back over it (the breakout undercut & reclaim) \u00b7 +6.4% \u00b7 vol 14.4x \u00b7 leg 1 \u00b7 launched 2026-12-03 (B) \u00b7 CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35",
+   "tv": "NASDAQ:SAIL",
+   "kind": "heads-up",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cybersecurity"
+   ]
+  },
+  {
+   "key": "CRWD:reclaimbo",
+   "time": "09:35",
+   "title": "CRWD back over its breakout level",
+   "msg": "$252.03 over the breakout level $246.89 after closing under it \u00b7 the buy: the close back over it (the breakout undercut & reclaim) \u00b7 +2.7% \u00b7 vol 1.0x \u00b7 leg 1 \u00b7 launched 2026-12-03 (B) \u00b7 CYBERSECURITY MOVE: also SAIL newsgap 09:20, RBRK early gap 09:31, OKTA in the retest zone 09:35",
+   "tv": "NASDAQ:CRWD",
+   "kind": "heads-up",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cybersecurity"
+   ]
+  },
+  {
+   "key": "MWH:zone",
+   "time": "09:35",
+   "title": "MWH pulling back to its breakout level + 10 EMA & 21 EMA & 50 EMA",
+   "msg": "$27.86 in the retest zone $25.80-$29.17 \u00b7 level $28.69-$28.92 (bodies-wicks) (broken 2026-12-02) \u00b7 at the 10 EMA ($28.84 at the last close) & 21 EMA ($27.74 at the last close) & 50 EMA ($26.78 at the last close) \u00b7 a heads-up: the buy is the close holding over $28.69 \u00b7 -0.1% \u00b7 vol 0.8x \u00b7 leg 1 \u00b7 launched 2026-12-02 (B)",
+   "tv": "NASDAQ:MWH",
+   "kind": "heads-up",
+   "groups": [
+    "Power & Grid Contractors"
+   ]
+  },
+  {
+   "key": "PBLS:zone",
+   "time": "09:35",
+   "title": "PBLS pulling back to its breakout level + 10 EMA",
+   "msg": "$36.28 in the retest zone $32.25-$37.45 \u00b7 level $36.71-$36.99 (bodies-wicks) (broken 2026-12-02) \u00b7 at the 10 EMA ($36.29 at the last close) \u00b7 a heads-up: the buy is the close holding over $36.71 \u00b7 -0.8% \u00b7 vol 1.2x \u00b7 leg 1 \u00b7 launched 2026-12-02 (B)",
+   "tv": "NASDAQ:PBLS",
+   "kind": "heads-up",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "KSS:zone",
+   "time": "09:35",
+   "title": "KSS retesting its breakout level $25.36-$25.60 and its 21 EMA $25.14",
+   "msg": "$25.27 in the retest zone $23.18-$25.72 \u00b7 level $25.36-$25.60 (bodies-wicks) (broken 2026-11-25) \u00b7 at the 10 EMA ($25.98 at the last close) & 21 EMA ($25.14 at the last close) \u00b7 a heads-up: the buy is the close holding over $25.36 \u00b7 +0.2% \u00b7 vol 0.3x \u00b7 leg 1 \u00b7 launched 2026-11-24 (B) \u00b7 also at its 21 EMA $25.14 (the last close's): the 21 EMA retest setup, its buy the close back over it, in the upper half of the day",
+   "tv": "NYSE:KSS",
+   "kind": "heads-up",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "SYRE:ema21zone",
+   "time": "09:35",
+   "title": "SYRE at its 21 EMA in the base",
+   "msg": "$101.19 at the 21 EMA $101.25 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -0.8% \u00b7 vol 0.5x \u00b7 leg 0 \u00b7 launched 2026-11-24 (C) \u00b7 SMALL & MID-CAP BIOTECH MOVE: also EWTX at the 21 EMA 09:35",
+   "tv": "NASDAQ:SYRE",
+   "kind": "heads-up",
+   "groups": [
+    "Small & Mid-cap Biotech"
+   ],
+   "grouped": true
+  },
+  {
+   "key": "ENR:ema21zone",
+   "time": "09:35",
+   "title": "ENR at its 21 EMA in the base + EP PULLBACK READY - 21 EMA",
+   "msg": "$26.86 at the 21 EMA $26.79 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -0.6% \u00b7 vol 0.5x \u00b7 leg 1 \u00b7 launched 2026-11-17 (A)\n+ EP PULLBACK READY - 21 EMA: touched the 21 EMA $26.79 (within 1%) on the 09:30 candle (low $26.95) \u00b7 now $26.86, VWAP $26.99 \u00b7 the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch candle's close; this morning (the day after the first touch) also the 9:30-9:45 candle itself: a close above $27.12 and $27.01 \u00b7 stop: the low since the touch, now $26.95 \u00b7 EP 2026-11-17 (close $27.40), 14 sessions ago; the gap line $24.34",
+   "tv": "NYSE:ENR",
+   "kind": "heads-up",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "HAWK:zone",
+   "time": "09:35",
+   "title": "HAWK pulling back to its breakout level + 10 EMA & 21 EMA",
+   "msg": "$18.02 in the retest zone $16.89-$19.28 \u00b7 level $18.87-$19.28 (bodies-wicks) (broken 2026-12-01) \u00b7 at the 10 EMA ($18.65 at the last close) & 21 EMA ($17.58 at the last close) \u00b7 a heads-up: the buy is the close holding over $18.87 \u00b7 +0.2% \u00b7 vol 0.3x \u00b7 leg 1 \u00b7 launched 2026-11-13 (A+)",
+   "tv": "NYSE:HAWK",
+   "kind": "heads-up",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "VERX:zone",
+   "time": "09:35",
+   "title": "VERX pulling back to its breakout level + 10 EMA & 21 EMA + EP PULLBACK READY - 21 EMA",
+   "msg": "$18.04 in the retest zone $17.29-$18.59 \u00b7 level $18.40-$18.57 (bodies-wicks) (broken 2026-11-25) \u00b7 at the 10 EMA ($18.44 at the last close) & 21 EMA ($17.81 at the last close) \u00b7 a heads-up: the buy is the close holding over $18.40 \u00b7 -3.5% \u00b7 vol 4.6x \u00b7 leg 2 \u00b7 launched 2026-11-05 (A)\n+ EP PULLBACK READY - 21 EMA: touched the 21 EMA $17.81 (within 1%) on the 09:30 candle (low $17.92) \u00b7 now $18.04, VWAP $18.18 \u00b7 the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch candle's close \u00b7 stop: the low since the touch, now $17.92 \u00b7 EP 2026-11-05 (close $17.59), 22 sessions ago; the gap line $15.92",
+   "tv": "NASDAQ:VERX",
+   "kind": "heads-up",
+   "groups": [
+    "Vertical & Financial Software",
+    "Software: Finance & Banking"
+   ],
+   "grouped": true
+  },
+  {
+   "key": "KTB:ema21zone",
+   "time": "09:35",
+   "title": "KTB at its 21 EMA in the base",
+   "msg": "$79.22 at the 21 EMA $80.75 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -0.3% \u00b7 vol 0.9x \u00b7 leg 1 \u00b7 launched 2026-11-04 (B)",
+   "tv": "NYSE:KTB",
+   "kind": "heads-up",
+   "groups": [
+    "Apparel & Luxury Goods"
+   ],
+   "grouped": true
+  },
+  {
+   "key": "XNCR:zone",
+   "time": "09:35",
+   "title": "XNCR pulling back to its breakout level + 10 EMA",
+   "msg": "$38.13 in the retest zone $36.72-$40.60 \u00b7 level $39.97-$40.60 (bodies-wicks) (broken 2026-12-01) \u00b7 at the 10 EMA ($39.29 at the last close) \u00b7 a heads-up: the buy is the close holding over $39.97 \u00b7 -1.5% \u00b7 vol 3.0x \u00b7 leg 3 \u00b7 launched 2026-10-26 (A)",
+   "tv": "NASDAQ:XNCR",
+   "kind": "heads-up",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "ELF:zone",
+   "time": "09:35",
+   "title": "ELF pulling back to its breakout level + 10 EMA & 21 EMA",
+   "msg": "$118.96 in the retest zone $110.83-$123.13 \u00b7 level $119.35-$123.13 (bodies-wicks) (broken 2026-12-03) \u00b7 at the 10 EMA ($118.06 at the last close) & 21 EMA ($115.60 at the last close) \u00b7 a heads-up: the buy is the close holding over $119.35 \u00b7 -0.6% \u00b7 vol 0.4x \u00b7 leg 5 \u00b7 launched 2026-08-04 (C)",
+   "tv": "NYSE:ELF",
+   "kind": "heads-up",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "CBRL:ema21zone",
+   "time": "09:35",
+   "title": "CBRL at its 21 EMA in the base",
+   "msg": "$72.25 at the 21 EMA $72.22 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -2.0% \u00b7 vol 1.4x \u00b7 leg 3 \u00b7 launched 2026-06-10 (A)",
+   "tv": "NASDAQ:CBRL",
+   "kind": "heads-up",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "BIP:zone",
+   "time": "09:35",
+   "title": "BIP pulling back to its breakout level + 10 EMA",
+   "msg": "$47.48 in the retest zone $42.95-$47.54 \u00b7 level $45.88-$47.54 (bodies-wicks) (broken 2026-11-30) \u00b7 at the 10 EMA ($45.67 at the last close) \u00b7 a heads-up: the buy is the close holding over $45.88 \u00b7 -0.5% \u00b7 vol 0.6x \u00b7 leg 1 \u00b7 3-SETUPS Triggered today (from 1-UPDAY 2026-11-30)",
+   "tv": "NYSE:BIP",
+   "kind": "heads-up",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "PRCT:zone",
+   "time": "09:35",
+   "title": "PRCT pulling back to its breakout level + 10 EMA & 21 EMA",
+   "msg": "$26.37 in the retest zone $23.29-$26.54 \u00b7 level $25.75-$26.54 (bodies-wicks) (broken 2026-12-02) \u00b7 at the 10 EMA ($26.22 at the last close) & 21 EMA ($24.80 at the last close) \u00b7 a heads-up: the buy is the close holding over $25.75 \u00b7 -1.6% \u00b7 vol 0.5x \u00b7 leg 1 \u00b7 3-SETUPS Triggered today (from 1-UPDAY 2026-12-03)",
+   "tv": "NASDAQ:PRCT",
+   "kind": "heads-up",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "GLOB:ema21zone",
+   "time": "09:35",
+   "title": "GLOB at its 21 EMA in the base",
+   "msg": "$46.14 at the 21 EMA $46.35 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -2.7% \u00b7 vol 0.0x \u00b7 leg 1 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-11-24) \u00b7 IT SERVICES & CONSULTING MOVE: also KD gap out of base 09:32",
+   "tv": "NYSE:GLOB",
+   "kind": "heads-up",
+   "groups": [
+    "IT Services & Consulting",
+    "IT Consulting & Outsourcing"
+   ],
+   "grouped": true
+  },
+  {
+   "key": "BLMN:ema21zone",
+   "time": "09:35",
+   "title": "BLMN at its 21 EMA in the base",
+   "msg": "$10.69 at the 21 EMA $10.70 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -2.8% \u00b7 vol 0.8x \u00b7 leg 1 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-11-30)",
+   "tv": "NASDAQ:BLMN",
+   "kind": "heads-up",
+   "groups": [
+    "Casual Dining",
+    "Restaurants"
+   ],
+   "grouped": true
+  },
+  {
+   "key": "FTRE:ema21zone",
+   "time": "09:35",
+   "title": "FTRE at its 21 EMA in the base",
+   "msg": "$20.88 at the 21 EMA $20.97 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -0.1% \u00b7 vol 2.9x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-12-02)",
+   "tv": "NASDAQ:FTRE",
+   "kind": "heads-up",
+   "groups": [
+    "Life Science Tools & CROs"
+   ],
+   "grouped": true
+  },
+  {
+   "key": "OKTA:zone",
+   "time": "09:35",
+   "title": "OKTA pulling back to its breakout level + 10 EMA & 21 EMA",
+   "msg": "$214.67 in the retest zone $192.07-$223.49 \u00b7 level $216.20-$223.49 (bodies-wicks) (broken 2026-12-03) \u00b7 at the 10 EMA ($211.50 at the last close) & 21 EMA ($204.88 at the last close) \u00b7 a heads-up: the buy is the close holding over $216.20 \u00b7 +2.9% \u00b7 vol 0.8x \u00b7 leg 1 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-12-03) \u00b7 CYBERSECURITY MOVE: also SAIL newsgap 09:20, RBRK early gap 09:31, CRWD back over its breakout level 09:35",
+   "tv": "NASDAQ:OKTA",
+   "kind": "heads-up",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cybersecurity"
+   ],
+   "grouped": true
+  },
+  {
+   "key": "ZYME:ema21zone",
+   "time": "09:35",
+   "title": "ZYME at its 21 EMA in the base",
+   "msg": "$28.75 at the 21 EMA $28.59 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -0.8% \u00b7 vol 0.5x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-11-23)",
+   "tv": "NASDAQ:ZYME",
+   "kind": "heads-up",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "SEI:ema21zone",
+   "time": "09:35",
+   "title": "SEI at its 21 EMA in the base",
+   "msg": "$65.25 at the 21 EMA $65.48 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -0.1% \u00b7 vol 0.5x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-11-30)",
+   "tv": "NYSE:SEI",
+   "kind": "heads-up",
+   "groups": [
+    "Small-cap Oilfield Services"
+   ],
+   "grouped": true
+  },
+  {
+   "key": "ZETA:ema21zone",
+   "time": "09:35",
+   "title": "ZETA at its 21 EMA in the base",
+   "msg": "$34.50 at the 21 EMA $34.06 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 +2.8% \u00b7 vol 0.5x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-11-27)",
+   "tv": "NYSE:ZETA",
+   "kind": "heads-up",
+   "groups": [
+    "AI Software & Data"
+   ],
+   "grouped": true
+  },
+  {
+   "key": "EWTX:ema21zone",
+   "time": "09:35",
+   "title": "EWTX at its 21 EMA in the base",
+   "msg": "$45.85 at the 21 EMA $45.42 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -1.1% \u00b7 vol 0.5x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-11-23) \u00b7 SMALL & MID-CAP BIOTECH MOVE: also SYRE at the 21 EMA 09:35",
+   "tv": "NASDAQ:EWTX",
+   "kind": "heads-up",
+   "groups": [
+    "Small & Mid-cap Biotech"
+   ],
+   "grouped": true
+  },
+  {
+   "key": "IONQ:epr21",
+   "time": "09:35",
+   "title": "IONQ EP PULLBACK READY - 21 EMA",
+   "msg": "touched the gap zone $28.79-$29.26 on the 09:30 candle (low $28.93) \u00b7 now $29.58, VWAP $29.63 \u00b7 the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch candle's close \u00b7 stop: the low since the touch, now $28.92 \u00b7 EP 2026-12-03 (close $34.64), 3 sessions ago; the gap line $28.79",
+   "tv": "NYSE:IONQ",
+   "kind": "heads-up",
+   "groups": [
+    "Quantum Computing",
+    "Quantum Computing"
+   ],
+   "grouped": true
+  },
+  {
+   "key": "ENR:epr21",
+   "time": "09:35",
+   "title": "ENR EP PULLBACK READY - 21 EMA",
+   "msg": "touched the 21 EMA $26.79 (within 1%) on the 09:30 candle (low $26.95) \u00b7 now $26.86, VWAP $26.99 \u00b7 the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch candle's close; this morning (the day after the first touch) also the 9:30-9:45 candle itself: a close above $27.12 and $27.01 \u00b7 stop: the low since the touch, now $26.95 \u00b7 EP 2026-11-17 (close $27.40), 14 sessions ago; the gap line $24.34",
+   "tv": "NYSE:ENR",
+   "kind": "heads-up",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "VERX:epr21",
+   "time": "09:35",
+   "title": "VERX EP PULLBACK READY - 21 EMA",
+   "msg": "touched the 21 EMA $17.81 (within 1%) on the 09:30 candle (low $17.92) \u00b7 now $18.04, VWAP $18.18 \u00b7 the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch candle's close \u00b7 stop: the low since the touch, now $17.92 \u00b7 EP 2026-11-05 (close $17.59), 22 sessions ago; the gap line $15.92",
+   "tv": "NASDAQ:VERX",
+   "kind": "heads-up",
+   "groups": [
+    "Vertical & Financial Software",
+    "Software: Finance & Banking"
+   ],
+   "grouped": true
+  },
+  {
+   "key": "summary:0935",
+   "time": "09:35",
+   "title": "21 more heads-ups (in the portal's alert log)",
+   "msg": "PBLS pulling back to its breakout level $36.28 \u00b7 KSS retesting its breakout level $25.36-$25.60 and its 21 EMA $25.14 $25.27 \u00b7 SYRE at its 21 EMA in the base $101.19 \u00b7 ENR at its 21 EMA in the base $26.86 \u00b7 HAWK pulling back to its breakout level $18.02 \u00b7 VERX pulling back to its breakout level $18.04 \u00b7 KTB at its 21 EMA in the base $79.22 \u00b7 XNCR pulling back to its breakout level $38.13 \u00b7 ELF pulling back to its breakout level $118.96 \u00b7 CBRL at its 21 EMA in the base $72.25 \u00b7 BIP pulling back to its breakout level $47.48 \u00b7 PRCT pulling back to its breakout level $26.37 \u00b7 GLOB at its 21 EMA in the base $46.14 \u00b7 BLMN at its 21 EMA in the base $10.69 \u00b7 FTRE at its 21 EMA in the base $20.88 \u00b7 OKTA pulling back to its breakout level $214.67 \u00b7 ZYME at its 21 EMA in the base $28.75 \u00b7 SEI at its 21 EMA in the base $65.25 \u00b7 ZETA at its 21 EMA in the base $34.50 \u00b7 EWTX at its 21 EMA in the base $45.85 \u00b7 IONQ EP PULLBACK READY - 21 EMA $28.79",
+   "tv": "",
+   "kind": "summary",
+   "groups": []
+  },
+  {
+   "key": "KD:gob3",
+   "time": "09:36",
+   "title": "KD gap out of base: 3-min high broke",
+   "msg": "$17.52 over the 3-minute opening range high $17.64 \u00b7 stop $17.48, its low: risk 0.9% = 0.2 ADR \u00b7 opened $18.00, +3.5% over its base high $17.39 (Base top) \u00b7 vol 1.0x for the time of day \u00b7 launched 2026-11-04 (A+) \u00b7 out at 9:50 if the volume pace isn't 1x \u00b7 IT SERVICES & CONSULTING MOVE: also GLOB at the 21 EMA 09:35",
+   "tv": "NYSE:KD",
+   "kind": "trigger",
+   "groups": [
+    "IT Services & Consulting",
+    "IT Consulting & Outsourcing"
+   ]
+  },
+  {
+   "key": "U:bflag",
+   "time": "09:36",
+   "title": "U BULL FLAG BREAKOUT $50.94 \u00b7 vol 1.3x",
+   "msg": "$50.94 over yesterday's high $50.68 (the buy point) \u00b7 flag: 4 candles down from the top $53.97 (Dec 2), low $48.51, volume 0.67x \u00b7 advance +21% (3.3 ADRs) from Nov 20 \u00b7 +1.0% \u00b7 vol 1.3x for the time of day \u00b7 the trigger day = a close over $50.68",
+   "tv": "U",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "MAZE:ema21zone",
+   "time": "09:36",
+   "title": "MAZE at its 21 EMA in the base",
+   "msg": "$34.11 at the 21 EMA $34.57 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -1.3% \u00b7 vol 0.2x \u00b7 leg 2 \u00b7 launched 2026-10-20 (C)",
+   "tv": "NASDAQ:MAZE",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "CBRL:zone",
+   "time": "09:36",
+   "title": "CBRL pulling back to its breakout level + 10 EMA & 21 EMA",
+   "msg": "$72.01 in the retest zone $67.73-$73.67 \u00b7 level $72.50-$73.67 (bodies-wicks) (broken 2026-11-18) \u00b7 at the 10 EMA ($74.07 at the last close) & 21 EMA ($72.22 at the last close) \u00b7 a heads-up: the buy is the close holding over $72.50 \u00b7 -2.3% \u00b7 vol 1.2x \u00b7 leg 3 \u00b7 launched 2026-06-10 (A)",
+   "tv": "NASDAQ:CBRL",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "GLOB:ema21strong",
+   "time": "09:36",
+   "title": "GLOB entry: back over its 21 EMA on a strong day",
+   "msg": "closed under the 21 EMA $46.35 (over the 50 EMA $43.93), now $47.06 back over it \u00b7 +2.0% (0.4 ADR) \u00b7 vol 0.3x for the time of day \u00b7 the 21 EMA undercut & reclaim on a strong day, a short swing entry; the close confirms it \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-11-24) \u00b7 IT SERVICES & CONSULTING MOVE: also KD gap out of base 09:32",
+   "tv": "NYSE:GLOB",
+   "kind": "heads-up",
+   "groups": [
+    "IT Services & Consulting",
+    "IT Consulting & Outsourcing"
+   ]
+  },
+  {
+   "key": "BOBS:zone",
+   "time": "09:36",
+   "title": "BOBS pulling back to its breakout level + 10 EMA & 21 EMA & 50 EMA",
+   "msg": "$19.32 in the retest zone $17.90-$19.68 \u00b7 level $19.43-$19.48 (bodies-wicks) (broken 2026-11-09) \u00b7 at the 10 EMA ($20.31 at the last close) & 21 EMA ($19.85 at the last close) & 50 EMA ($18.44 at the last close) \u00b7 a heads-up: the buy is the close holding over $19.43 \u00b7 -2.7% \u00b7 vol 1.1x \u00b7 leg 1 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-11-18)",
+   "tv": "NYSE:BOBS",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "INTA:breakout",
+   "time": "09:37",
+   "title": "INTA C breakout: Base top",
+   "msg": "$48.29 over the base top $48.19 (set 2026-10-23; nothing traded above it for 357 sessions; decisive with a close more than 0.5% over it, $48.43: within 0.5% a breakout with caution) \u00b7 1st breakout since the launch, group not top 10% Software: Vertical & Industry #69/211 \u00b7 +1.4% \u00b7 vol 2.8x for the time of day \u00b7 base 31 days \u00b7 would be leg 1 \u00b7 launched 2026-10-30 (C) \u00b7 VERTICAL & FINANCIAL SOFTWARE MOVE: also VERX in the retest zone 09:35",
+   "tv": "NASDAQ:INTA",
+   "kind": "trigger",
+   "groups": [
+    "Vertical & Financial Software",
+    "Software: Vertical & Industry"
+   ]
+  },
+  {
+   "key": "NET:gapbase",
+   "time": "09:37",
+   "title": "NET GAP OUT OF BASE",
+   "msg": "opened $376.00, +1.5% over its base high $370.35 (Base top) \u00b7 now $371.35 (+2.5%) \u00b7 vol 0.9x for the time of day \u00b7 launched 2026-11-30 (B) \u00b7 volume under 1x: the 3-minute entry alert waits for 1x \u00b7 the entry: over the 3-minute opening range high, the stop its low; out at 9:50 if the volume pace isn't 1x \u00b7 the 1-min range $365.50-$368.80 \u00b7 CYBERSECURITY MOVE: also SAIL newsgap 09:20, RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35",
+   "tv": "NYSE:NET",
+   "kind": "trigger",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cloud, Data & Observability"
+   ]
+  },
+  {
+   "key": "GPN:ema21zone",
+   "time": "09:37",
+   "title": "GPN at its 21 EMA in the base",
+   "msg": "$93.42 at the 21 EMA $92.90 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -0.4% \u00b7 vol 0.4x \u00b7 leg 0 \u00b7 launched 2026-11-20 (C)",
+   "tv": "NYSE:GPN",
+   "kind": "heads-up",
+   "groups": [
+    "Fintech & Payments",
+    "Financial Tech Processors"
+   ]
+  },
+  {
+   "key": "CYRX:zone",
+   "time": "09:37",
+   "title": "CYRX pulling back to its breakout level + 10 EMA & 21 EMA & 50 EMA",
+   "msg": "$19.44 in the retest zone $17.67-$19.53 \u00b7 level $19.10-$19.53 (bodies-wicks) (broken 2026-11-09) \u00b7 at the 10 EMA ($19.74 at the last close) & 21 EMA ($19.40 at the last close) & 50 EMA ($18.52 at the last close) \u00b7 a heads-up: the buy is the close holding over $19.10 \u00b7 -0.8% \u00b7 vol 0.7x \u00b7 leg 1 \u00b7 launched 2026-11-09 (C)",
+   "tv": "NASDAQ:CYRX",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "PENN:ema21zone",
+   "time": "09:37",
+   "title": "PENN at its 21 EMA in the base",
+   "msg": "$18.17 at the 21 EMA $18.07 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -1.4% \u00b7 vol 0.4x \u00b7 leg 2 \u00b7 3-SETUPS Triggered today (from 2-POOL 2026-11-02)",
+   "tv": "NASDAQ:PENN",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "NXPI:ema21zone",
+   "time": "09:37",
+   "title": "NXPI at its 21 EMA in the base",
+   "msg": "$260.88 at the 21 EMA $257.91 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 +1.0% \u00b7 vol 0.8x \u00b7 leg 1 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-11-27)",
+   "tv": "NASDAQ:NXPI",
+   "kind": "heads-up",
+   "groups": [
+    "Analog & Auto Semis",
+    "Semis: Analog, Auto & Power"
+   ]
+  },
+  {
+   "key": "RLAY:ema21zone",
+   "time": "09:37",
+   "title": "RLAY at its 21 EMA in the base",
+   "msg": "$18.81 at the 21 EMA $18.56 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -2.2% \u00b7 vol 0.7x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-11-24) \u00b7 SMALL & MID-CAP BIOTECH MOVE: also SYRE at the 21 EMA 09:35, EWTX at the 21 EMA 09:35",
+   "tv": "NASDAQ:RLAY",
+   "kind": "heads-up",
+   "groups": [
+    "Small & Mid-cap Biotech"
+   ]
+  },
+  {
+   "key": "TGLS:breakout",
+   "time": "09:38",
+   "title": "TGLS B breakout: Bull flag (trendline)",
+   "msg": "$55.95 over the buy point $55.94 \u00b7 1st breakout since the launch, group not top 10% unranked, volume building \u00b7 +0.2% \u00b7 vol 0.2x for the time of day (light) \u00b7 an entry in the base (still leg 1), the base top is next \u00b7 3-SETUPS Ready (from 2-POOL 2026-12-04)",
+   "tv": "NYSE:TGLS",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "AMLX:ema21zone",
+   "time": "09:38",
+   "title": "AMLX at its 21 EMA in the base",
+   "msg": "$30.74 at the 21 EMA $30.34 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -2.8% \u00b7 vol 0.5x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-11-25)",
+   "tv": "NASDAQ:AMLX",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "XPO:confirmback0938",
+   "time": "09:38",
+   "title": "XPO PATTERN BREAKOUT BACK ON +0.5%",
+   "msg": "breakout confirmed: meets its rules again (first alert 09:35) \u00b7 $198.41 \u00b7 +0.5% \u00b7 vol 2.1x for the time of day",
+   "tv": "NYSE:XPO",
+   "kind": "trigger",
+   "groups": [
+    "Transports & Freight",
+    "Trucking"
+   ]
+  },
+  {
+   "key": "OLLI:ema21zone",
+   "time": "09:39",
+   "title": "OLLI at its 21 EMA in the base",
+   "msg": "$90.80 at the 21 EMA $93.12 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -1.9% \u00b7 vol 23.4x \u00b7 leg 1 \u00b7 launched 2026-11-24 (C)",
+   "tv": "NASDAQ:OLLI",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "grp:Cybersecurity",
+   "time": "09:40",
+   "title": "GROUP MOVE: Cybersecurity (\u2605 Top #1/117, 16 stocks): SAIL, RBRK, CRWD, OKTA, NET",
+   "msg": "SAIL newsgap 09:20 \u00b7 RBRK early gap 09:31 \u00b7 CRWD back over its breakout level 09:35 \u00b7 OKTA in the retest zone 09:35 \u00b7 NET gap out of base 09:37 \u00b7 5 stocks of Cybersecurity alerting today \u00b7 Cybersecurity +3.0% on average; moving the other way: Quantum Computing -3.9%, RVs & Boats -2.5%, Telecom -2.3%",
+   "tv": "",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "grp:Software: Cybersecurity",
+   "time": "09:40",
+   "title": "GROUP MOVE: Software: Cybersecurity (\u2605 Top #1/211, 14 stocks): SAIL, RBRK, CRWD, OKTA",
+   "msg": "SAIL newsgap 09:20 \u00b7 RBRK early gap 09:31 \u00b7 CRWD back over its breakout level 09:35 \u00b7 OKTA in the retest zone 09:35 \u00b7 4 stocks of Software: Cybersecurity alerting today \u00b7 Software: Cybersecurity +2.9% on average; moving the other way: Quantum Computing -3.9%, RVs & Boats -2.5%, Telecom -2.3%",
+   "tv": "",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "grp:IT Services & Consulting",
+   "time": "09:40",
+   "title": "GROUP MOVE: IT Services & Consulting (Strong #7/117, 11 stocks): KD, GLOB",
+   "msg": "KD gap out of base 09:32 \u00b7 GLOB at the 21 EMA 09:35 \u00b7 2 stocks of IT Services & Consulting alerting today",
+   "tv": "",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "grp:Small & Mid-cap Biotech",
+   "time": "09:40",
+   "title": "GROUP MOVE: Small & Mid-cap Biotech (#14/117, 20 stocks): SYRE, EWTX, RLAY",
+   "msg": "SYRE at the 21 EMA 09:35 \u00b7 EWTX at the 21 EMA 09:35 \u00b7 RLAY at the 21 EMA 09:37 \u00b7 3 stocks of Small & Mid-cap Biotech alerting today \u00b7 Small & Mid-cap Biotech -1.3% on average; moving the other way: Cybersecurity +3.0%",
+   "tv": "",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "grp:Vertical & Financial Software",
+   "time": "09:40",
+   "title": "GROUP MOVE: Vertical & Financial Software (#39/117, 19 stocks): VERX, INTA",
+   "msg": "VERX in the retest zone 09:35 \u00b7 INTA breakout 09:37 \u00b7 2 stocks of Vertical & Financial Software alerting today",
+   "tv": "",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "BB:push",
+   "time": "09:41",
+   "title": "BB entry: push out of the 10 / 21 EMA with a gap",
+   "msg": "opened $10.59 (+3.5%) over yesterday's candle, now $10.58 over the trigger $10.57 (yesterday's candle, its 10 & 21 EMA and the breakout level, all reclaimed) \u00b7 after the retest of its breakout level $10.04 (touched 2026-12-07) \u00b7 +3.4% \u00b7 vol 1.0x for the time of day (light) \u00b7 leg 1 \u00b7 3-SETUPS Triggered today (from 1-UPDAY 2026-12-02) \u00b7 5-min opening range high $10.65: not cleared yet",
+   "tv": "NYSE:BB",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "INTA:breakoutback0941",
+   "time": "09:41",
+   "title": "INTA PATTERN BREAKOUT BACK ON +1.4%",
+   "msg": "breakout: meets its rules again (first alert 09:37) \u00b7 $48.31 \u00b7 +1.4% \u00b7 vol 2.4x for the time of day",
+   "tv": "NASDAQ:INTA",
+   "kind": "trigger",
+   "groups": [
+    "Vertical & Financial Software",
+    "Software: Vertical & Industry"
+   ]
+  },
+  {
+   "key": "ATI:touch",
+   "time": "09:45",
+   "title": "ATI touched its buy point, back under",
+   "msg": "traded up to $201.86 today, over the buy point $200.33, now $198.97 (-0.7%) \u00b7 not a breakout yet: that alert comes when it trades over $200.33 at a check \u00b7 +0.6% \u00b7 vol 1.6x \u00b7 3-SETUPS Ready (from 2-POOL 2026-11-30)",
+   "tv": "NYSE:ATI",
+   "kind": "heads-up",
+   "groups": [
+    "Aerospace Supply Chain"
+   ]
+  },
+  {
+   "key": "BHVN:touch",
+   "time": "09:45",
+   "title": "BHVN touched its buy point, back under",
+   "msg": "traded up to $16.02 today, over the buy point $15.82, now $14.65 (-7.4%) \u00b7 not a breakout yet: that alert comes when it trades over $15.82 at a check \u00b7 -4.3% \u00b7 vol 4.2x \u00b7 3-SETUPS Ready (from 1-UPDAY 2026-12-07)",
+   "tv": "NYSE:BHVN",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "SAIL:gob3",
+   "time": "09:46",
+   "title": "SAIL gap out of base: 3-min high broke + ON PACE FOR HVE +11.8%",
+   "msg": "$26.34 over the 3-minute opening range high $26.14 \u00b7 stop $25.00, its low: risk 4.6% = 0.6 ADR \u00b7 opened $26.01, +6.6% over its base high $24.41 (Base top) \u00b7 vol 13.0x for the time of day \u00b7 on 1-EP/GAP, 2-POOL \u00b7 out at 9:50 if the volume pace isn't 1x\n+ ON PACE FOR HVE +11.8%: its highest volume ever: vol 13.0x for the time of day = about 75.37M shares by the close vs the record 43.60M (Feb 13 2025) \u00b7 $26.34 over the 5-min opening range high $26.14 \u00b7 +11.8% \u00b7 a projection: the close confirms it on the HVE list \u00b7 CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35, NET gap out of base 09:37 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35",
+   "tv": "NASDAQ:SAIL",
+   "kind": "trigger",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cybersecurity"
+   ]
+  },
+  {
+   "key": "RNG:touch",
+   "time": "09:46",
+   "title": "RNG touched its buy point, back under",
+   "msg": "traded up to $77.42 today, over the buy point $77.36, now $75.41 (-2.5%) \u00b7 not a breakout yet: that alert comes when it trades over $77.36 at a check \u00b7 +0.8% \u00b7 vol 0.4x \u00b7 launched 2026-10-23 (B) \u00b7 ENTERPRISE SAAS MOVE: also KVYO early gap 09:31",
+   "tv": "NYSE:RNG",
+   "kind": "heads-up",
+   "groups": [
+    "Enterprise SaaS",
+    "Software: Communications & Contact Center"
+   ]
+  },
+  {
+   "key": "DXC:touch",
+   "time": "09:46",
+   "title": "DXC touched its buy point, back under",
+   "msg": "traded up to $15.55 today, over the buy point $15.53, now $15.53 (+0.0%) \u00b7 not a breakout yet: that alert comes when it trades over $15.53 at a check \u00b7 +1.6% \u00b7 vol 0.7x \u00b7 launched 2026-10-08 (C) \u00b7 IT SERVICES & CONSULTING MOVE: also KD gap out of base 09:32, GLOB at the 21 EMA 09:35",
+   "tv": "NYSE:DXC",
+   "kind": "heads-up",
+   "groups": [
+    "IT Services & Consulting",
+    "IT Consulting & Outsourcing"
+   ]
+  },
+  {
+   "key": "GRND:touch",
+   "time": "09:46",
+   "title": "GRND touched its buy point, back under",
+   "msg": "traded up to $15.33 today, over the buy point $15.29, now $15.27 (-0.2%) \u00b7 not a breakout yet: that alert comes when it trades over $15.29 at a check \u00b7 +0.4% \u00b7 vol 0.2x \u00b7 3-SETUPS Ready (from 2-POOL 2026-11-27)",
+   "tv": "NYSE:GRND",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "SAIL:hve",
+   "time": "09:46",
+   "title": "SAIL ON PACE FOR HVE +11.8%",
+   "msg": "its highest volume ever: vol 13.0x for the time of day = about 75.37M shares by the close vs the record 43.60M (Feb 13 2025) \u00b7 $26.34 over the 5-min opening range high $26.14 \u00b7 +11.8% \u00b7 a projection: the close confirms it on the HVE list \u00b7 CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35, NET gap out of base 09:37 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35",
+   "tv": "NASDAQ:SAIL",
+   "kind": "trigger",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cybersecurity"
+   ],
+   "grouped": true
+  },
+  {
+   "key": "grp:Enterprise SaaS",
+   "time": "09:46",
+   "title": "GROUP MOVE: Enterprise SaaS (#64/117, 38 stocks): KVYO, RNG",
+   "msg": "KVYO early gap 09:31 \u00b7 RNG touched the buy point 09:46 \u00b7 2 stocks of Enterprise SaaS alerting today \u00b7 Enterprise SaaS +2.1% on average; moving the other way: Quantum Computing -2.8%, Small & Mid-cap Biotech -2.2%",
+   "tv": "",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "RNG:breakout",
+   "time": "09:47",
+   "title": "RNG C breakout: Base top",
+   "msg": "$77.42 over the base top $77.36 (set 2026-11-12; nothing traded above it for 22 sessions; decisive with a close more than 0.5% over it, $77.75: within 0.5% a breakout with caution) \u00b7 1st breakout since the launch, group not top 10% Enterprise SaaS #64/117 \u00b7 also pushed out of the 10 & 21 EMA with a gap (opened over yesterday's candle) \u00b7 +3.5% \u00b7 vol 0.4x for the time of day (light) \u00b7 base 17 days \u00b7 would be leg 2 \u00b7 launched 2026-10-23 (B) \u00b7 ENTERPRISE SAAS MOVE: also KVYO early gap 09:31, FIVN start 09:47 \u00b7 SOFTWARE: COMMUNICATIONS & CONTACT CENTER MOVE: also FIVN start 09:47",
+   "tv": "NYSE:RNG",
+   "kind": "trigger",
+   "groups": [
+    "Enterprise SaaS",
+    "Software: Communications & Contact Center"
+   ]
+  },
+  {
+   "key": "DXC:breakout",
+   "time": "09:47",
+   "title": "DXC B breakout: Base top",
+   "msg": "$15.60 over the base top $15.53 (set 2026-11-10; nothing traded above it for 26 sessions; decisive with a close more than 0.5% over it, $15.61: within 0.5% a breakout with caution) \u00b7 1st breakout since the launch, group Strong IT Services & Consulting #7/117 \u00b7 +2.0% \u00b7 vol 0.7x for the time of day (light) \u00b7 base 19 days \u00b7 would be leg 2 \u00b7 launched 2026-10-08 (C) \u00b7 IT SERVICES & CONSULTING MOVE: also KD gap out of base 09:32, GLOB at the 21 EMA 09:35",
+   "tv": "NYSE:DXC",
+   "kind": "trigger",
+   "groups": [
+    "IT Services & Consulting",
+    "IT Consulting & Outsourcing"
+   ]
+  },
+  {
+   "key": "GRND:breakout",
+   "time": "09:47",
+   "title": "GRND C breakout: Base top",
+   "msg": "$15.34 over the base top $15.29 (set 2026-12-01; decisive with a close more than 0.5% over it, $15.37: within 0.5% a breakout with caution) \u00b7 1st breakout since the launch, group not top 10% unranked \u00b7 also pushed out of the 10 & 21 EMA with a gap (opened over yesterday's candle) \u00b7 +0.9% \u00b7 vol 0.2x for the time of day (light) \u00b7 would be leg 1 \u00b7 3-SETUPS Ready (from 2-POOL 2026-11-27)",
+   "tv": "NYSE:GRND",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "NET:gobopen",
+   "time": "09:47",
+   "title": "NET NOT a gap out of base: opened $365.52",
+   "msg": "the exchange's opening print $365.52 is at or under its base high $370.35 \u00b7 the 9:31 alert went by an early trade at $365.50 \u00b7 its gap out of base lines no longer count today; a move over the base high is a plain breakout \u00b7 CYBERSECURITY MOVE: also SAIL newsgap 09:20, RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35",
+   "tv": "NYSE:NET",
+   "kind": "heads-up",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cloud, Data & Observability"
+   ]
+  },
+  {
+   "key": "FIVN:start",
+   "time": "09:47",
+   "title": "FIVN START DAY: over its 21 EMA after a downtrend",
+   "msg": "+5.3% (0.9 ADR) \u00b7 vol 1.3x for the time of day \u00b7 $27.46 over the 21 EMA $26.65 (the last close's), still under the 50 EMA $29.21: the close over it is the confirmation \u00b7 over the 5-min opening range high $26.85 \u00b7 stop: today's low $26.11 (0.9 ADR) \u00b7 ENTERPRISE SAAS MOVE: also KVYO early gap 09:31, RNG touched the buy point 09:46 \u00b7 SOFTWARE: COMMUNICATIONS & CONTACT CENTER MOVE: also RNG touched the buy point 09:46",
+   "tv": "NASDAQ:FIVN",
+   "kind": "heads-up",
+   "groups": [
+    "Enterprise SaaS",
+    "Software: Communications & Contact Center"
+   ]
+  },
+  {
+   "key": "grp:Software: Communications & Contact Center",
+   "time": "09:47",
+   "title": "GROUP MOVE: Software: Communications & Contact Center (#147/211, 3 stocks): RNG, FIVN",
+   "msg": "RNG touched the buy point 09:46 \u00b7 FIVN start 09:47 \u00b7 2 stocks of Software: Communications & Contact Center alerting today \u00b7 Software: Communications & Contact Center +4.4% on average; moving the other way: Quantum Computing -2.8%, Data Center Builders & REITs -2.3%, Small & Mid-cap Biotech -2.1%",
+   "tv": "",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "PLTR:breakout",
+   "time": "09:49",
+   "title": "PLTR C breakout: Inner base (last 20 days)",
+   "msg": "$185.35 over the buy point $184.88 \u00b7 1st breakout since the launch, group not top 10% AI Software & Data #25/117 \u00b7 also pushed out of the 10 & 21 EMA with a gap (opened over yesterday's candle) \u00b7 +4.4% \u00b7 vol 1.0x for the time of day (light) \u00b7 would be leg 1 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-12-01) \u00b7 AI SOFTWARE & DATA MOVE: also ZETA early gap 09:31",
+   "tv": "NASDAQ:PLTR",
+   "kind": "trigger",
+   "groups": [
+    "AI Software & Data"
+   ]
+  },
+  {
+   "key": "SBH:start",
+   "time": "09:49",
+   "title": "SBH START DAY: over its 21 EMA after a downtrend",
+   "msg": "+4.1% (0.9 ADR) \u00b7 vol 2.1x for the time of day \u00b7 $18.52 over the 21 EMA $18.08 (the last close's), over the 50 EMA $17.67 too \u00b7 over the 5-min opening range high $18.21 \u00b7 stop: today's low $17.78 (0.9 ADR)",
+   "tv": "NYSE:SBH",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "grp:AI Software & Data",
+   "time": "09:49",
+   "title": "GROUP MOVE: AI Software & Data (#25/117, 11 stocks): ZETA, PLTR",
+   "msg": "ZETA early gap 09:31 \u00b7 PLTR breakout 09:49 \u00b7 2 stocks of AI Software & Data alerting today \u00b7 AI Software & Data +4.9% on average; moving the other way: Quantum Computing -2.5%, Homebuilders & Housing -2.1%, Small & Mid-cap Biotech -2.0%",
+   "tv": "",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "ATI:breakout",
+   "time": "09:50",
+   "title": "ATI B breakout: Base top",
+   "msg": "$201.30 over the base top $200.33 (set 2026-11-12; decisive with a close more than 0.5% over it, $201.33: within 0.5% a breakout with caution) \u00b7 1st breakout since the launch, group not top 10% Aerospace Supply Chain #21/117, volume building \u00b7 also pushed out of the 10 & 21 EMA with a gap (opened over yesterday's candle) \u00b7 +1.8% \u00b7 vol 1.4x for the time of day \u00b7 would be leg 1 \u00b7 3-SETUPS Ready (from 2-POOL 2026-11-30)",
+   "tv": "NYSE:ATI",
+   "kind": "trigger",
+   "groups": [
+    "Aerospace Supply Chain"
+   ]
+  },
+  {
+   "key": "FSLY:breakout",
+   "time": "09:50",
+   "title": "FSLY breakout: Base top",
+   "msg": "$20.30 over the base top $19.32 \u00b7 +7.4% \u00b7 vol 1.2x for the time of day \u00b7 over the 5-min opening range high $19.45 \u00b7 on Start days \u00b7 still under its 200 SMA $22.23",
+   "tv": "NASDAQ:FSLY",
+   "kind": "trigger",
+   "groups": [
+    "App Delivery & Edge Networks",
+    "Network & App Delivery"
+   ]
+  },
+  {
+   "key": "SAIL:hve950",
+   "time": "09:50",
+   "title": "SAIL HVE CONFIRMED at 9:50 +12.1% + gap out of base: keep it, vol 12.9x at 9:50",
+   "msg": "still on pace: vol 12.9x for the time of day = about 75.02M shares by the close vs the record 43.60M \u00b7 $26.43 \u00b7 +12.1% \u00b7 first alert 09:46\n+ gap out of base: keep it, vol 12.9x at 9:50: your rule: a volume pace of 1x+ by 20 minutes after the open, else out whatever the trade (2x+ gets its own alert) \u00b7 $26.43 (+12.1%) \u00b7 opened $26.01, +6.6% over its base high $24.41 (Base top) \u00b7 on 1-EP/GAP, 2-POOL \u00b7 CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35, NET gap out of base 09:37 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35",
+   "tv": "NASDAQ:SAIL",
+   "kind": "trigger",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cybersecurity"
+   ]
+  },
+  {
+   "key": "KD:gob950",
+   "time": "09:50",
+   "title": "KD gap out of base: OUT, vol 1.0x under 1x at 9:50",
+   "msg": "your rule: a volume pace of 1x+ by 20 minutes after the open, else out whatever the trade (2x+ gets its own alert) \u00b7 $17.71 (+1.9%) \u00b7 opened $17.50, +0.6% over its base high $17.39 (Base top) \u00b7 launched 2026-11-04 (A+) \u00b7 IT SERVICES & CONSULTING MOVE: also GLOB at the 21 EMA 09:35, DXC touched the buy point 09:46",
+   "tv": "NYSE:KD",
+   "kind": "heads-up",
+   "groups": [
+    "IT Services & Consulting",
+    "IT Consulting & Outsourcing"
+   ]
+  },
+  {
+   "key": "DDOG:start",
+   "time": "09:50",
+   "title": "DDOG START DAY: over its 21 EMA after a downtrend",
+   "msg": "+8.3% (1.4 ADR) \u00b7 vol 0.8x for the time of day (light volume, under 1x) \u00b7 $189.22 over the 21 EMA $185.07 (the last close's), still under the 50 EMA $207.02: the close over it is the confirmation \u00b7 over the 5-min opening range high $177.62 \u00b7 stop: today's low $175.43 (1.4 ADR) \u00b7 AI SOFTWARE & DATA MOVE: also ZETA early gap 09:31, PLTR breakout 09:49 \u00b7 SOFTWARE: CLOUD, DATA & OBSERVABILITY MOVE: also NET gap out of base 09:37",
+   "tv": "NASDAQ:DDOG",
+   "kind": "heads-up",
+   "groups": [
+    "AI Software & Data",
+    "Software: Cloud, Data & Observability"
+   ]
+  },
+  {
+   "key": "NTAP:start",
+   "time": "09:50",
+   "title": "NTAP START DAY: over its 21 EMA after a downtrend",
+   "msg": "+4.3% (0.8 ADR) \u00b7 vol 1.5x for the time of day \u00b7 $179.98 over the 21 EMA $176.53 (the last close's), still under the 50 EMA $185.73: the close over it is the confirmation \u00b7 over the 5-min opening range high $178.57 \u00b7 stop: today's low $175.60 (0.5 ADR)",
+   "tv": "NASDAQ:NTAP",
+   "kind": "heads-up",
+   "groups": [
+    "AI Servers & ODMs"
+   ]
+  },
+  {
+   "key": "ZM:start",
+   "time": "09:50",
+   "title": "ZM START DAY: over its 21 EMA after a downtrend",
+   "msg": "+5.0% (1.0 ADR) \u00b7 vol 0.9x for the time of day (light volume, under 1x) \u00b7 $93.42 over the 21 EMA $90.53 (the last close's), over the 50 EMA $92.40 too \u00b7 over the 5-min opening range high $91.36 \u00b7 stop: today's low $89.29 (0.9 ADR)",
+   "tv": "NASDAQ:ZM",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "SAIL:gob950",
+   "time": "09:50",
+   "title": "SAIL gap out of base: keep it, vol 12.9x at 9:50",
+   "msg": "your rule: a volume pace of 1x+ by 20 minutes after the open, else out whatever the trade (2x+ gets its own alert) \u00b7 $26.43 (+12.1%) \u00b7 opened $26.01, +6.6% over its base high $24.41 (Base top) \u00b7 on 1-EP/GAP, 2-POOL \u00b7 CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35, NET gap out of base 09:37 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35",
+   "tv": "NASDAQ:SAIL",
+   "kind": "heads-up",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cybersecurity"
+   ],
+   "grouped": true
+  },
+  {
+   "key": "grp:Software: Cloud, Data & Observability",
+   "time": "09:50",
+   "title": "GROUP MOVE: Software: Cloud, Data & Observability (#142/211, 6 stocks): NET, DDOG",
+   "msg": "NET gap out of base 09:37 \u00b7 DDOG start 09:50 \u00b7 2 stocks of Software: Cloud, Data & Observability alerting today \u00b7 Software: Cloud, Data & Observability +7.1% on average; moving the other way: RVs & Boats -3.3%",
+   "tv": "",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "RNG:rangebo",
+   "time": "09:51",
+   "title": "RNG BREAKOUT of its falling range",
+   "msg": "$78.27 over the falling line $74.37 (from the 2026-10-23 high $98.14) and over the 21 & 50 EMA $73.09 / $73.37 \u00b7 +4.7% (1.0 ADR) \u00b7 vol 0.4x for the time of day \u00b7 over the 5-min opening range high $76.98 \u00b7 stop: today's low $74.92 (1.0 ADR) \u00b7 the close over the line confirms it \u00b7 ENTERPRISE SAAS MOVE: also KVYO early gap 09:31, FIVN start 09:47 \u00b7 SOFTWARE: COMMUNICATIONS & CONTACT CENTER MOVE: also FIVN start 09:47",
+   "tv": "NYSE:RNG",
+   "kind": "heads-up",
+   "groups": [
+    "Enterprise SaaS",
+    "Software: Communications & Contact Center"
+   ]
+  },
+  {
+   "key": "VOR:zone",
+   "time": "09:54",
+   "title": "VOR pulling back to its breakout level + 10 EMA & 21 EMA & 50 EMA",
+   "msg": "$22.05 in the retest zone $19.42-$22.51 \u00b7 level $21.64-$22.51 (bodies-wicks) (broken 2026-12-04) \u00b7 at the 10 EMA ($21.33 at the last close) & 21 EMA ($20.58 at the last close) & 50 EMA ($20.16 at the last close) \u00b7 a heads-up: the buy is the close holding over $21.64 \u00b7 -3.2% \u00b7 vol 0.3x \u00b7 leg 1 \u00b7 3-SETUPS Triggered today (from 1-UPDAY 2026-12-04)",
+   "tv": "NASDAQ:VOR",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "HLF:breakout",
+   "time": "09:57",
+   "title": "HLF C breakout: Tight flag",
+   "msg": "$18.81 over the buy point $18.80 \u00b7 late (3rd+ breakout or 50+ sessions on), group not top 10% Personal Care \u00b7 other #6/211, volume building \u00b7 also pushed out of the 10 & 21 EMA with a gap (opened over yesterday's candle) \u00b7 +0.4% \u00b7 vol 1.2x for the time of day \u00b7 base 5 days \u00b7 would be leg 3 \u00b7 launched 2026-11-03 (C)",
+   "tv": "NYSE:HLF",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "ESTC:start",
+   "time": "09:57",
+   "title": "ESTC START DAY: over its 21 EMA after a downtrend",
+   "msg": "+6.4% (1.2 ADR) \u00b7 vol 0.8x for the time of day (light volume, under 1x) \u00b7 $84.72 over the 21 EMA $83.85 (the last close's), still under the 50 EMA $86.30: the close over it is the confirmation \u00b7 over the 5-min opening range high $81.61 \u00b7 stop: today's low $79.93 (1.1 ADR) \u00b7 AI SOFTWARE & DATA MOVE: also ZETA early gap 09:31, PLTR breakout 09:49, DDOG start 09:50 \u00b7 SOFTWARE: CLOUD, DATA & OBSERVABILITY MOVE: also NET gap out of base 09:37, DDOG start 09:50",
+   "tv": "NYSE:ESTC",
+   "kind": "heads-up",
+   "groups": [
+    "AI Software & Data",
+    "Software: Cloud, Data & Observability"
+   ]
+  },
+  {
+   "key": "FRSH:start",
+   "time": "09:58",
+   "title": "FRSH START DAY: over its 21 EMA after a downtrend",
+   "msg": "+4.3% (0.9 ADR) \u00b7 vol 0.9x for the time of day (light volume, under 1x) \u00b7 $13.16 over the 21 EMA $12.80 (the last close's), over the 50 EMA $12.97 too \u00b7 over the 5-min opening range high $12.98 \u00b7 stop: today's low $12.71 (0.7 ADR) \u00b7 ENTERPRISE SAAS MOVE: also KVYO early gap 09:31, RNG touched the buy point 09:46, FIVN start 09:47",
+   "tv": "NASDAQ:FRSH",
+   "kind": "heads-up",
+   "groups": [
+    "Enterprise SaaS",
+    "Software: Collaboration & Work Management"
+   ]
+  },
+  {
+   "key": "HLF:touch",
+   "time": "09:59",
+   "title": "HLF touched its buy point, back under",
+   "msg": "traded up to $18.85 today, over the buy point $18.80, now $18.75 (-0.3%) \u00b7 not a breakout yet: that alert comes when it trades over $18.80 at a check \u00b7 +0.1% \u00b7 vol 1.3x \u00b7 launched 2026-11-03 (C)",
+   "tv": "NYSE:HLF",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "PLTR:touch",
+   "time": "09:59",
+   "title": "PLTR touched its buy point, back under",
+   "msg": "traded up to $187.00 today, over the buy point $184.88, now $184.78 (-0.1%) \u00b7 not a breakout yet: that alert comes when it trades over $184.88 at a check \u00b7 +4.1% \u00b7 vol 1.1x \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-12-01) \u00b7 AI SOFTWARE & DATA MOVE: also ZETA early gap 09:31, DDOG start 09:50, ESTC start 09:57",
+   "tv": "NASDAQ:PLTR",
+   "kind": "heads-up",
+   "groups": [
+    "AI Software & Data"
+   ]
+  },
+  {
+   "key": "KVYO:retest",
+   "time": "10:00",
+   "title": "KVYO RETEST BUY (15-min) $23.39",
+   "msg": "the 09:45-10:00 15-minute candle closed $23.39 over the previous candle's high $23.22, the last touch candle's close $23.15, the breakout level $23.30-$23.87 and VWAP $23.08 \u00b7 touched at 09:30 (low $22.41, zone $21.27-$23.87) \u00b7 stop $22.41, the low since the touch: risk 4.3% = 0.7 ADR \u00b7 broken 2026-11-30 \u00b7 leg 4 \u00b7 launched 2026-10-20 (B) \u00b7 today's low $22.41 \u00b7 ENTERPRISE SAAS MOVE: also RNG touched the buy point 09:46, FIVN start 09:47, FRSH start 09:58",
+   "tv": "NYSE:KVYO",
+   "kind": "trigger",
+   "groups": [
+    "Enterprise SaaS",
+    "Software: Marketing & Ad Tech"
+   ]
+  },
+  {
+   "key": "SONO:touch",
+   "time": "10:02",
+   "title": "SONO touched its buy point, back under",
+   "msg": "traded up to $20.06 today, over the buy point $19.54, now $19.47 (-0.4%) \u00b7 not a breakout yet: that alert comes when it trades over $19.54 at a check \u00b7 +2.4% \u00b7 vol 1.7x \u00b7 launched 2026-11-11 (A)",
+   "tv": "NASDAQ:SONO",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "CRWD:retest",
+   "time": "10:05",
+   "title": "CRWD RETEST BUY (15-min) $259.75",
+   "msg": "the 09:45-10:00 15-minute candle closed $259.75 over the previous candle's high $258.21, the last touch candle's close $257.89, the breakout level $246.89-$256.73 and VWAP $256.13 \u00b7 touched at 09:30 (low $246.73, zone $222.51-$256.73) \u00b7 stop $246.73, the low since the touch: risk 5.3% = 0.8 ADR \u00b7 broken 2026-12-03 \u00b7 leg 1 \u00b7 launched 2026-12-03 (B) \u00b7 today's low $246.73 \u00b7 CYBERSECURITY MOVE: also SAIL newsgap 09:20, RBRK early gap 09:31, OKTA in the retest zone 09:35, NET gap out of base 09:37 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also SAIL newsgap 09:20, RBRK early gap 09:31, OKTA in the retest zone 09:35",
+   "tv": "NASDAQ:CRWD",
+   "kind": "trigger",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cybersecurity"
+   ]
+  },
+  {
+   "key": "HUM:ema21zone",
+   "time": "10:08",
+   "title": "HUM at its 21 EMA in the base",
+   "msg": "$422.95 at the 21 EMA $418.26 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -1.1% \u00b7 vol 0.4x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-11-30)",
+   "tv": "NYSE:HUM",
+   "kind": "heads-up",
+   "groups": [
+    "Managed Care"
+   ]
+  },
+  {
+   "key": "SAIL:gob3back1008",
+   "time": "10:08",
+   "title": "SAIL PATTERN BREAKOUT BACK ON +6.1%",
+   "msg": "gap out of base: meets its rules again (first alert 09:46) \u00b7 $25.00 \u00b7 +6.1% \u00b7 vol 9.6x for the time of day",
+   "tv": "NASDAQ:SAIL",
+   "kind": "trigger",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cybersecurity"
+   ]
+  },
+  {
+   "key": "PBLS:reclaimbo",
+   "time": "10:09",
+   "title": "PBLS back over its breakout level",
+   "msg": "$36.79 over the breakout level $36.71 after closing under it \u00b7 the buy: the close back over it (the breakout undercut & reclaim) \u00b7 +0.6% \u00b7 vol 1.1x \u00b7 leg 1 \u00b7 launched 2026-12-02 (B)",
+   "tv": "NASDAQ:PBLS",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "MBGL:breakout",
+   "time": "10:13",
+   "title": "MBGL C breakout: Base breakout",
+   "msg": "$25.14 over the buy point $25.13 \u00b7 2nd breakout since the launch, group not top 10% Professional Services \u00b7 other #116/211 \u00b7 +0.6% \u00b7 vol 1.2x for the time of day \u00b7 base 15 days \u00b7 would be leg 1 \u00b7 launched 2026-11-12 (B)",
+   "tv": "NYSE:MBGL",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "MBGL:touch",
+   "time": "10:14",
+   "title": "MBGL touched its buy point, back under",
+   "msg": "traded up to $25.15 today, over the buy point $25.13, now $25.09 (-0.1%) \u00b7 not a breakout yet: that alert comes when it trades over $25.13 at a check \u00b7 +0.5% \u00b7 vol 1.2x \u00b7 launched 2026-11-12 (B)",
+   "tv": "NYSE:MBGL",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "ILMN:start",
+   "time": "10:14",
+   "title": "ILMN START DAY: over its 21 EMA after a downtrend",
+   "msg": "+4.2% (0.9 ADR) \u00b7 vol 0.9x for the time of day (light volume, under 1x) \u00b7 $221.19 over the 21 EMA $215.03 (the last close's), still under the 50 EMA $224.94: the close over it is the confirmation \u00b7 over the 5-min opening range high $215.53 \u00b7 stop: today's low $212.43 (0.8 ADR)",
+   "tv": "NASDAQ:ILMN",
+   "kind": "heads-up",
+   "groups": [
+    "Genomics & Diagnostics",
+    "Diagnostics & Research"
+   ]
+  },
+  {
+   "key": "BIP:retest",
+   "time": "10:15",
+   "title": "BIP RETEST BUY (15-min) $47.71",
+   "msg": "the 10:00-10:15 15-minute candle closed $47.71 over the previous candle's high $47.60, the last touch candle's close $47.46, the breakout level $45.88-$47.54 and VWAP $47.53 \u00b7 touched at 09:30 (low $47.12, zone $42.95-$47.54) \u00b7 stop $47.12, the low since the touch: risk 1.3% = 0.3 ADR \u00b7 broken 2026-11-30 \u00b7 leg 1 \u00b7 3-SETUPS Triggered today (from 1-UPDAY 2026-11-30) \u00b7 today's low $47.12",
+   "tv": "NYSE:BIP",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "SAIL:retest",
+   "time": "10:30",
+   "title": "SAIL RETEST BUY (15-min) $26.12",
+   "msg": "the 10:15-10:30 15-minute candle closed $26.12 over the previous candle's high $26.10, the last touch candle's close $25.91, the breakout level $23.91-$24.41 and VWAP $25.62 \u00b7 touched at 09:36 (low $24.41, zone $21.36-$24.41) \u00b7 stop $24.41, the low since the touch: risk 7.0% = 1.0 ADR \u00b7 broken 2026-12-03 \u00b7 leg 1 \u00b7 launched 2026-12-03 (B) \u00b7 today's low $24.41 \u00b7 CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35, NET gap out of base 09:37 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35",
+   "tv": "NASDAQ:SAIL",
+   "kind": "trigger",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cybersecurity"
+   ]
+  },
+  {
+   "key": "ELF:retest",
+   "time": "10:30",
+   "title": "ELF RETEST BUY (15-min) $121.59",
+   "msg": "the 10:15-10:30 15-minute candle closed $121.59 over the previous candle's high $120.04, the last touch candle's close $120.03, the breakout level $119.35-$123.13 and VWAP $120.15 \u00b7 touched at 09:34 (low $118.49, zone $110.83-$123.13) \u00b7 stop $118.49, the low since the touch: risk 2.6% = 0.5 ADR \u00b7 broken 2026-12-03 \u00b7 leg 5 \u00b7 launched 2026-08-04 (C) \u00b7 today's low $118.49",
+   "tv": "NYSE:ELF",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "CBRL:retest",
+   "time": "10:30",
+   "title": "CBRL RETEST BUY (15-min) $74.50",
+   "msg": "the 10:15-10:30 15-minute candle closed $74.50 over the previous candle's high $73.70, the last touch candle's close $72.92, the breakout level $72.50-$73.67 and VWAP $73.20 \u00b7 touched at 09:31 (low $71.52, zone $67.73-$73.67) \u00b7 stop $71.52, the low since the touch: risk 4.2% = 0.9 ADR \u00b7 broken 2026-11-18 \u00b7 leg 3 \u00b7 launched 2026-06-10 (A) \u00b7 today's low $71.52",
+   "tv": "NASDAQ:CBRL",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "BB:bflag",
+   "time": "10:40",
+   "title": "BB BULL FLAG BREAKOUT $10.94 \u00b7 vol 1.3x",
+   "msg": "$10.94 over yesterday's high $10.93 (the buy point) \u00b7 flag: 3 candles down from the top $11.47 (Dec 3), low $10.19, volume 0.86x \u00b7 advance +49% (5.7 ADRs) from Nov 20 \u00b7 +6.8% \u00b7 vol 1.3x for the time of day \u00b7 the trigger day = a close over $10.93",
+   "tv": "BB",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "ANRO:ema21zone",
+   "time": "10:41",
+   "title": "ANRO at its 21 EMA in the base",
+   "msg": "$29.80 at the 21 EMA $29.15 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -5.9% \u00b7 vol 0.3x \u00b7 leg 1 \u00b7 3-SETUPS Ready (from 1-UPDAY 2026-12-02)",
+   "tv": "NYSE:ANRO",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "MBGL:breakoutback1041",
+   "time": "10:41",
+   "title": "MBGL PATTERN BREAKOUT BACK ON +0.6%",
+   "msg": "breakout: meets its rules again (first alert 10:13) \u00b7 $25.14 \u00b7 +0.6% \u00b7 vol 1.7x for the time of day",
+   "tv": "NYSE:MBGL",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "AZTA:touch",
+   "time": "10:42",
+   "title": "AZTA touched its buy point, back under",
+   "msg": "traded up to $49.93 today, over the buy point $49.79, now $49.73 (-0.1%) \u00b7 not a breakout yet: that alert comes when it trades over $49.79 at a check \u00b7 +2.0% \u00b7 vol 0.6x \u00b7 launched 2026-11-11 (B)",
+   "tv": "NASDAQ:AZTA",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "IRON:ema21zone",
+   "time": "10:42",
+   "title": "IRON at its 21 EMA in the base",
+   "msg": "$84.47 at the 21 EMA $83.74 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -2.1% \u00b7 vol 0.3x \u00b7 leg 3 \u00b7 launched 2026-10-19 (A+)",
+   "tv": "NASDAQ:IRON",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "FIGS:ema21zone",
+   "time": "10:42",
+   "title": "FIGS at its 21 EMA in the base",
+   "msg": "$21.75 at the 21 EMA $21.46 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -1.1% \u00b7 vol 0.4x \u00b7 leg 2 \u00b7 launched 2026-10-12 (A)",
+   "tv": "NYSE:FIGS",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "RGEN:rangebo",
+   "time": "10:42",
+   "title": "RGEN BREAKOUT of its falling range",
+   "msg": "$179.74 over the falling line $179.67 (from the 2026-09-28 high $198.87) and over the 21 & 50 EMA $171.32 / $172.05 \u00b7 +4.8% (1.3 ADR) \u00b7 vol 1.4x for the time of day \u00b7 over the 5-min opening range high $172.74 \u00b7 stop: today's low $170.37 (1.5 ADR) \u00b7 the close over the line confirms it",
+   "tv": "NASDAQ:RGEN",
+   "kind": "heads-up",
+   "groups": [
+    "Life Science Tools & CROs"
+   ]
+  },
+  {
+   "key": "INTA:touch",
+   "time": "10:43",
+   "title": "INTA touched its buy point, back under",
+   "msg": "traded up to $49.12 today, over the buy point $48.19, now $48.19 (+0.0%) \u00b7 not a breakout yet: that alert comes when it trades over $48.19 at a check \u00b7 +1.2% \u00b7 vol 1.0x \u00b7 launched 2026-10-30 (C) \u00b7 VERTICAL & FINANCIAL SOFTWARE MOVE: also VERX in the retest zone 09:35",
+   "tv": "NASDAQ:INTA",
+   "kind": "heads-up",
+   "groups": [
+    "Vertical & Financial Software",
+    "Software: Vertical & Industry"
+   ]
+  },
+  {
+   "key": "GPK:ema21zone",
+   "time": "10:44",
+   "title": "GPK at its 21 EMA in the base",
+   "msg": "$11.11 at the 21 EMA $11.00 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -3.2% \u00b7 vol 0.8x \u00b7 leg 1 \u00b7 launched 2026-11-03 (A+)",
+   "tv": "NYSE:GPK",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "AZTA:breakout",
+   "time": "10:45",
+   "title": "AZTA C breakout: Tight flag",
+   "msg": "$49.80 over the buy point $49.79 \u00b7 1st breakout since the launch, group not top 10% Life Science Tools \u00b7 other #38/211 \u00b7 also pushed out of the 10 & 21 EMA with a gap (opened over yesterday's candle) \u00b7 +2.2% \u00b7 vol 0.6x for the time of day (light) \u00b7 base 5 days \u00b7 would be leg 2 \u00b7 launched 2026-11-11 (B)",
+   "tv": "NASDAQ:AZTA",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "VERX:epb21",
+   "time": "10:45",
+   "title": "VERX EP PULLBACK BUY - 21 EMA $18.61 + RETEST BUY (15-min) $18.61",
+   "msg": "the 10:30-10:45 15-minute candle: a close above the previous candle's high (18.61 over 18.59) and a close above the last touch candle's close (18.30) \u00b7 21 EMA $17.81, the gap zone $15.92-$16.23 \u00b7 stop $17.92, the low since the touch: risk 3.9% = 1.0 ADR \u00b7 first sale $20.47 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-11-05 (close $17.59), 22 sessions ago; the gap line $15.92 \u00b7 ready at 09:30\n+ RETEST BUY (15-min) $18.61: the 10:30-10:45 15-minute candle closed $18.61 over the previous candle's high $18.59, the last touch candle's close $18.30, the breakout level $18.40-$18.57 and VWAP $18.31 \u00b7 touched at 09:30 (low $17.92, zone $17.29-$18.59) \u00b7 stop $17.92, the low since the touch: risk 3.9% = 1.0 ADR \u00b7 broken 2026-11-25 \u00b7 leg 2 \u00b7 launched 2026-11-05 (A) \u00b7 today's low $17.92 \u00b7 VERTICAL & FINANCIAL SOFTWARE MOVE: also INTA breakout 09:37",
+   "tv": "NASDAQ:VERX",
+   "kind": "trigger",
+   "groups": [
+    "Vertical & Financial Software",
+    "Software: Finance & Banking"
+   ]
+  },
+  {
+   "key": "VERX:retest",
+   "time": "10:45",
+   "title": "VERX RETEST BUY (15-min) $18.61",
+   "msg": "the 10:30-10:45 15-minute candle closed $18.61 over the previous candle's high $18.59, the last touch candle's close $18.30, the breakout level $18.40-$18.57 and VWAP $18.31 \u00b7 touched at 09:30 (low $17.92, zone $17.29-$18.59) \u00b7 stop $17.92, the low since the touch: risk 3.9% = 1.0 ADR \u00b7 broken 2026-11-25 \u00b7 leg 2 \u00b7 launched 2026-11-05 (A) \u00b7 today's low $17.92 \u00b7 VERTICAL & FINANCIAL SOFTWARE MOVE: also INTA breakout 09:37",
+   "tv": "NASDAQ:VERX",
+   "kind": "trigger",
+   "groups": [
+    "Vertical & Financial Software",
+    "Software: Finance & Banking"
+   ],
+   "grouped": true
+  },
+  {
+   "key": "BB:bflagback1052",
+   "time": "10:52",
+   "title": "BB PATTERN BREAKOUT BACK ON +6.8%",
+   "msg": "bull flag breakout: meets its rules again (first alert 10:40) \u00b7 $10.94 \u00b7 +6.8% \u00b7 vol 1.5x for the time of day",
+   "tv": "BB",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "GXO:zone",
+   "time": "10:58",
+   "title": "GXO pulling back to its breakout level + 10 EMA & 21 EMA",
+   "msg": "$57.73 in the retest zone $54.75-$58.37 \u00b7 level $57.63-$58.37 (bodies-wicks) (broken 2026-12-03) \u00b7 at the 10 EMA ($57.43 at the last close) & 21 EMA ($55.78 at the last close) \u00b7 a heads-up: the buy is the close holding over $57.63 \u00b7 -1.2% \u00b7 vol 0.4x \u00b7 leg 2 \u00b7 launched 2026-11-04 (B)",
+   "tv": "NYSE:GXO",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "LSCC:zone",
+   "time": "10:59",
+   "title": "LSCC pulling back to its breakout level + 10 EMA",
+   "msg": "$137.24 in the retest zone $119.50-$138.30 \u00b7 level $135.61-$137.03 (bodies-wicks) (broken 2026-12-03) \u00b7 at the 10 EMA ($125.73 at the last close) \u00b7 a heads-up: the buy is the close holding over $135.61 \u00b7 -1.9% \u00b7 vol 0.8x \u00b7 leg 1 \u00b7 launched 2026-12-03 (A)",
+   "tv": "NASDAQ:LSCC",
+   "kind": "heads-up",
+   "groups": [
+    "Small-cap Chips & Chip IP",
+    "Semis: IoT, Edge & FPGA"
+   ]
+  },
+  {
+   "key": "SGRY:epr21",
+   "time": "11:00",
+   "title": "SGRY EP PULLBACK READY - 21 EMA",
+   "msg": "touched the 21 EMA $25.57 (within 1%) on the 10:55 candle (low $25.82) \u00b7 now $25.83, VWAP $25.93 \u00b7 the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch candle's close \u00b7 stop: the low since the touch, now $25.82 \u00b7 EP 2026-10-26 (close $23.25), 30 sessions ago; the gap line $15.75",
+   "tv": "NASDAQ:SGRY",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "ENR:epb21",
+   "time": "11:15",
+   "title": "ENR EP PULLBACK BUY - 21 EMA $26.63",
+   "msg": "the 11:00-11:15 15-minute candle: a close above the previous candle's high (26.63 over 26.57) and a close above the last touch candle's close (26.53) \u00b7 21 EMA $26.79, the gap zone $24.41-$24.44 \u00b7 stop $26.45, the low since the touch: risk 0.7% = 0.2 ADR \u00b7 first sale $29.29 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-11-17 (close $27.40), 14 sessions ago; the gap line $24.34 \u00b7 ready at 09:30",
+   "tv": "NYSE:ENR",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "PRCT:retest",
+   "time": "11:15",
+   "title": "PRCT RETEST BUY (15-min) $26.46",
+   "msg": "the 11:00-11:15 15-minute candle closed $26.46 over the previous candle's high $26.40, the last touch candle's close $26.34, the breakout level $25.75-$26.54 and VWAP $26.39 \u00b7 touched at 09:30 (low $26.33, zone $23.29-$26.54) \u00b7 stop $26.19, the low since the touch: risk 1.0% = 0.2 ADR \u00b7 broken 2026-12-02 \u00b7 leg 1 \u00b7 3-SETUPS Triggered today (from 1-UPDAY 2026-12-03) \u00b7 today's low $26.19",
+   "tv": "NASDAQ:PRCT",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "ATI:breakoutback1116",
+   "time": "11:16",
+   "title": "ATI PATTERN BREAKOUT BACK ON +1.3%",
+   "msg": "breakout: meets its rules again (first alert 09:50) \u00b7 $200.36 \u00b7 +1.3% \u00b7 vol 1.5x for the time of day",
+   "tv": "NYSE:ATI",
+   "kind": "trigger",
+   "groups": [
+    "Aerospace Supply Chain"
+   ]
+  },
+  {
+   "key": "SGRY:epb21",
+   "time": "11:30",
+   "title": "SGRY EP PULLBACK BUY - 21 EMA $25.89",
+   "msg": "the 11:15-11:30 15-minute candle: a close above the previous candle's high (25.89 over 25.87) and a close above the last touch candle's close (25.86) \u00b7 21 EMA $25.57, the gap zone $15.79-$16.16 \u00b7 stop $25.80, the low since the touch: risk 0.3% = 0.2 ADR \u00b7 first sale $28.48 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-10-26 (close $23.25), 30 sessions ago; the gap line $15.75 \u00b7 ready at 10:58",
+   "tv": "NASDAQ:SGRY",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "DT:start",
+   "time": "11:36",
+   "title": "DT START DAY: over its 21 EMA after a downtrend",
+   "msg": "+4.3% (0.9 ADR) \u00b7 vol 1.1x for the time of day \u00b7 $50.38 over the 21 EMA $48.43 (the last close's), still under the 50 EMA $50.76: the close over it is the confirmation \u00b7 over the 5-min opening range high $49.21 \u00b7 stop: today's low $48.00 (1.1 ADR) \u00b7 AI SOFTWARE & DATA MOVE: also ZETA early gap 09:31, PLTR breakout 09:49, DDOG start 09:50, ESTC start 09:57",
+   "tv": "NYSE:DT",
+   "kind": "heads-up",
+   "groups": [
+    "AI Software & Data"
+   ]
+  },
+  {
+   "key": "IONQ:epb21",
+   "time": "11:45",
+   "title": "IONQ EP PULLBACK BUY - 21 EMA $31.10",
+   "msg": "the 11:30-11:45 15-minute candle: a close above the previous candle's high (31.10 over 31.05) and a close above the last touch candle's close (29.70) \u00b7 21 EMA $28.59, the gap zone $28.79-$29.26 \u00b7 stop $28.91, the low since the touch: risk 7.6% = 0.8 ADR \u00b7 first sale $34.21 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-12-03 (close $34.64), 3 sessions ago; the gap line $28.79 \u00b7 ready at 09:31",
+   "tv": "NYSE:IONQ",
+   "kind": "trigger",
+   "groups": [
+    "Quantum Computing",
+    "Quantum Computing"
+   ]
+  },
+  {
+   "key": "GXO:retest",
+   "time": "11:45",
+   "title": "GXO RETEST BUY (15-min) $58.06",
+   "msg": "the 11:30-11:45 15-minute candle closed $58.06 over the previous candle's high $57.90, the last touch candle's close $57.83, the breakout level $57.63-$58.37 and VWAP $57.99 \u00b7 touched at 10:57 (low $57.72, zone $54.75-$58.37) \u00b7 stop $57.64, the low since the touch: risk 0.7% = 0.2 ADR \u00b7 broken 2026-12-03 \u00b7 leg 2 \u00b7 launched 2026-11-04 (B) \u00b7 today's low $57.64",
+   "tv": "NYSE:GXO",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "MMED:breakout",
+   "time": "12:25",
+   "title": "MMED C breakout: Inner base (last 20 days)",
+   "msg": "$19.39 over the buy point $19.37 \u00b7 1st breakout since the launch, group not top 10% unranked \u00b7 +2.2% \u00b7 vol 0.8x for the time of day (light) \u00b7 would be leg 1 \u00b7 3-SETUPS Ready (from 2-POOL 2026-12-07)",
+   "tv": "NASDAQ:MMED",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "LSCC:retest",
+   "time": "12:30",
+   "title": "LSCC RETEST BUY (15-min) $139.34",
+   "msg": "the 12:15-12:30 15-minute candle closed $139.34 over the previous candle's high $138.79, the last touch candle's close $137.55, the breakout level $135.61-$137.03 and VWAP $139.07 \u00b7 touched at 10:43 (low $137.23, zone $119.50-$138.30) \u00b7 stop $136.62, the low since the touch: risk 2.0% = 0.3 ADR \u00b7 broken 2026-12-03 \u00b7 leg 1 \u00b7 launched 2026-12-03 (A) \u00b7 today's low $136.62",
+   "tv": "NASDAQ:LSCC",
+   "kind": "trigger",
+   "groups": [
+    "Small-cap Chips & Chip IP",
+    "Semis: IoT, Edge & FPGA"
+   ]
+  },
+  {
+   "key": "MMED:touch",
+   "time": "12:30",
+   "title": "MMED touched its buy point, back under",
+   "msg": "traded up to $19.45 today, over the buy point $19.37, now $19.29 (-0.4%) \u00b7 not a breakout yet: that alert comes when it trades over $19.37 at a check \u00b7 +1.7% \u00b7 vol 0.8x \u00b7 3-SETUPS Ready (from 2-POOL 2026-12-07)",
+   "tv": "NASDAQ:MMED",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "MOD:breakout",
+   "time": "12:35",
+   "title": "MOD B breakout: Base top",
+   "msg": "$204.03 over the base top $203.23 (set 2026-09-22; nothing traded above it for 74 sessions; decisive with a close more than 0.5% over it, $204.25: within 0.5% a breakout with caution) \u00b7 1st breakout since the launch, group not top 10% Data Center Power & Cooling #80/117, volume building \u00b7 +7.9% \u00b7 vol 2.1x for the time of day \u00b7 base 54 days \u00b7 would be leg 2 \u00b7 launched 2026-12-07 (A+)",
+   "tv": "NYSE:MOD",
+   "kind": "trigger",
+   "groups": [
+    "Data Center Power & Cooling"
+   ]
+  },
+  {
+   "key": "TGLS:touch",
+   "time": "12:40",
+   "title": "TGLS touched its buy point, back under",
+   "msg": "traded up to $57.19 today, over the buy point $55.94, now $55.74 (-0.4%) \u00b7 not a breakout yet: that alert comes when it trades over $55.94 at a check \u00b7 -0.2% \u00b7 vol 2.1x \u00b7 3-SETUPS Ready (from 2-POOL 2026-12-04)",
+   "tv": "NYSE:TGLS",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "HPE:start",
+   "time": "12:50",
+   "title": "HPE START DAY: over its 21 EMA after a downtrend",
+   "msg": "+6.9% (1.1 ADR) \u00b7 vol 0.9x for the time of day (light volume, under 1x) \u00b7 $47.00 over the 21 EMA $46.89 (the last close's), still under the 50 EMA $50.75: the close over it is the confirmation \u00b7 over the 5-min opening range high $45.67 \u00b7 stop: today's low $44.53 (0.9 ADR) \u00b7 AI SERVERS & ODMS MOVE: also NTAP start 09:50",
+   "tv": "NYSE:HPE",
+   "kind": "heads-up",
+   "groups": [
+    "AI Servers & ODMs",
+    "AI Servers"
+   ]
+  },
+  {
+   "key": "grp:AI Servers & ODMs",
+   "time": "12:50",
+   "title": "GROUP MOVE: AI Servers & ODMs (#90/117, 9 stocks): NTAP, HPE",
+   "msg": "NTAP start 09:50 \u00b7 HPE start 12:50 \u00b7 2 stocks of AI Servers & ODMs alerting today \u00b7 AI Servers & ODMs +1.9% on average; moving the other way: RVs & Boats -4.4%, Homebuilders & Housing -2.7%, Gene Editing -2.7%",
+   "tv": "",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "ABSI:ema21zone",
+   "time": "12:55",
+   "title": "ABSI at its 21 EMA in the base",
+   "msg": "$9.92 at the 21 EMA $9.72 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -8.6% \u00b7 vol 0.7x \u00b7 leg 0 \u00b7 3-SETUPS Ready (from 1-UPDAY 2026-12-02)",
+   "tv": "NASDAQ:ABSI",
+   "kind": "heads-up",
+   "groups": [
+    "AI Drug Discovery"
+   ]
+  },
+  {
+   "key": "TGLS:breakoutback1310",
+   "time": "13:10",
+   "title": "TGLS PATTERN BREAKOUT BACK ON +1.5%",
+   "msg": "breakout: meets its rules again (first alert 09:38) \u00b7 $56.67 \u00b7 +1.5% \u00b7 vol 2.1x for the time of day",
+   "tv": "NYSE:TGLS",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "BOBS:retest",
+   "time": "13:15",
+   "title": "BOBS RETEST BUY (15-min) $19.50",
+   "msg": "the 13:00-13:15 15-minute candle closed $19.50 over the previous candle's high $19.43, the last touch candle's close $19.42, the breakout level $19.43-$19.48 and VWAP $19.45 \u00b7 touched at 11:48 (low $19.27, zone $17.90-$19.68) \u00b7 stop $19.25, the low since the touch: risk 1.3% = 0.2 ADR \u00b7 broken 2026-11-09 \u00b7 leg 1 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-11-18) \u00b7 today's low $19.25",
+   "tv": "NYSE:BOBS",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "MBGL:breakoutback1325",
+   "time": "13:25",
+   "title": "MBGL PATTERN BREAKOUT BACK ON +0.6%",
+   "msg": "breakout: meets its rules again (first alert 10:13) \u00b7 $25.14 \u00b7 +0.6% \u00b7 vol 1.5x for the time of day \u00b7 quiet: its BACK ON today was at 10:41",
+   "tv": "NYSE:MBGL",
+   "kind": "trigger",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "KMX:start",
+   "time": "13:30",
+   "title": "KMX START DAY: over its 21 EMA after a downtrend",
+   "msg": "+3.9% (1.0 ADR) \u00b7 vol 1.1x for the time of day \u00b7 $51.69 over the 21 EMA $51.32 (the last close's), still under the 50 EMA $52.86: the close over it is the confirmation \u00b7 over the 5-min opening range high $50.33 \u00b7 stop: today's low $49.88 (1.0 ADR)",
+   "tv": "NYSE:KMX",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "SRRK:zone",
+   "time": "13:50",
+   "title": "SRRK pulling back to its breakout level + 10 EMA & 21 EMA",
+   "msg": "$52.23 in the retest zone $47.28-$52.82 \u00b7 level $52.03-$52.25 (bodies-wicks) (broken 2026-11-24) \u00b7 at the 10 EMA ($53.23 at the last close) & 21 EMA ($50.88 at the last close) \u00b7 a heads-up: the buy is the close holding over $52.03 \u00b7 -3.0% \u00b7 vol 0.5x \u00b7 leg 1 \u00b7 3-SETUPS Triggered today (from 1-UPDAY 2026-11-24)",
+   "tv": "NASDAQ:SRRK",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "PENN:breakout",
+   "time": "13:55",
+   "title": "PENN C breakout: Bull flag (trendline)",
+   "msg": "$18.81 over the buy point $18.78 \u00b7 2nd breakout since the launch, group not top 10% unranked \u00b7 +2.1% \u00b7 vol 0.7x for the time of day (light) \u00b7 an entry in the base (still leg 2), the base top is next \u00b7 3-SETUPS Triggered today (from 2-POOL 2026-11-02)",
+   "tv": "NASDAQ:PENN",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "OKTA:retest",
+   "time": "14:00",
+   "title": "OKTA RETEST BUY (15-min) $227.51",
+   "msg": "the 09:45-10:00 15-minute candle closed $227.51 over the previous candle's high $222.54, the last touch candle's close $222.04, the breakout level $216.20-$223.49 and VWAP $223.96 \u00b7 touched at 09:30 (low $210.12, zone $192.07-$223.49) \u00b7 stop $210.12, the low since the touch: risk 8.3% = 1.1 ADR \u00b7 broken 2026-12-03 \u00b7 leg 1 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-12-03) \u00b7 today's low $210.12 \u00b7 CYBERSECURITY MOVE: also SAIL newsgap 09:20, RBRK early gap 09:31, CRWD back over its breakout level 09:35, NET gap out of base 09:37 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also SAIL newsgap 09:20, RBRK early gap 09:31, CRWD back over its breakout level 09:35",
+   "tv": "NASDAQ:OKTA",
+   "kind": "trigger",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cybersecurity"
+   ]
+  },
+  {
+   "key": "NESR:start",
+   "time": "14:20",
+   "title": "NESR START DAY: over its 21 EMA after a downtrend",
+   "msg": "+4.8% (0.8 ADR) \u00b7 vol 2.0x for the time of day \u00b7 $20.02 over the 21 EMA $19.99 (the last close's), still under the 50 EMA $21.93: the close over it is the confirmation \u00b7 over the 5-min opening range high $19.42 \u00b7 stop: today's low $18.81 (1.1 ADR)",
+   "tv": "NASDAQ:NESR",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "OC:launch",
+   "time": "14:25",
+   "title": "OC A launch",
+   "msg": "+10.9% \u00b7 gap +0.3% \u00b7 vol 5.6x for the time of day \u00b7 $132.92 through its base high $128.89 \u00b7 was under its 50 EMA & 200 SMA, now above the 50 EMA & 200 SMA \u00b7 theme Building Products #43/117 \u00b7 #3 of 4 in it \u00b7 RS 44",
+   "tv": "NYSE:OC",
+   "kind": "trigger",
+   "groups": [
+    "Building Products",
+    "Building Products & Equipment"
+   ]
+  },
+  {
+   "key": "ARXS:start",
+   "time": "14:55",
+   "title": "ARXS RECLAIM START: back over its 21 EMA after a failed start",
+   "msg": "+4.3% (0.9 ADR) \u00b7 vol 4.2x for the time of day \u00b7 $53.73 over the 21 EMA $52.87 (the last close's), over the 50 EMA $51.92 too \u00b7 over the 5-min opening range high $51.97 \u00b7 stop: today's low $50.66 (1.2 ADR) \u00b7 RECLAIM START: its start day 2026-11-11 failed 2026-11-20",
+   "tv": "NASDAQ:ARXS",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "HAWK:retest",
+   "time": "15:00",
+   "title": "HAWK RETEST BUY (15-min) $19.08",
+   "msg": "the 14:45-15:00 15-minute candle closed $19.08 over the previous candle's high $18.89, the last touch candle's close $18.83, the breakout level $18.87-$19.28 and VWAP $18.48 \u00b7 touched at 09:30 (low $17.76, zone $16.89-$19.28) \u00b7 stop $17.76, the low since the touch: risk 7.4% = 1.1 ADR \u00b7 broken 2026-12-01 \u00b7 leg 1 \u00b7 launched 2026-11-13 (A+) \u00b7 today's low $17.76",
+   "tv": "NYSE:HAWK",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "NIQ:start",
+   "time": "15:22",
+   "title": "NIQ START DAY: over its 21 EMA after a downtrend",
+   "msg": "+5.1% (1.0 ADR) \u00b7 vol 0.8x for the time of day (light volume, under 1x) \u00b7 $18.28 over the 21 EMA $17.70 (the last close's), over the 50 EMA $17.92 too \u00b7 over the 5-min opening range high $17.86 \u00b7 stop: today's low $17.50 (0.9 ADR)",
+   "tv": "NYSE:NIQ",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "EXTR:launch",
+   "time": "15:26",
+   "title": "EXTR A launch",
+   "msg": "+10.1% \u00b7 gap +1.1% \u00b7 vol 3.0x for the time of day \u00b7 $30.79 through its base high $29.46 \u00b7 theme Networking Equipment #71/211 \u00b7 #1 of 5 in it \u00b7 RS 85",
+   "tv": "NASDAQ:EXTR",
+   "kind": "trigger",
+   "groups": [
+    "AI Networking",
+    "Networking Equipment"
+   ]
+  },
+  {
+   "key": "PRCH:touch",
+   "time": "15:26",
+   "title": "PRCH touched its buy point, back under",
+   "msg": "traded up to $22.61 today, over the buy point $22.59, now $22.56 (-0.1%) \u00b7 not a breakout yet: that alert comes when it trades over $22.59 at a check \u00b7 +4.0% \u00b7 vol 1.2x \u00b7 3-SETUPS Setting up (from 1-EP/GAP 2026-10-29)",
+   "tv": "NASDAQ:PRCH",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "PRCH:breakout",
+   "time": "15:33",
+   "title": "PRCH C breakout: Tight days' high (2 days)",
+   "msg": "$22.61 over the buy point $22.59 \u00b7 2nd breakout since the launch, group not top 10% unranked \u00b7 also pushed out of the 10 & 21 EMA with a gap (opened over yesterday's candle) \u00b7 +4.2% \u00b7 vol 1.2x for the time of day \u00b7 an entry in the base (still leg 2), the base top is next \u00b7 3-SETUPS Setting up (from 1-EP/GAP 2026-10-29)",
+   "tv": "NASDAQ:PRCH",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "NE:start",
+   "time": "15:41",
+   "title": "NE START DAY: over its 21 EMA after a downtrend",
+   "msg": "+3.5% (1.0 ADR) \u00b7 vol 2.0x for the time of day \u00b7 $40.90 over the 21 EMA $40.07 (the last close's), still under the 50 EMA $41.55: the close over it is the confirmation \u00b7 over the 5-min opening range high $39.91 \u00b7 stop: today's low $39.50 (1.0 ADR)",
+   "tv": "NYSE:NE",
+   "kind": "heads-up",
+   "groups": [
+    "Offshore Drillers",
+    "Oil & Gas Drilling"
+   ]
+  },
+  {
+   "key": "SAIL:reclaimbo2",
+   "time": "15:45",
+   "title": "SAIL BREAKOUT UNDERCUT & RECLAIM holding into the close",
+   "msg": "$26.29 back over the breakout level $23.91 after closing under it, holding over the 50 EMA \u00b7 the buy: at the close, if it holds \u00b7 +11.5% \u00b7 vol 5.2x \u00b7 leg 1 \u00b7 launched 2026-12-03 (B) \u00b7 over VWAP $26.03 \u00b7 CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35, NET gap out of base 09:37 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35",
+   "tv": "NASDAQ:SAIL",
+   "kind": "trigger",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cybersecurity"
+   ]
+  },
+  {
+   "key": "CRWD:reclaimbo2",
+   "time": "15:45",
+   "title": "CRWD BREAKOUT UNDERCUT & RECLAIM holding into the close \u00b7 UNDER VWAP (weaker)",
+   "msg": "$255.88 back over the breakout level $246.89 after closing under it, holding over the 50 EMA \u00b7 the buy: at the close, if it holds \u00b7 +4.2% \u00b7 vol 1.1x \u00b7 leg 1 \u00b7 launched 2026-12-03 (B) \u00b7 UNDER VWAP $258.44: weaker (of 7 retests held under VWAP at 3:45 PM, 5 were lower the next day) \u00b7 CYBERSECURITY MOVE: also SAIL newsgap 09:20, RBRK early gap 09:31, OKTA in the retest zone 09:35, NET gap out of base 09:37 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also SAIL newsgap 09:20, RBRK early gap 09:31, OKTA in the retest zone 09:35",
+   "tv": "NASDAQ:CRWD",
+   "kind": "trigger",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cybersecurity"
+   ]
+  },
+  {
+   "key": "ENR:ema21bl",
+   "time": "15:45",
+   "title": "ENR 21 EMA RETEST + BREAKOUT LEVEL $25.40 holding into the close",
+   "msg": "back over the 21 EMA $26.79 (the last close's) at $26.84 \u00b7 the buy: at the close, if it holds over it \u00b7 -0.7% \u00b7 vol 0.4x \u00b7 leg 1 \u00b7 launched 2026-11-17 (A) \u00b7 today's low $26.45 under it \u00b7 also holding over its breakout level $25.40 (broken None): 2 confluences",
+   "tv": "NYSE:ENR",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "KVYO:ema21bl",
+   "time": "15:45",
+   "title": "KVYO 21 EMA RETEST + BREAKOUT LEVEL $23.30 holding into the close",
+   "msg": "back over the 21 EMA $22.65 (the last close's) at $23.78 \u00b7 the buy: at the close, if it holds over it \u00b7 +4.8% \u00b7 vol 0.6x \u00b7 leg 4 \u00b7 launched 2026-10-20 (B) \u00b7 today's low $22.41 under it \u00b7 also holding over its breakout level $23.30 (broken 2026-11-30): 2 confluences \u00b7 ENTERPRISE SAAS MOVE: also RNG touched the buy point 09:46, FIVN start 09:47, FRSH start 09:58",
+   "tv": "NYSE:KVYO",
+   "kind": "trigger",
+   "groups": [
+    "Enterprise SaaS",
+    "Software: Marketing & Ad Tech"
+   ]
+  },
+  {
+   "key": "GPN:ema21",
+   "time": "15:45",
+   "title": "GPN 21 EMA RETEST holding into the close",
+   "msg": "back over the 21 EMA $92.90 (the last close's) at $93.23 \u00b7 the buy: at the close, if it holds over it \u00b7 -0.5% \u00b7 vol 0.4x \u00b7 leg 0 \u00b7 launched 2026-11-20 (C) \u00b7 today's low $92.18 under it",
+   "tv": "NYSE:GPN",
+   "kind": "heads-up",
+   "groups": [
+    "Fintech & Payments",
+    "Financial Tech Processors"
+   ]
+  },
+  {
+   "key": "ZETA:ema21",
+   "time": "15:45",
+   "title": "ZETA 21 EMA RETEST holding into the close",
+   "msg": "back over the 21 EMA $34.06 (the last close's) at $35.28 \u00b7 the buy: at the close, if it holds over it \u00b7 +5.2% \u00b7 vol 0.6x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-11-27) \u00b7 today's low $33.66 under it \u00b7 AI SOFTWARE & DATA MOVE: also PLTR breakout 09:49, DDOG start 09:50, ESTC start 09:57, DT start 11:36",
+   "tv": "NYSE:ZETA",
+   "kind": "heads-up",
+   "groups": [
+    "AI Software & Data"
+   ]
+  },
+  {
+   "key": "AAON:breakout",
+   "time": "15:49",
+   "title": "AAON breakout: Base top \u00b7 FLAT BASE, 3 touches",
+   "msg": "$86.11 over the base top $85.99 \u00b7 flat base: 3 touches of $85.00-$86.43 since 2026-11-13 \u00b7 +5.6% \u00b7 vol 1.2x for the time of day \u00b7 over the 5-min opening range high $83.82 \u00b7 on 2-POOL, Start days \u00b7 still under its 200 SMA $95.06 \u00b7 DATA CENTER POWER & COOLING MOVE: also MOD early gap 09:31",
+   "tv": "NASDAQ:AAON",
+   "kind": "trigger",
+   "groups": [
+    "Data Center Power & Cooling"
+   ]
+  },
+  {
+   "key": "grp:Data Center Power & Cooling",
+   "time": "15:49",
+   "title": "GROUP MOVE: Data Center Power & Cooling (#80/117, 22 stocks): MOD, AAON",
+   "msg": "MOD early gap 09:31 \u00b7 AAON breakout 15:49 \u00b7 2 stocks of Data Center Power & Cooling alerting today \u00b7 Data Center Power & Cooling +1.6% on average; moving the other way: Small & Mid-cap Biotech -3.7%, LatAm Fintech & Banks -2.6%, Airlines -2.2%",
+   "tv": "",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "OLLI:ema21",
+   "time": "15:50",
+   "title": "OLLI 21 EMA RETEST holding into the close",
+   "msg": "back over the 21 EMA $93.12 (the last close's) at $93.20 \u00b7 the buy: at the close, if it holds over it \u00b7 +0.7% \u00b7 vol 3.0x \u00b7 leg 1 \u00b7 launched 2026-11-24 (C) \u00b7 today's low $86.00 under it",
+   "tv": "NASDAQ:OLLI",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "FROG:bflag",
+   "time": "15:53",
+   "title": "FROG BULL FLAG BREAKOUT $120.31 \u00b7 vol 1.1x",
+   "msg": "$120.31 over yesterday's high $120.25 (the buy point) \u00b7 flag: 3 candles down from the top $122.67 (Dec 3), low $110.62, volume 0.71x \u00b7 advance +28% (3.3 ADRs) from Nov 25 \u00b7 +8.1% \u00b7 vol 1.1x for the time of day \u00b7 the trigger day = a close over $120.25 \u00b7 CYBERSECURITY MOVE: also SAIL newsgap 09:20, RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35, NET gap out of base 09:37",
+   "tv": "FROG",
+   "kind": "trigger",
+   "groups": [
+    "Cybersecurity"
+   ]
+  }
+ ],
+ "log": [
+  "09:20 SAIL NEWS GAP +6.1% pre-market \u00b7 BELOW 1M: $25.00 (+6.1%) pre-market at 09:25 \u00b7 news (8:45): Q3 beat + ARR guide raise: Q3 total ARR $1.30B, +25% y/y and above its $1,288-1,292M guide, SaaS ARR +37% to $916M, AI-driven ARR over $120M, revenue +17% to $329M; FY27 ARR guide raised to $1,385-1,395M from $1,375-1,385M. \u00b7 code grade C (news B), under 21-day high \u00b7 pre-market volume 573,633 shares = 10% of its average day \u00b7 over its 50 EMA $21.37 \u00b7 over its 200 SMA $16.76 \u00b7 base high $27.86 not cleared \u00b7 1 month (21 sessions): closing high $27.46, high $27.86 \u00b7 before the open: its own alerts follow from 9:31",
+  "09:20 BKV NEWS GAP +13.1% pre-market \u00b7 BELOW 1M: $12.94 (+13.1%) pre-market at 09:25 \u00b7 news: Deal / contract (headline): SM Energy to Exit South Texas in $2 Billion Deal With BKV (Oilprice.com Dec 7 8:50 PM ET); SEC: Filing, not classified: Filed since the close: 8-K 7.01,9.01.... \u00b7 code news C \u00b7 pre-market volume 360,074 shares = 20% of its average day \u00b7 under its 50 EMA $19.79 \u00b7 under its 200 SMA $25.20 \u00b7 base high $19.57 not cleared \u00b7 1 month (21 sessions): closing high $19.27, high $19.57 \u00b7 before the open: its own alerts follow from 9:31",
+  "09:20 NEWS GAPS (2): BKV BELOW 1M, SAIL BELOW 1M: BKV +13.1% \u00b7 code news C: Deal / contract: SM Energy to Exit South Texas in $2 Billion Deal With BKV\nSAIL +6.1% \u00b7 code grade C (news B), under 21-day high: Q3 beat + ARR guide raise (8:45): Q3 total ARR $1.30B, +25% y/y and above its $1,288-1,292M guide, SaaS ARR +37% to $916M...",
+  "09:31 SAIL GAP OUT OF BASE + EARLY: power-day gap on earnings \u00b7 OPENED BELOW 1M: opened $26.01, +6.6% over its base high $24.41 (Base top) \u00b7 now $25.44 (+7.9%) \u00b7 vol 36.0x for the time of day \u00b7 on 1-EP/GAP, 2-POOL \u00b7 the entry: over the 3-minute opening range high, the stop its low; out at 9:50 if the volume pace isn't 1x \u00b7 the 1-min range $25.01-$26.14\n+ EARLY: power-day gap on earnings \u00b7 OPENED BELOW 1M: gap +10.3% \u00b7 $25.44 (+7.9%) \u00b7 opened 5.3% under its 21-day closing high $27.46: the alert needs the 3-minute opening range high and that level \u00b7 1 month (21 sessions): closing high $27.46, high $27.86 \u00b7 base high $27.86 not cleared \u00b7 vol 36.0x so far (rough: the opening auction) \u00b7 the full alert from 9:35 if the volume confirms (3x+ and up 10%+) \u00b7 theme \u2605 Top Cybersecurity #1/117 \u00b7 #10 of 15 in it \u00b7 RS 97 \u2605 \u00b7 CYBERSECURITY MOVE: also RBRK early gap 09:31",
+  "09:31 BOBS EARLY: EP gap (no news found) \u00b7 OPENED BELOW 1M: gap +6.3% \u00b7 $19.73 (-0.6%) \u00b7 opened 1.4% under its 21-day closing high $21.41: the alert needs the 3-minute opening range high and that level \u00b7 1 month (21 sessions): closing high $21.41, high $21.75 \u00b7 base high $21.75 not cleared \u00b7 the full alert from 9:35 if the volume confirms (2.2x+) \u00b7 theme Specialty Retail \u00b7 other #83/211 \u00b7 #7 of 23 in it \u00b7 RS 88",
+  "09:31 CHTR EARLY: launch gap (no news found): gap +5.9% \u00b7 $168.77 (+5.5%) \u00b7 base high $161.67 cleared \u00b7 vol 8.9x so far (rough: the opening auction) \u00b7 the full alert from 9:35 if the volume confirms (3x+) \u00b7 theme Fixed & Integrated Telecom \u00b7 other #102/211 \u00b7 #1 of 5 in it \u00b7 RS 91",
+  "09:31 FUN EARLY: big gap under its 50 EMA, NO NEWS: gap +9.8% \u00b7 $11.15 (-1.0%) \u00b7 under its 50 EMA $11.16: a start-day candidate \u00b7 NO NEWS of its own found \u00b7 under its 200 SMA $16.11 \u00b7 base high $12.67 not cleared \u00b7 a heads-up only: its own alerts (START DAY, a breakout, a power day once over the 50 EMA) follow from 9:35 if it meets them \u00b7 theme Hospitality & Leisure \u00b7 other #51/211 \u00b7 #6 of 19 in it \u00b7 RS 33",
+  "09:31 HOG EARLY: EP gap (no news found) \u00b7 OPENED BELOW 1M: gap +7.9% \u00b7 $32.04 (-0.1%) \u00b7 opened 1.3% under its 21-day closing high $35.05: the alert needs the 3-minute opening range high and that level \u00b7 1 month (21 sessions): closing high $35.05, high $35.38 \u00b7 base high $35.38 not cleared \u00b7 the full alert from 9:35 if the volume confirms (2.2x+) \u00b7 theme Automobiles \u00b7 other #122/211 \u00b7 #1 of 4 in it \u00b7 RS 80",
+  "09:31 KVYO EARLY: EP gap (no news found) \u00b7 OPENED BELOW 1M: gap +5.7% \u00b7 $22.77 (+0.4%) \u00b7 opened 2.4% under its 21-day closing high $24.55: the alert needs the 3-minute opening range high and that level \u00b7 1 month (21 sessions): closing high $24.55, high $25.23 \u00b7 base high $25.23 not cleared \u00b7 vol 2.6x so far (rough: the opening auction) \u00b7 the full alert from 9:35 if the volume confirms (2.2x+) \u00b7 theme Software: Marketing & Ad Tech #11/211 \u00b7 #3 of 7 in it \u00b7 RS 95",
+  "09:31 RBRK EARLY: power-day gap (no news found) \u00b7 OPENED BELOW 1M: gap +9.6% \u00b7 $112.53 (+1.9%) \u00b7 was under its 50 EMA, now above the 50 EMA & 200 SMA \u00b7 opened 1.3% under its 21-day closing high $122.65: the alert needs the 3-minute opening range high and that level \u00b7 1 month (21 sessions): closing high $122.65, high $123.65 \u00b7 base high $123.65 not cleared \u00b7 vol 2.2x so far (rough: the opening auction) \u00b7 the full alert from 9:35 if the volume confirms (3x+ and up 10%+) \u00b7 theme \u2605 Top Cybersecurity #1/117 \u00b7 #15 of 15 in it \u00b7 RS 92 \u00b7 CYBERSECURITY MOVE: also SAIL newsgap 09:20",
+  "09:31 SEI EARLY: EP gap (no news found) \u00b7 OPENED BELOW 1M: gap +7.2% \u00b7 $65.23 (-0.1%) \u00b7 opened 6.3% under its 21-day closing high $74.71: the alert needs the 3-minute opening range high and that level \u00b7 1 month (21 sessions): closing high $74.71, high $76.53 \u00b7 base high $76.53 not cleared \u00b7 vol 1.5x so far (rough: the opening auction) \u00b7 the full alert from 9:35 if the volume confirms (2.2x+) \u00b7 theme Small-cap Oilfield Services #57/117 \u00b7 #1 of 5 in it \u00b7 RS 71",
+  "09:31 VIA EARLY: EP gap (no news found) \u00b7 OPENED BELOW 1M: gap +8.0% \u00b7 $41.97 (+1.1%) \u00b7 opened 6.9% under its 21-day closing high $48.14: the alert needs the 3-minute opening range high and that level \u00b7 1 month (21 sessions): closing high $48.14, high $48.37 \u00b7 base high $48.37 not cleared \u00b7 vol 2.3x so far (rough: the opening auction) \u00b7 the full alert from 9:35 if the volume confirms (2.2x+) \u00b7 theme Software \u00b7 other #22/211 \u00b7 #28 of 46 in it \u00b7 RS 97 \u2605",
+  "09:31 ZETA EARLY: EP gap (no news found) \u00b7 OPENED BELOW 1M: gap +5.1% \u00b7 $33.87 (+0.9%) \u00b7 opened 6.6% under its 21-day closing high $37.74: the alert needs the 3-minute opening range high and that level \u00b7 1 month (21 sessions): closing high $37.74, high $38.80 \u00b7 base high $38.80 not cleared \u00b7 vol 1.3x so far (rough: the opening auction) \u00b7 the full alert from 9:35 if the volume confirms (2.2x+) \u00b7 theme Software \u00b7 other #22/211 \u00b7 #19 of 46 in it \u00b7 RS 93",
+  "09:31 HAWK EARLY: EP gap (no news found) \u00b7 OPENED BELOW 1M: gap +6.5% \u00b7 $18.03 (+0.3%) \u00b7 under its 200 SMA $20.19 \u00b7 opened 6.0% under its 21-day closing high $20.38: the alert needs the 3-minute opening range high and that level \u00b7 1 month (21 sessions): closing high $20.38, high $21.02 \u00b7 base high $21.02 not cleared \u00b7 vol 1.2x so far (rough: the opening auction) \u00b7 the full alert from 9:35 if the volume confirms (2.2x+) \u00b7 theme Software \u00b7 other #22/211 \u00b7 #7 of 46 in it \u00b7 RS 59",
+  "09:31 KSS EARLY: EP gap (no news found) \u00b7 OPENED BELOW 1M: gap +5.1% \u00b7 $25.09 (-0.5%) \u00b7 opened 4.5% under its 21-day closing high $27.77: the alert needs the 3-minute opening range high and that level \u00b7 1 month (21 sessions): closing high $27.77, high $28.78 \u00b7 base high $28.78 not cleared \u00b7 the full alert from 9:35 if the volume confirms (2.2x+) \u00b7 theme General & Online Retail \u00b7 other #76/211 \u00b7 #4 of 9 in it \u00b7 RS 94",
+  "09:31 MOD EARLY: power-day gap (no news found) \u00b7 OPENED ABOVE 1M HIGH: gap +10.0% \u00b7 $192.59 (+1.9%) \u00b7 under its 200 SMA $209.02 \u00b7 opened over its 21-day closing high $189.06 \u00b7 1 month (21 sessions): closing high $189.06, high $207.54 \u00b7 base high $207.54 not cleared \u00b7 vol 5.7x so far (rough: the opening auction) \u00b7 the full alert from 9:35 if the volume confirms (3x+ and up 10%+) \u00b7 theme Data Center Power & Cooling #80/117 \u00b7 #1 of 14 in it \u00b7 RS 58",
+  "09:31 SAIL EARLY: power-day gap on earnings \u00b7 OPENED BELOW 1M: gap +10.3% \u00b7 $25.44 (+7.9%) \u00b7 opened 5.3% under its 21-day closing high $27.46: the alert needs the 3-minute opening range high and that level \u00b7 1 month (21 sessions): closing high $27.46, high $27.86 \u00b7 base high $27.86 not cleared \u00b7 vol 36.0x so far (rough: the opening auction) \u00b7 the full alert from 9:35 if the volume confirms (3x+ and up 10%+) \u00b7 theme \u2605 Top Cybersecurity #1/117 \u00b7 #10 of 15 in it \u00b7 RS 97 \u2605 \u00b7 CYBERSECURITY MOVE: also RBRK early gap 09:31",
+  "09:31 5 more heads-ups (in the portal's alert log): VIA EARLY $41.97 \u00b7 ZETA EARLY $33.87 \u00b7 HAWK EARLY $18.03 \u00b7 KSS EARLY $25.09 \u00b7 MOD EARLY $192.59",
+  "09:32 KD GAP OUT OF BASE: opened $18.00, +3.5% over its base high $17.39 (Base top) \u00b7 now $17.57 (+1.2%) \u00b7 vol 1.2x for the time of day \u00b7 launched 2026-11-04 (A+) \u00b7 the entry: over the 3-minute opening range high, the stop its low; out at 9:50 if the volume pace isn't 1x \u00b7 the 1-min range $17.48-$17.54",
+  "09:35 CHTR EPISODIC PIVOT \u00b7 ABOVE 1M HIGH: +7.2% \u00b7 gap +5.8% \u00b7 vol 4.4x for the time of day \u00b7 $171.50 over its 21-day closing high $160.02 \u00b7 1 month (21 sessions): closing high $160.02, high $161.67 \u00b7 33% under its 52-week high ($254.11), after a 40% correction \u00b7 grade so far A \u00b7 theme Fixed & Integrated Telecom \u00b7 other #102/211 \u00b7 #1 of 5 in it \u00b7 RS 91 \u00b7 top leader in it",
+  "09:35 SONO C breakout: Ascending triangle: $19.60 over the buy point $19.54 \u00b7 1st breakout since the launch, group not top 10% Household Durables \u00b7 other #73/211 \u00b7 also pushed out of the 10 & 21 EMA with a gap (opened over yesterday's candle) \u00b7 +3.0% \u00b7 vol 3.2x for the time of day \u00b7 base 17 days \u00b7 would be leg 2 \u00b7 launched 2026-11-11 (A)",
+  "09:35 DBX C breakout: Base top: $38.31 over the base top $38.22 (set 2026-10-26; nothing traded above it for 500 sessions; decisive with a close more than 0.5% over it, $38.41: within 0.5% a breakout with caution) \u00b7 late (3rd+ breakout or 50+ sessions on), group not top 10% Software: Collaboration & Work Management #24/211, volume building \u00b7 +0.8% \u00b7 vol 0.8x for the time of day (light) \u00b7 base 30 days \u00b7 would be leg 4 (late) \u00b7 launched 2026-05-08 (A+)",
+  "09:35 HNGE C breakout: Pop out of the consolidation (in base): $119.77 over the buy point $119.04 \u00b7 2nd breakout since the launch, group not top 10% unranked \u00b7 +0.6% \u00b7 vol 0.3x for the time of day (light) \u00b7 would be leg 2 \u00b7 3-SETUPS Ready (from 2-POOL 2026-10-05)",
+  "09:35 XPO breakout confirmed: opened $200.72 and trades $199.34 above the base top $197.67 (broken 2026-12-04) \u00b7 +1.0% \u00b7 vol 2.9x for the time of day",
+  "09:35 SAIL back over its breakout level: $25.08 over the breakout level $23.91 after closing under it \u00b7 the buy: the close back over it (the breakout undercut & reclaim) \u00b7 +6.4% \u00b7 vol 14.4x \u00b7 leg 1 \u00b7 launched 2026-12-03 (B) \u00b7 CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35",
+  "09:35 CRWD back over its breakout level: $252.03 over the breakout level $246.89 after closing under it \u00b7 the buy: the close back over it (the breakout undercut & reclaim) \u00b7 +2.7% \u00b7 vol 1.0x \u00b7 leg 1 \u00b7 launched 2026-12-03 (B) \u00b7 CYBERSECURITY MOVE: also SAIL newsgap 09:20, RBRK early gap 09:31, OKTA in the retest zone 09:35",
+  "09:35 MWH pulling back to its breakout level + 10 EMA & 21 EMA & 50 EMA: $27.86 in the retest zone $25.80-$29.17 \u00b7 level $28.69-$28.92 (bodies-wicks) (broken 2026-12-02) \u00b7 at the 10 EMA ($28.84 at the last close) & 21 EMA ($27.74 at the last close) & 50 EMA ($26.78 at the last close) \u00b7 a heads-up: the buy is the close holding over $28.69 \u00b7 -0.1% \u00b7 vol 0.8x \u00b7 leg 1 \u00b7 launched 2026-12-02 (B)",
+  "09:35 PBLS pulling back to its breakout level + 10 EMA: $36.28 in the retest zone $32.25-$37.45 \u00b7 level $36.71-$36.99 (bodies-wicks) (broken 2026-12-02) \u00b7 at the 10 EMA ($36.29 at the last close) \u00b7 a heads-up: the buy is the close holding over $36.71 \u00b7 -0.8% \u00b7 vol 1.2x \u00b7 leg 1 \u00b7 launched 2026-12-02 (B)",
+  "09:35 KSS retesting its breakout level $25.36-$25.60 and its 21 EMA $25.14: $25.27 in the retest zone $23.18-$25.72 \u00b7 level $25.36-$25.60 (bodies-wicks) (broken 2026-11-25) \u00b7 at the 10 EMA ($25.98 at the last close) & 21 EMA ($25.14 at the last close) \u00b7 a heads-up: the buy is the close holding over $25.36 \u00b7 +0.2% \u00b7 vol 0.3x \u00b7 leg 1 \u00b7 launched 2026-11-24 (B) \u00b7 also at its 21 EMA $25.14 (the last close's): the 21 EMA retest setup, its buy the close back over it, in the upper half of the day",
+  "09:35 SYRE at its 21 EMA in the base: $101.19 at the 21 EMA $101.25 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -0.8% \u00b7 vol 0.5x \u00b7 leg 0 \u00b7 launched 2026-11-24 (C) \u00b7 SMALL & MID-CAP BIOTECH MOVE: also EWTX at the 21 EMA 09:35",
+  "09:35 ENR at its 21 EMA in the base + EP PULLBACK READY - 21 EMA: $26.86 at the 21 EMA $26.79 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -0.6% \u00b7 vol 0.5x \u00b7 leg 1 \u00b7 launched 2026-11-17 (A)\n+ EP PULLBACK READY - 21 EMA: touched the 21 EMA $26.79 (within 1%) on the 09:30 candle (low $26.95) \u00b7 now $26.86, VWAP $26.99 \u00b7 the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch candle's close; this morning (the day after the first touch) also the 9:30-9:45 candle itself: a close above $27.12 and $27.01 \u00b7 stop: the low since the touch, now $26.95 \u00b7 EP 2026-11-17 (close $27.40), 14 sessions ago; the gap line $24.34",
+  "09:35 HAWK pulling back to its breakout level + 10 EMA & 21 EMA: $18.02 in the retest zone $16.89-$19.28 \u00b7 level $18.87-$19.28 (bodies-wicks) (broken 2026-12-01) \u00b7 at the 10 EMA ($18.65 at the last close) & 21 EMA ($17.58 at the last close) \u00b7 a heads-up: the buy is the close holding over $18.87 \u00b7 +0.2% \u00b7 vol 0.3x \u00b7 leg 1 \u00b7 launched 2026-11-13 (A+)",
+  "09:35 VERX pulling back to its breakout level + 10 EMA & 21 EMA + EP PULLBACK READY - 21 EMA: $18.04 in the retest zone $17.29-$18.59 \u00b7 level $18.40-$18.57 (bodies-wicks) (broken 2026-11-25) \u00b7 at the 10 EMA ($18.44 at the last close) & 21 EMA ($17.81 at the last close) \u00b7 a heads-up: the buy is the close holding over $18.40 \u00b7 -3.5% \u00b7 vol 4.6x \u00b7 leg 2 \u00b7 launched 2026-11-05 (A)\n+ EP PULLBACK READY - 21 EMA: touched the 21 EMA $17.81 (within 1%) on the 09:30 candle (low $17.92) \u00b7 now $18.04, VWAP $18.18 \u00b7 the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch candle's close \u00b7 stop: the low since the touch, now $17.92 \u00b7 EP 2026-11-05 (close $17.59), 22 sessions ago; the gap line $15.92",
+  "09:35 KTB at its 21 EMA in the base: $79.22 at the 21 EMA $80.75 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -0.3% \u00b7 vol 0.9x \u00b7 leg 1 \u00b7 launched 2026-11-04 (B)",
+  "09:35 XNCR pulling back to its breakout level + 10 EMA: $38.13 in the retest zone $36.72-$40.60 \u00b7 level $39.97-$40.60 (bodies-wicks) (broken 2026-12-01) \u00b7 at the 10 EMA ($39.29 at the last close) \u00b7 a heads-up: the buy is the close holding over $39.97 \u00b7 -1.5% \u00b7 vol 3.0x \u00b7 leg 3 \u00b7 launched 2026-10-26 (A)",
+  "09:35 ELF pulling back to its breakout level + 10 EMA & 21 EMA: $118.96 in the retest zone $110.83-$123.13 \u00b7 level $119.35-$123.13 (bodies-wicks) (broken 2026-12-03) \u00b7 at the 10 EMA ($118.06 at the last close) & 21 EMA ($115.60 at the last close) \u00b7 a heads-up: the buy is the close holding over $119.35 \u00b7 -0.6% \u00b7 vol 0.4x \u00b7 leg 5 \u00b7 launched 2026-08-04 (C)",
+  "09:35 CBRL at its 21 EMA in the base: $72.25 at the 21 EMA $72.22 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -2.0% \u00b7 vol 1.4x \u00b7 leg 3 \u00b7 launched 2026-06-10 (A)",
+  "09:35 BIP pulling back to its breakout level + 10 EMA: $47.48 in the retest zone $42.95-$47.54 \u00b7 level $45.88-$47.54 (bodies-wicks) (broken 2026-11-30) \u00b7 at the 10 EMA ($45.67 at the last close) \u00b7 a heads-up: the buy is the close holding over $45.88 \u00b7 -0.5% \u00b7 vol 0.6x \u00b7 leg 1 \u00b7 3-SETUPS Triggered today (from 1-UPDAY 2026-11-30)",
+  "09:35 PRCT pulling back to its breakout level + 10 EMA & 21 EMA: $26.37 in the retest zone $23.29-$26.54 \u00b7 level $25.75-$26.54 (bodies-wicks) (broken 2026-12-02) \u00b7 at the 10 EMA ($26.22 at the last close) & 21 EMA ($24.80 at the last close) \u00b7 a heads-up: the buy is the close holding over $25.75 \u00b7 -1.6% \u00b7 vol 0.5x \u00b7 leg 1 \u00b7 3-SETUPS Triggered today (from 1-UPDAY 2026-12-03)",
+  "09:35 GLOB at its 21 EMA in the base: $46.14 at the 21 EMA $46.35 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -2.7% \u00b7 vol 0.0x \u00b7 leg 1 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-11-24) \u00b7 IT SERVICES & CONSULTING MOVE: also KD gap out of base 09:32",
+  "09:35 BLMN at its 21 EMA in the base: $10.69 at the 21 EMA $10.70 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -2.8% \u00b7 vol 0.8x \u00b7 leg 1 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-11-30)",
+  "09:35 FTRE at its 21 EMA in the base: $20.88 at the 21 EMA $20.97 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -0.1% \u00b7 vol 2.9x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-12-02)",
+  "09:35 OKTA pulling back to its breakout level + 10 EMA & 21 EMA: $214.67 in the retest zone $192.07-$223.49 \u00b7 level $216.20-$223.49 (bodies-wicks) (broken 2026-12-03) \u00b7 at the 10 EMA ($211.50 at the last close) & 21 EMA ($204.88 at the last close) \u00b7 a heads-up: the buy is the close holding over $216.20 \u00b7 +2.9% \u00b7 vol 0.8x \u00b7 leg 1 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-12-03) \u00b7 CYBERSECURITY MOVE: also SAIL newsgap 09:20, RBRK early gap 09:31, CRWD back over its breakout level 09:35",
+  "09:35 ZYME at its 21 EMA in the base: $28.75 at the 21 EMA $28.59 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -0.8% \u00b7 vol 0.5x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-11-23)",
+  "09:35 SEI at its 21 EMA in the base: $65.25 at the 21 EMA $65.48 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -0.1% \u00b7 vol 0.5x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-11-30)",
+  "09:35 ZETA at its 21 EMA in the base: $34.50 at the 21 EMA $34.06 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 +2.8% \u00b7 vol 0.5x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-11-27)",
+  "09:35 EWTX at its 21 EMA in the base: $45.85 at the 21 EMA $45.42 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -1.1% \u00b7 vol 0.5x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-11-23) \u00b7 SMALL & MID-CAP BIOTECH MOVE: also SYRE at the 21 EMA 09:35",
+  "09:35 IONQ EP PULLBACK READY - 21 EMA: touched the gap zone $28.79-$29.26 on the 09:30 candle (low $28.93) \u00b7 now $29.58, VWAP $29.63 \u00b7 the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch candle's close \u00b7 stop: the low since the touch, now $28.92 \u00b7 EP 2026-12-03 (close $34.64), 3 sessions ago; the gap line $28.79",
+  "09:35 ENR EP PULLBACK READY - 21 EMA: touched the 21 EMA $26.79 (within 1%) on the 09:30 candle (low $26.95) \u00b7 now $26.86, VWAP $26.99 \u00b7 the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch candle's close; this morning (the day after the first touch) also the 9:30-9:45 candle itself: a close above $27.12 and $27.01 \u00b7 stop: the low since the touch, now $26.95 \u00b7 EP 2026-11-17 (close $27.40), 14 sessions ago; the gap line $24.34",
+  "09:35 VERX EP PULLBACK READY - 21 EMA: touched the 21 EMA $17.81 (within 1%) on the 09:30 candle (low $17.92) \u00b7 now $18.04, VWAP $18.18 \u00b7 the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch candle's close \u00b7 stop: the low since the touch, now $17.92 \u00b7 EP 2026-11-05 (close $17.59), 22 sessions ago; the gap line $15.92",
+  "09:35 21 more heads-ups (in the portal's alert log): PBLS pulling back to its breakout level $36.28 \u00b7 KSS retesting its breakout level $25.36-$25.60 and its 21 EMA $25.14 $25.27 \u00b7 SYRE at its 21 EMA in the base $101.19 \u00b7 ENR at its 21 EMA in the base $26.86 \u00b7 HAWK pulling back to its breakout level $18.02 \u00b7 VERX pulling back to its breakout level $18.04 \u00b7 KTB at its 21 EMA in the base $79.22 \u00b7 XNCR pulling back to its breakout level $38.13 \u00b7 ELF pulling back to its breakout level $118.96 \u00b7 CBRL at its 21 EMA in the base $72.25 \u00b7 BIP pulling back to its breakout level $47.48 \u00b7 PRCT pulling back to its breakout level $26.37 \u00b7 GLOB at its 21 EMA in the base $46.14 \u00b7 BLMN at its 21 EMA in the base $10.69 \u00b7 FTRE at its 21 EMA in the base $20.88 \u00b7 OKTA pulling back to its breakout level $214.67 \u00b7 ZYME at its 21 EMA in the base $28.75 \u00b7 SEI at its 21 EMA in the base $65.25 \u00b7 ZETA at its 21 EMA in the base $34.50 \u00b7 EWTX at its 21 EMA in the base $45.85 \u00b7 IONQ EP PULLBACK READY - 21 EMA $28.79",
+  "09:36 KD gap out of base: 3-min high broke: $17.52 over the 3-minute opening range high $17.64 \u00b7 stop $17.48, its low: risk 0.9% = 0.2 ADR \u00b7 opened $18.00, +3.5% over its base high $17.39 (Base top) \u00b7 vol 1.0x for the time of day \u00b7 launched 2026-11-04 (A+) \u00b7 out at 9:50 if the volume pace isn't 1x \u00b7 IT SERVICES & CONSULTING MOVE: also GLOB at the 21 EMA 09:35",
+  "09:36 U BULL FLAG BREAKOUT $50.94 \u00b7 vol 1.3x: $50.94 over yesterday's high $50.68 (the buy point) \u00b7 flag: 4 candles down from the top $53.97 (Dec 2), low $48.51, volume 0.67x \u00b7 advance +21% (3.3 ADRs) from Nov 20 \u00b7 +1.0% \u00b7 vol 1.3x for the time of day \u00b7 the trigger day = a close over $50.68",
+  "09:36 MAZE at its 21 EMA in the base: $34.11 at the 21 EMA $34.57 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -1.3% \u00b7 vol 0.2x \u00b7 leg 2 \u00b7 launched 2026-10-20 (C)",
+  "09:36 CBRL pulling back to its breakout level + 10 EMA & 21 EMA: $72.01 in the retest zone $67.73-$73.67 \u00b7 level $72.50-$73.67 (bodies-wicks) (broken 2026-11-18) \u00b7 at the 10 EMA ($74.07 at the last close) & 21 EMA ($72.22 at the last close) \u00b7 a heads-up: the buy is the close holding over $72.50 \u00b7 -2.3% \u00b7 vol 1.2x \u00b7 leg 3 \u00b7 launched 2026-06-10 (A)",
+  "09:36 GLOB entry: back over its 21 EMA on a strong day: closed under the 21 EMA $46.35 (over the 50 EMA $43.93), now $47.06 back over it \u00b7 +2.0% (0.4 ADR) \u00b7 vol 0.3x for the time of day \u00b7 the 21 EMA undercut & reclaim on a strong day, a short swing entry; the close confirms it \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-11-24) \u00b7 IT SERVICES & CONSULTING MOVE: also KD gap out of base 09:32",
+  "09:36 BOBS pulling back to its breakout level + 10 EMA & 21 EMA & 50 EMA: $19.32 in the retest zone $17.90-$19.68 \u00b7 level $19.43-$19.48 (bodies-wicks) (broken 2026-11-09) \u00b7 at the 10 EMA ($20.31 at the last close) & 21 EMA ($19.85 at the last close) & 50 EMA ($18.44 at the last close) \u00b7 a heads-up: the buy is the close holding over $19.43 \u00b7 -2.7% \u00b7 vol 1.1x \u00b7 leg 1 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-11-18)",
+  "09:37 INTA C breakout: Base top: $48.29 over the base top $48.19 (set 2026-10-23; nothing traded above it for 357 sessions; decisive with a close more than 0.5% over it, $48.43: within 0.5% a breakout with caution) \u00b7 1st breakout since the launch, group not top 10% Software: Vertical & Industry #69/211 \u00b7 +1.4% \u00b7 vol 2.8x for the time of day \u00b7 base 31 days \u00b7 would be leg 1 \u00b7 launched 2026-10-30 (C) \u00b7 VERTICAL & FINANCIAL SOFTWARE MOVE: also VERX in the retest zone 09:35",
+  "09:37 NET GAP OUT OF BASE: opened $376.00, +1.5% over its base high $370.35 (Base top) \u00b7 now $371.35 (+2.5%) \u00b7 vol 0.9x for the time of day \u00b7 launched 2026-11-30 (B) \u00b7 volume under 1x: the 3-minute entry alert waits for 1x \u00b7 the entry: over the 3-minute opening range high, the stop its low; out at 9:50 if the volume pace isn't 1x \u00b7 the 1-min range $365.50-$368.80 \u00b7 CYBERSECURITY MOVE: also SAIL newsgap 09:20, RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35",
+  "09:37 GPN at its 21 EMA in the base: $93.42 at the 21 EMA $92.90 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -0.4% \u00b7 vol 0.4x \u00b7 leg 0 \u00b7 launched 2026-11-20 (C)",
+  "09:37 CYRX pulling back to its breakout level + 10 EMA & 21 EMA & 50 EMA: $19.44 in the retest zone $17.67-$19.53 \u00b7 level $19.10-$19.53 (bodies-wicks) (broken 2026-11-09) \u00b7 at the 10 EMA ($19.74 at the last close) & 21 EMA ($19.40 at the last close) & 50 EMA ($18.52 at the last close) \u00b7 a heads-up: the buy is the close holding over $19.10 \u00b7 -0.8% \u00b7 vol 0.7x \u00b7 leg 1 \u00b7 launched 2026-11-09 (C)",
+  "09:37 PENN at its 21 EMA in the base: $18.17 at the 21 EMA $18.07 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -1.4% \u00b7 vol 0.4x \u00b7 leg 2 \u00b7 3-SETUPS Triggered today (from 2-POOL 2026-11-02)",
+  "09:37 NXPI at its 21 EMA in the base: $260.88 at the 21 EMA $257.91 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 +1.0% \u00b7 vol 0.8x \u00b7 leg 1 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-11-27)",
+  "09:37 RLAY at its 21 EMA in the base: $18.81 at the 21 EMA $18.56 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -2.2% \u00b7 vol 0.7x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-11-24) \u00b7 SMALL & MID-CAP BIOTECH MOVE: also SYRE at the 21 EMA 09:35, EWTX at the 21 EMA 09:35",
+  "09:38 TGLS B breakout: Bull flag (trendline): $55.95 over the buy point $55.94 \u00b7 1st breakout since the launch, group not top 10% unranked, volume building \u00b7 +0.2% \u00b7 vol 0.2x for the time of day (light) \u00b7 an entry in the base (still leg 1), the base top is next \u00b7 3-SETUPS Ready (from 2-POOL 2026-12-04)",
+  "09:38 AMLX at its 21 EMA in the base: $30.74 at the 21 EMA $30.34 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -2.8% \u00b7 vol 0.5x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-11-25)",
+  "09:38 XPO PATTERN BREAKOUT BACK ON +0.5%: breakout confirmed: meets its rules again (first alert 09:35) \u00b7 $198.41 \u00b7 +0.5% \u00b7 vol 2.1x for the time of day",
+  "09:39 OLLI at its 21 EMA in the base: $90.80 at the 21 EMA $93.12 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -1.9% \u00b7 vol 23.4x \u00b7 leg 1 \u00b7 launched 2026-11-24 (C)",
+  "09:40 GROUP MOVE: Cybersecurity (\u2605 Top #1/117, 16 stocks): SAIL, RBRK, CRWD, OKTA, NET: SAIL newsgap 09:20 \u00b7 RBRK early gap 09:31 \u00b7 CRWD back over its breakout level 09:35 \u00b7 OKTA in the retest zone 09:35 \u00b7 NET gap out of base 09:37 \u00b7 5 stocks of Cybersecurity alerting today \u00b7 Cybersecurity +3.0% on average; moving the other way: Quantum Computing -3.9%, RVs & Boats -2.5%, Telecom -2.3%",
+  "09:40 GROUP MOVE: Software: Cybersecurity (\u2605 Top #1/211, 14 stocks): SAIL, RBRK, CRWD, OKTA: SAIL newsgap 09:20 \u00b7 RBRK early gap 09:31 \u00b7 CRWD back over its breakout level 09:35 \u00b7 OKTA in the retest zone 09:35 \u00b7 4 stocks of Software: Cybersecurity alerting today \u00b7 Software: Cybersecurity +2.9% on average; moving the other way: Quantum Computing -3.9%, RVs & Boats -2.5%, Telecom -2.3%",
+  "09:40 GROUP MOVE: IT Services & Consulting (Strong #7/117, 11 stocks): KD, GLOB: KD gap out of base 09:32 \u00b7 GLOB at the 21 EMA 09:35 \u00b7 2 stocks of IT Services & Consulting alerting today",
+  "09:40 GROUP MOVE: Small & Mid-cap Biotech (#14/117, 20 stocks): SYRE, EWTX, RLAY: SYRE at the 21 EMA 09:35 \u00b7 EWTX at the 21 EMA 09:35 \u00b7 RLAY at the 21 EMA 09:37 \u00b7 3 stocks of Small & Mid-cap Biotech alerting today \u00b7 Small & Mid-cap Biotech -1.3% on average; moving the other way: Cybersecurity +3.0%",
+  "09:40 GROUP MOVE: Vertical & Financial Software (#39/117, 19 stocks): VERX, INTA: VERX in the retest zone 09:35 \u00b7 INTA breakout 09:37 \u00b7 2 stocks of Vertical & Financial Software alerting today",
+  "09:41 BB entry: push out of the 10 / 21 EMA with a gap: opened $10.59 (+3.5%) over yesterday's candle, now $10.58 over the trigger $10.57 (yesterday's candle, its 10 & 21 EMA and the breakout level, all reclaimed) \u00b7 after the retest of its breakout level $10.04 (touched 2026-12-07) \u00b7 +3.4% \u00b7 vol 1.0x for the time of day (light) \u00b7 leg 1 \u00b7 3-SETUPS Triggered today (from 1-UPDAY 2026-12-02) \u00b7 5-min opening range high $10.65: not cleared yet",
+  "09:41 INTA PATTERN BREAKOUT BACK ON +1.4%: breakout: meets its rules again (first alert 09:37) \u00b7 $48.31 \u00b7 +1.4% \u00b7 vol 2.4x for the time of day",
+  "09:45 ATI touched its buy point, back under: traded up to $201.86 today, over the buy point $200.33, now $198.97 (-0.7%) \u00b7 not a breakout yet: that alert comes when it trades over $200.33 at a check \u00b7 +0.6% \u00b7 vol 1.6x \u00b7 3-SETUPS Ready (from 2-POOL 2026-11-30)",
+  "09:45 BHVN touched its buy point, back under: traded up to $16.02 today, over the buy point $15.82, now $14.65 (-7.4%) \u00b7 not a breakout yet: that alert comes when it trades over $15.82 at a check \u00b7 -4.3% \u00b7 vol 4.2x \u00b7 3-SETUPS Ready (from 1-UPDAY 2026-12-07)",
+  "09:46 SAIL gap out of base: 3-min high broke + ON PACE FOR HVE +11.8%: $26.34 over the 3-minute opening range high $26.14 \u00b7 stop $25.00, its low: risk 4.6% = 0.6 ADR \u00b7 opened $26.01, +6.6% over its base high $24.41 (Base top) \u00b7 vol 13.0x for the time of day \u00b7 on 1-EP/GAP, 2-POOL \u00b7 out at 9:50 if the volume pace isn't 1x\n+ ON PACE FOR HVE +11.8%: its highest volume ever: vol 13.0x for the time of day = about 75.37M shares by the close vs the record 43.60M (Feb 13 2025) \u00b7 $26.34 over the 5-min opening range high $26.14 \u00b7 +11.8% \u00b7 a projection: the close confirms it on the HVE list \u00b7 CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35, NET gap out of base 09:37 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35",
+  "09:46 RNG touched its buy point, back under: traded up to $77.42 today, over the buy point $77.36, now $75.41 (-2.5%) \u00b7 not a breakout yet: that alert comes when it trades over $77.36 at a check \u00b7 +0.8% \u00b7 vol 0.4x \u00b7 launched 2026-10-23 (B) \u00b7 ENTERPRISE SAAS MOVE: also KVYO early gap 09:31",
+  "09:46 DXC touched its buy point, back under: traded up to $15.55 today, over the buy point $15.53, now $15.53 (+0.0%) \u00b7 not a breakout yet: that alert comes when it trades over $15.53 at a check \u00b7 +1.6% \u00b7 vol 0.7x \u00b7 launched 2026-10-08 (C) \u00b7 IT SERVICES & CONSULTING MOVE: also KD gap out of base 09:32, GLOB at the 21 EMA 09:35",
+  "09:46 GRND touched its buy point, back under: traded up to $15.33 today, over the buy point $15.29, now $15.27 (-0.2%) \u00b7 not a breakout yet: that alert comes when it trades over $15.29 at a check \u00b7 +0.4% \u00b7 vol 0.2x \u00b7 3-SETUPS Ready (from 2-POOL 2026-11-27)",
+  "09:46 SAIL ON PACE FOR HVE +11.8%: its highest volume ever: vol 13.0x for the time of day = about 75.37M shares by the close vs the record 43.60M (Feb 13 2025) \u00b7 $26.34 over the 5-min opening range high $26.14 \u00b7 +11.8% \u00b7 a projection: the close confirms it on the HVE list \u00b7 CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35, NET gap out of base 09:37 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35",
+  "09:46 GROUP MOVE: Enterprise SaaS (#64/117, 38 stocks): KVYO, RNG: KVYO early gap 09:31 \u00b7 RNG touched the buy point 09:46 \u00b7 2 stocks of Enterprise SaaS alerting today \u00b7 Enterprise SaaS +2.1% on average; moving the other way: Quantum Computing -2.8%, Small & Mid-cap Biotech -2.2%",
+  "09:47 RNG C breakout: Base top: $77.42 over the base top $77.36 (set 2026-11-12; nothing traded above it for 22 sessions; decisive with a close more than 0.5% over it, $77.75: within 0.5% a breakout with caution) \u00b7 1st breakout since the launch, group not top 10% Enterprise SaaS #64/117 \u00b7 also pushed out of the 10 & 21 EMA with a gap (opened over yesterday's candle) \u00b7 +3.5% \u00b7 vol 0.4x for the time of day (light) \u00b7 base 17 days \u00b7 would be leg 2 \u00b7 launched 2026-10-23 (B) \u00b7 ENTERPRISE SAAS MOVE: also KVYO early gap 09:31, FIVN start 09:47 \u00b7 SOFTWARE: COMMUNICATIONS & CONTACT CENTER MOVE: also FIVN start 09:47",
+  "09:47 DXC B breakout: Base top: $15.60 over the base top $15.53 (set 2026-11-10; nothing traded above it for 26 sessions; decisive with a close more than 0.5% over it, $15.61: within 0.5% a breakout with caution) \u00b7 1st breakout since the launch, group Strong IT Services & Consulting #7/117 \u00b7 +2.0% \u00b7 vol 0.7x for the time of day (light) \u00b7 base 19 days \u00b7 would be leg 2 \u00b7 launched 2026-10-08 (C) \u00b7 IT SERVICES & CONSULTING MOVE: also KD gap out of base 09:32, GLOB at the 21 EMA 09:35",
+  "09:47 GRND C breakout: Base top: $15.34 over the base top $15.29 (set 2026-12-01; decisive with a close more than 0.5% over it, $15.37: within 0.5% a breakout with caution) \u00b7 1st breakout since the launch, group not top 10% unranked \u00b7 also pushed out of the 10 & 21 EMA with a gap (opened over yesterday's candle) \u00b7 +0.9% \u00b7 vol 0.2x for the time of day (light) \u00b7 would be leg 1 \u00b7 3-SETUPS Ready (from 2-POOL 2026-11-27)",
+  "09:47 NET NOT a gap out of base: opened $365.52: the exchange's opening print $365.52 is at or under its base high $370.35 \u00b7 the 9:31 alert went by an early trade at $365.50 \u00b7 its gap out of base lines no longer count today; a move over the base high is a plain breakout \u00b7 CYBERSECURITY MOVE: also SAIL newsgap 09:20, RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35",
+  "09:47 FIVN START DAY: over its 21 EMA after a downtrend: +5.3% (0.9 ADR) \u00b7 vol 1.3x for the time of day \u00b7 $27.46 over the 21 EMA $26.65 (the last close's), still under the 50 EMA $29.21: the close over it is the confirmation \u00b7 over the 5-min opening range high $26.85 \u00b7 stop: today's low $26.11 (0.9 ADR) \u00b7 ENTERPRISE SAAS MOVE: also KVYO early gap 09:31, RNG touched the buy point 09:46 \u00b7 SOFTWARE: COMMUNICATIONS & CONTACT CENTER MOVE: also RNG touched the buy point 09:46",
+  "09:47 GROUP MOVE: Software: Communications & Contact Center (#147/211, 3 stocks): RNG, FIVN: RNG touched the buy point 09:46 \u00b7 FIVN start 09:47 \u00b7 2 stocks of Software: Communications & Contact Center alerting today \u00b7 Software: Communications & Contact Center +4.4% on average; moving the other way: Quantum Computing -2.8%, Data Center Builders & REITs -2.3%, Small & Mid-cap Biotech -2.1%",
+  "09:49 PLTR C breakout: Inner base (last 20 days): $185.35 over the buy point $184.88 \u00b7 1st breakout since the launch, group not top 10% AI Software & Data #25/117 \u00b7 also pushed out of the 10 & 21 EMA with a gap (opened over yesterday's candle) \u00b7 +4.4% \u00b7 vol 1.0x for the time of day (light) \u00b7 would be leg 1 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-12-01) \u00b7 AI SOFTWARE & DATA MOVE: also ZETA early gap 09:31",
+  "09:49 SBH START DAY: over its 21 EMA after a downtrend: +4.1% (0.9 ADR) \u00b7 vol 2.1x for the time of day \u00b7 $18.52 over the 21 EMA $18.08 (the last close's), over the 50 EMA $17.67 too \u00b7 over the 5-min opening range high $18.21 \u00b7 stop: today's low $17.78 (0.9 ADR)",
+  "09:49 GROUP MOVE: AI Software & Data (#25/117, 11 stocks): ZETA, PLTR: ZETA early gap 09:31 \u00b7 PLTR breakout 09:49 \u00b7 2 stocks of AI Software & Data alerting today \u00b7 AI Software & Data +4.9% on average; moving the other way: Quantum Computing -2.5%, Homebuilders & Housing -2.1%, Small & Mid-cap Biotech -2.0%",
+  "09:50 ATI B breakout: Base top: $201.30 over the base top $200.33 (set 2026-11-12; decisive with a close more than 0.5% over it, $201.33: within 0.5% a breakout with caution) \u00b7 1st breakout since the launch, group not top 10% Aerospace Supply Chain #21/117, volume building \u00b7 also pushed out of the 10 & 21 EMA with a gap (opened over yesterday's candle) \u00b7 +1.8% \u00b7 vol 1.4x for the time of day \u00b7 would be leg 1 \u00b7 3-SETUPS Ready (from 2-POOL 2026-11-30)",
+  "09:50 FSLY breakout: Base top: $20.30 over the base top $19.32 \u00b7 +7.4% \u00b7 vol 1.2x for the time of day \u00b7 over the 5-min opening range high $19.45 \u00b7 on Start days \u00b7 still under its 200 SMA $22.23",
+  "09:50 SAIL HVE CONFIRMED at 9:50 +12.1% + gap out of base: keep it, vol 12.9x at 9:50: still on pace: vol 12.9x for the time of day = about 75.02M shares by the close vs the record 43.60M \u00b7 $26.43 \u00b7 +12.1% \u00b7 first alert 09:46\n+ gap out of base: keep it, vol 12.9x at 9:50: your rule: a volume pace of 1x+ by 20 minutes after the open, else out whatever the trade (2x+ gets its own alert) \u00b7 $26.43 (+12.1%) \u00b7 opened $26.01, +6.6% over its base high $24.41 (Base top) \u00b7 on 1-EP/GAP, 2-POOL \u00b7 CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35, NET gap out of base 09:37 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35",
+  "09:50 KD gap out of base: OUT, vol 1.0x under 1x at 9:50: your rule: a volume pace of 1x+ by 20 minutes after the open, else out whatever the trade (2x+ gets its own alert) \u00b7 $17.71 (+1.9%) \u00b7 opened $17.50, +0.6% over its base high $17.39 (Base top) \u00b7 launched 2026-11-04 (A+) \u00b7 IT SERVICES & CONSULTING MOVE: also GLOB at the 21 EMA 09:35, DXC touched the buy point 09:46",
+  "09:50 DDOG START DAY: over its 21 EMA after a downtrend: +8.3% (1.4 ADR) \u00b7 vol 0.8x for the time of day (light volume, under 1x) \u00b7 $189.22 over the 21 EMA $185.07 (the last close's), still under the 50 EMA $207.02: the close over it is the confirmation \u00b7 over the 5-min opening range high $177.62 \u00b7 stop: today's low $175.43 (1.4 ADR) \u00b7 AI SOFTWARE & DATA MOVE: also ZETA early gap 09:31, PLTR breakout 09:49 \u00b7 SOFTWARE: CLOUD, DATA & OBSERVABILITY MOVE: also NET gap out of base 09:37",
+  "09:50 NTAP START DAY: over its 21 EMA after a downtrend: +4.3% (0.8 ADR) \u00b7 vol 1.5x for the time of day \u00b7 $179.98 over the 21 EMA $176.53 (the last close's), still under the 50 EMA $185.73: the close over it is the confirmation \u00b7 over the 5-min opening range high $178.57 \u00b7 stop: today's low $175.60 (0.5 ADR)",
+  "09:50 ZM START DAY: over its 21 EMA after a downtrend: +5.0% (1.0 ADR) \u00b7 vol 0.9x for the time of day (light volume, under 1x) \u00b7 $93.42 over the 21 EMA $90.53 (the last close's), over the 50 EMA $92.40 too \u00b7 over the 5-min opening range high $91.36 \u00b7 stop: today's low $89.29 (0.9 ADR)",
+  "09:50 SAIL gap out of base: keep it, vol 12.9x at 9:50: your rule: a volume pace of 1x+ by 20 minutes after the open, else out whatever the trade (2x+ gets its own alert) \u00b7 $26.43 (+12.1%) \u00b7 opened $26.01, +6.6% over its base high $24.41 (Base top) \u00b7 on 1-EP/GAP, 2-POOL \u00b7 CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35, NET gap out of base 09:37 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35",
+  "09:50 GROUP MOVE: Software: Cloud, Data & Observability (#142/211, 6 stocks): NET, DDOG: NET gap out of base 09:37 \u00b7 DDOG start 09:50 \u00b7 2 stocks of Software: Cloud, Data & Observability alerting today \u00b7 Software: Cloud, Data & Observability +7.1% on average; moving the other way: RVs & Boats -3.3%",
+  "09:51 RNG BREAKOUT of its falling range: $78.27 over the falling line $74.37 (from the 2026-10-23 high $98.14) and over the 21 & 50 EMA $73.09 / $73.37 \u00b7 +4.7% (1.0 ADR) \u00b7 vol 0.4x for the time of day \u00b7 over the 5-min opening range high $76.98 \u00b7 stop: today's low $74.92 (1.0 ADR) \u00b7 the close over the line confirms it \u00b7 ENTERPRISE SAAS MOVE: also KVYO early gap 09:31, FIVN start 09:47 \u00b7 SOFTWARE: COMMUNICATIONS & CONTACT CENTER MOVE: also FIVN start 09:47",
+  "09:54 VOR pulling back to its breakout level + 10 EMA & 21 EMA & 50 EMA: $22.05 in the retest zone $19.42-$22.51 \u00b7 level $21.64-$22.51 (bodies-wicks) (broken 2026-12-04) \u00b7 at the 10 EMA ($21.33 at the last close) & 21 EMA ($20.58 at the last close) & 50 EMA ($20.16 at the last close) \u00b7 a heads-up: the buy is the close holding over $21.64 \u00b7 -3.2% \u00b7 vol 0.3x \u00b7 leg 1 \u00b7 3-SETUPS Triggered today (from 1-UPDAY 2026-12-04)",
+  "09:57 HLF C breakout: Tight flag: $18.81 over the buy point $18.80 \u00b7 late (3rd+ breakout or 50+ sessions on), group not top 10% Personal Care \u00b7 other #6/211, volume building \u00b7 also pushed out of the 10 & 21 EMA with a gap (opened over yesterday's candle) \u00b7 +0.4% \u00b7 vol 1.2x for the time of day \u00b7 base 5 days \u00b7 would be leg 3 \u00b7 launched 2026-11-03 (C)",
+  "09:57 ESTC START DAY: over its 21 EMA after a downtrend: +6.4% (1.2 ADR) \u00b7 vol 0.8x for the time of day (light volume, under 1x) \u00b7 $84.72 over the 21 EMA $83.85 (the last close's), still under the 50 EMA $86.30: the close over it is the confirmation \u00b7 over the 5-min opening range high $81.61 \u00b7 stop: today's low $79.93 (1.1 ADR) \u00b7 AI SOFTWARE & DATA MOVE: also ZETA early gap 09:31, PLTR breakout 09:49, DDOG start 09:50 \u00b7 SOFTWARE: CLOUD, DATA & OBSERVABILITY MOVE: also NET gap out of base 09:37, DDOG start 09:50",
+  "09:58 FRSH START DAY: over its 21 EMA after a downtrend: +4.3% (0.9 ADR) \u00b7 vol 0.9x for the time of day (light volume, under 1x) \u00b7 $13.16 over the 21 EMA $12.80 (the last close's), over the 50 EMA $12.97 too \u00b7 over the 5-min opening range high $12.98 \u00b7 stop: today's low $12.71 (0.7 ADR) \u00b7 ENTERPRISE SAAS MOVE: also KVYO early gap 09:31, RNG touched the buy point 09:46, FIVN start 09:47",
+  "09:59 HLF touched its buy point, back under: traded up to $18.85 today, over the buy point $18.80, now $18.75 (-0.3%) \u00b7 not a breakout yet: that alert comes when it trades over $18.80 at a check \u00b7 +0.1% \u00b7 vol 1.3x \u00b7 launched 2026-11-03 (C)",
+  "09:59 PLTR touched its buy point, back under: traded up to $187.00 today, over the buy point $184.88, now $184.78 (-0.1%) \u00b7 not a breakout yet: that alert comes when it trades over $184.88 at a check \u00b7 +4.1% \u00b7 vol 1.1x \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-12-01) \u00b7 AI SOFTWARE & DATA MOVE: also ZETA early gap 09:31, DDOG start 09:50, ESTC start 09:57",
+  "10:00 KVYO RETEST BUY (15-min) $23.39: the 09:45-10:00 15-minute candle closed $23.39 over the previous candle's high $23.22, the last touch candle's close $23.15, the breakout level $23.30-$23.87 and VWAP $23.08 \u00b7 touched at 09:30 (low $22.41, zone $21.27-$23.87) \u00b7 stop $22.41, the low since the touch: risk 4.3% = 0.7 ADR \u00b7 broken 2026-11-30 \u00b7 leg 4 \u00b7 launched 2026-10-20 (B) \u00b7 today's low $22.41 \u00b7 ENTERPRISE SAAS MOVE: also RNG touched the buy point 09:46, FIVN start 09:47, FRSH start 09:58",
+  "10:02 SONO touched its buy point, back under: traded up to $20.06 today, over the buy point $19.54, now $19.47 (-0.4%) \u00b7 not a breakout yet: that alert comes when it trades over $19.54 at a check \u00b7 +2.4% \u00b7 vol 1.7x \u00b7 launched 2026-11-11 (A)",
+  "10:05 CRWD RETEST BUY (15-min) $259.75: the 09:45-10:00 15-minute candle closed $259.75 over the previous candle's high $258.21, the last touch candle's close $257.89, the breakout level $246.89-$256.73 and VWAP $256.13 \u00b7 touched at 09:30 (low $246.73, zone $222.51-$256.73) \u00b7 stop $246.73, the low since the touch: risk 5.3% = 0.8 ADR \u00b7 broken 2026-12-03 \u00b7 leg 1 \u00b7 launched 2026-12-03 (B) \u00b7 today's low $246.73 \u00b7 CYBERSECURITY MOVE: also SAIL newsgap 09:20, RBRK early gap 09:31, OKTA in the retest zone 09:35, NET gap out of base 09:37 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also SAIL newsgap 09:20, RBRK early gap 09:31, OKTA in the retest zone 09:35",
+  "10:08 HUM at its 21 EMA in the base: $422.95 at the 21 EMA $418.26 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -1.1% \u00b7 vol 0.4x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-11-30)",
+  "10:08 SAIL PATTERN BREAKOUT BACK ON +6.1%: gap out of base: meets its rules again (first alert 09:46) \u00b7 $25.00 \u00b7 +6.1% \u00b7 vol 9.6x for the time of day",
+  "10:09 PBLS back over its breakout level: $36.79 over the breakout level $36.71 after closing under it \u00b7 the buy: the close back over it (the breakout undercut & reclaim) \u00b7 +0.6% \u00b7 vol 1.1x \u00b7 leg 1 \u00b7 launched 2026-12-02 (B)",
+  "10:13 MBGL C breakout: Base breakout: $25.14 over the buy point $25.13 \u00b7 2nd breakout since the launch, group not top 10% Professional Services \u00b7 other #116/211 \u00b7 +0.6% \u00b7 vol 1.2x for the time of day \u00b7 base 15 days \u00b7 would be leg 1 \u00b7 launched 2026-11-12 (B)",
+  "10:14 MBGL touched its buy point, back under: traded up to $25.15 today, over the buy point $25.13, now $25.09 (-0.1%) \u00b7 not a breakout yet: that alert comes when it trades over $25.13 at a check \u00b7 +0.5% \u00b7 vol 1.2x \u00b7 launched 2026-11-12 (B)",
+  "10:14 ILMN START DAY: over its 21 EMA after a downtrend: +4.2% (0.9 ADR) \u00b7 vol 0.9x for the time of day (light volume, under 1x) \u00b7 $221.19 over the 21 EMA $215.03 (the last close's), still under the 50 EMA $224.94: the close over it is the confirmation \u00b7 over the 5-min opening range high $215.53 \u00b7 stop: today's low $212.43 (0.8 ADR)",
+  "10:15 BIP RETEST BUY (15-min) $47.71: the 10:00-10:15 15-minute candle closed $47.71 over the previous candle's high $47.60, the last touch candle's close $47.46, the breakout level $45.88-$47.54 and VWAP $47.53 \u00b7 touched at 09:30 (low $47.12, zone $42.95-$47.54) \u00b7 stop $47.12, the low since the touch: risk 1.3% = 0.3 ADR \u00b7 broken 2026-11-30 \u00b7 leg 1 \u00b7 3-SETUPS Triggered today (from 1-UPDAY 2026-11-30) \u00b7 today's low $47.12",
+  "10:30 SAIL RETEST BUY (15-min) $26.12: the 10:15-10:30 15-minute candle closed $26.12 over the previous candle's high $26.10, the last touch candle's close $25.91, the breakout level $23.91-$24.41 and VWAP $25.62 \u00b7 touched at 09:36 (low $24.41, zone $21.36-$24.41) \u00b7 stop $24.41, the low since the touch: risk 7.0% = 1.0 ADR \u00b7 broken 2026-12-03 \u00b7 leg 1 \u00b7 launched 2026-12-03 (B) \u00b7 today's low $24.41 \u00b7 CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35, NET gap out of base 09:37 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35",
+  "10:30 ELF RETEST BUY (15-min) $121.59: the 10:15-10:30 15-minute candle closed $121.59 over the previous candle's high $120.04, the last touch candle's close $120.03, the breakout level $119.35-$123.13 and VWAP $120.15 \u00b7 touched at 09:34 (low $118.49, zone $110.83-$123.13) \u00b7 stop $118.49, the low since the touch: risk 2.6% = 0.5 ADR \u00b7 broken 2026-12-03 \u00b7 leg 5 \u00b7 launched 2026-08-04 (C) \u00b7 today's low $118.49",
+  "10:30 CBRL RETEST BUY (15-min) $74.50: the 10:15-10:30 15-minute candle closed $74.50 over the previous candle's high $73.70, the last touch candle's close $72.92, the breakout level $72.50-$73.67 and VWAP $73.20 \u00b7 touched at 09:31 (low $71.52, zone $67.73-$73.67) \u00b7 stop $71.52, the low since the touch: risk 4.2% = 0.9 ADR \u00b7 broken 2026-11-18 \u00b7 leg 3 \u00b7 launched 2026-06-10 (A) \u00b7 today's low $71.52",
+  "10:40 BB BULL FLAG BREAKOUT $10.94 \u00b7 vol 1.3x: $10.94 over yesterday's high $10.93 (the buy point) \u00b7 flag: 3 candles down from the top $11.47 (Dec 3), low $10.19, volume 0.86x \u00b7 advance +49% (5.7 ADRs) from Nov 20 \u00b7 +6.8% \u00b7 vol 1.3x for the time of day \u00b7 the trigger day = a close over $10.93",
+  "10:41 ANRO at its 21 EMA in the base: $29.80 at the 21 EMA $29.15 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -5.9% \u00b7 vol 0.3x \u00b7 leg 1 \u00b7 3-SETUPS Ready (from 1-UPDAY 2026-12-02)",
+  "10:41 MBGL PATTERN BREAKOUT BACK ON +0.6%: breakout: meets its rules again (first alert 10:13) \u00b7 $25.14 \u00b7 +0.6% \u00b7 vol 1.7x for the time of day",
+  "10:42 AZTA touched its buy point, back under: traded up to $49.93 today, over the buy point $49.79, now $49.73 (-0.1%) \u00b7 not a breakout yet: that alert comes when it trades over $49.79 at a check \u00b7 +2.0% \u00b7 vol 0.6x \u00b7 launched 2026-11-11 (B)",
+  "10:42 IRON at its 21 EMA in the base: $84.47 at the 21 EMA $83.74 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -2.1% \u00b7 vol 0.3x \u00b7 leg 3 \u00b7 launched 2026-10-19 (A+)",
+  "10:42 FIGS at its 21 EMA in the base: $21.75 at the 21 EMA $21.46 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -1.1% \u00b7 vol 0.4x \u00b7 leg 2 \u00b7 launched 2026-10-12 (A)",
+  "10:42 RGEN BREAKOUT of its falling range: $179.74 over the falling line $179.67 (from the 2026-09-28 high $198.87) and over the 21 & 50 EMA $171.32 / $172.05 \u00b7 +4.8% (1.3 ADR) \u00b7 vol 1.4x for the time of day \u00b7 over the 5-min opening range high $172.74 \u00b7 stop: today's low $170.37 (1.5 ADR) \u00b7 the close over the line confirms it",
+  "10:43 INTA touched its buy point, back under: traded up to $49.12 today, over the buy point $48.19, now $48.19 (+0.0%) \u00b7 not a breakout yet: that alert comes when it trades over $48.19 at a check \u00b7 +1.2% \u00b7 vol 1.0x \u00b7 launched 2026-10-30 (C) \u00b7 VERTICAL & FINANCIAL SOFTWARE MOVE: also VERX in the retest zone 09:35",
+  "10:44 GPK at its 21 EMA in the base: $11.11 at the 21 EMA $11.00 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -3.2% \u00b7 vol 0.8x \u00b7 leg 1 \u00b7 launched 2026-11-03 (A+)",
+  "10:45 AZTA C breakout: Tight flag: $49.80 over the buy point $49.79 \u00b7 1st breakout since the launch, group not top 10% Life Science Tools \u00b7 other #38/211 \u00b7 also pushed out of the 10 & 21 EMA with a gap (opened over yesterday's candle) \u00b7 +2.2% \u00b7 vol 0.6x for the time of day (light) \u00b7 base 5 days \u00b7 would be leg 2 \u00b7 launched 2026-11-11 (B)",
+  "10:45 VERX EP PULLBACK BUY - 21 EMA $18.61 + RETEST BUY (15-min) $18.61: the 10:30-10:45 15-minute candle: a close above the previous candle's high (18.61 over 18.59) and a close above the last touch candle's close (18.30) \u00b7 21 EMA $17.81, the gap zone $15.92-$16.23 \u00b7 stop $17.92, the low since the touch: risk 3.9% = 1.0 ADR \u00b7 first sale $20.47 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-11-05 (close $17.59), 22 sessions ago; the gap line $15.92 \u00b7 ready at 09:30\n+ RETEST BUY (15-min) $18.61: the 10:30-10:45 15-minute candle closed $18.61 over the previous candle's high $18.59, the last touch candle's close $18.30, the breakout level $18.40-$18.57 and VWAP $18.31 \u00b7 touched at 09:30 (low $17.92, zone $17.29-$18.59) \u00b7 stop $17.92, the low since the touch: risk 3.9% = 1.0 ADR \u00b7 broken 2026-11-25 \u00b7 leg 2 \u00b7 launched 2026-11-05 (A) \u00b7 today's low $17.92 \u00b7 VERTICAL & FINANCIAL SOFTWARE MOVE: also INTA breakout 09:37",
+  "10:45 VERX RETEST BUY (15-min) $18.61: the 10:30-10:45 15-minute candle closed $18.61 over the previous candle's high $18.59, the last touch candle's close $18.30, the breakout level $18.40-$18.57 and VWAP $18.31 \u00b7 touched at 09:30 (low $17.92, zone $17.29-$18.59) \u00b7 stop $17.92, the low since the touch: risk 3.9% = 1.0 ADR \u00b7 broken 2026-11-25 \u00b7 leg 2 \u00b7 launched 2026-11-05 (A) \u00b7 today's low $17.92 \u00b7 VERTICAL & FINANCIAL SOFTWARE MOVE: also INTA breakout 09:37",
+  "10:52 BB PATTERN BREAKOUT BACK ON +6.8%: bull flag breakout: meets its rules again (first alert 10:40) \u00b7 $10.94 \u00b7 +6.8% \u00b7 vol 1.5x for the time of day",
+  "10:58 GXO pulling back to its breakout level + 10 EMA & 21 EMA: $57.73 in the retest zone $54.75-$58.37 \u00b7 level $57.63-$58.37 (bodies-wicks) (broken 2026-12-03) \u00b7 at the 10 EMA ($57.43 at the last close) & 21 EMA ($55.78 at the last close) \u00b7 a heads-up: the buy is the close holding over $57.63 \u00b7 -1.2% \u00b7 vol 0.4x \u00b7 leg 2 \u00b7 launched 2026-11-04 (B)",
+  "10:59 LSCC pulling back to its breakout level + 10 EMA: $137.24 in the retest zone $119.50-$138.30 \u00b7 level $135.61-$137.03 (bodies-wicks) (broken 2026-12-03) \u00b7 at the 10 EMA ($125.73 at the last close) \u00b7 a heads-up: the buy is the close holding over $135.61 \u00b7 -1.9% \u00b7 vol 0.8x \u00b7 leg 1 \u00b7 launched 2026-12-03 (A)",
+  "11:00 SGRY EP PULLBACK READY - 21 EMA: touched the 21 EMA $25.57 (within 1%) on the 10:55 candle (low $25.82) \u00b7 now $25.83, VWAP $25.93 \u00b7 the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch candle's close \u00b7 stop: the low since the touch, now $25.82 \u00b7 EP 2026-10-26 (close $23.25), 30 sessions ago; the gap line $15.75",
+  "11:15 ENR EP PULLBACK BUY - 21 EMA $26.63: the 11:00-11:15 15-minute candle: a close above the previous candle's high (26.63 over 26.57) and a close above the last touch candle's close (26.53) \u00b7 21 EMA $26.79, the gap zone $24.41-$24.44 \u00b7 stop $26.45, the low since the touch: risk 0.7% = 0.2 ADR \u00b7 first sale $29.29 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-11-17 (close $27.40), 14 sessions ago; the gap line $24.34 \u00b7 ready at 09:30",
+  "11:15 PRCT RETEST BUY (15-min) $26.46: the 11:00-11:15 15-minute candle closed $26.46 over the previous candle's high $26.40, the last touch candle's close $26.34, the breakout level $25.75-$26.54 and VWAP $26.39 \u00b7 touched at 09:30 (low $26.33, zone $23.29-$26.54) \u00b7 stop $26.19, the low since the touch: risk 1.0% = 0.2 ADR \u00b7 broken 2026-12-02 \u00b7 leg 1 \u00b7 3-SETUPS Triggered today (from 1-UPDAY 2026-12-03) \u00b7 today's low $26.19",
+  "11:16 ATI PATTERN BREAKOUT BACK ON +1.3%: breakout: meets its rules again (first alert 09:50) \u00b7 $200.36 \u00b7 +1.3% \u00b7 vol 1.5x for the time of day",
+  "11:30 SGRY EP PULLBACK BUY - 21 EMA $25.89: the 11:15-11:30 15-minute candle: a close above the previous candle's high (25.89 over 25.87) and a close above the last touch candle's close (25.86) \u00b7 21 EMA $25.57, the gap zone $15.79-$16.16 \u00b7 stop $25.80, the low since the touch: risk 0.3% = 0.2 ADR \u00b7 first sale $28.48 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-10-26 (close $23.25), 30 sessions ago; the gap line $15.75 \u00b7 ready at 10:58",
+  "11:36 DT START DAY: over its 21 EMA after a downtrend: +4.3% (0.9 ADR) \u00b7 vol 1.1x for the time of day \u00b7 $50.38 over the 21 EMA $48.43 (the last close's), still under the 50 EMA $50.76: the close over it is the confirmation \u00b7 over the 5-min opening range high $49.21 \u00b7 stop: today's low $48.00 (1.1 ADR) \u00b7 AI SOFTWARE & DATA MOVE: also ZETA early gap 09:31, PLTR breakout 09:49, DDOG start 09:50, ESTC start 09:57",
+  "11:45 IONQ EP PULLBACK BUY - 21 EMA $31.10: the 11:30-11:45 15-minute candle: a close above the previous candle's high (31.10 over 31.05) and a close above the last touch candle's close (29.70) \u00b7 21 EMA $28.59, the gap zone $28.79-$29.26 \u00b7 stop $28.91, the low since the touch: risk 7.6% = 0.8 ADR \u00b7 first sale $34.21 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-12-03 (close $34.64), 3 sessions ago; the gap line $28.79 \u00b7 ready at 09:31",
+  "11:45 GXO RETEST BUY (15-min) $58.06: the 11:30-11:45 15-minute candle closed $58.06 over the previous candle's high $57.90, the last touch candle's close $57.83, the breakout level $57.63-$58.37 and VWAP $57.99 \u00b7 touched at 10:57 (low $57.72, zone $54.75-$58.37) \u00b7 stop $57.64, the low since the touch: risk 0.7% = 0.2 ADR \u00b7 broken 2026-12-03 \u00b7 leg 2 \u00b7 launched 2026-11-04 (B) \u00b7 today's low $57.64",
+  "12:25 MMED C breakout: Inner base (last 20 days): $19.39 over the buy point $19.37 \u00b7 1st breakout since the launch, group not top 10% unranked \u00b7 +2.2% \u00b7 vol 0.8x for the time of day (light) \u00b7 would be leg 1 \u00b7 3-SETUPS Ready (from 2-POOL 2026-12-07)",
+  "12:30 LSCC RETEST BUY (15-min) $139.34: the 12:15-12:30 15-minute candle closed $139.34 over the previous candle's high $138.79, the last touch candle's close $137.55, the breakout level $135.61-$137.03 and VWAP $139.07 \u00b7 touched at 10:43 (low $137.23, zone $119.50-$138.30) \u00b7 stop $136.62, the low since the touch: risk 2.0% = 0.3 ADR \u00b7 broken 2026-12-03 \u00b7 leg 1 \u00b7 launched 2026-12-03 (A) \u00b7 today's low $136.62",
+  "12:30 MMED touched its buy point, back under: traded up to $19.45 today, over the buy point $19.37, now $19.29 (-0.4%) \u00b7 not a breakout yet: that alert comes when it trades over $19.37 at a check \u00b7 +1.7% \u00b7 vol 0.8x \u00b7 3-SETUPS Ready (from 2-POOL 2026-12-07)",
+  "12:35 MOD B breakout: Base top: $204.03 over the base top $203.23 (set 2026-09-22; nothing traded above it for 74 sessions; decisive with a close more than 0.5% over it, $204.25: within 0.5% a breakout with caution) \u00b7 1st breakout since the launch, group not top 10% Data Center Power & Cooling #80/117, volume building \u00b7 +7.9% \u00b7 vol 2.1x for the time of day \u00b7 base 54 days \u00b7 would be leg 2 \u00b7 launched 2026-12-07 (A+)",
+  "12:40 TGLS touched its buy point, back under: traded up to $57.19 today, over the buy point $55.94, now $55.74 (-0.4%) \u00b7 not a breakout yet: that alert comes when it trades over $55.94 at a check \u00b7 -0.2% \u00b7 vol 2.1x \u00b7 3-SETUPS Ready (from 2-POOL 2026-12-04)",
+  "12:50 HPE START DAY: over its 21 EMA after a downtrend: +6.9% (1.1 ADR) \u00b7 vol 0.9x for the time of day (light volume, under 1x) \u00b7 $47.00 over the 21 EMA $46.89 (the last close's), still under the 50 EMA $50.75: the close over it is the confirmation \u00b7 over the 5-min opening range high $45.67 \u00b7 stop: today's low $44.53 (0.9 ADR) \u00b7 AI SERVERS & ODMS MOVE: also NTAP start 09:50",
+  "12:50 GROUP MOVE: AI Servers & ODMs (#90/117, 9 stocks): NTAP, HPE: NTAP start 09:50 \u00b7 HPE start 12:50 \u00b7 2 stocks of AI Servers & ODMs alerting today \u00b7 AI Servers & ODMs +1.9% on average; moving the other way: RVs & Boats -4.4%, Homebuilders & Housing -2.7%, Gene Editing -2.7%",
+  "12:55 ABSI at its 21 EMA in the base: $9.92 at the 21 EMA $9.72 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -8.6% \u00b7 vol 0.7x \u00b7 leg 0 \u00b7 3-SETUPS Ready (from 1-UPDAY 2026-12-02)",
+  "13:10 TGLS PATTERN BREAKOUT BACK ON +1.5%: breakout: meets its rules again (first alert 09:38) \u00b7 $56.67 \u00b7 +1.5% \u00b7 vol 2.1x for the time of day",
+  "13:15 BOBS RETEST BUY (15-min) $19.50: the 13:00-13:15 15-minute candle closed $19.50 over the previous candle's high $19.43, the last touch candle's close $19.42, the breakout level $19.43-$19.48 and VWAP $19.45 \u00b7 touched at 11:48 (low $19.27, zone $17.90-$19.68) \u00b7 stop $19.25, the low since the touch: risk 1.3% = 0.2 ADR \u00b7 broken 2026-11-09 \u00b7 leg 1 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-11-18) \u00b7 today's low $19.25",
+  "13:25 MBGL PATTERN BREAKOUT BACK ON +0.6%: breakout: meets its rules again (first alert 10:13) \u00b7 $25.14 \u00b7 +0.6% \u00b7 vol 1.5x for the time of day \u00b7 quiet: its BACK ON today was at 10:41",
+  "13:30 KMX START DAY: over its 21 EMA after a downtrend: +3.9% (1.0 ADR) \u00b7 vol 1.1x for the time of day \u00b7 $51.69 over the 21 EMA $51.32 (the last close's), still under the 50 EMA $52.86: the close over it is the confirmation \u00b7 over the 5-min opening range high $50.33 \u00b7 stop: today's low $49.88 (1.0 ADR)",
+  "13:50 SRRK pulling back to its breakout level + 10 EMA & 21 EMA: $52.23 in the retest zone $47.28-$52.82 \u00b7 level $52.03-$52.25 (bodies-wicks) (broken 2026-11-24) \u00b7 at the 10 EMA ($53.23 at the last close) & 21 EMA ($50.88 at the last close) \u00b7 a heads-up: the buy is the close holding over $52.03 \u00b7 -3.0% \u00b7 vol 0.5x \u00b7 leg 1 \u00b7 3-SETUPS Triggered today (from 1-UPDAY 2026-11-24)",
+  "13:55 PENN C breakout: Bull flag (trendline): $18.81 over the buy point $18.78 \u00b7 2nd breakout since the launch, group not top 10% unranked \u00b7 +2.1% \u00b7 vol 0.7x for the time of day (light) \u00b7 an entry in the base (still leg 2), the base top is next \u00b7 3-SETUPS Triggered today (from 2-POOL 2026-11-02)",
+  "14:00 OKTA RETEST BUY (15-min) $227.51: the 09:45-10:00 15-minute candle closed $227.51 over the previous candle's high $222.54, the last touch candle's close $222.04, the breakout level $216.20-$223.49 and VWAP $223.96 \u00b7 touched at 09:30 (low $210.12, zone $192.07-$223.49) \u00b7 stop $210.12, the low since the touch: risk 8.3% = 1.1 ADR \u00b7 broken 2026-12-03 \u00b7 leg 1 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-12-03) \u00b7 today's low $210.12 \u00b7 CYBERSECURITY MOVE: also SAIL newsgap 09:20, RBRK early gap 09:31, CRWD back over its breakout level 09:35, NET gap out of base 09:37 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also SAIL newsgap 09:20, RBRK early gap 09:31, CRWD back over its breakout level 09:35",
+  "14:20 NESR START DAY: over its 21 EMA after a downtrend: +4.8% (0.8 ADR) \u00b7 vol 2.0x for the time of day \u00b7 $20.02 over the 21 EMA $19.99 (the last close's), still under the 50 EMA $21.93: the close over it is the confirmation \u00b7 over the 5-min opening range high $19.42 \u00b7 stop: today's low $18.81 (1.1 ADR)",
+  "14:25 OC A launch: +10.9% \u00b7 gap +0.3% \u00b7 vol 5.6x for the time of day \u00b7 $132.92 through its base high $128.89 \u00b7 was under its 50 EMA & 200 SMA, now above the 50 EMA & 200 SMA \u00b7 theme Building Products #43/117 \u00b7 #3 of 4 in it \u00b7 RS 44",
+  "14:55 ARXS RECLAIM START: back over its 21 EMA after a failed start: +4.3% (0.9 ADR) \u00b7 vol 4.2x for the time of day \u00b7 $53.73 over the 21 EMA $52.87 (the last close's), over the 50 EMA $51.92 too \u00b7 over the 5-min opening range high $51.97 \u00b7 stop: today's low $50.66 (1.2 ADR) \u00b7 RECLAIM START: its start day 2026-11-11 failed 2026-11-20",
+  "15:00 HAWK RETEST BUY (15-min) $19.08: the 14:45-15:00 15-minute candle closed $19.08 over the previous candle's high $18.89, the last touch candle's close $18.83, the breakout level $18.87-$19.28 and VWAP $18.48 \u00b7 touched at 09:30 (low $17.76, zone $16.89-$19.28) \u00b7 stop $17.76, the low since the touch: risk 7.4% = 1.1 ADR \u00b7 broken 2026-12-01 \u00b7 leg 1 \u00b7 launched 2026-11-13 (A+) \u00b7 today's low $17.76",
+  "15:22 NIQ START DAY: over its 21 EMA after a downtrend: +5.1% (1.0 ADR) \u00b7 vol 0.8x for the time of day (light volume, under 1x) \u00b7 $18.28 over the 21 EMA $17.70 (the last close's), over the 50 EMA $17.92 too \u00b7 over the 5-min opening range high $17.86 \u00b7 stop: today's low $17.50 (0.9 ADR)",
+  "15:26 EXTR A launch: +10.1% \u00b7 gap +1.1% \u00b7 vol 3.0x for the time of day \u00b7 $30.79 through its base high $29.46 \u00b7 theme Networking Equipment #71/211 \u00b7 #1 of 5 in it \u00b7 RS 85",
+  "15:26 PRCH touched its buy point, back under: traded up to $22.61 today, over the buy point $22.59, now $22.56 (-0.1%) \u00b7 not a breakout yet: that alert comes when it trades over $22.59 at a check \u00b7 +4.0% \u00b7 vol 1.2x \u00b7 3-SETUPS Setting up (from 1-EP/GAP 2026-10-29)",
+  "15:33 PRCH C breakout: Tight days' high (2 days): $22.61 over the buy point $22.59 \u00b7 2nd breakout since the launch, group not top 10% unranked \u00b7 also pushed out of the 10 & 21 EMA with a gap (opened over yesterday's candle) \u00b7 +4.2% \u00b7 vol 1.2x for the time of day \u00b7 an entry in the base (still leg 2), the base top is next \u00b7 3-SETUPS Setting up (from 1-EP/GAP 2026-10-29)",
+  "15:41 NE START DAY: over its 21 EMA after a downtrend: +3.5% (1.0 ADR) \u00b7 vol 2.0x for the time of day \u00b7 $40.90 over the 21 EMA $40.07 (the last close's), still under the 50 EMA $41.55: the close over it is the confirmation \u00b7 over the 5-min opening range high $39.91 \u00b7 stop: today's low $39.50 (1.0 ADR)",
+  "15:45 SAIL BREAKOUT UNDERCUT & RECLAIM holding into the close: $26.29 back over the breakout level $23.91 after closing under it, holding over the 50 EMA \u00b7 the buy: at the close, if it holds \u00b7 +11.5% \u00b7 vol 5.2x \u00b7 leg 1 \u00b7 launched 2026-12-03 (B) \u00b7 over VWAP $26.03 \u00b7 CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35, NET gap out of base 09:37 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35",
+  "15:45 CRWD BREAKOUT UNDERCUT & RECLAIM holding into the close \u00b7 UNDER VWAP (weaker): $255.88 back over the breakout level $246.89 after closing under it, holding over the 50 EMA \u00b7 the buy: at the close, if it holds \u00b7 +4.2% \u00b7 vol 1.1x \u00b7 leg 1 \u00b7 launched 2026-12-03 (B) \u00b7 UNDER VWAP $258.44: weaker (of 7 retests held under VWAP at 3:45 PM, 5 were lower the next day) \u00b7 CYBERSECURITY MOVE: also SAIL newsgap 09:20, RBRK early gap 09:31, OKTA in the retest zone 09:35, NET gap out of base 09:37 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also SAIL newsgap 09:20, RBRK early gap 09:31, OKTA in the retest zone 09:35",
+  "15:45 ENR 21 EMA RETEST + BREAKOUT LEVEL $25.40 holding into the close: back over the 21 EMA $26.79 (the last close's) at $26.84 \u00b7 the buy: at the close, if it holds over it \u00b7 -0.7% \u00b7 vol 0.4x \u00b7 leg 1 \u00b7 launched 2026-11-17 (A) \u00b7 today's low $26.45 under it \u00b7 also holding over its breakout level $25.40 (broken None): 2 confluences",
+  "15:45 KVYO 21 EMA RETEST + BREAKOUT LEVEL $23.30 holding into the close: back over the 21 EMA $22.65 (the last close's) at $23.78 \u00b7 the buy: at the close, if it holds over it \u00b7 +4.8% \u00b7 vol 0.6x \u00b7 leg 4 \u00b7 launched 2026-10-20 (B) \u00b7 today's low $22.41 under it \u00b7 also holding over its breakout level $23.30 (broken 2026-11-30): 2 confluences \u00b7 ENTERPRISE SAAS MOVE: also RNG touched the buy point 09:46, FIVN start 09:47, FRSH start 09:58",
+  "15:45 GPN 21 EMA RETEST holding into the close: back over the 21 EMA $92.90 (the last close's) at $93.23 \u00b7 the buy: at the close, if it holds over it \u00b7 -0.5% \u00b7 vol 0.4x \u00b7 leg 0 \u00b7 launched 2026-11-20 (C) \u00b7 today's low $92.18 under it",
+  "15:45 ZETA 21 EMA RETEST holding into the close: back over the 21 EMA $34.06 (the last close's) at $35.28 \u00b7 the buy: at the close, if it holds over it \u00b7 +5.2% \u00b7 vol 0.6x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-11-27) \u00b7 today's low $33.66 under it \u00b7 AI SOFTWARE & DATA MOVE: also PLTR breakout 09:49, DDOG start 09:50, ESTC start 09:57, DT start 11:36",
+  "15:49 AAON breakout: Base top \u00b7 FLAT BASE, 3 touches: $86.11 over the base top $85.99 \u00b7 flat base: 3 touches of $85.00-$86.43 since 2026-11-13 \u00b7 +5.6% \u00b7 vol 1.2x for the time of day \u00b7 over the 5-min opening range high $83.82 \u00b7 on 2-POOL, Start days \u00b7 still under its 200 SMA $95.06 \u00b7 DATA CENTER POWER & COOLING MOVE: also MOD early gap 09:31",
+  "15:49 GROUP MOVE: Data Center Power & Cooling (#80/117, 22 stocks): MOD, AAON: MOD early gap 09:31 \u00b7 AAON breakout 15:49 \u00b7 2 stocks of Data Center Power & Cooling alerting today \u00b7 Data Center Power & Cooling +1.6% on average; moving the other way: Small & Mid-cap Biotech -3.7%, LatAm Fintech & Banks -2.6%, Airlines -2.2%",
+  "15:50 OLLI 21 EMA RETEST holding into the close: back over the 21 EMA $93.12 (the last close's) at $93.20 \u00b7 the buy: at the close, if it holds over it \u00b7 +0.7% \u00b7 vol 3.0x \u00b7 leg 1 \u00b7 launched 2026-11-24 (C) \u00b7 today's low $86.00 under it",
+  "15:53 FROG BULL FLAG BREAKOUT $120.31 \u00b7 vol 1.1x: $120.31 over yesterday's high $120.25 (the buy point) \u00b7 flag: 3 candles down from the top $122.67 (Dec 3), low $110.62, volume 0.71x \u00b7 advance +28% (3.3 ADRs) from Nov 25 \u00b7 +8.1% \u00b7 vol 1.1x for the time of day \u00b7 the trigger day = a close over $120.25 \u00b7 CYBERSECURITY MOVE: also SAIL newsgap 09:20, RBRK early gap 09:31, CRWD back over its breakout level 09:35, OKTA in the retest zone 09:35, NET gap out of base 09:37"
+ ],
+ "lost": {
+  "XPO:confirm": {
+   "at": "09:41",
+   "price": 197.73
+  },
+  "NET:gapbase": {
+   "at": "09:43",
+   "price": 374.79
+  },
+  "KD:gapbase": {
+   "at": "09:53",
+   "price": 17.78
+  },
+  "KD:gob3": {
+   "at": "09:53",
+   "price": 17.78
+  },
+  "HLF:breakout": {
+   "at": "09:59",
+   "price": 18.75
+  },
+  "DXC:breakout": {
+   "at": "11:21",
+   "price": 15.51
+  },
+  "SAIL:hve": {
+   "at": "12:10",
+   "price": 26.07
+  },
+  "EXTR:launch": {
+   "at": "15:46",
+   "price": 30.67
+  },
+  "CBRL:retest": {
+   "at": "15:51",
+   "price": 72.41
+  },
+  "PLTR:breakout": {
+   "at": "15:52",
+   "price": 184.66
+  },
+  "FROG:bflag": {
+   "at": "15:54",
+   "price": 120.22
+  },
+  "OC:launch": {
+   "at": "15:56",
+   "price": 131.65
+  },
+  "CHTR:ep": {
+   "at": "15:57",
+   "price": 178.37
+  },
+  "BB:push": {
+   "at": "16:00",
+   "price": 11.13
+  },
+  "SYRE:ema21zone": {
+   "at": "16:00",
+   "price": 100.06,
+   "why": "close21",
+   "ema21": 101.25
+  },
+  "KTB:ema21zone": {
+   "at": "16:00",
+   "price": 79.02,
+   "why": "close21",
+   "ema21": 80.75
+  },
+  "CBRL:ema21zone": {
+   "at": "16:00",
+   "price": 72.11,
+   "why": "close21",
+   "ema21": 72.22
+  },
+  "FTRE:ema21zone": {
+   "at": "16:00",
+   "price": 20.66,
+   "why": "close21",
+   "ema21": 20.97
+  },
+  "ZYME:ema21zone": {
+   "at": "16:00",
+   "price": 27.71,
+   "why": "close21",
+   "ema21": 28.59
+  },
+  "SEI:ema21zone": {
+   "at": "16:00",
+   "price": 65.03,
+   "why": "close21",
+   "ema21": 65.48
+  },
+  "EWTX:ema21zone": {
+   "at": "16:00",
+   "price": 44.7,
+   "why": "close21",
+   "ema21": 45.42
+  },
+  "MAZE:ema21zone": {
+   "at": "16:00",
+   "price": 32.61,
+   "why": "close21",
+   "ema21": 34.57
+  },
+  "NXPI:ema21zone": {
+   "at": "16:00",
+   "price": 255.02,
+   "why": "close21",
+   "ema21": 257.91
+  },
+  "RLAY:ema21zone": {
+   "at": "16:00",
+   "price": 17.83,
+   "why": "close21",
+   "ema21": 18.56
+  },
+  "AMLX:ema21zone": {
+   "at": "16:00",
+   "price": 30.2,
+   "why": "close21",
+   "ema21": 30.34
+  },
+  "OLLI:ema21zone": {
+   "at": "16:00",
+   "price": 92.8,
+   "why": "close21",
+   "ema21": 93.12
+  },
+  "ANRO:ema21zone": {
+   "at": "16:00",
+   "price": 28.59,
+   "why": "close21",
+   "ema21": 29.15
+  },
+  "IRON:ema21zone": {
+   "at": "16:00",
+   "price": 83.65,
+   "why": "close21",
+   "ema21": 83.74
+  }
+ },
+ "back": {
+  "XPO:confirm": {
+   "at": "09:38",
+   "price": 198.41
+  },
+  "NET:gapbase": {
+   "at": "09:40",
+   "price": 371.1
+  },
+  "INTA:breakout": {
+   "at": "13:30",
+   "price": 48.24
+  },
+  "TGLS:breakout": {
+   "at": "13:10",
+   "price": 56.67
+  },
+  "KD:gapbase": {
+   "at": "09:51",
+   "price": 17.75
+  },
+  "KD:gob3": {
+   "at": "09:51",
+   "price": 17.75
+  },
+  "DXC:breakout": {
+   "at": "11:20",
+   "price": 15.54
+  },
+  "SAIL:hve": {
+   "at": "11:55",
+   "price": 26.14
+  },
+  "GRND:breakout": {
+   "at": "15:15",
+   "price": 15.29
+  },
+  "ATI:breakout": {
+   "at": "11:23",
+   "price": 200.52
+  },
+  "RNG:breakout": {
+   "at": "15:12",
+   "price": 77.38
+  },
+  "SAIL:gob3": {
+   "at": "10:12",
+   "price": 25.09
+  },
+  "MBGL:breakout": {
+   "at": "15:52",
+   "price": 25.14
+  },
+  "U:bflag": {
+   "at": "11:49",
+   "price": 50.77
+  },
+  "AZTA:breakout": {
+   "at": "14:00",
+   "price": 49.89
+  },
+  "BB:bflag": {
+   "at": "15:11",
+   "price": 10.94
+  },
+  "FSLY:breakout": {
+   "at": "12:55",
+   "price": 20.75
+  },
+  "MMED:breakout": {
+   "at": "13:00",
+   "price": 19.39
+  },
+  "PLTR:breakout": {
+   "at": "15:43",
+   "price": 184.91
+  },
+  "SONO:breakout": {
+   "at": "15:11",
+   "price": 19.57
+  },
+  "KVYO:retest": {
+   "at": "15:45",
+   "price": 23.78
+  },
+  "CRWD:retest": {
+   "at": "15:45",
+   "price": 255.88
+  },
+  "BIP:retest": {
+   "at": "15:45",
+   "price": 47.78
+  },
+  "SAIL:retest": {
+   "at": "15:45",
+   "price": 26.29
+  },
+  "ELF:retest": {
+   "at": "15:45",
+   "price": 122.44
+  },
+  "PRCT:retest": {
+   "at": "15:45",
+   "price": 26.73
+  },
+  "GXO:retest": {
+   "at": "15:45",
+   "price": 58.24
+  },
+  "LSCC:retest": {
+   "at": "15:45",
+   "price": 138.29
+  },
+  "OKTA:retest": {
+   "at": "15:45",
+   "price": 223.25
+  },
+  "HAWK:retest": {
+   "at": "15:45",
+   "price": 19.09
+  },
+  "EXTR:launch": {
+   "at": "15:45",
+   "price": 30.79
+  },
+  "OC:launch": {
+   "at": "15:55",
+   "price": 131.93
+  },
+  "VERX:retest": {
+   "at": "15:55",
+   "price": 18.41
+  },
+  "CBRL:retest": {
+   "at": "15:50",
+   "price": 72.53
+  },
+  "BOBS:retest": {
+   "at": "15:53",
+   "price": 19.86
+  },
+  "AAON:breakout": {
+   "at": "15:55",
+   "price": 86.44
+  }
+ },
+ "hold": {
+  "at": "16:10",
+  "keys": [
+   "SAIL:gapbase",
+   "SONO:breakout",
+   "DBX:breakout",
+   "HNGE:breakout",
+   "U:bflag",
+   "INTA:breakout",
+   "TGLS:breakout",
+   "SAIL:gob3",
+   "RNG:breakout",
+   "GRND:breakout",
+   "ATI:breakout",
+   "FSLY:breakout",
+   "KVYO:retest",
+   "CRWD:retest",
+   "MBGL:breakout",
+   "BIP:retest",
+   "SAIL:retest",
+   "ELF:retest",
+   "BB:bflag",
+   "AZTA:breakout",
+   "VERX:epb21",
+   "VERX:retest",
+   "ENR:epb21",
+   "PRCT:retest",
+   "SGRY:epb21",
+   "IONQ:epb21",
+   "GXO:retest",
+   "MMED:breakout",
+   "LSCC:retest",
+   "MOD:breakout",
+   "BOBS:retest",
+   "PENN:breakout",
+   "OKTA:retest",
+   "HAWK:retest",
+   "PRCH:breakout",
+   "SAIL:reclaimbo2",
+   "CRWD:reclaimbo2",
+   "ENR:ema21bl",
+   "KVYO:ema21bl",
+   "AAON:breakout"
+  ],
+  "now": [
+   "AAON:breakout",
+   "ACM:retest",
+   "ALKS:retest",
+   "AMRX:retest",
+   "ANF:retest",
+   "ATI:breakout",
+   "AZTA:breakout",
+   "BB:bflag",
+   "BIP:retest",
+   "BOBS:retest",
+   "CALY:retest",
+   "CRWD:reclaimbo2",
+   "CRWD:retest",
+   "CYRX:retest",
+   "DBX:breakout",
+   "DLTR:retest",
+   "DOCU:retest",
+   "ELF:retest",
+   "ENR:epb21",
+   "ENR:retest",
+   "FSLY:breakout",
+   "GCT:retest",
+   "GRDN:retest",
+   "GRND:breakout",
+   "GXO:retest",
+   "HAWK:retest",
+   "HNGE:breakout",
+   "INTA:breakout",
+   "IONQ:epb21",
+   "KOD:retest",
+   "KVYO:retest",
+   "LSCC:retest",
+   "MBGL:breakout",
+   "MMED:breakout",
+   "MOD:breakout",
+   "NAMS:retest",
+   "OKTA:retest",
+   "PAR:retest",
+   "PCOR:retest",
+   "PENN:breakout",
+   "PRCH:breakout",
+   "PRCT:retest",
+   "PTRN:retest",
+   "QNT:retest",
+   "REPL:retest",
+   "RNG:breakout",
+   "SAIL:gapbase",
+   "SAIL:gob3",
+   "SAIL:reclaimbo2",
+   "SAIL:retest",
+   "SGRY:epb21",
+   "SONO:breakout",
+   "STOK:retest",
+   "TENB:retest",
+   "TGLS:breakout",
+   "TVTX:retest",
+   "U:bflag",
+   "VERX:epb21",
+   "VERX:retest"
+  ]
+ },
+ "ebd_stopped": {},
+ "ranks": {
+  "AAON": [
+   "Data Center Power & Cooling",
+   "#80/117",
+   60
+  ],
+  "ABSI": [
+   "AI Drug Discovery",
+   "#19/117",
+   96
+  ],
+  "AMLX": [
+   "Biotechnology \u00b7 other",
+   "#29/211",
+   86
+  ],
+  "ANRO": [
+   "Biotechnology \u00b7 other",
+   "#29/211",
+   84
+  ],
+  "ARXS": [
+   "Aerospace & Defense (all)",
+   "#140/211",
+   78
+  ],
+  "ATI": [
+   "Aerospace Supply Chain",
+   "#21/117",
+   77
+  ],
+  "AZTA": [
+   "Life Science Tools \u00b7 other",
+   "#38/211",
+   99
+  ],
+  "BB": [
+   "Software \u00b7 other",
+   "#22/211",
+   93
+  ],
+  "BHVN": [
+   "Biotechnology \u00b7 other",
+   "#29/211",
+   88
+  ],
+  "BIP": [
+   "Multi-Utilities \u00b7 other",
+   "#107/211",
+   95
+  ],
+  "BKV": [
+   "Oil, Gas & Fuels \u00b7 other",
+   "#195/211",
+   1
+  ],
+  "BLMN": [
+   "Casual Dining",
+   "#10/117",
+   91
+  ],
+  "BOBS": [
+   "Specialty Retail \u00b7 other",
+   "#83/211",
+   88
+  ],
+  "CBRL": [
+   "Hospitality & Leisure \u00b7 other",
+   "#51/211",
+   97
+  ],
+  "CHTR": [
+   "Fixed & Integrated Telecom \u00b7 other",
+   "#102/211",
+   91
+  ],
+  "CRWD": [
+   "Cybersecurity",
+   "\u2605 Top #1/117",
+   95
+  ],
+  "CYRX": [
+   "Freight & Logistics \u00b7 other",
+   "#26/211",
+   95
+  ],
+  "DBX": [
+   "Software: Collaboration & Work Management",
+   "#24/211",
+   90
+  ],
+  "DDOG": [
+   "AI Software & Data",
+   "#25/117",
+   25
+  ],
+  "DT": [
+   "AI Software & Data",
+   "#25/117",
+   77
+  ],
+  "DXC": [
+   "IT Services & Consulting",
+   "Strong #7/117",
+   90
+  ],
+  "ELF": [
+   "Personal Care \u00b7 other",
+   "#6/211",
+   95
+  ],
+  "ENR": [
+   "Household Products \u00b7 other",
+   "#96/211",
+   95
+  ],
+  "ESTC": [
+   "AI Software & Data",
+   "#25/117",
+   53
+  ],
+  "EWTX": [
+   "Small & Mid-cap Biotech",
+   "#14/117",
+   91
+  ],
+  "EXTR": [
+   "Networking Equipment",
+   "#71/211",
+   85
+  ],
+  "FIGS": [
+   "Medical Devices & Supplies \u00b7 other",
+   "#31/211",
+   97
+  ],
+  "FIVN": [
+   "Enterprise SaaS",
+   "#64/117",
+   27
+  ],
+  "FROG": [
+   "Cybersecurity",
+   "\u2605 Top #1/117",
+   97
+  ],
+  "FRSH": [
+   "Software: Collaboration & Work Management",
+   "#24/211",
+   75
+  ],
+  "FSLY": [
+   "App Delivery & Edge Networks",
+   "#20/117",
+   61
+  ],
+  "FTRE": [
+   "Life Science Tools & CROs",
+   "\u2605 Top #3/117",
+   87
+  ],
+  "FUN": [
+   "Hospitality & Leisure \u00b7 other",
+   "#51/211",
+   33
+  ],
+  "GLOB": [
+   "IT Services & Consulting",
+   "Strong #7/117",
+   72
+  ],
+  "GPK": [
+   "Packaging \u00b7 other",
+   "#119/211",
+   73
+  ],
+  "GPN": [
+   "Financial Tech Processors",
+   "#61/211",
+   76
+  ],
+  "GRND": [
+   "Internet Media & Services \u00b7 other",
+   "#111/211",
+   85
+  ],
+  "GXO": [
+   "Freight & Logistics \u00b7 other",
+   "#26/211",
+   89
+  ],
+  "HAWK": [
+   "Software \u00b7 other",
+   "#22/211",
+   59
+  ],
+  "HLF": [
+   "Personal Care \u00b7 other",
+   "#6/211",
+   98
+  ],
+  "HNGE": [
+   "Software \u00b7 other",
+   "#22/211",
+   92
+  ],
+  "HOG": [
+   "Automobiles \u00b7 other",
+   "#122/211",
+   80
+  ],
+  "HPE": [
+   "AI Servers & ODMs",
+   "#90/117",
+   28
+  ],
+  "HUM": [
+   "Managed Care",
+   "#63/117",
+   80
+  ],
+  "ILMN": [
+   "Diagnostics & Research",
+   "\u2605 Top #4/211",
+   77
+  ],
+  "INTA": [
+   "Software: Vertical & Industry",
+   "#69/211",
+   null
+  ],
+  "IONQ": [
+   "Quantum Computing",
+   "#82/117",
+   35
+  ],
+  "IRON": [
+   "Biotechnology \u00b7 other",
+   "#29/211",
+   null
+  ],
+  "KD": [
+   "IT Services & Consulting",
+   "Strong #7/117",
+   95
+  ],
+  "KMX": [
+   "Specialty Retail \u00b7 other",
+   "#83/211",
+   36
+  ],
+  "KSS": [
+   "General & Online Retail \u00b7 other",
+   "#76/211",
+   94
+  ],
+  "KTB": [
+   "Apparel & Luxury Goods",
+   "#73/117",
+   null
+  ],
+  "KVYO": [
+   "Software: Marketing & Ad Tech",
+   "#11/211",
+   95
+  ],
+  "LSCC": [
+   "Small-cap Chips & Chip IP",
+   "#71/117",
+   85
+  ],
+  "MAZE": [
+   "Biotechnology \u00b7 other",
+   "#29/211",
+   null
+  ],
+  "MBGL": [
+   "Professional Services \u00b7 other",
+   "#116/211",
+   97
+  ],
+  "MMED": [
+   "Medical Devices & Supplies \u00b7 other",
+   "#31/211",
+   62
+  ],
+  "MOD": [
+   "Data Center Power & Cooling",
+   "#80/117",
+   58
+  ],
+  "MWH": [
+   "Power & Grid Contractors",
+   "#55/117",
+   70
+  ],
+  "NE": [
+   "Offshore Drillers",
+   "#62/117",
+   30
+  ],
+  "NESR": [
+   "Oilfield Services & Equipment \u00b7 other",
+   "#115/211",
+   15
+  ],
+  "NET": [
+   "Cybersecurity",
+   "\u2605 Top #1/117",
+   98
+  ],
+  "NIQ": [
+   "Software \u00b7 other",
+   "#22/211",
+   54
+  ],
+  "NTAP": [
+   "AI Servers & ODMs",
+   "#90/117",
+   54
+  ],
+  "NXPI": [
+   "Analog & Auto Semis",
+   "#70/117",
+   66
+  ],
+  "OC": [
+   "Building Products",
+   "#43/117",
+   44
+  ],
+  "OKTA": [
+   "Cybersecurity",
+   "\u2605 Top #1/117",
+   98
+  ],
+  "OLLI": [
+   "General & Online Retail \u00b7 other",
+   "#76/211",
+   79
+  ],
+  "PBLS": [
+   "Biotechnology \u00b7 other",
+   "#29/211",
+   77
+  ],
+  "PENN": [
+   "Hospitality & Leisure \u00b7 other",
+   "#51/211",
+   71
+  ],
+  "PLTR": [
+   "AI Software & Data",
+   "#25/117",
+   88
+  ],
+  "PRCH": [
+   "Software \u00b7 other",
+   "#22/211",
+   95
+  ],
+  "PRCT": [
+   "Biotechnology \u00b7 other",
+   "#29/211",
+   85
+  ],
+  "RBRK": [
+   "Cybersecurity",
+   "\u2605 Top #1/117",
+   92
+  ],
+  "RGEN": [
+   "Life Science Tools & CROs",
+   "\u2605 Top #3/117",
+   78
+  ],
+  "RLAY": [
+   "Small & Mid-cap Biotech",
+   "#14/117",
+   88
+  ],
+  "RNG": [
+   "Enterprise SaaS",
+   "#64/117",
+   83
+  ],
+  "SAIL": [
+   "Cybersecurity",
+   "\u2605 Top #1/117",
+   97
+  ],
+  "SBH": [
+   "Specialty Retail \u00b7 other",
+   "#83/211",
+   73
+  ],
+  "SEI": [
+   "Small-cap Oilfield Services",
+   "#57/117",
+   71
+  ],
+  "SGRY": [
+   "Health Care Providers \u00b7 other",
+   "#40/211",
+   null
+  ],
+  "SONO": [
+   "Household Durables \u00b7 other",
+   "#73/211",
+   95
+  ],
+  "SRRK": [
+   "Biotechnology \u00b7 other",
+   "#29/211",
+   81
+  ],
+  "SYRE": [
+   "Small & Mid-cap Biotech",
+   "#14/117",
+   90
+  ],
+  "TGLS": [
+   "Building Products \u00b7 other",
+   "#59/211",
+   97
+  ],
+  "U": [
+   "Software \u00b7 other",
+   "#22/211",
+   91
+  ],
+  "VERX": [
+   "Vertical & Financial Software",
+   "#39/117",
+   94
+  ],
+  "VIA": [
+   "Software \u00b7 other",
+   "#22/211",
+   97
+  ],
+  "VOR": [
+   "Biotechnology \u00b7 other",
+   "#29/211",
+   84
+  ],
+  "XNCR": [
+   "Biotechnology \u00b7 other",
+   "#29/211",
+   98
+  ],
+  "XPO": [
+   "Transports & Freight",
+   "#53/117",
+   66
+  ],
+  "ZETA": [
+   "AI Software & Data",
+   "#25/117",
+   93
+  ],
+  "ZM": [
+   "Software \u00b7 other",
+   "#22/211",
+   42
+  ],
+  "ZYME": [
+   "Biotechnology \u00b7 other",
+   "#29/211",
+   73
+  ]
+ }
+}
