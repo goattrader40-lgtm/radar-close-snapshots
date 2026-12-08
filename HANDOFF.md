@@ -106,6 +106,16 @@ alone.
   did not touch the zone (SAIL 14:15: its 14:00-14:15 candle was still in the zone). A buy-point change: show SAIL Dec 7,
   BOX Dec 3, ZS Nov 25 with it, then ask about the 2-year check (radar-tools `bars` for those days failed on Dec 7 at the
   bars step; re-run). Also offered, no answer: the news line in CATALYST GAP alerts.
+- **Built on test/gapretest-15 (c238087), NOT live: the 15-minute rule above** (radar/epp.py check_zone5 clear15, CLEAR_15;
+  eppgr_items only, the gap day unchanged; NOTE: c238087 also holds the news change below, already live: take only
+  radar/epp.py, its alerts.py call (clear15=True not added yet in eppgr_items) and the workbook's gap retest text).
+  Replay (radar-tools `bars`, probe_minbars fixed there: the daily request capped 16 minutes before now): SAIL Dec 7 no BUY
+  (was 2:10 candle $24.52, stopped 2:25); BOX Dec 3 11:15 $48.37 (was 11:05 $48.17); ZS Nov 25 1:35 PM $225.79, stop $214.54
+  (5% risk; was 9:50 $223.53, stopped 10:10). 2-year check recommended (a buy-point change), waiting for the user's yes.
+- **LIVE (the user's "go live", Tue Dec 8 2026, after the close; main 69df5a5): "no news found" instead of "news?"** (the user:
+  "if there's no news, it cannot say news"): EARLY title "(no news found)"; CATALYST GAP "CATALYST GAP: news / sector news /
+  no news found", the news line at the end of its text (alerts.news_of). SHOP Dec 7 9:35: "SHOP CATALYST GAP: no news found,
+  over its 50 EMA & 200 SMA". The page's own CATALYST GAP line (docs/index.html, Launches) still says "news?" (not touched).
 
 ## Status at the end of the session "Radar: SHOP episodic pivot timing (Dec 7)" (Mon Dec 7 2026; session_01PkbDak8iaUT37B5DwxDno3)
 
