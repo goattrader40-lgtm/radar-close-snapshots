@@ -30,6 +30,20 @@ jobs:
         run: |
           git config user.name "radar-bot"; git config user.email "radar-bot@users.noreply.github.com"
           python3 radar/probe_minbars.py /tmp/probe_bars.json ${CMD#bars } && python3 radar/publish.py "minute bars" /tmp/probe_bars.json
+      - name: 5-minute bars for the Squeeze / Flag short check (test only; "shortdata START END")
+        if: startsWith(inputs.cmd, 'shortdata ')
+        env:
+          CMD: ${{ inputs.cmd }}
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          EXTRA: "LSCC OKTA SAIL XNCR CRWD APLD TENB U BRKR"
+        run: |
+          git config user.name "radar-bot"; git config user.email "radar-bot@users.noreply.github.com"
+          git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data
+          git show origin/radar-data:stocks.json > /tmp/stocks.json
+          set -- ${CMD#shortdata }
+          python3 tools/shorts/fetch_5m.py /tmp/stocks.json $1 $2 tools/shorts/data_5m.json.gz
+          git add tools/shorts/data_5m.json.gz && git commit -q -m "short check: 5-minute bars $1 to $2" && git push -q origin HEAD
       - name: The 2-year check of the FLAT TOP BREAKOUT and its retests (scanner/probe_flattop.py; the user, Dec 6 2026)
         if: inputs.cmd == 'flattop'
         env:
