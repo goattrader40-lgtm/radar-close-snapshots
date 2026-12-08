@@ -21,8 +21,8 @@
 //   the all-time high), as of the last close: a cleared one is gone and the next one moves up, a high made after the EP
 //   day counts (ZS Dec 8 2026: $302.75-309.58, the Dec 3 high); live on the EP day (over the day's high so far).
 //   6b   EP ZONE RECLAIM BUY    the EP zone lost (a daily close under its top, the EP day included): the next 5 sessions,
-//                               a touch of the zone's top, then the first 5-minute candle (#6's rule) or 15-minute candle
-//                               (the radar's reclaim rule, over VWAP too) that closes back over it (SAIL Dec 7 2026: $24.41)
+//                               a touch of the zone's top, then the first 5- or 15-minute candle that closes over it, the
+//                               previous candle's high, the last touch close and VWAP (the radar's reclaim) (SAIL: $24.41)
 //   6c   DAY-BEFORE-EP ZONE BUY the close - high of the day before the EP day (SAIL Dec 2 2026: $23.34-23.54), sessions 1-30:
 //                               a touch, then the same 5- / 15-minute close back over its high; once (a box)
 // BUY only (no READY alerts).
@@ -879,10 +879,10 @@ if nI > 0
                 if not na(tl5) and tl5 <= zTL
                     tGRTouchH := h5
 
-            // ── 6b EP ZONE RECLAIM BUY / 6c DAY-BEFORE-EP ZONE BUY: a touch of the level, then the first 5-minute candle that
-            // closes over the previous 5-minute high, the last touch candle's high and the level, or the first 15-minute
-            // candle that closes over the previous 15-minute high, the last touch candle's close, the level and VWAP (the
-            // radar's reclaim, radar/epp.py check_level15); not the 3:45 candle; stop today's low; once ──
+            // ── 6b EP ZONE RECLAIM BUY / 6c DAY-BEFORE-EP ZONE BUY: a touch of the level, then the first 5- or 15-minute candle
+            // that CLOSES over the level, the previous candle's high, the last touch candle's close and VWAP (the radar's
+            // undercut & reclaim of the breakout levels, radar/epp.py check_level15; the user, Dec 8 2026: "touch, candle
+            // closing above, and closing [over the] prior candle before it, and vwap"); not the 3:45 candle; stop today's low ──
             if rcKey != rcKeyV
                 rcKeyV := rcKey
                 rcDone := false
@@ -898,11 +898,11 @@ if nI > 0
                 float t15 = z == 0 ? rcT15C : pzT15C
                 string why = na
                 if live and e5 and m + 1 <= GR_LAST_END
-                    if not na(t5) and not na(prevH5) and c > prevH5 and c > t5 and c > lvl
+                    if not na(t5) and not na(prevH5) and c > prevH5 and c > t5 and c > lvl and c > vw
                         why := "the " + f_hhmm(w5 * 5) + "-" + f_hhmm(w5 * 5 + 5) + " 5-minute candle closed back over " + f_px(lvl) +
-                             ", the previous candle's high " + f_px(prevH5) + " and the last touch candle's high " + f_px(t5)
+                             ", the previous candle's high " + f_px(prevH5) + ", the last touch close " + f_px(t5) + " and VWAP " + f_px(vw)
                     else if not na(tl5) and tl5 <= lvl
-                        t5 := h5
+                        t5 := c
                 if live and na(why) and e15 and not lastW
                     if not na(t15) and not na(prevH15) and c > prevH15 and c > t15 and c > lvl and c > vw
                         why := "the " + f_hhmm(w15 * 15) + "-" + f_hhmm(w15 * 15 + 15) + " 15-minute candle closed back over " + f_px(lvl) +
