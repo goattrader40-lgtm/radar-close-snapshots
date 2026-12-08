@@ -73,7 +73,10 @@ alone.
   60 sessions: 5.4 Ready a day (max 20); 127 traded over the next day, 28 ran 20%+ in 20 days, 56 failed. 24 charts checked
   by Claude: mostly real flags (REPL, NVAX, GMAB, REAL, NTSK, TGTX), a few loose (PCVX Oct 14, HUT Sep 25). 2-year check
   offered, not answered (not run). Launches / 3-SETUPS flag rule unchanged.
-  FIRST CHECK: setups/bullflag.json on main after the evening scan; the first live BULL FLAG BREAKOUT in 🎯 "Bull flag".
+  No list for Tue Dec 8: a rebuild at ~9:30 PM ET Dec 7 (bflagdry on main) still read the Dec 4 close (Yahoo's bars lacked
+  Dec 7 that evening; the 4:40 PM scan had it), so nothing was put on main. The first list = the Tue Dec 8 evening scan, the
+  first alerts Wed Dec 9.
+  FIRST CHECK: setups/bullflag.json on main after the Dec 8 evening scan; the first live BULL FLAG BREAKOUT in 🎯 "Bull flag".
 
 ## Status at the end of the session "Radar: LSCC retest alerts question (Dec 7)" (Mon Dec 7 2026; session_01PkbDan6QyzJbyk6PyxLfa1)
 
