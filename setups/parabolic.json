@@ -1,6 +1,6 @@
 {
- "date": "2026-12-07",
- "made_at": "2026-12-07T16:34:04-05:00",
+ "date": "2026-12-08",
+ "made_at": "2026-12-08T16:34:02-05:00",
  "rules": {
   "up_days": 3,
   "gain3_pct": 50.0,
@@ -87,6 +87,37 @@
   "max_rows": 15,
   "last_entry_min": 360
  },
- "blowoff": {},
- "stocks": 5378
+ "blowoff": {
+  "MANU": {
+   "tv": "NYSE:MANU",
+   "name": "MANCHESTER UNITED PLC",
+   "close": 24.26,
+   "high": 25.92,
+   "day_pct": 13.9,
+   "up_days": 3,
+   "dvol_m": 101.7,
+   "dvol_x": 14.6
+  },
+  "YEXT": {
+   "tv": "NYSE:YEXT",
+   "name": "Yext, Inc.",
+   "close": 8.8,
+   "high": 9.57,
+   "day_pct": 13.8,
+   "up_days": 3,
+   "dvol_m": 20.8,
+   "dvol_x": 4.8
+  },
+  "USNA": {
+   "tv": "NYSE:USNA",
+   "name": "USANA Health Sciences Inc",
+   "close": 17.23,
+   "high": 20.1799,
+   "day_pct": 13.7,
+   "up_days": 4,
+   "dvol_m": 39.0,
+   "dvol_x": 13.9
+  }
+ },
+ "stocks": 5367
 }
