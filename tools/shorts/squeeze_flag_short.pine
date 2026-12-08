@@ -1,0 +1,180 @@
+//@version=5
+// SQUEEZE SHORT and FLAG SHORT on the 5-minute chart (the user, Dec 7 2026).
+// Both start from the 9:30 opening-range candle:
+//   red, range 0.5-1.25 x ADR, close in the bottom 30% of its range, and (on/off) it pushed into yesterday's
+//   open / close / high and closed back below it (the open at most 0.1 ADR above that level).
+// SQUEEZE: 2+ candles pinned at the bottom (highs in the bottom half and not rising, closes in the bottom 25% and not
+//   rising, small bodies, wicks may dip a little under the 9:30 low); short = the break of the lowest low so far
+//   (LSCC Dec 7 9:50, OKTA / SAIL Dec 7 9:45, XNCR Dec 3 9:45). Not: CRWD Nov 13, APLD Nov 27, TENB Dec 7.
+// FLAG (bear flag): from 9:35, 2+ candles each with a higher high and a higher low, never under the 9:30 low,
+//   highs in the bottom half of the 9:30 candle; short = the break of the last flag candle's low. Not: U Dec 2.
+// Both: the short candle must close under VWAP (regular-hours VWAP from 9:30), by the last trigger time. Stop = VWAP.
+indicator("Squeeze & Flag Short (5m)", overlay = true, max_labels_count = 500)
+
+// ---------- inputs
+g0 = "9:30 candle"
+orMin      = input.float(0.5,  "Min range (x ADR)", step = 0.05, group = g0)
+orMax      = input.float(1.25, "Max range (x ADR)", step = 0.05, group = g0)
+orClosePos = input.float(30,   "Close in bottom % of range", group = g0)
+useLvl     = input.bool(true,  "Must fail at yesterday's open / close / high", group = g0)
+lvlTol     = input.float(0.10, "Open at most this far above the level (x ADR)", step = 0.05, group = g0)
+lastTrig   = input.int(1010,   "Last short candle (HHMM, candle open time)", group = g0)
+
+g1 = "Squeeze Short"
+useSq       = input.bool(true, "Squeeze Short on", group = g1)
+sqMin       = input.int(2,     "Min squeeze candles", minval = 1, group = g1)
+sqHigh      = input.float(50,  "Highs max % of 9:30 range", group = g1)
+sqHighFirst = input.float(65,  "First squeeze candle: high max %", group = g1)
+sqHighRise  = input.float(5,   "High may rise over the one before by max %", group = g1)
+sqClose     = input.float(25,  "Closes in bottom % of 9:30 range", group = g1)
+sqCloseRise = input.float(10,  "Close may rise over the one before by max %", group = g1)
+sqBody      = input.float(35,  "Body max % of 9:30 range", group = g1)
+sqWick      = input.float(15,  "Wick under the 9:30 low max %", group = g1)
+
+g2 = "Flag Short"
+useFl  = input.bool(true, "Flag Short on", group = g2)
+flMin  = input.int(2,     "Min flag candles", minval = 2, group = g2)
+flHigh = input.float(50,  "Flag highs max % of 9:30 range", group = g2)
+
+g3 = "Display"
+showVwap = input.bool(true, "Show VWAP (9:30 start)", group = g3)
+showOR   = input.bool(true, "Show 9:30 high / low", group = g3)
+
+// ---------- time (New York) and regular-hours VWAP
+hhmm   = hour(time, "America/New_York") * 100 + minute(time, "America/New_York")
+inRTH  = hhmm >= 930 and hhmm < 1600
+isOpen = hhmm == 930
+
+var float cumPV = na
+var float cumV  = na
+if isOpen
+    cumPV := 0.0
+    cumV  := 0.0
+if inRTH and not na(cumV)
+    cumPV += hlc3 * volume
+    cumV  += volume
+vw = inRTH and cumV > 0 ? cumPV / cumV : na
+
+// ---------- yesterday (regular session) and the 20-day ADR %
+dTick = ticker.new(syminfo.prefix, syminfo.ticker, session.regular)
+[pdo, pdh, pdc, adrPct] = request.security(dTick, "D", [open[1], high[1], close[1], ta.sma(high / low - 1, 20)[1] * 100], lookahead = barmerge.lookahead_on)
+
+// ---------- state for the day
+var float  orO = na
+var float  orH = na
+var float  orL = na
+var float  orRng = na
+var bool   orOK = false
+var string lvlTxt = ""
+
+var bool  sqAlive = false
+var int   sqN = 0
+var float sqLowest = na
+var float sqPrevH = na
+var float sqPrevC = na
+
+var bool  flAlive = false
+var int   flN = 0
+var float flPrevH = na
+var float flPrevL = na
+
+sqSig = false
+flSig = false
+sqBreak = false
+flBreak = false
+float sqEntry = na
+float flEntry = na
+
+if isOpen
+    orO   := open
+    orH   := high
+    orL   := low
+    orRng := high - low
+    adrPx = adrPct / 100 * pdc
+    lv = ""
+    if high >= pdh and close < pdh and open <= pdh + lvlTol * adrPx
+        lv := "PDH"
+    if high >= pdo and close < pdo and open <= pdo + lvlTol * adrPx
+        lv := lv == "" ? "PDO" : lv + "-PDO"
+    if high >= pdc and close < pdc and open <= pdc + lvlTol * adrPx
+        lv := lv == "" ? "PDC" : lv + "-PDC"
+    lvlTxt := lv
+    red    = close < open
+    sizeOK = orRng > 0 and orRng >= orMin * adrPx and orRng <= orMax * adrPx
+    posOK  = orRng > 0 and (close - low) / orRng * 100 <= orClosePos
+    orOK  := red and sizeOK and posOK and (not useLvl or lv != "")
+    sqAlive  := orOK and useSq
+    sqN      := 0
+    sqLowest := low
+    sqPrevH  := high
+    sqPrevC  := na
+    flAlive  := orOK and useFl
+    flN      := 0
+    flPrevH  := na
+    flPrevL  := na
+else if inRTH and hhmm > 930 and hhmm <= lastTrig
+    // ----- squeeze
+    if sqAlive
+        if sqN >= sqMin and low < sqLowest
+            sqBreak := true
+            sqEntry := math.min(sqLowest - syminfo.mintick, open)
+            if barstate.isconfirmed
+                sqSig   := close < vw
+                sqAlive := false
+        else
+            lim = sqN == 0 ? sqHighFirst : sqHigh
+            ok = high <= orL + lim / 100 * orRng and high <= sqPrevH + sqHighRise / 100 * orRng and close >= orL and close <= orL + sqClose / 100 * orRng and (na(sqPrevC) or close <= sqPrevC + sqCloseRise / 100 * orRng) and math.abs(close - open) <= sqBody / 100 * orRng and low >= orL - sqWick / 100 * orRng
+            if ok
+                sqN      += 1
+                sqLowest := math.min(sqLowest, low)
+                sqPrevH  := high
+                sqPrevC  := close
+            else
+                sqAlive := false
+    // ----- flag
+    if flAlive
+        if flN >= flMin and low < flPrevL
+            flBreak := true
+            flEntry := math.min(flPrevL - syminfo.mintick, open)
+            if barstate.isconfirmed
+                flSig   := close < vw
+                flAlive := false
+        else
+            ok2 = low >= orL and high <= orL + flHigh / 100 * orRng and close < vw and (flN == 0 or (high > flPrevH and low > flPrevL))
+            if ok2
+                flN     += 1
+                flPrevH := high
+                flPrevL := low
+            else
+                flAlive := false
+else if inRTH and hhmm > lastTrig
+    sqAlive := false
+    flAlive := false
+
+// ---------- drawing
+plot(showVwap ? vw : na, "VWAP (9:30)", color.purple, 2, plot.style_linebr)
+showLines = showOR and orOK and inRTH and hhmm >= 930 and hhmm <= lastTrig + 5
+plot(showLines ? orL : na, "9:30 low", color.aqua, 1, plot.style_linebr)
+plot(showLines ? orL + 0.5 * orRng : na, "9:30 middle", color.gray, 1, plot.style_linebr)
+
+if sqSig
+    label.new(bar_index, high, "SQUEEZE SHORT" + (lvlTxt != "" ? "-" + lvlTxt : "") + "\n" + str.tostring(sqEntry, format.mintick) + "  stop VWAP " + str.tostring(vw, format.mintick), color = color.new(color.red, 0), textcolor = color.white, style = label.style_label_down, size = size.small)
+if flSig
+    label.new(bar_index, high, "FLAG SHORT" + (lvlTxt != "" ? "-" + lvlTxt : "") + "\n" + str.tostring(flEntry, format.mintick) + "  stop VWAP " + str.tostring(vw, format.mintick), color = color.new(color.maroon, 0), textcolor = color.white, style = label.style_label_down, size = size.small)
+
+// ---------- alerts
+// Break = the moment price breaks the level (enter on the break). Confirmed = the candle closed under VWAP.
+// Use "Any alert() function call" for the texts with prices, or the two alertconditions below (Once Per Bar Close).
+if sqBreak and not barstate.isconfirmed
+    alert(syminfo.ticker + " SQUEEZE SHORT break " + str.tostring(sqEntry, format.mintick) + " (" + lvlTxt + "), stop VWAP " + str.tostring(vw, format.mintick), alert.freq_once_per_bar)
+if flBreak and not barstate.isconfirmed
+    alert(syminfo.ticker + " FLAG SHORT break " + str.tostring(flEntry, format.mintick) + " (" + lvlTxt + "), stop VWAP " + str.tostring(vw, format.mintick), alert.freq_once_per_bar)
+if sqSig
+    alert(syminfo.ticker + " SQUEEZE SHORT confirmed: closed " + str.tostring(close, format.mintick) + " under VWAP " + str.tostring(vw, format.mintick), alert.freq_once_per_bar_close)
+if flSig
+    alert(syminfo.ticker + " FLAG SHORT confirmed: closed " + str.tostring(close, format.mintick) + " under VWAP " + str.tostring(vw, format.mintick), alert.freq_once_per_bar_close)
+alertcondition(sqSig, "Squeeze Short", "{{ticker}} SQUEEZE SHORT, closed {{close}} under VWAP")
+alertcondition(flSig, "Flag Short", "{{ticker}} FLAG SHORT, closed {{close}} under VWAP")
+
+if barstate.islast and timeframe.period != "5"
+    label.new(bar_index, high, "Squeeze & Flag Short: use the 5-minute chart", color = color.orange, style = label.style_label_down)
