@@ -67,7 +67,7 @@ TOL21 = 1.0                 // 21 EMA: a touch = within 1% over it
 N10 = 10                    // 10 EMA: within 10 sessions of the EP day
 N21 = 30                    // 21 EMA: within 30 sessions
 FLOOR_ADR = 1.25            // 10 EMA: no close more than 1.25 ADR under the EP day's close
-EPD_GAP = 5.0               // the EP day (the 1-EP/GAP rule): gap over 5%,
+EPD_GAP = 5.0               // the EP day: gap 5%+ (the user, Dec 8 2026: "gap 5%+"; the radar's 1-EP/GAP rule: over 5%),
 EPD_RV = 2.0                // rel vol 2x+ (vs the 20 sessions before),
 EPD_CHG = 5.0               // close up 5%+
 EP_SPACE = 5                // a new EP needs 5+ sessions after the last one: sessions 1-4 after an EP day can't be an EP
@@ -328,7 +328,7 @@ f_daily() =>
     chg = 100 * (close / close[1] - 1)
     std = close >= 10 and avgv20 >= 700000 and dv20 >= 20 and adr >= 3.5 and close > e50 and close >= lo52 * (1 + LOW52_PCT / 100)
     var int lastEPi = na
-    isEP = std and gap > EPD_GAP and rv >= EPD_RV and chg >= EPD_CHG and (na(lastEPi) or bar_index - lastEPi >= EP_SPACE)
+    isEP = std and gap >= EPD_GAP and rv >= EPD_RV and chg >= EPD_CHG and (na(lastEPi) or bar_index - lastEPi >= EP_SPACE)
     if isEP
         lastEPi := bar_index
     [fzHi, fzHc, fzMon] = f_zone()
