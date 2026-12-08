@@ -73,16 +73,18 @@ alone.
   60 sessions: 5.4 Ready a day (max 20); 127 traded over the next day, 28 ran 20%+ in 20 days, 56 failed. 24 charts checked
   by Claude: mostly real flags (REPL, NVAX, GMAB, REAL, NTSK, TGTX), a few loose (PCVX Oct 14, HUT Sep 25). 2-year check
   offered, not answered (not run). Launches / 3-SETUPS flag rule unchanged.
-  No list for Tue Dec 8: a rebuild at ~9:30 PM ET Dec 7 (bflagdry on main) still read the Dec 4 close (Yahoo's bars lacked
-  Dec 7 that evening; the 4:40 PM scan had it), so nothing was put on main. The first list = the Tue Dec 8 evening scan, the
-  first alerts Wed Dec 9.
+  The first list: built by hand from the Dec 7 close (bflagdry on main at ~10 PM ET, once Yahoo had Dec 7; an earlier try
+  read Dec 4) and committed as setups/bullflag.json (28286fc): 11 Ready (U buy 50.68 = its Dec 7 high, BB, ELVN, FIGS, FROG,
+  FTRE, RPD, SRRK, XMTR, XNCR, ZETA), 15 Forming, BHVN triggered. Alerts from Tue Dec 8.
+  OPEN (asked, no answer yet): no flag day closing down more than 1 ADR (CRWD Dec 7 -8.2% = 1.2 ADR, ZS 1.2, KSS 1.0 got in
+  on one big red day; U's worst 0.84).
 - **LIVE (the user's "go lvie", Dec 7 2026 ~9 PM ET; merge of test/bf-forming): Forming + tick boxes on the BULL FLAG list.**
   The user: "2 ticks, forming and ready ... forming (2-3 candles) ... ready = completed flag waiting to be triggered"; Forming
   = "at least 2" = exactly 2 flag candles (3+ is Ready), every other rule passing (scanner/bullflag.py FORMING_CANDLES,
   stock_rows s = forming; no buy point, no alert). U Dec 3 and AMC Nov 30 read Forming. Page: tick boxes #bf-show (kept in
   the browser, radar-bf-forming / radar-bf-ready), Triggered today / Tried always shown; the list button's count = all but
   Forming. Playwright: both / Forming only / Ready only, no page errors.
-  FIRST CHECK: setups/bullflag.json on main after the Dec 8 evening scan; the first live BULL FLAG BREAKOUT in 🎯 "Bull flag".
+  FIRST CHECK: Tue Dec 8 BULL FLAG BREAKOUT alerts for the Ready names; setups/bullflag.json after the Dec 8 evening scan; the first live BULL FLAG BREAKOUT in 🎯 "Bull flag".
 
 ## Status at the end of the session "Radar: LSCC retest alerts question (Dec 7)" (Mon Dec 7 2026; session_01PkbDan6QyzJbyk6PyxLfa1)
 
