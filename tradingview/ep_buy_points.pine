@@ -42,9 +42,8 @@ showLv = input.bool(true, "Show the levels on the chart", group = "Show")
 showRes = input.bool(true, "Resistance zone above the EP day", group = "Show")
 gL = "EP day lines (from the newest EP day, flat, to the right)"
 lnH = input.bool(true, "EP day high",  group = gL)
-lnL = input.bool(true, "EP day low",   group = gL)
-lnO = input.bool(true, "EP day open",  group = gL)
-lnC = input.bool(true, "EP day close", group = gL)
+lnL = input.bool(true, "EP day body low - low (box)", group = gL)
+lnC = input.bool(true, "EP day body top (open or close)", group = gL)
 
 if not ((timeframe.isminutes and timeframe.multiplier <= 5) or timeframe.isdaily)
     runtime.error("EP Buy Points: use a 1-minute, 5-minute or daily chart")
@@ -116,45 +115,58 @@ f_zone() =>
     [rHi, rHc, kind]
 
 // the resistance levels over today's open (the user, Dec 8 2026, FTNT: "2 month resistance zone above, and then upper
-// resistance"): walking back from yesterday (up to 480 sessions), each swing high (no higher high in the 3 days on either
-// side) higher than the ones nearer in time; then the 4-year and the all-time high when higher. Up to 8, lowest first.
-// Zone = that high down to the highest body top of its day and the days next to it. Name = how long ago (1 MONTH = up to
-// 21 sessions, 2 MONTH = 42, 3 MONTH = 63, 6 MONTH = 126, 1 YEAR = 252, 2 YEAR) / 52W, 2Y, 4Y or ATH when it is that high.
-// FTNT EP Dec 3 2026 (high $170.31): 2 MONTH $185.00-186.32 (Oct 27), then 2 MONTH / ATH $196.73-197.13 (Oct 13).
-// Only on a gap day (5%+: an EP can't be another day), to keep the script fast.
+// resistance"; S: "it doesn't show ath"): walking back from yesterday through the WHOLE history, each swing high (higher
+// than the 3 days before it, no higher high in the 3 days after it) higher than the ones nearer in time; then the all-time
+// high when higher. Up to 8, lowest first. Zone = that high down to the highest body top of its day and the days next to
+// it. Name = how long ago (1 MONTH = up to 21 sessions, 2 MONTH = 42, 3 MONTH = 63, 6 MONTH = 126, 1 YEAR = 252, then
+// years) / 52W, 2Y, 4Y or ATH when it is that high. FTNT EP Dec 3 2026 (high $170.31): 2 MONTH $185.00-186.32 (Oct 27),
+// then 2 MONTH / ATH $196.73-197.13 (Oct 13). S EP Dec 4 2026 (high $32.30): 5 YEAR $34.97-36.50 (Apr 29 2022), then
+// 5 YEAR $38.35-38.57 (Apr 13 2022). The swing highs are kept as the days go (no look back), read only on a gap day (5%+).
 NLV = 8
-f_age(k) => k <= 21 ? "1 MONTH" : k <= 42 ? "2 MONTH" : k <= 63 ? "3 MONTH" : k <= 126 ? "6 MONTH" : k <= 252 ? "1 YEAR" : "2 YEAR"
-f_levels(h12, h24, h48, b48, hA, bA) =>
+f_age(k) => k <= 21 ? "1 MONTH" : k <= 42 ? "2 MONTH" : k <= 63 ? "3 MONTH" : k <= 126 ? "6 MONTH" : k <= 252 ? "1 YEAR" :
+     str.tostring(math.ceil(k / 252)) + " YEAR"
+f_levels(h12, h24, h48, hA, bA) =>
+    var float[] pvH = array.new_float()               // the swing highs so far (confirmed 3 days later), oldest first
+    var float[] pvB = array.new_float()
+    var int[] pvI = array.new_int()
     float[] lh = array.new_float()
     float[] lb = array.new_float()
     string[] ln = array.new_string()
-    if open >= close[1] * 1.049 and bar_index > 10
+    if bar_index > 10 and open >= close[1] * 1.049
         float runMax = open
-        kMax = math.min(bar_index - 4, 480)
-        for k = 1 to kMax
+        // the last 3 days (their swing isn't confirmed yet: only the days after them up to yesterday count)
+        for k = 1 to 3
             hk = high[k]
-            if hk > runMax and array.size(lh) < NLV
-                bool piv = true
-                for j = math.max(1, k - 3) to k + 3
-                    if j != k and high[j] > hk
+            bool piv = hk > math.max(high[k + 1], high[k + 2], high[k + 3])
+            if k > 1
+                for j = 1 to k - 1
+                    if high[j] > hk
                         piv := false
-                if piv
+            if piv and hk > runMax and array.size(lh) < NLV
+                runMax := hk
+                array.push(lh, hk)
+                array.push(lb, math.min(math.max(open[k], close[k], open[k + 1], close[k + 1], k > 1 ? math.max(open[k - 1], close[k - 1]) : 0.0), hk))
+                array.push(ln, f_age(k) + (hk >= hA ? " / ATH" : hk >= h12 ? " / 52W" : ""))
+        n = array.size(pvH)
+        if n > 0
+            for q = n - 1 to 0
+                hk = array.get(pvH, q)
+                if hk > runMax and array.size(lh) < NLV
+                    k = bar_index - array.get(pvI, q)
                     runMax := hk
-                    float bd = math.max(open[k], close[k])
-                    for j = math.max(1, k - 1) to k + 1
-                        bd := math.max(bd, math.min(math.max(open[j], close[j]), hk))
                     array.push(lh, hk)
-                    array.push(lb, bd)
-                    array.push(ln, f_age(k) + (hk >= hA ? " / ATH" : hk >= h48 ? " / 4Y" : hk >= h24 and k <= 504 ? " / 2Y" : hk >= h12 and k <= 252 ? " / 52W" : ""))
-        if array.size(lh) < NLV and not na(h48) and h48 > runMax
-            array.push(lh, h48)
-            array.push(lb, b48)
-            array.push(ln, h48 >= hA ? "ALL-TIME HIGH" : "4-YEAR HIGH")
-            runMax := h48
+                    array.push(lb, array.get(pvB, q))
+                    array.push(ln, f_age(k) + (hk >= hA ? " / ATH" : hk >= h48 and k <= 1008 ? " / 4Y" : hk >= h24 and k <= 504 ? " / 2Y" :
+                         hk >= h12 and k <= 252 ? " / 52W" : ""))
         if array.size(lh) < NLV and not na(hA) and hA > runMax
             array.push(lh, hA)
             array.push(lb, bA)
             array.push(ln, "ALL-TIME HIGH")
+    // today's confirmation (the swing high 3 days ago), after today's read: today's own high is never used for today
+    if bar_index >= 6 and high[3] > math.max(high[4], high[5], high[6]) and high[3] >= math.max(high[2], high[1], high[0])
+        array.push(pvH, high[3])
+        array.push(pvB, math.min(math.max(open[2], close[2], open[3], close[3], open[4], close[4]), high[3]))
+        array.push(pvI, bar_index - 3)
     while array.size(lh) < NLV
         array.push(lh, na)
         array.push(lb, na)
@@ -339,7 +351,7 @@ f_daily() =>
     lbA = ta.max(math.max(open, close))[1]
     hsArr = array.from(sH1, sH3, sH6, lh12, lh24, lh48, lhA)
     [L1H, L2H, L3H, L4H, L5H, L6H, L7H, L8H, L1B, L2B, L3B, L4B, L5B, L6B, L7B, L8B, L1N, L2N, L3N, L4N, L5N, L6N, L7N, L8N] =
-         f_levels(lh12, lh24, lh48, lb48, lhA, lbA)
+         f_levels(lh12, lh24, lh48, lhA, lbA)
     [d1H, d1B, d1N, d2H, d2B, d2N] = f_two(high, array.from(L1H, L2H, L3H, L4H, L5H, L6H, L7H, L8H),
          array.from(L1B, L2B, L3B, L4B, L5B, L6B, L7B, L8B), array.from(L1N, L2N, L3N, L4N, L5N, L6N, L7N, L8N))
     // what kind of high the day's high is (the user, Dec 8 2026: "EP H / 1M ... EP H / 52W"): the longest base it is over
@@ -891,6 +903,23 @@ if isIntra and showRes and showLv and epToday and not na(dHigh)
     if not na(bH)
         bxR2Live := f_rNew(dayT, bH, bB)
 
+// ───────── EP day lines (the user, Dec 7 2026): the newest EP day's high (green) and body top (its open or close, blue
+// dashed), flat lines from the EP day to the right, and a red box from its body low (the open or the close) down to its
+// low (the user, Dec 8 2026, S Dec 4: $29.21 open - $28.65 low); a new EP day moves them. They show from the session
+// after the EP day (the EP day's bar is done). ─────────
+var line xH = na
+var line xC = na
+var box bxEL = na
+f_epLine(ln, on, y, col, sty) =>
+    line.delete(ln)
+    on and not na(y) ? line.new(int(epT), y, int(epT) + 60000, y, xloc = xloc.bar_time, extend = extend.right, color = col, style = sty, width = 1) : na
+if not na(epT) and epT != nz(epT[1])
+    xH := f_epLine(xH, lnH, epH, color.green, line.style_solid)
+    xC := f_epLine(xC, lnC, math.max(epO, epC), color.blue, line.style_dashed)
+    box.delete(bxEL)
+    bxEL := lnL and not na(epL) ? box.new(int(epT), math.min(epO, epC), int(epT) + 60000, epL, xloc = xloc.bar_time, extend = extend.right,
+         bgcolor = color.new(color.red, 88), border_color = color.red) : na
+
 // the zone names inside the boxes, next to the latest candle, so they can be read on a 1- or 5-minute chart (the box's
 // own name sits at its left end, on the EP day) (the user, Dec 8 2026: "inside the zone so i can read")
 var label lbP = na
@@ -898,7 +927,6 @@ var label lbR = na
 var label lbR2 = na
 var label lbH = na
 var label lbB = na
-var label lbL = na
 f_ptag(txt, y, col, sty) => label.new(bar_index + 3, y, txt, xloc = xloc.bar_index, style = sty, color = col,
      textcolor = color.white, size = size.normal)
 var label lb1 = na
@@ -915,11 +943,9 @@ if barstate.islast
     lbR2 := f_tag(lbR2, not na(bxR2Live) ? bxR2Live : bxR2, not na(bxR2Live) ? r2LiveTxt : bxR2Txt, color.orange)
     lb1 := f_tag(lb1, bx1M, "#6 1 MONTH zone " + f_px(ep1C) + "-" + f_px(ep1H), color.purple)
     // the EP day lines' tags, right of the latest candle, filled like the chart's own price tags (the user, Dec 8 2026:
-    // "you see how nice i have this"): EP high (/ the longest base it is over), EP body low (open or close), EP low; the
-    // body low's tag sits over its line and the low's under it, so the two don't cover each other (FTNT Dec 3: 159.03 / 157.76)
+    // "you see how nice i have this"): EP high (/ the longest base it is over); the EP body low - low box's name inside it
+    // (the user, Dec 8 2026, S: "box ep body low + low point, and show in box")
     label.delete(lbH)
-    label.delete(lbB)
-    label.delete(lbL)
     // only while it is still true (the user, Dec 8 2026: "it has to show only truth"): once a later day (today included)
     // traded over the EP high, it is no longer that high, and the tag is just "EP high" (FTNT: Dec 4 $179.28 > $170.31)
     beat = epHBeat or (isIntra ? nz(dHigh) > epH : high > epH)
@@ -927,21 +953,5 @@ if barstate.islast
     bOpen = epO <= epC                                  // the body's low is the open (an up day) or the close
     bLow = math.min(epO, epC)
     lbH := lnH and not na(epH) ? f_ptag("EP high" + (hName == "" ? "" : " / " + hName) + " " + str.tostring(epH, "#.00"), epH, color.green, label.style_label_left) : na
-    lbB := (bOpen ? lnO : lnC) and not na(bLow) ? f_ptag("EP body low (" + (bOpen ? "open" : "close") + ") " + str.tostring(bLow, "#.00"), bLow,
-         bOpen ? color.orange : color.blue, label.style_label_lower_left) : na
-    lbL := lnL and not na(epL) ? f_ptag("EP low " + str.tostring(epL, "#.00"), epL, color.red, label.style_label_upper_left) : na
-
-// ───────── EP day lines (the user, Dec 7 2026): the newest EP day's high, low, open and close, flat lines from the EP day
-// to the right; a new EP day moves them. They show from the session after the EP day (the EP day's bar is done). ─────────
-var line xH = na
-var line xL = na
-var line xO = na
-var line xC = na
-f_epLine(ln, on, y, col, sty) =>
-    line.delete(ln)
-    on and not na(y) ? line.new(int(epT), y, int(epT) + 60000, y, xloc = xloc.bar_time, extend = extend.right, color = col, style = sty, width = 1) : na
-if not na(epT) and epT != nz(epT[1])
-    xH := f_epLine(xH, lnH, epH, color.green, line.style_solid)
-    xL := f_epLine(xL, lnL, epL, color.red, line.style_solid)
-    xO := f_epLine(xO, lnO, epO, color.orange, line.style_dashed)
-    xC := f_epLine(xC, lnC, epC, color.blue, line.style_dashed)
+    lbB := f_tag(lbB, bxEL, "EP body low (" + (bOpen ? "open" : "close") + ") " + str.tostring(bLow, "#.00") + " - EP low " +
+         str.tostring(epL, "#.00"), color.red)
