@@ -277,7 +277,14 @@ f_daily() =>
     lb48 = ta.highest(math.max(open, close), 1008)[1]
     lhA = ta.max(high)[1]
     lbA = ta.max(math.max(open, close))[1]
-    [rH, rB, rK] = f_res(high, array.from(sH1, sH3, sH6, lh12, lh24, lh48, lhA), array.from(sC1, sB3, sB6, lb12, lb24, lb48, lbA))
+    hsArr = array.from(sH1, sH3, sH6, lh12, lh24, lh48, lhA)
+    [rH, rB, rK] = f_res(high, hsArr, array.from(sC1, sB3, sB6, lb12, lb24, lb48, lbA))
+    // what kind of high the day's high is (the user, Dec 8 2026: "EP H / 1M ... EP H / 52W"): the longest base it is over
+    int hk = -1
+    for i = 0 to array.size(hsArr) - 1
+        x = array.get(hsArr, i)
+        if not na(x) and high > x
+            hk := i
     var float rTop = na
     var bool rDone = true
     if isEP
@@ -288,15 +295,16 @@ f_daily() =>
     eRH = ta.valuewhen(isEP, rH, 0)
     eRB = ta.valuewhen(isEP, rB, 0)
     eRK = ta.valuewhen(isEP, rK, 0)
+    eHK = ta.valuewhen(isEP, hk, 0)
     // [1] = yesterday (the last close); the zone of TODAY uses today's open and older bars only
     [close[1], e50[1], lo52[1], mHc[1], mHi[1], adr[1], fzHi, fzHc, fzMon,
      n[1], c0[1], l0[1], pc[1], gb[1], gt[1], fl[1], ok10[1], ok21[1], cont21[1], prior21[1], e10[1], e10[2], e21[1], e21[2],
      zh[1], zc[1], zm[1], ztl[1], okGR[1], contGR[1], priorGR[1], et[1], eT[1], eO[1], eH[1], eL[1], eC[1],
-     sH1, sC1, sH3, sB3, sH6, sB6, lh12, lb12, lh24, lb24, lh48, lb48, lhA, lbA, eRH[1], eRB[1], eRK[1], rDone[1]]
+     sH1, sC1, sH3, sB3, sH6, sB6, lh12, lb12, lh24, lb24, lh48, lb48, lhA, lbA, eRH[1], eRB[1], eRK[1], rDone[1], eHK[1]]
 
 [yC, yE50, yLo52, hc21, hi21, yADR, tZHi, tZHc, tZM, epN, C0, L0, PC, GB, GT, FLOOR, p10ok, p21ok, p21cont, p21prior, yE10, yE10p, yE21, yE21p,
      zHi, zHc, zMonth, zTL, grOk, grCont, grPrior, zEpT, epT, epO, epH, epL, epC,
-     q1H, q1B, q3H, q3B, q6H, q6B, q12H, q12B, q24H, q24B, q48H, q48B, qAH, qAB, epRH, epRB, epRK, epRDone] =
+     q1H, q1B, q3H, q3B, q6H, q6B, q12H, q12B, q24H, q24B, q48H, q48B, qAH, qAB, epRH, epRB, epRK, epRDone, epHK] =
      request.security(syminfo.tickerid, "D", f_daily(), lookahead = barmerge.lookahead_on)
 
 // ═════════ the 1-minute engine ═════════
@@ -754,6 +762,7 @@ if isIntra and showRes and showLv and epToday and not na(dHigh)
 // own name sits at its left end, on the EP day) (the user, Dec 8 2026: "inside the zone so i can read")
 var label lbP = na
 var label lbR = na
+var label lbH = na
 f_tag(lb, bx, txt, col) =>
     label.delete(lb)
     not na(bx) ? label.new(time, (box.get_top(bx) + box.get_bottom(bx)) / 2, txt, xloc = xloc.bar_time, style = label.style_label_left,
@@ -766,6 +775,11 @@ if barstate.islast
     bR = not na(bxRLive) ? bxRLive : bxR
     rTxt = not na(bxRLive) ? rLiveTxt : "resistance: " + f_rname(epRK) + " " + f_px(epRB) + "-" + f_px(epRH)
     lbR := f_tag(lbR, bR, rTxt, color.orange)
+    // the EP day high line's name, next to the latest candle: EP H / the longest base its high is over
+    label.delete(lbH)
+    hName = epHK == 0 ? "1M" : epHK == 1 ? "3M" : epHK == 2 ? "6M" : epHK == 3 ? "52W" : epHK == 4 ? "2Y" : epHK == 5 ? "4Y" : epHK == 6 ? "ATH" : ""
+    lbH := lnH and not na(epH) ? label.new(time, epH, "EP H" + (hName == "" ? "" : " / " + hName) + " " + f_px(epH), xloc = xloc.bar_time,
+         style = label.style_label_left, color = color.new(color.white, 100), textcolor = color.green, size = size.small) : na
 
 // ───────── EP day lines (the user, Dec 7 2026): the newest EP day's high, low, open and close, flat lines from the EP day
 // to the right; a new EP day moves them. They show from the session after the EP day (the EP day's bar is done). ─────────
