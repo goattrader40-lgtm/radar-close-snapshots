@@ -4501,6 +4501,11 @@ def main():
             write_dip(os.path.join(os.path.dirname(os.path.abspath(a.out)), "dip.json"), A, cal)
         except Exception as e:
             print("dip data failed:", repr(e))
+        try:                                     # the BULL FLAG list (Watchlist tab) and its live alert: its own file (the user, Dec 8 2026)
+            import bullflag
+            bullflag.write(os.path.join(os.path.dirname(os.path.abspath(a.out)), "bullflag.json"), A, cal, S)
+        except Exception as e:
+            print("bull flag list failed:", repr(e))
         try:                                     # the HVE list (Watchlist tab) and tomorrow's record volumes (the ⚡ ON PACE FOR HVE alert): its own file
             import hve
             hve.write(os.path.join(os.path.dirname(os.path.abspath(a.out)), "hve.json"), A, cal,
