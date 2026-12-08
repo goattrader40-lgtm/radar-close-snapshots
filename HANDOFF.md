@@ -50,6 +50,31 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status of the session "Radar: bull flag watchlist (Dec 8)" (Mon Dec 7 - Tue Dec 8 2026; session_01PkbDais2yR6QHYJ5NdZ266; in progress)
+
+- **LIVE (the user's "go", Dec 7 2026 evening ET; main ecab6b7, fast-forward of test/bullflag): the BULL FLAG list (Watchlist
+  tab, after PARABOLIC) + the 🎯 BULL FLAG BREAKOUT alert.** The user: "build me wl that shows bull flag forming stocks ... and
+  trigger day right away"; "it doesnt have to be text book ... lower highs and drifting down ... volume is quiet"; "3 enough
+  ... top could be part of it too, depends on drift"; "it has to advance first"; "if U closes above todays high tomorrow its
+  buy point"; "ready day its over 50 ema and 200 sma"; "only for trending stocks 21 ema over 50 50 over 200"; "radar rules for
+  stocks ... 5+ adrs" (= ADR 5%+, confirmed); "plus we get alert when it fires". Examples: U (Unity) top Dec 2 $53.97 (red,
+  part of the flag), Ready Dec 4 buy $51.73, Ready again Dec 7 (closed 50.45); AMC Nov 27 - Dec 4 (pattern only, $3).
+  scanner/bullflag.py (flag_at; numbers at the top of the file): radar standard rules + ADR 5%+; e21 > e50 > s200, close over
+  e50 and s200; top = latest swing high nothing later went over (22 sessions); advance 3+ ADRs from the lowest low of the 10
+  sessions before it; 3+ flag candles (a red top counts); highs never 0.25 ADR+ over the day before's, lower highs and lower
+  lows on half+ of the days after the top, close under the top day's close, max 4 ADR deep, no close 0.5 ADR under the 21 EMA;
+  volume after the top <= 1.1x on average; close within 1 ADR of the 10 / 21 EMA. setups/bullflag.json from the evening scan
+  (launch.py main -> bullflag.write): rows s = ready (buy = that day's high) / trig (closed over yesterday's buy) / tried.
+  radar/alerts.py find_bullflag (key SYM:bflag, TRIGGERS, BACK_PATTERN; from 9:35 while the price is over the buy; --bflag
+  from radar/day.py bflag_args). Portal: BULL FLAG list card (bf-card, drawBf), 🎯 box tab "Bull flag", voice "Bull flag
+  breakout, U, volume 1.3 times", end-of-day level "over yesterday's high $X". Rules workbook row "BULL FLAG list".
+  radar-tools cmd `bflagdry` = tonight's list + 60 sessions of history (radar-data bullflag_dry.json, probe_bullflag.json).
+  Dry run (Dec 4 close; Yahoo lacked Dec 7 that evening): U Ready 51.73, BHVN, FIGS, KSS Ready, GLOB triggered, TGLS tried.
+  60 sessions: 5.4 Ready a day (max 20); 127 traded over the next day, 28 ran 20%+ in 20 days, 56 failed. 24 charts checked
+  by Claude: mostly real flags (REPL, NVAX, GMAB, REAL, NTSK, TGTX), a few loose (PCVX Oct 14, HUT Sep 25). 2-year check
+  offered, not answered (not run). Launches / 3-SETUPS flag rule unchanged.
+  FIRST CHECK: setups/bullflag.json on main after the evening scan; the first live BULL FLAG BREAKOUT in 🎯 "Bull flag".
+
 ## Status at the end of the session "Radar: LSCC retest alerts question (Dec 7)" (Mon Dec 7 2026; session_01PkbDan6QyzJbyk6PyxLfa1)
 
 - **LIVE (the user's "go live", Mon Dec 7 2026; merge of test/retest-wick, e2b672e): the 1.25 ADR "away" bar of a breakout
