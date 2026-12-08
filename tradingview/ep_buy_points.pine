@@ -809,7 +809,7 @@ var label lbR = na
 var label lbH = na
 var label lbB = na
 var label lbL = na
-f_ptag(txt, y, col) => label.new(bar_index + 3, y, txt, xloc = xloc.bar_index, style = label.style_label_left, color = col,
+f_ptag(txt, y, col, sty) => label.new(bar_index + 3, y, txt, xloc = xloc.bar_index, style = sty, color = col,
      textcolor = color.white, size = size.normal)
 var label lb1 = na
 f_tag(lb, bx, txt, col) =>
@@ -826,17 +826,18 @@ if barstate.islast
     lbR := f_tag(lbR, bR, rTxt, color.orange)
     lb1 := f_tag(lb1, bx1M, "#6 1 MONTH zone " + f_px(ep1C) + "-" + f_px(ep1H), color.purple)
     // the EP day lines' tags, right of the latest candle, filled like the chart's own price tags (the user, Dec 8 2026:
-    // "you see how nice i have this"): EP high (/ the longest base it is over), EP body low (open or close), EP low
+    // "you see how nice i have this"): EP high (/ the longest base it is over), EP body low (open or close), EP low; the
+    // body low's tag sits over its line and the low's under it, so the two don't cover each other (FTNT Dec 3: 159.03 / 157.76)
     label.delete(lbH)
     label.delete(lbB)
     label.delete(lbL)
     hName = epHK == 0 ? "1M" : epHK == 1 ? "3M" : epHK == 2 ? "6M" : epHK == 3 ? "52W" : epHK == 4 ? "2Y" : epHK == 5 ? "4Y" : epHK == 6 ? "ATH" : ""
     bOpen = epO <= epC                                  // the body's low is the open (an up day) or the close
     bLow = math.min(epO, epC)
-    lbH := lnH and not na(epH) ? f_ptag("EP high" + (hName == "" ? "" : " / " + hName) + " " + str.tostring(epH, "#.00"), epH, color.green) : na
+    lbH := lnH and not na(epH) ? f_ptag("EP high" + (hName == "" ? "" : " / " + hName) + " " + str.tostring(epH, "#.00"), epH, color.green, label.style_label_left) : na
     lbB := (bOpen ? lnO : lnC) and not na(bLow) ? f_ptag("EP body low (" + (bOpen ? "open" : "close") + ") " + str.tostring(bLow, "#.00"), bLow,
-         bOpen ? color.orange : color.blue) : na
-    lbL := lnL and not na(epL) ? f_ptag("EP low " + str.tostring(epL, "#.00"), epL, color.red) : na
+         bOpen ? color.orange : color.blue, label.style_label_lower_left) : na
+    lbL := lnL and not na(epL) ? f_ptag("EP low " + str.tostring(epL, "#.00"), epL, color.red, label.style_label_upper_left) : na
 
 // ───────── EP day lines (the user, Dec 7 2026): the newest EP day's high, low, open and close, flat lines from the EP day
 // to the right; a new EP day moves them. They show from the session after the EP day (the EP day's bar is done). ─────────
