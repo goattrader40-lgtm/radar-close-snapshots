@@ -40,7 +40,9 @@ res = {"days": {}}
 for day, syms in plan:
     t0 = datetime.datetime.combine(day, datetime.time(9, 30), NY)
     mins = get("1Min", t0, t0 + datetime.timedelta(minutes=390), syms)
-    days = get("1Day", t0 - datetime.timedelta(days=70), t0 + datetime.timedelta(hours=8), syms)
+    # the SIP feed refuses the last 15 minutes: a day's end capped at 16 minutes ago (Dec 7 2026, a same-day run: 403)
+    end = min(t0 + datetime.timedelta(hours=8), datetime.datetime.now(UTC) - datetime.timedelta(minutes=16))
+    days = get("1Day", t0 - datetime.timedelta(days=70), end, syms)
     out = res["days"].setdefault(day.isoformat(), {})
     for s in syms:
         m = []

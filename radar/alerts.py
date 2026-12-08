@@ -2573,7 +2573,8 @@ def eppgr_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_o
     the gap top = the buy", ZS Nov 25; Dec 5 2026, BOX Dec 3: both zones, 5-minute candles, the buy clears the zone):
     radar/epp.py check_zone5 on the zones still waiting (p["zones"], the evening scan); a zone is off today when today OPENED
     at or under its highest high ("retest days have to open above the gap"); any time of day (not the 3:55 candle); the first
-    touch day and its next morning (the 9:30 candle continuation)"""
+    touch day and its next morning (the 9:30 candle continuation); the BUY candle's 15-minute candle must not have touched the
+    zone (the user, Dec 7 2026, SAIL: "so it's away from the zone"; epp.check_zone5 clear15)"""
     out, kr, kb = [], f"{sym}:eprgr", f"{sym}:epbgr"
     Z = [z for z in (p.get("zones") or [p]) if z.get("status") == "wait" and z.get("level")]
     zones = [(float(z["level"]), float(z.get("hc") or z["level"]), z.get("name") or "10 day", float(z.get("tol") or z["level"])) for z in Z]
@@ -2595,7 +2596,7 @@ def eppgr_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_o
             memo[kc] = [cz[0], cz[1], list(cz[2])] if cz else None
         carry = memo.get(kc)
         carry = (carry[0], carry[1], tuple(carry[2])) if carry else None
-    res = epp.check_zone5(bars, zones, now_min=nowm, last_end=385, carry=carry)
+    res = epp.check_zone5(bars, zones, now_min=nowm, last_end=385, carry=carry, clear15=True)     # away from the zone (Dec 7 2026, SAIL)
     zt = lambda z: f"its {z[2]} zone ${z[1]:.2f}-{z[0]:.2f}"
     ep = f"EP {r['ep']} (close ${r['c0']:.2f}), {r.get('days')} sessions ago"
     if res["buy"]:
@@ -2615,7 +2616,7 @@ def eppgr_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_o
         out.append((kr, f"{sym} EP PULLBACK READY - GAP RETEST · {epp.zone_tag(zr[2])}",
                     f"back at {zt(zr)} on the {epp.hhmm(t0)} 5-minute candle (low ${low0:.2f}; a touch = within {epp.GD_TOUCH_ADR:g} ADR (at most {epp.GD_TOUCH_MAX_PCT:g}%) over ${zr[0]:.2f},"
                     f" up to ${zr[3]:.2f}) · now ${price:.2f} · the buy: the first 5-minute candle that closes above the previous candle's high,"
-                    f" the last touch candle's high and the zone's high ${zr[0]:.2f}, any time of day · stop: the low since the touch,"
+                    f" the last touch candle's high and the zone's high ${zr[0]:.2f}, in a 15-minute candle that hasn't touched the zone, any time of day · stop: the low since the touch,"
                     f" now ${min(x for x in (res['tlow'], prior, res['low']) if x is not None):.2f} · {ep}", "default", tvs))
     return out
 

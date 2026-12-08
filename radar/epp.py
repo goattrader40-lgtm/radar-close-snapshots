@@ -272,6 +272,7 @@ def check21(bars, level, gap_top, gap_line, prior_low=None, now_min=None, carry=
 # BOX Dec 2 2026: opened $48.50 over its 10-day / 1-month high $47.58 (highest close $46.78), touched 9:40-9:50 (low $46.85
 # at 9:45), BUY on the 9:55 candle $47.64 (a close over 9:50's high $47.43, the previous and the last touch candle), stop $46.85.
 GD_CANDLE = 5        # minutes of the gap-day candles
+CLEAR_15 = 15        # the days after the EP day: the BUY candle's 15-minute candle has not touched the zone (Dec 7 2026, SAIL)
 GD_TOUCH_ADR = 0.25  # a low within this part of an ADR over a zone's highest high is a touch,
 GD_TOUCH_MAX_PCT = 1.0  # but at most 1% over it (the user, Dec 5 2026, ZS Nov 23: a 6% ADR made the band 1.5%, the 10:10 low
                         # $223.35 a touch 1.5% over the zone; "even for 4 ADRs it would make 1%")
@@ -348,7 +349,7 @@ def touch_low(w, cd):
     return min(after) if after else None
 
 
-def check_zone5(bars, zones, pc=None, now_min=None, last_end=GD_LAST_END, carry=None, size=GD_CANDLE, hod_adr=None, adr=None):
+def check_zone5(bars, zones, pc=None, now_min=None, last_end=GD_LAST_END, carry=None, size=GD_CANDLE, hod_adr=None, adr=None, clear15=False):
     """the 5-minute retest of the zones (base_zone: (highest high, highest close, name, touch line)), on the gap day
     (check_gapday5) and on the days after it (the live gap retest, eppgr_items; the user, Dec 5 2026: "buy lets do it same
     5min, and make sure it is clearing the zone").
@@ -361,6 +362,10 @@ def check_zone5(bars, zones, pc=None, now_min=None, last_end=GD_LAST_END, carry=
     hod_adr, adr (study only; tried Dec 5 2026 and dropped: the 2-year check +0.22R a trade vs +0.33R): a BUY candle closing within hod_adr ADRs of the day's high so far
     (this candle's high included) is skipped (out["skipped"]) and the check reads on: a later touch, a later BUY (ZS Nov 25
     2026: 9:50 $223.53 was 0.29 ADR under the day's high $227.71, skipped; 10:35 $218.54 bought). Not the 9:30 continuation.
+    clear15 (the days after the EP day, eppgr_items; the user, Dec 7 2026, SAIL: "that 5 minutes has to be a part of the
+    15-minute candle that it didn't touch the zone, so it's away from the zone"): a BUY candle counts only when no 5-minute
+    candle of its 15-minute candle (9:30, 9:45, 10:00 ...) up to it, itself included, touched a zone (SAIL Dec 7: 14:10-14:15
+    closed $24.52 over 14:10's high, but 14:00-14:15 had touched the zone: no buy then); the check reads on.
     Stop = the lowest low since the first touch (the gap day: since the open, the day's low).
     Only complete candles (now_min: the minutes after 9:30 that are out).
     Returns {"touch": (minute, low, zone) | None, "buy": (end, price, stop, start, prev_high, touch_high, zone) | None,
@@ -386,7 +391,9 @@ def check_zone5(bars, zones, pc=None, now_min=None, last_end=GD_LAST_END, carry=
             out.update(off=True, low=low, tlow=tlow)
             return out
         prev = c.get(w - 1)
-        if touch is not None and prev is not None and cl > prev[1] and cl > touch[0] and cl > touch[1][0]:
+        in15 = clear15 and any(touch_low(k, c[k]) is not None and any(touch_low(k, c[k]) <= z[3] for z in zones)
+                               for k in range(w - w % (CLEAR_15 // size), w + 1) if k in c)
+        if touch is not None and prev is not None and cl > prev[1] and cl > touch[0] and cl > touch[1][0] and not in15:
             if hod_adr and adr and (hod / cl - 1) * 100 / adr < hod_adr:
                 out["skipped"].append((w * size, cl, hod))   # too close to the day's high: read on
             else:
