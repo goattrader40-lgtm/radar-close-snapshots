@@ -54,6 +54,10 @@ Alerts, each stock and kind once a day (alerts.json keeps what was sent, on the 
               top (3+ tries of the same ceiling within 0.25 ADR, a lone wick left out whole; band = the tries' highest close to
               their highest high: PTRN $20.71-21.00) from a close at or under it; any volume (the pace in the text), no gap, no
               opening range rule; ADR 4%+; Launches, 3-SETUPS and the list stocks. Its retests use the band (zone above)
+  bflag       BULL FLAG BREAKOUT (find_bullflag; the user, Dec 8 2026, U Dec 4-7; TEST): a stock of last night's BULL FLAG list
+              (setups/bullflag.json, scanner/bullflag.py: the radar's stock rules, ADR 5%+, the 21 EMA over the 50 over the 200
+              SMA, an advance of 3+ ADRs, then 3+ candles drifting down on quiet volume) trades over yesterday's high (the
+              buy point); from 9:35, any volume (the pace in the text). Found again every check while it holds over it
   confirm     in the 3 sessions after a base breakout, it opens and trades above the base top on 2x+ volume
   pop         the entry inside a base: after its resting time (the volume dried up, surfing the 10 & 21 EMA) and a
               tight candle, it opens above that candle's open and close and above the rising 10 & 21 EMA (ANF Oct 5 2026)
@@ -145,6 +149,7 @@ TRIGGERS = {"power", "catalyst", "basebreak", "launch", "reversal", "laggard", "
             "paras", "parar", "parac",      # parabolic shorts: the short, its re-entry, the cover at the next close
             "parab", "parab2",              # the blow-off gap-down short: the 1st (loud), the 2nd (its line in the log and 🔻 only)
             "flattop",                      # FLAT TOP BREAKOUT (the user, Dec 6 2026)
+            "bflag",                        # BULL FLAG BREAKOUT (the user, Dec 8 2026: "plus we get alert when it fires!!!!")
             "hve"}                          # on pace for its highest volume ever (the user, Dec 1 2026: "so i can position right")
 
 
@@ -156,7 +161,7 @@ TRIGGERS = {"power", "catalyst", "basebreak", "launch", "reversal", "laggard", "
 # line in the log only, quiet (the user, Nov 30 2026: "do it as others like morning ... just once back on then quiet",
 # "i want log line for those 2 boxes back on"; PANW Nov 30 2026 came back in 🎯 at 9:41 and could have rung again)
 BACK_EP = ("power", "ep")
-BACK_PATTERN = ("breakout", "flattop", "confirm", "gapbase", "gob1", "gob3", "gob5", "basebreak", "pop", "s3")
+BACK_PATTERN = ("breakout", "flattop", "bflag", "confirm", "gapbase", "gob1", "gob3", "gob5", "basebreak", "pop", "s3")
 BACK_PATTERN_RV = 1.5
 BACK_EVERY = 15
 BACK_RE = re.compile(r"^(" + "|".join(BACK_EP + BACK_PATTERN) + r")back\d{4}$")
@@ -189,7 +194,7 @@ def short(a):
 # a few words for each kind, for the group-move lines (RPD 21 EMA + breakout level 3:46)
 KIND_WORDS = {"ebd": "earnings breakdown (short)", "ebdr": "earnings breakdown ready (short)", "ebdr2": "earnings breakdown ready (short)", "epr10": "EP pullback ready (10 EMA)", "epb10": "EP pullback buy (10 EMA)", "epr21": "EP pullback ready (21 EMA)",
               "epb21": "EP pullback buy (21 EMA)", "eprgr": "EP pullback ready (gap retest)", "epbgr": "EP pullback buy (gap retest)", "gdr": "gap-day retest ready", "gdb": "gap-day retest buy", "retest": "retest holding", "zone": "in the retest zone", "ema21": "21 EMA retest", "ema21bl": "21 EMA + breakout level",
-              "ema21zone": "at the 21 EMA", "breakout": "breakout", "flattop": "flat top breakout", "touch": "touched the buy point", "confirm": "breakout confirmed",
+              "ema21zone": "at the 21 EMA", "breakout": "breakout", "flattop": "flat top breakout", "bflag": "bull flag breakout", "touch": "touched the buy point", "confirm": "breakout confirmed",
               "power": "power day", "catalyst": "catalyst gap", "basebreak": "base high cleared", "launch": "launch",
               "reversal": "reversal launch", "laggard": "laggard launch", "reclaimbo": "back over its breakout level",
               "reclaimbo2": "breakout undercut & reclaim", "ema50back": "back over the 50 EMA", "ema50": "50 EMA undercut & reclaim",
@@ -1387,6 +1392,38 @@ def find_flat_top(live, doc, now=None):
                     + f" · retests: the band, the touch zone ${top:.2f} down to {ft.get('zone_adr', 0.5):g} ADR under ${bot:.2f}"
                     + (" · a start day today" if r.get("sw") else f" · on {', '.join(r.get('lists') or ['your lists'])}" if r.get("gw") else ""),
                     "default", r.get("tv") or sym))
+    return out
+
+
+BFLAG = {"date": None, "rows": {}}    # setups/bullflag.json (the evening scan, scanner/bullflag.py); main() fills it (--bflag)
+
+
+def find_bullflag(live, now=None):
+    """BULL FLAG BREAKOUT (the user, Dec 8 2026: "build me wl that shows bull flag forming stocks ... and trigger day right
+    away"; "if U closes above today's high tomorrow its buy point"; "plus we get alert when it fires!!!!"): a Ready stock of
+    last night's BULL FLAG list trades over its buy point (the Ready day's high). No gap, no opening range rule, no volume
+    minimum: the pace is in the text. The trigger day itself is the close over it (the list after the close). U: Ready Dec 4
+    (high $51.73). Found again every check while the price holds over it (back under = dropped out)"""
+    out, rows = [], live.get("rows") or {}
+    now = now or datetime.datetime.now(NY)
+    if now.hour * 60 + now.minute < 571:
+        return out
+    md = lambda d: datetime.date.fromisoformat(d).strftime("%b %-d")
+    for sym, r in (BFLAG.get("rows") or {}).items():
+        q = rows.get(sym)
+        if r.get("s") != "ready" or not q or not q[0]:
+            continue
+        price, chg, rv = q[0], q[1], (q[4] if len(q) > 4 else None)
+        buy = float(r["buy"])
+        if price <= buy:
+            continue
+        out.append((f"{sym}:bflag", f"{sym} BULL FLAG BREAKOUT ${price:.2f}" + (f" · vol {rv:.1f}x" if rv is not None else ""),
+                    f"${price:.2f} over yesterday's high ${buy:.2f} (the buy point) · flag: {r['candles']} candles down from the top"
+                    f" ${r['top']:.2f} ({md(r['top_date'])}), low ${r['low']:.2f}, volume {r['vol']:.2f}x"
+                    f" · advance +{r['adv_pct']:.0f}% ({r['adv_adr']:g} ADRs) from {md(r['adv_date'])}"
+                    + (f" · {chg:+.1f}%" if chg is not None else "") + (f" · vol {rv:.1f}x for the time of day" if rv is not None else "")
+                    + f" · the trigger day = a close over ${buy:.2f}",
+                    "default", sym))
     return out
 
 
@@ -3360,6 +3397,12 @@ def main():
             HVE.update(date=d_.get("date"), watch=d_.get("watch") or {})
         except Exception as e:
             print(f"no record volumes: {e!r}", file=sys.stderr)
+    if "--bflag" in sys.argv:                            # last night's BULL FLAG list (setups/bullflag.json)
+        try:
+            d_ = json.load(open(sys.argv[sys.argv.index("--bflag") + 1]))
+            BFLAG.update(date=d_.get("date"), rows=d_.get("rows") or {})
+        except Exception as e:
+            print(f"no bull flag list: {e!r}", file=sys.stderr)
     if "--para" in sys.argv:                             # last night's parabolic shorts list (setups/parabolic.json)
         try:
             d_ = json.load(open(sys.argv[sys.argv.index("--para") + 1]))
@@ -3415,6 +3458,10 @@ def main():
             found += find_flat_top(live, doc, now)
         except Exception as e:                          # never at the cost of the other alerts
             print(f"flat top breakouts: {e!r}", file=sys.stderr)
+        try:
+            found += find_bullflag(live, now)
+        except Exception as e:                          # never at the cost of the other alerts
+            print(f"bull flag breakouts: {e!r}", file=sys.stderr)
     if early:                                           # + the followed names the watch list leaves out (Launches, the Watchlist's lists)
         try:
             lists_doc = json.load(open(sys.argv[sys.argv.index("--lists") + 1])) if "--lists" in sys.argv else None

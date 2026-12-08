@@ -116,7 +116,7 @@
   .tgr-ctl { display: inline-flex; align-items: center; gap: var(--cds-gap-xs); }
   .tgr-lbl { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
   .tgr-seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; }
-  .tgr-seg[data-k="wl"] { flex-wrap: wrap; }      /* the Watchlist's lists: a second row on a narrow screen (9 lists with PARABOLIC, Nov 28 2026) */
+  .tgr-seg[data-k="wl"] { flex-wrap: wrap; }      /* the Watchlist's lists: a second row on a narrow screen (10 lists with PARABOLIC and BULL FLAG) */
   .tgr-seg button { appearance: none; border: 0; background: none; font: inherit; font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-sm); color: var(--color-fg-muted); cursor: pointer; }
   .tgr-seg button + button { border-left: 1px solid var(--color-border-line); }
   .tgr-seg button[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); }
@@ -888,7 +888,7 @@
         <span class="tgr-lbl" id="wl-time">—</span>
       </div>
       <div class="tgr-bar">
-        <span class="tgr-seg" data-k="wl" aria-label="List"><button data-v="3-SETUPS" aria-pressed="true">3-SETUPS</button><button data-v="2-POOL" aria-pressed="false">2-POOL</button><button data-v="1-UPDAY" aria-pressed="false">1-UPDAY</button><button data-v="1-EP/GAP" aria-pressed="false">1-EP/GAP</button><button data-v="START DAYS" aria-pressed="false" title="The day a stock turns up out of a downtrend (its own rules; it may still be under the 50 EMA). Moved here from the Launches tab on Nov 17 2026">START DAYS</button><button data-v="HVE" aria-pressed="false" title="Record volume days: an up day on the highest volume ever (HVE), the highest since the first day of a stock listed under a year (HVIPO), or the highest of a year (HV1). No gap needed; the same liquidity as your other lists">HVE</button><button data-v="TREND" aria-pressed="false" title="Every name on the four lists and on Launches in a trend now: Up, Turn up, Reclaim or Resting (live in the session)">TREND</button><button data-v="DIP" aria-pressed="false" title="Dip to the 7-day low: 10 EMA over the 21 over the 50, a new 20-day high a few days ago, and now a close that is the lowest of the last 7 days but still above the 21 EMA. The whole market or only your lists; your own numbers">DIP</button><button data-v="EP PULLBACKS" aria-pressed="false" title="EP pullbacks: the first touch of the rising 10 / 21 EMA, or of the gap top (gap retest), after an EP day, bought on the 15-minute reclaim. Tonight's plan, and during the day only what matters now: BUY, READY, NEAR (with ⚡ alerts)">EP PULLBACKS</button><button data-v="PARABOLIC" aria-pressed="false" title="Parabolic shorts: stocks up 3+ sessions in a row that added 50%+ in 3. Tomorrow's short only if it gaps up 3%+ at 130%+ over its 20-session low close, $5+: the break of the opening 5-minute low, stop the day's high, cover at the next close (with 🔻 alerts)">PARABOLIC</button></span>
+        <span class="tgr-seg" data-k="wl" aria-label="List"><button data-v="3-SETUPS" aria-pressed="true">3-SETUPS</button><button data-v="2-POOL" aria-pressed="false">2-POOL</button><button data-v="1-UPDAY" aria-pressed="false">1-UPDAY</button><button data-v="1-EP/GAP" aria-pressed="false">1-EP/GAP</button><button data-v="START DAYS" aria-pressed="false" title="The day a stock turns up out of a downtrend (its own rules; it may still be under the 50 EMA). Moved here from the Launches tab on Nov 17 2026">START DAYS</button><button data-v="HVE" aria-pressed="false" title="Record volume days: an up day on the highest volume ever (HVE), the highest since the first day of a stock listed under a year (HVIPO), or the highest of a year (HV1). No gap needed; the same liquidity as your other lists">HVE</button><button data-v="TREND" aria-pressed="false" title="Every name on the four lists and on Launches in a trend now: Up, Turn up, Reclaim or Resting (live in the session)">TREND</button><button data-v="DIP" aria-pressed="false" title="Dip to the 7-day low: 10 EMA over the 21 over the 50, a new 20-day high a few days ago, and now a close that is the lowest of the last 7 days but still above the 21 EMA. The whole market or only your lists; your own numbers">DIP</button><button data-v="EP PULLBACKS" aria-pressed="false" title="EP pullbacks: the first touch of the rising 10 / 21 EMA, or of the gap top (gap retest), after an EP day, bought on the 15-minute reclaim. Tonight's plan, and during the day only what matters now: BUY, READY, NEAR (with ⚡ alerts)">EP PULLBACKS</button><button data-v="PARABOLIC" aria-pressed="false" title="Parabolic shorts: stocks up 3+ sessions in a row that added 50%+ in 3. Tomorrow's short only if it gaps up 3%+ at 130%+ over its 20-session low close, $5+: the break of the opening 5-minute low, stop the day's high, cover at the next close (with 🔻 alerts)">PARABOLIC</button><button data-v="BULL FLAG" aria-pressed="false" title="Bull flags forming: an advance, then 3+ candles drifting down on quiet volume, in a trend (21 EMA over 50 EMA over 200 SMA), ADR 5%+. Buy point = the Ready day's high; the trigger day = the next close over it (a 🎯 alert when it trades over it)">BULL FLAG</button></span>
         <label class="tgr-f"><span class="tgr-lbl" id="wl-sec-lbl">Section</span> <select class="tgr-search" id="wl-sec" aria-label="Section"></select></label>
         <input class="tgr-search" id="wl-search" type="search" placeholder="Filter by ticker" aria-label="Filter tickers">
         <span class="tgr-flt" data-f="wl"></span>
@@ -1117,6 +1117,32 @@
             <th class="num"><button class="tgr-th" data-sort="room" title="The price over the Off under level">Room</button></th>
             <th class="num"><button class="tgr-th" data-sort="adr_pct">ADR</button></th>
             <th class="c2"><button class="tgr-th" data-sort="group">Theme / industry</button></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="tgr-card" id="bf-card" hidden>
+      <div class="tgr-cardhead">
+        <h2>Bull flags</h2>
+        <span class="tgr-lbl" id="bf-time">—</span>
+        <button class="tgr-lite" id="bf-dl" type="button" title="Saves the rows on screen as a file for TradingView: Watchlist menu → Import list">Download for TradingView</button>
+      </div>
+      <p class="tgr-note" id="bf-note"></p>
+      <details class="tgr-legend tgr-more" data-key="bf"><summary>What this list is</summary><p class="tgr-note">Your bull flag list (Dec 8 2026; your examples U Dec 2-7 and AMC Nov 27 - Dec 4, 2026), rebuilt after each close (scanner/bullflag.py). <b>The stocks</b>: the radar's stock rules ($10+, $700M+ market cap, 700K+ shares and $20M+ a day, 30%+ over the 52-week low) with an ADR of 5%+, trending: the 21 EMA over the 50 EMA over the 200 SMA, the close over the 50 EMA and the 200 SMA. <b>The flag</b>: an advance first (3+ ADRs from the lowest low of the 10 sessions before the top: U +21% Nov 20 - Dec 2), then at least 3 candles drifting down from the top: the top counts when it closed red (U Dec 2, AMC Nov 27), a green top is the advance's last candle; lower highs and lower lows on at least half of the days (an equal low inside the channel is fine: AMC Dec 1), no day's high more than a quarter ADR over the day before's, at most 4 ADRs deep, no close half an ADR under the 21 EMA; quiet volume (the days after the top at or under 1.1× their 20-day average); the close within an ADR of the 10 or 21 EMA. <b>Ready</b> = a flag at tonight's close; its buy point = tonight's high (U Dec 4: $51.73). <b>Triggered today</b> = it closed over yesterday's high (the trigger day); <b>Tried</b> = it traded over it and closed back under. During the session a 🎯 BULL FLAG BREAKOUT alert comes the moment a Ready name trades over its buy point (from 9:35, any volume: the pace is in the text). Your entry: the 5-minute opening range high, stop under the day's low.</p></details>
+      <div class="tgr-scroll tall">
+        <table class="tgr-table" id="bf-table">
+          <thead><tr>
+            <th><button class="tgr-th" data-sort="symbol">Ticker</button></th>
+            <th><button class="tgr-th" data-sort="sr" title="Triggered today (closed over yesterday's high), Tried (traded over it, closed back under), Ready (a flag at the close: tomorrow's buy point = today's high). During the session: OVER = the live price is over the buy point">Status</button></th>
+            <th class="num"><button class="tgr-th" data-sort="buy" title="Ready: today's high, tomorrow's trigger. Triggered / Tried: the Ready day's high it went over">Buy point</button></th>
+            <th class="num"><button class="tgr-th" data-sort="away" title="How far the buy point is over the price (the live price during the session), in %">Away</button></th>
+            <th class="num"><button class="tgr-th" data-sort="px" title="The last close, or the live price during the session">Price</button></th>
+            <th class="num"><button class="tgr-th" data-sort="candles" title="Flag candles: the days drifting down from the top, the top included when it closed red">Flag</button></th>
+            <th class="num"><button class="tgr-th" data-sort="top" title="The flag's top (its date) and how deep the flag is under it, in ADRs">Top</button></th>
+            <th class="num"><button class="tgr-th" data-sort="adv_pct" title="The advance into the top: from the lowest low of the 10 sessions before it, in % and ADRs (3+)">Advance</button></th>
+            <th class="num"><button class="tgr-th" data-sort="vol" title="The flag's volume: the days after the top, on average, against their 20-day average (1.1× or less)">Vol</button></th>
+            <th class="num"><button class="tgr-th" data-sort="adr" title="ADR, 20 days (5%+)">ADR</button></th>
           </tr></thead>
           <tbody></tbody>
         </table>
@@ -2100,11 +2126,11 @@ defCalc('industry_perf', {
      retest read: TENB, NTSK, KOD, OWL ... with no buy point that day, checked against the breakout level whatever the alert */
   const EOD_TABS = new Set(['L', 'W']);
   const EOD_LAUNCH = new Set(['power', 'catalyst', 'launch', 'stars', 'reversal']);
-  const EOD_KINDS = new Set(['power', 'catalyst', 'launch', 'stars', 'reversal', 'ep', 'breakout', 'flattop', 'confirm', 'basebreak', 'gapbase', 'gob1', 'gob3', 'gob5',
+  const EOD_KINDS = new Set(['power', 'catalyst', 'launch', 'stars', 'reversal', 'ep', 'breakout', 'flattop', 'bflag', 'confirm', 'basebreak', 'gapbase', 'gob1', 'gob3', 'gob5',
     'pop', 's3', 'trend', 'retest', 'push', 'reclaimbo2', 'ema21', 'ema21bl', 'ema50', 'ema21hold', 'ema50hold']);
   const EOD_PB = new Set(['retest', 'push', 'ema21', 'ema21bl', 'reclaimbo2', 'ema21hold', 'ema50hold']);     /* the pullback entries (★★★) */
   const EOD_NAME = { gob1: '1-min entry (stop)', gob3: '3-min entry (stop)', gob5: '5-min entry (stop)', gapbase: 'gap out of base', ep: 'episodic pivot',
-    breakout: 'breakout', flattop: 'flat top breakout', s3: '3-SETUPS trigger', trend: 'TREND trigger', basebreak: 'base high cleared', confirm: 'breakout confirmed', retest: 'retest holding',
+    breakout: 'breakout', flattop: 'flat top breakout', bflag: 'bull flag breakout', s3: '3-SETUPS trigger', trend: 'TREND trigger', basebreak: 'base high cleared', confirm: 'breakout confirmed', retest: 'retest holding',
     push: 'push', reclaimbo2: 'breakout undercut & reclaim', ema21: '21 EMA undercut & reclaim', ema21bl: '21 EMA retest + breakout level',
     ema50: '50 EMA undercut & reclaim', ema21hold: '21 EMA hold (tight day)', ema50hold: '50 EMA hold (tight day)', pop: 'pop', power: 'power day', catalyst: 'catalyst gap', launch: 'launch', stars: '★ launching', reversal: 'reversal launch' };
   /* today's alerts as { key, tab, text }: this page's log lines and GitHub's record (its tab as the Alerts tab files it) */
@@ -2115,7 +2141,8 @@ defCalc('industry_perf', {
     const at = (re) => { const m = re.exec(t); return m ? num(m[1].replace(/,/g, '')) : null; };
     const P = '\\$([\\d,]+(?:\\.\\d+)?)';
     if (kind === 'breakout' || kind === 's3' || kind === 'trend') return at(new RegExp('over (?:the (?:base top|buy point) )?' + P));
-    if (kind === 'flattop') return at(new RegExp('over the flat top ' + P));      /* FLAT TOP BREAKOUT (Dec 6 2026): the band top */
+    if (kind === 'flattop') return at(new RegExp('over the flat top ' + P));
+    if (kind === 'bflag') return at(new RegExp('over yesterday\'s high ' + P));      /* BULL FLAG BREAKOUT (Dec 8 2026, test): the Ready day's high */      /* FLAT TOP BREAKOUT (Dec 6 2026): the band top */
     if (kind === 'confirm') return at(new RegExp('above the base top ' + P));
     if (kind === 'gapbase') return at(new RegExp('over its base high ' + P));
     if (kind === 'gob1' || kind === 'gob3' || kind === 'gob5') return at(new RegExp('stop ' + P));      /* the entry holds while over its stop, the range's low */
@@ -4335,13 +4362,63 @@ defCalc('industry_perf', {
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
+  /* BULL FLAG (the user, Dec 8 2026; TEST): last night's list from the evening scan (setups/bullflag.json, scanner/bullflag.py);
+     during the session the live price against each Ready name's buy point (the 🎯 BULL FLAG BREAKOUT alert: radar/alerts.py
+     find_bullflag) */
+  let BFD = null, BFat = 0, BFbusy = false, BFerr = false;
+  const bfLoad = () => {
+    if (BFbusy || Date.now() - BFat < 5 * 60 * 1000) return;
+    BFbusy = true; BFat = Date.now();
+    getMain('setups/bullflag.json').then((d) => { const was = BFD; BFD = d && d.rows ? d : BFD; BFerr = !(d && d.rows); BFbusy = false; if (S.wl === 'BULL FLAG' && (BFD !== was || BFerr)) draw(); })
+      .catch(() => { BFbusy = false; BFerr = true; if (S.wl === 'BULL FLAG') draw(); });
+  };
+  const drawBf = (lq) => {
+    bfLoad();
+    const T = $('#bf-table'), tb = T.querySelector('tbody'); tb.replaceChildren();
+    const live = !!(BFD && LIVE_ON && LIVE && LIVE.rows && String(LIVE.session) > String(BFD.date));    /* today's session, after the list's close */
+    const md = (d) => fDate(d).replace(/, \d{4}$/, '');
+    const all = !BFD ? [] : Object.entries(BFD.rows || {}).map(([s, d]) => {
+      const q = live ? LIVE.rows[s] : null, px = q && q[0] ? q[0] : d.close;
+      let st = d.s === 'trig' ? 'Triggered today' : d.s === 'tried' ? 'Tried, closed back under' : 'Ready', sr = d.s === 'trig' ? 0 : d.s === 'tried' ? 3 : 2;
+      if (live) { if (d.s !== 'ready') { st = (d.s === 'trig' ? 'triggered ' : 'tried ') + md(BFD.date); sr = 5; } else if (px > d.buy) { st = 'OVER ' + fPrice(d.buy) + ' now'; sr = 0; } }
+      return Object.assign({ symbol: s, st, sr, px, away: Math.round((d.buy / px - 1) * 1000) / 10 }, d);
+    });
+    const rows = all.filter((r) => !lq || r.symbol.includes(lq));
+    const n = (k) => all.filter((r) => r.s === k).length;
+    $('#bf-time').textContent = !BFD ? '—' : live ? 'Live at ' + fTime(LIVE.saved_at) + ' ET · list of the ' + fDate(BFD.date) + ' close' : 'After the ' + fDate(BFD.date) + ' close';
+    $('#bf-note').textContent = !BFD ? (BFerr ? 'No data yet: the evening scan writes it after the close (about 4:30 PM ET).' : 'Loading…')
+      : n('ready') + ' Ready (buy point = the ' + md(BFD.date) + ' high)' + ', ' + n('trig') + ' triggered (closed over the day before\'s high)' + (n('tried') ? ', ' + n('tried') + ' tried and closed back under' : '') + '.'
+        + (live ? ' ' + all.filter((r) => r.sr === 0).length + ' over the buy point now.' : '');
+    sortRows(T, rows, { key: 'sr', dir: 1 }, ['symbol', 'st'], '');
+    S.bfShown = rows;
+    if (BFD && !rows.length) noRows(tb, 10, lq ? 'No "' + lq + '" in this list.' : 'No bull flag at the last close.');
+    rows.forEach((r) => {
+      const tr = h('tr'), key = tkCell(r.symbol, r.tv);
+      wlTags(key, r.symbol);
+      const sc = h('td', 'nw' + (r.sr === 0 ? ' tgr-up' : ''), r.st); if (r.sr === 0) sc.style.fontWeight = '600';
+      tr.append(key, sc, h('td', 'num', fPrice(r.buy)), h('td', 'num', r.s === 'ready' ? p1(r.away, true) : '—'), h('td', 'num', fPrice(r.px)),
+        h('td', 'num', String(r.candles)), h('td', 'num nw', fPrice(r.top) + ' ' + md(r.top_date) + ' · ' + Number(r.depth_adr).toFixed(1) + ' ADR deep'),
+        h('td', 'num nw', p1(r.adv_pct, true) + ' · ' + Number(r.adv_adr).toFixed(1) + ' ADR'), h('td', 'num', Number(r.vol).toFixed(2) + '×'), h('td', 'num', p1(r.adr)));
+      tb.append(tr);
+    });
+  };
+  $('#bf-dl').addEventListener('click', () => {
+    const rows = S.bfShown || [];
+    if (!rows.length) { toast('No rows to save.'); return; }
+    const txt = '###Bull flags\n' + [...new Set(rows.map((r) => r.tv || r.symbol))].join('\n') + '\n';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain' }));
+    a.download = 'Bull flags ' + todayNY() + '.txt';
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
   const drawWatchlist = (symMap) => {
     drawAlog(loadDay('log', '[]'));
     const table = $('#wl-table'), tb = table.querySelector('tbody'); tb.replaceChildren();
     setState('wl-table', ['setups']);
     /* START DAYS: its own table (below) in place of the list's table, rules and filters; the ticker box filters it */
-    const SD = S.wl === 'START DAYS', DP = S.wl === 'DIP', EPV = S.wl === 'EP PULLBACKS', PAV = S.wl === 'PARABOLIC', HVV = S.wl === 'HVE';     /* DIP, EP PULLBACKS, PARABOLIC: their own cards too (below) */
-    [$('#wl-note'), $('#wl-rules-box'), $('#wl-legend'), $('#wl-about-box'), table.closest('.tgr-scroll'), $('#wl-sec').closest('label'), document.querySelector('.tgr-flt[data-f="wl"]'), $('#wl-dl')].forEach((el) => { if (el) el.hidden = SD || DP || EPV || PAV || HVV; });
+    const SD = S.wl === 'START DAYS', DP = S.wl === 'DIP', EPV = S.wl === 'EP PULLBACKS', PAV = S.wl === 'PARABOLIC', HVV = S.wl === 'HVE', BFV = S.wl === 'BULL FLAG';     /* DIP, EP PULLBACKS, PARABOLIC: their own cards too (below) */
+    [$('#wl-note'), $('#wl-rules-box'), $('#wl-legend'), $('#wl-about-box'), table.closest('.tgr-scroll'), $('#wl-sec').closest('label'), document.querySelector('.tgr-flt[data-f="wl"]'), $('#wl-dl')].forEach((el) => { if (el) el.hidden = SD || DP || EPV || PAV || HVV || BFV; });
     $('#ln-sd-card').hidden = !SD;
     if (SD) drawStartDays(symMap, S.wlq.toUpperCase());
     $('#dip-card').hidden = !DP;
@@ -4353,13 +4430,15 @@ defCalc('industry_perf', {
     if (HVV) drawHve(S.wlq.toUpperCase());
     $('#para-card').hidden = !PAV;
     if (PAV) drawPara(S.wlq.toUpperCase());
+    $('#bf-card').hidden = !BFV;
+    if (BFV) drawBf(S.wlq.toUpperCase());
     const doc = st('setups').status === 'ok' ? st('setups').data : null;
     WLD = doc ? doc.date : null;
     const all = wlRows(symMap);
     /* today's triggers on a read from an earlier close: a 3-SETUPS row holding one moves to the triggered part */
     const LT = WLD && WLD < todayNY() ? liveTrigs() : new Map();
     all.forEach((r) => { const ts = LT.get(r.symbol); r.lt = ts || null; if (S.wl === '3-SETUPS' && ts && ts.some((t) => !t.lost)) r.section = 'Triggered today'; });
-    document.querySelectorAll('.tgr-seg[data-k="wl"] button').forEach((b) => { const n = b.dataset.v === 'DIP' ? (DIP && S.wl === 'DIP' ? (S.dipShown || []).length : null) : b.dataset.v === 'EP PULLBACKS' ? (EPPD && S.wl === 'EP PULLBACKS' ? (S.eppShown || []).length : null) : b.dataset.v === 'PARABOLIC' ? (PARAD ? Object.keys(PARAD.rows || {}).length : null) : b.dataset.v === 'HVE' ? (HVED ? hveAll().length : null) : b.dataset.v === 'START DAYS' ? sdCount() : b.dataset.v === 'TREND' ? (doc ? (S.wl === 'TREND' ? all.length : trendSrc(doc).length) : null) : doc && doc.counts ? doc.counts[b.dataset.v] : null; b.textContent = b.dataset.v + (n === null || n === undefined ? '' : ' (' + n + ')'); });
+    document.querySelectorAll('.tgr-seg[data-k="wl"] button').forEach((b) => { const n = b.dataset.v === 'DIP' ? (DIP && S.wl === 'DIP' ? (S.dipShown || []).length : null) : b.dataset.v === 'EP PULLBACKS' ? (EPPD && S.wl === 'EP PULLBACKS' ? (S.eppShown || []).length : null) : b.dataset.v === 'PARABOLIC' ? (PARAD ? Object.keys(PARAD.rows || {}).length : null) : b.dataset.v === 'BULL FLAG' ? (BFD ? Object.keys(BFD.rows || {}).length : null) : b.dataset.v === 'HVE' ? (HVED ? hveAll().length : null) : b.dataset.v === 'START DAYS' ? sdCount() : b.dataset.v === 'TREND' ? (doc ? (S.wl === 'TREND' ? all.length : trendSrc(doc).length) : null) : doc && doc.counts ? doc.counts[b.dataset.v] : null; b.textContent = b.dataset.v + (n === null || n === undefined ? '' : ' (' + n + ')'); });
     drawWlAdd(doc);
     $('#wl-time').textContent = doc ? 'Scan of the ' + fDate(doc.date) + ' close' : st('setups').status === 'error' ? 'Could not load the lists' : '—';
     const rules = wlRules(S.wl, doc && doc.settings), rbox = $('#wl-rules');
@@ -5234,14 +5313,14 @@ defCalc('industry_perf', {
   /* the buys (the user, Nov 3 2026: "so it gets my attention"); the rest are heads-ups. Same list as radar/alerts.py
      TRIGGERS: the 21 EMA retest alone is a heads-up ("not a strong sign by itself"), with the breakout level under it
      (ema21bl) or after 2 closes under the 21 EMA (the undercut & reclaim) a trigger */
-  const TRIGGERS = new Set(['power', 'catalyst', 'basebreak', 'launch', 'reversal', 'laggard', 'breakout', 'flattop', 'retest', 'reclaimbo2',
+  const TRIGGERS = new Set(['power', 'catalyst', 'basebreak', 'launch', 'reversal', 'laggard', 'breakout', 'flattop', 'bflag', 'retest', 'reclaimbo2',
     'ema50', 'push', 'pop', 'gapbase', 'gob1', 'gob3', 'gob5', 'confirm', 's3', 'trend', 'ep', 'ema21bl', 'pmclaude', 'pmcode', 'w200', 'w200close', 'mbo', 'mbo2', 'ema21hold', 'ema50hold', 'epb10', 'epb21', 'epbgr', 'gdb', 'ebd', 'ebdr', 'ebdr2', 'paras', 'parar', 'parac', 'parac2', 'parab', 'parab2', 'hve', 'newsgap']);      /* 🔻 the earnings breakdown and its READY line; the parabolic shorts: the short, its re-entry, the cover */
   /* a ⚡ power day / EP or a 🎯 pattern breakout back in its box (the user, Nov 18 2026; radar/alerts.py BACK_RE): SYM:<kind>backHHMM */
-  const BACKK = /^(power|ep|breakout|flattop|confirm|gapbase|gob1|gob3|gob5|basebreak|pop|s3)back\d{4}$/;
+  const BACKK = /^(power|ep|breakout|flattop|bflag|confirm|gapbase|gob1|gob3|gob5|basebreak|pop|s3)back\d{4}$/;
   const isTrigger = (key, title) => { if (/^(grp|thm):/.test(String(key)) || /^★/.test(title || '') || BACKK.test(String(key).split(':')[1] || '')) return true;   /* a starred alert (Nov 4 2026) too */ const kind = String(key).split(':')[1] || ''; if (kind === 'hve950') return / CONFIRMED/.test(title || '');   /* the 9:50 check of an ON PACE FOR HVE alert: confirmed = loud, faded = quiet */ return kind === 'ema21' ? /UNDERCUT/.test(title || '') : kind === 'retest' ? / \+ /.test(title || '') /* with an EMA at the level (Nov 10 2026); alone a heads-up */ : /^mbo2?back/.test(kind) /* a morning breakout back on (Nov 17 2026) */ || /^ebdback/.test(kind) /* an earnings breakdown back on */ || TRIGGERS.has(kind); };
   /* a few words per kind for the group-move lines (radar/alerts.py KIND_WORDS) */
   const KIND_WORDS = { retest: 'retest holding', zone: 'in the retest zone', ema21: '21 EMA retest', ema21bl: '21 EMA + breakout level', ema21zone: 'at the 21 EMA',
-    breakout: 'breakout', flattop: 'flat top breakout', touch: 'touched the buy point', confirm: 'breakout confirmed', power: 'power day', catalyst: 'catalyst gap', basebreak: 'base high cleared',
+    breakout: 'breakout', flattop: 'flat top breakout', bflag: 'bull flag breakout', touch: 'touched the buy point', confirm: 'breakout confirmed', power: 'power day', catalyst: 'catalyst gap', basebreak: 'base high cleared',
     launch: 'launch', reversal: 'reversal launch', laggard: 'laggard launch', reclaimbo: 'back over its breakout level', reclaimbo2: 'breakout undercut & reclaim',
     ema50back: 'back over the 50 EMA', ema50: '50 EMA undercut & reclaim', push: 'push', pop: 'pop', gapbase: 'gap out of base', gob1: 'gap out of base', gob3: 'gap out of base',
     gob5: 'gap out of base', s3: '3-SETUPS trigger', trend: 'TREND trigger', ep: 'episodic pivot', w200: 'W crossing the 200', w200now: 'W over the 200', w200close: 'W closed over the 200', early: 'early gap', near: 'gapping to the buy point', mbo: 'morning breakout', mbo2: 'breakout, not in trend', bolight: 'over the buy point on light volume', bowide: 'breakout, the day\'s low far',
@@ -5379,6 +5458,7 @@ defCalc('industry_perf', {
       if (/ PARABOLIC GAP UP/.test(tt)) return 'Parabolic gap up' + sp + ', short watch';
       { const m = / BLOW-OFF SHORT(?: 2nd)? - lost (previous day high|VWAP)/.exec(tt); if (m) return 'Blow-off short' + sp + ', lost ' + (m[1] === 'VWAP' ? 'V wap' : 'previous day high'); }      /* "Blow-off short, I O N Q, lost previous day high" (Dec 5 2026) */
  }
+    if (/ BULL FLAG BREAKOUT/.test(String(b.title || ''))) return 'Bull flag breakout' + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + volSay(full);      /* "Bull flag breakout, U, volume 0.8 times" (Dec 8 2026, test) */
     if (/ FLAT TOP BREAKOUT/.test(String(b.title || ''))) return 'Flat top breakout' + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + volSay(full);      /* "Flat top breakout, P T R N, volume 0.7 times" (Dec 6 2026) */
     { const m = / (HVE|HVIPO) CONFIRMED\b/.exec(String(b.title || ''));       /* the 9:50 check: "H V E confirmed, S H A Z, volume 2.4 times" */
       if (m) return (m[1] === 'HVE' ? 'H V E' : 'H V I P O') + ' confirmed' + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + volSay(full); }
@@ -5532,7 +5612,7 @@ defCalc('industry_perf', {
     ['b', '↩️', 'Pullback entries'], ['h', '👀', 'Heads-ups'], ['g', '👥', 'Groups & news'],
     ['z', '↓', 'Dropped out']];     /* what left its trigger box (the user, Nov 30 2026: "if they dropped out of box, we need get either in log, or another box ... headsup is headsup not failure"): silent, no mute button; back in its own box when it holds again */
   const BOX_OF = { power: 'e', catalyst: 'l', launch: 'l', stars: 'l', reversal: 'l', laggard: 'l',
-    breakout: 'p', flattop: 'p', confirm: 'p', gapbase: 'p', gob1: 'p', gob3: 'p', gob5: 'p', gob950: 'p', gob2x: 'p', gobopen: 'p', basebreak: 'p', pop: 'p', s3: 'p', trend: 'p',
+    breakout: 'p', flattop: 'p', bflag: 'p', confirm: 'p', gapbase: 'p', gob1: 'p', gob3: 'p', gob5: 'p', gob950: 'p', gob2x: 'p', gobopen: 'p', basebreak: 'p', pop: 'p', s3: 'p', trend: 'p',
     ep: 'e', epr10: 'e', epb10: 'e', epr21: 'e', epb21: 'e', eprgr: 'e', epbgr: 'e', gdr: 'e', gdb: 'e',     /* EP pullbacks in the ⚡ box (the user, Nov 23 2026: "same box") */
     hve: 'e', hve950: 'e',     /* on pace for its highest volume ever, and its 9:50 check: ⚡ too (the user, Dec 1 2026: "alert inside ep box") */
     parag: 'd', paras: 'd', parar: 'd', parac: 'd', parac2: 'd', parab: 'd', parab2: 'd',     /* parabolic shorts: in 🔻 Shorts with the earnings breakdowns (the user, Nov 28 2026: "lets do shared box") */
@@ -6238,9 +6318,9 @@ defCalc('industry_perf', {
           /* 🎯 Pattern breakouts the same way (the user, Dec 1 2026: "we have added types for heads up and dropped out, i want you do same for patterns box") */
           /* ⚡ Episodic pivots the same way (the user, Dec 1 2026: "hve alerts would in in episodic box and sub type", "1# do it"): Power day, EP, EP pullback, HVE */
           const EK = { power: 'power', ep: 'ep', epr10: 'epp', epb10: 'epp', epr21: 'epp', epb21: 'epp', eprgr: 'epp', epbgr: 'epp', gdr: 'epp', gdb: 'epp', hve: 'hve', hve950: 'hve' };
-          const PK = { breakout: 'bo', basebreak: 'bo', flattop: 'flat', confirm: 'conf', gapbase: 'gob', gob1: 'gob', gob3: 'gob', gob5: 'gob', gob950: 'gob', gob2x: 'gob', gobopen: 'gob', pop: 'pop', s3: 's3', trend: 'trend' };
+          const PK = { breakout: 'bo', basebreak: 'bo', flattop: 'flat', bflag: 'bflag', confirm: 'conf', gapbase: 'gob', gob1: 'gob', gob3: 'gob', gob5: 'gob', gob950: 'gob', gob2x: 'gob', gobopen: 'gob', pop: 'pop', s3: 's3', trend: 'trend' };
           const HK = { start: 'start', newsgap: 'news', early: 'early', near: 'early', ema21zone: 'e21', zone: 'zone', reclaimbo: 'back', rangebo: 'range', gob950: 'gob', gob2x: 'gob', ebdr: 'short', ebdr2: 'short', parag: 'short' };
-          const TY = code === 'e' ? [['power', 'Power day'], ['ep', 'EP'], ['epp', 'EP pullback'], ['hve', 'HVE'], ['other', 'Other']] : code === 'p' ? [['bo', 'Breakout'], ['flat', 'Flat top'], ['conf', 'Breakout confirmed'], ['gob', 'Gap out of base'], ['pop', 'Pop'], ['s3', '3-SETUPS'], ['trend', 'TREND'], ['other', 'Other']] : code === 'z' ? [['touch', 'Touched buy point'], ['e21', '👀 21 EMA heads-up'], ['o', '📈 Morning'], ['n', '📊 Not in trend'], ['p', '🎯 Pattern'], ['l', '🚀 Launch'], ['e', '⚡ EP'], ['b', '↩️ Pullback'], ['d', '🔻 Short']]
+          const TY = code === 'e' ? [['power', 'Power day'], ['ep', 'EP'], ['epp', 'EP pullback'], ['hve', 'HVE'], ['other', 'Other']] : code === 'p' ? [['bo', 'Breakout'], ['flat', 'Flat top'], ['bflag', 'Bull flag'], ['conf', 'Breakout confirmed'], ['gob', 'Gap out of base'], ['pop', 'Pop'], ['s3', '3-SETUPS'], ['trend', 'TREND'], ['other', 'Other']] : code === 'z' ? [['touch', 'Touched buy point'], ['e21', '👀 21 EMA heads-up'], ['o', '📈 Morning'], ['n', '📊 Not in trend'], ['p', '🎯 Pattern'], ['l', '🚀 Launch'], ['e', '⚡ EP'], ['b', '↩️ Pullback'], ['d', '🔻 Short']]
             : [['start', 'Start day'], ['news', 'News gap'], ['early', 'Early gap'], ['e21', '21 EMA'], ['zone', 'Retest zone'], ['back', 'Back over level'], ['range', 'Falling range'], ['gob', 'Gap out of base'], ['short', 'Short ready'], ['other', 'Other']];
           const tyOf = code === 'e' ? (x) => (/^[^—]* POWER DAY/.test(x) ? 'power' : EK[lineKey(x).split(':')[1] || ''] || 'other') : code === 'p' ? (x) => PK[lineKey(x).split(':')[1] || ''] || 'other' : code === 'z' ? (x) => (/:touch$/.test(lineKey(x)) ? 'touch' : /:ema21zone$/.test(lineKey(x)) ? 'e21' : boxOf0(x)) : (x) => HK[lineKey(x).split(':')[1] || ''] || 'other';
           const TKEY = code === 'e' ? 'radar-alerts-eptype' : code === 'p' ? 'radar-alerts-pattype' : code === 'z' ? 'radar-alerts-droptype' : 'radar-alerts-headtype';
