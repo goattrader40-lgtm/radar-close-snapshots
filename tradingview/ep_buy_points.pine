@@ -173,7 +173,7 @@ f_ep(isEP, e10, e21, adr, zHi, zHc, zMon) =>
         cont21 := first21 == 0                        // touched on this day: the next morning is its continuation
         ok21 := n <= N21 and not out21 and (first21 < 0 or cont21)
         prior21 := cont21 ? low[0] : na
-        contGR := not na(ztl) and low[0] <= ztl         // touched on this day: the next morning has its 9:30 continuation
+        contGR := jj >= 1 and not na(ztl) and low[0] <= ztl         // touched on this day: the next morning has its 9:30 continuation
         okGR := n <= N21 and not outGR and touchGR < 2
         if firstGR >= 0
             priorGR := low[firstGR]
