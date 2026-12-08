@@ -94,6 +94,13 @@ alone.
   bottom 20%: ZETA Dec 3 at its Nov 13 high; U Dec 2 stays). The Dec 7 list re-read: Ready U 50.68, BB, FIGS, FROG, FTRE,
   SRRK, XNCR; Forming 17 (ELVN, XMTR moved down); BHVN, RPD, ZETA out. U Dec 3 Forming, Dec 4 Ready 51.73, Dec 7 Ready 50.68.
   Weak spot: RPD 76% vs FROG 73% is a thin line. Legend + rules workbook updated. 2-year check not run (not asked).
+- **LIVE (the user's "go live", Dec 7 2026 ~11 PM ET; main 17d7305, fast-forward of test/bf-spike): BULL FLAG the spike has to
+  hold.** The user on the new list: CRWD "its not flag formation!!!", ENTG "not a flag formation", NXPI / OKTA / ZS "same"
+  (charts: one big Dec 3 up day given back in 2 days). scanner/bullflag.py SPIKE_ADR: when the top or the day before it was a
+  green day up 1+ ADR close-to-close, a close under that day's low = no flag (CRWD Dec 3 +13.5%, Dec 7 245.47 < 259.67; ENTG
+  +11.1%, 152.73 < 155.48; NXPI just under, -0.06 ADR; OKTA -1.28; ZS -0.78). PRCT (Dec 3 +8.9%, 1.01 ADR over) and ELVN stay.
+  The Dec 7 list: Ready U 50.68, BB, FIGS, FROG, FTRE, SRRK, XNCR; Forming 12; out CRWD, ENTG, NXPI, OKTA, ZS (+ BHVN, RPD,
+  ZETA). U and AMC examples read as before. 60-session history not re-run for this rule.
   FIRST CHECK: Tue Dec 8 BULL FLAG BREAKOUT alerts for the Ready names; setups/bullflag.json after the Dec 8 evening scan; the first live BULL FLAG BREAKOUT in 🎯 "Bull flag".
 
 ## Status at the end of the session "Radar: LSCC retest alerts question (Dec 7)" (Mon Dec 7 2026; session_01PkbDan6QyzJbyk6PyxLfa1)
