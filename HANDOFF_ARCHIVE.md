@@ -6,6 +6,12 @@ and when something was decided. /wrapup adds newer sections at the top, under th
 
 ## Index (date · section)
 
+- Dec 7 2026 · Status at the end of the session "Radar: RBLX pre-market news (Dec 7)" (Mon Dec 7 2026; session_01PkbDajVfsYSGeA11SfQ1LS)
+- Dec 7 2026 · Status at the end of the session "Radar: SHOP episodic pivot timing (Dec 7)" (Mon Dec 7 2026; session_01PkbDak8iaUT37B5DwxDno3)
+- Dec 6 2026 · Status at the end of the session "Radar: flat top breakout + retest band (Dec 6)" (Sun Dec 6 - Mon Dec 7 2026; session_01PkbDaicvuzNiEzUigmVFCf)
+- Dec 6 2026 · Status at the end of the session "Radar: ADMA 21 EMA retest question (Dec 6)" (Sun Dec 6 - Mon Dec 7 2026; session_01PkbDahzwwwvEqohMCFKGGq)
+- Dec 5 2026 · Status at the end of the session "Radar: TradingView alerts question (Dec 5)" (Sat Dec 5 - Sun Dec 6 2026; session_01PkbDahuMMr8Vvg7L2qQjhr)
+- Dec 5 2026 · Status at the end of the session "Radar: parabolic short QNT/RGTI/INFQ (Dec 5)" (Sat Dec 5 2026; session_01PkbDajWR2fhkDdiY8sMfdm)
 - Dec 5 2026 · Status at the end of the session "Radar: gap-day pullback to 1M high trigger (Dec 5)" (Sat Dec 5 2026; session_01PkbDajKnKHTYa7mKH6c63B)
 - Dec 5 2026 · Status of the session "Radar: FFIV alert check (Dec 5)" (Sat Dec 5 2026; session_01PkbDam8SzPBkCEqJ9bSaSb)
 - Dec 5 2026 · Status of the session "Radar: PD earnings/pre-market + blank Gainers (Dec 5)" (Sat Dec 5 2026; session_01PkbDaiwkjphQ2Kbz3th1ZR)
@@ -122,6 +128,235 @@ and when something was decided. /wrapup adds newer sections at the top, under th
 - Nov 1 2026 · Status at the end of the session before (Nov 1 2026, evening)
 - Nov 1 2026 · Tests run on Nov 1 2026 (test/pb1h)
 - Nov 8 2026 · Lines replaced in HANDOFF.md on Nov 8 2026 (the Session routine now says /start and /wrapup)
+
+## Status at the end of the session "Radar: RBLX pre-market news (Dec 7)" (Mon Dec 7 2026; session_01PkbDajVfsYSGeA11SfQ1LS)
+
+- **Answered**: RBLX Dec 7 got no 9:20 NEWS GAP: +7.0% ($63.92) at 9:21 on "BofA upgrade"; the 8:45 reason ended "no company
+  news", so read_845 made it SECTOR news, which needs 8%+. Its 9:31 EARLY / 9:35 POWER DAY said only "news? no earnings".
+  The user: "the was company news realted to ai tools": no Roblox release that day (web check); the AI tools were BofA's
+  reason, in the 7:01 InvestorsHub headline "... Upgrades Stock to Buy, Citing AI Game Development Tools", kept in
+  news_seen.json but never shown (the opinion filter reads "Stock to Buy" as "stocks to buy"; the filter is unchanged).
+- **LIVE (the user's "go live", Mon Dec 7 2026; main 0c89611, merge of test/analyst-news 60ccd32)**: (A) an analyst action
+  (upgrade / downgrade / initiation / price target / analyst in the 8:45 catalyst) is the stock's own news (radar/alerts.py
+  read_845, moved there from newsgap.py; the grading's "; no company news" dropped); (B) the EARLY title says "on news" /
+  "(sector news, no earnings)" and its text and the end of the POWER DAY text carry the news (alerts.news_of: the 8:45 read,
+  else the code's own news; nothing found = "news?" as before; earnings and the under-50 EMA EARLY as before; CATALYST GAP
+  unchanged: offered, no answer); (C) radar/codegrade.py best_headline adds an analyst's reason from a later report of the
+  same action ("citing / says / sees / amid / thanks to / due to"), any of the day's headlines. Replay of Dec 7: 9:21 "RBLX
+  NEWS GAP +7.0% pre-market · ABOVE 1M HIGH" (news (8:45): BofA upgrade ..., citing AI Game Development Tools), 9:31 "RBLX
+  EARLY: power-day gap on news", 9:35 POWER DAY + the news line; MOD / TDS / LEU unchanged, SHOP / FFIV / WGS / PD still
+  "news?"; agreed examples same as main. Rules workbook: NEWS GAP row and the code news row.
+- **First check**: the next analyst-upgrade gapper of 5%+ on the watch list gets its NEWS GAP at 9:20-9:29 and "on news" at 9:31.
+- **Outage Dec 7, 2:25-3:13 PM ET: no live prices, no alerts.** The day job hit its time limit at 2:30 PM and started its copy
+  as every day; GitHub never started it (run 47900855188 "queued" with no job, as every run made on the repo 2:22-2:30 PM:
+  2 Follow picks, a pages build; cancel and force-cancel both refused: "not queued yet"). A new day job started by hand at
+  3:13 PM ran at once (the stuck run doesn't block the radar-day group); picks.yml re-run by hand too.
+- **LIVE (the user's "go live", Mon Dec 7 2026; main b9703c3, merge of test/alert-handover 1e5a2e4): the Alert guard**
+  (.github/workflows/watchdog.yml, radar/watchdog.py; the user: "how we can fix this that this kind of stuff doesnt happen
+  no more", "I want you to fix it", no phone message). Every 10 minutes (cron */10 13-21 UTC Mon-Fri; the script keeps
+  9:35 AM-4:05 PM ET on trading days): live.json 12+ minutes old and no radar-day run in progress (or asked for in the last
+  8 minutes) -> starts radar-day mode=day. No message, a log line only. Tested on the Dec 7 times (2:40 PM: starts it;
+  2:32: waits; a running job: left alone; weekend / pre-market / after 4:05: nothing); first manual run on main: success.
+  FIRST CHECK: its scheduled runs show in Actions ("Alert guard") every ~10 minutes Tue Dec 8.
+- **Answered, no change (SAIL Dec 7)**: EP gap retest READY 14:00 (13:55 candle, low $24.42, zone $23.91-24.41), BUY 14:15
+  ($24.52 over 14:10's prior high $24.45, stop $24.33); the rule has no VWAP (Dec 3 / Dec 5). The base-breakout retest
+  heads-up 14:05 ($24.39, level $23.91-24.41, 10 EMA $24.04): its BUY = a 15-minute close over the previous candle's high,
+  the last touch close, $23.91 and VWAP, or the 3:45 PM backup; a log line only (the same level as the 14:15 gap BUY). The EP
+  10 / 21 EMA plays were off: low $24.33 under the EP day's low $24.53.
+- **Open (the user, Dec 7: explain first)**: the EP gap retest BUY's 5-minute candle must be part of a 15-minute candle that
+  did not touch the zone (SAIL 14:15: its 14:00-14:15 candle was still in the zone). A buy-point change: show SAIL Dec 7,
+  BOX Dec 3, ZS Nov 25 with it, then ask about the 2-year check (radar-tools `bars` for those days failed on Dec 7 at the
+  bars step; re-run). Also offered, no answer: the news line in CATALYST GAP alerts.
+- **LIVE (the user's "go live", Tue Dec 8 2026 evening, without the 2-year check: offered and recommended, not asked for):
+  the 15-minute rule** (radar/epp.py check_zone5 clear15; alerts.py eppgr_items passes clear15=True; READY text says "in a
+  15-minute candle that hasn't touched the zone"; rules workbook gap retest row). SAIL Dec 7 through eppgr_items: READY only,
+  no BUY. The details as built on test:
+  Built on test/gapretest-15 (c238087): the 15-minute rule above (radar/epp.py check_zone5 clear15, CLEAR_15;
+  eppgr_items only, the gap day unchanged; NOTE: c238087 also holds the news change below, already live: take only
+  radar/epp.py, its alerts.py call (clear15=True not added yet in eppgr_items) and the workbook's gap retest text).
+  Replay (radar-tools `bars`, probe_minbars fixed there: the daily request capped 16 minutes before now): SAIL Dec 7 no BUY
+  (was 2:10 candle $24.52, stopped 2:25); BOX Dec 3 11:15 $48.37 (was 11:05 $48.17); ZS Nov 25 1:35 PM $225.79, stop $214.54
+  (5% risk; was 9:50 $223.53, stopped 10:10). 2-year check recommended (a buy-point change), waiting for the user's yes.
+- **LIVE (the user's "go live", Tue Dec 8 2026, after the close; main 69df5a5): "no news found" instead of "news?"** (the user:
+  "if there's no news, it cannot say news"): EARLY title "(no news found)"; CATALYST GAP "CATALYST GAP: news / sector news /
+  no news found", the news line at the end of its text (alerts.news_of). SHOP Dec 7 9:35: "SHOP CATALYST GAP: no news found,
+  over its 50 EMA & 200 SMA". The page's own CATALYST GAP line (docs/index.html, Launches) still says "news?" (not touched).
+
+## Status at the end of the session "Radar: SHOP episodic pivot timing (Dec 7)" (Mon Dec 7 2026; session_01PkbDak8iaUT37B5DwxDno3)
+
+- **Answered, no change (SHOP Dec 7)**: the EPISODIC PIVOT came at 9:43 because SHOP opened under its 21-day closing high
+  ($152.06, opened ~1.9% under), so the rule (Nov 21, KD Nov 4) needs the price over that level AND over the 3-minute opening
+  range high ($153.35 = the highest HIGH of the 9:30-9:32 1-minute bars, not a close). 9:35 $151.41 under both (CATALYST
+  GAP); 9:42 $152.83 over the level, under the ORH: the alert then was "2nd trigger: base high $152.59 cleared", not the EP;
+  9:43 $153.50 over both. The alerts read the live price (inside the candle), not a 3-minute candle's close: the user saw the
+  break on the 9:42-9:45 candle at 9:45. Asked the user to check their first 3-minute candle's high is $153.35 (no answer).
+  A finished-candle rule for the EP would be a rule change (offered, not asked for).
+- **LIVE (the user's "go live", Mon Dec 7 2026; main 5e73104, merge of test/ep-days; 290d32a): the column "Days since EP"**
+  (the user: "make me column, shows days since ep (if its premarket it has to count yesterday as well)", in the Pre-market
+  tab, the pre-market scanner and the Watchlist; "i only need first 20 days"; "do column"). scanner/launch.py write_ep_days
+  (evening scan, with --watchlist) -> setups/ep_days.json {date, max_days 20, rows: symbol -> [EP day, sessions to that
+  close]}: the 1-EP/GAP rule (EP-GAPUP-BREAKOUT or EP-UNDER-50) on every stock of the scan, plus the 1-EP/GAP list's day
+  (hand adds), the newer. docs/index.html epAgo + catalog column 'epdays' (every stock table's "+ Add a column", so also +
+  Filter); 0d = the EP is the last close, +1 on a weekday after the file's date (pre-market included: Friday's EP reads 1d on
+  Monday); past 20 blank; hover = the EP day. Market holidays are not known to the page (a holiday weekday adds 1 early).
+  A display only. Tested on the setupsdry run (Friday's close, 64 stocks): Pre-market scanner DOCU 1d, IONQ/RGTI/PANW/SAIL/
+  FFIV 2d, HPQ 7d; Watchlist DLTR 8d, LIND 5d, TMDX/FROG 20d; no page errors, also on the merged page. setups/ep_days.json
+  was committed from that dry run so it works today; tonight's scan rewrites it. radar-tools setupsdry now also publishes
+  ep_days.json to radar-data (dry only; its Run step is at GitHub's 21000-character expression limit: a comment was shortened
+  to make room). Rules workbook row "Days since EP". FIRST CHECK: Tue Dec 8 pre-market, the column reads Monday's EPs as 1d.
+
+## Status at the end of the session "Radar: flat top breakout + retest band (Dec 6)" (Sun Dec 6 - Mon Dec 7 2026; session_01PkbDaicvuzNiEzUigmVFCf)
+
+- **LIVE (the user's "go live", Mon Dec 7 2026; main 7ba863b, merge of test/flat-top): the FLAT TOP BREAKOUT and its
+  retest on the flat-top band, ONLY the lone-wick case.** The user: "we do have our engine reads flat top breakout ... this
+  is just extra thing" (a flat top that IS the base high stays the engine's own base breakout + FLAT BASE tag, unchanged);
+  "12 November was advancing ... inside the base from November 16 all the way to November 30th" (tries count only inside the
+  base: from the base's high = the end of the advance, not a 45-day lookback, which had called PTRN Nov 12 a flat top
+  breakout of 20.74 from Sep 11 / Sep 22 / Nov 11); "everything stays as it" (the retest zone depth stays today's 1.5 ADR).
+  scanner/launch.py flat_top (3+ tries within 0.25 ADR inside the base, days in a row = one try, the lone wick = the base's
+  high day 0.25 ADR+ over every later high, closed back under, left out whole; band = the tries' highest close to their
+  highest high), flat_break (a close over the band top, then the launch / base breakout within 5 sessions, closes held:
+  rlv = the band, 4th field "flat"), zone = band top down to 1.5 ADR (L flat_zone_adr) under the band bottom, nothing over
+  the top; row fields flat_top (only with a wick) / retest_flat; S3_LIVE and gob_watch rows carry flat_top. radar/alerts.py
+  find_flat_top (key SYM:flattop, trigger, gob_rows = Launches, 3-SETUPS, list stocks; from 9:31; ADR 4%+; any volume,
+  the pace in the text; found again while over the band top, else Dropped), the retest texts say "(flat-top band)".
+  Portal: 🎯 box, its own "Flat top" tab, voice "Flat top breakout, P T R N, volume 0.7 times", BACK ON like breakouts,
+  end-of-day level "over the flat top $X", legend. Rules workbook rows A1 FLAT TOP BREAKOUT, B1 "Retest level after a
+  flat top breakout"; alert log sheets "Breakout & retest" (the flat-top block) and "Read-out order" (step 8).
+  PTRN: band $20.71-21.00 (tries Nov 13-16, 18-19, 23-24; Nov 12 wick $22.19 left out); Dec 1 first trade over $21.00 at
+  12:45 PM, closed $21.36 on 0.7x; retest level 20.71-21.00 from Dec 1 (was 21.36-22.19 from Dec 2); Dec 4 touch 9:33,
+  low $20.71 at 9:53, 10:00 15-minute candle closed $21.75 = BUY, stop $20.71. Agreed examples: all 520 days as on main.
+  2-year check (scanner/probe_flattop.py, radar-tools cmd `flattop` -> radar-data probe_flattop.json; Dec 2024 - Dec 2026,
+  4%+ ADR): 443 alerts, 0.9 a day (max 8), ran 10% / 20% in 20 days 52% / 27%, failed in 5 days 44% (closed over the band
+  34%); retest BUYs 65 (0.13 a day), 54% / 29%, fail 60%, about 0 R (zone 1.5; 0.25 and 0.5 were worse). Engine's own for
+  comparison: breakout 47% / 21% / 37%, retest 47% / 21% / 52%.
+- **First checks**: the Dec 7 evening scan's launch.json rows with flat_top (wick cases only); the first live FLAT TOP
+  BREAKOUT in 🎯 "Flat top" tab and its voice; the alert log Excel's sheets after the evening run.
+- Claude's mistakes this session (don't repeat): too many questions with jargon (zone, band, ADR) when the user's prompt
+  already answered them; a 45-day lookback instead of "inside the base"; firing on every flat top instead of only the extra
+  (wick) case.
+
+## Status at the end of the session "Radar: ADMA 21 EMA retest question (Dec 6)" (Sun Dec 6 - Mon Dec 7 2026; session_01PkbDahzwwwvEqohMCFKGGq)
+
+- **Answered, no change (ADMA Dec 4)**: its only alert was the 9:37 21 EMA heads-up ($13.22, 21 EMA $13.07). The code's read,
+  agreed by the user: base Nov 13-23, top $14.20 (Nov 18 wick), level $13.72 (bodies' top), breakout Nov 25 (close $14.23);
+  never advanced (needed a close at $14.60 = 1.25 ADR over $13.72), so no retest and no zone alert; Nov 30 failed (closed
+  $13.67, 3 cents over the breakout day's low $13.64, so the code didn't flag it; the user: "that's totally fine", a new base
+  now). The 21 EMA setup waits 3 days after the last high (Nov 30 $14.50): set Dec 3 evening, so Dec 1-3 touches got nothing.
+  The user's "5 days old" (a base top 5+ sessions old): they will think about it, no change. The zone, its 1.5 ADR undercut
+  room and the 1 ADR close that ends it were explained (Excel sheet "Breakout & retest"); the user's EP-band idea
+  ($13.21-13.77) was dropped by the user.
+- **LIVE (the user's "go live", Mon Dec 7 2026 4:59 PM ET; main 754d42f, fast-forward of test/ema21-drop): the 21 EMA
+  heads-up in true state at the close.** The user: "if it goes to the drop box, which means ... it's not valid". From 4:00 PM
+  the job (radar/alerts.py ema21_close) moves a today "at its 21 EMA in the base" heads-up whose stock closed under the 21 EMA
+  it was alerted on to ↓ Dropped out (alerts.json lost, why close21, price, ema21): line "out 4:00 PM at $12.97 · closed under
+  its 21 EMA $13.07", tab "👀 21 EMA heads-up"; the alert log Excel's End of day = Dropped (radar/alert_log.py); closed over
+  it = stays a heads-up. Replayed Dec 4 (Playwright on the page with Dec 4's alerts as today's, no page errors): ADMA, REAL
+  dropped; BRKR, BHVN, GH, BLLN stay. Rules workbook row "Alert boxes hold what holds". Went live after today's close, so
+  Mon Dec 7 ran the old code (it would have dropped PRM, ORKA, MAZE, ZETA, KTB, LION, GLOB, SEI, ABCL; ADMA stayed: 3:45 PM
+  "21 EMA RETEST holding" $13.08, closed $13.15 over $13.06). **FIRST CHECK: Tue Dec 8 after 4:00 PM**, alerts.json lost has
+  close21 entries and the portal's ↓ Dropped out shows them.
+
+## Status at the end of the session "Radar: TradingView alerts question (Dec 5)" (Sat Dec 5 - Sun Dec 6 2026; session_01PkbDahuMMr8Vvg7L2qQjhr)
+
+- Questions first; later the alert log columns went live (below).
+- **Answered**: TradingView has watchlist alerts (one condition checks every name of a list; about 2 on Premium, 10 Expert,
+  15 Ultimate), but it doesn't scan the whole market and alert on its own: a screen has to be copied to a watchlist by hand.
+- **Answered (the 9:20 / 9:31 gap alerts and the 1-month word)**: they check the launch watch list + ep_watch (Dec 3
+  evening: 870 + 134 names), not every stock. The list is built from the previous day's close: liquid ($10+, $20M+ and
+  700K+ a day, ADR 3.5%+), no more than 60% under the 200 SMA, **no upper limit** (power_ext200 = no limit, the user Nov 10);
+  a stock that launched in the last 20 days is on ep_watch (no 200 SMA rule). 9:20 NEWS GAP: 5%+ pre-market with its own
+  news (8%+ with none, $10+); 9:31 EARLY: a 5%+ gap. Claude first said "25% under to 50% over" from a stale code comment
+  and corrected it (open item below).
+- **S Dec 4** got the alerts: 9:20 NEWS GAP +9.5% $29.09, 9:31 EARLY power-day gap +10% opened over its 21-day closing
+  high $26.58, 9:35 POWER DAY, 9:36 HVE (the 1M title word went live the next day). **FTNT Dec 4** got none: on ep_watch
+  (launched Dec 3, B, buy point $197.13), pre-market +1.5% $167.10, opened $169.72 (+3%, under the 5% gap rule), closed
+  $178.25 +8.3% on 1.8x: a day-long move over yesterday's high that nothing watches.
+- **Proposed, waiting for the user's numbers (explain first, no code)**: a 2ND DAY BREAKOUT alert: a stock that broke out
+  in the last 10 days goes over yesterday's high 9:35-3:30, up 3%+ on the day, volume pace 1.5x+, once a day, with the 1M
+  tag (maybe after the 5-minute opening range high). It would also cover CALY Dec 4. No 2-year check needed (an alert).
+  Build on a test branch, replay FTNT and CALY Dec 4 first.
+- **LIVE (the user's "Go live", Sun Dec 6 2026; main 22239dd, merge of test/alertlog-cols): the alert log Excel
+  (logs/alerts/alerts_log.xlsx) gets End of day, Theme / group, Group rank and RS columns, and a sheet "Read-out order".**
+  The user: "i need to see tickers theme as a column, and rs of ticker, and rating of group, and column if end of day that
+  trigger dropped out or kept" (VERX Dec 4 dropped out, no column showed it); "i didnt asked dropped time column, dropped at
+  columns. Delete them". radar/alert_log.py: the day file now keeps the job's lost / back / hold / ebd_stopped and a ranks
+  snapshot (the launch.json committed before 9:25 AM ET that day: the ranks the alerts saw; radar/alert_log.sh fetches 8
+  days of main's history). End of day = Dropped / Held / heads-up as the portal's boxes (a failed try, "touched its buy point,
+  back under", gob950 OUT, gobopen, hve950 faded = Dropped; hve950 CONFIRMED = Held). Theme / group = the best-ranked of its
+  themes and industry group, a "· other" group only with no ranked theme. Dec 4 re-saved with its state: 71 Dropped, 29 Held,
+  59 heads-up (VERX breakout Dropped, PD power Dropped, S power Held; S Cybersecurity ★ Top #1/113 RS 96). "Read-out order"
+  sheet (the user: "put that into excel in new sheet so i dont ask next time"): the portal's voice order from docs/index.html
+  announce() / BOX_RANK: keep it in step when that changes. The job ran on main (success). FIRST CHECK Mon Dec 7 evening.
+- **LIVE (the user's "earning tab thing go live", Sun Dec 6 2026; main 04ed31b, merge of test/er-theme-tag): the Earnings
+  tab shows the tag under the ticker (as the other tabs, addRole), and its Group rank column shows a ranked theme over an
+  industry's "· other" leftover group (docs/index.html grBestEr; the other tabs keep grBest)**. The user, GTLB: "its tag not
+  shown, plus theme is wrong (old one)": Software · other #40/211 (#8/47, no tag) -> AI Software & Data #32/117 #1/10, Top
+  leader; also PVH, AEO, NTAP, PATH moved off "· other". Playwright on the merged page: GTLB row as above, no page errors.
+  Rules workbook row "Earnings tab" (G2).
+- **LIVE (the user's "Go live", Sun Dec 6 2026; merge of test/excel-retest-sheet): the alert log Excel's sheet "Breakout &
+  retest"** (the user: "add to excel, so i dont ask again"): base high (bodies' top = the level; wick high = zone top),
+  breakout (a close over the wick high), band, zone (1.5 ADR under the bodies' top to the wick high), pullback candidate (a
+  close 1.25 ADR over the bodies' top, then a low 1.5 ADR under the high), touch, 15-minute BUY, 3:45 PM backup, retest
+  held, with PTRN Dec 2-4. Keep radar/alert_log.py in step with scanner/launch.py and radar/epp.py check_level15.
+- **LIVE (the user's "fix it", Sun Dec 6 2026; main c4ada2e): code notes only, no rule changed**: the stale 200 SMA
+  comments in scanner/launch.py (watch list) and radar/alerts.py (header, find_early) now say the live rule: no upper limit
+  since Nov 10, down to 60% under, the power-day / EP gap has no 200 SMA rule.
+- **Decided (the user, Dec 6 2026: "power day part of episodic pivot")**: no change; a power day keeps the words "episodic
+  pivot" in its read-out / combined line.
+- 2ND DAY BREAKOUT proposal as told to the user Dec 6 (FTNT daily: Dec 3 O159.03 H170.31 C164.58 2.0x, a 7.6% gap, no EP
+  because 2.0x < 2.2x; Dec 4 O171.17 H179.28 C178.25 1.9x): stocks launched / EP-gapped in the last 10 days, trigger over
+  the previous day's high after the 5-minute opening-range high breaks, 9:35-3:30, up 3%+, pace 1.5x+, once a day. Waiting
+  for the user's numbers and "test it".
+- **AGREED Dec 6, LIVE Dec 7 2026 (see the session above; only the lone-wick case, zone 1.5 ADR): FLAT TOP BREAKOUT and the
+  flat-top band for retests** (PTRN: "that purple zone is the retest zone, wick is way disconnected from base"). (1) flat top
+  = 3+ tries of one ceiling inside the base, a try = a high within 0.25 ADR of it (ADR, not %; days in a row = one try, as
+  flat_touches); (2) a lone wick day (poked higher once, closed back in the base, never tried again) is left out whole: PTRN
+  Nov 12 (H 22.19, O 21.09, C 20.95); (3) band = the tries' highest close (bottom) to their highest high / body (top): PTRN
+  $20.71 (Nov 23 close) - $21.00 (Nov 13); (4) alert FLAT TOP BREAKOUT when the price trades over the band top, no gap
+  needed, the volume pace stated, no minimum: PTRN Dec 1 (opened 20.32, closed 21.36, 0.7x); (5) the retest rules on this
+  band, touch zone = the band top down to X ADR under the band bottom (the low has to reach the band top: nothing over it
+  counts; the user: "it has to touch top so adr only for bottom"): test X = 0.25 and 0.5 against today's (1.5 under / 0.25
+  over); PTRN Dec 4 low 20.71.
+  Today's code: launch rlv (scanner/launch.py ~1826) takes the day before the breakout into the bodies' top (PTRN $21.36 =
+  Dec 1's close). The user trades 4%+ ADR names only (FYI; retests start at 3.5%).
+- **Answered**: read-out order (now in the Excel sheet); PTRN Dec 4 RETEST BUY (15-min) came at 11:19 for the 10:00
+  candle (closed $21.75 over the 9:45 high $21.50, the last touch close $21.24, the level $21.36, VWAP): the rule went live
+  10:32 AM and the day job ran its 8:24 AM code until another session restarted it at 11:19 (one-time, go-live day).
+
+## Status at the end of the session "Radar: parabolic short QNT/RGTI/INFQ (Dec 5)" (Sat Dec 5 2026; session_01PkbDajWR2fhkDdiY8sMfdm)
+
+- **Answered, no change**: no PARABOLIC SHORT on Fri Dec 4: QNT was on the Dec 3 list (need open $63.81) but opened $53.66
+  (-4.4%, "gap under 3%"); RGTI (+35% in 3) and INFQ (+39%) were never on it (rule 50%+ in 3, 130%+ over the 20-day low).
+- **LIVE (the user's "go live", Sat Dec 5 2026; main 4b9eb82, merge of test/blowoff-short): the BLOW-OFF SHORT, a new rule,
+  NOT studied on history** (the user said go live without the 2-year check; offered, unanswered). The user: "whole logic
+  was to [short] the day after blow off day when it opens lower then advances then fades"; "1st lower high then above
+  pdh, then pdh break down"; "i need only 1st alert on readout ... 2nd alert could be in log (and in box)"; "we go 5min
+  chart closing below". radar/para.py BLOWOFF / blowoff_row / check_blowoff; scanner/parabolic.py writes
+  setups/parabolic.json "blowoff" (3+ up closes, the last +10%+ and the biggest, 3x+ $ volume, $20M+, $5+, 15 biggest);
+  radar/alerts.py find_blowoff, keys SYM:parab (loud: push, four falling notes, voice "Blow-off short, I O N Q, lost
+  previous day high" / "lost V wap") and SYM:parab2 (_BO_QUIET: log + 🔻 only). The day: opens under the blow-off close,
+  trades over its high (PDH), a lower-high 5-minute candle wholly over the PDH, then a finished 5-minute candle closes
+  under PDH or VWAP (the one before at or over it) and undercuts the one before; one short a level, 2 a day; stop the
+  day's high; out at the close; no new short from 3:30. Replayed on Yahoo 1-minute bars of Dec 4 run by run: RGTI 12:35
+  alert (12:30 candle $12.10), IONQ 13:00 ($34.86), QNT 13:20 (VWAP $58.62); quiet 2nd: RGTI / IONQ 13:15 VWAP, QNT 14:50
+  PDH $56.27; INFQ none (never over $10.56). The user's reads all match except QNT 14:25 (TradingView closed it under
+  $57.23, Yahoo $57.25: "its ok"). Rules workbook row BLOW-OFF SHORT; legend in the Alerts text. The Watchlist's PARABOLIC
+  view shows the list (table "Blow-off shorts: the list for the next session", its Now column from alerts.json state
+  blowoff; went live the same day, Playwright: renders, no page errors). Alerts filed like the parabolic shorts (key kind
+  para*: Short filter, 🔻 box, the Watchlist tab's bar; a traded stop = ↓ Dropped out).
+- **Agreed, how the user reads it** (Dec 5): only the 1st short is read out; the 2nd in the log and 🔻 only; "we go 5min
+  chart closing below" (a finished 5-minute candle's close, never inside the candle); no volume rule on the short day
+  (a 2x pace at the alert would have cut RGTI and IONQ, 1.8x at 12:30-12:55; the user: "i was talking about the day
+  before"). The day-before volume stays 3x: asked "do you think 2.5x would do better?", answered: no data to tell, keep
+  3x until the history check. The agreed Dec 4 reads live in radar/para.py's comments (tools/examples.txt is the Launches
+  engine's format: not added there).
+- **Open**: the history check of the blow-off short (offered twice, with 2x / 2.5x / 3x for the blow-off day's volume; no
+  answer); re-run Friday's evening scan so Monday Dec 7 has a blow-off list (offered, no answer: it rebuilds every
+  evening list from Friday's close). **First things to check**: Mon Dec 7 evening, setups/parabolic.json has "blowoff"
+  and the PARABOLIC view's Blow-off table fills; Tue Dec 8, the first live blow-off shorts (voice "Blow-off short, ...",
+  the 2nd quiet in 🔻, the table's Now column). NOT SEEN LIVE: the first list comes from the next evening
+  scan (Friday's file was made before the change).
 
 ## Status at the end of the session "Radar: gap-day pullback to 1M high trigger (Dec 5)" (Sat Dec 5 2026; session_01PkbDajKnKHTYa7mKH6c63B)
 
