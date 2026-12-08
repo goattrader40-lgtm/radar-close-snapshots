@@ -464,6 +464,7 @@ f_daily() =>
         if not na(x) and high > x
             hk := i
     eHK = ta.valuewhen(isEP, hk, 0)
+    dPW = isEP and rv >= PW_RV and gap >= PW_GAP and chg >= PW_CHG   // the finished day was a power day
     var bool eHBeat = false                          // a day after the EP day traded over its high
     var float eHi = na
     if isEP
@@ -496,11 +497,11 @@ f_daily() =>
     [close[1], e50[1], lo52[1], mHc[1], mHi[1], adr[1], fzHi, fzHc, fzMon,
      n[1], c0[1], l0[1], pc[1], gb[1], gt[1], fl[1], ok10[1], ok21[1], cont21[1], prior21[1], e10[1], e10[2], e21[1], e21[2],
      zh[1], zc[1], zm[1], ztl[1], okGR[1], contGR[1], priorGR[1], et[1], eT[1], eO[1], eH[1], eL[1], eC[1],
-     L1H, L2H, L3H, L4H, L5H, L6H, L7H, L8H, L1B, L2B, L3B, L4B, L5B, L6B, L7B, L8B, L1N, L2N, L3N, L4N, L5N, L6N, L7N, L8N, R1H[1], R1B[1], R1N[1], R1T[1], R2H[1], R2B[1], R2N[1], R2T[1], tzH[1], tzC[1], tzT[1], tzN[1], tzOn[1], eHK[1], eHBeat[1], e1H[1], e1C[1], eZH[1], eZB[1], eZK[1], zDone[1], oDone[1]]
+     L1H, L2H, L3H, L4H, L5H, L6H, L7H, L8H, L1B, L2B, L3B, L4B, L5B, L6B, L7B, L8B, L1N, L2N, L3N, L4N, L5N, L6N, L7N, L8N, R1H[1], R1B[1], R1N[1], R1T[1], R2H[1], R2B[1], R2N[1], R2T[1], tzH[1], tzC[1], tzT[1], tzN[1], tzOn[1], isEP, dPW, eHK[1], eHBeat[1], e1H[1], e1C[1], eZH[1], eZB[1], eZK[1], zDone[1], oDone[1]]
 
 [yC, yE50, yLo52, hc21, hi21, yADR, tZHi, tZHc, tZM, epN, C0, L0, PC, GB, GT, FLOOR, p10ok, p21ok, p21cont, p21prior, yE10, yE10p, yE21, yE21p,
      zHi, zHc, zMonth, zTL, grOk, grCont, grPrior, zEpT, epT, epO, epH, epL, epC,
-     tL1H, tL2H, tL3H, tL4H, tL5H, tL6H, tL7H, tL8H, tL1B, tL2B, tL3B, tL4B, tL5B, tL6B, tL7B, tL8B, tL1N, tL2N, tL3N, tL4N, tL5N, tL6N, tL7N, tL8N, epR1H, epR1B, epR1N, epR1T, epR2H, epR2B, epR2N, epR2T, epTzH, epTzC, epTzT, epTzN, epTzOn, epHK, epHBeat, ep1H, ep1C, epZH, epZB, epZK, epZDone, ep1Done] =
+     tL1H, tL2H, tL3H, tL4H, tL5H, tL6H, tL7H, tL8H, tL1B, tL2B, tL3B, tL4B, tL5B, tL6B, tL7B, tL8B, tL1N, tL2N, tL3N, tL4N, tL5N, tL6N, tL7N, tL8N, epR1H, epR1B, epR1N, epR1T, epR2H, epR2B, epR2N, epR2T, epTzH, epTzC, epTzT, epTzN, epTzOn, dayEP, dayPW, epHK, epHBeat, ep1H, ep1C, epZH, epZB, epZK, epZDone, ep1Done] =
      request.security(syminfo.tickerid, "D", f_daily(), lookahead = barmerge.lookahead_on)
 
 // ═════════ the 1-minute engine ═════════
@@ -845,6 +846,17 @@ if nI > 0
         lastM := m
 
 // ───────── the marks ─────────
+// a PAST day keeps its EP / PWR / ORB marks only if the finished day passed the rules (the user, Dec 8 2026, ZS Dec 3: gap
+// +9.2%, volume pace 3.1x at 9:35 but 1.8x at the close: "volume didn't pass EP rules"): EP = gap 5%+, up 5%+, volume 2x+;
+// PWR = also gap 8%+, up 10%+, volume 3x+. Today's marks and the live alerts read the moment, as before.
+f_ymd(t) => year(t, NY) * 10000 + month(t, NY) * 100 + dayofmonth(t, NY)
+if f_ymd(time) < f_ymd(timenow)
+    if not dayEP
+        mkEP := false
+        mkPWR := false
+        mkORB := false
+    else if not dayPW
+        mkPWR := false
 plotshape(mkEP and mkPWR, "Power day", shape.labelup, location.belowbar, color.purple, text = "PWR", textcolor = color.white, size = size.tiny)
 plotshape(mkEP and not mkPWR, "EP", shape.labelup, location.belowbar, color.blue, text = "EP", textcolor = color.white, size = size.tiny)
 plotshape(mkORB, "ORH breakout", shape.triangleup, location.belowbar, color.lime, text = "ORB", textcolor = color.lime, size = size.small)
