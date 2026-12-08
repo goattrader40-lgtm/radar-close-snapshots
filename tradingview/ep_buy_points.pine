@@ -13,6 +13,8 @@
 // The zone of #3 and #6: the HIGHEST base the open cleared (6-month, 3-month, 1-month, else the gap-down area); a box.
 //   On the EP day itself (intraday) the purple box shows LIVE, the minute the EP / POWER DAY rules are met (gap, volume
 //   pace ...); if the day doesn't close as an EP, it is gone the next morning.
+//   The purple box (the highest zone) and the dashed 1-month box under it stay until a daily close under their bottom
+//   (PD Dec 4 2026: $15.52-15.72); the #6 buy keeps its own rules (no buy after a close under the zone's top).
 // The resistance zone above the EP day (orange box): the first base over the EP day's high: 1-month, 3-month, 6-month,
 //   52-week, 2-year, 4-year, all-time high (bodies' top - highest high); live on the EP day (moves with the day's high),
 //   then fixed; ended on the first daily close over it. None at an all-time high.
@@ -298,15 +300,34 @@ f_daily() =>
     eHK = ta.valuewhen(isEP, hk, 0)
     e1H = ta.valuewhen(isEP, open > sH1 ? sH1 : na, 0)   // the EP day's 1-month zone (when its open cleared it)
     e1C = ta.valuewhen(isEP, sC1, 0)
+    // the boxes of the EP day's zones (the user, Dec 8 2026, PD: "it stays there unless it gets broken down"): the highest
+    // zone the open cleared and the 1-month zone, each shown until a daily close under its bottom (the buy rules don't change)
+    var float zBot = na
+    var bool zDone = true
+    var float oBot = na
+    var bool oDone = true
+    if isEP
+        zBot := fzHc
+        zDone := na(fzHi) or close < fzHc
+        oBot := sC1
+        oDone := na(sH1) or not (open > sH1) or close < sC1
+    else
+        if not zDone and close < zBot
+            zDone := true
+        if not oDone and close < oBot
+            oDone := true
+    eZH = ta.valuewhen(isEP, fzHi, 0)
+    eZB = ta.valuewhen(isEP, fzHc, 0)
+    eZK = ta.valuewhen(isEP, fzMon, 0)
     // [1] = yesterday (the last close); the zone of TODAY uses today's open and older bars only
     [close[1], e50[1], lo52[1], mHc[1], mHi[1], adr[1], fzHi, fzHc, fzMon,
      n[1], c0[1], l0[1], pc[1], gb[1], gt[1], fl[1], ok10[1], ok21[1], cont21[1], prior21[1], e10[1], e10[2], e21[1], e21[2],
      zh[1], zc[1], zm[1], ztl[1], okGR[1], contGR[1], priorGR[1], et[1], eT[1], eO[1], eH[1], eL[1], eC[1],
-     sH1, sC1, sH3, sB3, sH6, sB6, lh12, lb12, lh24, lb24, lh48, lb48, lhA, lbA, eRH[1], eRB[1], eRK[1], rDone[1], eHK[1], e1H[1], e1C[1]]
+     sH1, sC1, sH3, sB3, sH6, sB6, lh12, lb12, lh24, lb24, lh48, lb48, lhA, lbA, eRH[1], eRB[1], eRK[1], rDone[1], eHK[1], e1H[1], e1C[1], eZH[1], eZB[1], eZK[1], zDone[1], oDone[1]]
 
 [yC, yE50, yLo52, hc21, hi21, yADR, tZHi, tZHc, tZM, epN, C0, L0, PC, GB, GT, FLOOR, p10ok, p21ok, p21cont, p21prior, yE10, yE10p, yE21, yE21p,
      zHi, zHc, zMonth, zTL, grOk, grCont, grPrior, zEpT, epT, epO, epH, epL, epC,
-     q1H, q1B, q3H, q3B, q6H, q6B, q12H, q12B, q24H, q24B, q48H, q48B, qAH, qAB, epRH, epRB, epRK, epRDone, epHK, ep1H, ep1C] =
+     q1H, q1B, q3H, q3B, q6H, q6B, q12H, q12B, q24H, q24B, q48H, q48B, qAH, qAB, epRH, epRB, epRK, epRDone, epHK, ep1H, ep1C, epZH, epZB, epZK, epZDone, ep1Done] =
      request.security(syminfo.tickerid, "D", f_daily(), lookahead = barmerge.lookahead_on)
 
 // ═════════ the 1-minute engine ═════════
@@ -682,55 +703,59 @@ lastCm := cm
 var int dayT = na
 if dayStart
     dayT := time
+// the zone boxes (the user, Dec 8 2026). The purple box: the highest zone the EP day's open cleared (#3's zone on the EP
+// day, #6's after it), from the EP day to the right until a daily close under its bottom (PD: "it stays there unless it
+// gets broken down"); then ended and kept. On the EP day itself (intraday) it shows live, the minute the EP / POWER DAY
+// rules are met; it goes the next morning if the day didn't close as an EP. The name is inside the box, next to the
+// latest candle (the tags below); an ended box keeps its name at its left end.
 var box bxGR = na
 var int bxKey = na
-var box bxLive = na                                    // #6 box drawn live on the EP day (the user, Dec 8 2026)
-grBox = onGR and showLv and epN >= 1 and grOk and not na(zHi)
-if grBox and (na(bxGR) or bxKey != zEpT)
+var box bxLive = na
+var int bxKZ = na                                      // the zone kind of the box shown (its name when it ends)
+grBox = onGR and showLv and not na(epT) and not na(epZH) and not epZDone
+f_endBox(bx, txt) =>
+    box.set_extend(bx, extend.none)
+    box.set_right(bx, time)
+    box.set_text(bx, txt)
+if grBox and (na(bxGR) or bxKey != int(epT))
     if not na(bxGR)                                    // a newer EP: the old zone box stays, ended here
-        box.set_extend(bxGR, extend.none)
-        box.set_right(bxGR, time)
-    zText = "#6 " + f_zname(zMonth) + " retest zone"
+        f_endBox(bxGR, "#6 " + f_zname(nz(bxKZ)) + " zone")
     if not na(bxLive) and epN == 1                     // yesterday's live box: the EP is confirmed, it stays
         bxGR := bxLive
-        box.set_top(bxGR, zHi)
-        box.set_bottom(bxGR, zHc)
-        box.set_text(bxGR, zText)
+        box.set_top(bxGR, epZH)
+        box.set_bottom(bxGR, epZB)
         bxLive := na
     else
-        bxGR := box.new(zEpT, zHi, zEpT + 60000, zHc, xloc = xloc.bar_time, extend = extend.right, bgcolor = color.new(color.purple, 85),
-             border_color = color.purple, text = zText, text_size = size.small, text_color = color.purple, text_halign = text.align_left)
-    bxKey := zEpT
-else if not grBox and not na(bxGR)                     // the zone is done (2 touch days, a close under it, 30 sessions):
-    box.set_extend(bxGR, extend.none)                  // the box stays on the chart, ended here
-    box.set_right(bxGR, time)
+        bxGR := box.new(int(epT), epZH, int(epT) + 60000, epZB, xloc = xloc.bar_time, extend = extend.right, bgcolor = color.new(color.purple, 85),
+             border_color = color.purple, text_size = size.small, text_color = color.purple, text_halign = text.align_left)
+    bxKey := int(epT)
+    bxKZ := int(epZK)
+else if not grBox and not na(bxGR)                     // broken down (a daily close under it): the box stays, ended here
+    f_endBox(bxGR, "#6 " + f_zname(nz(bxKZ)) + " zone")
     bxGR := na
     bxKey := na
 if dayStart and not na(bxLive)                         // yesterday didn't close as an EP: its live box goes
     box.delete(bxLive)
     bxLive := na
 if isIntra and onGR and showLv and epToday and na(bxLive) and not na(tZHi)
+    box.delete(bxGD)                                   // the same zone as #3's green box: one box (the user, Dec 8 2026)
+    bxGD := na
     bxLive := box.new(dayT, tZHi, dayT + 60000, tZHc, xloc = xloc.bar_time, extend = extend.right, bgcolor = color.new(color.purple, 85),
-         border_color = color.purple, text = "#6 " + f_zname(tZM) + " retest zone (EP today, live)", text_size = size.small,
-         text_color = color.purple, text_halign = text.align_left)
+         border_color = color.purple, text_size = size.small, text_color = color.purple, text_halign = text.align_left)
 
-// the 1-month zone under the highest zone, from the session after the EP day (the user, Dec 8 2026: "zone below has to
-// show highest and smallest (1 month)"; on the EP day itself only the highest zone and the resistance). It is shown while
-// #6 runs on a higher zone; if that zone doesn't hold, the 1-month zone becomes the #6 box itself.
+// the 1-month zone under the highest zone (dashed), from the session after the EP day until a daily close under its bottom
+// (the user, Dec 8 2026: "zone below has to show highest and smallest (1 month)"; on the EP day itself only the highest)
 var box bx1M = na
 var int bx1Key = na
-oneOn = grBox and zMonth != 1 and not na(ep1H) and ep1H < zHc
+oneOn = onGR and showLv and not na(epT) and not na(ep1H) and not ep1Done and epZK != 1 and ep1H < epZB
 if oneOn and (na(bx1M) or bx1Key != int(epT))
     if not na(bx1M)
-        box.set_extend(bx1M, extend.none)
-        box.set_right(bx1M, time)
+        f_endBox(bx1M, "#6 1 MONTH zone")
     bx1M := box.new(int(epT), ep1H, int(epT) + 60000, ep1C, xloc = xloc.bar_time, extend = extend.right, bgcolor = color.new(color.purple, 90),
-         border_color = color.purple, border_style = line.style_dashed, text = "#6 1 MONTH zone (below)", text_size = size.small,
-         text_color = color.purple, text_halign = text.align_left)
+         border_color = color.purple, border_style = line.style_dashed, text_size = size.small, text_color = color.purple, text_halign = text.align_left)
     bx1Key := int(epT)
 else if not oneOn and not na(bx1M)
-    box.set_extend(bx1M, extend.none)
-    box.set_right(bx1M, time)
+    f_endBox(bx1M, "#6 1 MONTH zone")
     bx1M := na
     bx1Key := na
 
@@ -741,25 +766,23 @@ var box bxR = na
 var int bxRKey = na
 var box bxRLive = na
 var string rLiveTxt = na
+var string bxRTxt = na
 resOn = showRes and showLv and not na(epT) and not na(epRH) and not epRDone
 if resOn and (na(bxR) or bxRKey != epT)
     if not na(bxR)
-        box.set_extend(bxR, extend.none)
-        box.set_right(bxR, time)
-    rText = "resistance: " + f_rname(epRK) + " " + f_px(epRB) + "-" + f_px(epRH)
+        f_endBox(bxR, bxRTxt)
     if not na(bxRLive) and epN == 1
         bxR := bxRLive
         box.set_top(bxR, epRH)
         box.set_bottom(bxR, epRB)
-        box.set_text(bxR, rText)
         bxRLive := na
     else
         bxR := box.new(int(epT), epRH, int(epT) + 60000, epRB, xloc = xloc.bar_time, extend = extend.right, bgcolor = color.new(color.orange, 85),
-             border_color = color.orange, text = rText, text_size = size.small, text_color = color.orange, text_halign = text.align_left)
+             border_color = color.orange, text_size = size.small, text_color = color.orange, text_halign = text.align_left)
     bxRKey := int(epT)
+    bxRTxt := "resistance: " + f_rname(epRK) + " " + f_px(epRB) + "-" + f_px(epRH)
 else if not resOn and not na(bxR)                      // cleared (a daily close over it): the box stays, ended here
-    box.set_extend(bxR, extend.none)
-    box.set_right(bxR, time)
+    f_endBox(bxR, bxRTxt)
     bxR := na
     bxRKey := na
 if dayStart and not na(bxRLive)
@@ -774,11 +797,10 @@ if isIntra and showRes and showLv and epToday and not na(dHigh)
         bxRLive := na
     else if na(bxRLive)
         bxRLive := box.new(dayT, lRH, dayT + 60000, lRB, xloc = xloc.bar_time, extend = extend.right, bgcolor = color.new(color.orange, 85),
-             border_color = color.orange, text = lText, text_size = size.small, text_color = color.orange, text_halign = text.align_left)
+             border_color = color.orange, text_size = size.small, text_color = color.orange, text_halign = text.align_left)
     else
         box.set_top(bxRLive, lRH)
         box.set_bottom(bxRLive, lRB)
-        box.set_text(bxRLive, lText)
 
 // the zone names inside the boxes, next to the latest candle, so they can be read on a 1- or 5-minute chart (the box's
 // own name sits at its left end, on the EP day) (the user, Dec 8 2026: "inside the zone so i can read")
@@ -797,12 +819,12 @@ f_tag(lb, bx, txt, col) =>
 if barstate.islast
     bP = not na(bxLive) ? bxLive : bxGR
     pTxt = not na(bxLive) ? "#6 " + f_zname(tZM) + " retest zone " + f_px(tZHc) + "-" + f_px(tZHi) + " (EP today)" :
-         "#6 " + f_zname(zMonth) + " retest zone " + f_px(zHc) + "-" + f_px(zHi)
+         "#6 " + f_zname(epZK) + " zone " + f_px(epZB) + "-" + f_px(epZH)
     lbP := f_tag(lbP, bP, pTxt, color.purple)
     bR = not na(bxRLive) ? bxRLive : bxR
     rTxt = not na(bxRLive) ? rLiveTxt : "resistance: " + f_rname(epRK) + " " + f_px(epRB) + "-" + f_px(epRH)
     lbR := f_tag(lbR, bR, rTxt, color.orange)
-    lb1 := f_tag(lb1, bx1M, "#6 1 MONTH zone (below) " + f_px(ep1C) + "-" + f_px(ep1H), color.purple)
+    lb1 := f_tag(lb1, bx1M, "#6 1 MONTH zone " + f_px(ep1C) + "-" + f_px(ep1H), color.purple)
     // the EP day lines' tags, right of the latest candle, filled like the chart's own price tags (the user, Dec 8 2026:
     // "you see how nice i have this"): EP high (/ the longest base it is over), EP body low (open or close), EP low
     label.delete(lbH)
