@@ -483,13 +483,16 @@ f_daily() =>
     e1C = ta.valuewhen(isEP, sC1, 0)
     // the boxes of the EP day's zones (the user, Dec 8 2026, PD: "it stays there unless it gets broken down"): the highest
     // zone the open cleared and the 1-month zone, each shown until a daily close under its bottom (the buy rules don't change)
+    // the retest zone reaches down to the high of the day before the EP day when that is lower (the user, Dec 8 2026,
+    // SAIL: "whole 23.51-24.41 is retest zone": the 6-month base $23.91-24.41 and the Dec 2 high $23.51)
+    zBotEP = not na(fzHi) and high[1] < fzHi ? math.min(fzHc, high[1]) : fzHc
     var float zBot = na
     var bool zDone = true
     var float oBot = na
     var bool oDone = true
     if isEP
-        zBot := fzHc
-        zDone := na(fzHi) or close < fzHc
+        zBot := zBotEP
+        zDone := na(fzHi) or close < zBotEP
         oBot := sC1
         oDone := na(sH1) or not (open > sH1) or close < sC1
     else
@@ -512,15 +515,15 @@ f_daily() =>
         brkT := time
     rcArm = not na(brkI) and bar_index - brkI <= 4      // tomorrow is session 1-5 after the close under it
     ePH = ta.valuewhen(isEP, high[1], 0)             // 6c: the day before the EP day: its high (its close = the gap line)
-    eZB = ta.valuewhen(isEP, fzHc, 0)
+    eZB = ta.valuewhen(isEP, zBotEP, 0)
     eZK = ta.valuewhen(isEP, fzMon, 0)
     // [1] = yesterday (the last close); the zone of TODAY uses today's open and older bars only
-    [close[1], e50[1], lo52[1], mHc[1], mHi[1], adr[1], fzHi, fzHc, fzMon,
+    [close[1], e50[1], lo52[1], mHc[1], mHi[1], adr[1], fzHi, fzHc, fzMon, high[1],
      n[1], c0[1], l0[1], pc[1], gb[1], gt[1], fl[1], ok10[1], ok21[1], cont21[1], prior21[1], e10[1], e10[2], e21[1], e21[2],
      zh[1], zc[1], zm[1], ztl[1], okGR[1], contGR[1], priorGR[1], et[1], eT[1], eO[1], eH[1], eL[1], eC[1],
      L1H, L2H, L3H, L4H, L5H, L6H, L7H, L8H, L1B, L2B, L3B, L4B, L5B, L6B, L7B, L8B, L1N, L2N, L3N, L4N, L5N, L6N, L7N, L8N, R1H[1], R1B[1], R1N[1], R1T[1], R2H[1], R2B[1], R2N[1], R2T[1], tzH[1], tzC[1], tzT[1], tzN[1], tzOn[1], isEP, dPW, eHK[1], eHBeat[1], e1H[1], e1C[1], eZH[1], eZB[1], eZK[1], zDone[1], oDone[1], rcArm[1], brkTop[1], brkT[1], ePH[1]]
 
-[yC, yE50, yLo52, hc21, hi21, yADR, tZHi, tZHc, tZM, epN, C0, L0, PC, GB, GT, FLOOR, p10ok, p21ok, p21cont, p21prior, yE10, yE10p, yE21, yE21p,
+[yC, yE50, yLo52, hc21, hi21, yADR, tZHi, tZHc, tZM, yHi, epN, C0, L0, PC, GB, GT, FLOOR, p10ok, p21ok, p21cont, p21prior, yE10, yE10p, yE21, yE21p,
      zHi, zHc, zMonth, zTL, grOk, grCont, grPrior, zEpT, epT, epO, epH, epL, epC,
      tL1H, tL2H, tL3H, tL4H, tL5H, tL6H, tL7H, tL8H, tL1B, tL2B, tL3B, tL4B, tL5B, tL6B, tL7B, tL8B, tL1N, tL2N, tL3N, tL4N, tL5N, tL6N, tL7N, tL8N, epR1H, epR1B, epR1N, epR1T, epR2H, epR2B, epR2N, epR2T, epTzH, epTzC, epTzT, epTzN, epTzOn, dayEP, dayPW, epHK, epHBeat, ep1H, ep1C, epZH, epZB, epZK, epZDone, ep1Done, rcArmed, rcTop, rcKey, PH] =
      request.security(syminfo.tickerid, "D", f_daily(), lookahead = barmerge.lookahead_on)
@@ -1020,7 +1023,7 @@ if dayStart and not na(bxLive)                         // yesterday didn't close
 if isIntra and onGR and showLv and epToday and na(bxLive) and not na(tZHi)
     box.delete(bxGD)                                   // the same zone as #3's green box: one box (the user, Dec 8 2026)
     bxGD := na
-    bxLive := box.new(dayT, tZHi, dayT + 60000, tZHc, xloc = xloc.bar_time, extend = extend.right, bgcolor = color.new(color.purple, 85),
+    bxLive := box.new(dayT, tZHi, dayT + 60000, yHi < tZHi ? math.min(tZHc, yHi) : tZHc, xloc = xloc.bar_time, extend = extend.right, bgcolor = color.new(color.purple, 85),
          border_color = color.purple, text_size = size.small, text_color = color.purple, text_halign = text.align_left)
 
 // the 1-month zone under the highest zone (dashed), from the session after the EP day until a daily close under its bottom
@@ -1164,7 +1167,7 @@ f_tag(lb, bx, txt, col) =>
          color = color.new(color.white, 100), textcolor = col, size = size.small) : na
 if barstate.islast
     bP = not na(bxLive) ? bxLive : bxGR
-    pTxt = not na(bxLive) ? "#6 " + f_zname(tZM) + " retest zone " + f_px(tZHc) + "-" + f_px(tZHi) + " (EP today)" :
+    pTxt = not na(bxLive) ? "#6 " + f_zname(tZM) + " retest zone " + f_px(box.get_bottom(bxLive)) + "-" + f_px(tZHi) + " (EP today)" :
          "#6 " + f_zname(epZK) + (epZK == 0 ? " " : " zone ") + f_px(epZB) + "-" + f_px(epZH)
     lbP := f_tag(lbP, bP, pTxt, color.purple)
     lbR := f_tag(lbR, not na(bxRLive) ? bxRLive : bxR, not na(bxRLive) ? rLiveTxt : bxRTxt, color.orange)
