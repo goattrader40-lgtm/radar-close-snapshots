@@ -20,6 +20,11 @@
 //   highs over the EP day's high and every close since (each higher than the ones nearer in time, the whole history, then
 //   the all-time high), as of the last close: a cleared one is gone and the next one moves up, a high made after the EP
 //   day counts (ZS Dec 8 2026: $302.75-309.58, the Dec 3 high); live on the EP day (over the day's high so far).
+//   6b   EP ZONE RECLAIM BUY    the EP zone lost (a daily close under its top, the EP day included): the next 5 sessions,
+//                               a touch of the zone's top, then the first 5-minute candle (#6's rule) or 15-minute candle
+//                               (the radar's reclaim rule, over VWAP too) that closes back over it (SAIL Dec 7 2026: $24.41)
+//   6c   DAY-BEFORE-EP ZONE BUY the close - high of the day before the EP day (SAIL Dec 2 2026: $23.34-23.54), sessions 1-30:
+//                               a touch, then the same 5- / 15-minute close back over its high; once (a box)
 // BUY only (no READY alerts).
 // USE (daily chart: the zone boxes and the EP day lines only): a 1-minute or 5-minute chart, regular hours (RTH), US stocks. Every touch, low, VWAP and the opening range are read
 //      on 1-minute bars (on a 5-minute chart the script fetches the minutes inside each candle); the 5- and 15-minute
@@ -39,6 +44,8 @@ onGD  = input.bool(true, "3    GAP DAY RETEST BUY",         group = gA)
 onP10 = input.bool(true, "4    EP PULLBACK BUY - 10 EMA",   group = gA)
 onP21 = input.bool(true, "5    EP PULLBACK BUY - 21 EMA",   group = gA)
 onGR  = input.bool(true, "6    EP GAP RETEST BUY",          group = gA)
+onRC  = input.bool(true, "6b   EP ZONE RECLAIM BUY",        group = gA)
+onPZ  = input.bool(true, "6c   DAY-BEFORE-EP ZONE BUY",     group = gA)
 showLv = input.bool(true, "Show the levels on the chart", group = "Show")
 showRes = input.bool(true, "Resistance zone above the EP day", group = "Show")
 gL = "EP day lines (from the newest EP day, flat, to the right)"
@@ -491,17 +498,31 @@ f_daily() =>
         if not oDone and close < oBot
             oDone := true
     eZH = ta.valuewhen(isEP, fzHi, 0)
+    // 6b: the EP zone lost = the first daily close under its top (the EP day included: PD Dec 4 2026 closed $15.54 under
+    // $15.72); the reclaim is live the next 5 sessions (the user, Dec 8 2026, SAIL: "we should get alert at or above 24.41")
+    var int brkI = na
+    var int brkT = na
+    var float brkTop = na
+    if isEP
+        brkTop := fzHi
+        brkI := na
+        brkT := na
+    if na(brkI) and not na(brkTop) and close < brkTop
+        brkI := bar_index
+        brkT := time
+    rcArm = not na(brkI) and bar_index - brkI <= 4      // tomorrow is session 1-5 after the close under it
+    ePH = ta.valuewhen(isEP, high[1], 0)             // 6c: the day before the EP day: its high (its close = the gap line)
     eZB = ta.valuewhen(isEP, fzHc, 0)
     eZK = ta.valuewhen(isEP, fzMon, 0)
     // [1] = yesterday (the last close); the zone of TODAY uses today's open and older bars only
     [close[1], e50[1], lo52[1], mHc[1], mHi[1], adr[1], fzHi, fzHc, fzMon,
      n[1], c0[1], l0[1], pc[1], gb[1], gt[1], fl[1], ok10[1], ok21[1], cont21[1], prior21[1], e10[1], e10[2], e21[1], e21[2],
      zh[1], zc[1], zm[1], ztl[1], okGR[1], contGR[1], priorGR[1], et[1], eT[1], eO[1], eH[1], eL[1], eC[1],
-     L1H, L2H, L3H, L4H, L5H, L6H, L7H, L8H, L1B, L2B, L3B, L4B, L5B, L6B, L7B, L8B, L1N, L2N, L3N, L4N, L5N, L6N, L7N, L8N, R1H[1], R1B[1], R1N[1], R1T[1], R2H[1], R2B[1], R2N[1], R2T[1], tzH[1], tzC[1], tzT[1], tzN[1], tzOn[1], isEP, dPW, eHK[1], eHBeat[1], e1H[1], e1C[1], eZH[1], eZB[1], eZK[1], zDone[1], oDone[1]]
+     L1H, L2H, L3H, L4H, L5H, L6H, L7H, L8H, L1B, L2B, L3B, L4B, L5B, L6B, L7B, L8B, L1N, L2N, L3N, L4N, L5N, L6N, L7N, L8N, R1H[1], R1B[1], R1N[1], R1T[1], R2H[1], R2B[1], R2N[1], R2T[1], tzH[1], tzC[1], tzT[1], tzN[1], tzOn[1], isEP, dPW, eHK[1], eHBeat[1], e1H[1], e1C[1], eZH[1], eZB[1], eZK[1], zDone[1], oDone[1], rcArm[1], brkTop[1], brkT[1], ePH[1]]
 
 [yC, yE50, yLo52, hc21, hi21, yADR, tZHi, tZHc, tZM, epN, C0, L0, PC, GB, GT, FLOOR, p10ok, p21ok, p21cont, p21prior, yE10, yE10p, yE21, yE21p,
      zHi, zHc, zMonth, zTL, grOk, grCont, grPrior, zEpT, epT, epO, epH, epL, epC,
-     tL1H, tL2H, tL3H, tL4H, tL5H, tL6H, tL7H, tL8H, tL1B, tL2B, tL3B, tL4B, tL5B, tL6B, tL7B, tL8B, tL1N, tL2N, tL3N, tL4N, tL5N, tL6N, tL7N, tL8N, epR1H, epR1B, epR1N, epR1T, epR2H, epR2B, epR2N, epR2T, epTzH, epTzC, epTzT, epTzN, epTzOn, dayEP, dayPW, epHK, epHBeat, ep1H, ep1C, epZH, epZB, epZK, epZDone, ep1Done] =
+     tL1H, tL2H, tL3H, tL4H, tL5H, tL6H, tL7H, tL8H, tL1B, tL2B, tL3B, tL4B, tL5B, tL6B, tL7B, tL8B, tL1N, tL2N, tL3N, tL4N, tL5N, tL6N, tL7N, tL8N, epR1H, epR1B, epR1N, epR1T, epR2H, epR2B, epR2N, epR2T, epTzH, epTzC, epTzT, epTzN, epTzOn, dayEP, dayPW, epHK, epHBeat, ep1H, ep1C, epZH, epZB, epZK, epZDone, ep1Done, rcArmed, rcTop, rcKey, PH] =
      request.security(syminfo.tickerid, "D", f_daily(), lookahead = barmerge.lookahead_on)
 
 // ═════════ the 1-minute engine ═════════
@@ -565,6 +586,14 @@ var float tGRLastH = na
 var bool grOff = false
 var float grTouchH = na
 var float grTLow = na
+var bool rcDone = false                 // 6b: bought (once per lost zone)
+var int rcKeyV = na
+var float rcT5H = na                    // 6b: today's last touch 5-minute candle's high / last touch 15-minute candle's close
+var float rcT15C = na
+var bool pzDone = false                 // 6c: bought (once per EP)
+var int pzKeyV = na
+var float pzT5H = na
+var float pzT15C = na
 // alerts already sent today (live only; a 2-5 minute chart re-reads its minutes on every tick)
 varip string sent = ""
 varip int sentDay = 0
@@ -594,6 +623,8 @@ bool mkGD = false
 bool mk10 = false
 bool mk21 = false
 bool mkGR = false
+bool mkRC = false
+bool mkPZ = false
 float pace = na
 float vwNow = na
 float gapT = na
@@ -652,6 +683,10 @@ if nI > 0
                 grOff := false
                 grTouchH := na
                 grTLow := na
+                rcT5H := na
+                rcT15C := na
+                pzT5H := na
+                pzT15C := na
             // today so far
             dLow := math.min(dLow, l)
             dHigh := math.max(dHigh, h)
@@ -843,6 +878,59 @@ if nI > 0
                 tGRLastH := h5
                 if not na(tl5) and tl5 <= zTL
                     tGRTouchH := h5
+
+            // ── 6b EP ZONE RECLAIM BUY / 6c DAY-BEFORE-EP ZONE BUY: a touch of the level, then the first 5-minute candle that
+            // closes over the previous 5-minute high, the last touch candle's high and the level, or the first 15-minute
+            // candle that closes over the previous 15-minute high, the last touch candle's close, the level and VWAP (the
+            // radar's reclaim, radar/epp.py check_level15); not the 3:45 candle; stop today's low; once ──
+            if rcKey != rcKeyV
+                rcKeyV := rcKey
+                rcDone := false
+            if int(epT) != nz(pzKeyV)
+                pzKeyV := int(epT)
+                pzDone := false
+            rcLive = rcArmed and not na(rcTop) and epN >= 1 and not rcDone
+            pzLive = epN >= 1 and epN <= N21 and not na(PH) and not na(PC) and PH > PC and not pzDone
+            for z = 0 to 1
+                live = z == 0 ? rcLive : pzLive
+                lvl = z == 0 ? rcTop : PH
+                float t5 = z == 0 ? rcT5H : pzT5H
+                float t15 = z == 0 ? rcT15C : pzT15C
+                string why = na
+                if live and e5 and m + 1 <= GR_LAST_END
+                    if not na(t5) and not na(prevH5) and c > prevH5 and c > t5 and c > lvl
+                        why := "the " + f_hhmm(w5 * 5) + "-" + f_hhmm(w5 * 5 + 5) + " 5-minute candle closed back over " + f_px(lvl) +
+                             ", the previous candle's high " + f_px(prevH5) + " and the last touch candle's high " + f_px(t5)
+                    else if not na(tl5) and tl5 <= lvl
+                        t5 := h5
+                if live and na(why) and e15 and not lastW
+                    if not na(t15) and not na(prevH15) and c > prevH15 and c > t15 and c > lvl and c > vw
+                        why := "the " + f_hhmm(w15 * 15) + "-" + f_hhmm(w15 * 15 + 15) + " 15-minute candle closed back over " + f_px(lvl) +
+                             ", the previous 15-minute high " + f_px(prevH15) + ", the last touch close " + f_px(t15) + " and VWAP " + f_px(vw)
+                    else if l15 <= lvl
+                        t15 := c
+                if z == 0
+                    rcT5H := t5
+                    rcT15C := t15
+                else
+                    pzT5H := t5
+                    pzT15C := t15
+                if not na(why)
+                    if z == 0
+                        rcDone := true
+                    else
+                        pzDone := true
+                    if (z == 0 ? onRC : onPZ) and o52
+                        if z == 0
+                            mkRC := true
+                        else
+                            mkPZ := true
+                        key = z == 0 ? "RC;" : "PZ;"
+                        if barstate.isrealtime and not str.contains(sent, key)
+                            alert(syminfo.ticker + (z == 0 ? " EP ZONE RECLAIM BUY " : " DAY-BEFORE-EP ZONE BUY ") + f_px(c) + " · " + why +
+                                 (z == 0 ? " · the EP zone's top (" + f_zname(epZK) + ")" : " · the day before the EP: close " + f_px(PC) + " - high " + f_px(PH)) +
+                                 " · stop " + f_px(lowNow) + " (today's low) · EP " + str.tostring(epN) + " sessions ago", alert.freq_all)
+                            sent += key
         lastM := m
 
 // ───────── the marks ─────────
@@ -863,6 +951,8 @@ plotshape(mkORB, "ORH breakout", shape.triangleup, location.belowbar, color.lime
 plotshape(mkGD, "Gap day retest BUY", shape.triangleup, location.belowbar, color.green, text = "GD", textcolor = color.green, size = size.small)
 plotshape(mk10, "EP pullback BUY 10 EMA", shape.triangleup, location.belowbar, color.orange, text = "10", textcolor = color.orange, size = size.small)
 plotshape(mk21, "EP pullback BUY 21 EMA", shape.triangleup, location.belowbar, color.red, text = "21", textcolor = color.red, size = size.small)
+plotshape(mkRC, "EP zone reclaim BUY", shape.triangleup, location.belowbar, color.fuchsia, text = "RC", textcolor = color.fuchsia, size = size.small)
+plotshape(mkPZ, "Day-before-EP zone BUY", shape.triangleup, location.belowbar, color.gray, text = "PZ", textcolor = color.gray, size = size.small)
 plotshape(mkGR, "EP gap retest BUY", shape.triangleup, location.belowbar, color.teal, text = "GR", textcolor = color.teal, size = size.small)
 
 // ───────── the levels on the chart ─────────
@@ -948,6 +1038,18 @@ else if not oneOn and not na(bx1M)
     f_endBox(bx1M, "#6 1 MONTH zone")
     bx1M := na
     bx1Key := na
+
+// 6c: the day before the EP day's close - high (grey), from the EP day to the right, sessions 1-30 until its buy
+var box bxPZ = na
+var int bxPZKey = na
+pzOn = onPZ and showLv and not epToday and epN >= 1 and epN <= N21 and not na(PH) and not na(PC) and PH > PC and not pzDone
+if not na(bxPZ) and (not pzOn or bxPZKey != int(epT))
+    box.delete(bxPZ)
+    bxPZ := na
+if pzOn and na(bxPZ)
+    bxPZ := box.new(int(epT), PH, int(epT) + 60000, PC, xloc = xloc.bar_time, extend = extend.right, bgcolor = color.new(color.gray, 85),
+         border_color = color.gray)
+    bxPZKey := int(epT)
 
 // ───────── the resistance zones above the EP day (the user, Dec 8 2026) ─────────
 // The resistance and the upper resistance, orange: the first two swing highs over the EP day's high and every close since
@@ -1049,6 +1151,7 @@ var label lbP = na
 var label lbR = na
 var label lbR2 = na
 var label lbTZ = na
+var label lbPZ = na
 var label lbH = na
 var label lbB = na
 var label lbL = na
@@ -1066,6 +1169,7 @@ if barstate.islast
     lbP := f_tag(lbP, bP, pTxt, color.purple)
     lbR := f_tag(lbR, not na(bxRLive) ? bxRLive : bxR, not na(bxRLive) ? rLiveTxt : bxRTxt, color.orange)
     lbTZ := f_tag(lbTZ, bxTZ, bxTZTxt, color.blue)
+    lbPZ := f_tag(lbPZ, bxPZ, "6c day-before-EP zone " + f_px(PC) + "-" + f_px(PH), color.gray)
     lbR2 := f_tag(lbR2, not na(bxR2Live) ? bxR2Live : bxR2, not na(bxR2Live) ? r2LiveTxt : bxR2Txt, color.orange)
     lb1 := f_tag(lb1, bx1M, "#6 1 MONTH zone " + f_px(ep1C) + "-" + f_px(ep1H), color.purple)
     // the EP day lines' tags, right of the latest candle, filled like the chart's own price tags (the user, Dec 8 2026:
