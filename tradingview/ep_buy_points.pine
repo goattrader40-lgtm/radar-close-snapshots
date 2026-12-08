@@ -8,7 +8,8 @@
 //   3    GAP DAY RETEST BUY     EP day, 5-minute candles, the last buy candle 11:55-12:00 (the radar: 11:15)
 //   4    EP PULLBACK BUY 10 EMA sessions 1-10 after the EP day, 15-minute candle
 //   5    EP PULLBACK BUY 21 EMA sessions 1-30 after the EP day, 15-minute candle
-//   6    EP GAP RETEST BUY      sessions 1-30 after the EP day, 5-minute candles (the EP day's zone)
+//   6    EP GAP RETEST BUY      sessions 1-30 after the EP day, 5-minute candles (the EP day's zone), at most 2 touch days
+// The zone of #3 and #6: the HIGHEST base the open cleared (6-month, 3-month, 1-month, else the gap-down area); a box.
 // BUY only (no READY alerts).
 // USE: a 1-minute or 5-minute chart, regular hours (RTH), US stocks. Every touch, low, VWAP and the opening range are read
 //      on 1-minute bars (on a 5-minute chart the script fetches the minutes inside each candle); the 5- and 15-minute
@@ -17,7 +18,7 @@
 //      Create ONE alert on the indicator: Condition "EP Buy Points" -> "Any alert() function call".
 //      The volume pace needs 5+ sessions of 1-minute history on the chart (20 is the radar's).
 // ═══════════════════════════════════════════════════════════════════════════════════════════════
-indicator("EP Buy Points", overlay = true, max_bars_back = 500, max_lines_count = 50)
+indicator("EP Buy Points", overlay = true, max_bars_back = 500, max_lines_count = 50, max_boxes_count = 100)
 
 // ───────── switches (turn each alert on / off) ─────────
 gA = "Alerts on / off"
@@ -63,20 +64,36 @@ NPACE = 20                  // volume pace: the last 20 sessions
 NSLOT = 390                 // 1-minute bars in a session
 
 // ═════════ daily data (finished days only) ═════════
-// the zone a gap cleared (radar/epp.py base_zone), for THIS day's open, from the days before it: the 1-month base
-// (highest close - highest high of the 21 sessions before) when the open is over its high; else the highest unfilled
-// gap-down area of those sessions under the open (the gap-down day's open or close, the higher, up to the day before's
-// low; unfilled = no high since reached that low); else none (na).
+// the zone a gap cleared, for THIS day's open, from the days before it: the HIGHEST base the open cleared first (the user,
+// Dec 8 2026, LSCC Dec 3: the 3-4 month base $135.61-137.03, not the 1-month $122.77-123.61; "highest retest zone first"):
+//   the 6-month base (120 sessions; Launches' bases) when the open is over its highest high: its bodies' top - highest high;
+//   else the 3-month base (63 sessions): bodies' top - highest high;
+//   else the 1-month base (21 sessions; the lowest, as agreed Dec 5 2026): highest close - highest high;
+//   else the highest unfilled gap-down area of the 21 sessions under the open (the gap-down day's open or close, the higher,
+//   up to the day before's low; unfilled = no high since reached that low); else none (na).
+// kind: 6, 3, 1 (months) or 0 (the gap-down area)
 f_zone() =>
-    bHi = ta.highest(high, 21)[1]
-    bHc = ta.highest(close, 21)[1]
+    h6 = ta.highest(high, 120)[1]
+    b6 = ta.highest(math.max(open, close), 120)[1]
+    h3 = ta.highest(high, 63)[1]
+    b3 = ta.highest(math.max(open, close), 63)[1]
+    h1 = ta.highest(high, 21)[1]
+    c1 = ta.highest(close, 21)[1]
     float rHi = na
     float rHc = na
-    bool isMon = false
-    if open > bHi
-        rHi := bHi
-        rHc := bHc
-        isMon := true
+    int kind = 0
+    if not na(h6) and open > h6
+        rHi := h6
+        rHc := b6
+        kind := 6
+    else if not na(h3) and open > h3
+        rHi := h3
+        rHc := b3
+        kind := 3
+    else if open > h1
+        rHi := h1
+        rHc := c1
+        kind := 1
     else
         float runMax = 0.0
         for k = 1 to 20
@@ -86,10 +103,12 @@ f_zone() =>
                 if na(rHi) or top > rHi
                     rHi := top
                     rHc := math.max(open[k], close[k])
-    [rHi, rHc, isMon]
+    [rHi, rHc, kind]
 
 // the newest EP day of the last 30 sessions and its plays, as of THIS day's close (scanner/launch.py write_ep_pullback)
 f_ep(isEP, e10, e21, adr, zHi, zHc, zMon) =>
+    // #6: the zone can be bought at most 2 times (the user, Dec 8 2026: "not more than 2 times"): it stays live until 2
+    // touch days have passed since the EP day; the morning after a touch day keeps its 9:30 continuation candle
     int jj = -1
     for q = 0 to N21 - 1
         if isEP[q]
@@ -108,8 +127,9 @@ f_ep(isEP, e10, e21, adr, zHi, zHc, zMon) =>
     float prior21 = na
     float zh = na
     float zc = na
-    bool zm = false
+    int zm = 0
     float ztl = na
+    int et = na
     bool okGR = false
     bool contGR = false
     float priorGR = na
@@ -121,12 +141,14 @@ f_ep(isEP, e10, e21, adr, zHi, zHc, zMon) =>
         gb := math.max(open[jj + 1], close[jj + 1])
         gt := math.max(gb, math.min(high[jj + 1], l0))  // the gap zone's top (capped at the EP day's low)
         fl := c0 * (1 - FLOOR_ADR * adr[jj] / 100)
+        et := time[jj]
         zh := zHi[jj]                                 // #6: the zone the EP day's gap cleared
         zc := zHc[jj]
         zm := zMon[jj]
         ztl := na(zh) ? na : zh * (1 + math.min(TOUCH_ADR * adr[jj], TOUCH_MAX) / 100)
         bool outGR = na(zh) or close[jj] < zh         // a close under the zone's high (the EP day included) = out
         int firstGR = -1
+        int touchGR = 0
         bool used10 = false
         bool out10 = false
         bool out21 = false
@@ -143,16 +165,21 @@ f_ep(isEP, e10, e21, adr, zHi, zHc, zMon) =>
                     out21 := true                     // the gap filled
                 if not na(zh) and (close[q] < zh or open[q] <= zh)
                     outGR := true                     // closed under the zone, or opened at or under it
-                if firstGR < 0 and not na(ztl) and low[q] <= ztl
-                    firstGR := q                      // the first touch day of the zone
+                if not na(ztl) and low[q] <= ztl
+                    touchGR += 1                      // a touch day of the zone
+                    if firstGR < 0
+                        firstGR := q
         ok10 := n <= N10 and not used10 and not out10
         cont21 := first21 == 0                        // touched on this day: the next morning is its continuation
         ok21 := n <= N21 and not out21 and (first21 < 0 or cont21)
         prior21 := cont21 ? low[0] : na
-        contGR := firstGR == 0
-        okGR := n <= N21 and not outGR and (firstGR < 0 or contGR)
-        priorGR := contGR ? low[0] : na
-    [n, c0, l0, pc, gb, gt, fl, ok10, ok21, cont21, prior21, zh, zc, zm, ztl, okGR, contGR, priorGR]
+        contGR := not na(ztl) and low[0] <= ztl         // touched on this day: the next morning has its 9:30 continuation
+        okGR := n <= N21 and not outGR and touchGR < 2
+        if firstGR >= 0
+            priorGR := low[firstGR]
+            for q = firstGR to 0
+                priorGR := math.min(priorGR, low[q])      // the lowest low since the first touch (the stop)
+    [n, c0, l0, pc, gb, gt, fl, ok10, ok21, cont21, prior21, zh, zc, zm, ztl, okGR, contGR, priorGR, et]
 
 f_daily() =>
     adr = 100 * (ta.sma(high / low, 20) - 1)
@@ -168,7 +195,7 @@ f_daily() =>
     std = close >= 10 and avgv20 >= 700000 and dv20 >= 20 and adr >= 3.5 and close > e50 and close >= lo52 * (1 + LOW52_PCT / 100)
     isEP = std and gap > EPD_GAP and rv >= EPD_RV and chg >= EPD_CHG
     [fzHi, fzHc, fzMon] = f_zone()
-    [n, c0, l0, pc, gb, gt, fl, ok10, ok21, cont21, prior21, zh, zc, zm, ztl, okGR, contGR, priorGR] = f_ep(isEP, e10, e21, adr, fzHi, fzHc, fzMon)
+    [n, c0, l0, pc, gb, gt, fl, ok10, ok21, cont21, prior21, zh, zc, zm, ztl, okGR, contGR, priorGR, et] = f_ep(isEP, e10, e21, adr, fzHi, fzHc, fzMon)
     mHc = ta.highest(close, 21)
     mHi = ta.highest(high, 21)
     eT = ta.valuewhen(isEP, time, 0)                 // the newest EP day (any age): its time, open, high, low, close
@@ -179,10 +206,10 @@ f_daily() =>
     // [1] = yesterday (the last close); the zone of TODAY uses today's open and older bars only
     [close[1], e50[1], lo52[1], mHc[1], mHi[1], adr[1], fzHi, fzHc, fzMon,
      n[1], c0[1], l0[1], pc[1], gb[1], gt[1], fl[1], ok10[1], ok21[1], cont21[1], prior21[1], e10[1], e10[2], e21[1], e21[2],
-     zh[1], zc[1], zm[1], ztl[1], okGR[1], contGR[1], priorGR[1], eT[1], eO[1], eH[1], eL[1], eC[1]]
+     zh[1], zc[1], zm[1], ztl[1], okGR[1], contGR[1], priorGR[1], et[1], eT[1], eO[1], eH[1], eL[1], eC[1]]
 
 [yC, yE50, yLo52, hc21, hi21, yADR, tZHi, tZHc, tZM, epN, C0, L0, PC, GB, GT, FLOOR, p10ok, p21ok, p21cont, p21prior, yE10, yE10p, yE21, yE21p,
-     zHi, zHc, zMonth, zTL, grOk, grCont, grPrior, epT, epO, epH, epL, epC] =
+     zHi, zHc, zMonth, zTL, grOk, grCont, grPrior, zEpT, epT, epO, epH, epL, epC] =
      request.security(syminfo.tickerid, "D", f_daily(), lookahead = barmerge.lookahead_on)
 
 // ═════════ the 1-minute engine ═════════
@@ -198,6 +225,7 @@ f_hhmm(m) =>
     hh = int((570 + m) / 60)
     str.tostring(hh > 12 ? hh - 12 : hh) + ":" + str.tostring((570 + m) % 60, "00")
 f_px(x) => "$" + str.tostring(x, "#.00")
+f_zname(k) => k == 6 ? "6 MONTH" : k == 3 ? "3 MONTH" : k == 1 ? "1 MONTH" : "gap-down zone"
 
 // the state (kept from minute to minute)
 var int lastM = na
@@ -414,7 +442,7 @@ if nI > 0
                     if onGD
                         mkGD := true
                         if barstate.isrealtime and not str.contains(sent, "GD;")
-                            alert(syminfo.ticker + " GAP DAY RETEST BUY " + f_px(c) + " · " + (tZM ? "1 MONTH" : "gap-down zone") + (c <= vw ? " · UNDER VWAP" : "") +
+                            alert(syminfo.ticker + " GAP DAY RETEST BUY " + f_px(c) + " · " + f_zname(tZM) + (c <= vw ? " · UNDER VWAP" : "") +
                                  " · the " + f_hhmm(w5 * 5) + "-" + f_hhmm(w5 * 5 + 5) + " candle closed over the previous candle's high " + f_px(prevH5) +
                                  ", the last touch candle's high " + f_px(gdTouchH) + " and the zone " + f_px(tZHc) + "-" + f_px(tZHi) + " · stop " +
                                  f_px(lowNow) + " (today's low) · VWAP " + f_px(vw) + " · vol " + str.tostring(pc_, "#.0") + "x", alert.freq_all)
@@ -506,7 +534,7 @@ if nI > 0
                         mkGR := true
                         stopGR = na(grPrior) ? grTLow : math.min(nz(grTLow, grPrior), grPrior)
                         if barstate.isrealtime and not str.contains(sent, "GR;")
-                            alert(syminfo.ticker + " EP PULLBACK BUY - GAP RETEST " + f_px(c) + " · " + (zMonth ? "1 MONTH" : "gap-down zone") + " · the " +
+                            alert(syminfo.ticker + " EP PULLBACK BUY - GAP RETEST " + f_px(c) + " · " + f_zname(zMonth) + " · the " +
                                  f_hhmm(w5 * 5) + "-" + f_hhmm(w5 * 5 + 5) + " candle " + why + " · zone " + f_px(zHc) + "-" + f_px(zHi) + " · stop " +
                                  f_px(stopGR) + " (the low since the touch) · EP " + str.tostring(epN) + " sessions ago", alert.freq_all)
                             sent += "GR;"
@@ -529,14 +557,30 @@ plotshape(mkGR, "EP gap retest BUY", shape.triangleup, location.belowbar, color.
 cm = hour(time, NY) * 60 + minute(time, NY) - 570
 cRTH = cm >= 0 and cm < 390
 plot(showLv and onORB and cRTH and epShown and cm >= orbMin and not orbDone[1] ? orbH : na, "1+2b opening range high", color.lime, 1, plot.style_linebr)
-gdShow = showLv and onGD and cRTH and not na(tZHi) and cm < GD_LAST_END and nz(gapT) >= EP_GAP and not gdOff
-plot(gdShow ? tZHi : na, "#3 zone high", color.green, 1, plot.style_linebr)
-plot(gdShow ? tZHc : na, "#3 zone low", color.new(color.green, 50), 1, plot.style_linebr)
 plot(showLv and onP10 and cRTH and ep10Live ? yE10 : na, "#4 10 EMA level", color.orange, 1, plot.style_linebr)
 plot(showLv and onP21 and cRTH and ep21Live ? yE21 : na, "#5 21 EMA level", color.red, 1, plot.style_linebr)
 plot(showLv and onP21 and cRTH and ep21Live ? GT : na, "#5 gap zone top", color.new(color.red, 50), 1, plot.style_linebr)
-plot(showLv and onGR and cRTH and grLiveNow ? zHi : na, "#6 zone high", color.teal, 1, plot.style_linebr)
-plot(showLv and onGR and cRTH and grLiveNow ? zHc : na, "#6 zone low", color.new(color.teal, 50), 1, plot.style_linebr)
+
+// ───────── the retest zone boxes (the user, Dec 8 2026) ─────────
+// #3: today's zone on a gap day, 9:30 to 12:00. #6: the EP day's zone, from the EP day to the right while it can still be
+// bought (2 touch days at most, no close under it, 30 sessions).
+var box bxGD = na
+if onGD and showLv and cRTH and cm == 0 and not na(tZHi) and 100 * (open / yC - 1) >= EP_GAP and open >= MIN_PX and open > yE50
+    bxGD := box.new(time, tZHi, time + GD_LAST_END * 60000, tZHc, xloc = xloc.bar_time, bgcolor = color.new(color.green, 85),
+         border_color = color.green, text = "#3 " + f_zname(tZM), text_size = size.small, text_color = color.green, text_halign = text.align_left)
+var box bxGR = na
+var int bxKey = na
+grBox = onGR and showLv and epN >= 1 and grOk and not na(zHi)
+if grBox and (na(bxGR) or bxKey != zEpT)
+    box.delete(bxGR)
+    bxGR := box.new(zEpT, zHi, zEpT + 60000, zHc, xloc = xloc.bar_time, extend = extend.right, bgcolor = color.new(color.purple, 85),
+         border_color = color.purple, text = "#6 " + f_zname(zMonth) + " retest zone", text_size = size.small, text_color = color.purple,
+         text_halign = text.align_left)
+    bxKey := zEpT
+else if not grBox and not na(bxGR)
+    box.delete(bxGR)
+    bxGR := na
+    bxKey := na
 
 // ───────── EP day lines (the user, Dec 7 2026): the newest EP day's high, low, open and close, flat lines from the EP day
 // to the right; a new EP day moves them. They show from the session after the EP day (the EP day's bar is done). ─────────
