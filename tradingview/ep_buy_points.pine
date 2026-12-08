@@ -11,7 +11,8 @@
 //   5    EP PULLBACK BUY 21 EMA sessions 1-30 after the EP day, 15-minute candle
 //   6    EP GAP RETEST BUY      sessions 1-30 after the EP day, 5-minute candles (the EP day's zone), at most 2 touch days;
 //                               live while the daily closes stay in or over the zone (a day may open inside it); a close
-//                               under its bottom hands over to the next zone below it
+//                               under its bottom hands over to the next zone below it; the buy: the 5-minute rule or the
+//                               15-minute one (over VWAP too), whichever comes first
 // The zone of #3 and #6: the HIGHEST base the open cleared (6-month, 3-month, 1-month, else the gap-down area); a box.
 //   On the EP day itself (intraday) the purple box shows LIVE, the minute the EP / POWER DAY rules are met (gap, volume
 //   pace ...); if the day doesn't close as an EP, it is gone the next morning.
@@ -596,6 +597,7 @@ var float tGRLastH = na
 var bool grOff = false
 var float grTouchH = na
 var float grTLow = na
+var float grT15C = na                   // #6: today's last touch 15-minute candle's close (the 15-minute buy)
 var bool rcDone = false                 // 6b: bought (once per lost zone)
 var int rcKeyV = na
 var float rcT5H = na                    // 6b: today's last touch 5-minute candle's high / last touch 15-minute candle's close
@@ -693,6 +695,7 @@ if nI > 0
                 grOff := false
                 grTouchH := na
                 grTLow := na
+                grT15C := na
                 rcT5H := na
                 rcT15C := na
                 pzT5H := na
@@ -863,6 +866,7 @@ if nI > 0
                     grTLow := math.min(grTLow, l5)
                 hit = not na(tl5) and tl5 <= zTL
                 string why = na
+                string per = '5-minute'
                 if not na(grTouchH) and not na(prevH5) and c > prevH5 and c > grTouchH and c > zHi
                     why := "closed over the previous candle's high " + f_px(prevH5) + ", the last touch candle's high " + f_px(grTouchH) +
                          " and the zone's high " + f_px(zHi)
@@ -874,6 +878,18 @@ if nI > 0
                     grTouchH := h5
                     if na(grTLow)
                         grTLow := tl5
+                // or the 15-minute candle (the user, Dec 8 2026, SAIL: "with 5min or 15min rule we have"): after a touch
+                // 15-minute candle, the first one that closes over the previous 15-minute high, the last touch candle's close,
+                // the zone's high and VWAP (the radar's 15-minute rule); not the 3:45 candle
+                if na(why) and e15 and not lastW
+                    if not na(grT15C) and not na(prevH15) and c > prevH15 and c > grT15C and c > zHi and c > vw
+                        why := "closed over the previous 15-minute high " + f_px(prevH15) + ", the last touch close " + f_px(grT15C) +
+                             ", the zone's high " + f_px(zHi) + " and VWAP " + f_px(vw)
+                        per := '15-minute'
+                    else if l15 <= zTL
+                        grT15C := c
+                        if na(grTLow)
+                            grTLow := l15
                 if not na(why)
                     grOff := true
                     if onGR and o52
@@ -881,7 +897,8 @@ if nI > 0
                         stopGR = na(grPrior) ? grTLow : math.min(nz(grTLow, grPrior), grPrior)
                         if barstate.isrealtime and not str.contains(sent, "GR;")
                             alert(syminfo.ticker + " EP PULLBACK BUY - GAP RETEST " + f_px(c) + " · " + f_zname(zMonth) + " · the " +
-                                 f_hhmm(w5 * 5) + "-" + f_hhmm(w5 * 5 + 5) + " candle " + why + " · zone " + f_px(zHc) + "-" + f_px(zHi) + " · stop " +
+                                 (per == '5-minute' ? f_hhmm(w5 * 5) + "-" + f_hhmm(w5 * 5 + 5) : f_hhmm(w15 * 15) + "-" + f_hhmm(w15 * 15 + 15)) + " " + per +
+                                 " candle " + why + " · zone " + f_px(zHc) + "-" + f_px(zHi) + " · stop " +
                                  f_px(stopGR) + " (the low since the touch) · EP " + str.tostring(epN) + " sessions ago", alert.freq_all)
                             sent += "GR;"
             if e5 and epN >= 1 and grOk                        // today's 5-minute candles, for tomorrow's continuation
