@@ -36,6 +36,8 @@ import numpy as np
 
 MIN_ADR = 5.0          # "we stick with 5+ adrs"
 MIN_CANDLES = 3        # "at least 3 flag moving candles", the top included when it is red
+MIN_DEPTH_ADR = 1.25   # Ready only 1.25+ ADRs deep (the agreed bull flag's 1.25-4; the user, Dec 8 2026, ELVN 1.1: "needs one more day")
+BIG_RED_ADR = 1.0      # no flag candle down 1 ADR+ open-to-close or close-to-close (the user, Dec 8 2026: BHVN Dec 3 1.26, RPD Dec 7 1.14: "not a flag")
 FORMING_CANDLES = 2    # Forming = 2 flag candles, every other rule passing (the user, Dec 8 2026: "forming ... at least 2"; U Dec 3)
 MAX_DAYS = 22          # the top at most this many sessions back (the agreed bull flag's 5 to 22 sessions)
 ADV_LOOK = 10          # the advance: the lowest low of the 10 sessions before the top
@@ -81,6 +83,9 @@ def flag_at(o, h, l, c, v, e10, e21, e50, s200, adr, i, need=None):
     d = range(t + 1, i + 1)                                      # the days after the top
     if any(h[k] > h[k - 1] + STEP_ADR * a for k in d):           # drifting: no day's high over the day before's (a little)
         return None
+    if any(o[k] - c[k] >= BIG_RED_ADR * a or c[k - 1] - c[k] >= BIG_RED_ADR * a      # no big red candle: a drift, not a dump
+           for k in range(t if top_in else t + 1, i + 1)):
+        return None
     lh = sum(1 for k in d if h[k] < h[k - 1])
     ll = sum(1 for k in d if l[k] < l[k - 1])
     m = i - t
@@ -99,22 +104,26 @@ def flag_at(o, h, l, c, v, e10, e21, e50, s200, adr, i, need=None):
     if any(c[k] < e21[k] - UNDER21_ADR * adr[k] / 100 * c[k] for k in range(t, i + 1)):   # the agreed flag's guard
         return None
     return dict(top=round(float(h[t]), 2), top_i=t, top_in=bool(top_in), candles=n, adv_low=round(float(l[pl]), 2), adv_i=pl,
-                adv_adr=round(float(adv), 1), adv_pct=round(100 * (h[t] / l[pl] - 1), 1), depth_adr=round(float(depth), 1),
+                adv_adr=round(float(adv), 1), adv_pct=round(100 * (h[t] / l[pl] - 1), 1), depth_adr=round(float(depth), 1), depth=float(depth),
                 vol=round(vavg, 2), buy=round(float(h[i]), 2), low=round(low, 2))
+
+
+def is_ready(f):
+    """Ready = 3+ flag candles AND 1.25+ ADRs deep (the agreed bull flag's depth); a flag short of either is Forming"""
+    return bool(f and f["candles"] >= MIN_CANDLES and f["depth"] >= MIN_DEPTH_ADR)
 
 
 def stock_rows(st, e10, i):
     """this stock's BULL FLAG read on day i: ('ready', flag: 3+ candles) / ('trig' or 'tried', the flag of the day before) /
     ('forming', flag: 2 candles, no buy point yet) / None"""
     o, h, l, c, v = st.o, st.h, st.l, st.c, st.v
-    f = flag_at(o, h, l, c, v, e10, st.ema21, st.ema50, st.sma200, st.adr, i)
-    if f:
+    f = flag_at(o, h, l, c, v, e10, st.ema21, st.ema50, st.sma200, st.adr, i, need=FORMING_CANDLES)
+    if is_ready(f):
         return "ready", f
     p = flag_at(o, h, l, c, v, e10, st.ema21, st.ema50, st.sma200, st.adr, i - 1) if i > 0 else None
-    if p and h[i] > p["buy"]:
+    if is_ready(p) and h[i] > p["buy"]:
         return ("trig" if c[i] > p["buy"] else "tried"), p
-    f = flag_at(o, h, l, c, v, e10, st.ema21, st.ema50, st.sma200, st.adr, i, need=FORMING_CANDLES)
-    if f and f["candles"] == FORMING_CANDLES:
+    if f:
         return "forming", f
     return None
 
@@ -138,6 +147,7 @@ def write(path, A, cal, S):
             continue
         f = dict(f, s=kind, close=round(float(st.c[i]), 2), high=round(float(st.h[i]), 2), adr=round(float(st.adr[i]), 1),
                  top_date=st.dates[f.pop("top_i")], adv_date=st.dates[f.pop("adv_i")])
+        f.pop("depth", None)
         if kind != "ready":
             f["chg"] = round(100 * (st.c[i] / st.c[i - 1] - 1), 1)
         rows[s] = f
@@ -165,8 +175,8 @@ def history(A, cal, S, days, out):
         for i in range(max(61, n - days), n):
             if st.dates[i] not in cal[-days:] or not st.standard(i, SA):
                 continue
-            f = flag_at(st.o, st.h, st.l, st.c, st.v, a.e10, st.ema21, st.ema50, st.sma200, st.adr, i)
-            if not f:
+            f = flag_at(st.o, st.h, st.l, st.c, st.v, a.e10, st.ema21, st.ema50, st.sma200, st.adr, i, need=FORMING_CANDLES)
+            if not is_ready(f):
                 continue
             j = i + 1
             trig = bool(j < n and st.h[j] > f["buy"])
