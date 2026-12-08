@@ -37,7 +37,9 @@ import numpy as np
 MIN_ADR = 5.0          # "we stick with 5+ adrs"
 MIN_CANDLES = 3        # "at least 3 flag moving candles", the top included when it is red
 MIN_DEPTH_ADR = 1.25   # Ready only 1.25+ ADRs deep (the agreed bull flag's 1.25-4; the user, Dec 8 2026, ELVN 1.1: "needs one more day")
-BIG_RED_ADR = 1.0      # no flag candle down 1 ADR+ open-to-close or close-to-close (the user, Dec 8 2026: BHVN Dec 3 1.26, RPD Dec 7 1.14: "not a flag")
+BIG_RED_ADR = 1.0      # a one-day flush: a flag candle down 1 ADR+ (open-to-close or close-to-close) ...
+FLUSH_SHARE = 0.75     # ... that is 75%+ of the flag's whole drop = a dump, not a drift (the user, Dec 8 2026: BHVN Dec 3 77%,
+                       # RPD Dec 7 76% "not a flag"; FROG 73%, CRWD 65%, ZS 65%, KSS 62%, NXPI 61%, OKTA 57% stay: "the only 3 thats not flag")
 OLD_LOOK = 63          # the top day rejected at an older high (the user, Dec 8 2026, ZETA Dec 3: "this movement its not a flag"; the
 OLD_NEAR = 0.01        # agreed flag: "a high that only retests an older top is the 2nd try of a flat top, no pole", ARM May 6): its high
 REJECT_BODY_ADR = 0.5  # within 1% of the highest high of the 3 months before (to 3 sessions before it), closed red half an ADR+ under
@@ -91,9 +93,6 @@ def flag_at(o, h, l, c, v, e10, e21, e50, s200, adr, i, need=None):
     d = range(t + 1, i + 1)                                      # the days after the top
     if any(h[k] > h[k - 1] + STEP_ADR * a for k in d):           # drifting: no day's high over the day before's (a little)
         return None
-    if any(o[k] - c[k] >= BIG_RED_ADR * a or c[k - 1] - c[k] >= BIG_RED_ADR * a      # no big red candle: a drift, not a dump
-           for k in range(t if top_in else t + 1, i + 1)):
-        return None
     lh = sum(1 for k in d if h[k] < h[k - 1])
     ll = sum(1 for k in d if l[k] < l[k - 1])
     m = i - t
@@ -103,6 +102,10 @@ def flag_at(o, h, l, c, v, e10, e21, e50, s200, adr, i, need=None):
     depth = (h[t] - low) / a
     if depth > MAX_DEPTH_ADR:
         return None
+    for k in range(t if top_in else t + 1, i + 1):               # no one-day flush: one red candle that is most of the drop
+        drop = max(o[k] - c[k], c[k - 1] - c[k]) / a
+        if drop >= BIG_RED_ADR and drop >= FLUSH_SHARE * depth:
+            return None
     rv = [v[k] / v[k - 20:k].mean() for k in d if k >= 20 and v[k - 20:k].mean() > 0]
     vavg = float(np.mean(rv)) if rv else None
     if vavg is None or vavg > VOL_AVG:
