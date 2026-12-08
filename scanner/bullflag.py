@@ -38,6 +38,10 @@ MIN_ADR = 5.0          # "we stick with 5+ adrs"
 MIN_CANDLES = 3        # "at least 3 flag moving candles", the top included when it is red
 MIN_DEPTH_ADR = 1.25   # Ready only 1.25+ ADRs deep (the agreed bull flag's 1.25-4; the user, Dec 8 2026, ELVN 1.1: "needs one more day")
 BIG_RED_ADR = 1.0      # no flag candle down 1 ADR+ open-to-close or close-to-close (the user, Dec 8 2026: BHVN Dec 3 1.26, RPD Dec 7 1.14: "not a flag")
+OLD_LOOK = 63          # the top day rejected at an older high (the user, Dec 8 2026, ZETA Dec 3: "this movement its not a flag"; the
+OLD_NEAR = 0.01        # agreed flag: "a high that only retests an older top is the 2nd try of a flat top, no pole", ARM May 6): its high
+REJECT_BODY_ADR = 0.5  # within 1% of the highest high of the 3 months before (to 3 sessions before it), closed red half an ADR+ under
+REJECT_LOW = 0.2       # its open, in the bottom 20% of its range. ZETA: 38.65 vs 38.80 Nov 13, -0.73 ADR, at 7%. U Dec 2 stays (-0.15 ADR, mid-range)
 FORMING_CANDLES = 2    # Forming = 2 flag candles, every other rule passing (the user, Dec 8 2026: "forming ... at least 2"; U Dec 3)
 MAX_DAYS = 22          # the top at most this many sessions back (the agreed bull flag's 5 to 22 sessions)
 ADV_LOOK = 10          # the advance: the lowest low of the 10 sessions before the top
@@ -72,6 +76,10 @@ def flag_at(o, h, l, c, v, e10, e21, e50, s200, adr, i, need=None):
     if t is None:
         return None
     top_in = c[t] < o[t]                                         # a red top is a flag candle
+    old = h[max(0, t - OLD_LOOK):max(0, t - 3)]                  # rejected at an older high: a failed try, not a flag
+    if old.size and abs(h[t] / old.max() - 1) <= OLD_NEAR and o[t] - c[t] >= REJECT_BODY_ADR * a \
+            and c[t] - l[t] <= REJECT_LOW * (h[t] - l[t]):
+        return None
     n = (i - t) + (1 if top_in else 0)
     if n < (need or MIN_CANDLES):
         return None
