@@ -10,7 +10,8 @@
 //   4    EP PULLBACK BUY 10 EMA sessions 1-10 after the EP day, 15-minute candle
 //   5    EP PULLBACK BUY 21 EMA sessions 1-30 after the EP day, 15-minute candle
 //   6    EP GAP RETEST BUY      sessions 1-30 after the EP day, 5-minute candles (the EP day's zone), at most 2 touch days;
-//                               a zone that doesn't hold (a close under it) hands over to the next zone below it
+//                               live while the daily closes stay in or over the zone (a day may open inside it); a close
+//                               under its bottom hands over to the next zone below it
 // The zone of #3 and #6: the HIGHEST base the open cleared (6-month, 3-month, 1-month, else the gap-down area); a box.
 //   On the EP day itself (intraday) the purple box shows LIVE, the minute the EP / POWER DAY rules are met (gap, volume
 //   pace ...); if the day doesn't close as an EP, it is gone the next morning.
@@ -20,9 +21,6 @@
 //   highs over the EP day's high and every close since (each higher than the ones nearer in time, the whole history, then
 //   the all-time high), as of the last close: a cleared one is gone and the next one moves up, a high made after the EP
 //   day counts (ZS Dec 8 2026: $302.75-309.58, the Dec 3 high); live on the EP day (over the day's high so far).
-//   6b   EP ZONE RECLAIM BUY    the EP zone lost (a daily close under its top, the EP day included): the next 5 sessions,
-//                               a touch of the zone's top, then the first 5- or 15-minute candle that closes over it, the
-//                               previous candle's high, the last touch close and VWAP (the radar's reclaim) (SAIL: $24.41)
 //   6c   DAY-BEFORE-EP ZONE BUY the close - high of the day before the EP day (SAIL Dec 2 2026: $23.34-23.54), sessions 1-30:
 //                               a touch, then the same 5- / 15-minute close back over its high; once (a box)
 // BUY only (no READY alerts).
@@ -44,7 +42,6 @@ onGD  = input.bool(true, "3    GAP DAY RETEST BUY",         group = gA)
 onP10 = input.bool(true, "4    EP PULLBACK BUY - 10 EMA",   group = gA)
 onP21 = input.bool(true, "5    EP PULLBACK BUY - 21 EMA",   group = gA)
 onGR  = input.bool(true, "6    EP GAP RETEST BUY",          group = gA)
-onRC  = input.bool(true, "6b   EP ZONE RECLAIM BUY",        group = gA)
 onPZ  = input.bool(true, "6c   DAY-BEFORE-EP ZONE BUY",     group = gA)
 showLv = input.bool(true, "Show the levels on the chart", group = "Show")
 showRes = input.bool(true, "Resistance zone above the EP day", group = "Show")
@@ -340,6 +337,14 @@ f_ep(isEP, e10, e21, adr, zHi, zHc, zMon, H6, B6, H3, B3, H1, C1) =>
             array.push(zH, zHi[jj])
             array.push(zL, zHc[jj])
             array.push(zK, 0)
+        // the highest zone reaches down to the high of the day before the EP day when that is lower (SAIL: $23.51-24.41);
+        // a lower zone has to be under it
+        if array.size(zH) > 0 and high[jj + 1] < array.get(zH, 0)
+            array.set(zL, 0, math.min(array.get(zL, 0), high[jj + 1]))
+            while array.size(zH) > 1 and array.get(zH, 1) >= array.get(zL, 0)
+                array.remove(zH, 1)
+                array.remove(zL, 1)
+                array.remove(zK, 1)
         nZ = array.size(zH)
         tpct = math.min(TOUCH_ADR * adr[jj], TOUCH_MAX) / 100
         int kZ = 0
@@ -353,8 +358,10 @@ f_ep(isEP, e10, e21, adr, zHi, zHc, zMon, H6, B6, H3, B3, H1, C1) =>
                     touchGR += 1                      // a touch day of this zone
                     if firstGR < 0
                         firstGR := q
-                if close[q] < hiK or (q < jj and open[q] <= hiK)
-                    kZ += 1                           // didn't hold: the next zone below, its own touch days
+                // the zone holds while the daily closes stay in it or over it (the user, Dec 8 2026, SAIL Dec 7: closed
+                // $23.57 inside $23.51-24.41: "zone is highest close + highest wick"); a day may open inside it
+                if close[q] < array.get(zL, kZ)
+                    kZ += 1                           // closed under it: the next zone below, its own touch days
                     touchGR := 0
                     firstGR := -1
                     startQ := q
@@ -849,7 +856,7 @@ if nI > 0
                     t21TouchC := c
 
             // ── #6 EP GAP RETEST BUY (the days after the EP day) ──
-            grLive = epN >= 1 and grOk and not na(zHi) and dOpen > zHi
+            grLive = epN >= 1 and grOk and not na(zHi)
             grLiveNow := grLive
             if e5 and grLive and not grOff and m + 1 <= GR_LAST_END
                 if not na(grTLow)
@@ -892,7 +899,7 @@ if nI > 0
             if int(epT) != nz(pzKeyV)
                 pzKeyV := int(epT)
                 pzDone := false
-            rcLive = rcArmed and not na(rcTop) and epN >= 1 and not rcDone
+            rcLive = false                                     // 6b removed (the user, Dec 8 2026): #6 holds while the closes stay in the zone
             pzLive = epN >= 1 and epN <= N21 and not na(PH) and not na(PC) and PH > PC and not pzDone
             for z = 0 to 1
                 live = z == 0 ? rcLive : pzLive
@@ -923,7 +930,7 @@ if nI > 0
                         rcDone := true
                     else
                         pzDone := true
-                    if (z == 0 ? onRC : onPZ) and o52
+                    if z == 1 and onPZ and o52
                         if z == 0
                             mkRC := true
                         else
@@ -954,7 +961,6 @@ plotshape(mkORB, "ORH breakout", shape.triangleup, location.belowbar, color.lime
 plotshape(mkGD, "Gap day retest BUY", shape.triangleup, location.belowbar, color.green, text = "GD", textcolor = color.green, size = size.small)
 plotshape(mk10, "EP pullback BUY 10 EMA", shape.triangleup, location.belowbar, color.orange, text = "10", textcolor = color.orange, size = size.small)
 plotshape(mk21, "EP pullback BUY 21 EMA", shape.triangleup, location.belowbar, color.red, text = "21", textcolor = color.red, size = size.small)
-plotshape(mkRC, "EP zone reclaim BUY", shape.triangleup, location.belowbar, color.fuchsia, text = "RC", textcolor = color.fuchsia, size = size.small)
 plotshape(mkPZ, "Day-before-EP zone BUY", shape.triangleup, location.belowbar, color.gray, text = "PZ", textcolor = color.gray, size = size.small)
 plotshape(mkGR, "EP gap retest BUY", shape.triangleup, location.belowbar, color.teal, text = "GR", textcolor = color.teal, size = size.small)
 
