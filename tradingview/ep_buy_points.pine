@@ -710,6 +710,7 @@ if isIntra and onGR and showLv and epToday and na(bxLive) and not na(tZHi)
 var box bxR = na
 var int bxRKey = na
 var box bxRLive = na
+var string rLiveTxt = na
 resOn = showRes and showLv and not na(epT) and not na(epRH) and not epRDone
 if resOn and (na(bxR) or bxRKey != epT)
     if not na(bxR)
@@ -737,6 +738,7 @@ if dayStart and not na(bxRLive)
 if isIntra and showRes and showLv and epToday and not na(dHigh)
     [lRH, lRB, lRK] = f_res(dHigh, array.from(q1H, q3H, q6H, q12H, q24H, q48H, qAH), array.from(q1B, q3B, q6B, q12B, q24B, q48B, qAB))
     lText = "resistance: " + f_rname(lRK) + " " + f_px(lRB) + "-" + f_px(lRH) + " (EP today, live)"
+    rLiveTxt := lText
     if na(lRH)                                         // the day's high is an all-time high: no resistance
         box.delete(bxRLive)
         bxRLive := na
@@ -747,6 +749,23 @@ if isIntra and showRes and showLv and epToday and not na(dHigh)
         box.set_top(bxRLive, lRH)
         box.set_bottom(bxRLive, lRB)
         box.set_text(bxRLive, lText)
+
+// the zone names inside the boxes, next to the latest candle, so they can be read on a 1- or 5-minute chart (the box's
+// own name sits at its left end, on the EP day) (the user, Dec 8 2026: "inside the zone so i can read")
+var label lbP = na
+var label lbR = na
+f_tag(lb, bx, txt, col) =>
+    label.delete(lb)
+    not na(bx) ? label.new(time, (box.get_top(bx) + box.get_bottom(bx)) / 2, txt, xloc = xloc.bar_time, style = label.style_label_left,
+         color = color.new(color.white, 100), textcolor = col, size = size.small) : na
+if barstate.islast
+    bP = not na(bxLive) ? bxLive : bxGR
+    pTxt = not na(bxLive) ? "#6 " + f_zname(tZM) + " retest zone " + f_px(tZHc) + "-" + f_px(tZHi) + " (EP today)" :
+         "#6 " + f_zname(zMonth) + " retest zone " + f_px(zHc) + "-" + f_px(zHi)
+    lbP := f_tag(lbP, bP, pTxt, color.purple)
+    bR = not na(bxRLive) ? bxRLive : bxR
+    rTxt = not na(bxRLive) ? rLiveTxt : "resistance: " + f_rname(epRK) + " " + f_px(epRB) + "-" + f_px(epRH)
+    lbR := f_tag(lbR, bR, rTxt, color.orange)
 
 // ───────── EP day lines (the user, Dec 7 2026): the newest EP day's high, low, open and close, flat lines from the EP day
 // to the right; a new EP day moves them. They show from the session after the EP day (the EP day's bar is done). ─────────
