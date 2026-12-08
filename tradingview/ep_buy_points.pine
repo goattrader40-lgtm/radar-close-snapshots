@@ -793,6 +793,7 @@ plot(showLv and onP21 and cRTH and ep21Live ? GT : na, "#5 gap zone top", color.
 // On a daily chart: the #6 box (it starts on the EP day, so it is #3's zone too) and the EP day lines.
 var box bxGD = na
 if isIntra and onGD and showLv and cRTH and cm == 0 and not na(tZHi) and 100 * (open / yC - 1) >= EP_GAP and open >= MIN_PX and open > yE50
+    box.delete(bxGD)                                   // a new gap day: the old one goes (the user, Dec 8 2026)
     bxGD := box.new(time, tZHi, time + GD_LAST_END * 60000, tZHc, xloc = xloc.bar_time, bgcolor = color.new(color.green, 85),
          border_color = color.green, text = "#3 " + f_zname(tZM), text_size = size.small, text_color = color.green, text_halign = text.align_left)
 // a new session on an intraday chart
@@ -811,8 +812,12 @@ var box bxGR = na
 var int bxKey = na
 var box bxLive = na
 var int bxKZ = na                                      // the zone kind of the box shown (its name when it ends)
-grBox = onGR and showLv and not na(epT) and not na(epZH) and not epZDone
+grBox = onGR and showLv and not epToday and not na(epT) and not na(epZH) and not epZDone
+// ended boxes of this EP; a new EP (live on its day, or the morning after) clears them off the chart with the old EP's
+// boxes and lines (the user, Dec 8 2026: "when new gap forms, old gotta go on screen chart")
+var box[] oldBx = array.new_box()
 f_endBox(bx, txt) =>
+    array.push(oldBx, bx)
     box.set_extend(bx, extend.none)
     box.set_right(bx, time)
     box.set_text(bx, txt)
@@ -846,7 +851,7 @@ if isIntra and onGR and showLv and epToday and na(bxLive) and not na(tZHi)
 // (the user, Dec 8 2026: "zone below has to show highest and smallest (1 month)"; on the EP day itself only the highest)
 var box bx1M = na
 var int bx1Key = na
-oneOn = onGR and showLv and not na(epT) and not na(ep1H) and not ep1Done and epZK != 1 and ep1H < epZB
+oneOn = onGR and showLv and not epToday and not na(epT) and not na(ep1H) and not ep1Done and epZK != 1 and ep1H < epZB
 if oneOn and (na(bx1M) or bx1Key != int(epT))
     if not na(bx1M)
         f_endBox(bx1M, "#6 1 MONTH zone")
@@ -875,8 +880,8 @@ f_rTxt(up, n, b, h) => (up ? "upper resistance: " : "resistance: ") + n + " " + 
 f_rNew(t, h, b) => box.new(t, h, t + 60000, b, xloc = xloc.bar_time, extend = extend.right, bgcolor = color.new(color.orange, 85),
      border_color = color.orange, text_size = size.small, text_color = color.orange, text_halign = text.align_left)
 resNew = not na(epT) and bxRKey != int(epT)
-r1On = showRes and showLv and not na(epT) and not na(epR1H) and not epR1Done
-r2On = showRes and showLv and not na(epT) and not na(epR2H) and not epR2Done
+r1On = showRes and showLv and not epToday and not na(epT) and not na(epR1H) and not epR1Done
+r2On = showRes and showLv and not epToday and not na(epT) and not na(epR2H) and not epR2Done
 if resNew or not r1On
     if not na(bxR)
         f_endBox(bxR, bxRTxt)
@@ -887,12 +892,12 @@ if resNew or not r2On
         bxR2 := na
 if resNew
     bxRKey := int(epT)
-    if r1On
-        bxR := f_rNew(int(epT), epR1H, epR1B)
-        bxRTxt := f_rTxt(false, epR1N, epR1B, epR1H)
-    if r2On
-        bxR2 := f_rNew(int(epT), epR2H, epR2B)
-        bxR2Txt := f_rTxt(true, epR2N, epR2B, epR2H)
+if r1On and na(bxR)
+    bxR := f_rNew(int(epT), epR1H, epR1B)
+    bxRTxt := f_rTxt(false, epR1N, epR1B, epR1H)
+if r2On and na(bxR2)
+    bxR2 := f_rNew(int(epT), epR2H, epR2B)
+    bxR2Txt := f_rTxt(true, epR2N, epR2B, epR2H)
 if dayStart                                            // yesterday's live boxes: from today the EP day's own (above)
     box.delete(bxRLive)
     box.delete(bxR2Live)
@@ -920,7 +925,19 @@ var box bxEL = na
 f_epLine(ln, on, y, col, sty) =>
     line.delete(ln)
     on and not na(y) ? line.new(int(epT), y, int(epT) + 60000, y, xloc = xloc.bar_time, extend = extend.right, color = col, style = sty, width = 1) : na
-if not na(epT) and epT != nz(epT[1])
+newEP = not na(epT) and epT != nz(epT[1])
+if (epToday or newEP) and array.size(oldBx) > 0        // a new EP: the old EP's ended boxes go
+    for b in oldBx
+        box.delete(b)
+    array.clear(oldBx)
+if epToday and not (na(xH) and na(xC) and na(bxEL))    // the new EP live today: the old EP's lines go
+    line.delete(xH)
+    line.delete(xC)
+    box.delete(bxEL)
+    xH := na
+    xC := na
+    bxEL := na
+if not epToday and not na(epT) and (newEP or (na(xH) and na(xC) and na(bxEL)))
     xH := f_epLine(xH, lnH, epH, color.green, line.style_solid)
     xC := f_epLine(xC, lnC, math.max(epO, epC), color.blue, line.style_dashed)
     box.delete(bxEL)
@@ -959,6 +976,6 @@ if barstate.islast
     hName = beat ? "" : epHK == 0 ? "1M" : epHK == 1 ? "3M" : epHK == 2 ? "6M" : epHK == 3 ? "52W" : epHK == 4 ? "2Y" : epHK == 5 ? "4Y" : epHK == 6 ? "ATH" : ""
     bOpen = epO <= epC                                  // the body's low is the open (an up day) or the close
     bLow = math.min(epO, epC)
-    lbH := lnH and not na(epH) ? f_ptag("EP high" + (hName == "" ? "" : " / " + hName) + " " + str.tostring(epH, "#.00"), epH, color.green, label.style_label_left) : na
+    lbH := lnH and not epToday and not na(epH) ? f_ptag("EP high" + (hName == "" ? "" : " / " + hName) + " " + str.tostring(epH, "#.00"), epH, color.green, label.style_label_left) : na
     lbB := f_tag(lbB, bxEL, "EP body low (" + (bOpen ? "open" : "close") + ") " + str.tostring(bLow, "#.00") + " - EP low " +
          str.tostring(epL, "#.00"), color.red)
