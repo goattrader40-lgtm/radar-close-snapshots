@@ -50,7 +50,7 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
-## Status of the session "Radar: bull flag watchlist (Dec 8)" (Mon Dec 7 - Tue Dec 8 2026; session_01PkbDais2yR6QHYJ5NdZ266; in progress)
+## Status at the end of the session "Radar: bull flag watchlist (Dec 8)" (Mon Dec 7 - Tue Dec 8 2026; session_01PkbDais2yR6QHYJ5NdZ266)
 
 - **LIVE (the user's "go", Dec 7 2026 evening ET; main ecab6b7, fast-forward of test/bullflag): the BULL FLAG list (Watchlist
   tab, after PARABOLIC) + the 🎯 BULL FLAG BREAKOUT alert.** The user: "build me wl that shows bull flag forming stocks ... and
@@ -102,6 +102,21 @@ alone.
   The Dec 7 list: Ready U 50.68, BB, FIGS, FROG, FTRE, SRRK, XNCR; Forming 12; out CRWD, ENTG, NXPI, OKTA, ZS (+ BHVN, RPD,
   ZETA). U and AMC examples read as before. 60-session history not re-run for this rule.
   FIRST CHECK: Tue Dec 8 BULL FLAG BREAKOUT alerts for the Ready names; setups/bullflag.json after the Dec 8 evening scan; the first live BULL FLAG BREAKOUT in 🎯 "Bull flag".
+- The live list at the end (setups/bullflag.json c570357, the Dec 7 close, made by scanner/bullflag.py via radar-tools
+  `bflagdry` on main and copied once, because the 4:40 PM scan had run with the older rules; from the Dec 8 close the
+  evening scan writes it by itself): Ready U 50.68, BB 10.93, FIGS 22.36, FROG 120.25, FTRE 21.86, SRRK 55.50, XNCR 40.15;
+  Forming AMLX, COMP, ELVN, KOD, KSS, KVYO, KYMR, NAVN, PAR, PRCT, RLAY, XMTR. The user: "finally looks good".
+  The user's 8 "not a flag" reads (Dec 7 close): BHVN, RPD (one-day flush), ZETA (rejected at its Nov 13 high), CRWD, ENTG,
+  NXPI, OKTA, ZS (the Dec 3 spike given back); flags: U, BB, FIGS, FROG, FTRE, SRRK, XNCR and the 12 Forming.
+- Test only: nothing (test/bullflag, test/bf-forming, test/bf-depth, test/bf-spike are all on main).
+- Answered with no change: "you did it by coding?" = yes, the rules in scanner/bullflag.py drop the 8 for any stock; the only
+  hand step was copying tonight's scanner output once.
+- Not in tools/examples.txt: replay.py replays launches and picks, not the BULL FLAG list; the bull flag reads are kept here
+  and in the code comments / rules workbook (U Dec 3-7, AMC Nov 27 - Dec 4, the 8 not-flags).
+- OPEN: (1) the 60-session history with all of tonight's rules (depth, flush, old-high rejection, spike) not re-run: how
+  many Ready a day now and how they did; (2) the 2-year check offered on Dec 7, not answered (a new rule: ask first, with the
+  reason); (3) the flush line is thin: RPD 76% out vs FROG 73% in; (4) watch Tue Dec 8 for the first alerts and the first
+  list the evening scan writes by itself.
 
 ## Status at the end of the session "Radar: LSCC retest alerts question (Dec 7)" (Mon Dec 7 2026; session_01PkbDan6QyzJbyk6PyxLfa1)
 
@@ -575,6 +590,9 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- BULL FLAG list (live Dec 7 2026): first BULL FLAG BREAKOUT alerts Tue Dec 8, first list written by the evening scan; the
+  60-session history with the final rules not re-run; 2-year check not answered; the thin flush line (RPD 76% / FROG 73%)
+  ["Radar: bull flag watchlist (Dec 8)", above].
 - BLOW-OFF SHORT (live Dec 5, not studied): the history check with 2x / 2.5x / 3x blow-off volume, waiting for the user's
   go; first list Mon Dec 7 evening, first live shorts Tue Dec 8 ["Radar: parabolic short QNT/RGTI/INFQ (Dec 5)", above].
 - NEXT (the user, Dec 5 2026, "put gtlb in notes"): a SHORT alert for GTLB-type gaps: a gap that opened over its 1-month
