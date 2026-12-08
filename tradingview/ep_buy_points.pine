@@ -8,7 +8,8 @@
 //   3    GAP DAY RETEST BUY     EP day, 5-minute candles, the last buy candle 11:55-12:00 (the radar: 11:15)
 //   4    EP PULLBACK BUY 10 EMA sessions 1-10 after the EP day, 15-minute candle
 //   5    EP PULLBACK BUY 21 EMA sessions 1-30 after the EP day, 15-minute candle
-//   6    EP GAP RETEST BUY      sessions 1-30 after the EP day, 5-minute candles (the EP day's zone), at most 2 touch days
+//   6    EP GAP RETEST BUY      sessions 1-30 after the EP day, 5-minute candles (the EP day's zone), at most 2 touch days;
+//                               a zone that doesn't hold (a close under it) hands over to the next zone below it
 // The zone of #3 and #6: the HIGHEST base the open cleared (6-month, 3-month, 1-month, else the gap-down area); a box.
 // BUY only (no READY alerts).
 // USE (daily chart: the zone boxes and the EP day lines only): a 1-minute or 5-minute chart, regular hours (RTH), US stocks. Every touch, low, VWAP and the opening range are read
@@ -106,7 +107,7 @@ f_zone() =>
     [rHi, rHc, kind]
 
 // the newest EP day of the last 30 sessions and its plays, as of THIS day's close (scanner/launch.py write_ep_pullback)
-f_ep(isEP, e10, e21, adr, zHi, zHc, zMon) =>
+f_ep(isEP, e10, e21, adr, zHi, zHc, zMon, H6, B6, H3, B3, H1, C1) =>
     // #6: the zone can be bought at most 2 times (the user, Dec 8 2026: "not more than 2 times"): it stays live until 2
     // touch days have passed since the EP day; the morning after a touch day keeps its 9:30 continuation candle
     int jj = -1
@@ -141,14 +142,54 @@ f_ep(isEP, e10, e21, adr, zHi, zHc, zMon) =>
         gb := math.max(open[jj + 1], close[jj + 1])
         gt := math.max(gb, math.min(high[jj + 1], l0))  // the gap zone's top (capped at the EP day's low)
         fl := c0 * (1 - FLOOR_ADR * adr[jj] / 100)
-        et := time[jj]
-        zh := zHi[jj]                                 // #6: the zone the EP day's gap cleared
-        zc := zHc[jj]
-        zm := zMon[jj]
-        ztl := na(zh) ? na : zh * (1 + math.min(TOUCH_ADR * adr[jj], TOUCH_MAX) / 100)
-        bool outGR = na(zh) or close[jj] < zh         // a close under the zone's high (the EP day included) = out
-        int firstGR = -1
+        // #6: the zones the EP day's open cleared, highest first (6-, 3-, 1-month bases; else the gap-down area). When a zone
+        // doesn't hold (a close under its high, or an open at or under it), the next zone below is the retest zone (the user,
+        // Dec 8 2026: "if that zone didnt hold ... i need to see the zone below it for retest"), with its own 2 touch days.
+        float[] zH = array.new_float()
+        float[] zL = array.new_float()
+        int[] zK = array.new_int()
+        oj = open[jj]
+        if not na(H6[jj]) and oj > H6[jj]
+            array.push(zH, H6[jj])
+            array.push(zL, B6[jj])
+            array.push(zK, 6)
+        if not na(H3[jj]) and oj > H3[jj] and (array.size(zL) == 0 or H3[jj] < array.get(zL, array.size(zL) - 1))
+            array.push(zH, H3[jj])
+            array.push(zL, B3[jj])
+            array.push(zK, 3)
+        if not na(H1[jj]) and oj > H1[jj] and (array.size(zL) == 0 or H1[jj] < array.get(zL, array.size(zL) - 1))
+            array.push(zH, H1[jj])
+            array.push(zL, C1[jj])
+            array.push(zK, 1)
+        if array.size(zH) == 0 and not na(zHi[jj])
+            array.push(zH, zHi[jj])
+            array.push(zL, zHc[jj])
+            array.push(zK, 0)
+        nZ = array.size(zH)
+        tpct = math.min(TOUCH_ADR * adr[jj], TOUCH_MAX) / 100
+        int kZ = 0
         int touchGR = 0
+        int firstGR = -1
+        int startQ = jj
+        for q = jj to 0
+            if kZ < nZ
+                hiK = array.get(zH, kZ)
+                if q < jj and low[q] <= hiK * (1 + tpct)
+                    touchGR += 1                      // a touch day of this zone
+                    if firstGR < 0
+                        firstGR := q
+                if close[q] < hiK or (q < jj and open[q] <= hiK)
+                    kZ += 1                           // didn't hold: the next zone below, its own touch days
+                    touchGR := 0
+                    firstGR := -1
+                    startQ := q
+        bool outGR = kZ >= nZ
+        if not outGR
+            zh := array.get(zH, kZ)
+            zc := array.get(zL, kZ)
+            zm := array.get(zK, kZ)
+            ztl := zh * (1 + tpct)
+            et := time[startQ]                        // the box starts where this zone took over
         bool used10 = false
         bool out10 = false
         bool out21 = false
@@ -163,17 +204,11 @@ f_ep(isEP, e10, e21, adr, zHi, zHc, zMon) =>
                     first21 := q                      // the first 21 EMA (or gap zone) touch day
                 if low[q] < pc
                     out21 := true                     // the gap filled
-                if not na(zh) and (close[q] < zh or open[q] <= zh)
-                    outGR := true                     // closed under the zone, or opened at or under it
-                if not na(ztl) and low[q] <= ztl
-                    touchGR += 1                      // a touch day of the zone
-                    if firstGR < 0
-                        firstGR := q
         ok10 := n <= N10 and not used10 and not out10
         cont21 := first21 == 0                        // touched on this day: the next morning is its continuation
         ok21 := n <= N21 and not out21 and (first21 < 0 or cont21)
         prior21 := cont21 ? low[0] : na
-        contGR := jj >= 1 and not na(ztl) and low[0] <= ztl         // touched on this day: the next morning has its 9:30 continuation
+        contGR := jj >= 1 and not outGR and startQ > 0 and low[0] <= ztl         // touched on this day: the next morning has its 9:30 continuation
         okGR := n <= N21 and not outGR and touchGR < 2
         if firstGR >= 0
             priorGR := low[firstGR]
@@ -195,7 +230,13 @@ f_daily() =>
     std = close >= 10 and avgv20 >= 700000 and dv20 >= 20 and adr >= 3.5 and close > e50 and close >= lo52 * (1 + LOW52_PCT / 100)
     isEP = std and gap > EPD_GAP and rv >= EPD_RV and chg >= EPD_CHG
     [fzHi, fzHc, fzMon] = f_zone()
-    [n, c0, l0, pc, gb, gt, fl, ok10, ok21, cont21, prior21, zh, zc, zm, ztl, okGR, contGR, priorGR, et] = f_ep(isEP, e10, e21, adr, fzHi, fzHc, fzMon)
+    sH6 = ta.highest(high, 120)[1]                   // the bases before each day (for #6's zones below the top one)
+    sB6 = ta.highest(math.max(open, close), 120)[1]
+    sH3 = ta.highest(high, 63)[1]
+    sB3 = ta.highest(math.max(open, close), 63)[1]
+    sH1 = ta.highest(high, 21)[1]
+    sC1 = ta.highest(close, 21)[1]
+    [n, c0, l0, pc, gb, gt, fl, ok10, ok21, cont21, prior21, zh, zc, zm, ztl, okGR, contGR, priorGR, et] = f_ep(isEP, e10, e21, adr, fzHi, fzHc, fzMon, sH6, sB6, sH3, sB3, sH1, sC1)
     mHc = ta.highest(close, 21)
     mHi = ta.highest(high, 21)
     eT = ta.valuewhen(isEP, time, 0)                 // the newest EP day (any age): its time, open, high, low, close
