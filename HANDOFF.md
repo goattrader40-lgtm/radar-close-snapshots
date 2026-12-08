@@ -50,6 +50,56 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status at the end of the session "Radar: TradingView EP buy points script (Dec 7)" (Mon Dec 7 - Tue Dec 8 2026; session_01PkbDaiVtFWF6KzMztdS8PN)
+
+- **TEST ONLY, not radar code (nothing went live; the radar unchanged): the TradingView indicator "EP Buy Points",
+  tradingview/ep_buy_points.pine on branch ccr-c2794d3f-0uvpif (v31 = c3eb65a; get it with `git show
+  origin/ccr-c2794d3f-0uvpif:tradingview/ep_buy_points.pine`).** Pine v6; the radar's EP-day buy points as TradingView
+  alert() calls, a tick box per alert, on 1-minute, 5-minute and daily charts, one engine on 1-minute bars
+  (request.security_lower_tf). Not compiled here: the user pastes it in TradingView and sends the red "!" text if any. An
+  alert has to be deleted and made again after an update ("Any alert() function call"). Alerts: #1+2 EP / POWER DAY from
+  9:31 (gap 5%+, pace 2.2x; power gap 8%, pace 3x, up 10%), ORH breakout (3- or 5-min range, 1-min close), #3 gap day retest
+  (EP day, 5-min, by 12:00), #4 10 EMA, #5 21 EMA, #6 EP gap retest, #6c day-before-EP zone. #6b (EP zone reclaim) removed.
+- The user's rules for the script, with their examples:
+  - EP day: gap 5%+ ("come on gap5%+"), rel vol 2x+, close up 5%+; no new EP in the 4 sessions after an EP day (FFIV EP Dec 3,
+    gap +6.1% Dec 7 = no EP: "5"). A new EP clears the old EP's drawings ("when new gap forms, old gotta go").
+  - The purple #6 zone box draws live on the EP day once the EP rules are met; the EP day lines wait for the close; no live
+    high / low lines. Zone names inside the boxes, readable intraday (DOCU); the highest zone + a dashed 1M box from the day
+    after the EP. Zone boxes stay until a daily close under their bottom (PD: "it has to keep going until it breaks").
+  - EP high tag "EP high / 52W" (/1M, /2Y, /4Y, /ATH), only while still true (FTNT: "ep is not no more high of 1m"); filled
+    tags like the user's "Prior day" tags; a red box from the EP body low (open/close) to the EP low with the names inside
+    (S), outside on a thin box under 2% (SAIL Dec 3, ZS).
+  - Resistance above the EP day: swing highs (higher than the 3 days before, >= the 3 after) of the whole history, two boxes
+    (resistance, upper resistance), re-read daily (new highs count, cleared ones go), named by age + /52W /2Y /4Y /ATH:
+    FTNT 185.00-186.32 / 196.73-197.13, PD 17.95-18.06 / 19.66-19.70, LSCC 156.00-157.01 ATH, S 34.97-36.50 / 38.35-38.57,
+    ZS 302.75-309.58 / 332.00-333.90. A resistance cleared by a daily close = a blue TEST ZONE, highest close - highest wick
+    (ZS 260.45-267.87, cleared Dec 3: "now it should show as highest close and highest wick ... as a test zone").
+  - Past days keep EP / PWR / ORB marks only if the finished day passed the rules (ZS Dec 3: pace 3.06x at 9:35, 1.8x for
+    the day: "its not" a power day).
+  - #6 EP gap retest: the zone reaches down to the high of the day before the EP (SAIL: 6-month 23.91-24.41 + the Dec 2
+    high = "whole 23.51-24.41 is retest zone"; Yahoo has 23.54); live while the daily closes stay in or over it (a day may
+    open inside it), off on a close under its bottom; 2 touch days; BUY on the 5-min rule (close over the previous 5-min
+    high, the last touch candle's high and the zone top) OR the 15-min rule (close over the previous 15-min high, the last
+    touch close, the zone top and VWAP; not the 3:45 candle): "with 5min or 15min rule we have it should be triggered".
+  - #6c: the day before the EP, close - high ("#6c is literally gap close"): a touch, then a 5- or 15-min close back over its
+    high, the previous candle's high, the last touch close and VWAP ("touch, candle closing above ... prior candle ... and
+    vwap!!!!").
+- SAIL Dec 7 replayed through v31 (Yahoo 1-minute bars, in chat): the only alert would have been #6 BUY 2:15 PM $24.52, stop
+  $24.33 = the radar's 14:15 EP PULLBACK BUY - GAP RETEST (the user bought it); touch 2:00 (low 24.42); #4 off 2:36 (under
+  the EP low 24.53); #5 gap zone touched 3:22, off 3:30 (low 23.33, 1 cent under the gap line 23.34); #6c touched 3:25, no
+  buy (VWAP ~24.66); closed 23.58 in the zone, so #6 is live Dec 8.
+- Answered with no change: the radar's EP gap retest goes "out" on a close under the zone TOP (SAIL 23.57 < 24.41) and allows
+  only the touch day + next morning, so no EP gap retest alert Dec 8; a sent BUY is never taken back, a traded stop sends
+  nothing. SAIL is also a Launch (Dec 3 6-month base breakout): its Launch retest is armed for Dec 8 (zone 21.36-24.41, line
+  23.91, 15-min close over the previous high, last touch close, 23.91 and VWAP; 3:45 PM backup; off under 21.36) and gap out
+  of base at 24.41. The user: "as long as it does it s ok, i just use radar for direction not for exact entry".
+- Offered, not taken: the radar's EP gap retest like the script (EP only: zone to the pre-EP day's high, out only on a close
+  under its bottom, 2 touch days, 5- or 15-min buy, #6c optional), via "test it" + the 2-year check question.
+- Not in tools/examples.txt (replay.py doesn't replay TradingView).
+- OPEN: (1) the user's TradingView check of v31 (compile errors, SAIL Dec 8 #6); (2) not answered: #6's 5-min buy also over
+  VWAP?; rename #6c "GAP CLOSE BUY"?; which Launches buy points to add as #7; (3) the script stays on its branch, not main.
+  FIRST CHECK: Dec 8 SAIL: the script's #6 and the radar's Launch retest (RETEST BUY (15-min)).
+
 ## Status at the end of the session "Radar: bull flag watchlist (Dec 8)" (Mon Dec 7 - Tue Dec 8 2026; session_01PkbDais2yR6QHYJ5NdZ266)
 
 - **LIVE (the user's "go", Dec 7 2026 evening ET; main ecab6b7, fast-forward of test/bullflag): the BULL FLAG list (Watchlist
@@ -364,6 +414,9 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 - BULL FLAG list (live Dec 7 2026): first BULL FLAG BREAKOUT alerts Tue Dec 8, first list written by the evening scan; the
   60-session history with the final rules not re-run; 2-year check not answered; the thin flush line (RPD 76% / FROG 73%)
   ["Radar: bull flag watchlist (Dec 8)", above].
+- TradingView "EP Buy Points" script (v31, branch ccr-c2794d3f-0uvpif, not radar code): the user's TradingView check;
+  open questions (#6 5-min buy over VWAP, #6c name, #7 Launches buy points) ["Radar: TradingView EP buy points script
+  (Dec 7)", above].
 - BLOW-OFF SHORT (live Dec 5, not studied): the history check with 2x / 2.5x / 3x blow-off volume, waiting for the user's
   go; first list Mon Dec 7 evening, first live shorts Tue Dec 8 ["Radar: parabolic short QNT/RGTI/INFQ (Dec 5)", above].
 - NEXT (the user, Dec 5 2026, "put gtlb in notes"): a SHORT alert for GTLB-type gaps: a gap that opened over its 1-month
