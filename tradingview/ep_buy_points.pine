@@ -2,6 +2,7 @@
 // ═══════════════════════════════════════════════════════════════════════════════════════════════
 // EP Buy Points: the radar's EP-day buy points as TradingView alerts (Dec 7 2026).
 // Same rules as the radar (radar/alerts.py, radar/epp.py, scanner/launch.py), one switch per alert:
+//   (an EP day needs 5+ sessions after the last one: sessions 1-4 after an EP day are no new EP, FFIV Dec 3 / Dec 7 2026)
 //   1+2  EP / POWER DAY         EP day, the live price from 9:31 (the radar: 9:35); ONE alert a stock a day (POWER DAY when it meets those rules)
 //   1+2b ORH BREAKOUT           an EP / power day stock: the first 1-minute candle that CLOSES over the 3- or 5-minute
 //                               opening range high (the setting), from 9:33 / 9:35; once a day; stop the day's low
@@ -69,6 +70,8 @@ FLOOR_ADR = 1.25            // 10 EMA: no close more than 1.25 ADR under the EP 
 EPD_GAP = 5.0               // the EP day (the 1-EP/GAP rule): gap over 5%,
 EPD_RV = 2.0                // rel vol 2x+ (vs the 20 sessions before),
 EPD_CHG = 5.0               // close up 5%+
+EP_SPACE = 5                // a new EP needs 5+ sessions after the last one: sessions 1-4 after an EP day can't be an EP
+                            // (the user, Dec 8 2026, FFIV: EP Dec 3, gap +6.1% Dec 7 = no new EP; "5")
 NPACE = 20                  // volume pace: the last 20 sessions
 NSLOT = 390                 // 1-minute bars in a session
 
@@ -324,7 +327,10 @@ f_daily() =>
     gap = 100 * (open / close[1] - 1)
     chg = 100 * (close / close[1] - 1)
     std = close >= 10 and avgv20 >= 700000 and dv20 >= 20 and adr >= 3.5 and close > e50 and close >= lo52 * (1 + LOW52_PCT / 100)
-    isEP = std and gap > EPD_GAP and rv >= EPD_RV and chg >= EPD_CHG
+    var int lastEPi = na
+    isEP = std and gap > EPD_GAP and rv >= EPD_RV and chg >= EPD_CHG and (na(lastEPi) or bar_index - lastEPi >= EP_SPACE)
+    if isEP
+        lastEPi := bar_index
     [fzHi, fzHc, fzMon] = f_zone()
     sH6 = ta.highest(high, 120)[1]                   // the bases before each day (for #6's zones below the top one)
     sB6 = ta.highest(math.max(open, close), 120)[1]
@@ -500,6 +506,7 @@ f_avgAt(s) =>
                     n += 1
     n >= 5 ? sm / n : na
 
+epBlock = epN >= 1 and epN < EP_SPACE             // sessions 1-4 after an EP day: no new EP (alert, marks, live boxes)
 ep10Live = epN >= 1 and p10ok and yE10 > yE10p
 ep21Live = epN >= 1 and p21ok and yE21 > yE21p
 inr21(lo) => lo <= yE21 * (1 + TOL21 / 100) or lo <= GT
@@ -598,7 +605,7 @@ if nI > 0
             openedUnder = dOpen <= hc21
 
             // ── 1+2 EP / POWER DAY: one alert a day, the live price from 9:31 ──
-            epOk = (m >= EP_FROM or conf) and g >= EP_GAP and pc_ >= EP_RV and c > yE50 and c >= MIN_PX and o52 and c > hc21
+            epOk = not epBlock and (m >= EP_FROM or conf) and g >= EP_GAP and pc_ >= EP_RV and c > yE50 and c >= MIN_PX and o52 and c > hc21
                  and (not openedUnder or (m >= ORH_MIN and c > orh))
             pw = epOk and pc_ >= PW_RV and g >= PW_GAP and chg >= PW_CHG
             if onEP and epOk and barstate.isrealtime and not str.contains(sent, "EP;")
