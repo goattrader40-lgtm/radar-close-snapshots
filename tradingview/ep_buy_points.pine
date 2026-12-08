@@ -1073,7 +1073,10 @@ if barstate.islast
     lbB := na
     lbL := na
     if not na(bxEL)
+        // a thin box (under 2% of the price: SAIL Dec 3 2026, $24.81 - $24.53) has no room inside: the names go outside it,
+        // the body low over its top line, the EP low under its bottom line
+        thin = bLow - epL < 0.02 * bLow
         lbB := label.new(time, bLow, "EP body low (" + (bOpen ? "open" : "close") + ") " + str.tostring(bLow, "#.00"), xloc = xloc.bar_time,
-             style = label.style_label_upper_left, color = color.new(color.white, 100), textcolor = color.red, size = size.small)
-        lbL := label.new(time, epL, "EP low " + str.tostring(epL, "#.00"), xloc = xloc.bar_time, style = label.style_label_lower_left,
+             style = thin ? label.style_label_lower_left : label.style_label_upper_left, color = color.new(color.white, 100), textcolor = color.red, size = size.small)
+        lbL := label.new(time, epL, "EP low " + str.tostring(epL, "#.00"), xloc = xloc.bar_time, style = thin ? label.style_label_upper_left : label.style_label_lower_left,
              color = color.new(color.white, 100), textcolor = color.red, size = size.small)
