@@ -44,6 +44,9 @@ OLD_LOOK = 63          # the top day rejected at an older high (the user, Dec 8 
 OLD_NEAR = 0.01        # agreed flag: "a high that only retests an older top is the 2nd try of a flat top, no pole", ARM May 6): its high
 REJECT_BODY_ADR = 0.5  # within 1% of the highest high of the 3 months before (to 3 sessions before it), closed red half an ADR+ under
 REJECT_LOW = 0.2       # its open, in the bottom 20% of its range. ZETA: 38.65 vs 38.80 Nov 13, -0.73 ADR, at 7%. U Dec 2 stays (-0.15 ADR, mid-range)
+SPIKE_ADR = 1.0        # the spike has to hold: when the top (or the day before it) was a green day up 1 ADR+ close-to-close, no close
+                       # under that day's low (the user, Dec 8 2026, "not a flag": CRWD Dec 3 +13.5% then 245.47 < 259.67, ENTG Dec 3
+                       # +11.1% then 152.73 < 155.48, NXPI, OKTA, ZS "same"; PRCT Dec 3 +8.9% and ELVN Dec 2 +8.5% still over it: stay)
 FORMING_CANDLES = 2    # Forming = 2 flag candles, every other rule passing (the user, Dec 8 2026: "forming ... at least 2"; U Dec 3)
 MAX_DAYS = 22          # the top at most this many sessions back (the agreed bull flag's 5 to 22 sessions)
 ADV_LOOK = 10          # the advance: the lowest low of the 10 sessions before the top
@@ -82,6 +85,8 @@ def flag_at(o, h, l, c, v, e10, e21, e50, s200, adr, i, need=None):
     if old.size and abs(h[t] / old.max() - 1) <= OLD_NEAR and o[t] - c[t] >= REJECT_BODY_ADR * a \
             and c[t] - l[t] <= REJECT_LOW * (h[t] - l[t]):
         return None
+    if any(c[k] > o[k] and c[k] - c[k - 1] >= SPIKE_ADR * a and c[i] < l[k] for k in (t - 1, t)):
+        return None                                              # the spike given back: a failed push, not a flag
     n = (i - t) + (1 if top_in else 0)
     if n < (need or MIN_CANDLES):
         return None
