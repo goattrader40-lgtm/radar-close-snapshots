@@ -296,15 +296,17 @@ f_daily() =>
     eRB = ta.valuewhen(isEP, rB, 0)
     eRK = ta.valuewhen(isEP, rK, 0)
     eHK = ta.valuewhen(isEP, hk, 0)
+    e1H = ta.valuewhen(isEP, open > sH1 ? sH1 : na, 0)   // the EP day's 1-month zone (when its open cleared it)
+    e1C = ta.valuewhen(isEP, sC1, 0)
     // [1] = yesterday (the last close); the zone of TODAY uses today's open and older bars only
     [close[1], e50[1], lo52[1], mHc[1], mHi[1], adr[1], fzHi, fzHc, fzMon,
      n[1], c0[1], l0[1], pc[1], gb[1], gt[1], fl[1], ok10[1], ok21[1], cont21[1], prior21[1], e10[1], e10[2], e21[1], e21[2],
      zh[1], zc[1], zm[1], ztl[1], okGR[1], contGR[1], priorGR[1], et[1], eT[1], eO[1], eH[1], eL[1], eC[1],
-     sH1, sC1, sH3, sB3, sH6, sB6, lh12, lb12, lh24, lb24, lh48, lb48, lhA, lbA, eRH[1], eRB[1], eRK[1], rDone[1], eHK[1]]
+     sH1, sC1, sH3, sB3, sH6, sB6, lh12, lb12, lh24, lb24, lh48, lb48, lhA, lbA, eRH[1], eRB[1], eRK[1], rDone[1], eHK[1], e1H[1], e1C[1]]
 
 [yC, yE50, yLo52, hc21, hi21, yADR, tZHi, tZHc, tZM, epN, C0, L0, PC, GB, GT, FLOOR, p10ok, p21ok, p21cont, p21prior, yE10, yE10p, yE21, yE21p,
      zHi, zHc, zMonth, zTL, grOk, grCont, grPrior, zEpT, epT, epO, epH, epL, epC,
-     q1H, q1B, q3H, q3B, q6H, q6B, q12H, q12B, q24H, q24B, q48H, q48B, qAH, qAB, epRH, epRB, epRK, epRDone, epHK] =
+     q1H, q1B, q3H, q3B, q6H, q6B, q12H, q12B, q24H, q24B, q48H, q48B, qAH, qAB, epRH, epRB, epRK, epRDone, epHK, ep1H, ep1C] =
      request.security(syminfo.tickerid, "D", f_daily(), lookahead = barmerge.lookahead_on)
 
 // ═════════ the 1-minute engine ═════════
@@ -712,6 +714,26 @@ if isIntra and onGR and showLv and epToday and na(bxLive) and not na(tZHi)
          border_color = color.purple, text = "#6 " + f_zname(tZM) + " retest zone (EP today, live)", text_size = size.small,
          text_color = color.purple, text_halign = text.align_left)
 
+// the 1-month zone under the highest zone, from the session after the EP day (the user, Dec 8 2026: "zone below has to
+// show highest and smallest (1 month)"; on the EP day itself only the highest zone and the resistance). It is shown while
+// #6 runs on a higher zone; if that zone doesn't hold, the 1-month zone becomes the #6 box itself.
+var box bx1M = na
+var int bx1Key = na
+oneOn = grBox and zMonth != 1 and not na(ep1H) and ep1H < zHc
+if oneOn and (na(bx1M) or bx1Key != int(epT))
+    if not na(bx1M)
+        box.set_extend(bx1M, extend.none)
+        box.set_right(bx1M, time)
+    bx1M := box.new(int(epT), ep1H, int(epT) + 60000, ep1C, xloc = xloc.bar_time, extend = extend.right, bgcolor = color.new(color.purple, 90),
+         border_color = color.purple, border_style = line.style_dashed, text = "#6 1 MONTH zone (below)", text_size = size.small,
+         text_color = color.purple, text_halign = text.align_left)
+    bx1Key := int(epT)
+else if not oneOn and not na(bx1M)
+    box.set_extend(bx1M, extend.none)
+    box.set_right(bx1M, time)
+    bx1M := na
+    bx1Key := na
+
 // ───────── the resistance zone above the EP day (the user, Dec 8 2026) ─────────
 // Live on the EP day (intraday): the first base over the day's high so far; it moves up when the high clears it. From the
 // next session: fixed at the EP day's high, from the EP day to the right, until a daily close over it (then ended, kept).
@@ -763,6 +785,7 @@ if isIntra and showRes and showLv and epToday and not na(dHigh)
 var label lbP = na
 var label lbR = na
 var label lbH = na
+var label lb1 = na
 f_tag(lb, bx, txt, col) =>
     label.delete(lb)
     not na(bx) ? label.new(time, (box.get_top(bx) + box.get_bottom(bx)) / 2, txt, xloc = xloc.bar_time, style = label.style_label_left,
@@ -775,6 +798,7 @@ if barstate.islast
     bR = not na(bxRLive) ? bxRLive : bxR
     rTxt = not na(bxRLive) ? rLiveTxt : "resistance: " + f_rname(epRK) + " " + f_px(epRB) + "-" + f_px(epRH)
     lbR := f_tag(lbR, bR, rTxt, color.orange)
+    lb1 := f_tag(lb1, bx1M, "#6 1 MONTH zone (below) " + f_px(ep1C) + "-" + f_px(ep1H), color.purple)
     // the EP day high line's name, next to the latest candle: EP H / the longest base its high is over
     label.delete(lbH)
     hName = epHK == 0 ? "1M" : epHK == 1 ? "3M" : epHK == 2 ? "6M" : epHK == 3 ? "52W" : epHK == 4 ? "2Y" : epHK == 5 ? "4Y" : epHK == 6 ? "ATH" : ""
