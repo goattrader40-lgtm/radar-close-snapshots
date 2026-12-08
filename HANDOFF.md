@@ -106,7 +106,11 @@ alone.
   did not touch the zone (SAIL 14:15: its 14:00-14:15 candle was still in the zone). A buy-point change: show SAIL Dec 7,
   BOX Dec 3, ZS Nov 25 with it, then ask about the 2-year check (radar-tools `bars` for those days failed on Dec 7 at the
   bars step; re-run). Also offered, no answer: the news line in CATALYST GAP alerts.
-- **Built on test/gapretest-15 (c238087), NOT live: the 15-minute rule above** (radar/epp.py check_zone5 clear15, CLEAR_15;
+- **LIVE (the user's "go live", Tue Dec 8 2026 evening, without the 2-year check: offered and recommended, not asked for):
+  the 15-minute rule** (radar/epp.py check_zone5 clear15; alerts.py eppgr_items passes clear15=True; READY text says "in a
+  15-minute candle that hasn't touched the zone"; rules workbook gap retest row). SAIL Dec 7 through eppgr_items: READY only,
+  no BUY. The details as built on test:
+  Built on test/gapretest-15 (c238087): the 15-minute rule above (radar/epp.py check_zone5 clear15, CLEAR_15;
   eppgr_items only, the gap day unchanged; NOTE: c238087 also holds the news change below, already live: take only
   radar/epp.py, its alerts.py call (clear15=True not added yet in eppgr_items) and the workbook's gap retest text).
   Replay (radar-tools `bars`, probe_minbars fixed there: the daily request capped 16 minutes before now): SAIL Dec 7 no BUY
