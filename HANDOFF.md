@@ -76,6 +76,12 @@ alone.
   No list for Tue Dec 8: a rebuild at ~9:30 PM ET Dec 7 (bflagdry on main) still read the Dec 4 close (Yahoo's bars lacked
   Dec 7 that evening; the 4:40 PM scan had it), so nothing was put on main. The first list = the Tue Dec 8 evening scan, the
   first alerts Wed Dec 9.
+- **LIVE (the user's "go lvie", Dec 7 2026 ~9 PM ET; merge of test/bf-forming): Forming + tick boxes on the BULL FLAG list.**
+  The user: "2 ticks, forming and ready ... forming (2-3 candles) ... ready = completed flag waiting to be triggered"; Forming
+  = "at least 2" = exactly 2 flag candles (3+ is Ready), every other rule passing (scanner/bullflag.py FORMING_CANDLES,
+  stock_rows s = forming; no buy point, no alert). U Dec 3 and AMC Nov 30 read Forming. Page: tick boxes #bf-show (kept in
+  the browser, radar-bf-forming / radar-bf-ready), Triggered today / Tried always shown; the list button's count = all but
+  Forming. Playwright: both / Forming only / Ready only, no page errors.
   FIRST CHECK: setups/bullflag.json on main after the Dec 8 evening scan; the first live BULL FLAG BREAKOUT in 🎯 "Bull flag".
 
 ## Status at the end of the session "Radar: LSCC retest alerts question (Dec 7)" (Mon Dec 7 2026; session_01PkbDan6QyzJbyk6PyxLfa1)

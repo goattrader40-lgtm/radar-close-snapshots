@@ -1128,13 +1128,14 @@
         <span class="tgr-lbl" id="bf-time">—</span>
         <button class="tgr-lite" id="bf-dl" type="button" title="Saves the rows on screen as a file for TradingView: Watchlist menu → Import list">Download for TradingView</button>
       </div>
+      <div class="tgr-bar" id="bf-show"><label class="tgr-f"><input type="checkbox" data-bf="forming" checked> Forming (2 candles)</label><label class="tgr-f"><input type="checkbox" data-bf="ready" checked> Ready (3+ candles, waiting for the trigger)</label></div>
       <p class="tgr-note" id="bf-note"></p>
-      <details class="tgr-legend tgr-more" data-key="bf"><summary>What this list is</summary><p class="tgr-note">Your bull flag list (Dec 8 2026; your examples U Dec 2-7 and AMC Nov 27 - Dec 4, 2026), rebuilt after each close (scanner/bullflag.py). <b>The stocks</b>: the radar's stock rules ($10+, $700M+ market cap, 700K+ shares and $20M+ a day, 30%+ over the 52-week low) with an ADR of 5%+, trending: the 21 EMA over the 50 EMA over the 200 SMA, the close over the 50 EMA and the 200 SMA. <b>The flag</b>: an advance first (3+ ADRs from the lowest low of the 10 sessions before the top: U +21% Nov 20 - Dec 2), then at least 3 candles drifting down from the top: the top counts when it closed red (U Dec 2, AMC Nov 27), a green top is the advance's last candle; lower highs and lower lows on at least half of the days (an equal low inside the channel is fine: AMC Dec 1), no day's high more than a quarter ADR over the day before's, at most 4 ADRs deep, no close half an ADR under the 21 EMA; quiet volume (the days after the top at or under 1.1× their 20-day average); the close within an ADR of the 10 or 21 EMA. <b>Ready</b> = a flag at tonight's close; its buy point = tonight's high (U Dec 4: $51.73). <b>Triggered today</b> = it closed over yesterday's high (the trigger day); <b>Tried</b> = it traded over it and closed back under. During the session a 🎯 BULL FLAG BREAKOUT alert comes the moment a Ready name trades over its buy point (from 9:35, any volume: the pace is in the text). Your entry: the 5-minute opening range high, stop under the day's low.</p></details>
+      <details class="tgr-legend tgr-more" data-key="bf"><summary>What this list is</summary><p class="tgr-note">Your bull flag list (Dec 8 2026; your examples U Dec 2-7 and AMC Nov 27 - Dec 4, 2026), rebuilt after each close (scanner/bullflag.py). <b>The stocks</b>: the radar's stock rules ($10+, $700M+ market cap, 700K+ shares and $20M+ a day, 30%+ over the 52-week low) with an ADR of 5%+, trending: the 21 EMA over the 50 EMA over the 200 SMA, the close over the 50 EMA and the 200 SMA. <b>The flag</b>: an advance first (3+ ADRs from the lowest low of the 10 sessions before the top: U +21% Nov 20 - Dec 2), then at least 3 candles drifting down from the top: the top counts when it closed red (U Dec 2, AMC Nov 27), a green top is the advance's last candle; lower highs and lower lows on at least half of the days (an equal low inside the channel is fine: AMC Dec 1), no day's high more than a quarter ADR over the day before's, at most 4 ADRs deep, no close half an ADR under the 21 EMA; quiet volume (the days after the top at or under 1.1× their 20-day average); the close within an ADR of the 10 or 21 EMA. <b>Forming</b> = the same with 2 flag candles so far (U Dec 3): no buy point, no alert yet. <b>Ready</b> = 3+ flag candles at tonight's close; its buy point = tonight's high (U Dec 4: $51.73). <b>Triggered today</b> = it closed over yesterday's high (the trigger day); <b>Tried</b> = it traded over it and closed back under. During the session a 🎯 BULL FLAG BREAKOUT alert comes the moment a Ready name trades over its buy point (from 9:35, any volume: the pace is in the text). Your entry: the 5-minute opening range high, stop under the day's low.</p></details>
       <div class="tgr-scroll tall">
         <table class="tgr-table" id="bf-table">
           <thead><tr>
             <th><button class="tgr-th" data-sort="symbol">Ticker</button></th>
-            <th><button class="tgr-th" data-sort="sr" title="Triggered today (closed over yesterday's high), Tried (traded over it, closed back under), Ready (a flag at the close: tomorrow's buy point = today's high). During the session: OVER = the live price is over the buy point">Status</button></th>
+            <th><button class="tgr-th" data-sort="sr" title="Forming (2 flag candles, no buy point yet), Triggered today (closed over yesterday's high), Tried (traded over it, closed back under), Ready (a flag at the close: tomorrow's buy point = today's high). During the session: OVER = the live price is over the buy point">Status</button></th>
             <th class="num"><button class="tgr-th" data-sort="buy" title="Ready: today's high, tomorrow's trigger. Triggered / Tried: the Ready day's high it went over">Buy point</button></th>
             <th class="num"><button class="tgr-th" data-sort="away" title="How far the buy point is over the price (the live price during the session), in %">Away</button></th>
             <th class="num"><button class="tgr-th" data-sort="px" title="The last close, or the live price during the session">Price</button></th>
@@ -4379,15 +4380,17 @@ defCalc('industry_perf', {
     const md = (d) => fDate(d).replace(/, \d{4}$/, '');
     const all = !BFD ? [] : Object.entries(BFD.rows || {}).map(([s, d]) => {
       const q = live ? LIVE.rows[s] : null, px = q && q[0] ? q[0] : d.close;
-      let st = d.s === 'trig' ? 'Triggered today' : d.s === 'tried' ? 'Tried, closed back under' : 'Ready', sr = d.s === 'trig' ? 0 : d.s === 'tried' ? 3 : 2;
-      if (live) { if (d.s !== 'ready') { st = (d.s === 'trig' ? 'triggered ' : 'tried ') + md(BFD.date); sr = 5; } else if (px > d.buy) { st = 'OVER ' + fPrice(d.buy) + ' now'; sr = 0; } }
+      let st = d.s === 'trig' ? 'Triggered today' : d.s === 'tried' ? 'Tried, closed back under' : d.s === 'forming' ? 'Forming' : 'Ready', sr = d.s === 'trig' ? 0 : d.s === 'tried' ? 3 : d.s === 'forming' ? 4 : 2;
+      if (live && d.s === 'forming') { /* no buy point yet: stays Forming during the session */ } else if (live) { if (d.s !== 'ready') { st = (d.s === 'trig' ? 'triggered ' : 'tried ') + md(BFD.date); sr = 5; } else if (px > d.buy) { st = 'OVER ' + fPrice(d.buy) + ' now'; sr = 0; } }
       return Object.assign({ symbol: s, st, sr, px, away: Math.round((d.buy / px - 1) * 1000) / 10 }, d);
     });
-    const rows = all.filter((r) => !lq || r.symbol.includes(lq));
+    const show = (k) => { try { return localStorage.getItem('radar-bf-' + k) !== '0'; } catch (e) { return true; } };
+    document.querySelectorAll('#bf-show input').forEach((x) => { x.checked = show(x.dataset.bf); });
+    const rows = all.filter((r) => (!lq || r.symbol.includes(lq)) && (r.s === 'trig' || r.s === 'tried' || show(r.s)));
     const n = (k) => all.filter((r) => r.s === k).length;
     $('#bf-time').textContent = !BFD ? '—' : live ? 'Live at ' + fTime(LIVE.saved_at) + ' ET · list of the ' + fDate(BFD.date) + ' close' : 'After the ' + fDate(BFD.date) + ' close';
     $('#bf-note').textContent = !BFD ? (BFerr ? 'No data yet: the evening scan writes it after the close (about 4:30 PM ET).' : 'Loading…')
-      : n('ready') + ' Ready (buy point = the ' + md(BFD.date) + ' high)' + ', ' + n('trig') + ' triggered (closed over the day before\'s high)' + (n('tried') ? ', ' + n('tried') + ' tried and closed back under' : '') + '.'
+      : n('forming') + ' Forming, ' + n('ready') + ' Ready (buy point = the ' + md(BFD.date) + ' high)' + ', ' + n('trig') + ' triggered (closed over the day before\'s high)' + (n('tried') ? ', ' + n('tried') + ' tried and closed back under' : '') + '.'
         + (live ? ' ' + all.filter((r) => r.sr === 0).length + ' over the buy point now.' : '');
     sortRows(T, rows, { key: 'sr', dir: 1 }, ['symbol', 'st'], '');
     S.bfShown = rows;
@@ -4396,12 +4399,13 @@ defCalc('industry_perf', {
       const tr = h('tr'), key = tkCell(r.symbol, r.tv);
       wlTags(key, r.symbol);
       const sc = h('td', 'nw' + (r.sr === 0 ? ' tgr-up' : ''), r.st); if (r.sr === 0) sc.style.fontWeight = '600';
-      tr.append(key, sc, h('td', 'num', fPrice(r.buy)), h('td', 'num', r.s === 'ready' ? p1(r.away, true) : '—'), h('td', 'num', fPrice(r.px)),
+      tr.append(key, sc, h('td', 'num', r.s === 'forming' ? '—' : fPrice(r.buy)), h('td', 'num', r.s === 'ready' ? p1(r.away, true) : '—'), h('td', 'num', fPrice(r.px)),
         h('td', 'num', String(r.candles)), h('td', 'num nw', fPrice(r.top) + ' ' + md(r.top_date) + ' · ' + Number(r.depth_adr).toFixed(1) + ' ADR deep'),
         h('td', 'num nw', p1(r.adv_pct, true) + ' · ' + Number(r.adv_adr).toFixed(1) + ' ADR'), h('td', 'num', Number(r.vol).toFixed(2) + '×'), h('td', 'num', p1(r.adr)));
       tb.append(tr);
     });
   };
+  document.querySelectorAll('#bf-show input').forEach((x) => x.addEventListener('change', () => { try { localStorage.setItem('radar-bf-' + x.dataset.bf, x.checked ? '1' : '0'); } catch (e) { /* private window */ } draw(); }));
   $('#bf-dl').addEventListener('click', () => {
     const rows = S.bfShown || [];
     if (!rows.length) { toast('No rows to save.'); return; }
@@ -4438,7 +4442,7 @@ defCalc('industry_perf', {
     /* today's triggers on a read from an earlier close: a 3-SETUPS row holding one moves to the triggered part */
     const LT = WLD && WLD < todayNY() ? liveTrigs() : new Map();
     all.forEach((r) => { const ts = LT.get(r.symbol); r.lt = ts || null; if (S.wl === '3-SETUPS' && ts && ts.some((t) => !t.lost)) r.section = 'Triggered today'; });
-    document.querySelectorAll('.tgr-seg[data-k="wl"] button').forEach((b) => { const n = b.dataset.v === 'DIP' ? (DIP && S.wl === 'DIP' ? (S.dipShown || []).length : null) : b.dataset.v === 'EP PULLBACKS' ? (EPPD && S.wl === 'EP PULLBACKS' ? (S.eppShown || []).length : null) : b.dataset.v === 'PARABOLIC' ? (PARAD ? Object.keys(PARAD.rows || {}).length : null) : b.dataset.v === 'BULL FLAG' ? (BFD ? Object.keys(BFD.rows || {}).length : null) : b.dataset.v === 'HVE' ? (HVED ? hveAll().length : null) : b.dataset.v === 'START DAYS' ? sdCount() : b.dataset.v === 'TREND' ? (doc ? (S.wl === 'TREND' ? all.length : trendSrc(doc).length) : null) : doc && doc.counts ? doc.counts[b.dataset.v] : null; b.textContent = b.dataset.v + (n === null || n === undefined ? '' : ' (' + n + ')'); });
+    document.querySelectorAll('.tgr-seg[data-k="wl"] button').forEach((b) => { const n = b.dataset.v === 'DIP' ? (DIP && S.wl === 'DIP' ? (S.dipShown || []).length : null) : b.dataset.v === 'EP PULLBACKS' ? (EPPD && S.wl === 'EP PULLBACKS' ? (S.eppShown || []).length : null) : b.dataset.v === 'PARABOLIC' ? (PARAD ? Object.keys(PARAD.rows || {}).length : null) : b.dataset.v === 'BULL FLAG' ? (BFD ? Object.values(BFD.rows || {}).filter((r) => r.s !== 'forming').length : null) : b.dataset.v === 'HVE' ? (HVED ? hveAll().length : null) : b.dataset.v === 'START DAYS' ? sdCount() : b.dataset.v === 'TREND' ? (doc ? (S.wl === 'TREND' ? all.length : trendSrc(doc).length) : null) : doc && doc.counts ? doc.counts[b.dataset.v] : null; b.textContent = b.dataset.v + (n === null || n === undefined ? '' : ' (' + n + ')'); });
     drawWlAdd(doc);
     $('#wl-time').textContent = doc ? 'Scan of the ' + fDate(doc.date) + ' close' : st('setups').status === 'error' ? 'Could not load the lists' : '—';
     const rules = wlRules(S.wl, doc && doc.settings), rbox = $('#wl-rules');

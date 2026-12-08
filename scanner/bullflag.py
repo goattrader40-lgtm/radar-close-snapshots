@@ -36,6 +36,7 @@ import numpy as np
 
 MIN_ADR = 5.0          # "we stick with 5+ adrs"
 MIN_CANDLES = 3        # "at least 3 flag moving candles", the top included when it is red
+FORMING_CANDLES = 2    # Forming = 2 flag candles, every other rule passing (the user, Dec 8 2026: "forming ... at least 2"; U Dec 3)
 MAX_DAYS = 22          # the top at most this many sessions back (the agreed bull flag's 5 to 22 sessions)
 ADV_LOOK = 10          # the advance: the lowest low of the 10 sessions before the top
 ADV_ADR = 3.0          # ... to the top, at least 3 ADRs
@@ -54,7 +55,7 @@ def ema(x, n):
     return out
 
 
-def flag_at(o, h, l, c, v, e10, e21, e50, s200, adr, i):
+def flag_at(o, h, l, c, v, e10, e21, e50, s200, adr, i, need=None):
     """the bull flag on the close of day i (the arrays of one stock), or None. adr = the ADR in % for every day"""
     if i < 60 or not (adr[i] == adr[i]) or adr[i] <= 0:
         return None
@@ -70,7 +71,7 @@ def flag_at(o, h, l, c, v, e10, e21, e50, s200, adr, i):
         return None
     top_in = c[t] < o[t]                                         # a red top is a flag candle
     n = (i - t) + (1 if top_in else 0)
-    if n < MIN_CANDLES:
+    if n < (need or MIN_CANDLES):
         return None
     s0 = max(0, t - ADV_LOOK)
     pl = s0 + int(np.argmin(l[s0:t]))                            # the advance's low
@@ -103,7 +104,8 @@ def flag_at(o, h, l, c, v, e10, e21, e50, s200, adr, i):
 
 
 def stock_rows(st, e10, i):
-    """this stock's BULL FLAG read on day i: ('ready', flag) / ('trig', flag of the day before, today's close) / None"""
+    """this stock's BULL FLAG read on day i: ('ready', flag: 3+ candles) / ('trig' or 'tried', the flag of the day before) /
+    ('forming', flag: 2 candles, no buy point yet) / None"""
     o, h, l, c, v = st.o, st.h, st.l, st.c, st.v
     f = flag_at(o, h, l, c, v, e10, st.ema21, st.ema50, st.sma200, st.adr, i)
     if f:
@@ -111,12 +113,15 @@ def stock_rows(st, e10, i):
     p = flag_at(o, h, l, c, v, e10, st.ema21, st.ema50, st.sma200, st.adr, i - 1) if i > 0 else None
     if p and h[i] > p["buy"]:
         return ("trig" if c[i] > p["buy"] else "tried"), p
+    f = flag_at(o, h, l, c, v, e10, st.ema21, st.ema50, st.sma200, st.adr, i, need=FORMING_CANDLES)
+    if f and f["candles"] == FORMING_CANDLES:
+        return "forming", f
     return None
 
 
 def write(path, A, cal, S):
     """setups/bullflag.json for the Watchlist's BULL FLAG list and the live alert (radar/alerts.py find_bullflag):
-    rows: symbol -> {s: ready / trig (closed over yesterday's high: the trigger day) / tried (traded over, closed back under),
+    rows: symbol -> {s: forming (2 candles, no buy point) / ready / trig (closed over yesterday's high: the trigger day) / tried (traded over, closed back under),
     the flag's numbers, close, adr}. A Ready row's buy = tonight's high, tomorrow's trigger"""
     today, rows = cal[-1], {}
     SA = dict(S, min_adr=MIN_ADR)
@@ -129,7 +134,7 @@ def write(path, A, cal, S):
         if not r:
             continue
         kind, f = r
-        if not st.standard(i if kind == "ready" else i - 1, SA):      # the radar's stock rules on the Ready day
+        if not st.standard(i if kind in ("ready", "forming") else i - 1, SA):      # the radar's stock rules on the Ready day
             continue
         f = dict(f, s=kind, close=round(float(st.c[i]), 2), high=round(float(st.h[i]), 2), adr=round(float(st.adr[i]), 1),
                  top_date=st.dates[f.pop("top_i")], adv_date=st.dates[f.pop("adv_i")])
@@ -141,8 +146,8 @@ def write(path, A, cal, S):
                        rules=dict(min_adr=MIN_ADR, min_candles=MIN_CANDLES, max_days=MAX_DAYS, adv_adr=ADV_ADR,
                                   max_depth_adr=MAX_DEPTH_ADR, vol_avg=VOL_AVG, ride_adr=RIDE_ADR), rows=rows),
                   fh, separators=(",", ":"))
-    n = {k: sum(1 for r in rows.values() if r["s"] == k) for k in ("ready", "trig", "tried")}
-    print(f"bull flag: {n['ready']} ready, {n['trig']} triggered today, {n['tried']} tried and closed back under")
+    n = {k: sum(1 for r in rows.values() if r["s"] == k) for k in ("forming", "ready", "trig", "tried")}
+    print(f"bull flag: {n['forming']} forming, {n['ready']} ready, {n['trig']} triggered today, {n['tried']} tried and closed back under")
 
 
 def history(A, cal, S, days, out):
