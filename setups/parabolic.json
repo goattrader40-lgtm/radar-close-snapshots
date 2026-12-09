@@ -1,6 +1,6 @@
 {
- "date": "2026-12-08",
- "made_at": "2026-12-08T16:37:21-05:00",
+ "date": "2026-12-09",
+ "made_at": "2026-12-09T16:33:30-05:00",
  "rules": {
   "up_days": 3,
   "gain3_pct": 50.0,
@@ -13,7 +13,32 @@
   "reentry": true,
   "max_gap_need_pct": 150.0
  },
- "rows": {},
+ "rows": {
+  "FAMI": {
+   "tv": "NASDAQ:FAMI",
+   "name": "Farmmi, Inc. Class A Ordinary Shares",
+   "close": 2.25,
+   "gain3": 2219.6,
+   "up_days": 3,
+   "dvol_m": 622.7,
+   "lo20": 0.0829,
+   "run20": 2614.1,
+   "need_open": 5.0,
+   "gap_need": 122.2
+  },
+  "MOD": {
+   "tv": "NYSE:MOD",
+   "name": "Modexus Solutions, Inc.",
+   "close": 251,
+   "gain3": 76.0,
+   "up_days": 3,
+   "dvol_m": 7733.0,
+   "lo20": 106.1,
+   "run20": 136.6,
+   "need_open": 258.53,
+   "gap_need": 3.0
+  }
+ },
  "shorts": [
   {
    "symbol": "BNAI",
@@ -88,36 +113,16 @@
   "last_entry_min": 360
  },
  "blowoff": {
-  "MANU": {
-   "tv": "NYSE:MANU",
-   "name": "MANCHESTER UNITED PLC",
-   "close": 24.26,
-   "high": 25.92,
-   "day_pct": 13.9,
+  "CHWY": {
+   "tv": "NYSE:CHWY",
+   "name": "Chewy, Inc.",
+   "close": 26.38,
+   "high": 27.25,
+   "day_pct": 28.2,
    "up_days": 3,
-   "dvol_m": 101.7,
-   "dvol_x": 14.6
-  },
-  "YEXT": {
-   "tv": "NYSE:YEXT",
-   "name": "Yext, Inc.",
-   "close": 8.8,
-   "high": 9.57,
-   "day_pct": 13.8,
-   "up_days": 3,
-   "dvol_m": 20.8,
-   "dvol_x": 4.8
-  },
-  "USNA": {
-   "tv": "NYSE:USNA",
-   "name": "USANA Health Sciences Inc",
-   "close": 17.23,
-   "high": 20.1799,
-   "day_pct": 13.7,
-   "up_days": 4,
-   "dvol_m": 39.0,
-   "dvol_x": 13.9
+   "dvol_m": 1285.1,
+   "dvol_x": 8.6
   }
  },
- "stocks": 5367
+ "stocks": 5349
 }
