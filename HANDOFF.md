@@ -50,6 +50,22 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status at the end of the session "Radar: ATEN Nov 25 retest alert (Dec 8)" (Tue Dec 8 - Wed Dec 9 2026; session_01PkbDams4oTCVaRicZqhQ7t)
+
+- **LIVE (the user's "go live", Dec 9 2026 evening ET; main cfcba61, the rebased test/scan-hve-bf): HVE and BULL FLAG in the
+  Scan bar** of the Pre-market scanner and Gainers (the user: "why hve and bullfag wl isnot here"; docs/index.html SCAN_LISTS,
+  scanSet, scanOn). HVE = hveAll() without the ✕, only 4%+ days while "Up 4%+ days only" is ticked; BULL FLAG = Ready,
+  Triggered, Tried, Forming / Ready following the list's tick boxes (radar-bf-forming / radar-bf-ready). The files load on
+  the Scan tabs too (hveLoad / bfLoad), the counts redraw once they arrive. Playwright: both tabs, both lists, the tick
+  boxes (HVE 19 -> 15 with 4%+, BULL FLAG 19 -> 7 without Forming), no page errors. START DAYS, EP PULLBACKS, PARABOLIC
+  offered for the Scan bar, not answered: not added. No rule change (rules workbook unchanged).
+- Answered with no change: ATEN Nov 25 (Launch, breakout Nov 18, retest zone 27.21-30.22, level 29.79-29.85; low 29.56 at
+  10:24): by the alerts code live that day, the 9:35 "pulling back to its breakout level + 10 EMA & 21 EMA" heads-up ($30.17)
+  and the 3:45 PM "RETEST HOLDING into the close" ($30.87); not provable as sent (the alert log starts Dec 7; radar-data
+  keeps no history). The evening scan read the retest held.
+- Answered: AVAV, CHWY, NAVN on the Earnings tab: all three in earnings.json (Dec 9 20:27 build) and shown by the page with
+  default settings (All week, Today's reactions; AVAV in the under-200 table, Trend "—"); asked the user for their view.
+
 ## Status at the end of the session "Radar: TradingView EP buy points script (Dec 7)" (Mon Dec 7 - Tue Dec 8 2026; session_01PkbDaiVtFWF6KzMztdS8PN)
 
 - **TEST ONLY, not radar code (nothing went live; the radar unchanged): the TradingView indicator "EP Buy Points",
