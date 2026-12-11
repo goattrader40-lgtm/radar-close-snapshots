@@ -50,6 +50,33 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status at the end of the session "Radar: industry groups with 1-3 stocks (Dec 11)" (Fri Dec 11 2026; session_01PkbDajN1znc6cEpFLsbAV9; in progress)
+
+- **ON MAIN (the user's "go live", Dec 11 2026 ~6 PM ET; main f4a954d, fast-forward of test/groups-small), THEN PAUSED: the user
+  asked "before going live analyze the proposal" right after; the push had already happened.** The user (a screenshot of the
+  Groups list sorted by Stocks): "why you have only 1-2 or 3 stocks inside industry groups its messed up".
+  1. **Profiles** (radar/profiles.py, radar/day.py): the Dec 5 weekly Yahoo download lost SLGN-SNPS (36 stocks in a row), so
+     each sat alone under its broad industry ("Banks" SMBK SMBC, "Oil, Gas & Fuels" SM SMC, "Machinery" SNA). Now a stock
+     Yahoo does not answer for keeps last week's profile, the failed ones are asked once more, and share classes go as Yahoo
+     writes them (LEN.B -> LEN-B; they never had a profile). `--fill` = only the missing ones. The repaired file was
+     published by hand as radar-data profiles.json (built Dec 11, so the next weekly refresh is Dec 18).
+  2. **Share classes** (radar/pipeline.py class_home): LEN.B, UHAL.B, GEF.B, MKC.V, CIG.C show in their main ticker's
+     business line (group_home; greyed, outside the rank).
+  3. **Portal**: tick box "Show small lines (under 3 stocks, unranked)" on the Groups list, off by default
+     (radar-grp-small): a row of 1-2 stocks with no rank is hidden.
+  radar-tools cmd `groupsfix` = the groups dry run with the profiles repaired first. Rules workbook row "Loose stocks".
+- **Checked (dry runs, Dec 11 close)**: Groups list 271 -> 247 rows; themes unchanged (0 stocks); 8 stocks join their ranked
+  group (SM, SMBK, SMBC, SNN, CNMD, SNDR, SLGN, SLSR); Launches the same 155 stocks, no ★ Top / Strong change, 52 of 329 rank
+  numbers move (mostly 1-2 places). `tools/replay.py --regress` reads the same before and after this change.
+- **NOT DONE (waiting for the user after the analysis)**: picks.yml (Launches rebuild) not run; a radar-day `daily` run was
+  started at 6:00 PM ET to rebuild stocks.json / groups.json (check it finished).
+- **OPEN, found in the analysis (each needs the user's go)**: (1) profiles.py's second pass has no cap: if Yahoo blocks the
+  whole weekly download (next: Dec 18) it could run for hours BEFORE the nightly files are published; cap it (150 stocks, one
+  try each) before Dec 18; (2) a blank industry from Yahoo should keep last week's too; (3) 3-stock unranked rows (Wall
+  Street Banks, Confectioners, eVTOL ...) and 9 ranked 1-stock "· other" rows still show: hide them too?; (4) not from this
+  change: `--regress` shows ~45 lines different from tools/expected_reads.txt on main already before it ("Tight at the base
+  top" wording, extra "Retest ... held + confluence" days): needs its own look.
+
 ## Status at the end of the session "Radar: ATEN Nov 25 retest alert (Dec 8)" (Tue Dec 8 - Wed Dec 9 2026; session_01PkbDams4oTCVaRicZqhQ7t)
 
 - **LIVE (the user's "go live", Dec 9 2026 evening ET; main cfcba61, the rebased test/scan-hve-bf): HVE and BULL FLAG in the
