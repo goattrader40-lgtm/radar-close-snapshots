@@ -22,6 +22,13 @@ price and volume makes me decide, new direct link, fundamental news helps convic
               from its own pre-market / live files.
   the proof   where the linked company's own annual report names the bellwether (a stake, a share of its revenue, a contract),
               the map keeps that sentence ("evidence", found by radar/probe_links.py) and the card links to the report
+  the read    (the user, Dec 11 2026, Broadcom's report of Dec 9: "based on report has to have reading, winners looser ... then it
+              can shows reaction of stocks"; "its about mapping"; "it should show i judge myself"): winners_of. The report read
+              from its FACTS only (the Earnings tab's points without the price move: beat / miss, the guide vs the street,
+              growth). Bullish or better = WINNERS, somewhat bearish or worse = LOSERS, mixed = none. Who: the LEADERS (the
+              evening scan's group levels, 3 a group) of the bellwether's own themes, of the other themes of its chain when
+              it is a heavyweight (radar/news_chains.json: AI chips -> servers, networking, optics, memory), and of any other
+              theme its report speaks about. The price never picks a winner: each name's move is shown next to it.
   the reason  for each linked stock one line: the event and its result, the stock's tie, the bellwether's sentence about that
               tie. radar/alerts.py puts it on that stock's alerts during the reaction session ("why:"); the Pre-market
               tab's Event card shows all of it.
@@ -30,9 +37,10 @@ import concurrent.futures as cf, datetime, html, json, os, re, sys, time, urllib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import earnings as E  # noqa: E402
 import theme_event as TE  # noqa: E402
+import readthrough as RT  # noqa: E402
 
 NY = E.NY
-GV = 4                       # the reader's version: a change re-reads the filing
+GV = 5                       # the reader's version: a change re-reads the filing
 TIERS = ["direct", "rival", "peer", "theme", "step", "spend"]
 TIER_WORDS = {"direct": "direct tie", "rival": "rival", "peer": "same business", "theme": "its theme is in the report",
               "step": "one step away", "spend": "same spending, no tie"}
@@ -434,9 +442,77 @@ def with_themes(B, m, S, said, xsaid, W, first=FIRST):
 
 
 def themes_said(docs, W, skip=()):
-    """{theme: [sentences]}: the themes OTHER than its own that the report speaks about"""
-    specs = {T: {"find": f, "also": []} for T, f in (W.get("themes") or {}).items() if f and T not in skip}
-    return said_for(docs, specs, X_MIN)
+    """{theme: [sentences]}: the themes OTHER than its own that the report speaks about. A sentence found only by words that
+    are also its OWN theme's words is the company on its own business, not on the other theme (Costco Dec 10 2026: its
+    'Comparable Sales' slide linked Gap, AEO, ANF and URBN as 'its theme is in the report')"""
+    themes = W.get("themes") or {}
+    specs = {T: {"find": f, "also": []} for T, f in themes.items() if f and T not in skip}
+    out = said_for(docs, specs, X_MIN)
+    own = [re.compile(p, re.I) for T in skip for p in themes.get(T) or []]
+    if own:
+        for T in list(out):
+            pats = [re.compile(p, re.I) for p in themes.get(T) or []]
+            keep = []
+            for q in out[T]:
+                spans = [m.span() for p in pats for m in p.finditer(q["text"])]
+                mine = [m.span() for p in own for m in p.finditer(q["text"])]
+                if any(not any(a < d and c < b for c, d in mine) for a, b in spans):     # a word of that theme outside its own words
+                    keep.append(q)
+            if keep:
+                out[T] = keep
+            else:
+                del out[T]
+    return out
+
+
+WIN_READS, LOSE_READS = ("Strong bullish", "Bullish"), ("Somewhat bearish", "Bearish")
+WIN_N = 3                    # names a group: its leaders (the evening scan's group levels), else its largest stocks
+
+
+def launch_leaders(path=None):
+    """{theme: [its top leader, its leaders ...]} of the last evening scan (setups/launch.json group_rank), or {}"""
+    try:
+        return RT.leaders_of(json.load(open(path or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "setups", "launch.json"))))
+    except Exception as e:
+        print(f"event: no leaders: {e!r}", file=sys.stderr)
+        return {}
+
+
+def winners_of(B, row, S, themes, xsaid, leaders, chains=None):
+    """(verdict, groups): the report read from its facts, and who it speaks for (the user, Dec 11 2026; see the top of the file).
+    verdict = {"read", "points", "why", "side": "winners" | "losers" | None}; groups = [{"theme", "why": "own" | "chain" |
+    "said", "chain": its name, "quote": the report's sentence for "said", "stocks": [[sym, is a leader], ...]}]: its own
+    themes first, then its chain's, then the themes its report speaks about. No side (a mixed report) = no groups"""
+    read, pts, why = E.score(dict(row, move_after=False, move=None))         # the facts only: no price in the read
+    side = "winners" if read in WIN_READS else "losers" if read in LOSE_READS else None
+    verdict = {"read": read, "points": pts, "why": why, "side": side}
+    if not side:
+        return verdict, []
+    mem = {t["theme"]: (t.get("members") or "").split() for t in themes or [] if t.get("theme")}
+    mine = [t for t, m in mem.items() if B in m]
+    cap = lambda x: (S.get(x) or {}).get("mcap_b") or 0
+    heavy = cap(B) >= RT.BIG_CAP or any(B in sorted(mem[t], key=lambda x: -cap(x))[:RT.TOP_N] for t in mine)
+    want = [(t, "own", None) for t in mine]
+    for k in (RT.chains() if chains is None else chains) if heavy else []:
+        if set(k.get("themes") or []) & set(mine):
+            want += [(t, "chain", k["name"]) for t in k["themes"]]
+    want += [(t, "said", None) for t in (xsaid or {})]
+    groups, done = [], set()
+    for t, w, name in want:
+        if t in done or t not in mem:
+            continue
+        done.add(t)
+        pool = [x for x in mem[t] if x != B and x in S]
+        lead = [x for x in leaders.get(t) or [] if x in pool][:WIN_N]
+        rest = [x for x in sorted(pool, key=lambda x: -cap(x)) if x not in lead][:WIN_N - len(lead)]
+        if lead or rest:
+            g = {"theme": t, "why": w, "stocks": [[x, True] for x in lead] + [[x, False] for x in rest]}
+            if name:
+                g["chain"] = name
+            if w == "said":
+                g["quote"] = ((xsaid.get(t) or [{}])[0]).get("text") or ""
+            groups.append(g)
+    return verdict, groups
 
 
 def lead_words(m, said, row):
@@ -608,6 +684,7 @@ def build(bw, earn, S, prev, now, force=(), themes=None, W=None):
     errors, events, sec = [], [], None
     W = W or {"themes": {}, "niches": {}, "generic": {}}
     BW = all_bellwethers(bw, S, themes, W)
+    leaders = launch_leaders()
     own = own_rows({"bellwethers": BW}, rows, prev, now, errors, force)
     rows.update(own)
     for B, m in BW.items():
@@ -649,7 +726,8 @@ def build(bw, earn, S, prev, now, force=(), themes=None, W=None):
         linked = sorted({s for L in m2["links"] for s, v in L["stocks"].items() if s in S and v[0] in first})
         if not linked:
             continue
-        mv = yahoo_moves([B] + linked, now, errors)
+        verdict, wins = winners_of(B, row, S, themes, xsaid, leaders) if status == "out" else (None, [])
+        mv = yahoo_moves([B] + sorted(set(linked) | {x for g in wins for x, _ in g["stocks"]}), now, errors)
         if not mv and old.get("moves"):
             mv = old["moves"]
         links, alerts, themes_, lead = assemble(B, m2, row, S, said2, heard, mv, status, named, first)
@@ -657,6 +735,7 @@ def build(bw, earn, S, prev, now, force=(), themes=None, W=None):
                        "when_words": when_words(row), "react_day": react, "status": status, "what": m["what"], "lead": lead,
                        "result": lead_words(m, said, row) if status == "out" else "", "read": row.get("read") if status == "out" else None,
                        "auto": bool(m.get("auto")), "home": m.get("home") or [], "fastest": fastest(m, said) if status == "out" else [],
+                       "verdict": verdict, "winners": wins,
                        "themes_said": xsaid, "filed": filed, "docs": docs, "said_all": said, "named": named, "heard_all": heard, "feed_n": feed_n, "own_row": bool(row.get("own")),
                        "moves": mv, "moves_at": now.isoformat(timespec="minutes"),
                        "links": links, "alerts": alerts, "themes": themes_})

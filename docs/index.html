@@ -668,10 +668,12 @@
       </div>
       <div class="tgr-copybar" id="evl-pickbar" hidden><b>Reports now</b><span class="tgr-seg" id="evl-pick" aria-label="Which report"></span></div>
       <p class="tgr-note" id="evl-line"></p>
+      <div id="evl-read"></div>
       <details class="tgr-legend tgr-more" data-key="evlinks"><summary>What an event is, and which stocks are linked</summary>
-      <p class="tgr-note">An event = a bellwether reports: a company whose results move the stocks tied to it. When several report the same evening, a button for each. The card is up from the morning of its report to the evening of the session that reacts to it. Two levels, the direct links on top. <b>Level 1</b>: a <b>direct tie</b> (the bellwether owns a stake in the stock, buys from it, sells to it, or runs a named program with it) or a <b>rival</b>, each written out with its reason. <b>Level 2, the same theme</b>: <b>same business</b> = the other stocks of the bellwether's own theme, with its sentence on their niche when it has one; <b>its theme is in the report</b> = the main stocks of another of your themes when the report has a sentence about that business with a figure in it. No direct tie is claimed at level 2: for a peer the report means either demand for the whole group or business taken from it, and "moving with / against" under the link says which way its price reads it. Suppliers of suppliers are not listed. The bellwethers: the written maps (NVIDIA, Microsoft, Google, Amazon, Meta) and the 4 largest stocks of each of your themes, plus any of $50B+ (Dec 2, 2026: Marvell, the fourth of AI Networking; it was the two largest). The line on top adds whether its revenue growth is speeding up or slowing (against the quarter before, and against what its guide implies) and where the report grows fastest. A 📄 after the reason opens the linked company's own annual report where it names the bellwether (hover for the sentence); a link without it is one the two companies do not name in their reports, written only where the deal is public. "What it said" is the bellwether's own sentence from its results filing at the SEC (the press release and the CFO commentary): first a sentence that names the stock, else its sentence on the business the link is about. Nothing is searched or written by Claude. Moves: after hours on the evening, then the pre-market scan, then the live prices. The alerts are not changed: the same reason on an alert ("why:") is built and switched off until you say so. Price and volume decide; this is the reason next to them.</p>
+      <p class="tgr-note">An event = a bellwether reports: a company whose results move the stocks tied to it. When several report the same evening, a button for each. The card is up from the morning of its report to the evening of the session that reacts to it. Two levels, the direct links on top. <b>Level 1</b>: a <b>direct tie</b> (the bellwether owns a stake in the stock, buys from it, sells to it, or runs a named program with it) or a <b>rival</b>, each written out with its reason. <b>Level 2, the same theme</b>: <b>same business</b> = the other stocks of the bellwether's own theme, with its sentence on their niche when it has one; <b>its theme is in the report</b> = the main stocks of another of your themes when the report has a sentence about that business with a figure in it. No direct tie is claimed at level 2: for a peer the report means either demand for the whole group or business taken from it, and "moving with / against" under the link says which way its price reads it. Suppliers of suppliers are not listed. The bellwethers: the written maps (NVIDIA, Microsoft, Google, Amazon, Meta) and the 4 largest stocks of each of your themes, plus any of $50B+ (Dec 2, 2026: Marvell, the fourth of AI Networking; it was the two largest). The line on top adds whether its revenue growth is speeding up or slowing (against the quarter before, and against what its guide implies) and where the report grows fastest. A 📄 after the reason opens the linked company's own annual report where it names the bellwether (hover for the sentence); a link without it is one the two companies do not name in their reports, written only where the deal is public. "What it said" is the bellwether's own sentence from its results filing at the SEC (the press release and the CFO commentary): first a sentence that names the stock, else its sentence on the business the link is about. Nothing is searched or written by Claude. Moves: after hours on the evening, then the pre-market scan, then the live prices. The alerts are not changed: the same reason on an alert ("why:") is built and switched off until you say so. <b>Report read</b> (Dec 11, 2026; Broadcom's report of Dec 9): the report read from its facts only, the Earnings tab's points without the price move (beat or miss, the guide against the street, growth). Bullish or better = <b>Winners by the report</b>, somewhat bearish or worse = <b>Losers by the report</b>, mixed = none named. Who: the leaders (★, Groups &amp; Themes after the last close, 3 a group; else the largest stocks) of its own themes, of the other themes of its chain when it is one of its theme's 3 largest stocks or a $25B+ company (AI chips → servers, networking, optics, memory), and of any other theme its report speaks about. The price never picks a winner: the % next to each name is its reaction, for you to judge (Broadcom: Optics ★ COHR, Memory ★ MU). The table shows the direct ties, the rivals and the same-theme stocks moving 2%+; the button shows them all. A sentence found only by the company's own theme's words is no longer a link to another theme (Costco's "Comparable Sales" and mall apparel). Price and volume decide; this is the reason next to them.</p>
       </details>
-      <div class="tgr-scroll tall">
+      <div class="tgr-copybar" id="evl-allbar"><button class="tgr-lite" id="evl-all" type="button">Show all linked</button> <span class="tgr-lbl" id="evl-alln"></span></div>
+      <div class="tgr-scroll tall" id="evl-wrap">
         <table class="tgr-table" id="evl-table">
           <thead><tr><th>Ticker</th><th class="num">Move</th><th>Link</th><th>Why it is linked</th><th>What it said</th></tr></thead>
           <tbody></tbody>
@@ -3376,7 +3378,7 @@ defCalc('industry_perf', {
      explanation", "im only interested in 1st direct impact ones"): radar/event.py -> events.json. A bellwether of
      radar/bellwethers.json reports: the stocks with a written 1st-impact link to it, each with its tie, the reason and the
      bellwether's own sentence from its SEC results filing. Nothing here changes a grade, a list or a rule. */
-  let EVSEL = null;
+  let EVSEL = null, EVALL = false;      /* EVALL: every linked stock in the table, not only the ones moving (Dec 11 2026) */
   const drawEvLinks = () => {
     const card = $('#evl-card'), today = todayNY();
     /* several bellwethers can report the same evening (Microsoft, Google and Meta usually do): one button each, the first one out shown */
@@ -3413,10 +3415,46 @@ defCalc('industry_perf', {
     /* where it is growing fastest (the report's own growth figures, topic by topic) */
     if (ev.status !== 'due' && (ev.fastest || []).length) { ln.append(h('b', '', 'Growing fastest: '), ev.fastest.map((f) => f.label + ' +' + Math.round(f.pct) + '%' + (f.accel ? ' (accelerating)' : '')).join(', ') + '. '); }
     ln.append(h('span', 'tgr-lbl', n1 + ' with a direct tie or a rival · ' + (rows.length - n1) + ' of the same theme · ' + up + ' up 2%+ · ' + dn + ' down 2%+' + (ev.what ? ' · ' + ev.what : '')));
+    /* the read (the user, Dec 11 2026, Broadcom's report of Dec 9: "based on report has to have reading, winners looser ... then
+       it can shows reaction of stocks"; "it should show i judge myself"): radar/event.py winners_of. The report read from its
+       facts only, then the leaders of each linked group with their move next to them; the price never picks a winner */
+    const rdb = $('#evl-read'); rdb.replaceChildren();
+    const V = ev.status !== 'due' ? ev.verdict : null;
+    if (V && V.read) {
+      const vp = h('p', 'tgr-note'); vp.style.margin = '4px 0';
+      vp.append(h('b', '', 'Report read (facts only, no price): '), h('b', V.side === 'winners' ? 'tgr-up' : V.side === 'losers' ? 'tgr-dn' : '', V.read), V.why ? ' — ' + V.why + '.' : '.');
+      rdb.append(vp);
+      if (V.side && (ev.winners || []).length) {
+        const q = h('p', 'tgr-note'); q.style.margin = '4px 0 2px';
+        q.append(h('b', V.side === 'winners' ? 'tgr-up' : 'tgr-dn', V.side === 'winners' ? 'Winners by the report' : 'Losers by the report'), h('span', 'tgr-lbl', ' · the leaders (★) of each linked group · the % is the reaction: you judge'));
+        rdb.append(q);
+        ev.winners.forEach((g) => {
+          const r = h('p', 'tgr-note'); r.style.margin = '2px 0 2px 14px';
+          r.append(h('b', '', g.theme + ': '));
+          (g.stocks || []).forEach((x, i) => {
+            if (i) r.append(', ');
+            const a = h('a', 'tgr-tk', x[0]), st = by.get(x[0]), m = mvOf(x[0]);
+            a.href = tv((st && st.tv_symbol) || x[0]); a.target = TVTAB;
+            if (x[1]) r.append('★ ');
+            r.append(a, h('span', m ? tone(m[0]) : 'tgr-lbl', m ? ' ' + pct(m[0]) : ' —'));
+          });
+          r.append(h('span', 'tgr-lbl', g.why === 'own' ? ' · its own theme' : g.why === 'chain' ? ' · same chain: ' + g.chain : ' · in the report: “' + String(g.quote || '').slice(0, 160) + '”'));
+          rdb.append(r);
+        });
+      } else if (!V.side) { const np = h('p', 'tgr-note tgr-lbl', 'A mixed report: no winners or losers named.'); np.style.margin = '2px 0'; rdb.append(np); }
+    }
     /* your order (Nov 18 2026): the direct links on top, then the same theme; inside each, the biggest move first */
     rows.sort((a, b) => ((a.level === 2) - (b.level === 2)) || ((b.mv ? b.mv[0] : -99) - (a.mv ? a.mv[0] : -99)));
+    /* the table: the direct ties and rivals, and of the same theme only the ones moving 2%+ (Costco Dec 11 2026: seven rows at
+       +0.7% to -1.0%); the button shows every linked stock */
+    const moving = rows.filter((r) => r.level !== 2 || (r.mv && Math.abs(r.mv[0]) >= 2));
+    const shown = EVALL ? rows : moving;
+    $('#evl-all').textContent = EVALL ? 'Show moving only' : 'Show all ' + rows.length + ' linked';
+    $('#evl-allbar').hidden = moving.length === rows.length;
+    $('#evl-alln').textContent = EVALL ? '' : (moving.length ? moving.length + ' shown: direct ties, rivals and the ones moving 2%+' : 'No linked stock is moving 2%+');
+    $('#evl-wrap').hidden = !shown.length;
     const tb = $('#evl-table tbody'); tb.replaceChildren();
-    rows.forEach((r) => {
+    shown.forEach((r) => {
       const tr = h('tr'), key = h('td', 'key'), st = by.get(r.sym);
       const a = h('a', 'tgr-tk', r.sym); a.href = tv((st && st.tv_symbol) || r.sym); a.target = TVTAB; key.append(a);
       const mv = h('td', 'num ' + (r.mv ? tone(r.mv[0]) : ''), r.mv ? pct(r.mv[0]) : '—');
@@ -3490,6 +3528,7 @@ defCalc('industry_perf', {
     });
   };
   $('#evl-pick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { EVSEL = b.dataset.id; draw(); } });
+  $('#evl-all').addEventListener('click', () => { EVALL = !EVALL; draw(); });
   const drawPmLive = (symMap) => {
     syncPm();
     const table = $('#pml-table'), tb = table.querySelector('tbody'); tb.replaceChildren();

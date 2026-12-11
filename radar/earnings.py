@@ -481,6 +481,10 @@ def guidance(text, nq, fy):
         g["text"] = s.strip()
     # a revenue number in the outlook: a $ range, a single $ figure, or a growth rate
     best = best_prod = best_seg = None
+    # the saved full-year estimate is for the year that just ENDED when the next quarter ends after it (a fourth-quarter
+    # report): the new year's guide is not measured against it (CIEN Dec 10 2026: 'fiscal year 2027 ... $8.60 billion' read
+    # +33.8% vs the street's fiscal 2026; its first-quarter guide of $1.85 billion is +0.3%)
+    fy_ok = not (nq and fy and nq.get("end") and fy.get("end") and fy["end"] < nq["end"])
     # a $ figure in any outlook section first, then a growth rate (ALAB: the $730-750 million is in the second section)
     for phase, body in [("$", b) for b in bodies] + [("%", b) for b in bodies]:
         if phase == "%" and not best and best_seg:      # only one business line's $ figure was found: used as before (Dec 11 2026)
@@ -519,7 +523,7 @@ def guidance(text, nq, fy):
                 lo, hi = a * UNIT.get(ua or ub, 1), (b * UNIT.get(ub, 1) if b else a * UNIT.get(ua or ub, 1))
                 mid = (lo + hi) / 2
                 near = []
-                for kind, e in (("q", nq), ("fy", fy)):
+                for kind, e in (("q", nq), ("fy", fy if fy_ok else None)):
                     if e and e.get("rev") and 0.7 <= mid / e["rev"] <= 1.45:
                         near.append((abs(mid / e["rev"] - 1), kind, e))
                 prior = prior_mid(body, m, a, b, ua or ub, prev_first=bool(p_old and p_new and p_old.start() < p_new.start()))
@@ -563,7 +567,7 @@ def guidance(text, nq, fy):
                     gr = WORDS[m.group(4).lower().replace(" ", "-")] + LEVEL[m.group(3).lower()]
                 ctx = body[max(0, m.start() - 300): m.start()].lower()
                 kind = "fy" if re.search(r"full[- ]year|fiscal (year )?20\d\d|for (the )?(year|20\d\d)\b|annual", ctx) and not re.search(r"quarter", ctx[-120:]) else "q"
-                e = nq if kind == "q" else fy
+                e = nq if kind == "q" else (fy if fy_ok else None)
                 mid = e["rev_yago"] * (1 + gr / 100) if e and e.get("rev_yago") else None
                 best = {"kind": kind, "growth": round(gr, 1), "mid": mid, "vs_street": pct(mid, e.get("rev")) if e and mid else None,
                         "period_end": e.get("end") if e else None, "said": body[max(0, m.start() - 40): m.end() + 10].strip()}
