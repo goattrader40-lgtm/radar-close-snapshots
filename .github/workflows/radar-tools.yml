@@ -56,6 +56,22 @@ jobs:
           mkdir -p /tmp/rd && git show origin/radar-data:stocks.json > /tmp/rd/stocks.json
           python3 scanner/probe_flattop.py --bars /tmp/bars.json.gz --stocks /tmp/rd/stocks.json --out /tmp/probe_flattop.json || true
           python3 radar/publish.py "flat top check" /tmp/probe_flattop.json
+      - name: Groups dry run with the profiles repaired first (the user, Dec 11 2026, the 1-2 stock rows on the Groups list)
+        if: inputs.cmd == 'groupsfix'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "radar-bot"; git config user.email "radar-bot@users.noreply.github.com"
+          pip install --quiet numba numpy pandas
+          git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data
+          mkdir -p /tmp/work /tmp/out /tmp/rd && git show origin/radar-data:profiles.json > /tmp/work/profiles.json
+          git show origin/radar-data:stocks.json > /tmp/rd/stocks.json
+          # only the stocks last week's file lacks (SLGN-SNPS, the share classes); radar-data profiles.json is not touched
+          python3 radar/profiles.py /tmp/rd/stocks.json /tmp/profiles_dry.json /tmp/work/profiles.json --fill
+          cp /tmp/profiles_dry.json /tmp/work/profiles.json
+          python3 -I radar/pipeline.py /tmp/work /tmp/out "$GITHUB_REPOSITORY" | tail -c 600
+          cp /tmp/out/stocks.json /tmp/stocks_dry.json && cp /tmp/out/groups.json /tmp/groups_dry.json
+          python3 radar/publish.py "groups dry run, profiles repaired" /tmp/stocks_dry.json /tmp/groups_dry.json /tmp/profiles_dry.json
       - name: Run
         env:
           GH_TOKEN: ${{ github.token }}
@@ -137,16 +153,13 @@ jobs:
             pip install --quiet numba numpy pandas
             git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data
             mkdir -p /tmp/work /tmp/out /tmp/rd && { git show origin/radar-data:profiles.json > /tmp/work/profiles.json || true; }
-            # the profiles repaired first: only the stocks last week's file lacks (Dec 11 2026: SLGN-SNPS, the share classes)
-            git show origin/radar-data:stocks.json > /tmp/rd/stocks.json
-            python3 radar/profiles.py /tmp/rd/stocks.json /tmp/profiles_dry.json /tmp/work/profiles.json --fill && cp /tmp/profiles_dry.json /tmp/work/profiles.json || true
             python3 -I radar/pipeline.py /tmp/work /tmp/out "$GITHUB_REPOSITORY" | tail -c 600
             python3 scanner/fetch.py /tmp/bars.json.gz
             { git show origin/radar-data:gradelog.json > /tmp/rd/gradelog.json || true; } && { git show origin/radar-data:live.json > /tmp/rd/live.json || true; }
             cp setups/launch.json /tmp/launch_dry.json
             python3 scanner/launch.py --bars /tmp/bars.json.gz --stocks /tmp/out/stocks.json --out /tmp/launch_dry.json --gradelog /tmp/rd/gradelog.json --live /tmp/rd/live.json --picks setups/picks.json
             cp /tmp/out/stocks.json /tmp/stocks_dry.json && cp /tmp/out/themes.json /tmp/themes_dry.json && cp /tmp/out/groups.json /tmp/groups_dry.json
-            python3 radar/publish.py "groups dry run" /tmp/stocks_dry.json /tmp/themes_dry.json /tmp/groups_dry.json /tmp/launch_dry.json $( [ -f /tmp/profiles_dry.json ] && echo /tmp/profiles_dry.json )
+            python3 radar/publish.py "groups dry run" /tmp/stocks_dry.json /tmp/themes_dry.json /tmp/groups_dry.json /tmp/launch_dry.json
           fi
           if [ "${{ inputs.cmd }}" = "launchbt" ]; then
             # the launch build AND the History test on this branch, not saved to main: radar-data launch_dry.json + launch_bt_dry.json
