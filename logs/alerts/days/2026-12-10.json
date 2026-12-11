@@ -1047,6 +1047,543 @@
    "tv": "NYSE:U",
    "kind": "heads-up",
    "groups": []
+  },
+  {
+   "key": "ATRC:epb21",
+   "time": "10:30",
+   "title": "ATRC EP PULLBACK BUY - 21 EMA $58.22",
+   "msg": "the 10:15-10:30 15-minute candle: a close above the previous candle's high (58.22 over 57.92) and a close above the last touch candle's close (57.71) \u00b7 21 EMA $57.79, the gap zone $53.54-$53.94 \u00b7 stop $57.37, the low since the touch: risk 1.5% = 0.3 ADR \u00b7 first sale $64.04 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-12-04 (close $66.02), 4 sessions ago; the gap line $53.29 \u00b7 ready at 09:31",
+   "tv": "NASDAQ:ATRC",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "AZTA:epb21",
+   "time": "10:30",
+   "title": "AZTA EP PULLBACK BUY - 21 EMA $46.15",
+   "msg": "the 10:15-10:30 15-minute candle: a close above the previous candle's high (46.15 over 46.14) and a close above the last touch candle's close (46.09) \u00b7 21 EMA $46.70, the gap zone $40.48-$40.86 \u00b7 stop $45.70, the low since the touch: risk 1.0% = 0.2 ADR \u00b7 first sale $50.76 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-11-11 (close $48.90), 20 sessions ago; the gap line $40.48 \u00b7 ready at 09:30",
+   "tv": "NASDAQ:AZTA",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "BIP:retest",
+   "time": "10:30",
+   "title": "BIP RETEST BUY (15-min) $47.01",
+   "msg": "the 10:15-10:30 15-minute candle closed $47.01 over the previous candle's high $46.82, the last touch candle's close $46.79, the breakout level $45.88-$47.54 and VWAP $46.79 \u00b7 touched at 09:30 (low $46.52, zone $42.98-$47.54) \u00b7 stop $46.32, the low since the touch: risk 1.5% = 0.4 ADR \u00b7 broken 2026-11-30 \u00b7 leg 1 \u00b7 3-SETUPS Triggered today (from 1-UPDAY 2026-11-30) \u00b7 today's low $46.32",
+   "tv": "NYSE:BIP",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "SGHC:epr21",
+   "time": "10:30",
+   "title": "SGHC EP PULLBACK READY - 21 EMA",
+   "msg": "touched the 21 EMA $11.18 (within 1%) on the 10:25 candle (low $11.29) \u00b7 now $11.29, VWAP $11.38 \u00b7 the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch candle's close \u00b7 stop: the low since the touch, now $11.28 \u00b7 EP 2026-12-03 (close $11.50), 5 sessions ago; the gap line $10.53",
+   "tv": "NYSE:SGHC",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "COMP:ema21zone",
+   "time": "10:32",
+   "title": "COMP at its 21 EMA in the base",
+   "msg": "$10.68 at the 21 EMA $10.55 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -5.7% \u00b7 vol 2.0x \u00b7 leg 0 \u00b7 launched 2026-11-25 (C)",
+   "tv": "NYSE:COMP",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "LION:hve",
+   "time": "10:44",
+   "title": "LION ON PACE FOR HVE +4.0%",
+   "msg": "its highest volume ever: vol 10.2x for the time of day = about 22.34M shares by the close vs the record 16.43M (Jun 16 2026) \u00b7 $14.14 over the 5-min opening range high $13.58 \u00b7 +4.0% \u00b7 a projection: the close confirms it on the HVE list",
+   "tv": "NYSE:LION",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "SGHC:epb10",
+   "time": "10:45",
+   "title": "SGHC EP PULLBACK BUY - 10 EMA $11.34",
+   "msg": "the 10:30-10:45 candle closed $11.34 over the 10 EMA $11.32 and VWAP $11.34 \u00b7 stop $11.27, today's low: risk 0.6% = 0.2 ADR \u00b7 first sale $12.47 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-12-03 (close $11.50, low $10.96), 5 sessions ago \u00b7 ready at 10:03",
+   "tv": "NYSE:SGHC",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "PRCT:retest",
+   "time": "10:45",
+   "title": "PRCT RETEST BUY (15-min) $25.86",
+   "msg": "the 10:30-10:45 15-minute candle closed $25.86 over the previous candle's high $25.70, the last touch candle's close $25.57, the breakout level $25.75-$26.54 and VWAP $25.04 \u00b7 touched at 09:30 (low $24.91, zone $23.47-$26.54) \u00b7 stop $24.68, the low since the touch: risk 4.8% = 0.8 ADR \u00b7 broken 2026-12-02 \u00b7 leg 1 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-12-03) \u00b7 today's low $24.68",
+   "tv": "NASDAQ:PRCT",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "U:breakoutback1047",
+   "time": "10:47",
+   "title": "U PATTERN BREAKOUT BACK ON +0.3%",
+   "msg": "breakout: meets its rules again (first alert 09:35) \u00b7 $54.34 \u00b7 +0.3% \u00b7 vol 1.7x for the time of day",
+   "tv": "NYSE:U",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "SGHC:epb21",
+   "time": "11:00",
+   "title": "SGHC EP PULLBACK BUY - 21 EMA $11.36",
+   "msg": "the 10:45-11:00 15-minute candle: a close above the previous candle's high (11.36 over 11.35) and a close above the last touch candle's close (11.35) \u00b7 21 EMA $11.18, the gap zone $10.59-$10.62 \u00b7 stop $11.27, the low since the touch: risk 0.8% = 0.2 ADR \u00b7 first sale $12.50 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-12-03 (close $11.50), 5 sessions ago; the gap line $10.53 \u00b7 ready at 10:25",
+   "tv": "NYSE:SGHC",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "CDW:ema21zone",
+   "time": "11:00",
+   "title": "CDW at its 21 EMA in the base",
+   "msg": "$175.00 at the 21 EMA $173.50 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -4.7% \u00b7 vol 0.6x \u00b7 leg 2 \u00b7 launched 2026-11-04 (B)",
+   "tv": "NASDAQ:CDW",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "ZS:zone",
+   "time": "11:02",
+   "title": "ZS pulling back to its breakout level + 10 EMA & 21 EMA",
+   "msg": "$267.35 in the retest zone $234.34-$267.87 \u00b7 level $260.45-$267.87 (bodies-wicks) (broken 2026-12-03) \u00b7 at the 10 EMA ($267.49 at the last close) & 21 EMA ($248.94 at the last close) \u00b7 a heads-up: the buy is the close holding over $260.45 \u00b7 -2.8% \u00b7 vol 0.4x \u00b7 leg 1 \u00b7 launched 2026-11-30 (A) \u00b7 CYBERSECURITY MOVE: also SAIL in the retest zone 09:35, CRWD back over its breakout level 09:35, FROG at the 21 EMA 09:35 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also SAIL in the retest zone 09:35, CRWD back over its breakout level 09:35",
+   "tv": "NASDAQ:ZS",
+   "kind": "heads-up",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cybersecurity"
+   ]
+  },
+  {
+   "key": "MOH:ema21zone",
+   "time": "11:05",
+   "title": "MOH at its 21 EMA in the base",
+   "msg": "$211.81 at the 21 EMA $209.21 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -3.8% \u00b7 vol 0.4x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-11-30) \u00b7 MANAGED CARE MOVE: also HUM breakout 09:35",
+   "tv": "NYSE:MOH",
+   "kind": "heads-up",
+   "groups": [
+    "Managed Care",
+    "Healthcare Plans"
+   ]
+  },
+  {
+   "key": "BOX:epr10",
+   "time": "11:05",
+   "title": "BOX EP PULLBACK READY - 10 EMA",
+   "msg": "touched the 10 EMA $47.88 by 11:00 and traded under the EP day's close $49.54 (EP 2026-12-02, 6 sessions ago) \u00b7 now $47.88, VWAP $48.14 \u00b7 the buy: a 15-minute candle closing over $47.88 and VWAP, not under $47.34, while today's low stays over $46.85 \u00b7 stop: today's low, now $47.86",
+   "tv": "NYSE:BOX",
+   "kind": "heads-up",
+   "groups": [
+    "Enterprise SaaS",
+    "Software: Collaboration & Work Management"
+   ]
+  },
+  {
+   "key": "KYMR:epr21",
+   "time": "11:05",
+   "title": "KYMR EP PULLBACK READY - 21 EMA",
+   "msg": "touched the gap zone $150.37-$160.49 on the 11:00 candle (low $160.20) \u00b7 now $160.47, VWAP $162.36 \u00b7 the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch candle's close \u00b7 stop: the low since the touch, now $160.20 \u00b7 EP 2026-11-24 (close $173.92), 11 sessions ago; the gap line $150.37",
+   "tv": "NASDAQ:KYMR",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "grp:Managed Care",
+   "time": "11:05",
+   "title": "GROUP MOVE: Managed Care (#62/117, 8 stocks): HUM, MOH",
+   "msg": "HUM breakout 09:35 \u00b7 MOH at the 21 EMA 11:05 \u00b7 2 stocks of Managed Care alerting today",
+   "tv": "",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "CHYM:zone",
+   "time": "11:12",
+   "title": "CHYM pulling back to its breakout level + 10 EMA",
+   "msg": "$34.94 in the retest zone $33.41-$35.65 \u00b7 level $35.33-$35.55 (bodies-wicks) (broken 2026-12-07) \u00b7 at the 10 EMA ($35.07 at the last close) \u00b7 a heads-up: the buy is the close holding over $35.33 \u00b7 -4.9% \u00b7 vol 0.9x \u00b7 leg 2 \u00b7 launched 2026-11-09 (C)",
+   "tv": "NASDAQ:CHYM",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "CALY:retest",
+   "time": "11:15",
+   "title": "CALY RETEST BUY (15-min) $17.45",
+   "msg": "the 11:00-11:15 15-minute candle closed $17.45 over the previous candle's high $17.42, the last touch candle's close $17.34, the breakout level $17.43-$17.78 and VWAP $17.38 \u00b7 touched at 09:30 (low $17.15, zone $16.39-$17.78) \u00b7 stop $17.15, the low since the touch: risk 1.8% = 0.4 ADR \u00b7 broken 2026-12-04 \u00b7 leg 1 \u00b7 launched 2026-12-04 (C) \u00b7 today's low $17.15",
+   "tv": "NYSE:CALY",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "AMPL:retest",
+   "time": "11:15",
+   "title": "AMPL RETEST BUY (15-min) $18.65",
+   "msg": "the 11:00-11:15 15-minute candle closed $18.65 over the previous candle's high $18.54, the last touch candle's close $18.52, the breakout level $18.52-$18.85 and VWAP $18.54 \u00b7 touched at 09:30 (low $18.51, zone $17.05-$18.85) \u00b7 stop $18.31, the low since the touch: risk 1.9% = 0.3 ADR \u00b7 broken 2026-12-01 \u00b7 leg 1 \u00b7 launched 2026-12-01 (B) \u00b7 today's low $18.31 \u00b7 ENTERPRISE SAAS MOVE: also DOCU in the retest zone 09:35, APPN at the 21 EMA 09:41, KVYO in the retest zone 09:46 \u00b7 SOFTWARE: MARKETING & AD TECH MOVE: also KVYO in the retest zone 09:46",
+   "tv": "NASDAQ:AMPL",
+   "kind": "trigger",
+   "groups": [
+    "Enterprise SaaS",
+    "Software: Marketing & Ad Tech"
+   ]
+  },
+  {
+   "key": "AMLX:ema21zone",
+   "time": "11:20",
+   "title": "AMLX at its 21 EMA in the base",
+   "msg": "$30.89 at the 21 EMA $30.45 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -2.5% \u00b7 vol 0.5x \u00b7 leg 0 \u00b7 3-SETUPS Ready (from 1-UPDAY 2026-11-25)",
+   "tv": "NASDAQ:AMLX",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "NAMS:ema21zone",
+   "time": "11:23",
+   "title": "NAMS at its 21 EMA in the base",
+   "msg": "$23.32 at the 21 EMA $22.96 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -2.8% \u00b7 vol 0.3x \u00b7 leg 1 \u00b7 launched 2026-11-24 (B)",
+   "tv": "NASDAQ:NAMS",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "VKTX:touch",
+   "time": "11:35",
+   "title": "VKTX touched its buy point, back under",
+   "msg": "traded up to $35.64 today, over the buy point $35.62, now $35.59 (-0.1%) \u00b7 not a breakout yet: that alert comes when it trades over $35.62 at a check \u00b7 +1.8% \u00b7 vol 1.9x \u00b7 launched 2026-12-09 (C)",
+   "tv": "NASDAQ:VKTX",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "VKTX:breakout",
+   "time": "11:37",
+   "title": "VKTX C breakout: Base top",
+   "msg": "$35.67 over the base top $35.62 (set 2026-12-03; nothing traded above it for 52 sessions; decisive with a close more than 0.5% over it, $35.80: within 0.5% a breakout with caution) \u00b7 1st breakout since the launch, group not top 10% Biotechnology \u00b7 other #42/213 \u00b7 +2.1% \u00b7 vol 1.9x for the time of day \u00b7 base 5 days \u00b7 would be leg 2 \u00b7 launched 2026-12-09 (C)",
+   "tv": "NASDAQ:VKTX",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "VKTX:breakoutback1141",
+   "time": "11:41",
+   "title": "VKTX PATTERN BREAKOUT BACK ON +2.0%",
+   "msg": "breakout: meets its rules again (first alert 11:37) \u00b7 $35.63 \u00b7 +2.0% \u00b7 vol 2.0x for the time of day",
+   "tv": "NASDAQ:VKTX",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "SAIL:retest",
+   "time": "11:45",
+   "title": "SAIL RETEST BUY (15-min) $24.06",
+   "msg": "the 11:30-11:45 15-minute candle closed $24.06 over the previous candle's high $24.05, the last touch candle's close $23.94, the breakout level $23.91-$24.41 and VWAP $23.96 \u00b7 touched at 09:30 (low $23.77, zone $21.35-$24.41) \u00b7 stop $23.54, the low since the touch: risk 2.2% = 0.3 ADR \u00b7 broken 2026-12-03 \u00b7 leg 1 \u00b7 launched 2026-12-03 (B) \u00b7 today's low $23.54 \u00b7 CYBERSECURITY MOVE: also CRWD back over its breakout level 09:35, FROG at the 21 EMA 09:35, ZS in the retest zone 11:02 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also CRWD back over its breakout level 09:35, ZS in the retest zone 11:02",
+   "tv": "NASDAQ:SAIL",
+   "kind": "trigger",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cybersecurity"
+   ]
+  },
+  {
+   "key": "PCOR:retest",
+   "time": "11:54",
+   "title": "PCOR RETEST BUY (15-min) $78.34",
+   "msg": "the 11:30-11:45 15-minute candle closed $78.34 over the previous candle's high $77.94, the last touch candle's close $77.93, the breakout level $77.76-$79.80 and VWAP $78.19 \u00b7 touched at 10:02 (low $78.09, zone $73.39-$79.80) \u00b7 stop $77.43, the low since the touch: risk 1.2% = 0.3 ADR \u00b7 broken 2026-12-02 \u00b7 leg 2 \u00b7 launched 2026-11-04 (B) \u00b7 today's low $77.43",
+   "tv": "NYSE:PCOR",
+   "kind": "trigger",
+   "groups": [
+    "Enterprise SaaS",
+    "Software: Vertical & Industry"
+   ]
+  },
+  {
+   "key": "KYMR:epb21",
+   "time": "12:05",
+   "title": "KYMR EP PULLBACK BUY - 21 EMA $162.08",
+   "msg": "the 11:45-12:00 15-minute candle: a close above the previous candle's high (162.08 over 161.30) and a close above the last touch candle's close (161.07) \u00b7 21 EMA $155.16, the gap zone $150.37-$160.49 \u00b7 stop $160.14, the low since the touch: risk 1.2% = 0.2 ADR \u00b7 first sale $178.29 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-11-24 (close $173.92), 11 sessions ago; the gap line $150.37 \u00b7 ready at 11:00",
+   "tv": "NASDAQ:KYMR",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "AZTA:retest",
+   "time": "12:05",
+   "title": "AZTA RETEST BUY (15-min) $46.28",
+   "msg": "the 11:45-12:00 15-minute candle closed $46.28 over the previous candle's high $46.22, the last touch candle's close $46.12, the breakout level $43.76-$46.41 and VWAP $46.26 \u00b7 touched at 09:47 (low $45.91, zone $39.85-$46.41) \u00b7 stop $45.70, the low since the touch: risk 1.3% = 0.2 ADR \u00b7 broken 2026-11-11 \u00b7 leg 1 \u00b7 launched 2026-11-11 (B) \u00b7 today's low $45.70",
+   "tv": "NASDAQ:AZTA",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "FLYW:retest",
+   "time": "12:15",
+   "title": "FLYW RETEST BUY (15-min) $22.51",
+   "msg": "the 12:00-12:15 15-minute candle closed $22.51 over the previous candle's high $22.46, the last touch candle's close $22.41, the breakout level $22.35-$22.59 and VWAP $22.46 \u00b7 touched at 10:02 (low $22.47, zone $21.06-$22.59) \u00b7 stop $22.16, the low since the touch: risk 1.6% = 0.4 ADR \u00b7 broken 2026-11-25 \u00b7 leg 2 \u00b7 launched 2026-11-04 (A) \u00b7 today's low $22.16",
+   "tv": "NASDAQ:FLYW",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "BOX:zone",
+   "time": "12:25",
+   "title": "BOX pulling back to its breakout level + 10 EMA & 21 EMA",
+   "msg": "$47.56 in the retest zone $44.20-$47.58 \u00b7 level $46.78-$47.58 (bodies-wicks) (broken 2026-12-02) \u00b7 at the 10 EMA ($47.88 at the last close) & 21 EMA ($46.19 at the last close) \u00b7 a heads-up: the buy is the close holding over $46.78 \u00b7 -1.8% \u00b7 vol 0.8x \u00b7 leg 1 \u00b7 launched 2026-12-02 (B)",
+   "tv": "NYSE:BOX",
+   "kind": "heads-up",
+   "groups": [
+    "Enterprise SaaS",
+    "Software: Collaboration & Work Management"
+   ]
+  },
+  {
+   "key": "NET:eprgr",
+   "time": "12:50",
+   "title": "NET EP PULLBACK READY - GAP RETEST \u00b7 1 MONTH",
+   "msg": "back at its 1 month zone $332.50-338.07 on the 12:45 5-minute candle (low $340.73; a touch = within 0.25 ADR (at most 1%) over $338.07, up to $341.45) \u00b7 now $340.81 \u00b7 the buy: the first 5-minute candle that closes above the previous candle's high, the last touch candle's high and the zone's high $338.07, in a 15-minute candle that hasn't touched the zone, any time of day \u00b7 stop: the low since the touch, now $340.73 \u00b7 EP 2026-12-03 (close $373.65), 5 sessions ago \u00b7 CYBERSECURITY MOVE: also SAIL in the retest zone 09:35, CRWD back over its breakout level 09:35, FROG at the 21 EMA 09:35, ZS in the retest zone 11:02",
+   "tv": "NYSE:NET",
+   "kind": "heads-up",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cloud, Data & Observability"
+   ]
+  },
+  {
+   "key": "AVPT:ema21zone",
+   "time": "12:55",
+   "title": "AVPT at its 21 EMA in the base",
+   "msg": "$17.70 at the 21 EMA $17.55 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -3.3% \u00b7 vol 0.8x \u00b7 leg 2 \u00b7 launched 2026-10-28 (B)",
+   "tv": "NASDAQ:AVPT",
+   "kind": "heads-up",
+   "groups": [
+    "Cybersecurity"
+   ]
+  },
+  {
+   "key": "GTLB:epr21",
+   "time": "12:55",
+   "title": "GTLB EP PULLBACK READY - 21 EMA",
+   "msg": "touched the 21 EMA $50.32 (within 1%) on the 12:50 candle (low $50.80) \u00b7 now $50.85, VWAP $51.64 \u00b7 the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch candle's close \u00b7 stop: the low since the touch, now $50.80 \u00b7 EP 2026-12-02 (close $53.71), 6 sessions ago; the gap line $47.57",
+   "tv": "NASDAQ:GTLB",
+   "kind": "heads-up",
+   "groups": [
+    "AI Software & Data"
+   ]
+  },
+  {
+   "key": "RYTM:breakout",
+   "time": "13:45",
+   "title": "RYTM C breakout: Tight flag",
+   "msg": "$123.68 over the buy point $123.67 \u00b7 1st breakout since the launch, group not top 10% unranked \u00b7 +0.8% \u00b7 vol 0.5x for the time of day (light) \u00b7 would be leg 2 \u00b7 3-SETUPS Ready (from 1-UPDAY 2026-11-17)",
+   "tv": "NASDAQ:RYTM",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "HPQ:epb21",
+   "time": "13:45",
+   "title": "HPQ EP PULLBACK BUY - 21 EMA $29.35",
+   "msg": "the 13:15-13:30 15-minute candle: a close above the previous candle's high (29.35 over 29.34) and a close above the last touch candle's close (29.24) \u00b7 21 EMA $30.46, the gap zone $28.50-$28.88 \u00b7 stop $29.22, the low since the touch: risk 0.5% = 0.1 ADR \u00b7 first sale $32.29 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-11-25 (close $31.15), 10 sessions ago; the gap line $27.94 \u00b7 ready at 09:30",
+   "tv": "NYSE:HPQ",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "GKOS:zone",
+   "time": "13:45",
+   "title": "GKOS pulling back to its breakout level + 10 EMA & 21 EMA",
+   "msg": "$254.60 in the retest zone $235.37-$255.19 \u00b7 level $250.00-$255.19 (bodies-wicks) (broken 2026-11-24) \u00b7 at the 10 EMA ($259.86 at the last close) & 21 EMA ($250.52 at the last close) \u00b7 a heads-up: the buy is the close holding over $250.00 \u00b7 +1.5% \u00b7 vol 2.2x \u00b7 leg 2 \u00b7 launched 2026-10-29 (A)",
+   "tv": "NYSE:GKOS",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "RYTM:touch",
+   "time": "13:50",
+   "title": "RYTM touched its buy point, back under",
+   "msg": "traded up to $123.70 today, over the buy point $123.67, now $123.03 (-0.5%) \u00b7 not a breakout yet: that alert comes when it trades over $123.67 at a check \u00b7 +0.2% \u00b7 vol 0.7x \u00b7 3-SETUPS Ready (from 1-UPDAY 2026-11-17)",
+   "tv": "NASDAQ:RYTM",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "VCEL:epr21",
+   "time": "13:50",
+   "title": "VCEL EP PULLBACK READY - 21 EMA",
+   "msg": "touched the 21 EMA $58.81 (within 1%) on the 13:45 candle (low $59.26) \u00b7 now $59.29, VWAP $60.25 \u00b7 the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch candle's close \u00b7 stop: the low since the touch, now $59.21 \u00b7 EP 2026-11-05 (close $51.78), 24 sessions ago; the gap line $45.48",
+   "tv": "NASDAQ:VCEL",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "PTRN:zone",
+   "time": "14:05",
+   "title": "PTRN pulling back to its breakout level + 10 EMA & 21 EMA & 50 EMA",
+   "msg": "$20.95 in the retest zone $18.62-$21.00 \u00b7 level $20.71-$21.00 (flat-top band) (broken 2026-12-01) \u00b7 at the 10 EMA ($21.86 at the last close) & 21 EMA ($20.87 at the last close) & 50 EMA ($19.87 at the last close) \u00b7 a heads-up: the buy is the close holding over $20.71 \u00b7 -5.8% \u00b7 vol 0.8x \u00b7 leg 1 \u00b7 launched 2026-12-02 (B)",
+   "tv": "NASDAQ:PTRN",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "AVPT:zone",
+   "time": "14:05",
+   "title": "AVPT pulling back to its breakout level + 10 EMA & 21 EMA",
+   "msg": "$17.49 in the retest zone $16.38-$17.52 \u00b7 level $17.35-$17.52 (bodies-wicks) (broken 2026-11-27) \u00b7 at the 10 EMA ($18.12 at the last close) & 21 EMA ($17.55 at the last close) \u00b7 a heads-up: the buy is the close holding over $17.35 \u00b7 -4.4% \u00b7 vol 0.8x \u00b7 leg 2 \u00b7 launched 2026-10-28 (B)",
+   "tv": "NASDAQ:AVPT",
+   "kind": "heads-up",
+   "groups": [
+    "Cybersecurity"
+   ]
+  },
+  {
+   "key": "GPCR:start",
+   "time": "14:25",
+   "title": "GPCR START DAY: over its 21 EMA after a downtrend",
+   "msg": "+5.8% (0.8 ADR) \u00b7 vol 1.0x for the time of day \u00b7 $21.54 over the 21 EMA $19.50 (the last close's), still under the 50 EMA $23.24: the close over it is the confirmation \u00b7 over the 5-min opening range high $20.88 \u00b7 stop: today's low $19.77 (1.3 ADR)",
+   "tv": "NASDAQ:GPCR",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "ERAS:bflag",
+   "time": "14:30",
+   "title": "ERAS BULL FLAG BREAKOUT $18.39 \u00b7 vol 0.7x",
+   "msg": "$18.39 over yesterday's high $18.36 (the buy point) \u00b7 flag: 3 candles down from the top $19.50 (Dec 4), low $17.09, volume 0.74x \u00b7 advance +48% (4.3 ADRs) from Nov 20 \u00b7 +2.0% \u00b7 vol 0.7x for the time of day \u00b7 the trigger day = a close over $18.36 \u00b7 SMALL & MID-CAP BIOTECH MOVE: also CLDX newsgap 09:20, ELVN at the 21 EMA 09:35, SYRE at the 21 EMA 09:35, IMVT at the 21 EMA 09:35, STOK in the retest zone 09:58",
+   "tv": "ERAS",
+   "kind": "trigger",
+   "groups": [
+    "Small & Mid-cap Biotech"
+   ]
+  },
+  {
+   "key": "GTLB:epb21",
+   "time": "14:45",
+   "title": "GTLB EP PULLBACK BUY - 21 EMA $50.55",
+   "msg": "the 14:30-14:45 15-minute candle: a close above the previous candle's high (50.55 over 50.51) and a close above the last touch candle's close (50.43) \u00b7 21 EMA $50.32, the gap zone $47.57-$47.83 \u00b7 stop $50.20, the low since the touch: risk 0.7% = 0.1 ADR \u00b7 first sale $55.60 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-12-02 (close $53.71), 6 sessions ago; the gap line $47.57 \u00b7 ready at 12:50",
+   "tv": "NASDAQ:GTLB",
+   "kind": "trigger",
+   "groups": [
+    "AI Software & Data"
+   ]
+  },
+  {
+   "key": "NEO:epr10",
+   "time": "14:50",
+   "title": "NEO EP PULLBACK READY - 10 EMA",
+   "msg": "touched the 10 EMA $17.32 by 14:48 and traded under the EP day's close $17.23 (EP 2026-12-01, 7 sessions ago) \u00b7 now $17.22, VWAP $17.82 \u00b7 the buy: a 15-minute candle closing over $17.32 and VWAP, not under $16.14, while today's low stays over $16.63 \u00b7 stop: today's low, now $17.20 \u00b7 GENOMICS & DIAGNOSTICS MOVE: also GH at the 21 EMA 09:35",
+   "tv": "NASDAQ:NEO",
+   "kind": "heads-up",
+   "groups": [
+    "Genomics & Diagnostics"
+   ]
+  },
+  {
+   "key": "grp:Genomics & Diagnostics",
+   "time": "14:50",
+   "title": "GROUP MOVE: Genomics & Diagnostics (#32/117, 12 stocks): GH, NEO",
+   "msg": "GH at the 21 EMA 09:35 \u00b7 NEO EP pullback ready (10 EMA) 14:50 \u00b7 2 stocks of Genomics & Diagnostics alerting today",
+   "tv": "",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "QLYS:zone",
+   "time": "15:20",
+   "title": "QLYS pulling back to its breakout level + 10 EMA & 21 EMA",
+   "msg": "$228.01 in the retest zone $205.61-$235.55 \u00b7 level $230.65-$235.55 (bodies-wicks) (broken 2026-12-03) \u00b7 at the 10 EMA ($227.58 at the last close) & 21 EMA ($215.00 at the last close) \u00b7 a heads-up: the buy is the close holding over $230.65 \u00b7 -5.8% \u00b7 vol 0.9x \u00b7 leg 4 \u00b7 launched 2026-06-26 (C) \u00b7 CYBERSECURITY MOVE: also SAIL in the retest zone 09:35, CRWD back over its breakout level 09:35, FROG at the 21 EMA 09:35, ZS in the retest zone 11:02, NET EP pullback ready (gap retest) 12:50 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also SAIL in the retest zone 09:35, CRWD back over its breakout level 09:35, ZS in the retest zone 11:02",
+   "tv": "NASDAQ:QLYS",
+   "kind": "heads-up",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cybersecurity"
+   ]
+  },
+  {
+   "key": "VCEL:epb21",
+   "time": "15:30",
+   "title": "VCEL EP PULLBACK BUY - 21 EMA $59.53",
+   "msg": "the 15:15-15:30 15-minute candle: a close above the previous candle's high (59.53 over 59.48) and a close above the last touch candle's close (59.31) \u00b7 21 EMA $58.81, the gap zone $45.48-$45.98 \u00b7 stop $59.20, the low since the touch: risk 0.6% = 0.2 ADR \u00b7 first sale $65.48 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-11-05 (close $51.78), 24 sessions ago; the gap line $45.48 \u00b7 ready at 13:46",
+   "tv": "NASDAQ:VCEL",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "REPL:retest",
+   "time": "15:30",
+   "title": "REPL RETEST BUY (15-min) $24.10",
+   "msg": "the 11:30-11:45 15-minute candle closed $24.10 over the previous candle's high $23.97, the last touch candle's close $23.94, the breakout level $23.54 and VWAP $23.98 \u00b7 touched at 09:58 (low $23.78, zone $21.38-$23.90) \u00b7 stop $23.71, the low since the touch: risk 1.6% = 0.3 ADR \u00b7 broken 2026-11-30 \u00b7 leg 2 \u00b7 launched 2026-11-02 (A) \u00b7 today's low $23.71",
+   "tv": "NASDAQ:REPL",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "MBGL:zone",
+   "time": "15:31",
+   "title": "MBGL pulling back to its breakout level + 10 EMA & 21 EMA",
+   "msg": "$23.89 in the retest zone $22.73-$24.86 \u00b7 level $24.04-$24.86 (bodies-wicks) (broken 2026-12-07) \u00b7 at the 10 EMA ($24.14 at the last close) & 21 EMA ($23.17 at the last close) \u00b7 a heads-up: the buy is the close holding over $24.04 \u00b7 -2.8% \u00b7 vol 0.8x \u00b7 leg 1 \u00b7 launched 2026-11-12 (B)",
+   "tv": "NYSE:MBGL",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "PTRN:retest",
+   "time": "15:45",
+   "title": "PTRN RETEST HOLDING into the close + 21 EMA & 50 EMA \u00b7 UNDER VWAP (weaker)",
+   "msg": "came back to its breakout level $20.71-$21.00 (flat-top band) (broken 2026-12-01) and trades $21.22 over it \u00b7 over the 21 EMA ($20.87 at the last close) & 50 EMA ($19.87 at the last close) \u00b7 the buy: at the close, if it holds over $20.71 \u00b7 -4.5% \u00b7 vol 0.8x \u00b7 leg 1 \u00b7 launched 2026-12-02 (B) \u00b7 today's low $20.89 \u00b7 UNDER VWAP $21.29: weaker (of 7 retests held under VWAP at 3:45 PM, 5 were lower the next day)",
+   "tv": "NASDAQ:PTRN",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "ATRC:ema21",
+   "time": "15:45",
+   "title": "ATRC 21 EMA RETEST holding into the close",
+   "msg": "back over the 21 EMA $57.79 (the last close's) at $58.66 \u00b7 the buy: at the close, if it holds over it \u00b7 -1.4% \u00b7 vol 0.7x \u00b7 leg 1 \u00b7 launched 2026-12-04 (A) \u00b7 today's low $57.37 under it",
+   "tv": "NASDAQ:ATRC",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "PBLS:ema21",
+   "time": "15:45",
+   "title": "PBLS 21 EMA RETEST holding into the close",
+   "msg": "back over the 21 EMA $33.76 (the last close's) at $34.24 \u00b7 the buy: at the close, if it holds over it \u00b7 -1.9% \u00b7 vol 1.3x \u00b7 leg 1 \u00b7 launched 2026-12-02 (B) \u00b7 today's low $33.28 under it",
+   "tv": "NASDAQ:PBLS",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "PACS:ema21",
+   "time": "15:45",
+   "title": "PACS 21 EMA RETEST holding into the close",
+   "msg": "back over the 21 EMA $47.21 (the last close's) at $47.73 \u00b7 the buy: at the close, if it holds over it \u00b7 -1.0% \u00b7 vol 0.6x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-12-03) \u00b7 today's low $46.83 under it",
+   "tv": "NYSE:PACS",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "ACM:zone",
+   "time": "15:47",
+   "title": "ACM pulling back to its breakout level + 10 EMA & 21 EMA",
+   "msg": "$82.47 in the retest zone $78.16-$84.29 \u00b7 level $82.38-$84.29 (bodies-wicks) (broken 2026-12-01) \u00b7 at the 10 EMA ($84.01 at the last close) & 21 EMA ($80.13 at the last close) \u00b7 a heads-up: the buy is the close holding over $82.38 \u00b7 -3.7% \u00b7 vol 0.6x \u00b7 leg 2 \u00b7 launched 2026-11-17 (A+)",
+   "tv": "NYSE:ACM",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "NET:epr21",
+   "time": "16:00",
+   "title": "NET EP PULLBACK READY - 21 EMA",
+   "msg": "touched the gap zone $330.80-$332.48 on the 15:55 candle (low $331.84) \u00b7 now $330.41, VWAP $342.59 \u00b7 the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch candle's close \u00b7 stop: the low since the touch, now $331.41 \u00b7 EP 2026-12-03 (close $373.65), 5 sessions ago; the gap line $329.98 \u00b7 CYBERSECURITY MOVE: also SAIL in the retest zone 09:35, CRWD back over its breakout level 09:35, FROG at the 21 EMA 09:35, ZS in the retest zone 11:02, QLYS in the retest zone 15:20",
+   "tv": "NYSE:NET",
+   "kind": "heads-up",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cloud, Data & Observability"
+   ]
   }
  ],
  "log": [
@@ -1148,21 +1685,68 @@
   "10:15 HAWK RETEST BUY (15-min) $19.04: the 10:00-10:15 15-minute candle closed $19.04 over the previous candle's high $18.92, the last touch candle's close $18.76, the breakout level $18.87-$19.28 and VWAP $18.79 \u00b7 touched at 09:30 (low $18.53, zone $16.80-$19.28) \u00b7 stop $18.53, the low since the touch: risk 2.7% = 0.4 ADR \u00b7 broken 2026-12-01 \u00b7 leg 1 \u00b7 launched 2026-11-13 (A+) \u00b7 today's low $18.54",
   "10:15 KRMN START DAY: over its 21 EMA after a downtrend: +6.5% (0.8 ADR) \u00b7 vol 2.0x for the time of day \u00b7 $36.28 over the 21 EMA $33.25 (the last close's), over the 50 EMA $35.63 too \u00b7 over the 5-min opening range high $35.78 \u00b7 stop: today's low $34.23 (0.8 ADR) \u00b7 launch size, from under the 200 SMA",
   "10:16 SG pulling back to its breakout level + 10 EMA & 21 EMA: $13.05 in the retest zone $12.08-$13.46 \u00b7 level $13.38-$13.46 (flat-top band) (broken 2026-12-02) \u00b7 at the 10 EMA ($13.20 at the last close) & 21 EMA ($12.70 at the last close) \u00b7 a heads-up: the buy is the close holding over $13.38 \u00b7 -2.0% \u00b7 vol 0.8x \u00b7 leg 1 \u00b7 launched 2026-11-30 (C)",
-  "10:26 U touched its buy point, back under: traded up to $56.20 today, over the buy point $54.27, now $54.22 (-0.1%) \u00b7 not a breakout yet: that alert comes when it trades over $54.27 at a check \u00b7 +0.1% \u00b7 vol 1.6x \u00b7 launched 2026-11-05 (A)"
+  "10:26 U touched its buy point, back under: traded up to $56.20 today, over the buy point $54.27, now $54.22 (-0.1%) \u00b7 not a breakout yet: that alert comes when it trades over $54.27 at a check \u00b7 +0.1% \u00b7 vol 1.6x \u00b7 launched 2026-11-05 (A)",
+  "10:30 ATRC EP PULLBACK BUY - 21 EMA $58.22: the 10:15-10:30 15-minute candle: a close above the previous candle's high (58.22 over 57.92) and a close above the last touch candle's close (57.71) \u00b7 21 EMA $57.79, the gap zone $53.54-$53.94 \u00b7 stop $57.37, the low since the touch: risk 1.5% = 0.3 ADR \u00b7 first sale $64.04 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-12-04 (close $66.02), 4 sessions ago; the gap line $53.29 \u00b7 ready at 09:31",
+  "10:30 AZTA EP PULLBACK BUY - 21 EMA $46.15: the 10:15-10:30 15-minute candle: a close above the previous candle's high (46.15 over 46.14) and a close above the last touch candle's close (46.09) \u00b7 21 EMA $46.70, the gap zone $40.48-$40.86 \u00b7 stop $45.70, the low since the touch: risk 1.0% = 0.2 ADR \u00b7 first sale $50.76 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-11-11 (close $48.90), 20 sessions ago; the gap line $40.48 \u00b7 ready at 09:30",
+  "10:30 BIP RETEST BUY (15-min) $47.01: the 10:15-10:30 15-minute candle closed $47.01 over the previous candle's high $46.82, the last touch candle's close $46.79, the breakout level $45.88-$47.54 and VWAP $46.79 \u00b7 touched at 09:30 (low $46.52, zone $42.98-$47.54) \u00b7 stop $46.32, the low since the touch: risk 1.5% = 0.4 ADR \u00b7 broken 2026-11-30 \u00b7 leg 1 \u00b7 3-SETUPS Triggered today (from 1-UPDAY 2026-11-30) \u00b7 today's low $46.32",
+  "10:30 SGHC EP PULLBACK READY - 21 EMA: touched the 21 EMA $11.18 (within 1%) on the 10:25 candle (low $11.29) \u00b7 now $11.29, VWAP $11.38 \u00b7 the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch candle's close \u00b7 stop: the low since the touch, now $11.28 \u00b7 EP 2026-12-03 (close $11.50), 5 sessions ago; the gap line $10.53",
+  "10:32 COMP at its 21 EMA in the base: $10.68 at the 21 EMA $10.55 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -5.7% \u00b7 vol 2.0x \u00b7 leg 0 \u00b7 launched 2026-11-25 (C)",
+  "10:44 LION ON PACE FOR HVE +4.0%: its highest volume ever: vol 10.2x for the time of day = about 22.34M shares by the close vs the record 16.43M (Jun 16 2026) \u00b7 $14.14 over the 5-min opening range high $13.58 \u00b7 +4.0% \u00b7 a projection: the close confirms it on the HVE list",
+  "10:45 SGHC EP PULLBACK BUY - 10 EMA $11.34: the 10:30-10:45 candle closed $11.34 over the 10 EMA $11.32 and VWAP $11.34 \u00b7 stop $11.27, today's low: risk 0.6% = 0.2 ADR \u00b7 first sale $12.47 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-12-03 (close $11.50, low $10.96), 5 sessions ago \u00b7 ready at 10:03",
+  "10:45 PRCT RETEST BUY (15-min) $25.86: the 10:30-10:45 15-minute candle closed $25.86 over the previous candle's high $25.70, the last touch candle's close $25.57, the breakout level $25.75-$26.54 and VWAP $25.04 \u00b7 touched at 09:30 (low $24.91, zone $23.47-$26.54) \u00b7 stop $24.68, the low since the touch: risk 4.8% = 0.8 ADR \u00b7 broken 2026-12-02 \u00b7 leg 1 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-12-03) \u00b7 today's low $24.68",
+  "10:47 U PATTERN BREAKOUT BACK ON +0.3%: breakout: meets its rules again (first alert 09:35) \u00b7 $54.34 \u00b7 +0.3% \u00b7 vol 1.7x for the time of day",
+  "11:00 SGHC EP PULLBACK BUY - 21 EMA $11.36: the 10:45-11:00 15-minute candle: a close above the previous candle's high (11.36 over 11.35) and a close above the last touch candle's close (11.35) \u00b7 21 EMA $11.18, the gap zone $10.59-$10.62 \u00b7 stop $11.27, the low since the touch: risk 0.8% = 0.2 ADR \u00b7 first sale $12.50 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-12-03 (close $11.50), 5 sessions ago; the gap line $10.53 \u00b7 ready at 10:25",
+  "11:00 CDW at its 21 EMA in the base: $175.00 at the 21 EMA $173.50 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -4.7% \u00b7 vol 0.6x \u00b7 leg 2 \u00b7 launched 2026-11-04 (B)",
+  "11:02 ZS pulling back to its breakout level + 10 EMA & 21 EMA: $267.35 in the retest zone $234.34-$267.87 \u00b7 level $260.45-$267.87 (bodies-wicks) (broken 2026-12-03) \u00b7 at the 10 EMA ($267.49 at the last close) & 21 EMA ($248.94 at the last close) \u00b7 a heads-up: the buy is the close holding over $260.45 \u00b7 -2.8% \u00b7 vol 0.4x \u00b7 leg 1 \u00b7 launched 2026-11-30 (A) \u00b7 CYBERSECURITY MOVE: also SAIL in the retest zone 09:35, CRWD back over its breakout level 09:35, FROG at the 21 EMA 09:35 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also SAIL in the retest zone 09:35, CRWD back over its breakout level 09:35",
+  "11:05 MOH at its 21 EMA in the base: $211.81 at the 21 EMA $209.21 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -3.8% \u00b7 vol 0.4x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-11-30) \u00b7 MANAGED CARE MOVE: also HUM breakout 09:35",
+  "11:05 BOX EP PULLBACK READY - 10 EMA: touched the 10 EMA $47.88 by 11:00 and traded under the EP day's close $49.54 (EP 2026-12-02, 6 sessions ago) \u00b7 now $47.88, VWAP $48.14 \u00b7 the buy: a 15-minute candle closing over $47.88 and VWAP, not under $47.34, while today's low stays over $46.85 \u00b7 stop: today's low, now $47.86",
+  "11:05 KYMR EP PULLBACK READY - 21 EMA: touched the gap zone $150.37-$160.49 on the 11:00 candle (low $160.20) \u00b7 now $160.47, VWAP $162.36 \u00b7 the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch candle's close \u00b7 stop: the low since the touch, now $160.20 \u00b7 EP 2026-11-24 (close $173.92), 11 sessions ago; the gap line $150.37",
+  "11:05 GROUP MOVE: Managed Care (#62/117, 8 stocks): HUM, MOH: HUM breakout 09:35 \u00b7 MOH at the 21 EMA 11:05 \u00b7 2 stocks of Managed Care alerting today",
+  "11:12 CHYM pulling back to its breakout level + 10 EMA: $34.94 in the retest zone $33.41-$35.65 \u00b7 level $35.33-$35.55 (bodies-wicks) (broken 2026-12-07) \u00b7 at the 10 EMA ($35.07 at the last close) \u00b7 a heads-up: the buy is the close holding over $35.33 \u00b7 -4.9% \u00b7 vol 0.9x \u00b7 leg 2 \u00b7 launched 2026-11-09 (C)",
+  "11:15 CALY RETEST BUY (15-min) $17.45: the 11:00-11:15 15-minute candle closed $17.45 over the previous candle's high $17.42, the last touch candle's close $17.34, the breakout level $17.43-$17.78 and VWAP $17.38 \u00b7 touched at 09:30 (low $17.15, zone $16.39-$17.78) \u00b7 stop $17.15, the low since the touch: risk 1.8% = 0.4 ADR \u00b7 broken 2026-12-04 \u00b7 leg 1 \u00b7 launched 2026-12-04 (C) \u00b7 today's low $17.15",
+  "11:15 AMPL RETEST BUY (15-min) $18.65: the 11:00-11:15 15-minute candle closed $18.65 over the previous candle's high $18.54, the last touch candle's close $18.52, the breakout level $18.52-$18.85 and VWAP $18.54 \u00b7 touched at 09:30 (low $18.51, zone $17.05-$18.85) \u00b7 stop $18.31, the low since the touch: risk 1.9% = 0.3 ADR \u00b7 broken 2026-12-01 \u00b7 leg 1 \u00b7 launched 2026-12-01 (B) \u00b7 today's low $18.31 \u00b7 ENTERPRISE SAAS MOVE: also DOCU in the retest zone 09:35, APPN at the 21 EMA 09:41, KVYO in the retest zone 09:46 \u00b7 SOFTWARE: MARKETING & AD TECH MOVE: also KVYO in the retest zone 09:46",
+  "11:20 AMLX at its 21 EMA in the base: $30.89 at the 21 EMA $30.45 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -2.5% \u00b7 vol 0.5x \u00b7 leg 0 \u00b7 3-SETUPS Ready (from 1-UPDAY 2026-11-25)",
+  "11:23 NAMS at its 21 EMA in the base: $23.32 at the 21 EMA $22.96 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -2.8% \u00b7 vol 0.3x \u00b7 leg 1 \u00b7 launched 2026-11-24 (B)",
+  "11:35 VKTX touched its buy point, back under: traded up to $35.64 today, over the buy point $35.62, now $35.59 (-0.1%) \u00b7 not a breakout yet: that alert comes when it trades over $35.62 at a check \u00b7 +1.8% \u00b7 vol 1.9x \u00b7 launched 2026-12-09 (C)",
+  "11:37 VKTX C breakout: Base top: $35.67 over the base top $35.62 (set 2026-12-03; nothing traded above it for 52 sessions; decisive with a close more than 0.5% over it, $35.80: within 0.5% a breakout with caution) \u00b7 1st breakout since the launch, group not top 10% Biotechnology \u00b7 other #42/213 \u00b7 +2.1% \u00b7 vol 1.9x for the time of day \u00b7 base 5 days \u00b7 would be leg 2 \u00b7 launched 2026-12-09 (C)",
+  "11:41 VKTX PATTERN BREAKOUT BACK ON +2.0%: breakout: meets its rules again (first alert 11:37) \u00b7 $35.63 \u00b7 +2.0% \u00b7 vol 2.0x for the time of day",
+  "11:45 SAIL RETEST BUY (15-min) $24.06: the 11:30-11:45 15-minute candle closed $24.06 over the previous candle's high $24.05, the last touch candle's close $23.94, the breakout level $23.91-$24.41 and VWAP $23.96 \u00b7 touched at 09:30 (low $23.77, zone $21.35-$24.41) \u00b7 stop $23.54, the low since the touch: risk 2.2% = 0.3 ADR \u00b7 broken 2026-12-03 \u00b7 leg 1 \u00b7 launched 2026-12-03 (B) \u00b7 today's low $23.54 \u00b7 CYBERSECURITY MOVE: also CRWD back over its breakout level 09:35, FROG at the 21 EMA 09:35, ZS in the retest zone 11:02 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also CRWD back over its breakout level 09:35, ZS in the retest zone 11:02",
+  "11:54 PCOR RETEST BUY (15-min) $78.34: the 11:30-11:45 15-minute candle closed $78.34 over the previous candle's high $77.94, the last touch candle's close $77.93, the breakout level $77.76-$79.80 and VWAP $78.19 \u00b7 touched at 10:02 (low $78.09, zone $73.39-$79.80) \u00b7 stop $77.43, the low since the touch: risk 1.2% = 0.3 ADR \u00b7 broken 2026-12-02 \u00b7 leg 2 \u00b7 launched 2026-11-04 (B) \u00b7 today's low $77.43",
+  "12:05 KYMR EP PULLBACK BUY - 21 EMA $162.08: the 11:45-12:00 15-minute candle: a close above the previous candle's high (162.08 over 161.30) and a close above the last touch candle's close (161.07) \u00b7 21 EMA $155.16, the gap zone $150.37-$160.49 \u00b7 stop $160.14, the low since the touch: risk 1.2% = 0.2 ADR \u00b7 first sale $178.29 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-11-24 (close $173.92), 11 sessions ago; the gap line $150.37 \u00b7 ready at 11:00",
+  "12:05 AZTA RETEST BUY (15-min) $46.28: the 11:45-12:00 15-minute candle closed $46.28 over the previous candle's high $46.22, the last touch candle's close $46.12, the breakout level $43.76-$46.41 and VWAP $46.26 \u00b7 touched at 09:47 (low $45.91, zone $39.85-$46.41) \u00b7 stop $45.70, the low since the touch: risk 1.3% = 0.2 ADR \u00b7 broken 2026-11-11 \u00b7 leg 1 \u00b7 launched 2026-11-11 (B) \u00b7 today's low $45.70",
+  "12:15 FLYW RETEST BUY (15-min) $22.51: the 12:00-12:15 15-minute candle closed $22.51 over the previous candle's high $22.46, the last touch candle's close $22.41, the breakout level $22.35-$22.59 and VWAP $22.46 \u00b7 touched at 10:02 (low $22.47, zone $21.06-$22.59) \u00b7 stop $22.16, the low since the touch: risk 1.6% = 0.4 ADR \u00b7 broken 2026-11-25 \u00b7 leg 2 \u00b7 launched 2026-11-04 (A) \u00b7 today's low $22.16",
+  "12:25 BOX pulling back to its breakout level + 10 EMA & 21 EMA: $47.56 in the retest zone $44.20-$47.58 \u00b7 level $46.78-$47.58 (bodies-wicks) (broken 2026-12-02) \u00b7 at the 10 EMA ($47.88 at the last close) & 21 EMA ($46.19 at the last close) \u00b7 a heads-up: the buy is the close holding over $46.78 \u00b7 -1.8% \u00b7 vol 0.8x \u00b7 leg 1 \u00b7 launched 2026-12-02 (B)",
+  "12:50 NET EP PULLBACK READY - GAP RETEST \u00b7 1 MONTH: back at its 1 month zone $332.50-338.07 on the 12:45 5-minute candle (low $340.73; a touch = within 0.25 ADR (at most 1%) over $338.07, up to $341.45) \u00b7 now $340.81 \u00b7 the buy: the first 5-minute candle that closes above the previous candle's high, the last touch candle's high and the zone's high $338.07, in a 15-minute candle that hasn't touched the zone, any time of day \u00b7 stop: the low since the touch, now $340.73 \u00b7 EP 2026-12-03 (close $373.65), 5 sessions ago \u00b7 CYBERSECURITY MOVE: also SAIL in the retest zone 09:35, CRWD back over its breakout level 09:35, FROG at the 21 EMA 09:35, ZS in the retest zone 11:02",
+  "12:55 AVPT at its 21 EMA in the base: $17.70 at the 21 EMA $17.55 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -3.3% \u00b7 vol 0.8x \u00b7 leg 2 \u00b7 launched 2026-10-28 (B)",
+  "12:55 GTLB EP PULLBACK READY - 21 EMA: touched the 21 EMA $50.32 (within 1%) on the 12:50 candle (low $50.80) \u00b7 now $50.85, VWAP $51.64 \u00b7 the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch candle's close \u00b7 stop: the low since the touch, now $50.80 \u00b7 EP 2026-12-02 (close $53.71), 6 sessions ago; the gap line $47.57",
+  "13:45 RYTM C breakout: Tight flag: $123.68 over the buy point $123.67 \u00b7 1st breakout since the launch, group not top 10% unranked \u00b7 +0.8% \u00b7 vol 0.5x for the time of day (light) \u00b7 would be leg 2 \u00b7 3-SETUPS Ready (from 1-UPDAY 2026-11-17)",
+  "13:45 HPQ EP PULLBACK BUY - 21 EMA $29.35: the 13:15-13:30 15-minute candle: a close above the previous candle's high (29.35 over 29.34) and a close above the last touch candle's close (29.24) \u00b7 21 EMA $30.46, the gap zone $28.50-$28.88 \u00b7 stop $29.22, the low since the touch: risk 0.5% = 0.1 ADR \u00b7 first sale $32.29 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-11-25 (close $31.15), 10 sessions ago; the gap line $27.94 \u00b7 ready at 09:30",
+  "13:45 GKOS pulling back to its breakout level + 10 EMA & 21 EMA: $254.60 in the retest zone $235.37-$255.19 \u00b7 level $250.00-$255.19 (bodies-wicks) (broken 2026-11-24) \u00b7 at the 10 EMA ($259.86 at the last close) & 21 EMA ($250.52 at the last close) \u00b7 a heads-up: the buy is the close holding over $250.00 \u00b7 +1.5% \u00b7 vol 2.2x \u00b7 leg 2 \u00b7 launched 2026-10-29 (A)",
+  "13:50 RYTM touched its buy point, back under: traded up to $123.70 today, over the buy point $123.67, now $123.03 (-0.5%) \u00b7 not a breakout yet: that alert comes when it trades over $123.67 at a check \u00b7 +0.2% \u00b7 vol 0.7x \u00b7 3-SETUPS Ready (from 1-UPDAY 2026-11-17)",
+  "13:50 VCEL EP PULLBACK READY - 21 EMA: touched the 21 EMA $58.81 (within 1%) on the 13:45 candle (low $59.26) \u00b7 now $59.29, VWAP $60.25 \u00b7 the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch candle's close \u00b7 stop: the low since the touch, now $59.21 \u00b7 EP 2026-11-05 (close $51.78), 24 sessions ago; the gap line $45.48",
+  "14:05 PTRN pulling back to its breakout level + 10 EMA & 21 EMA & 50 EMA: $20.95 in the retest zone $18.62-$21.00 \u00b7 level $20.71-$21.00 (flat-top band) (broken 2026-12-01) \u00b7 at the 10 EMA ($21.86 at the last close) & 21 EMA ($20.87 at the last close) & 50 EMA ($19.87 at the last close) \u00b7 a heads-up: the buy is the close holding over $20.71 \u00b7 -5.8% \u00b7 vol 0.8x \u00b7 leg 1 \u00b7 launched 2026-12-02 (B)",
+  "14:05 AVPT pulling back to its breakout level + 10 EMA & 21 EMA: $17.49 in the retest zone $16.38-$17.52 \u00b7 level $17.35-$17.52 (bodies-wicks) (broken 2026-11-27) \u00b7 at the 10 EMA ($18.12 at the last close) & 21 EMA ($17.55 at the last close) \u00b7 a heads-up: the buy is the close holding over $17.35 \u00b7 -4.4% \u00b7 vol 0.8x \u00b7 leg 2 \u00b7 launched 2026-10-28 (B)",
+  "14:25 GPCR START DAY: over its 21 EMA after a downtrend: +5.8% (0.8 ADR) \u00b7 vol 1.0x for the time of day \u00b7 $21.54 over the 21 EMA $19.50 (the last close's), still under the 50 EMA $23.24: the close over it is the confirmation \u00b7 over the 5-min opening range high $20.88 \u00b7 stop: today's low $19.77 (1.3 ADR)",
+  "14:30 ERAS BULL FLAG BREAKOUT $18.39 \u00b7 vol 0.7x: $18.39 over yesterday's high $18.36 (the buy point) \u00b7 flag: 3 candles down from the top $19.50 (Dec 4), low $17.09, volume 0.74x \u00b7 advance +48% (4.3 ADRs) from Nov 20 \u00b7 +2.0% \u00b7 vol 0.7x for the time of day \u00b7 the trigger day = a close over $18.36 \u00b7 SMALL & MID-CAP BIOTECH MOVE: also CLDX newsgap 09:20, ELVN at the 21 EMA 09:35, SYRE at the 21 EMA 09:35, IMVT at the 21 EMA 09:35, STOK in the retest zone 09:58",
+  "14:45 GTLB EP PULLBACK BUY - 21 EMA $50.55: the 14:30-14:45 15-minute candle: a close above the previous candle's high (50.55 over 50.51) and a close above the last touch candle's close (50.43) \u00b7 21 EMA $50.32, the gap zone $47.57-$47.83 \u00b7 stop $50.20, the low since the touch: risk 0.7% = 0.1 ADR \u00b7 first sale $55.60 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-12-02 (close $53.71), 6 sessions ago; the gap line $47.57 \u00b7 ready at 12:50",
+  "14:50 NEO EP PULLBACK READY - 10 EMA: touched the 10 EMA $17.32 by 14:48 and traded under the EP day's close $17.23 (EP 2026-12-01, 7 sessions ago) \u00b7 now $17.22, VWAP $17.82 \u00b7 the buy: a 15-minute candle closing over $17.32 and VWAP, not under $16.14, while today's low stays over $16.63 \u00b7 stop: today's low, now $17.20 \u00b7 GENOMICS & DIAGNOSTICS MOVE: also GH at the 21 EMA 09:35",
+  "14:50 GROUP MOVE: Genomics & Diagnostics (#32/117, 12 stocks): GH, NEO: GH at the 21 EMA 09:35 \u00b7 NEO EP pullback ready (10 EMA) 14:50 \u00b7 2 stocks of Genomics & Diagnostics alerting today",
+  "15:20 QLYS pulling back to its breakout level + 10 EMA & 21 EMA: $228.01 in the retest zone $205.61-$235.55 \u00b7 level $230.65-$235.55 (bodies-wicks) (broken 2026-12-03) \u00b7 at the 10 EMA ($227.58 at the last close) & 21 EMA ($215.00 at the last close) \u00b7 a heads-up: the buy is the close holding over $230.65 \u00b7 -5.8% \u00b7 vol 0.9x \u00b7 leg 4 \u00b7 launched 2026-06-26 (C) \u00b7 CYBERSECURITY MOVE: also SAIL in the retest zone 09:35, CRWD back over its breakout level 09:35, FROG at the 21 EMA 09:35, ZS in the retest zone 11:02, NET EP pullback ready (gap retest) 12:50 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also SAIL in the retest zone 09:35, CRWD back over its breakout level 09:35, ZS in the retest zone 11:02",
+  "15:30 VCEL EP PULLBACK BUY - 21 EMA $59.53: the 15:15-15:30 15-minute candle: a close above the previous candle's high (59.53 over 59.48) and a close above the last touch candle's close (59.31) \u00b7 21 EMA $58.81, the gap zone $45.48-$45.98 \u00b7 stop $59.20, the low since the touch: risk 0.6% = 0.2 ADR \u00b7 first sale $65.48 (+10%), then breakeven, the rest on a daily close under the 21 EMA \u00b7 EP 2026-11-05 (close $51.78), 24 sessions ago; the gap line $45.48 \u00b7 ready at 13:46",
+  "15:30 REPL RETEST BUY (15-min) $24.10: the 11:30-11:45 15-minute candle closed $24.10 over the previous candle's high $23.97, the last touch candle's close $23.94, the breakout level $23.54 and VWAP $23.98 \u00b7 touched at 09:58 (low $23.78, zone $21.38-$23.90) \u00b7 stop $23.71, the low since the touch: risk 1.6% = 0.3 ADR \u00b7 broken 2026-11-30 \u00b7 leg 2 \u00b7 launched 2026-11-02 (A) \u00b7 today's low $23.71",
+  "15:31 MBGL pulling back to its breakout level + 10 EMA & 21 EMA: $23.89 in the retest zone $22.73-$24.86 \u00b7 level $24.04-$24.86 (bodies-wicks) (broken 2026-12-07) \u00b7 at the 10 EMA ($24.14 at the last close) & 21 EMA ($23.17 at the last close) \u00b7 a heads-up: the buy is the close holding over $24.04 \u00b7 -2.8% \u00b7 vol 0.8x \u00b7 leg 1 \u00b7 launched 2026-11-12 (B)",
+  "15:45 PTRN RETEST HOLDING into the close + 21 EMA & 50 EMA \u00b7 UNDER VWAP (weaker): came back to its breakout level $20.71-$21.00 (flat-top band) (broken 2026-12-01) and trades $21.22 over it \u00b7 over the 21 EMA ($20.87 at the last close) & 50 EMA ($19.87 at the last close) \u00b7 the buy: at the close, if it holds over $20.71 \u00b7 -4.5% \u00b7 vol 0.8x \u00b7 leg 1 \u00b7 launched 2026-12-02 (B) \u00b7 today's low $20.89 \u00b7 UNDER VWAP $21.29: weaker (of 7 retests held under VWAP at 3:45 PM, 5 were lower the next day)",
+  "15:45 ATRC 21 EMA RETEST holding into the close: back over the 21 EMA $57.79 (the last close's) at $58.66 \u00b7 the buy: at the close, if it holds over it \u00b7 -1.4% \u00b7 vol 0.7x \u00b7 leg 1 \u00b7 launched 2026-12-04 (A) \u00b7 today's low $57.37 under it",
+  "15:45 PBLS 21 EMA RETEST holding into the close: back over the 21 EMA $33.76 (the last close's) at $34.24 \u00b7 the buy: at the close, if it holds over it \u00b7 -1.9% \u00b7 vol 1.3x \u00b7 leg 1 \u00b7 launched 2026-12-02 (B) \u00b7 today's low $33.28 under it",
+  "15:45 PACS 21 EMA RETEST holding into the close: back over the 21 EMA $47.21 (the last close's) at $47.73 \u00b7 the buy: at the close, if it holds over it \u00b7 -1.0% \u00b7 vol 0.6x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-12-03) \u00b7 today's low $46.83 under it",
+  "15:47 ACM pulling back to its breakout level + 10 EMA & 21 EMA: $82.47 in the retest zone $78.16-$84.29 \u00b7 level $82.38-$84.29 (bodies-wicks) (broken 2026-12-01) \u00b7 at the 10 EMA ($84.01 at the last close) & 21 EMA ($80.13 at the last close) \u00b7 a heads-up: the buy is the close holding over $82.38 \u00b7 -3.7% \u00b7 vol 0.6x \u00b7 leg 2 \u00b7 launched 2026-11-17 (A+)",
+  "16:00 NET EP PULLBACK READY - 21 EMA: touched the gap zone $330.80-$332.48 on the 15:55 candle (low $331.84) \u00b7 now $330.41, VWAP $342.59 \u00b7 the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch candle's close \u00b7 stop: the low since the touch, now $331.41 \u00b7 EP 2026-12-03 (close $373.65), 5 sessions ago; the gap line $329.98 \u00b7 CYBERSECURITY MOVE: also SAIL in the retest zone 09:35, CRWD back over its breakout level 09:35, FROG at the 21 EMA 09:35, ZS in the retest zone 11:02, QLYS in the retest zone 15:20"
  ],
  "lost": {
   "BIRK:ebdr": {
    "at": "09:34",
    "price": 26.26,
    "why": "fired"
-  },
-  "ANF:retest": {
-   "at": "10:01",
-   "price": 174.72
-  },
-  "LSCC:retest": {
-   "at": "10:16",
-   "price": 140.41
   },
   "SG:retest": {
    "at": "10:16",
@@ -1172,13 +1756,219 @@
    "at": "10:16",
    "price": 18.93
   },
-  "AVEX:breakout": {
-   "at": "10:24",
-   "price": 17.23
+  "LION:hve": {
+   "at": "10:45",
+   "price": 14.11
+  },
+  "PRCT:retest": {
+   "at": "10:46",
+   "price": 25.88
   },
   "U:breakout": {
-   "at": "10:26",
-   "price": 54.22
+   "at": "10:54",
+   "price": 54.13
+  },
+  "CALY:retest": {
+   "at": "11:16",
+   "price": 17.46
+  },
+  "SAIL:retest": {
+   "at": "11:46",
+   "price": 24.08
+  },
+  "PCOR:retest": {
+   "at": "11:55",
+   "price": 78.61
+  },
+  "AZTA:retest": {
+   "at": "12:10",
+   "price": 46.28
+  },
+  "FLYW:retest": {
+   "at": "12:20",
+   "price": 22.51
+  },
+  "RYTM:breakout": {
+   "at": "13:50",
+   "price": 123.03
+  },
+  "SGHC:epb10": {
+   "at": "14:05",
+   "price": 11.26
+  },
+  "SGHC:epb21": {
+   "at": "14:05",
+   "price": 11.26
+  },
+  "KYMR:epb21": {
+   "at": "14:15",
+   "price": 159.68
+  },
+  "REPL:retest": {
+   "at": "15:31",
+   "price": 24.8
+  },
+  "PVH:ema21zone": {
+   "at": "16:00",
+   "price": 93.74,
+   "why": "close21",
+   "ema21": 94.67
+  },
+  "ELVN:ema21zone": {
+   "at": "16:00",
+   "price": 49.47,
+   "why": "close21",
+   "ema21": 49.99
+  },
+  "HPQ:ema21zone": {
+   "at": "16:00",
+   "price": 29.37,
+   "why": "close21",
+   "ema21": 30.46
+  },
+  "SYRE:ema21zone": {
+   "at": "16:00",
+   "price": 98.82,
+   "why": "close21",
+   "ema21": 101.2
+  },
+  "GPN:ema21zone": {
+   "at": "16:00",
+   "price": 86.52,
+   "why": "close21",
+   "ema21": 92.89
+  },
+  "IMVT:ema21zone": {
+   "at": "16:00",
+   "price": 33.67,
+   "why": "close21",
+   "ema21": 35.47
+  },
+  "TMDX:ema21zone": {
+   "at": "16:00",
+   "price": 85.7,
+   "why": "close21",
+   "ema21": 91.77
+  },
+  "TOST:ema21zone": {
+   "at": "16:00",
+   "price": 32.39,
+   "why": "close21",
+   "ema21": 34.24
+  },
+  "IRON:ema21zone": {
+   "at": "16:00",
+   "price": 83.14,
+   "why": "close21",
+   "ema21": 83.77
+  },
+  "FIGS:ema21zone": {
+   "at": "16:00",
+   "price": 21.2,
+   "why": "close21",
+   "ema21": 21.54
+  },
+  "EL:ema21zone": {
+   "at": "16:00",
+   "price": 107.26,
+   "why": "close21",
+   "ema21": 111.19
+  },
+  "GH:ema21zone": {
+   "at": "16:00",
+   "price": 156.35,
+   "why": "close21",
+   "ema21": 160.97
+  },
+  "RSKD:ema21zone": {
+   "at": "16:00",
+   "price": 9.92,
+   "why": "close21",
+   "ema21": 10.01
+  },
+  "SEI:ema21zone": {
+   "at": "16:00",
+   "price": 63.86,
+   "why": "close21",
+   "ema21": 65.74
+  },
+  "FROG:ema21zone": {
+   "at": "16:00",
+   "price": 106.68,
+   "why": "close21",
+   "ema21": 110.05
+  },
+  "VSAT:ema21zone": {
+   "at": "16:00",
+   "price": 67.8,
+   "why": "close21",
+   "ema21": 69.24
+  },
+  "CRL:ema21zone": {
+   "at": "16:00",
+   "price": 327.31,
+   "why": "close21",
+   "ema21": 342.32
+  },
+  "ACN:ema21zone": {
+   "at": "16:00",
+   "price": 239.94,
+   "why": "close21",
+   "ema21": 241.86
+  },
+  "ETON:ema21zone": {
+   "at": "16:00",
+   "price": 61.62,
+   "why": "close21",
+   "ema21": 63.24
+  },
+  "ANRO:ema21zone": {
+   "at": "16:00",
+   "price": 28.45,
+   "why": "close21",
+   "ema21": 29.13
+  },
+  "EWTX:ema21zone": {
+   "at": "16:00",
+   "price": 44.86,
+   "why": "close21",
+   "ema21": 45.43
+  },
+  "FLYW:ema21zone": {
+   "at": "16:00",
+   "price": 22.38,
+   "why": "close21",
+   "ema21": 22.64
+  },
+  "COMP:ema21zone": {
+   "at": "16:00",
+   "price": 10.46,
+   "why": "close21",
+   "ema21": 10.55
+  },
+  "CDW:ema21zone": {
+   "at": "16:00",
+   "price": 171.36,
+   "why": "close21",
+   "ema21": 173.5
+  },
+  "AMLX:ema21zone": {
+   "at": "16:00",
+   "price": 30.01,
+   "why": "close21",
+   "ema21": 30.45
+  },
+  "NAMS:ema21zone": {
+   "at": "16:00",
+   "price": 22.64,
+   "why": "close21",
+   "ema21": 22.96
+  },
+  "AVPT:ema21zone": {
+   "at": "16:00",
+   "price": 17.36,
+   "why": "close21",
+   "ema21": 17.55
   }
  },
  "back": {
@@ -1189,19 +1979,115 @@
   "BIRK:ebd": {
    "at": "09:51",
    "price": 26.57
+  },
+  "AVEX:breakout": {
+   "at": "12:20",
+   "price": 17.32
+  },
+  "U:breakout": {
+   "at": "10:53",
+   "price": 54.33
+  },
+  "VKTX:breakout": {
+   "at": "11:41",
+   "price": 35.63
+  },
+  "SGHC:epb10": {
+   "at": "13:45",
+   "price": 11.28
+  },
+  "SGHC:epb21": {
+   "at": "13:45",
+   "price": 11.28
+  },
+  "HPQ:epb21": {
+   "at": "14:30",
+   "price": 29.25
+  },
+  "ERAS:bflag": {
+   "at": "15:30",
+   "price": 18.4
+  },
+  "ANF:retest": {
+   "at": "15:45",
+   "price": 178.2
+  },
+  "LSCC:retest": {
+   "at": "15:45",
+   "price": 139.5
+  },
+  "BIP:retest": {
+   "at": "15:45",
+   "price": 47.28
+  },
+  "AMPL:retest": {
+   "at": "15:50",
+   "price": 18.65
+  },
+  "AZTA:epb21": {
+   "at": "16:05",
+   "price": 45.73
   }
  },
  "hold": {
-  "at": "10:26",
+  "at": "16:10",
   "keys": [
    "MOD:confirm",
    "HUM:breakout",
-   "ANF:epb21"
+   "ANF:epb21",
+   "ANF:retest",
+   "AVEX:breakout",
+   "LSCC:retest",
+   "ATRC:epb21",
+   "AZTA:epb21",
+   "BIP:retest",
+   "AMPL:retest",
+   "VKTX:breakout",
+   "HPQ:epb21",
+   "ERAS:bflag",
+   "GTLB:epb21",
+   "VCEL:epb21",
+   "PTRN:retest"
   ],
   "now": [
+   "ALKS:retest",
+   "AMPL:retest",
    "ANF:epb21",
+   "ANF:retest",
+   "ATRC:epb21",
+   "AVEX:breakout",
+   "AXGN:retest",
+   "AZTA:epb21",
+   "BIP:retest",
+   "BOX:retest",
+   "CHKP:retest",
+   "CHTR:retest",
+   "CHWY:retest",
+   "CRTO:retest",
+   "ELAN:retest",
+   "ERAS:bflag",
+   "GCT:retest",
+   "GKOS:retest",
+   "GRDN:retest",
+   "GTLB:epb21",
+   "HPQ:epb21",
    "HUM:breakout",
-   "MOD:confirm"
+   "KOD:retest",
+   "LSCC:retest",
+   "MGNI:retest",
+   "MOD:confirm",
+   "NAVN:retest",
+   "PANW:retest",
+   "PTRN:retest",
+   "QNT:retest",
+   "REPL:retest",
+   "ROIV:retest",
+   "STOK:retest",
+   "TENB:retest",
+   "TVTX:retest",
+   "VCEL:epb21",
+   "VKTX:breakout",
+   "ZS:retest"
   ]
  },
  "ebd_stopped": {},
