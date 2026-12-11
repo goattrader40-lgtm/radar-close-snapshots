@@ -5630,8 +5630,20 @@ defCalc('industry_perf', {
     parag: 'd', paras: 'd', parar: 'd', parac: 'd', parac2: 'd', parab: 'd', parab2: 'd',     /* parabolic shorts: in 🔻 Shorts with the earnings breakdowns (the user, Nov 28 2026: "lets do shared box") */
     retest: 'b', ema21: 'b', ema21bl: 'b', reclaimbo: 'b', reclaimbo2: 'b', push: 'b', ema50: 'b', ema50back: 'b', touch: 'b', ema21hold: 'b', ema50hold: 'b', bolight: 'h', bowide: 'h',
     early: 'h', near: 'h', zone: 'h', ema21zone: 'h', tight: 'g', grp: 'g', eodheld: 'g', eodlost: 'g', pmclaude: 'm', pmcode: 'm', w200: 'l', w200now: 'h', w200close: 'g', mbo: 'o', mbo2: 'n', ebd: 'd', ebdr: 'd', ebdr2: 'd' };
+  /* the buys of a 1-EP/GAP name go to ⚡ Episodic pivots (the user, Dec 11 2026: "any buys for ep wl names i want to be shown
+     in ep box, and their appropriate sub groups", "1#agreed": moved, one alert one box; LSCC Dec 11 9:37 push and 10:15
+     RETEST BUY were in ↩️). Every trigger of the 🚀 / 🎯 / ↩️ boxes of a stock on tonight's 1-EP/GAP list, set when it fires;
+     the 📈 morning breakouts, 🔻 shorts and group moves keep their boxes; heads-ups stay in 👀 */
+  const EP_MOVE = { l: 1, p: 1, b: 1 };
+  const epListHas = (sym) => { try { const d = st('setups').status === 'ok' ? st('setups').data : null; return !!(d && d.lists && (d.lists['1-EP/GAP'] || []).some((r) => r.symbol === sym)); } catch (e) { return false; } };
+  const epMoved = (key, title) => {
+    const [a, kind] = String(key).split(':');
+    if (!a || /^(grp|thm|summary|mbatch|PM)$/.test(a) || BACKK.test(kind || '') || !EP_MOVE[BOX_OF[kind]]) return false;
+    return isTrigger(key, title) && epListHas(a);
+  };
   const boxOfKey = (key, title) => {
     const [a, kind] = String(key).split(':'), t = String(title || '');
+    if (epMoved(key, title)) return 'e';
     if (BACKK.test(kind || '')) return /^(power|ep)back/.test(kind) ? 'e' : 'p';                     /* back in ⚡ / 🎯: its line is in the log only (place) */
     if (/^mbo2back/.test(kind || '')) return 'n';
     if (/^ebdback/.test(kind || '')) return 'd';                                                       /* an earnings breakdown back on: its line is in the log only (place) */
@@ -6026,6 +6038,7 @@ defCalc('industry_perf', {
       const k = lineKey(x), sym = symK(x), lost = !!lostOf(k);
       if (b === 'e' && /:hve$/.test(k)) return lost ? ['z', 'down-h'] : ['e', ''];             /* on pace for HVE: out of ⚡ while the pace no longer projects a record or it is under +4% */
       if (b === 'e' && /:epb(10|21|gr)$/.test(k)) return lost ? ['z', 'down-h'] : ['e', ''];      /* an EP pullback BUY: out of ⚡ once its stop is hit */
+      if (b === 'e' && EP_MOVE[BOX_OF[k.split(':')[1] || '']]) return lost ? ['z', 'down-h'] : ['e', ''];   /* a 1-EP/GAP name's buy moved to ⚡ (Dec 11 2026) */
       if (b === 'e') {
         if (!lost) return ['e', ''];
         if (downOne.get(sym) !== x) return ['', 'down-l'];
@@ -6329,10 +6342,14 @@ defCalc('industry_perf', {
           /* 👀 Heads-ups the same way (the user, Nov 30 2026: "do same style for heads up box, so it has types inside box"): the type = the alert's kind */
           /* 🎯 Pattern breakouts the same way (the user, Dec 1 2026: "we have added types for heads up and dropped out, i want you do same for patterns box") */
           /* ⚡ Episodic pivots the same way (the user, Dec 1 2026: "hve alerts would in in episodic box and sub type", "1# do it"): Power day, EP, EP pullback, HVE */
-          const EK = { power: 'power', ep: 'ep', epr10: 'epp', epb10: 'epp', epr21: 'epp', epb21: 'epp', eprgr: 'epp', epbgr: 'epp', gdr: 'epp', gdb: 'epp', hve: 'hve', hve950: 'hve' };
+          const EK = { power: 'power', ep: 'ep', epr10: 'epp', epb10: 'epp', epr21: 'epp', epb21: 'epp', eprgr: 'epp', epbgr: 'epp', gdr: 'epp', gdb: 'epp', hve: 'hve', hve950: 'hve',
+            /* a 1-EP/GAP name's buys (Dec 11 2026) */
+            retest: 'rt', reclaimbo2: 'rt', push: 'push', ema21bl: 'ema', ema21: 'ema', ema50: 'ema', ema50back: 'ema', ema21hold: 'ema', ema50hold: 'ema',
+            breakout: 'bo', basebreak: 'bo', flattop: 'bo', confirm: 'bo', gapbase: 'bo', gob1: 'bo', gob3: 'bo', gob5: 'bo', gob2x: 'bo', pop: 'bo', s3: 'bo', trend: 'bo',
+            bflag: 'bflag', catalyst: 'launch', launch: 'launch', stars: 'launch', reversal: 'launch', laggard: 'launch', w200: 'launch' };
           const PK = { breakout: 'bo', basebreak: 'bo', flattop: 'flat', bflag: 'bflag', confirm: 'conf', gapbase: 'gob', gob1: 'gob', gob3: 'gob', gob5: 'gob', gob950: 'gob', gob2x: 'gob', gobopen: 'gob', pop: 'pop', s3: 's3', trend: 'trend' };
           const HK = { start: 'start', newsgap: 'news', early: 'early', near: 'early', ema21zone: 'e21', zone: 'zone', reclaimbo: 'back', rangebo: 'range', gob950: 'gob', gob2x: 'gob', ebdr: 'short', ebdr2: 'short', parag: 'short' };
-          const TY = code === 'e' ? [['power', 'Power day'], ['ep', 'EP'], ['epp', 'EP pullback'], ['hve', 'HVE'], ['other', 'Other']] : code === 'p' ? [['bo', 'Breakout'], ['flat', 'Flat top'], ['bflag', 'Bull flag'], ['conf', 'Breakout confirmed'], ['gob', 'Gap out of base'], ['pop', 'Pop'], ['s3', '3-SETUPS'], ['trend', 'TREND'], ['other', 'Other']] : code === 'z' ? [['touch', 'Touched buy point'], ['e21', '👀 21 EMA heads-up'], ['o', '📈 Morning'], ['n', '📊 Not in trend'], ['p', '🎯 Pattern'], ['l', '🚀 Launch'], ['e', '⚡ EP'], ['b', '↩️ Pullback'], ['d', '🔻 Short']]
+          const TY = code === 'e' ? [['power', 'Power day'], ['ep', 'EP'], ['epp', 'EP pullback'], ['hve', 'HVE'], ['rt', 'Retest'], ['push', 'Push'], ['ema', '21 / 50 EMA'], ['bo', 'Breakout'], ['bflag', 'Bull flag'], ['launch', 'Launch'], ['other', 'Other']] : code === 'p' ? [['bo', 'Breakout'], ['flat', 'Flat top'], ['bflag', 'Bull flag'], ['conf', 'Breakout confirmed'], ['gob', 'Gap out of base'], ['pop', 'Pop'], ['s3', '3-SETUPS'], ['trend', 'TREND'], ['other', 'Other']] : code === 'z' ? [['touch', 'Touched buy point'], ['e21', '👀 21 EMA heads-up'], ['o', '📈 Morning'], ['n', '📊 Not in trend'], ['p', '🎯 Pattern'], ['l', '🚀 Launch'], ['e', '⚡ EP'], ['b', '↩️ Pullback'], ['d', '🔻 Short']]
             : [['start', 'Start day'], ['news', 'News gap'], ['early', 'Early gap'], ['e21', '21 EMA'], ['zone', 'Retest zone'], ['back', 'Back over level'], ['range', 'Falling range'], ['gob', 'Gap out of base'], ['short', 'Short ready'], ['other', 'Other']];
           const tyOf = code === 'e' ? (x) => (/^[^—]* POWER DAY/.test(x) ? 'power' : EK[lineKey(x).split(':')[1] || ''] || 'other') : code === 'p' ? (x) => PK[lineKey(x).split(':')[1] || ''] || 'other' : code === 'z' ? (x) => (/:touch$/.test(lineKey(x)) ? 'touch' : /:ema21zone$/.test(lineKey(x)) ? 'e21' : boxOf0(x)) : (x) => HK[lineKey(x).split(':')[1] || ''] || 'other';
           const TKEY = code === 'e' ? 'radar-alerts-eptype' : code === 'p' ? 'radar-alerts-pattype' : code === 'z' ? 'radar-alerts-droptype' : 'radar-alerts-headtype';
