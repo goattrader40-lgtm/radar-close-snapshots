@@ -29,6 +29,15 @@ energy had"), the same mapping for other news:
   the stars         ★ = the theme's leaders from the evening scan (launch.json group_rank: lead, leaders), first on its line;
                     the alert names 4 a theme: its leaders, then its biggest movers ("top2 agreed leaders/or tops 3-4 names")
   named by the news the themes the news itself is about (newsread TOPICS: power for an AI data center -> the power themes)
+Since Dec 11 2026 (the user, on Ciena's report of Dec 10, -5.9% pre-market, and Marvell's of Dec 1, -6.5%: "why i didnt get no
+read through"; "2# do that"), the same map on the way down (find_down):
+  the leader        a heavyweight (BIG_CAP $B+ or one of its theme's TOP_N largest) down GAP (5%)+ pre-market on news of its
+                    own: its earnings report (a beat that is sold counts: CIEN "Earnings beat + raise") or deal / order news
+  its peers         the stocks of its own theme(s) down PEER_MIN (3%)+
+  the read-through  the chain's OTHER themes, each with its stocks down RT_MIN (1%)+, the theme's leaders first, then the
+                    biggest drop first (deal / order news: only with the chain's words, as on the way up)
+A smaller company's gap down reads through nothing (its own trouble); an offering, an analyst note, a leadership change
+or a drug item neither.
 A stock is "listed" when it is on Launches, START DAYS, 3-SETUPS or a Watchlist list (launch.json): marked, not ranked.
 Nothing here changes a grade, a list or a rule: radar/newsgap.py adds one line to the NEWS GAP alert, radar/pmlive.py puts
 the cards into premarket_live.json ("readthrough") for the Pre-market tab.
@@ -60,12 +69,13 @@ def chains(path=None):
         return []
 
 
-def news_of(r):
+def news_of(r, direction="up"):
     """(the words of the stock's own news, its text to search, a link, own) or None: `own` False = only a headline on a row
-    the code filed as a sector move / no company news"""
+    the code filed as a sector move / no company news. direction: the side the row was graded on (a gap-down's row for
+    find_down)"""
     r = r or {}
     c, why = str(r.get("catalyst") or "").strip(), str(r.get("reason") or "").strip()
-    if not c or (r.get("direction") or "up") != "up":
+    if not c or (r.get("direction") or "up") != direction:
         return None
     hd = r.get("headline") or {}
     url = hd.get("url") or next(iter(r.get("sources") or []), "")
@@ -98,10 +108,11 @@ def leaders_of(launch):
     return out
 
 
-def ranked(got, lead_list):
+def ranked(got, lead_list, down=False):
     """the theme's movers [(chg, sym), ...] with its leaders first (in the group's own order), then the biggest move first ->
-    (the list, how many at its front are leaders: STAR_MAX at most; None when the group's leaders are not known)"""
-    got = sorted(got, reverse=True)
+    (the list, how many at its front are leaders: STAR_MAX at most; None when the group's leaders are not known).
+    down: the biggest drop first"""
+    got = sorted(got, reverse=not down)
     if lead_list is None:
         return got, None
     front = [g for s in lead_list for g in got if g[1] == s][:STAR_MAX]
@@ -160,13 +171,66 @@ def find(pm_rows, news, themes, listed=(), ch=None, mcap=None, leaders=None):
     return out
 
 
-def names(t):
+DOWN_KINDS = ("earnings", "earnings miss", "demand")      # the news of a heavyweight that speaks for its chain on the way down
+
+
+def find_down(pm_rows, news, themes, listed=(), ch=None, mcap=None, leaders=None):
+    """the same map on the way down (the user, Dec 11 2026: "2# do that"): [card, ...], the biggest drop first. A card is find()'s
+    with "dir": "down": the leader = a heavyweight down GAP+ pre-market on its own earnings report or deal / order news; "peers" =
+    its theme's stocks down PEER_MIN+; "read" = the chain's other themes with their stocks down RT_MIN+. Only leaders with
+    peers or a read-through. mcap = {sym: $B}: needed (no market caps = no heavyweight = no card)"""
+    if not mcap:
+        return []
+    ch = chains() if ch is None else ch
+    mem = {t["theme"]: (t.get("members") or "").split() for t in themes if t.get("theme")}
+    chg = lambda s: pm_rows[s][1] if pm_rows.get(s) and pm_rows[s][0] is not None and pm_rows[s][1] is not None else None
+    lead_of = lambda t: (leaders or {}).get(t) if leaders is not None else None
+    out = []
+    for sym, r in news.items():
+        c, nw = chg(sym), news_of(r, "down")
+        if c is None or c > -GAP or not nw or not nw[3]:
+            continue
+        words, text, url, _ = nw
+        mine = [t for t, m in mem.items() if sym in m]
+        heavy = (mcap.get(sym) or 0) >= BIG_CAP or any(sym in sorted(mem[t], key=lambda x: -(mcap.get(x) or 0))[:TOP_N] for t in mine)
+        kind = newsread.kind_of(r)
+        if not heavy or kind not in DOWN_KINDS:
+            continue
+        peers = []
+        for t in mine:
+            got, st_ = ranked([(chg(x), x) for x in mem[t] if x != sym and chg(x) is not None and chg(x) <= -PEER_MIN], lead_of(t), down=True)
+            if got:
+                peers.append({"theme": t, "stocks": [[x, v, x in listed, False] for v, x in got], "stars": st_ or 0})
+        want, name = [], None
+        for k in ch:
+            if set(k.get("themes") or []) & set(mine) and (kind != "demand" or any(re.search(w, text, re.I) for w in k.get("words") or [])):
+                want += k["themes"]
+                name = name or k["name"]
+        read, seen, done = [], {sym} | {x[0] for p in peers for x in p["stocks"]}, set()
+        for t in want:
+            if t in mine or t not in mem or t in done:
+                continue
+            done.add(t)
+            got, st_ = ranked([(chg(x), x) for x in mem[t] if x not in seen and chg(x) is not None and chg(x) <= -RT_MIN], lead_of(t), down=True)
+            got = got[:RT_MAX]
+            seen |= {x for _, x in got}
+            if got:
+                read.append({"theme": t, "stocks": [[x, v, x in listed] for v, x in got], "why": "chain", **({} if st_ is None else {"stars": st_})})
+        if peers or read:
+            what = ("its earnings report, sold: from one of its theme's largest stocks" if kind.startswith("earnings")
+                    else "deal / order news, sold: from one of its theme's largest stocks")
+            out.append({"sym": sym, "chg": c, "dir": "down", "news": words, "url": url if str(url).startswith("https://") else "", "own": True,
+                        "kind": kind, "what": what, "named": [], "big": True, "peers": peers, "chain": name if read else None, "read": read})
+    return sorted(out, key=lambda c_: c_["chg"])
+
+
+def names(t, down=False):
     """a theme's names for the alert line: its leaders (starred), then its biggest movers, NAMES at most (without the group's
     leaders: its TOP biggest movers, as before Dec 2 2026)"""
     k = t.get("stars")
     if k is None:
         return [f"{x[0]} {x[1]:+.1f}%" for x in t["stocks"][:TOP]], TOP
-    show = t["stocks"][:k] + sorted(t["stocks"][k:], key=lambda x: -x[1])[:max(NAMES - k, 0)]
+    show = t["stocks"][:k] + sorted(t["stocks"][k:], key=lambda x: x[1] if down else -x[1])[:max(NAMES - k, 0)]
     return [("★ " if i < k else "") + f"{x[0]} {x[1]:+.1f}%" for i, x in enumerate(show)], len(show)
 
 
@@ -175,6 +239,13 @@ def line(card, brief=False):
     (LINE_MAX themes at most), or ''. brief: without the counts, for the combined alert"""
     if not card:
         return ""
+    if card.get("dir") == "down":       # the way down: its theme's stocks down 3%+, then the chain's other themes down 1%+
+        nm = lambda t: ", ".join(names(t, True)[0]) + (f" (+{len(t['stocks']) - names(t, True)[1]} more)" if not brief and len(t["stocks"]) > names(t, True)[1] else "")
+        own = "; ".join(f"its theme {t['theme']} (down 3%+): " + nm(t) for t in card.get("peers") or [])
+        rd = card.get("read") or []
+        oth = (f"read-through DOWN, {card['chain']} (down 1%+): " + "; ".join(f"{t['theme']}: " + nm(t) for t in rd[:LINE_MAX])
+               + (f"; and {len(rd) - LINE_MAX} more themes on the Pre-market tab" if len(rd) > LINE_MAX else "")) if rd else ""
+        return " · ".join(p for p in (f"news read: {card['what']}", own, oth) if p)
     head = f"news read: {card['what']}" if card.get("what") else ""
     if not card.get("read"):
         return head
@@ -202,4 +273,7 @@ if __name__ == "__main__":
         print(c_["sym"], f"{c_['chg']:+.1f}%", "|", c_["kind"], "|", c_["what"] or "-", "| peers:", [(p["theme"], len(p["stocks"])) for p in c_["peers"]])
         for t in c_["read"]:
             print("     ", t["why"], "|", t["theme"], "|", ", ".join(f"{x[0]} {x[1]:+.1f}" for x in t["stocks"][:8]))
+        print("   ", line(c_))
+    for c_ in find_down(pm.get("rows") or {}, load_news(cg), th, ls, mcap=mc, leaders=ld):
+        print(c_["sym"], f"{c_['chg']:+.1f}%", "| DOWN |", c_["kind"], "|", c_["what"])
         print("   ", line(c_))

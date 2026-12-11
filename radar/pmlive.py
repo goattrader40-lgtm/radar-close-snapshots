@@ -200,6 +200,9 @@ def main():
                 ls = readthrough.listed_of(la) if la else set()
                 read = readthrough.find(got, readthrough.load_news(cg), th.get("themes", []) if isinstance(th, dict) else th, ls,
                                         mcap={r["symbol"]: r.get("mcap_b") for r in stocks}, leaders=readthrough.leaders_of(la) if la else None)
+                # the same map on the way down: a heavyweight down 5%+ on its report or deal news (the user, Dec 11 2026: "2# do that")
+                read += readthrough.find_down(got, readthrough.load_news(cg), th.get("themes", []) if isinstance(th, dict) else th, ls,
+                                              mcap={r["symbol"]: r.get("mcap_b") for r in stocks}, leaders=readthrough.leaders_of(la) if la else None)
                 for c in read:
                     print(f"read-through: {c['sym']} {c['chg']:+.1f}% {readthrough.line(c)}", file=sys.stderr)
         except Exception as e:

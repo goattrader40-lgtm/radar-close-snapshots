@@ -26,6 +26,11 @@ No company news; cybersecurity stocks are rallying after the NSA, CISA and the O
 faster post-quantum encryption upgrades ...". The 8:45 read is one of three: a company catalyst = its own news ("news (8:45): ...",
 NEWS GAP); no company news but a theme behind the move = "ZS SECTOR NEWS GAP +9.9% pre-market", "sector news (8:45): Post-quantum
 security theme: ..." (it still needs the 8%+ of a gap without news of its own, as before); "No clear news" = NO NEWS, as before.
+Since Dec 11 2026 the way down too (the user, on Ciena's report of Dec 10, -5.9% pre-market, and Marvell's of Dec 1: "why i didnt
+get no read through"; "2# do that"): a heavyweight ($25B+ or one of its theme's 3 largest, on the launch watch list or not)
+down 5%+ pre-market on its earnings report or deal / order news gets one heads-up, "CIEN GAP DOWN -6.9% pre-market ·
+READ-THROUGH DOWN", with its theme's stocks down 3%+ and the other themes of its chain down 1%+ (radar/readthrough.py
+find_down). Key SYM:rtdown, once a day, default priority, a line in 👀. Nothing when no linked stock is down with it.
 """
 import datetime, json, os, re, sys, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -161,6 +166,25 @@ def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None, mcap=None, p
     return out
 
 
+def find_gapdown(pm_rows, doc, news, themes, sent=(), mcap=None):
+    """[(key, title, msg, prio, tv)] for the heavyweights gapping down on their report or deal news, not alerted yet: the
+    read-through on the way down (radar/readthrough.py find_down)"""
+    try:
+        cards = readthrough.find_down(pm_rows, news, themes, readthrough.listed_of(doc), mcap=mcap, leaders=readthrough.leaders_of(doc))
+    except Exception as e:
+        print(f"newsgap: no read-through down: {e!r}", file=sys.stderr)
+        return []
+    out = []
+    for c in cards:
+        sym, q = c["sym"], pm_rows.get(c["sym"]) or []
+        if f"{sym}:rtdown" in sent:
+            continue
+        msg = (f"${q[0]:.2f} ({c['chg']:+.1f}%) pre-market" + (f" at {q[7]}" if len(q) > 7 and q[7] else "") + f" · news: {c['news']}"
+               + " · " + readthrough.line(c) + " · a warning for these groups, not a buy point")
+        out.append((f"{sym}:rtdown", f"{sym} GAP DOWN {c['chg']:+.1f}% pre-market · READ-THROUGH DOWN", msg, "default", sym))
+    return out
+
+
 def batch(found, now):
     """one alert for the several gaps of one scan: (key, title, msg, prio), a line a stock: its gap, its grading, its news,
     its theme's tickers; the low-priority ones (a small gap on almost no pre-market volume) at the bottom. Only low-priority
@@ -224,6 +248,9 @@ def main():
     if many:
         k_, t_, m_, p_ = batch(found, now)
         out.append(((k_, t_, m_, p_, ""), False))
+    # the way down: each heavyweight's own heads-up, never in the combined NEWS GAPS alert
+    down = find_gapdown(pm.get("rows") or {}, doc, alerts.code_news(cg), th, set(state["sent"]), mcap)
+    out += [(a, False) for a in down]
     for (key, title, msg, prio, tvs), grouped in out:
         if topic and not grouped:
             try:
@@ -231,6 +258,8 @@ def main():
                     req = urllib.request.Request(f"https://ntfy.sh/{topic}", data=msg.encode(), method="POST", headers={
                         "Title": title.encode("ascii", "replace").decode(), "Priority": prio, "Tags": "newspaper", "Click": PORTAL})
                     urllib.request.urlopen(req, timeout=20).close()
+                elif key.endswith(":rtdown"):
+                    alerts.send(topic, title, msg, prio, tvs, tags="warning")
                 else:
                     alerts.send(topic, title, msg, prio, tvs)
             except Exception as e:
@@ -244,9 +273,9 @@ def main():
         state.setdefault("log", []).append(f"{now:%H:%M} {title}: {msg}")
         state["sent"] = sorted(set(state["sent"]) | {key})
         print(f"{now:%H:%M} {title}: {msg}")
-    if found:
+    if found or down:
         json.dump(state, open(state_p, "w"), indent=1)
-    print(f"newsgap: {len(found)} new" + ("" if topic else " (no NTFY_TOPIC: logged, not sent)"))
+    print(f"newsgap: {len(found) + len(down)} new" + ("" if topic else " (no NTFY_TOPIC: logged, not sent)"))
 
 
 if __name__ == "__main__":
