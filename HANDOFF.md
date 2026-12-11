@@ -84,15 +84,29 @@ alone.
   Playwright on the merged page (phone size): the down card, the 9:25 alert line, the AVGO / CIEN Event cards, 0 page errors.
 - **Everything by code** (the user: "no claude it has to be through code!!!! all earnings related"): the 8:45 AM Claude run
   stays on gap grading only.
-- **After the go live**: the Earnings job was run by hand on main (earnings.yml) to re-read the week with the new reader.
-  picks.yml NOT run: this change does not touch Launches, and the groups session's Launches rebuild is paused (section below).
+- **After the go live (checked)**: earnings.yml run by hand on main (success, 6:44 PM ET): the live Earnings tab reads AVGO
+  Bullish 5 with the $38.7B guide (+4.7%), CIEN's Q1 guide, GWRE -0.7%; the portal serves main's page; the live Event card
+  (COST Dec 10) on a phone-size page: 0 page errors. picks.yml not run by this session (this change does not touch
+  Launches); a picks.yml run at 6:40 PM ET on main d2b87cc came from elsewhere (not this session).
+- **To judge with the user (not changed)**: COST Dec 10 reads "Somewhat bearish" on a revenue miss of -0.9% alone, so the
+  card names "Losers by the report: Retail ★DLTR ★DG WMT" (they were +2.3%, +2.5%, -0.2%). The user's words were "mainly
+  we focus on winner / if its gap down then losers with it": proposed = name losers only when the report is bearish AND
+  the stock is gapping down; a small miss alone names nobody.
 - **Not tested**: a real phone push of the gap-down line, the voice, premarket.yml / radar-day on GitHub (first real case:
   the next heavyweight gapping down 5%+ on earnings). Small flaw: the rtdown line carries the "Launches" label in the log.
 - **OPEN (the user wants it, no source yet): the earnings CALL transcript into the Earnings grading and the pre-market code
   grade** ("it would be great so we get call transcript to earnings grading as well", "if call says bottleneck servers it
   would automatically know it"). The radar reads the SEC press release only; the Alpaca feed had no call text (AVGO: 2
-  items, both the release); Yahoo lists the call (Quartr) but gives a script only a header. When a source exists: run the
-  call's sentences through radar/theme_words.json so the stressed group ranks first, and into earnings.py / codegrade.py.
+  items, both the release). **A source was found Dec 11 (the user approved the look): Yahoo's own call page
+  (finance.yahoo.com/quote/SYM/earnings/SYM-Q4-2026-earnings_call-<id>.html, listed on .../quote/SYM/earnings-calls/)
+  carries the full transcript in its HTML when a real browser (Playwright) opens it (AVGO Q4: ~47,000 characters, the
+  call ended ~6 PM ET Dec 9); plain curl gets 404.** Not built: explain first. AVGO's call never says "optics" or "laser"
+  (so COHR comes from the chain map, as the user said) but says "supply, wafers, memory, substrates, all been so tight and
+  precious", "supply prepayments" for "wafers and memory", "demand ... continues to exceed our ability to supply": facts
+  for Memory (MU) and a demand read. Plan to propose: a step in earnings.yml opens the call page for the week's
+  bellwethers in a browser, the sentences go through radar/theme_words.json (the stressed group first, with its quote),
+  and the call's demand / supply words into the earnings.py points and codegrade.py. Risks to say: Yahoo may block the
+  job's browser or change the page; the transcript appears some hours after the call.
 - **Offered, not agreed (each needs the user's go)**: heavyweights reading through at a 3% gap up; the Event "why" on phone
   alerts (bellwethers.json alert_reasons is still false); written maps for AVGO / MRVL / CIEN / MU; the "Why it is linked"
   column on a phone.
