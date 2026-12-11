@@ -70,6 +70,24 @@ alone.
   3. **Earnings tab Who line** reads the saved rules (erWho from errSaved: earnings/rules.json); it said ADR 3.5% and 30% over
      the 52-week low (the Nov 3 defaults) while the saved rules are ADR 3%, no 52-week-low rule (Nov 17, ACM).
   No rule change (rules workbook unchanged). No page errors.
+- **LIVE (the user's "fix it and go live", Dec 11 2026 evening; main c7fa38e + 4926722, workbook 0e07288): the buys of
+  1-EP/GAP names in ⚡ Episodic pivots** (the user: "any buys for ep wl names i want to be shown in ep box, and their
+  appropriate sub groups", "1#agreed" = moved, one alert one box). docs/index.html epMoved / EP_MOVE in boxOfKey: every
+  trigger of the 🚀 / 🎯 / ↩️ boxes of a stock on tonight's 1-EP/GAP list -> ⚡ (set when it fires); new ⚡ tabs Retest, Push,
+  21 / 50 EMA, Breakout, Bull flag, Launch; a moved buy that stops holding -> ↓ Dropped out. 📈 / 🔻 / group moves and
+  heads-ups unchanged. Plus: **the 15-minute RETEST BUY is a trigger on the page** (isTrigger: 'retest' needed " + " in the
+  title since Nov 10; LSCC 10:15 and ZS 11:30 Dec 11 sat in 👀 as heads-ups; the phone had them right). Rules workbook row
+  "⚡ Episodic pivots: the buys of 1-EP/GAP names" (A1 Alerts). Playwright on Dec 11's alerts: ⚡ All 25 (Retest 9, Push 1,
+  Breakout 1, Bull flag 1), no page errors.
+- **OPEN (found Dec 11, explained, waiting for the user's go): a 15-minute RETEST BUY (and undercut & reclaim BUY) drops to
+  "no longer holding" at the next check** although nothing failed: find_retest15 skips a key once sent, so update_holding's
+  still_holds can't find it (ZS Dec 11: BUY $262.66 at 11:30, "out" 11:31 at $266.48); it comes back only if the 3:45 PM
+  holding rule finds it (LSCC, SAIL did). Visible now that the page shows these buys in ⚡ (↓ Dropped out). Proposed: a
+  15-minute retest BUY holds until its stop (the low since the touch) trades, like the EP pullback BUY (radar/alerts.py).
+- Answered: LSCC Dec 11 not in the EP pullbacks box: its 10 EMA play was out since Dec 4 (traded $135.10 under the EP day's
+  low $138.00, the agreed EP-low rule), 21 EMA ~$125 and gap retest $123.61 far; the pullback was its Launch retest
+  (9:35 zone, 9:37 push, 10:15 RETEST BUY: 9:45 candle closed 138.32 under the 9:30 high 140.00 and touched again; 10:00
+  candle 143.03 over 141.14, 138.32, 135.61, VWAP 139.52). The 15-min BUY rule is in the Excel, sheet "L7 Live lists".
 - The user's answers Dec 11: AZTA (EP 21 EMA BUY $46.15 under the 21 EMA $46.70, per the Dec 2 rule): "leave it alone";
   AVAV / CHWY / NAVN on Earnings, the portal "not reachable": all good.
 - Answered with no change: ATEN Nov 25 (Launch, breakout Nov 18, retest zone 27.21-30.22, level 29.79-29.85; low 29.56 at
