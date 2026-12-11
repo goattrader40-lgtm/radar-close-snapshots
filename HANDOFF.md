@@ -178,11 +178,19 @@ alone.
   title since Nov 10; LSCC 10:15 and ZS 11:30 Dec 11 sat in 👀 as heads-ups; the phone had them right). Rules workbook row
   "⚡ Episodic pivots: the buys of 1-EP/GAP names" (A1 Alerts). Playwright on Dec 11's alerts: ⚡ All 25 (Retest 9, Push 1,
   Breakout 1, Bull flag 1), no page errors.
-- **OPEN (found Dec 11, explained, waiting for the user's go): a 15-minute RETEST BUY (and undercut & reclaim BUY) drops to
-  "no longer holding" at the next check** although nothing failed: find_retest15 skips a key once sent, so update_holding's
-  still_holds can't find it (ZS Dec 11: BUY $262.66 at 11:30, "out" 11:31 at $266.48); it comes back only if the 3:45 PM
-  holding rule finds it (LSCC, SAIL did). Visible now that the page shows these buys in ⚡ (↓ Dropped out). Proposed: a
-  15-minute retest BUY holds until its stop (the low since the touch) trades, like the EP pullback BUY (radar/alerts.py).
+- **LIVE (the user's "Go live", Dec 11 2026 evening; main 8e8bd7d, the rebased test/retest-hold): the 15-minute RETEST BUY
+  (and BREAKOUT UNDERCUT & RECLAIM BUY) holds like the other buys** (the user: "apply the same thing to the retest, same
+  thing"; READY = the retest zone heads-up stays in 👀, only the BUY in the box). radar/alerts.py: BACK_RETEST; still_holds:
+  a sent "(15-min)" retest / reclaimbo2 holds while the price is over its breakout level (retest_level / reclaim_level); out
+  under it (↓ Dropped out); back over it = one "SYM RETEST BUY BACK ON" (no volume pace, BACK_EVERY 15 min, later ones
+  quiet, portal only like every BACK ON), its box ↩️ or ⚡ for a 1-EP/GAP name (docs BACKK, boxOfKey). Before: find_retest15
+  skips a sent key, so it was "lost" at the next check (ZS Dec 11: BUY $262.66 11:30, out 11:31 at $266.48 over its $260.45
+  level). Tested: update_holding with ZS's numbers (11:31 in box, 12:40 $259.80 out, 13:05 $261.10 BACK ON); page no errors.
+  Rules workbook row "⚡ Episodic pivots: the buys of 1-EP/GAP names" extended. First live check: Mon Dec 14.
+- **OPEN (explained, waiting for the user's "go"): the 15-minute retest BUY can come late**: ZS Dec 11 candle 10:00-10:15,
+  alert 11:30. find_retest15 reads at most EPP_MAX_FETCH = 40 one-minute charts a run; 70 stocks were armed and the ~29 that
+  had touched are re-read every run, so later names (ZS 30th) waited. Proposed: its own cap of 80 and the names skipped last
+  run read first.
 - Answered: LSCC Dec 11 not in the EP pullbacks box: its 10 EMA play was out since Dec 4 (traded $135.10 under the EP day's
   low $138.00, the agreed EP-low rule), 21 EMA ~$125 and gap retest $123.61 far; the pullback was its Launch retest
   (9:35 zone, 9:37 push, 10:15 RETEST BUY: 9:45 candle closed 138.32 under the 9:30 high 140.00 and touched again; 10:00
