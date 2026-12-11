@@ -50,6 +50,33 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status at the end of the session "Radar: industry groups with 1-3 stocks (Dec 11)" (Fri Dec 11 2026; session_01PkbDajN1znc6cEpFLsbAV9; in progress)
+
+- **ON MAIN (the user's "go live", Dec 11 2026 ~6 PM ET; main f4a954d, fast-forward of test/groups-small), THEN PAUSED: the user
+  asked "before going live analyze the proposal" right after; the push had already happened.** The user (a screenshot of the
+  Groups list sorted by Stocks): "why you have only 1-2 or 3 stocks inside industry groups its messed up".
+  1. **Profiles** (radar/profiles.py, radar/day.py): the Dec 5 weekly Yahoo download lost SLGN-SNPS (36 stocks in a row), so
+     each sat alone under its broad industry ("Banks" SMBK SMBC, "Oil, Gas & Fuels" SM SMC, "Machinery" SNA). Now a stock
+     Yahoo does not answer for keeps last week's profile, the failed ones are asked once more, and share classes go as Yahoo
+     writes them (LEN.B -> LEN-B; they never had a profile). `--fill` = only the missing ones. The repaired file was
+     published by hand as radar-data profiles.json (built Dec 11, so the next weekly refresh is Dec 18).
+  2. **Share classes** (radar/pipeline.py class_home): LEN.B, UHAL.B, GEF.B, MKC.V, CIG.C show in their main ticker's
+     business line (group_home; greyed, outside the rank).
+  3. **Portal**: tick box "Show small lines (under 3 stocks, unranked)" on the Groups list, off by default
+     (radar-grp-small): a row of 1-2 stocks with no rank is hidden.
+  radar-tools cmd `groupsfix` = the groups dry run with the profiles repaired first. Rules workbook row "Loose stocks".
+- **Checked (dry runs, Dec 11 close)**: Groups list 271 -> 247 rows; themes unchanged (0 stocks); 8 stocks join their ranked
+  group (SM, SMBK, SMBC, SNN, CNMD, SNDR, SLGN, SLSR); Launches the same 155 stocks, no ★ Top / Strong change, 52 of 329 rank
+  numbers move (mostly 1-2 places). `tools/replay.py --regress` reads the same before and after this change.
+- **NOT DONE (waiting for the user after the analysis)**: picks.yml (Launches rebuild) not run; a radar-day `daily` run was
+  started at 6:00 PM ET to rebuild stocks.json / groups.json (check it finished).
+- **OPEN, found in the analysis (each needs the user's go)**: (1) profiles.py's second pass has no cap: if Yahoo blocks the
+  whole weekly download (next: Dec 18) it could run for hours BEFORE the nightly files are published; cap it (150 stocks, one
+  try each) before Dec 18; (2) a blank industry from Yahoo should keep last week's too; (3) 3-stock unranked rows (Wall
+  Street Banks, Confectioners, eVTOL ...) and 9 ranked 1-stock "· other" rows still show: hide them too?; (4) not from this
+  change: `--regress` shows ~45 lines different from tools/expected_reads.txt on main already before it ("Tight at the base
+  top" wording, extra "Retest ... held + confluence" days): needs its own look.
+
 ## Status at the end of the session "Radar: ATEN Nov 25 retest alert (Dec 8)" (Tue Dec 8 - Wed Dec 9 2026; session_01PkbDams4oTCVaRicZqhQ7t)
 
 - **LIVE (the user's "go live", Dec 9 2026 evening ET; main cfcba61, the rebased test/scan-hve-bf): HVE and BULL FLAG in the
@@ -58,7 +85,38 @@ alone.
   Triggered, Tried, Forming / Ready following the list's tick boxes (radar-bf-forming / radar-bf-ready). The files load on
   the Scan tabs too (hveLoad / bfLoad), the counts redraw once they arrive. Playwright: both tabs, both lists, the tick
   boxes (HVE 19 -> 15 with 4%+, BULL FLAG 19 -> 7 without Forming), no page errors. START DAYS, EP PULLBACKS, PARABOLIC
-  offered for the Scan bar, not answered: not added. No rule change (rules workbook unchanged).
+  offered for the Scan bar: added Dec 11 (next item).
+- **LIVE (the user's "go live", Dec 11 2026; main 413b76b, fast-forward of test/scan-rs-fix): three portal fixes** (the
+  user's "1#go 2#go 3#go"):
+  1. **Columns on themes with sections**: isStock() looked only at the first tbody row; a theme with business lines starts
+     with a section row ("Drones · 3 stocks · top leader AVAV"), so the added columns (the user's RS / RS 1W-1M) and the
+     "+ Add" box were hidden there (Defense Tech & Drones, Cybersecurity; Memory worked). Now any row with a ticker counts.
+     Playwright: RS + RS 1W-1M added on Defense Tech (AVAV 98/52), shown on Cybersecurity and Memory.
+  2. **Scan bar: START DAYS, EP PULLBACKS, PARABOLIC** too (START DAYS without the ✕; EP PULLBACKS the plan's plays, only
+     BUY / READY / NEAR while its "Now only" box is ticked; PARABOLIC its list). Dec 11 counts 88 / 53 / 0.
+  3. **Earnings tab Who line** reads the saved rules (erWho from errSaved: earnings/rules.json); it said ADR 3.5% and 30% over
+     the 52-week low (the Nov 3 defaults) while the saved rules are ADR 3%, no 52-week-low rule (Nov 17, ACM).
+  No rule change (rules workbook unchanged). No page errors.
+- **LIVE (the user's "fix it and go live", Dec 11 2026 evening; main c7fa38e + 4926722, workbook 0e07288): the buys of
+  1-EP/GAP names in ⚡ Episodic pivots** (the user: "any buys for ep wl names i want to be shown in ep box, and their
+  appropriate sub groups", "1#agreed" = moved, one alert one box). docs/index.html epMoved / EP_MOVE in boxOfKey: every
+  trigger of the 🚀 / 🎯 / ↩️ boxes of a stock on tonight's 1-EP/GAP list -> ⚡ (set when it fires); new ⚡ tabs Retest, Push,
+  21 / 50 EMA, Breakout, Bull flag, Launch; a moved buy that stops holding -> ↓ Dropped out. 📈 / 🔻 / group moves and
+  heads-ups unchanged. Plus: **the 15-minute RETEST BUY is a trigger on the page** (isTrigger: 'retest' needed " + " in the
+  title since Nov 10; LSCC 10:15 and ZS 11:30 Dec 11 sat in 👀 as heads-ups; the phone had them right). Rules workbook row
+  "⚡ Episodic pivots: the buys of 1-EP/GAP names" (A1 Alerts). Playwright on Dec 11's alerts: ⚡ All 25 (Retest 9, Push 1,
+  Breakout 1, Bull flag 1), no page errors.
+- **OPEN (found Dec 11, explained, waiting for the user's go): a 15-minute RETEST BUY (and undercut & reclaim BUY) drops to
+  "no longer holding" at the next check** although nothing failed: find_retest15 skips a key once sent, so update_holding's
+  still_holds can't find it (ZS Dec 11: BUY $262.66 at 11:30, "out" 11:31 at $266.48); it comes back only if the 3:45 PM
+  holding rule finds it (LSCC, SAIL did). Visible now that the page shows these buys in ⚡ (↓ Dropped out). Proposed: a
+  15-minute retest BUY holds until its stop (the low since the touch) trades, like the EP pullback BUY (radar/alerts.py).
+- Answered: LSCC Dec 11 not in the EP pullbacks box: its 10 EMA play was out since Dec 4 (traded $135.10 under the EP day's
+  low $138.00, the agreed EP-low rule), 21 EMA ~$125 and gap retest $123.61 far; the pullback was its Launch retest
+  (9:35 zone, 9:37 push, 10:15 RETEST BUY: 9:45 candle closed 138.32 under the 9:30 high 140.00 and touched again; 10:00
+  candle 143.03 over 141.14, 138.32, 135.61, VWAP 139.52). The 15-min BUY rule is in the Excel, sheet "L7 Live lists".
+- The user's answers Dec 11: AZTA (EP 21 EMA BUY $46.15 under the 21 EMA $46.70, per the Dec 2 rule): "leave it alone";
+  AVAV / CHWY / NAVN on Earnings, the portal "not reachable": all good.
 - Answered with no change: ATEN Nov 25 (Launch, breakout Nov 18, retest zone 27.21-30.22, level 29.79-29.85; low 29.56 at
   10:24): by the alerts code live that day, the 9:35 "pulling back to its breakout level + 10 EMA & 21 EMA" heads-up ($30.17)
   and the 3:45 PM "RETEST HOLDING into the close" ($30.87); not provable as sent (the alert log starts Dec 7; radar-data

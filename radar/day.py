@@ -431,7 +431,9 @@ def daily():
     except Exception:
         age = 99
     if age >= 7:                                       # next evening's groups use the refreshed profiles
-        r = sh(sys.executable, os.path.join(HERE, "profiles.py"), os.path.join(OUT, "stocks.json"), os.path.join(OUT, "profiles.json"), check=False)
+        # last week's file: a stock Yahoo does not answer for keeps its profile (the user, Dec 11 2026: SLGN-SNPS lost Dec 5)
+        r = sh(sys.executable, os.path.join(HERE, "profiles.py"), os.path.join(OUT, "stocks.json"), os.path.join(OUT, "profiles.json"),
+               os.path.join(WORK, "profiles.json"), check=False)
         log("profiles:", (r.stdout or r.stderr).strip()[-200:])
         if r.returncode == 0:
             files.append(os.path.join(OUT, "profiles.json"))
