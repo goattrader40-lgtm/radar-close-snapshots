@@ -135,14 +135,17 @@ alone.
   stocks, no tier change, 52 rank numbers moved (Medical Devices #55 -> #52, Oil & Gas E&P #195 -> #190). The portal
   shows the tick box. META reads as a new launch of Dec 11 in the rebuild (was Sep 21): the launch code and META's group
   were not touched by this change.
-- **TEST ONLY (test/profiles-cap, waiting for the user's "go live")**: radar/profiles.py: the second pass only when 150
-  or fewer stocks failed, one try each (RETRY_MAX); a blank industry from Yahoo keeps last week's. Tested against a fake
-  Yahoo: everything blocked = no second pass, all 3,001 keep last week's; a 36-stock burst = all 36 recovered; a blank
-  industry kept; LEN.B asked as LEN-B. Rules workbook row "Loose stocks" updated in the branch. Needed before the Dec 18
-  weekly refresh.
-- **OPEN (each needs the user's go)**: (1) + (2) the go live of test/profiles-cap (on main the second pass has no cap: if
-  Yahoo blocks the whole weekly download it could run for hours BEFORE the nightly files are published); (3) 3-stock unranked rows (Wall
-  Street Banks, Confectioners, eVTOL ...) and 9 ranked 1-stock "· other" rows still show: hide them too?; (4) not from this
+- **LIVE (the user's "Ok" to "Shall I put that fix live?", Dec 11 2026 ~7 PM ET; main 59f7c47, test/profiles-cap)**:
+  radar/profiles.py: the second pass only when 150 or fewer stocks failed, one try each (RETRY_MAX); a blank industry
+  from Yahoo keeps last week's. Tested against a fake Yahoo: everything blocked = no second pass, all 3,001 keep last
+  week's; a 36-stock burst = all 36 recovered; a blank industry kept; LEN.B asked as LEN-B. Rules workbook row "Loose
+  stocks". No rebuild needed (the script only runs in the weekly refresh). FIRST CHECK: the Dec 18 weekly refresh
+  (radar-data profiles.json built_at Dec 18, ~3,225 stocks with an industry, no new 1-stock rows on the Groups list).
+- The user (Dec 11, after the analysis): "I don't want you to mess up anything we have on our themes or industry ...
+  there was a few industry group they had only 1 or 2 stocks. That's what I asked you to do": keep to that; nothing
+  else on the Groups list was changed.
+- **OPEN (each needs the user's go)**: (1) 3-stock unranked rows (Wall
+  Street Banks, Confectioners, eVTOL ...) and 9 ranked 1-stock "· other" rows still show: hide them too?; (2) not from this
   change: `--regress` shows ~45 lines different from tools/expected_reads.txt on main already before it ("Tight at the base
   top" wording, extra "Retest ... held + confluence" days): needs its own look.
 
