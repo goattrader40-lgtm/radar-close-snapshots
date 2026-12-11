@@ -50,6 +50,53 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status at the end of the session "Radar: AVGO / CIEN / MRVL read-through question (Dec 11)" (Fri Dec 11 2026; session_01PkbDam2VJQzN5uEELwTnDT; in progress)
+
+- **The question**: "Why i didnt get no read through from avgo or cien or 2 days ago from mrvl". Answered: the News
+  read-through needs a 5%+ gap UP (AVGO +1.6% pre-market Dec 10, opened ~+4.5%; CIEN -6.9% = a gap down, never built; MRVL
+  reported Dec 1, -6.4% Dec 2); the Event card never goes to the phone; AVGO's guide was misread (-29.7%), so "Mixed".
+- **LIVE (the user's "Do it" to "go live with the three test-branch changes", Dec 11 2026 ~6:45 PM ET; main c51b8ab = the
+  session branch claude/epic-ride-xa6nmh merged with main d2b87cc):**
+  1. **News read-through on the way down** (the user: "yes add news read through for gap downs"; radar/readthrough.py
+     find_down, radar/pmlive.py, radar/newsgap.py find_gapdown, the page's drawReadThrough): a heavyweight ($25B+ or top 3
+     of its theme) down 5%+ pre-market on its own earnings / demand news -> its theme's stocks down 3%+ and its chain's other
+     themes' stocks down 1%+: a red card on the Pre-market tab and one phone line "SYM GAP DOWN -x% pre-market ·
+     READ-THROUGH DOWN ... a warning for these groups, not a buy point" (key SYM:rtdown, a heads-up, 9:20-9:29). **The gap-up
+     read-through is untouched** (the user: "dont mess that one"; old vs new find() + line() identical on Dec 11's scan).
+     Replays: CIEN Dec 10 -6.9% -> VIAV -3.6, MXL -3.5, AAOI -3.1 (CIEN closed -11.6%, the chain -4 to -8%); MRVL Dec 2
+     -6.4% -> ALAB -8.9, CRDO -7.5, PENG -3.0 (MRVL closed +0.2%: the warning is not always right).
+  2. **Guidance reader** (radar/earnings.py GV 9; the user's "4# do it"): (a) a "$" figure of one business line ("AI
+     semiconductor revenue of $26B") waits for the company's own figure: AVGO -29.7% -> $38.7B +4.7%, Mixed -> Bullish;
+     GWRE -26.6% -> -0.7%; (b) at a fourth-quarter report the new year's guide is not measured against the finished year's
+     estimate: CIEN +33.8% -> its Q1 guide $1.85B +0.3%. This week's 52 SEC releases: 49 read the same.
+  3. **Event card: the report read, winners / losers** (radar/event.py GV 5 winners_of, launch_leaders; docs/index.html
+     #evl-read, #evl-all). The user: "earnings/news read has to be based on facts ... winners looser ... then it can shows
+     reaction of stocks", "its about mapping", "it should show i judge myself, example winner / but premarket reaction bad".
+     The read = the Earnings tab's points WITHOUT the price move; Bullish / Strong bullish = winners, Somewhat bearish /
+     Bearish = losers, Mixed = none. Who: the leaders (★, from last night's Launches group_rank) then the largest, 3 per
+     group, of its own themes, of its chain's other themes when it is a heavyweight, and of a theme its report speaks about;
+     each name's move beside it, the price never picks a winner. AVGO Dec 9: Bullish -> Optics ★COHR ★VIAV ★FN, Memory ★MU
+     ★WDC (Dec 11 closes: COHR +7.0%, MU +6.6%). CIEN Dec 10: Strong bullish with the stock -5% pre-market. The table shows
+     direct ties, rivals and the stocks moving 2%+ ("Show all N linked" button). themes_said: a sentence found only by the
+     company's own theme's words no longer links another theme (COST "Comparable Sales" -> Apparel & Mall Retail gone);
+     MRVL Dec 1 and NVDA Nov 17 links unchanged.
+  Rules workbook rows: Guidance (extended), "News read-through on the way down", "Event card: the report read ...".
+  Playwright on the merged page (phone size): the down card, the 9:25 alert line, the AVGO / CIEN Event cards, 0 page errors.
+- **Everything by code** (the user: "no claude it has to be through code!!!! all earnings related"): the 8:45 AM Claude run
+  stays on gap grading only.
+- **After the go live**: the Earnings job was run by hand on main (earnings.yml) to re-read the week with the new reader.
+  picks.yml NOT run: this change does not touch Launches, and the groups session's Launches rebuild is paused (section below).
+- **Not tested**: a real phone push of the gap-down line, the voice, premarket.yml / radar-day on GitHub (first real case:
+  the next heavyweight gapping down 5%+ on earnings). Small flaw: the rtdown line carries the "Launches" label in the log.
+- **OPEN (the user wants it, no source yet): the earnings CALL transcript into the Earnings grading and the pre-market code
+  grade** ("it would be great so we get call transcript to earnings grading as well", "if call says bottleneck servers it
+  would automatically know it"). The radar reads the SEC press release only; the Alpaca feed had no call text (AVGO: 2
+  items, both the release); Yahoo lists the call (Quartr) but gives a script only a header. When a source exists: run the
+  call's sentences through radar/theme_words.json so the stressed group ranks first, and into earnings.py / codegrade.py.
+- **Offered, not agreed (each needs the user's go)**: heavyweights reading through at a 3% gap up; the Event "why" on phone
+  alerts (bellwethers.json alert_reasons is still false); written maps for AVGO / MRVL / CIEN / MU; the "Why it is linked"
+  column on a phone.
+
 ## Status at the end of the session "Radar: industry groups with 1-3 stocks (Dec 11)" (Fri Dec 11 2026; session_01PkbDajN1znc6cEpFLsbAV9; in progress)
 
 - **ON MAIN (the user's "go live", Dec 11 2026 ~6 PM ET; main f4a954d, fast-forward of test/groups-small), THEN PAUSED: the user
