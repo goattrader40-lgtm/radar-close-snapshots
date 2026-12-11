@@ -163,8 +163,12 @@ TRIGGERS = {"power", "catalyst", "basebreak", "launch", "reversal", "laggard", "
 BACK_EP = ("power", "ep")
 BACK_PATTERN = ("breakout", "flattop", "bflag", "confirm", "gapbase", "gob1", "gob3", "gob5", "basebreak", "pop", "s3")
 BACK_PATTERN_RV = 1.5
+# the 15-minute RETEST BUY (and the undercut & reclaim BUY) the same way (the user, Dec 11 2026: "apply the same thing to the
+# retest, same thing"): in its box while the price holds over the breakout level, out under it, back with one BACK ON over it
+# again (no volume pace: ZS Dec 11 was dropped at 11:31 at $266.48 over its $260.45 level, the job could not find it again)
+BACK_RETEST = ("retest", "reclaimbo2")
 BACK_EVERY = 15
-BACK_RE = re.compile(r"^(" + "|".join(BACK_EP + BACK_PATTERN) + r")back\d{4}$")
+BACK_RE = re.compile(r"^(" + "|".join(BACK_EP + BACK_PATTERN + BACK_RETEST) + r")back\d{4}$")
 
 
 def is_trigger(key, title=""):
@@ -1656,6 +1660,10 @@ def still_holds(key, title, found_keys, live, doc, memo):
     to be taken from that box"; "whatever the rule is, it's the rule"): find() finds it again on the latest prices (the
     price, the levels and the volume pace it needs), then the same 1-minute chart tests main() runs before sending it"""
     sym, kind = key.split(":", 1)
+    if kind in BACK_RETEST and "(15-min)" in (title or ""):     # a 15-minute BUY: holds while over its breakout level (Dec 11 2026)
+        q, r_ = (live.get("rows") or {}).get(sym), row_of(doc, sym)
+        lv_ = r_.get("retest_level" if kind == "retest" else "reclaim_level") or r_.get("last_breakout_top")
+        return bool(q and q[0] and lv_ and q[0] > lv_)
     if (sym + ":ema21" if kind == "ema21bl" else key) not in found_keys:
         return False
     if kind.startswith("para") or kind == "hve":     # a parabolic short: find_para finds it again while its stop is not traded; on pace for HVE: find_hve finds it again
@@ -1724,17 +1732,20 @@ def update_holding(state, found, live, doc, now):
                 del lost[key]
                 sym, kind = key.split(":", 1)
                 rv = q[4] if q and len(q) > 4 else None
-                if (kind in BACK_EP or (kind in BACK_PATTERN and rv is not None and rv >= BACK_PATTERN_RV)) \
+                if (kind in BACK_EP or kind in BACK_RETEST or (kind in BACK_PATTERN and rv is not None and rv >= BACK_PATTERN_RV)) \
                         and (sym not in last or mins(t) - mins(last[sym]) >= BACK_EVERY):
                     last[sym] = t
-                    bx = f"{sym}:{'e' if kind in BACK_EP else 'p'}"
+                    bx = f"{sym}:{'e' if kind in BACK_EP else 'b' if kind in BACK_RETEST else 'p'}"
                     quiet = bx in first
                     first.setdefault(bx, t)
-                    what = "POWER DAY" if kind == "power" else "EPISODIC PIVOT" if kind == "ep" else "PATTERN BREAKOUT"
+                    what = ("POWER DAY" if kind == "power" else "EPISODIC PIVOT" if kind == "ep" else "RETEST BUY" if kind == "retest"
+                            else "UNDERCUT & RECLAIM BUY" if kind == "reclaimbo2" else "PATTERN BREAKOUT")
                     wr = (doc.get("watch") or {}).get(sym) or (doc.get("ep_watch") or {}).get(sym)
                     m1t = m1_tag(doc, sym, q[0], wr)[0] if kind in BACK_EP and q and q[0] else ""      # the 1-month word (Dec 5 2026)
                     out.append((f"{sym}:{kind}back{now:%H%M}", f"{sym} {what} BACK ON" + (f" {q[1]:+.1f}%" if q[1] is not None else "") + m1t,
-                                (f"{kind_words(key, it.get('title', ''))}: " if kind in BACK_PATTERN else "") + f"meets its rules again (first alert {it.get('time', '')})"
+                                (f"{kind_words(key, it.get('title', ''))}: " if kind in BACK_PATTERN else "")
+                                + (f"back over its breakout level ${(row_of(doc, sym).get('retest_level' if kind == 'retest' else 'reclaim_level') or 0):.2f}"
+                                   if kind in BACK_RETEST else "meets its rules again") + f" (first alert {it.get('time', '')})"
                                 + f" · ${q[0]:.2f}" + (f" · {q[1]:+.1f}%" if q[1] is not None else "") + (f" · vol {rv:.1f}x for the time of day" if rv is not None else "")
                                 + (f" · quiet: its BACK ON today was at {first[bx]}" if quiet else ""), it.get("tv") or sym, quiet))
         elif key not in lost:
