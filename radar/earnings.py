@@ -54,7 +54,7 @@ def load_rules(path=RULES_FILE):
 
 RULES = load_rules()
 SEC_UA = (os.environ.get("SEC_UA") or "").strip() or "radar-close-snapshots research"
-GV = 8          # the press-release reader's version: a change re-reads every release of the week
+GV = 9          # the press-release reader's version: a change re-reads every release of the week
 MON = {m: i for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), 1)}
 
 
@@ -413,6 +413,25 @@ WORDS = {"single-digit": 5, "single digit": 5, "teens": 15, "twenties": 25, "thi
 LEVEL = {"low": -3, "mid": 0, "high": 3}
 
 
+# the word right before 'revenue' / 'sales' that still means the whole company ('consolidated revenue', 'first quarter revenue',
+# 'we expect revenue'); any other word there names one business line ('AI semiconductor revenue', 'subscription revenue')
+WHOLE_CO = re.compile(r"^(total|consolidated|net|gaap|non-gaap|adjusted|organic|reported|company|companywide|group|overall|quarter|quarterly|"
+                      r"year|full-year|annual|fiscal|period|q[1-4]|fy\d*|h[12]|\d+|(first|second|third|fourth)(-quarter)?|our|its|the|their|"
+                      r"of|for|in|and|that|with|to|on|by|see|sees|expect\w*|anticipat\w*|project\w*|forecast\w*|estimat\w*|guid\w*|"
+                      r"outlook|target\w*|deliver\w*|generat\w*|report\w*|ending|ended|a|an|is|are|be|at)$", re.I)
+
+
+def segment_line(before):
+    """True when the text right before 'revenue' / 'sales' names one business line, not the whole company (AVGO Dec 9 2026:
+    'we expect AI semiconductor revenue of $26.0 billion' was read as the quarter's guide, -29.7% vs the street; the company's
+    guide was 'consolidated revenue of $38.7 billion', +4.7%). No word before it, or a punctuation mark = the whole company"""
+    b = before.rstrip()
+    if not b or not re.search(r"[A-Za-z0-9]$", b):
+        return False
+    w = re.search(r"([A-Za-z0-9][A-Za-z0-9\-]*)$", b).group(1)
+    return not WHOLE_CO.match(w)
+
+
 def guidance(text, nq, fy):
     """the outlook: direction (raised / lowered / reaffirmed / given / none) and, when a revenue number is there, its
     midpoint vs the street and vs the same period a year ago. nq / fy = the saved estimates {rev, rev_yago, end}."""
@@ -461,9 +480,12 @@ def guidance(text, nq, fy):
         s = scan[max(0, hit.start() - 60): hit.end() + 140]
         g["text"] = s.strip()
     # a revenue number in the outlook: a $ range, a single $ figure, or a growth rate
-    best = best_prod = None
+    best = best_prod = best_seg = None
     # a $ figure in any outlook section first, then a growth rate (ALAB: the $730-750 million is in the second section)
     for phase, body in [("$", b) for b in bodies] + [("%", b) for b in bodies]:
+        if phase == "%" and not best and best_seg:      # only one business line's $ figure was found: used as before (Dec 11 2026)
+            best = best_seg
+            break
         for unitless in ((False, True) if phase == "$" else ()):   # sentences with units first; then tables under '(in millions)'
             for m in re.finditer(r"\b(?:revenues?|sales|net sales)\b[^.;$%]{0,80}?" + MONEY + RANGE2, body, re.I):
                 a = num(m.group(1))
@@ -509,10 +531,16 @@ def guidance(text, nq, fy):
                     continue
                 if near:
                     _, kind, e = min(near)
-                    best = {"kind": kind, "lo": lo, "hi": hi, "mid": mid, "vs_street": pct(mid, e["rev"]),
+                    cand = {"kind": kind, "lo": lo, "hi": hi, "mid": mid, "vs_street": pct(mid, e["rev"]),
                             "growth": pct(mid, e.get("rev_yago")), "period_end": e.get("end"), "prior_mid": prior,
                             "said": body[max(0, m.start() - 40): m.end() + 10].strip(),
                             "near_words": body[max(0, m.start() - 200): m.start() + 20]}
+                    # one business line's figure ('AI semiconductor revenue of $26.0 billion') waits: the company's own
+                    # figure, here or in a later outlook section, comes first (AVGO Dec 9 2026)
+                    if segment_line(body[max(0, m.start() - 60): m.start()]):
+                        best_seg = best_seg or cand
+                        continue
+                    best = cand
                     break
             if best:
                 break
