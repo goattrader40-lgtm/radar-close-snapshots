@@ -115,11 +115,19 @@ alone.
 - **Checked (dry runs, Dec 11 close)**: Groups list 271 -> 247 rows; themes unchanged (0 stocks); 8 stocks join their ranked
   group (SM, SMBK, SMBC, SNN, CNMD, SNDR, SLGN, SLSR); Launches the same 155 stocks, no ★ Top / Strong change, 52 of 329 rank
   numbers move (mostly 1-2 places). `tools/replay.py --regress` reads the same before and after this change.
-- **NOT DONE (waiting for the user after the analysis)**: picks.yml (Launches rebuild) not run; a radar-day `daily` run was
-  started at 6:00 PM ET to rebuild stocks.json / groups.json (check it finished).
-- **OPEN, found in the analysis (each needs the user's go)**: (1) profiles.py's second pass has no cap: if Yahoo blocks the
-  whole weekly download (next: Dec 18) it could run for hours BEFORE the nightly files are published; cap it (150 stocks, one
-  try each) before Dec 18; (2) a blank industry from Yahoo should keep last week's too; (3) 3-stock unranked rows (Wall
+- **Finished (the user's "A.", Dec 11 ~6:40 PM ET: keep it live, fix the two profile points on a test branch, then the
+  Launches rebuild)**: the radar-day `daily` run rebuilt stocks.json / groups.json (Groups list 247 rows; SM in Oil & Gas
+  E&P, SMBK in Banks: US Community, LEN.B in Residential Construction); picks.yml rebuilt Launches (209ed9d): the same 155
+  stocks, no tier change, 52 rank numbers moved (Medical Devices #55 -> #52, Oil & Gas E&P #195 -> #190). The portal
+  shows the tick box. META reads as a new launch of Dec 11 in the rebuild (was Sep 21): the launch code and META's group
+  were not touched by this change.
+- **TEST ONLY (test/profiles-cap, waiting for the user's "go live")**: radar/profiles.py: the second pass only when 150
+  or fewer stocks failed, one try each (RETRY_MAX); a blank industry from Yahoo keeps last week's. Tested against a fake
+  Yahoo: everything blocked = no second pass, all 3,001 keep last week's; a 36-stock burst = all 36 recovered; a blank
+  industry kept; LEN.B asked as LEN-B. Rules workbook row "Loose stocks" updated in the branch. Needed before the Dec 18
+  weekly refresh.
+- **OPEN (each needs the user's go)**: (1) + (2) the go live of test/profiles-cap (on main the second pass has no cap: if
+  Yahoo blocks the whole weekly download it could run for hours BEFORE the nightly files are published); (3) 3-stock unranked rows (Wall
   Street Banks, Confectioners, eVTOL ...) and 9 ranked 1-stock "· other" rows still show: hide them too?; (4) not from this
   change: `--regress` shows ~45 lines different from tools/expected_reads.txt on main already before it ("Tight at the base
   top" wording, extra "Retest ... held + confluence" days): needs its own look.
