@@ -58,7 +58,20 @@ alone.
   Triggered, Tried, Forming / Ready following the list's tick boxes (radar-bf-forming / radar-bf-ready). The files load on
   the Scan tabs too (hveLoad / bfLoad), the counts redraw once they arrive. Playwright: both tabs, both lists, the tick
   boxes (HVE 19 -> 15 with 4%+, BULL FLAG 19 -> 7 without Forming), no page errors. START DAYS, EP PULLBACKS, PARABOLIC
-  offered for the Scan bar, not answered: not added. No rule change (rules workbook unchanged).
+  offered for the Scan bar: added Dec 11 (next item).
+- **LIVE (the user's "go live", Dec 11 2026; main 413b76b, fast-forward of test/scan-rs-fix): three portal fixes** (the
+  user's "1#go 2#go 3#go"):
+  1. **Columns on themes with sections**: isStock() looked only at the first tbody row; a theme with business lines starts
+     with a section row ("Drones · 3 stocks · top leader AVAV"), so the added columns (the user's RS / RS 1W-1M) and the
+     "+ Add" box were hidden there (Defense Tech & Drones, Cybersecurity; Memory worked). Now any row with a ticker counts.
+     Playwright: RS + RS 1W-1M added on Defense Tech (AVAV 98/52), shown on Cybersecurity and Memory.
+  2. **Scan bar: START DAYS, EP PULLBACKS, PARABOLIC** too (START DAYS without the ✕; EP PULLBACKS the plan's plays, only
+     BUY / READY / NEAR while its "Now only" box is ticked; PARABOLIC its list). Dec 11 counts 88 / 53 / 0.
+  3. **Earnings tab Who line** reads the saved rules (erWho from errSaved: earnings/rules.json); it said ADR 3.5% and 30% over
+     the 52-week low (the Nov 3 defaults) while the saved rules are ADR 3%, no 52-week-low rule (Nov 17, ACM).
+  No rule change (rules workbook unchanged). No page errors.
+- The user's answers Dec 11: AZTA (EP 21 EMA BUY $46.15 under the 21 EMA $46.70, per the Dec 2 rule): "leave it alone";
+  AVAV / CHWY / NAVN on Earnings, the portal "not reachable": all good.
 - Answered with no change: ATEN Nov 25 (Launch, breakout Nov 18, retest zone 27.21-30.22, level 29.79-29.85; low 29.56 at
   10:24): by the alerts code live that day, the 9:35 "pulling back to its breakout level + 10 EMA & 21 EMA" heads-up ($30.17)
   and the 3:45 PM "RETEST HOLDING into the close" ($30.87); not provable as sent (the alert log starts Dec 7; radar-data
