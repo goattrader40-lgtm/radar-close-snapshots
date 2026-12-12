@@ -149,7 +149,7 @@ def write(path, A, cal, S):
     rows: symbol -> {s: forming (2 candles, no buy point) / ready / trig (closed over yesterday's high: the trigger day) / tried (traded over, closed back under),
     the flag's numbers, close, adr}. A Ready row's buy = tonight's high, tomorrow's trigger"""
     today, rows = cal[-1], {}
-    SA = dict(S, min_adr=MIN_ADR)
+    SA = dict(S, min_adr=MIN_ADR, big_min_adr=MIN_ADR)     # 5%+ for every stock, a $100B+ company too
     for s, a in A.items():
         st = a.st
         i = len(st.dates) - 1
@@ -180,7 +180,7 @@ def history(A, cal, S, days, out):
     """a test tool (nothing live reads it): every Ready / trigger day of the last `days` sessions on the whole scan, with each
     found stock's bars for the charts and how it went (the highest high of the 20 sessions after the Ready day vs the buy
     point; failed = a close under the Ready day's low within 5 sessions after a trigger)"""
-    SA = dict(S, min_adr=MIN_ADR)
+    SA = dict(S, min_adr=MIN_ADR, big_min_adr=MIN_ADR)     # 5%+ for every stock, a $100B+ company too
     ev, bars = [], {}
     for s, a in A.items():
         st = a.st

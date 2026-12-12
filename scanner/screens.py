@@ -30,6 +30,14 @@ def roll_ext(x, n, fn):
 REL_VOL_DAYS = 20      # scanner/settings.json screeners.rel_vol_days (run.py build sets it)
 
 
+def min_adr_of(S, mcap):
+    """the ADR minimum of a stock: S["min_adr"], or S["big_min_adr"] for a company of S["big_mcap_b"] $ billions or more
+    (the user, Dec 12 2026: "lets do 4%+ for all of them..only if stock over 100billion then we can do 3.5%+"). Settings
+    without the big-company keys: one minimum for all"""
+    big = S.get("big_mcap_b")
+    return S.get("big_min_adr", S["min_adr"]) if big and (mcap or 0) >= big * 1e9 else S["min_adr"]
+
+
 class Stock:
     """Everything the screeners and lists need for one symbol, for every bar."""
 
@@ -62,10 +70,11 @@ class Stock:
         return 100 * (self.c[i] / self.c[i - bars] - 1) if i - bars >= 0 else np.nan
 
     def standard(self, i, S, ema50_test=True):
+        # ADR: 4%+, a $100B+ company 3.5%+ (min_adr_of; the user, Dec 12 2026)
         c = self.c[i]
         return bool(c >= S["min_price"] and S["min_mcap"] <= self.mcap <= S["max_mcap"]
                     and self.avgv20[i] >= S["min_avg_vol_20d"] and self.dv20[i] >= S["min_dollar_vol_20d_millions"]
-                    and self.adr[i] >= S["min_adr"] and (not (ema50_test and S["above_ema50"]) or self.ema50[i] < c)
+                    and self.adr[i] >= min_adr_of(S, self.mcap) and (not (ema50_test and S["above_ema50"]) or self.ema50[i] < c)
                     and c >= self.low52[i] * (1 + S["min_pct_above_52w_low"] / 100))
 
     def tight_day(self, k, t):

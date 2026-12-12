@@ -216,7 +216,7 @@ def kind_words(key, title=""):
     return KIND_WORDS.get(kind, kind)
 
 
-GROUP_MIN_ADR = 4.0           # a stock counts for a group move with an ADR of 4%+ (the user, Nov 18 2026: "lets do b with 4 adr")
+GROUP_MIN_ADR = 4.0           # a stock counts for a group move with an ADR of 4%+ (the user, Nov 18 2026: "lets do b with 4 adr"); a $100B+ company 3.5%+ (adr_floor, Dec 12 2026)
 GROUP_FROM = "09:40"          # the GROUP MOVE alert is sent from this time (the user, Nov 18 2026: "we are only changing alert time")
 
 
@@ -234,7 +234,7 @@ def group_moves(doc, state, alerts_now, now):
         sym = key.split(":")[0]
         if key.split(":", 1)[-1].startswith("para"):      # a parabolic short is no stock moving up with its group
             continue
-        if (_ADR.get(sym) or 0) < GROUP_MIN_ADR:          # MD 3.73%, WAT 3.42%, BSY 3.20% on Nov 18 2026: not counted
+        if (_ADR.get(sym) or 0) < adr_floor(sym, GROUP_MIN_ADR):          # MD 3.73%, WAT 3.42%, BSY 3.20% on Nov 18 2026: not counted
             continue
         for g in _GROUPS.get(sym, []):
             if g in loose or "· other" in g:
@@ -1363,7 +1363,7 @@ def find_list_breakout(live, doc, now=None):
     return out
 
 
-FT_MIN_ADR = 4.0              # the FLAT TOP BREAKOUT is for 4%+ ADR stocks (the user, Dec 6 2026: "I only trade 4%+ ADR stocks"; the list breakouts' gap_base_ok)
+FT_MIN_ADR = 4.0              # the FLAT TOP BREAKOUT is for 4%+ ADR stocks (the user, Dec 6 2026: "I only trade 4%+ ADR stocks"; the list breakouts' gap_base_ok); a $100B+ company 3.5%+ (adr_floor, Dec 12 2026)
 
 
 def find_flat_top(live, doc, now=None):
@@ -1381,7 +1381,7 @@ def find_flat_top(live, doc, now=None):
     for r in gob_rows(doc):
         ft, sym = r.get("flat_top"), r.get("symbol")
         q = rows.get(sym)
-        if not ft or not ft.get("wick") or not q or not q[0] or (r.get("adr_pct") or 0) < FT_MIN_ADR:
+        if not ft or not ft.get("wick") or not q or not q[0] or (r.get("adr_pct") or 0) < adr_floor(sym, FT_MIN_ADR):
             continue
         price, chg, rv = q[0], q[1], (q[4] if len(q) > 4 else None)
         top, bot = float(ft["top"]), float(ft["bottom"])
@@ -1616,6 +1616,14 @@ MIN_OVER_LOW52 = 30          # % over the 52-week low every alert needs (scanner
 _LOW52 = None
 _SMA200 = {}
 _ADR = {}                    # symbol -> its 20-day ADR % (stocks.json adr_20)
+_MCAP = {}                   # symbol -> its market cap in $ billions (stocks.json mcap_b)
+BIG_MCAP_B, BIG_MIN_ADR = 100.0, 3.5     # a company of $100B+ needs ADR 3.5%+ where the others need 4%+ (the user, Dec 12 2026:
+#                                          "only if stock over 100billion then we can do 3.5%+..launches same.. alerts same")
+
+
+def adr_floor(sym, floor):
+    """the ADR minimum of an alert for this stock: `floor` (4%), or BIG_MIN_ADR for a $100B+ company"""
+    return min(floor, BIG_MIN_ADR) if (_MCAP.get(sym) or 0) >= BIG_MCAP_B else floor
 _GROUPS = {}                 # symbol -> its themes and its tight industry group (stocks.json themes " | ", group)
 
 
@@ -1639,6 +1647,7 @@ def low52_of(launch_p):
                     _LOW52 = {s["symbol"]: s.get("low_52w") for s in st}
                     _SMA200.update({s["symbol"]: s.get("sma200") for s in st})
                     _ADR.update({s["symbol"]: s.get("adr_20") for s in st})
+                    _MCAP.update({s["symbol"]: s.get("mcap_b") for s in st})
                     _GROUPS.update({s["symbol"]: [t for t in str(s.get("themes") or "").split(" | ") if t]
                                     + ([s["group"]] if s.get("group") else []) for s in st})
                     break

@@ -92,7 +92,7 @@ from screens import roll_mean  # noqa: E402
 
 L = dict(off_200=2, bo_adr=0, bo_rv=1, leg_adr=1.25, flag_adr_min=1.25, flag_adr_max=4, min_sessions=60, rest_days=40, power_rv=3, power_gap=8, power_chg=10, power_ext200=10 ** 6, aplus_gap=6, leg_pause=5, late_leg=4, min_chg=5, min_clpos=0.5, min_rv=1.5, max_ext200=10 ** 6, min_above_low52=30, rv_big=3, gap_big=3, chg_big=10, base_days=20,
          near_high=70, neglect_days=40, neglect_depth=25, follow_days=120, dedupe_days=20, ep_gap=5, ep_watch_min_price=7, watch_under200=25,
-         near_gap=2, near_rv=1.2, flag_run_adr=4, flag_max_days=22, flag_relax_rv=1.3, flag_relax_drop=0.5, flag_vol_avg=1.1, try_adr=0.2, max_run_pct=0, pennant_low=0.0, pennant_max_days=15, pennant_drop_adr=1.0, pennant_squeeze=0.5, flag_legs=1, flag_surf=3, flag_down_days=3, flag_days=4, caution_pct=0.5, tight_near=0.85, tight_close_last=0.5, inner_span=20, inner_big=20, inner_far=25, base_spans=(63, 21), attempt_top=0, attempt_min_adr=0.5, attempt_big=1, retest_days=20, retest_first=1, flat_try_adr=0.25, flat_need=3, flat_look=45, flat_zone_adr=1.5, flat_join=5, retest_need_ema=0, bo_decisive=0, catalyst_launch=1, cat_rv=2, reversal_launch=1, rev_rv=2, rev_chg=8, off_days=62, off_adr=3.2, s3_ready_adr=0.7, s3_min_adr=4, s3_start_u200=1, s3_start_stay=1, gob_min_adr=4, gob_min_shares=600000, gob_min_dv=30, gob_min_mcap=700, gob_rv=1, gob_rv20=2, leg_decisive=0.5, dry_max=0.85, pop_tight=0.8, tight_body=0.5, rest_body=0.5,
+         near_gap=2, near_rv=1.2, flag_run_adr=4, flag_max_days=22, flag_relax_rv=1.3, flag_relax_drop=0.5, flag_vol_avg=1.1, try_adr=0.2, max_run_pct=0, pennant_low=0.0, pennant_max_days=15, pennant_drop_adr=1.0, pennant_squeeze=0.5, flag_legs=1, flag_surf=3, flag_down_days=3, flag_days=4, caution_pct=0.5, tight_near=0.85, tight_close_last=0.5, inner_span=20, inner_big=20, inner_far=25, base_spans=(63, 21), attempt_top=0, attempt_min_adr=0.5, attempt_big=1, retest_days=20, retest_first=1, flat_try_adr=0.25, flat_need=3, flat_look=45, flat_zone_adr=1.5, flat_join=5, retest_need_ema=0, bo_decisive=0, catalyst_launch=1, cat_rv=2, reversal_launch=1, rev_rv=2, rev_chg=8, off_days=62, off_adr=3.2, s3_ready_adr=0.7, s3_min_adr=4, s3_min_adr_big=3.5, s3_start_u200=1, s3_start_stay=1, gob_min_adr=4, gob_min_adr_big=3.5, gob_min_shares=600000, gob_min_dv=30, gob_min_mcap=700, gob_rv=1, gob_rv20=2, leg_decisive=0.5, dry_max=0.85, pop_tight=0.8, tight_body=0.5, rest_body=0.5,
          lag_rv=2, lag_under200=60,
          # max_ext200 / power_ext200 = no limit (the user, Nov 10 2026: "it can be a launch.. I don't have any rule like that",
          # "stocks can keep going up"; XNCR Nov 4 2026, 79% over its 200 SMA the day before; was 28% / 50% for a power day)
@@ -190,7 +190,7 @@ L = dict(off_200=2, bo_adr=0, bo_rv=1, leg_adr=1.25, flag_adr_min=1.25, flag_adr
          # the list ON / OFF read from the user's AMD 2026 charts (Nov 13 2026: "i can visually know when stock will go down"):
          # adr_look: the ADR minimum is tested on the highest 20-day ADR of the last 63 sessions, not on today's alone: the
          #   quiet weeks before a new trend are when the 20-day ADR is lowest (AMD Sep 8 2026: 3.5% after 6.3% in July: "amd
-         #   never was 3.4% adr stock.. its beta name"). The minimum itself (3.5%) is unchanged
+         #   never was 3.4% adr stock.. its beta name"). The minimum itself: 4%, a $100B+ company 3.5% (Dec 12 2026; LIQ)
          # stall: the END OF CYCLE warning: a high less than stall_adr ADRs over (or under) the peak before it, with a pullback of
          #   stall_pull ADRs+ between the two ("higher highs very close each other.. 6th october doesnt really count bcs it
          #   stalled right away"), then within stall_look sessions a 1 ADR+ down day and a close back under that earlier peak and
@@ -224,7 +224,23 @@ L = dict(off_200=2, bo_adr=0, bo_rv=1, leg_adr=1.25, flag_adr_min=1.25, flag_adr
          adr_look=63, stall=1, stall_adr=1, stall_pull=1.5, stall_look=5, churn=1, churn_days=10, churn_n=2,
          reset=1, reset_look=60, reset_highs=3, reset_range=0.6, whip=1, whip_n=10, whip_look=60)
 STATUS = {2: "Leading", 1: "Turning up", 0: "Not trending"}
-LIQ = dict(min_price=10, min_dollar_vol_20d_millions=20, min_avg_vol_20d=700000, min_adr=3.5)   # settings.json "launch"
+# settings.json "launch". ADR (the user, Dec 12 2026: "lets do 4%+ for all of them..only if stock over 100billion then we
+# can do 3.5%+..launches same.. alerts same"; was 3.5% for all): min_adr 4%+, a company of big_mcap_b $ billions or more
+# big_min_adr 3.5%+ (AMD, "its beta name", stays as it was). To come on only: tested, as before, on the highest 20-day
+# ADR of the last 63 sessions (L adr_look), and the off line stays L off_adr 3.2% for every stock: at 3.7% the user's own
+# charts would leave the list in their quiet weeks (DOCU Nov 11 2026 at its flag line, ADR 3.65%; ANF Oct 7 - Nov 3 2026,
+# 3.36-3.68%). rank_min_adr: the group ranking's tradable test keeps its 3.5% on today's ADR (not asked to change)
+LIQ = dict(min_price=10, min_dollar_vol_20d_millions=20, min_avg_vol_20d=700000, min_adr=4, big_mcap_b=100, big_min_adr=3.5, rank_min_adr=3.5)
+
+
+def is_big(st):
+    """a company of $100B+ (LIQ big_mcap_b): its ADR minimum to come on is the lower one (3.5%, not 4%)"""
+    return bool(LIQ.get("big_mcap_b")) and (getattr(st, "mcap", None) or 0) >= LIQ["big_mcap_b"] * 1e9
+
+
+def adr_lim(st, key):
+    """an ADR threshold of L for this stock: L[key + "_big"] for a $100B+ company, else L[key]"""
+    return L[key + "_big"] if is_big(st) and (key + "_big") in L else L[key]
 BASES = (120, 63, 21)  # the bases a launch can clear: 6, 3 and 1 month(s)
 CATALYST_DAYS = {}     # {(symbol, date): "earnings" / the news}: the days a catalyst launch can come on
 NEWS_DAYS = {}         # the same tags without the 5%-gap filter: the days a laggard launch can come on
@@ -300,12 +316,14 @@ class Arr:
         self.liq_noadr = np.array([c[i] >= LQ["min_price"] and avgv20[i] >= LQ["min_avg_vol_20d"]
                                    and dv20[i] >= LQ["min_dollar_vol_20d_millions"] for i in range(n)])
         self._sr = {}
-        self.liquid20 = self.liq_noadr & (st.adr >= LQ["min_adr"])          # on today's 20-day ADR (the group ranking keeps this one)
+        big = bool(LQ.get("big_mcap_b")) and (getattr(st, "mcap", None) or 0) >= LQ["big_mcap_b"] * 1e9
+        ma = LQ.get("big_min_adr", LQ["min_adr"]) if big else LQ["min_adr"]     # 4%+, a $100B+ company 3.5%+ (Dec 12 2026)
+        self.liquid20 = self.liq_noadr & (st.adr >= LQ.get("rank_min_adr", LQ["min_adr"]))   # on today's 20-day ADR, 3.5%: the group ranking keeps this one
         adr_hi = np.array([np.nanmax(st.adr[max(0, i - L["adr_look"] + 1):i + 1]) if not np.isnan(st.adr[max(0, i - L["adr_look"] + 1):i + 1]).all() else np.nan for i in range(n)])
-        self.liquid = self.liq_noadr & (adr_hi >= LQ["min_adr"])            # adr_look: the highest ADR of the last 63 sessions
+        self.liquid = self.liq_noadr & (adr_hi >= ma)                       # adr_look: the highest ADR of the last 63 sessions
         # liquid but for its price: the EP / power-day alert also watches a stock just under the price minimum, its $10 is
         # checked on the live price (the user, Nov 21 2026: POET closed 8.59 on Apr 20 2026, 10.25 on its EP day)
-        self.liq_nopx = np.array([avgv20[i] >= LQ["min_avg_vol_20d"] and dv20[i] >= LQ["min_dollar_vol_20d_millions"] for i in range(n)]) & (adr_hi >= LQ["min_adr"])
+        self.liq_nopx = np.array([avgv20[i] >= LQ["min_avg_vol_20d"] and dv20[i] >= LQ["min_dollar_vol_20d_millions"] for i in range(n)]) & (adr_hi >= ma)
         self.min_price = LQ["min_price"]
         self.ret21 = np.full(n, np.nan)
         self.ret21[21:] = 100 * (c[21:] / c[:-21] - 1)
@@ -3137,7 +3155,7 @@ def s3_read(a, i0, last, was_in=False, launch_k=None, ep=False):
     st = a.st
     if ep:
         return _s3_sections(a, last, follow(a, launch_k, last) if launch_k is not None else follow(a, i0, last, pick=True), ep=True)
-    if not a.liq_noadr[last] or st.adr[last] < (L["off_adr"] if was_in else L["s3_min_adr"]):
+    if not a.liq_noadr[last] or st.adr[last] < (adr_lim(st, "off_adr") if was_in else adr_lim(st, "s3_min_adr")):
         return None
     # the 200 SMA (your rule, Nov 3 2026: ECHO on 3-SETUPS at 98.23 under its 200 SMA 106.63): to come on, the close
     # over it; once on, off after 2 closes in a row under it (no 200 SMA yet: a new listing, not held back)
@@ -3996,7 +4014,7 @@ def gap_base_fields(a, i, prev=None):
     c, v = st.c, st.v
     dv = float(np.dot(c[i - 19:i + 1], v[i - 19:i + 1])) / 20 / 1e6 if i >= 19 else 0.0
     av = float(v[i - 19:i + 1].mean()) if i >= 19 else 0.0
-    ok = bool(st.adr[i] >= L["gob_min_adr"] and av >= L["gob_min_shares"] and dv >= L["gob_min_dv"]
+    ok = bool(st.adr[i] >= adr_lim(st, "gob_min_adr") and av >= L["gob_min_shares"] and dv >= L["gob_min_dv"]
               and (getattr(st, "mcap", None) or 0) >= L["gob_min_mcap"] * 1e6)
     out = dict(dollar_vol_20d_m=fnum(dv, 1), avg_vol_20d=int(av), gap_base_ok=ok, gap_out_today=None)
     lv = (prev or {}).get("gap_base_level")
@@ -4074,11 +4092,11 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
         if a.st.dates[last] != today or a.st.dates[i] <= (removed or {}).get(s, ""):    # removed by you (✕), with any older launch of it
             return None
         # off the list: 62 sessions from its highest point without a new high, or its ADR (20 days) now under 3.2% (a launch
-        # day needs 3.5%+; TECH Jun 25 2026, a buyout-like 19% gap, then 0.2%); and (the user, Nov 10 2026) after 2 closes in a
+        # day needs 4%+, a $100B+ company 3.5%+; TECH Jun 25 2026, a buyout-like 19% gap, then 0.2%); and (the user, Nov 10 2026) after 2 closes in a
         # row under the 50 EMA or while neither the 21 nor the 50 EMA rises, until it breaks out again (follow: off_now). The
         # day of the 2nd close under the 50 EMA it shows in the 50 EMA undercut tab (the reclaim the next session is the
         # 50 EMA undercut & reclaim entry and puts it back: AEHR Mar 31 2026)
-        if stale(a, i, last) or a.st.adr[last] < L["off_adr"]:
+        if stale(a, i, last) or a.st.adr[last] < adr_lim(a.st, "off_adr"):
             return None
         # off while its last 2 closes are under the 200 SMA (your rule, Nov 3 2026, "only while under": back on the
         # list the first close it is over it again, ACN-type dips don't throw a launch out for good); not for a

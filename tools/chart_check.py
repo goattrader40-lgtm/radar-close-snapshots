@@ -33,7 +33,7 @@ def read(A, GS, cal, sym, day):
         if i > i0:
             if launch.stale(a, i0, i):
                 why = "62 sessions without a new high"
-            elif st.adr[i] < L["off_adr"]:
+            elif st.adr[i] < launch.adr_lim(st, "off_adr"):
                 why = f"ADR {st.adr[i]:.1f}% under 3.2%"
             elif launch.under200(a, max(i0, i - L["off_200"]), i):
                 why = "2 closes under the 200 SMA"

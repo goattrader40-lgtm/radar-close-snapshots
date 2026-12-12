@@ -6,7 +6,10 @@
     "min_price": 10,
     "min_dollar_vol_20d_millions": 20,
     "min_avg_vol_20d": 700000,
-    "min_adr": 3.5
+    "min_adr": 4,
+    "big_mcap_b": 100,
+    "big_min_adr": 3.5,
+    "_min_adr": "ADR 4%+ for every stock; a company of $100B+ (big_mcap_b, market cap in $ billions) needs only big_min_adr 3.5%+ (the user, Dec 12 2026: 'lets do 4%+ for all of them..only if stock over 100billion then we can do 3.5%+..launches same.. alerts same'; was 3.5% for all). To come on: tested on the highest 20-day ADR of the last 63 sessions (scanner/launch.py adr_look). Off the list under 3.2% as before (off_adr), for every stock. The group ranking keeps its own 3.5% (rank_min_adr)"
   },
 
   "earnings": {
@@ -25,7 +28,10 @@
     "max_mcap": 2e12,
     "min_avg_vol_20d": 700000,
     "min_dollar_vol_20d_millions": 20,
-    "min_adr": 3.5,
+    "min_adr": 4,
+    "big_mcap_b": 100,
+    "big_min_adr": 3.5,
+    "_min_adr": "every Watchlist list: ADR 4%+ on the day a stock comes on; a company of $100B+ (big_mcap_b) 3.5%+ (the user, Dec 12 2026; was 3.5% for all)",
     "above_ema50": true,
     "min_pct_above_52w_low": 30,
     "_min_pct_above_52w_low": "price at least 30% above the 52-week low (your 'true 30%'; in TradingView: 'Price above Low 52W by 30% or more')"
