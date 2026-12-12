@@ -202,11 +202,13 @@ alone.
   read labels changed with it, as the dry run said (e.g. PLAB Mixed -> Somewhat bearish -22.9%, BLBD -> Bearish -24.2%,
   CHWY Mixed -> Bullish +28.2%, PL Bullish -> Mixed -4.1%, AVGO Bullish 5 -> Strong bullish 6 +2.0%); the Earnings tab
   at phone width: 0 page errors. GitHub probe of the new call wording: RH's call mixed (1 weak) -> weak (4 statements),
-  CIEN still strong, Birkenstock's hit gone. **Not live, on the test branch (1007691), waiting for the user's go**: a
-  stored call is never read again, so the calls read before this wording (RH "mixed", Birkenstock's Optics hit in its
-  tooltip) keep the old reading until Sunday's rebuild; the fix = the call rules carry a version (CV 2 in
-  radar/calltext.py) and a call read under an older one is read again while its 40 hours last (my push of it to main
-  was denied by the permission check as not covered by "Go live": not worked around).
+  CIEN still strong, Birkenstock's hit gone. **LIVE #4 (the user's "Go" to "go live with the call re-read fix", Dec 11 2026 ~8:44 PM ET; main
+  095bc01)**: a stored call was never read again, so the calls read before the new wording kept the old reading. The
+  call rules now carry a version (CV 2 in radar/calltext.py; raise it with every wording change): a call read under an
+  older one is read again while its 40 hours last, after the reports with no call yet. (The first push of it, together
+  with LIVE #3, was denied by the permission check as not covered by that "Go live"; it waited for the user's go.)
+  Checked: earnings.yml on main (success, 0 errors, "calls: 5 wanted, 4 read"): RH's call weak (4 statements) = RH
+  **Bearish -10**; Birkenstock's Optics hit gone; CIEN strong and PL mixed as before; no other read changed.
 - **Offered, not agreed (each needs the user's go)**: heavyweights reading through at a 3% gap up; the Event "why" on phone
   alerts (bellwethers.json alert_reasons is still false); written maps for AVGO / MRVL / CIEN / MU; the "Why it is linked"
   column on a phone.
