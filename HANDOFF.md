@@ -235,8 +235,28 @@ alone.
   replays, existing rules, not the maps: Tesla's card lists Industrial Automation stocks at level 2 (its report speaks of
   robots); some SpaceX sentences are cut short by the reader ("... 0.6 GW as of."). radar/probe_links.py knows Anthropic.
   **First real-life checks**: the next Tesla / SpaceX report (late Jan 2027), Anthropic's first report, Broadcom in March.
+- **LIVE #6 (the user's "go live", Sat Dec 12 2026 ~2:13 PM ET; main 788be2e): ADR minimum 4%, a $100B+ company 3.5%**
+  (the user: "Wl#leta do 4%+ for all of them..only if stock over 100billion then we can do 3.5%+..launches same.. alerts
+  same"; it was 3.5% for all). scanner/settings.json standard + launch: min_adr 4, big_mcap_b 100, big_min_adr 3.5;
+  scanner/screens.py min_adr_of (every Watchlist list, on the day a stock comes on; BULL FLAG keeps 5% for all);
+  scanner/launch.py LIQ + is_big / adr_lim (Launches to come on, still on the highest 20-day ADR of the last 63
+  sessions; 3-SETUPS s3_min_adr_big and gap out of base gob_min_adr_big 3.5); radar/alerts.py adr_floor (group move, flat
+  top) and the page's group-move count; legends and column titles. **Kept as they were, explained to the user and
+  agreed**: the off line stays 3.2% for every stock (at 3.7% DOCU Nov 11 2026, ADR 3.65% at its flag line, and ANF Oct 7
+  - Nov 3, 3.36-3.68%, would have left the list); names already on the lists stay (the lists test ADR only the day a
+  stock comes on; Dec 11: 12 of 62 on 1-EP/GAP, 33 of 122 on 1-UPDAY, 68 of 214 on 2-POOL under 4%; no one-time
+  cleanup). **Left alone, the user: "left alone good"**: the Morning breakout boxes and DIP (4%), BULL FLAG (5%), shorts
+  (no ADR rule), Pre-market gappers box (3%), the code grade (3.5%, radar/codegrade.py), Earnings box (3%), Gainers box
+  (3.5%), Theme event line (3%), the group ranking's tradable test (3.5%, LIQ rank_min_adr). Checked before: the agreed
+  examples replay unchanged (tools/replay.py --regress); a dry run old vs new on the Dec 11 close (radar-tools
+  setupsdry, both branches): Launches 155 -> 149 (out DAL, AMRX, ROIV, BIIB, BMRN, DBX, VVV; in VIK, its Nov 18 launch,
+  3.71% now, 4%+ in the last 63 sessions), Start days 89 -> 79, 50 EMA undercut 20 -> 18, the live alerts' watch 841 ->
+  712, start watch 435 -> 372, gap out of base watch 399 -> 404 (in ASML, CAT, ETN, META, SCCO, UNH; out GPN); 10
+  companies of $100B+ sit at 3.5-4% (GOOGL, META, ASML, CSCO, UNH, IBM, CAT, ETN, SCCO, NEM). The Watchlist lists
+  apply it from the next evening scan. No 2-year check (a list threshold, not a pattern or buy point).
 - **Offered, not agreed (each needs the user's go)**: heavyweights reading through at a 3% gap up; the Event "why" on phone
-  alerts (bellwethers.json alert_reasons is still false); written maps for MRVL / CIEN / MU.
+  alerts (bellwethers.json alert_reasons is still false); written maps for MRVL / CIEN / MU; the code grade's ADR 3.5%
+  and the Morning breakout boxes to the 4% rule (the user said "left alone good").
 
 ## Status at the end of the session "Radar: industry groups with 1-3 stocks (Dec 11)" (Fri Dec 11 2026; session_01PkbDajN1znc6cEpFLsbAV9; in progress)
 
