@@ -6,6 +6,7 @@ and when something was decided. /wrapup adds newer sections at the top, under th
 
 ## Index (date · section)
 
+- Dec 8 2026 · Status at the end of the session "Radar: bull flag watchlist (Dec 8)" (Mon Dec 7 - Tue Dec 8 2026; session_01PkbDais2yR6QHYJ5NdZ266)
 - Dec 7 2026 · Status at the end of the session "Radar: LSCC retest alerts question (Dec 7)" (Mon Dec 7 2026; session_01PkbDan6QyzJbyk6PyxLfa1)
 - Dec 7 2026 · Status at the end of the session "Radar: RBLX pre-market news (Dec 7)" (Mon Dec 7 2026; session_01PkbDajVfsYSGeA11SfQ1LS)
 - Dec 7 2026 · Status at the end of the session "Radar: SHOP episodic pivot timing (Dec 7)" (Mon Dec 7 2026; session_01PkbDak8iaUT37B5DwxDno3)
@@ -129,6 +130,74 @@ and when something was decided. /wrapup adds newer sections at the top, under th
 - Nov 1 2026 · Status at the end of the session before (Nov 1 2026, evening)
 - Nov 1 2026 · Tests run on Nov 1 2026 (test/pb1h)
 - Nov 8 2026 · Lines replaced in HANDOFF.md on Nov 8 2026 (the Session routine now says /start and /wrapup)
+
+## Status at the end of the session "Radar: bull flag watchlist (Dec 8)" (Mon Dec 7 - Tue Dec 8 2026; session_01PkbDais2yR6QHYJ5NdZ266)
+
+- **LIVE (the user's "go", Dec 7 2026 evening ET; main ecab6b7, fast-forward of test/bullflag): the BULL FLAG list (Watchlist
+  tab, after PARABOLIC) + the 🎯 BULL FLAG BREAKOUT alert.** The user: "build me wl that shows bull flag forming stocks ... and
+  trigger day right away"; "it doesnt have to be text book ... lower highs and drifting down ... volume is quiet"; "3 enough
+  ... top could be part of it too, depends on drift"; "it has to advance first"; "if U closes above todays high tomorrow its
+  buy point"; "ready day its over 50 ema and 200 sma"; "only for trending stocks 21 ema over 50 50 over 200"; "radar rules for
+  stocks ... 5+ adrs" (= ADR 5%+, confirmed); "plus we get alert when it fires". Examples: U (Unity) top Dec 2 $53.97 (red,
+  part of the flag), Ready Dec 4 buy $51.73, Ready again Dec 7 (closed 50.45); AMC Nov 27 - Dec 4 (pattern only, $3).
+  scanner/bullflag.py (flag_at; numbers at the top of the file): radar standard rules + ADR 5%+; e21 > e50 > s200, close over
+  e50 and s200; top = latest swing high nothing later went over (22 sessions); advance 3+ ADRs from the lowest low of the 10
+  sessions before it; 3+ flag candles (a red top counts); highs never 0.25 ADR+ over the day before's, lower highs and lower
+  lows on half+ of the days after the top, close under the top day's close, max 4 ADR deep, no close 0.5 ADR under the 21 EMA;
+  volume after the top <= 1.1x on average; close within 1 ADR of the 10 / 21 EMA. setups/bullflag.json from the evening scan
+  (launch.py main -> bullflag.write): rows s = ready (buy = that day's high) / trig (closed over yesterday's buy) / tried.
+  radar/alerts.py find_bullflag (key SYM:bflag, TRIGGERS, BACK_PATTERN; from 9:35 while the price is over the buy; --bflag
+  from radar/day.py bflag_args). Portal: BULL FLAG list card (bf-card, drawBf), 🎯 box tab "Bull flag", voice "Bull flag
+  breakout, U, volume 1.3 times", end-of-day level "over yesterday's high $X". Rules workbook row "BULL FLAG list".
+  radar-tools cmd `bflagdry` = tonight's list + 60 sessions of history (radar-data bullflag_dry.json, probe_bullflag.json).
+  Dry run (Dec 4 close; Yahoo lacked Dec 7 that evening): U Ready 51.73, BHVN, FIGS, KSS Ready, GLOB triggered, TGLS tried.
+  60 sessions: 5.4 Ready a day (max 20); 127 traded over the next day, 28 ran 20%+ in 20 days, 56 failed. 24 charts checked
+  by Claude: mostly real flags (REPL, NVAX, GMAB, REAL, NTSK, TGTX), a few loose (PCVX Oct 14, HUT Sep 25). 2-year check
+  offered, not answered (not run). Launches / 3-SETUPS flag rule unchanged.
+  The first list: built by hand from the Dec 7 close (bflagdry on main at ~10 PM ET, once Yahoo had Dec 7; an earlier try
+  read Dec 4) and committed as setups/bullflag.json (28286fc): 11 Ready (U buy 50.68 = its Dec 7 high, BB, ELVN, FIGS, FROG,
+  FTRE, RPD, SRRK, XMTR, XNCR, ZETA), 15 Forming, BHVN triggered. Alerts from Tue Dec 8.
+  (The open 1 ADR question: settled by the next item.)
+- **LIVE (the user's "go lvie", Dec 7 2026 ~9 PM ET; merge of test/bf-forming): Forming + tick boxes on the BULL FLAG list.**
+  The user: "2 ticks, forming and ready ... forming (2-3 candles) ... ready = completed flag waiting to be triggered"; Forming
+  = "at least 2" = exactly 2 flag candles (3+ is Ready), every other rule passing (scanner/bullflag.py FORMING_CANDLES,
+  stock_rows s = forming; no buy point, no alert). U Dec 3 and AMC Nov 30 read Forming. Page: tick boxes #bf-show (kept in
+  the browser, radar-bf-forming / radar-bf-ready), Triggered today / Tried always shown; the list button's count = all but
+  Forming. Playwright: both / Forming only / Ready only, no page errors.
+- **LIVE (the user's "go live", Dec 7 2026 ~10:20 PM ET; main d894d60, fast-forward of test/bf-depth): BULL FLAG Ready
+  needs depth, no one-day flush, no top rejected at an old high.** The user on the first list: "bhvn, rpd, zeta not a flag"
+  (BHVN "sudden drop to 21 ema flush, then hold 21 ema, and then push"; RPD "no flag here"; ZETA "this movement its not a flag
+  very simple"), "from original list i had thats the only 3 thats not flag"; ELVN "needs one more day in terms of ADR".
+  scanner/bullflag.py: Ready = 3+ candles AND 1.25+ ADRs deep (MIN_DEPTH_ADR; else Forming: ELVN 1.1, XMTR); no one-day flush
+  = no flag candle down 1+ ADR (open-close or close-close) that is 75%+ of the flag's whole drop (BIG_RED_ADR, FLUSH_SHARE:
+  BHVN Dec 3 77%, RPD Dec 7 76% out; FROG 73%, CRWD/ZS 65%, KSS 62%, NXPI 61%, OKTA 57% stay; a plain 1 ADR rule also dropped
+  those six, the user's flags); no top rejected at an old high (within 1% of the 3-month high, red 0.5+ ADR, close in the
+  bottom 20%: ZETA Dec 3 at its Nov 13 high; U Dec 2 stays). The Dec 7 list re-read: Ready U 50.68, BB, FIGS, FROG, FTRE,
+  SRRK, XNCR; Forming 17 (ELVN, XMTR moved down); BHVN, RPD, ZETA out. U Dec 3 Forming, Dec 4 Ready 51.73, Dec 7 Ready 50.68.
+  Weak spot: RPD 76% vs FROG 73% is a thin line. Legend + rules workbook updated. 2-year check not run (not asked).
+- **LIVE (the user's "go live", Dec 7 2026 ~11 PM ET; main 17d7305, fast-forward of test/bf-spike): BULL FLAG the spike has to
+  hold.** The user on the new list: CRWD "its not flag formation!!!", ENTG "not a flag formation", NXPI / OKTA / ZS "same"
+  (charts: one big Dec 3 up day given back in 2 days). scanner/bullflag.py SPIKE_ADR: when the top or the day before it was a
+  green day up 1+ ADR close-to-close, a close under that day's low = no flag (CRWD Dec 3 +13.5%, Dec 7 245.47 < 259.67; ENTG
+  +11.1%, 152.73 < 155.48; NXPI just under, -0.06 ADR; OKTA -1.28; ZS -0.78). PRCT (Dec 3 +8.9%, 1.01 ADR over) and ELVN stay.
+  The Dec 7 list: Ready U 50.68, BB, FIGS, FROG, FTRE, SRRK, XNCR; Forming 12; out CRWD, ENTG, NXPI, OKTA, ZS (+ BHVN, RPD,
+  ZETA). U and AMC examples read as before. 60-session history not re-run for this rule.
+  FIRST CHECK: Tue Dec 8 BULL FLAG BREAKOUT alerts for the Ready names; setups/bullflag.json after the Dec 8 evening scan; the first live BULL FLAG BREAKOUT in 🎯 "Bull flag".
+- The live list at the end (setups/bullflag.json c570357, the Dec 7 close, made by scanner/bullflag.py via radar-tools
+  `bflagdry` on main and copied once, because the 4:40 PM scan had run with the older rules; from the Dec 8 close the
+  evening scan writes it by itself): Ready U 50.68, BB 10.93, FIGS 22.36, FROG 120.25, FTRE 21.86, SRRK 55.50, XNCR 40.15;
+  Forming AMLX, COMP, ELVN, KOD, KSS, KVYO, KYMR, NAVN, PAR, PRCT, RLAY, XMTR. The user: "finally looks good".
+  The user's 8 "not a flag" reads (Dec 7 close): BHVN, RPD (one-day flush), ZETA (rejected at its Nov 13 high), CRWD, ENTG,
+  NXPI, OKTA, ZS (the Dec 3 spike given back); flags: U, BB, FIGS, FROG, FTRE, SRRK, XNCR and the 12 Forming.
+- Test only: nothing (test/bullflag, test/bf-forming, test/bf-depth, test/bf-spike are all on main).
+- Answered with no change: "you did it by coding?" = yes, the rules in scanner/bullflag.py drop the 8 for any stock; the only
+  hand step was copying tonight's scanner output once.
+- Not in tools/examples.txt: replay.py replays launches and picks, not the BULL FLAG list; the bull flag reads are kept here
+  and in the code comments / rules workbook (U Dec 3-7, AMC Nov 27 - Dec 4, the 8 not-flags).
+- OPEN: (1) the 60-session history with all of tonight's rules (depth, flush, old-high rejection, spike) not re-run: how
+  many Ready a day now and how they did; (2) the 2-year check offered on Dec 7, not answered (a new rule: ask first, with the
+  reason); (3) the flush line is thin: RPD 76% out vs FROG 73% in; (4) watch Tue Dec 8 for the first alerts and the first
+  list the evening scan writes by itself.
 
 ## Status at the end of the session "Radar: LSCC retest alerts question (Dec 7)" (Mon Dec 7 2026; session_01PkbDan6QyzJbyk6PyxLfa1)
 
