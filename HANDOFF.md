@@ -50,6 +50,70 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status at the end of the session "Radar: ATEN Nov 25 retest alert (Dec 8)" (Tue Dec 8 - Sat Dec 12 2026; session_01PkbDams4oTCVaRicZqhQ7t)
+
+- **LIVE (the user's "go live", Dec 9 2026 evening ET; main cfcba61, the rebased test/scan-hve-bf): HVE and BULL FLAG in the
+  Scan bar** of the Pre-market scanner and Gainers (the user: "why hve and bullfag wl isnot here"; docs/index.html SCAN_LISTS,
+  scanSet, scanOn). HVE = hveAll() without the ✕, only 4%+ days while "Up 4%+ days only" is ticked; BULL FLAG = Ready,
+  Triggered, Tried, Forming / Ready following the list's tick boxes (radar-bf-forming / radar-bf-ready). The files load on
+  the Scan tabs too (hveLoad / bfLoad), the counts redraw once they arrive. Playwright: both tabs, both lists, the tick
+  boxes (HVE 19 -> 15 with 4%+, BULL FLAG 19 -> 7 without Forming), no page errors. START DAYS, EP PULLBACKS, PARABOLIC
+  offered for the Scan bar: added Dec 11 (next item).
+- **LIVE (the user's "go live", Dec 11 2026; main 413b76b, fast-forward of test/scan-rs-fix): three portal fixes** (the
+  user's "1#go 2#go 3#go"):
+  1. **Columns on themes with sections**: isStock() looked only at the first tbody row; a theme with business lines starts
+     with a section row ("Drones · 3 stocks · top leader AVAV"), so the added columns (the user's RS / RS 1W-1M) and the
+     "+ Add" box were hidden there (Defense Tech & Drones, Cybersecurity; Memory worked). Now any row with a ticker counts.
+     Playwright: RS + RS 1W-1M added on Defense Tech (AVAV 98/52), shown on Cybersecurity and Memory.
+  2. **Scan bar: START DAYS, EP PULLBACKS, PARABOLIC** too (START DAYS without the ✕; EP PULLBACKS the plan's plays, only
+     BUY / READY / NEAR while its "Now only" box is ticked; PARABOLIC its list). Dec 11 counts 88 / 53 / 0.
+  3. **Earnings tab Who line** reads the saved rules (erWho from errSaved: earnings/rules.json); it said ADR 3.5% and 30% over
+     the 52-week low (the Nov 3 defaults) while the saved rules are ADR 3%, no 52-week-low rule (Nov 17, ACM).
+  No rule change (rules workbook unchanged). No page errors.
+- **LIVE (the user's "fix it and go live", Dec 11 2026 evening; main c7fa38e + 4926722, workbook 0e07288): the buys of
+  1-EP/GAP names in ⚡ Episodic pivots** (the user: "any buys for ep wl names i want to be shown in ep box, and their
+  appropriate sub groups", "1#agreed" = moved, one alert one box). docs/index.html epMoved / EP_MOVE in boxOfKey: every
+  trigger of the 🚀 / 🎯 / ↩️ boxes of a stock on tonight's 1-EP/GAP list -> ⚡ (set when it fires); new ⚡ tabs Retest, Push,
+  21 / 50 EMA, Breakout, Bull flag, Launch; a moved buy that stops holding -> ↓ Dropped out. 📈 / 🔻 / group moves and
+  heads-ups unchanged. Plus: **the 15-minute RETEST BUY is a trigger on the page** (isTrigger: 'retest' needed " + " in the
+  title since Nov 10; LSCC 10:15 and ZS 11:30 Dec 11 sat in 👀 as heads-ups; the phone had them right). Rules workbook row
+  "⚡ Episodic pivots: the buys of 1-EP/GAP names" (A1 Alerts). Playwright on Dec 11's alerts: ⚡ All 25 (Retest 9, Push 1,
+  Breakout 1, Bull flag 1), no page errors.
+- **LIVE (the user's "Go live", Dec 11 2026 evening; main 8e8bd7d, the rebased test/retest-hold): the 15-minute RETEST BUY
+  (and BREAKOUT UNDERCUT & RECLAIM BUY) holds like the other buys** (the user: "apply the same thing to the retest, same
+  thing"; READY = the retest zone heads-up stays in 👀, only the BUY in the box). radar/alerts.py: BACK_RETEST; still_holds:
+  a sent "(15-min)" retest / reclaimbo2 holds while the price is over its breakout level (retest_level / reclaim_level); out
+  under it (↓ Dropped out); back over it = one "SYM RETEST BUY BACK ON" (no volume pace, BACK_EVERY 15 min, later ones
+  quiet, portal only like every BACK ON), its box ↩️ or ⚡ for a 1-EP/GAP name (docs BACKK, boxOfKey). Before: find_retest15
+  skips a sent key, so it was "lost" at the next check (ZS Dec 11: BUY $262.66 11:30, out 11:31 at $266.48 over its $260.45
+  level). Tested: update_holding with ZS's numbers (11:31 in box, 12:40 $259.80 out, 13:05 $261.10 BACK ON); page no errors.
+  Rules workbook row "⚡ Episodic pivots: the buys of 1-EP/GAP names" extended. First live check: Mon Dec 14.
+- **LIVE (the user's "Go live", Dec 12 2026; main 80e3088, the rebased test/retest-late): the 15-minute retest BUY no longer
+  waits for a chart read**: ZS Dec 11 candle 10:00-10:15, alert 11:30 (find_retest15 read at most EPP_MAX_FETCH = 40 one-minute
+  charts a run; 70 stocks armed, the touched ones re-read every run). Now RT15_MAX_FETCH = 80 a run, and the names it could not
+  read (state rt15._skipped, 5-minute runs only) go first next run; the log prints "N left for the next run". Simulated on the
+  Dec 11 list: 40 -> 30 left every run, ZS skipped every other run; 80 -> all 70 read every run. Not tested here: how long 70
+  Yahoo chart reads take inside the live job. FIRST CHECK Mon Dec 14: the radar-day run times in the morning and whether the
+  retest BUYs come within a few minutes of their 15-minute candle.
+- Answered: LSCC Dec 11 not in the EP pullbacks box: its 10 EMA play was out since Dec 4 (traded $135.10 under the EP day's
+  low $138.00, the agreed EP-low rule), 21 EMA ~$125 and gap retest $123.61 far; the pullback was its Launch retest
+  (9:35 zone, 9:37 push, 10:15 RETEST BUY: 9:45 candle closed 138.32 under the 9:30 high 140.00 and touched again; 10:00
+  candle 143.03 over 141.14, 138.32, 135.61, VWAP 139.52). The 15-min BUY rule is in the Excel, sheet "L7 Live lists".
+- The user's answers Dec 11: AZTA (EP 21 EMA BUY $46.15 under the 21 EMA $46.70, per the Dec 2 rule): "leave it alone";
+  AVAV / CHWY / NAVN on Earnings, the portal "not reachable": all good.
+- Answered with no change: ATEN Nov 25 (Launch, breakout Nov 18, retest zone 27.21-30.22, level 29.79-29.85; low 29.56 at
+  10:24): by the alerts code live that day, the 9:35 "pulling back to its breakout level + 10 EMA & 21 EMA" heads-up ($30.17)
+  and the 3:45 PM "RETEST HOLDING into the close" ($30.87); not provable as sent (the alert log starts Dec 7; radar-data
+  keeps no history). The evening scan read the retest held.
+- Answered: AVAV, CHWY, NAVN on the Earnings tab: all three in earnings.json (Dec 9 20:27 build) and shown by the page with
+  default settings (All week, Today's reactions; AVAV in the under-200 table, Trend "—"); asked the user for their view.
+- Test only: nothing (test/scan-hve-bf, test/scan-rs-fix, test/ep-box-buys, test/retest-hold, test/retest-late are all on
+  main). Not in tools/examples.txt: replay.py replays launches and picks, not the alert boxes or the 15-minute BUY.
+- OPEN: none waiting for the user's go from this session.
+  FIRST CHECK Mon Dec 14: (1) the radar-day run times with up to 80 retest charts a run, and the retest BUYs within a few
+  minutes of their 15-minute candle (the log line "N left for the next run"); (2) a RETEST BUY in its box while over its
+  level, ↓ under it, "RETEST BUY BACK ON" over it again; (3) the ⚡ box's new tabs (Retest, Push, ...) on 1-EP/GAP names' buys.
+
 ## Status at the end of the session "Radar: AVGO / CIEN / MRVL read-through question (Dec 11)" (Fri Dec 11 2026; session_01PkbDam2VJQzN5uEELwTnDT; in progress)
 
 - **The question**: "Why i didnt get no read through from avgo or cien or 2 days ago from mrvl". Answered: the News
@@ -174,64 +238,6 @@ alone.
   Street Banks, Confectioners, eVTOL ...) and 9 ranked 1-stock "· other" rows still show: hide them too?; (2) not from this
   change: `--regress` shows ~45 lines different from tools/expected_reads.txt on main already before it ("Tight at the base
   top" wording, extra "Retest ... held + confluence" days): needs its own look.
-
-## Status at the end of the session "Radar: ATEN Nov 25 retest alert (Dec 8)" (Tue Dec 8 - Wed Dec 9 2026; session_01PkbDams4oTCVaRicZqhQ7t)
-
-- **LIVE (the user's "go live", Dec 9 2026 evening ET; main cfcba61, the rebased test/scan-hve-bf): HVE and BULL FLAG in the
-  Scan bar** of the Pre-market scanner and Gainers (the user: "why hve and bullfag wl isnot here"; docs/index.html SCAN_LISTS,
-  scanSet, scanOn). HVE = hveAll() without the ✕, only 4%+ days while "Up 4%+ days only" is ticked; BULL FLAG = Ready,
-  Triggered, Tried, Forming / Ready following the list's tick boxes (radar-bf-forming / radar-bf-ready). The files load on
-  the Scan tabs too (hveLoad / bfLoad), the counts redraw once they arrive. Playwright: both tabs, both lists, the tick
-  boxes (HVE 19 -> 15 with 4%+, BULL FLAG 19 -> 7 without Forming), no page errors. START DAYS, EP PULLBACKS, PARABOLIC
-  offered for the Scan bar: added Dec 11 (next item).
-- **LIVE (the user's "go live", Dec 11 2026; main 413b76b, fast-forward of test/scan-rs-fix): three portal fixes** (the
-  user's "1#go 2#go 3#go"):
-  1. **Columns on themes with sections**: isStock() looked only at the first tbody row; a theme with business lines starts
-     with a section row ("Drones · 3 stocks · top leader AVAV"), so the added columns (the user's RS / RS 1W-1M) and the
-     "+ Add" box were hidden there (Defense Tech & Drones, Cybersecurity; Memory worked). Now any row with a ticker counts.
-     Playwright: RS + RS 1W-1M added on Defense Tech (AVAV 98/52), shown on Cybersecurity and Memory.
-  2. **Scan bar: START DAYS, EP PULLBACKS, PARABOLIC** too (START DAYS without the ✕; EP PULLBACKS the plan's plays, only
-     BUY / READY / NEAR while its "Now only" box is ticked; PARABOLIC its list). Dec 11 counts 88 / 53 / 0.
-  3. **Earnings tab Who line** reads the saved rules (erWho from errSaved: earnings/rules.json); it said ADR 3.5% and 30% over
-     the 52-week low (the Nov 3 defaults) while the saved rules are ADR 3%, no 52-week-low rule (Nov 17, ACM).
-  No rule change (rules workbook unchanged). No page errors.
-- **LIVE (the user's "fix it and go live", Dec 11 2026 evening; main c7fa38e + 4926722, workbook 0e07288): the buys of
-  1-EP/GAP names in ⚡ Episodic pivots** (the user: "any buys for ep wl names i want to be shown in ep box, and their
-  appropriate sub groups", "1#agreed" = moved, one alert one box). docs/index.html epMoved / EP_MOVE in boxOfKey: every
-  trigger of the 🚀 / 🎯 / ↩️ boxes of a stock on tonight's 1-EP/GAP list -> ⚡ (set when it fires); new ⚡ tabs Retest, Push,
-  21 / 50 EMA, Breakout, Bull flag, Launch; a moved buy that stops holding -> ↓ Dropped out. 📈 / 🔻 / group moves and
-  heads-ups unchanged. Plus: **the 15-minute RETEST BUY is a trigger on the page** (isTrigger: 'retest' needed " + " in the
-  title since Nov 10; LSCC 10:15 and ZS 11:30 Dec 11 sat in 👀 as heads-ups; the phone had them right). Rules workbook row
-  "⚡ Episodic pivots: the buys of 1-EP/GAP names" (A1 Alerts). Playwright on Dec 11's alerts: ⚡ All 25 (Retest 9, Push 1,
-  Breakout 1, Bull flag 1), no page errors.
-- **LIVE (the user's "Go live", Dec 11 2026 evening; main 8e8bd7d, the rebased test/retest-hold): the 15-minute RETEST BUY
-  (and BREAKOUT UNDERCUT & RECLAIM BUY) holds like the other buys** (the user: "apply the same thing to the retest, same
-  thing"; READY = the retest zone heads-up stays in 👀, only the BUY in the box). radar/alerts.py: BACK_RETEST; still_holds:
-  a sent "(15-min)" retest / reclaimbo2 holds while the price is over its breakout level (retest_level / reclaim_level); out
-  under it (↓ Dropped out); back over it = one "SYM RETEST BUY BACK ON" (no volume pace, BACK_EVERY 15 min, later ones
-  quiet, portal only like every BACK ON), its box ↩️ or ⚡ for a 1-EP/GAP name (docs BACKK, boxOfKey). Before: find_retest15
-  skips a sent key, so it was "lost" at the next check (ZS Dec 11: BUY $262.66 11:30, out 11:31 at $266.48 over its $260.45
-  level). Tested: update_holding with ZS's numbers (11:31 in box, 12:40 $259.80 out, 13:05 $261.10 BACK ON); page no errors.
-  Rules workbook row "⚡ Episodic pivots: the buys of 1-EP/GAP names" extended. First live check: Mon Dec 14.
-- **LIVE (the user's "Go live", Dec 12 2026; main 80e3088, the rebased test/retest-late): the 15-minute retest BUY no longer
-  waits for a chart read**: ZS Dec 11 candle 10:00-10:15, alert 11:30 (find_retest15 read at most EPP_MAX_FETCH = 40 one-minute
-  charts a run; 70 stocks armed, the touched ones re-read every run). Now RT15_MAX_FETCH = 80 a run, and the names it could not
-  read (state rt15._skipped, 5-minute runs only) go first next run; the log prints "N left for the next run". Simulated on the
-  Dec 11 list: 40 -> 30 left every run, ZS skipped every other run; 80 -> all 70 read every run. Not tested here: how long 70
-  Yahoo chart reads take inside the live job. FIRST CHECK Mon Dec 14: the radar-day run times in the morning and whether the
-  retest BUYs come within a few minutes of their 15-minute candle.
-- Answered: LSCC Dec 11 not in the EP pullbacks box: its 10 EMA play was out since Dec 4 (traded $135.10 under the EP day's
-  low $138.00, the agreed EP-low rule), 21 EMA ~$125 and gap retest $123.61 far; the pullback was its Launch retest
-  (9:35 zone, 9:37 push, 10:15 RETEST BUY: 9:45 candle closed 138.32 under the 9:30 high 140.00 and touched again; 10:00
-  candle 143.03 over 141.14, 138.32, 135.61, VWAP 139.52). The 15-min BUY rule is in the Excel, sheet "L7 Live lists".
-- The user's answers Dec 11: AZTA (EP 21 EMA BUY $46.15 under the 21 EMA $46.70, per the Dec 2 rule): "leave it alone";
-  AVAV / CHWY / NAVN on Earnings, the portal "not reachable": all good.
-- Answered with no change: ATEN Nov 25 (Launch, breakout Nov 18, retest zone 27.21-30.22, level 29.79-29.85; low 29.56 at
-  10:24): by the alerts code live that day, the 9:35 "pulling back to its breakout level + 10 EMA & 21 EMA" heads-up ($30.17)
-  and the 3:45 PM "RETEST HOLDING into the close" ($30.87); not provable as sent (the alert log starts Dec 7; radar-data
-  keeps no history). The evening scan read the retest held.
-- Answered: AVAV, CHWY, NAVN on the Earnings tab: all three in earnings.json (Dec 9 20:27 build) and shown by the page with
-  default settings (All week, Today's reactions; AVAV in the under-200 table, Trend "—"); asked the user for their view.
 
 ## Status at the end of the session "Radar: TradingView EP buy points script (Dec 7)" (Mon Dec 7 - Tue Dec 8 2026; session_01PkbDaiVtFWF6KzMztdS8PN)
 
@@ -576,6 +582,8 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- Retest BUY hold / BACK ON, the 80-chart retest cap, 1-EP/GAP buys in ⚡ (live Dec 11-12): first live check Mon Dec 14
+  ["Radar: ATEN Nov 25 retest alert (Dec 8)", above].
 - BULL FLAG list (live Dec 7 2026): first BULL FLAG BREAKOUT alerts Tue Dec 8, first list written by the evening scan; the
   60-session history with the final rules not re-run; 2-year check not answered; the thin flush line (RPD 76% / FROG 73%)
   ["Radar: bull flag watchlist (Dec 8)", above].
