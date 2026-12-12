@@ -25,10 +25,11 @@ What is read, from MANAGEMENT's words only (the operator and the analysts' quest
      -> the Earnings tab's points: strong +1, weak -1 (radar/earnings.py score), the pre-market code grade's reason and
      its C -> B step (radar/codegrade.py earnings_news).
   2. the other themes the call speaks about (radar/theme_words.json "themes", the press release's own rule: a theme word
-     with a number, or two of its words) -> the Event card's "in the report" groups.
-  3. what is in short supply: a sentence with a tight word (tight, shortage, constrained, bottleneck, sold out, on
-     allocation, lead times stretching, securing supply, prepayments) and what a theme sells (theme_words.json "inputs":
-     memory, optics, servers, power ...) -> that theme's leaders, on the Event card's "Short supply named on the call"
+     with a number, or two of its words; on a call, two such sentences) -> the Event card's "in the report" groups.
+  3. what is in short supply: a sentence with a short-supply word (shortage, short supply, bottleneck, scarce, sold out,
+     on allocation, lead times stretching, securing supply, prepayments; "tight" and "constrained" only in a sentence
+     about supply or right next to the thing) and what a theme sells (theme_words.json "inputs": memory, optics,
+     servers, power ...) -> that theme's leaders, on the Event card's "Short supply named on the call"
      line: its sellers have the pricing whatever the reporting company's own read is (Broadcom Dec 9 2026: "supply,
      wafers, memory, substrates, all been so tight" -> Memory & Storage: MU).
 A call is its report's when Yahoo dates it on the report's day or the day after. It is looked for from the report on, for
@@ -71,10 +72,25 @@ WEAK = [
     ("longer sales cycles", r"\b(elongat\w+|longer|lengthen\w+|extended) (sales|deal) cycles\b"),
     ("cautious customers", r"\bcustomers? (are |remain |were |have been |became |being )?(more )?(cautious|hesitant)\b|\bbudget (scrutiny|pressure)\b"),
 ]
-TIGHT = re.compile(r"\btight(ness|er|ening)?\b|\bshortages?\b|\b(in )?short supply\b|\bconstrain(ed|ts?|ing)\b|\bbottlenecks?\b|\bscarc(e|ity)\b|"
-                   r"\bsold[- ]out\b|\bon allocation\b|\ballocat(ed|ing) (supply|capacity)\b|\blead[- ]times? (have |has |are |is )?(been )?(extend|stretch|lengthen|push)\w*|"
-                   r"\blong(er)? lead[- ]times?\b|\bsecur(e|ed|ing) (enough |sufficient |more |our )?(supply|capacity)\b|\b(supply )?prepayments?\b", re.I)
-LOOSE = re.compile(r"\beas(e|ed|es|ing)\b|\bloosen\w*|\bnormaliz\w+|\babundan\w+|\boversuppl\w+|\bexcess (supply|inventory|capacity)\b|\bimprov\w+ (supply|availability)\b", re.I)
+# short supply. SURE words say it by themselves; LOOSE_T words (tight, constrained) also describe other things ("tighter
+# integration", "power constraints favor optics": Marvell and Credo, Dec 1 2026), so they count only in a sentence about
+# supply (SUPPLY) or right next to the thing named ("tight memory conditions")
+SURE = re.compile(r"\bshortages?\b|\b(in )?short supply\b|\bbottlenecks?\b|\bscarc(e|ity)\b|\bsold[- ]out\b|\bon allocation\b|"
+                  r"\ballocat(ed|ing) (supply|capacity)\b|\blead[- ]times? (have |has |are |is )?(been )?(extend|stretch|lengthen|push)\w*|"
+                  r"\blong(er)? lead[- ]times?\b|\bsecur(e|ed|ing) (enough |sufficient |more |our )?(supply|capacity)\b|\b(supply )?prepayments?\b", re.I)
+LOOSE_T = re.compile(r"\btight(ness|ening)?\b|\bconstrain(ed|ts?)\b", re.I)
+SUPPLY = re.compile(r"\bsuppl(y|ies|iers?)\b|\bavailability\b|\bprocur\w+|\bsourcing\b", re.I)
+EASING = re.compile(r"\beas(e|ed|es|ing)\b|\bloosen\w*|\bnormaliz\w+|\babundan\w+|\boversuppl\w+|\bexcess (supply|inventory|capacity)\b|\bimprov\w+ (supply|availability)\b", re.I)
+BETWEEN = re.compile(r"^\s*((supply|supplies|markets?|conditions|availability|capacity)\s+)?((is|are|was|were|remains?|has been|have been|"
+                     r"being|stays?|stayed|got|getting|so|very|still|quite|extremely|also|all)\s+)*$", re.I)
+
+
+def next_to(s, t, w):
+    """a loose tight word right next to the thing named: "tight memory", "memory is very tight", "lasers remain constrained";
+    not "power constraints favor optics" """
+    if t.end() <= w.start():
+        return not s[t.end():w.start()].strip()
+    return bool(BETWEEN.match(s[w.end():t.start()]))
 NEAR = 140                   # the tight word and the thing named stand this close (characters)
 
 
@@ -234,11 +250,17 @@ def tight_of(sents, W, skip=()):
         pats = [re.compile(p, re.I) for p in words]
         best = None
         for s, who in sents:
-            if LOOSE.search(s):
+            if EASING.search(s):
                 continue
-            ts = [m for m in TIGHT.finditer(s) if not negated(s, m.start())]
             ws = [m for p in pats for m in p.finditer(s)]
-            gap = min((max(a.start(), b.start()) - min(a.end(), b.end()) for a in ts for b in ws), default=None)
+            if not ws:
+                continue
+            dist = lambda a, b: max(a.start(), b.start()) - min(a.end(), b.end())
+            sure = [m for m in SURE.finditer(s) if not negated(s, m.start())]
+            loose = [m for m in LOOSE_T.finditer(s) if not negated(s, m.start())]
+            gaps = [dist(a, b) for a in sure for b in ws]
+            gaps += [dist(a, b) for a in loose for b in ws if SUPPLY.search(s) or next_to(s, a, b)]
+            gap = min(gaps, default=None)
             if gap is not None and gap <= NEAR and (best is None or gap < best[0]):
                 best = (gap, s, who)
         if best:
@@ -251,7 +273,9 @@ def facts(page, url, own_themes, W):
     turns = management(page.get("items") or [])
     sents = spoken(turns)
     docs = [{"text": i["text"], "kind": "earnings call", "url": url} for i in turns]
-    themes = EV.themes_said(docs, W, tuple(own_themes)) if docs else {}
+    # another theme counts as spoken about on a call with 2+ such sentences (a call is long: one sentence is a passing word;
+    # Copart Dec 1 2026: one line on its "net interest income" read as Big Banks)
+    themes = {T: qs for T, qs in (EV.themes_said(docs, W, tuple(own_themes)) if docs else {}).items() if len(qs) >= 2}
     out = {"url": url, "title": (page.get("title") or "")[:140], "when": (page.get("when") or "")[:40], "day": call_day(page.get("when")),
            "n": sum(len(i["text"]) for i in turns), "turns": len(turns)}
     d = demand_of(sents)
