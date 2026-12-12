@@ -30,7 +30,8 @@ NAMES = {"NVDA": ["NVIDIA", "Nvidia"], "MSFT": ["Microsoft", "Azure"], "GOOGL": 
          "META": ["Meta Platforms", "Meta"], "AAPL": ["Apple"], "AVGO": ["Broadcom"], "TSM": ["TSMC", "Taiwan Semiconductor"],
          "MU": ["Micron"], "SPCX": ["SpaceX", "Space Exploration Technologies", "Starlink"], "ORCL": ["Oracle"],
          "AMD": ["AMD", "Advanced Micro Devices"], "ASML": ["ASML"], "TSLA": ["Tesla"], "PLTR": ["Palantir"],
-         "UNH": ["UnitedHealth", "UnitedHealthcare", "Optum"], "LLY": ["Eli Lilly", "Lilly"], "OPENAI": ["OpenAI"]}
+         "UNH": ["UnitedHealth", "UnitedHealthcare", "Optum"], "LLY": ["Eli Lilly", "Lilly"], "OPENAI": ["OpenAI"],
+         "ANT": ["Anthropic"]}
 KINDS = ["customer %", "stake", "sells to it", "buys from it", "agreement", "rival", "store %", "platform", "mention"]
 KEEP = KINDS[:6]
 PLATFORM = re.compile(r"app stores?|google play|play store|app store|\bios\b|android|search engines?|social media|advertis|facebook|instagram|whatsapp|"

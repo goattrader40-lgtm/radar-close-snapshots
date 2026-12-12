@@ -268,7 +268,9 @@ def result_line(r):
 
 OUTLOOK = [re.compile(r"expected to be (?:between |in the range of )?\$\s?(\d[\d,.]*)\s*(billion|million)?\s*(?:and|to|-|–)\s*\$?\s?(\d[\d,.]*)\s*(billion|million)", re.I),
            re.compile(r"(?:revenue|net sales)[^.]{0,60}in the range of \$\s?(\d[\d,.]*)\s*(billion|million)?\s*(?:and|to|-|–)\s*\$?\s?(\d[\d,.]*)\s*(billion|million)", re.I),
-           re.compile(r"expected to be \$\s?(\d[\d,.]*)\s*(billion|million)", re.I)]
+           re.compile(r"expected to be \$\s?(\d[\d,.]*)\s*(billion|million)", re.I),
+           # Broadcom: "First quarter fiscal year 2027 revenue guidance of approximately $38.7 billion" (Dec 9 2026)
+           re.compile(r"revenue guidance of (?:approximately |about )?\$\s?(\d[\d,.]*)\s*(billion|million)", re.I)]
 
 
 def outlook_mid(text):
@@ -279,7 +281,7 @@ def outlook_mid(text):
         g = p.search(text or "")
         if not g:
             continue
-        if k == 2:
+        if k >= 2:
             return float(g.group(1).replace(",", "")) * u(g.group(2))
         a, b = float(g.group(1).replace(",", "")), float(g.group(3).replace(",", ""))
         return (a * u(g.group(2) or g.group(4)) + b * u(g.group(4))) / 2
@@ -586,7 +588,9 @@ def assemble(B, m, row, S, said, heard, mv, status, named=None, first=FIRST):
             e = (m.get("evidence") or {}).get(sym)             # the linked company's own annual report naming the bellwether
             st.append({"sym": sym, "tier": tier, "why": why, "mv": mv.get(sym), "named": (named or {}).get(sym),
                        "said": q1[:1] if len(v) > 2 else None, "level": 2 if tier in ("peer", "theme") else 1,
-                       "ev": {"text": e[0], "url": e[1], "form": e[2], "filed": e[3]} if e else None})
+                       # a 5th entry = the proof is in ANOTHER company's filing (the bellwether's own prospectus naming its
+                       # supplier: Anthropic's on AMD, Dec 12 2026), not the stock's own report
+                       "ev": dict({"text": e[0], "url": e[1], "form": e[2], "filed": e[3]}, **({"of": e[4]} if len(e) > 4 else {})) if e else None})
             if sym not in best or TIERS.index(tier) < TIERS.index(best[sym][0]):
                 best[sym] = (tier, why, {"topics": tp}, q1, h1)
         st.sort(key=lambda x: TIERS.index(x["tier"]))

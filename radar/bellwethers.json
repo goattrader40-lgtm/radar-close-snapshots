@@ -1,5 +1,5 @@
 {
- "_note": "The bellwether map (the user, Nov 17 2026: 'logic and rationale should be accurate linking ... it has to be very clear'). A bellwether's report moves the stocks tied to it. Every link is written out: the tier and the reason, one stock at a time. A stock of a theme with no entry here has NO link and gets no reason. Tiers: direct = a named deal with the bellwether (it owns a stake, buys from it, sells to it, or a named joint program); step = its product goes into the bellwether's systems or the data centers built around them, without a named deal between the two; rival = sells against it (good news for one can be bad for the other); spend = no tie to the bellwether itself, it moves with the same customers' AI data-center spending. Two levels are used (the user, Nov 18 2026: 'when direct link thats top top, then themes same line of business ... most rational direct link then derivatives'): level 1 = the direct ties and rivals written here; level 2 = the same theme, built by radar/event.py from your themes (the stocks of the bellwether's own theme; the main stocks of another theme its report speaks about, radar/theme_words.json). The derivatives (the step / spend entries here) stay off: their written reason is used when their theme comes up at level 2. A stock's third entry, when there, is its own list of topics (TSMC: supply; AMD: Data Center revenue). 'names' = how the bellwether's own report would name a linked company: a sentence of the report that names it is the strongest reason of all. radar/event.py reads it; the Pre-market tab's Event card and the alerts' 'why' line show it. 'evidence' = the linked company's own annual report naming the bellwether (found by radar/probe_links.py, checked by hand): [the sentence, the report's address, the form, its date]; the card links to it. A link without evidence is one the companies do not name in their reports (most suppliers call their big buyers 'Customer A'): it is written only where the deal itself is public, and its reason says so. 'alert_reasons': false = the Event card only (the user's go live, Nov 18 2026: the card first; the 'why' on the alerts stays off until they say so, after the card has read right for a few sessions). true = radar/alerts.py also ends an alert on a linked stock with the reason.",
+ "_note": "The bellwether map (the user, Nov 17 2026: 'logic and rationale should be accurate linking ... it has to be very clear'). A bellwether's report moves the stocks tied to it. Every link is written out: the tier and the reason, one stock at a time. A stock of a theme with no entry here has NO link and gets no reason. Tiers: direct = a named deal with the bellwether (it owns a stake, buys from it, sells to it, or a named joint program); step = its product goes into the bellwether's systems or the data centers built around them, without a named deal between the two; rival = sells against it (good news for one can be bad for the other); spend = no tie to the bellwether itself, it moves with the same customers' AI data-center spending. Two levels are used (the user, Nov 18 2026: 'when direct link thats top top, then themes same line of business ... most rational direct link then derivatives'): level 1 = the direct ties and rivals written here; level 2 = the same theme, built by radar/event.py from your themes (the stocks of the bellwether's own theme; the main stocks of another theme its report speaks about, radar/theme_words.json). The derivatives (the step / spend entries here) stay off: their written reason is used when their theme comes up at level 2. A stock's third entry, when there, is its own list of topics (TSMC: supply; AMD: Data Center revenue). 'names' = how the bellwether's own report would name a linked company: a sentence of the report that names it is the strongest reason of all. radar/event.py reads it; the Pre-market tab's Event card and the alerts' 'why' line show it. 'evidence' = the linked company's own annual report naming the bellwether (found by radar/probe_links.py, checked by hand): [the sentence, the report's address, the form, its date]; the card links to it. A fifth item in an evidence entry (Dec 12 2026) = the proof is in ANOTHER company's filing, named there: \"AVGO\" = Broadcom's own annual report names the supplier, \"ANT\" = Anthropic's prospectus names the deal; the card then says whose filing it is. Without it the filing is the linked stock's own. A link without evidence is one the companies do not name in their reports (most suppliers call their big buyers 'Customer A'): it is written only where the deal itself is public, and its reason says so. 'alert_reasons': false = the Event card only (the user's go live, Nov 18 2026: the card first; the 'why' on the alerts stays off until they say so, after the card has read right for a few sessions). true = radar/alerts.py also ends an alert on a linked stock with the reason.",
  "tiers": {
   "direct": "Direct tie",
   "step": "One step away",
@@ -1666,6 +1666,1719 @@
      "https://www.sec.gov/Archives/edgar/data/1030894/000103089426000011/cls-20251231.htm",
      "10-K",
      "2026-02-27"
+    ]
+   }
+  },
+  "AVGO": {
+   "name": "Broadcom",
+   "what": "Broadcom has two halves: chips and software. The chip half designs custom AI chips (it calls them XPUs) for a few very large buyers and sells the Ethernet chips that data-center switches are built on; the software half is VMware and other software for companies' own data centers. Its AI chip revenue and its guide for next quarter show how much those buyers are spending on their own chips, so its report moves its chip makers, its customers and its rivals in both halves.",
+   "lead": [
+    "ai",
+    "outlook"
+   ],
+   "relevant": "\\bAI\\b|semiconductor|accelerators?|XPUs?|custom|chips?|silicon|Ethernet|network|switch|data ?cent(er|re)|racks?|wafers?|foundry|packag|assembly|supply|capacity|lease|software|VMware|cloud|compute|gigawatt|backlog|orders?",
+   "topics": {
+    "outlook": {
+     "label": "the outlook",
+     "find": [
+      "revenue guidance of approximately",
+      "we expect q[1-4] \\d{4} consolidated revenue",
+      "outlook for the (first|second|third|fourth) quarter",
+      "revenue is expected to be"
+     ],
+     "also": [
+      "guidance",
+      "business outlook"
+     ]
+    },
+    "ai": {
+     "label": "AI chip revenue",
+     "find": [
+      "ai semiconductor revenue",
+      "ai (business|revenue)",
+      "custom (ai )?accelerators?",
+      "\\bxpus?\\b"
+     ],
+     "also": [
+      "\\bai\\b",
+      "hyperscal"
+     ]
+    },
+    "ai_guide": {
+     "label": "the AI outlook",
+     "find": [
+      "expect ai semiconductor revenue",
+      "ai semiconductor revenue (guidance|outlook)",
+      "ai[^.]{0,30}(guidance|outlook)"
+     ],
+     "also": [
+      "growth continues"
+     ]
+    },
+    "revenue": {
+     "label": "total revenue",
+     "find": [
+      "consolidated revenue",
+      "record revenue",
+      "revenue of \\$[\\d.]+ billion for the (first|second|third|fourth) quarter"
+     ],
+     "also": [
+      "net revenue"
+     ]
+    },
+    "margin": {
+     "label": "profit margin",
+     "find": [
+      "operating margin",
+      "operating income guidance",
+      "non-gaap operating income of"
+     ],
+     "also": [
+      "operating profit",
+      "operating income",
+      "gross margin"
+     ]
+    },
+    "software": {
+     "label": "VMware and infrastructure software",
+     "find": [
+      "infrastructure software (revenue|segment)",
+      "vmware",
+      "\\bvcf\\b",
+      "cloud foundation"
+     ],
+     "also": [
+      "infrastructure software",
+      "software",
+      "subscription"
+     ]
+    },
+    "networking": {
+     "label": "AI networking",
+     "find": [
+      "ai networking",
+      "ethernet",
+      "networking revenue",
+      "switch(ing)? (chips?|silicon)",
+      "network switches"
+     ],
+     "also": [
+      "networking",
+      "optical"
+     ]
+    },
+    "supply": {
+     "label": "supply",
+     "find": [
+      "tsmc",
+      "wafers?",
+      "substrates?",
+      "foundr(y|ies)",
+      "assembly and test",
+      "supply (chain|constraints?)",
+      "capacity constraints?"
+     ],
+     "also": [
+      "supply",
+      "capacity",
+      "tight",
+      "packaging"
+     ]
+    }
+   },
+   "names": {
+    "GOOGL": "Google|Alphabet",
+    "ANT": "Anthropic",
+    "TSM": "TSMC|Taiwan Semiconductor",
+    "NVDA": "NVIDIA|Nvidia",
+    "INTC": "Intel",
+    "ANET": "Arista",
+    "EXTR": "Extreme Networks",
+    "MRVL": "Marvell",
+    "CSCO": "Cisco",
+    "ALAB": "Astera",
+    "CRDO": "Credo",
+    "HPE": "HPE|Hewlett Packard",
+    "ASX": "ASE|Advanced Semiconductor Engineering|Siliconware|SPIL",
+    "AMKR": "Amkor",
+    "NTNX": "Nutanix",
+    "META": "Meta"
+   },
+   "links": [
+    {
+     "theme": "AI Chips & CPUs",
+     "topics": [
+      "ai",
+      "ai_guide",
+      "outlook"
+     ],
+     "why": "Broadcom designs custom AI chips for a few very large buyers and has TSMC make them. Its AI chip revenue is those buyers' spending on their own chips, and the other AI chip designers sell against it.",
+     "stocks": {
+      "GOOGL": [
+       "direct",
+       "Broadcom designs and supplies Google's own AI chips (TPUs): Google's spending is Broadcom's largest AI order. Not named in its annual report."
+      ],
+      "META": [
+       "direct",
+       "Broadcom designs Meta's own AI chips and supplies its networking chips: Meta's spending on its own chips is Broadcom's order. Not named in its annual report."
+      ],
+      "ANT": [
+       "direct",
+       "Anthropic's prospectus (Nov 2026) says it leases its TPU-based AI hardware from Broadcom, with rent of about $161.2B over the five-year leases. It can issue up to $42.0B of convertible notes to Broadcom to pay that rent, and Broadcom is buying about $1.0B of Anthropic shares alongside the IPO."
+      ],
+      "TSM": [
+       "direct",
+       "TSMC made about 95% of Broadcom's wafers in fiscal 2025, and Broadcom says its orders are a meaningful part of TSMC's capacity (Broadcom's annual report): more Broadcom AI chips = more TSMC wafers.",
+       [
+        "ai",
+        "ai_guide",
+        "supply"
+       ]
+      ],
+      "NVDA": [
+       "rival",
+       "NVIDIA's annual report names Broadcom among its competitors in data-center networking (switches, adapters, cables). Broadcom's custom AI chips for the cloud giants are also the main alternative to NVIDIA's own.",
+       [
+        "ai",
+        "ai_guide",
+        "networking"
+       ]
+      ],
+      "INTC": [
+       "rival",
+       "Intel's annual report says its data-center unit competes with Broadcom in designing custom chips for customers, the business behind Broadcom's AI growth."
+      ]
+     }
+    },
+    {
+     "theme": "AI Networking",
+     "topics": [
+      "networking",
+      "ai",
+      "ai_guide"
+     ],
+     "why": "Broadcom sells the Ethernet switch chips that network equipment makers build on, and counts them in its AI chip revenue. The switch makers that buy them are its customers; the other connectivity chip makers, and Cisco with its own chips, sell against it.",
+     "stocks": {
+      "ANET": [
+       "direct",
+       "Arista builds its switches on Broadcom's chips: its annual report calls Broadcom its predominant supplier of switching chips. Broadcom's networking chip sales and Arista's switch sales follow the same demand."
+      ],
+      "EXTR": [
+       "direct",
+       "Extreme Networks' annual report names Broadcom among the chip suppliers its switches are built on. No amount is given."
+      ],
+      "MRVL": [
+       "rival",
+       "Marvell's annual report lists Broadcom among its direct competitors. Both design custom chips for AI data centers and sell Ethernet switch chips, so a design won by one is business the other does not get.",
+       [
+        "ai",
+        "ai_guide",
+        "networking"
+       ]
+      ],
+      "CSCO": [
+       "rival",
+       "Cisco's annual report lists Broadcom among its competitors. Cisco builds its data-center switches on its own chips (Silicon One), against the switch makers that build on Broadcom's, such as Arista."
+      ],
+      "ALAB": [
+       "rival",
+       "Astera Labs' annual report names Broadcom among its principal competitors: both sell connection chips, such as PCIe switches, for the links inside AI servers and racks."
+      ],
+      "CRDO": [
+       "rival",
+       "Credo's annual report names Broadcom among its principal competitors: both sell the high-speed connection chips for the copper and optical links between servers and switches."
+      ]
+     }
+    },
+    {
+     "theme": "AI Servers & ODMs",
+     "topics": [
+      "revenue",
+      "software"
+     ],
+     "why": "HPE builds Broadcom's chips into its own products and, on the software side, sells against VMware.",
+     "stocks": {
+      "HPE": [
+       "direct",
+       "HPE's annual report names Broadcom as a single-source supplier of standard chips for its products, and separately lists it among the competitors of its private-cloud software (Broadcom's VMware side)."
+      ]
+     }
+    },
+    {
+     "theme": "Semi Test & Packaging",
+     "topics": [
+      "ai",
+      "ai_guide",
+      "supply"
+     ],
+     "why": "After TSMC makes the wafers, outside companies assemble and test most of Broadcom's chips: more Broadcom chips = more work for them.",
+     "stocks": {
+      "ASX": [
+       "direct",
+       "Broadcom's annual report names ASE and Siliconware, the two companies that were combined into ASE Technology, among the outside companies that assemble and test most of its chips. No share is given."
+      ],
+      "AMKR": [
+       "direct",
+       "Broadcom's annual report names Amkor among the outside companies that assemble and test most of its chips. No share is given."
+      ]
+     }
+    },
+    {
+     "theme": "AI Software & Data",
+     "topics": [
+      "software"
+     ],
+     "why": "Broadcom's software half includes VMware, the software companies use to run their own data centers (bought in November 2023). Nutanix sells against it.",
+     "stocks": {
+      "NTNX": [
+       "rival",
+       "Nutanix calls VMware by Broadcom one of its main competitors and says its chance to win customers has grown since Broadcom bought VMware in November 2023."
+      ]
+     }
+    }
+   ],
+   "evidence": {
+    "ANT": [
+     "We have guaranteed the obligations of certain of our subsidiaries that are party to AI infrastructure arrangements, as well as pursuant to agreements we entered into in connection with an equipment lease with a third-party partner, Broadcom, in March 2026 to procure specialized accelerators and associated components",
+     "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "424B4",
+     "2026-11-19"
+    ],
+    "TSM": [
+     "During fiscal year 2025, approximately 95% of the wafers manufactured by our CMs were produced by TSMC. We believe our wafer requirements represent a meaningful portion of TSMC’s total production capacity.",
+     "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
+     "10-K",
+     "2025-12-18",
+     "AVGO"
+    ],
+    "NVDA": [
+     "networking products consisting of switches, network adapters (including DPUs), and cable solutions (including optical modules) include such as AMD, Arista Networks, Broadcom, Cisco Systems, Inc., Hewlett Packard Enterprise Company, Huawei, Intel, Lumentum Holdings Inc., and Marvell Technology, Inc, as well as internal teams of system vendors and large cloud services companies",
+     "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+     "10-K",
+     "2026-02-25"
+    ],
+    "INTC": [
+     "We also compete with Broadcom in the custom ASICs development market",
+     "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm",
+     "10-K",
+     "2026-01-23"
+    ],
+    "ANET": [
+     "In particular, we are primarily reliant upon our predominant merchant silicon vendor, Broadcom, for our switching chips",
+     "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm",
+     "10-K",
+     "2026-02-17"
+    ],
+    "EXTR": [
+     "Our product development efforts also depend upon continued collaboration with our key suppliers, including our merchant silicon vendors such as Broadcom, Inc.",
+     "https://www.sec.gov/Archives/edgar/data/1078271/000119312526352872/extr-20260630.htm",
+     "10-K",
+     "2026-08-17"
+    ],
+    "MRVL": [
+     "Companies that compete directly with our businesses include, but are not limited to, Advanced Micro Devices, Inc. (“AMD”), Alchip Technologies (“Alchip”), Astera Labs, Inc., Ayar Labs, Inc. (“Ayar Labs”), Broadcom Inc. (“Broadcom”), Cisco Systems, Inc. (“Cisco”), Credo Technology Group Holding Ltd, Intel Corporation",
+     "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/mrvl-20260131.htm",
+     "10-K",
+     "2026-03-11"
+    ],
+    "CSCO": [
+     "Our competitors (in each case relative to only some of our products or services) include: Amazon Web Services LLC; Arista Networks, Inc.; Broadcom Inc.; Ciena Corporation; CrowdStrike Holdings, Inc.; Datadog Inc.; Dell Technologies Inc.",
+     "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm",
+     "10-K",
+     "2026-09-02"
+    ],
+    "ALAB": [
+     "Our principal competitors include Broadcom, Inc., Credo Technology Group Holding Ltd., Marvell Technology, Inc., Microchip Technology Inc., Montage Technology, Parade Technologies, Ltd., and Rambus, Inc.",
+     "https://www.sec.gov/Archives/edgar/data/1736297/000173629726000010/alab-20251231.htm",
+     "10-K",
+     "2026-02-20"
+    ],
+    "CRDO": [
+     "Our principal competitors with respect to our products include Broadcom Ltd., Marvell Technology, Inc. (Marvell) and Astera Labs, Inc. (Astera), as well as various cable and optical transceiver suppliers",
+     "https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm",
+     "10-K",
+     "2026-06-15"
+    ],
+    "HPE": [
+     "In some instances, our single-source suppliers (e.g., Intel and AMD as suppliers of certain x86 processors Broadcom and others for industry standard Application-Specific Standard Product, or NVIDIA for Graphics Processing Units) are also the single-source suppliers for the entire market",
+     "https://www.sec.gov/Archives/edgar/data/1645590/000164559025000130/hpe-20251031.htm",
+     "10-K",
+     "2025-12-18"
+    ],
+    "ASX": [
+     "We use third-party CMs for a significant majority of our assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.",
+     "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
+     "10-K",
+     "2025-12-18",
+     "AVGO"
+    ],
+    "AMKR": [
+     "We use third-party CMs for a significant majority of our assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.",
+     "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
+     "10-K",
+     "2025-12-18",
+     "AVGO"
+    ],
+    "NTNX": [
+     "We believe that our opportunity to increase market share has grown since VMware (now known as VMware by Broadcom), one of our main competitors, was acquired by Broadcom in November 2023",
+     "https://www.sec.gov/Archives/edgar/data/1618732/000119312526394793/ntnx-20260731.htm",
+     "10-K",
+     "2026-09-18"
+    ]
+   }
+  },
+  "TSLA": {
+   "name": "Tesla",
+   "lead": [
+    "autos",
+    "energy"
+   ],
+   "relevant": "deliver|vehicles?|model [3y]\\b|cybercab|cybertruck|semi\\b|robotaxi|\\bfsd\\b|autonom|self-driving|megapack|powerwall|energy storage|batter(y|ies)|cells?\\b|lithium|data cent(er|re)|grid|compute|chips?\\b|semiconductor|\\bfab\\b|optimus|robot|supercharg|charging|suppl(y|ier)|customers?|partner|collaborat|agreement|combination|merger",
+   "what": "Tesla sells electric cars, large batteries for the grid and for data centers (Megapack) and for homes (Powerwall), and is building a Robotaxi ride service, Optimus robots and its own AI computing and chip plant. Its deliveries, prices and margins are a reading for other electric-car makers, its battery orders for the grid and home storage makers, and its Robotaxi progress for the ride-hailing and self-driving rivals. SpaceX, run by the same CEO, is its closest tie: a Megapack customer, a small holding of Tesla's and a possible merger partner.",
+   "topics": {
+    "outlook": {
+     "label": "the outlook",
+     "find": [
+      "maximum capacity utilization",
+      "deliveries and deployments will be",
+      "hardware-related profits",
+      "capacity build-out and ramp",
+      "we expect[^.]{0,80}(profits?|volumes?|deliveries|demand|growth)"
+     ],
+     "also": [
+      "we expect",
+      "we remain focused",
+      "over time",
+      "underway"
+     ]
+    },
+    "autos": {
+     "label": "car deliveries and demand",
+     "find": [
+      "deliveries",
+      "backlog for our passenger vehicles",
+      "(attained|achieved|set)[^.]{0,30}record",
+      "production across our factories",
+      "auto volumes",
+      "vehicle production",
+      "sales volumes"
+     ],
+     "also": [
+      "vehicles?",
+      "model [3y]\\b",
+      "demand",
+      "production",
+      "factories"
+     ]
+    },
+    "margin": {
+     "label": "revenue, prices and margins",
+     "find": [
+      "gross (margin|profit)",
+      "operating (income|margin)",
+      "average selling price",
+      "total quarterly revenue",
+      "regulatory credit",
+      "cost of manufacturing"
+     ],
+     "also": [
+      "revenue",
+      "profit",
+      "tariff",
+      "pricing"
+     ]
+    },
+    "energy": {
+     "label": "energy storage (Megapack, Powerwall)",
+     "find": [
+      "energy storage",
+      "megapacks?",
+      "megafactory",
+      "energy generation and storage",
+      "powerwall",
+      "storage deploy(ed|ments?)",
+      "order rate"
+     ],
+     "also": [
+      "backlog",
+      "gwh",
+      "demand"
+     ]
+    },
+    "datacenter": {
+     "label": "batteries for data centers and the grid",
+     "find": [
+      "data cent(er|re)",
+      "si infrastructure demand",
+      "grid constraints",
+      "power availability"
+     ],
+     "also": [
+      "grid",
+      "megapack",
+      "energy storage",
+      "demand"
+     ]
+    },
+    "robotaxi": {
+     "label": "Robotaxi",
+     "find": [
+      "robotaxi",
+      "cybercabs?",
+      "unsupervised",
+      "robotaxi (rides|service)"
+     ],
+     "also": [
+      "miles",
+      "grew",
+      "growth",
+      "ride-?hail",
+      "wait times"
+     ]
+    },
+    "fsd": {
+     "label": "self-driving software (FSD)",
+     "find": [
+      "\\bfsd\\b",
+      "full self-driving",
+      "autonomy software"
+     ],
+     "also": [
+      "subscriptions?",
+      "approvals?",
+      "regulators",
+      "supervised"
+     ]
+    },
+    "robots": {
+     "label": "Optimus robots",
+     "find": [
+      "optimus",
+      "humanoid",
+      "\\bbots\\b"
+     ],
+     "also": [
+      "robotics",
+      "fremont",
+      "production"
+     ]
+    },
+    "compute": {
+     "label": "AI computing and its own chip plant",
+     "find": [
+      "training compute",
+      "si compute",
+      "\\d ?mw of (si |ai )?(training )?compute",
+      "austin fab",
+      "semiconductor manufacturing",
+      "cortex",
+      "capex spend"
+     ],
+     "also": [
+      "\\bsi\\b",
+      "super intelligence",
+      "compute",
+      "\\bmw\\b",
+      "infrastructure",
+      "capex"
+     ]
+    },
+    "battery": {
+     "label": "battery supply",
+     "find": [
+      "battery availability",
+      "securing future supply",
+      "limiting factor",
+      "battery (cell )?manufacturing",
+      "\\blfp\\b|4680|cathode|lithium refining"
+     ],
+     "also": [
+      "batter(y|ies)",
+      "cells",
+      "supply"
+     ]
+    }
+   },
+   "names": {
+    "SPCX": "SpaceX|Space Exploration|xAI|Grok",
+    "UBER": "Uber",
+    "LYFT": "Lyft",
+    "MBLY": "Mobileye",
+    "LI": "Li Auto",
+    "XPEV": "XPeng|Xpeng|XPENG",
+    "FLNC": "Fluence",
+    "ENPH": "Enphase",
+    "SEDG": "SolarEdge",
+    "STM": "STMicroelectronics|STMicro",
+    "INTC": "Intel"
+   },
+   "links": [
+    {
+     "theme": "Space",
+     "topics": [
+      "energy",
+      "datacenter",
+      "compute"
+     ],
+     "why": "SpaceX is Tesla's sister company under the same CEO: it buys Tesla's Megapack batteries, plans a chip plant (Terafab) with Tesla, and the two boards are weighing a combination.",
+     "stocks": {
+      "SPCX": [
+       "direct",
+       "SpaceX's report for the third quarter of 2026 says its board and Tesla's have each formed a special committee to evaluate combining the two companies (announced October 20, 2026; nothing is decided). SpaceX also bought $480 million of Tesla's Megapack batteries in the first nine months of 2026, and Tesla holds a small stake in SpaceX."
+      ]
+     }
+    },
+    {
+     "theme": "AI Chips & CPUs",
+     "topics": [
+      "compute"
+     ],
+     "why": "Tesla is building its own chip plant in Austin. SpaceX's prospectus calls the project Terafab, a chip manufacturing initiative with Tesla and Intel.",
+     "stocks": {
+      "INTC": [
+       "direct",
+       "SpaceX's prospectus (June 2026) says Terafab is a chip manufacturing initiative with Tesla and Intel. Tesla's and Intel's own reports do not name each other, so this rests on SpaceX's words alone."
+      ]
+     }
+    },
+    {
+     "theme": "Internet Platforms",
+     "topics": [
+      "robotaxi",
+      "fsd"
+     ],
+     "why": "Tesla runs its own Robotaxi ride service in Austin on its own self-driving software. The ride-hailing apps name it as a competitor: fast Robotaxi growth is a threat to them, a stumble is relief.",
+     "stocks": {
+      "UBER": [
+       "rival",
+       "Uber's annual report names Tesla, with Waymo and Zoox, as a developer of self-driving cars that it expects to compete with it in rides, delivery or freight. Tesla's Robotaxi rides are that competition."
+      ],
+      "LYFT": [
+       "rival",
+       "Lyft's annual report lists Tesla, with Waymo, Zoox, Baidu and Bolt, among the companies whose self-driving ride services compete with it or may in the future."
+      ]
+     }
+    },
+    {
+     "theme": "Future Mobility (Robotaxi & Air Taxi)",
+     "topics": [
+      "robotaxi",
+      "fsd",
+      "robots"
+     ],
+     "why": "Self-driving technology: Tesla builds its own for its cars and its Robotaxi service, against the companies that sell such systems to other carmakers.",
+     "stocks": {
+      "MBLY": [
+       "rival",
+       "Mobileye sells self-driving and driver-assist systems to other carmakers; Tesla builds its own. Mobileye's annual report names Tesla as a competitor in robotaxi services and in self-driving cars for consumers."
+      ]
+     }
+    },
+    {
+     "theme": "China EV",
+     "topics": [
+      "autos",
+      "margin",
+      "outlook"
+     ],
+     "why": "Tesla builds cars in Shanghai and sells against them in China. Its deliveries, prices and margins show how hard the fight for the same buyers is.",
+     "stocks": {
+      "LI": [
+       "rival",
+       "Li Auto's annual report says Tesla holds a dominant position in China for new-energy cars priced above RMB 200,000, the price range Li Auto itself focuses on."
+      ],
+      "XPEV": [
+       "rival",
+       "XPeng's annual report gives Tesla's wholly owned Shanghai factory as its example of a foreign EV competitor in China, and says this could increase its competition and reduce its pricing advantage."
+      ]
+     }
+    },
+    {
+     "theme": "Solar & Clean Energy",
+     "topics": [
+      "energy",
+      "datacenter"
+     ],
+     "why": "Tesla's energy business (Megapack for the grid and data centers, Powerwall and solar for homes) sells against these battery and solar-equipment makers. Record Tesla orders can mean a strong market for all, or business taken from them.",
+     "stocks": {
+      "FLNC": [
+       "rival",
+       "Fluence builds large battery systems for the grid, the same business as Tesla's Megapack. Its annual report names Tesla first among its key competitors.",
+       [
+        "energy",
+        "datacenter"
+       ]
+      ],
+      "ENPH": [
+       "rival",
+       "Enphase's annual report names Tesla first among its competitors in home batteries (Tesla's Powerwall), and also among its competitors in solar inverters and EV chargers.",
+       [
+        "energy"
+       ]
+      ],
+      "SEDG": [
+       "rival",
+       "SolarEdge's annual report names Tesla as a competitor in the North American home solar market, where Tesla sells its own inverter with its solar and Powerwall systems.",
+       [
+        "energy"
+       ]
+      ]
+     }
+    },
+    {
+     "theme": "Analog & Auto Semis",
+     "topics": [
+      "autos",
+      "outlook"
+     ],
+     "why": "Chips that go into Tesla's cars and other products: the more Tesla builds, the more it buys.",
+     "stocks": {
+      "STM": [
+       "direct",
+       "STMicro's annual report names Tesla among its ten major customers (the list, in alphabetical order, also has SpaceX). It does not say how much Tesla buys."
+      ]
+     }
+    }
+   ],
+   "evidence": {
+    "SPCX": [
+     "As announced on our earnings call on October 20, 2026, our board of directors has formed a special committee to evaluate a potential combination between SpaceX and Tesla, Inc. (\"Tesla\"). The board of directors of Tesla has also formed a special committee.",
+     "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm",
+     "10-Q",
+     "2026-10-22"
+    ],
+    "UBER": [
+     "Several companies, including Waymo, Tesla, and Zoox (a subsidiary of Amazon), are developing autonomous vehicle technologies in the United States, either alone or through collaborations with car manufacturers, as are similar companies globally, and we expect that they will use such technology to further compete with us in the mobility, delivery, or logistics industries",
+     "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+     "10-K",
+     "2026-02-13"
+    ],
+    "LYFT": [
+     "There are also a number of companies developing and introducing AV technology and TaaS offerings that either are competing with us or may compete with us in the future, including Alphabet (Waymo), Amazon (Zoox), Baidu, Bolt, and Tesla as well as many other technology companies and automobile manufacturers and suppliers",
+     "https://www.sec.gov/Archives/edgar/data/1759509/000162828026006960/lyft-20251231.htm",
+     "10-K",
+     "2026-02-11"
+    ],
+    "MBLY": [
+     "AMaaS competitors include Cruise, Tesla, Motional, Waymo, NVIDIA, Yandex, and Zoox in the United States and Europe and Auto X, Baidu, Deeproute.ai, Didi Chuxing, Momenta, Pony.ai and WeRide in China. Consumer AV competitors include Sony and Tesla, who are developing self-driving vehicles for consumers",
+     "https://www.sec.gov/Archives/edgar/data/1910139/000110465926014300/mbly-20251227x10k.htm",
+     "10-K",
+     "2026-02-12"
+    ],
+    "LI": [
+     "For example, we believe that BYD has a dominant market share in the NEV market, in particular for NEVs priced under RMB200,000 (US$28,600), and Tesla holds a dominant position in the segment for NEVs priced above RMB 200,000 (US$28,600)",
+     "https://www.sec.gov/Archives/edgar/data/1791706/000110465926041705/li-20251231x20f.htm",
+     "20-F",
+     "2026-04-10"
+    ],
+    "XPEV": [
+     "As a result, foreign EV competitors could build wholly-owned facilities in China without the need for a domestic joint venture partner. For example, Tesla has constructed the Tesla Giga Shanghai factory in Shanghai without a joint venture partner. These changes could increase our competition and reduce our pricing advantage",
+     "https://www.sec.gov/Archives/edgar/data/1810997/000119312526157849/d36361d20f.htm",
+     "20-F",
+     "2026-04-16"
+    ],
+    "FLNC": [
+     "Our key competitors currently include, but are not limited to, Tesla, Inc., Sungrow, Contemporary Amperex Technology Co., Limited (CATL), LG, Wartsila (including through its new joint venture Valo), and BYD Company Limited",
+     "https://www.sec.gov/Archives/edgar/data/1868941/000186894126000057/flnc-20260930.htm",
+     "10-K",
+     "2026-11-23"
+    ],
+    "ENPH": [
+     "Competitors in the storage market include Tesla, SolarEdge, Huawei, BYD Company Limited (“BYD”), Franklin Solar Battery and other producers of battery cells and integrated storage systems. Competitors in the EV charger market include Wallbox N.V., ChargePoint Holdings, Inc., Tesla and EVBox Group, among others",
+     "https://www.sec.gov/Archives/edgar/data/1463101/000146310126000013/enph-20251231.htm",
+     "10-K",
+     "2026-02-17"
+    ],
+    "SEDG": [
+     "In the North American residential market, we compete with manufacturers such as Tesla Inc. with traditional string-based solutions, as well as microinverter manufacturers such as Enphase Energy, Inc",
+     "https://www.sec.gov/Archives/edgar/data/1419612/000117891326000632/zk2634374.htm",
+     "10-K",
+     "2026-02-25"
+    ],
+    "STM": [
+     "Our major customers include (in alphabetical order) Apple, Bosch, Continental, Denso, HP, Mobileye, Samsung, SpaceX, Tesla and Vitesco",
+     "https://www.sec.gov/Archives/edgar/data/932787/000093278726000009/stm-20251231.htm",
+     "20-F",
+     "2026-02-26"
+    ],
+    "INTC": [
+     "The addition of Terafab, a chip manufacturing initiative with Tesla and Intel, aims to further extend our vertical integration to chip design and manufacturing to alleviate potential future chip shortages at SpaceX, optimize compute performance, and potentially reduce overall compute costs",
+     "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+     "424B4",
+     "2026-06-12",
+     "SPCX"
+    ]
+   }
+  },
+  "SPCX": {
+   "name": "SpaceX",
+   "what": "SpaceX is three businesses in one stock: rocket launches (Falcon 9, Starship), Starlink satellite internet, and AI (the former xAI: the Grok models and the COLOSSUS data centers, whose computing power it also rents to other AI companies). Its report is a reading for the other space and satellite stocks, for the phone companies Starlink works with or sells against, and for the suppliers, customers and rivals of its AI data centers.",
+   "lead": [
+    "si",
+    "connectivity"
+   ],
+   "relevant": "launch|rocket|starship|falcon|satellite|starlink|spectrum|mobile|broadband|connectivity|compute|data ?cent(er|re)|GPUs?|chips?|\\bAI\\b|\\bSI\\b|super intelligence|cloud|capacity|gigawatt|\\bGW\\b|power|megapack|agreement|contract|partner|compet|combination|invest",
+   "topics": {
+    "si": {
+     "label": "AI revenue (the Super Intelligence segment)",
+     "find": [
+      "\\bsi revenues? (were|was|of)",
+      "\\bsi revenues?",
+      "super intelligence",
+      "\\bsi solutions",
+      "\\bsi segment"
+     ],
+     "also": [
+      "\\bsi income from operations",
+      "\\bsi adjusted ebitda",
+      "grok",
+      "cursor",
+      "\\bsi\\b"
+     ]
+    },
+    "cloud": {
+     "label": "computing power rented to other AI companies",
+     "find": [
+      "cloud services agreements?",
+      "third-party customers",
+      "si infrastructure capacity"
+     ],
+     "also": [
+      "services agreements?",
+      "pipeline",
+      "capacity"
+     ]
+    },
+    "compute": {
+     "label": "its AI data centers",
+     "find": [
+      "nameplate compute",
+      "colossus",
+      "compute infrastructure",
+      "\\d(\\.\\d)? ?gw\\b",
+      "gigawatts?"
+     ],
+     "also": [
+      "buildout",
+      "build-out",
+      "data ?cent(er|re)s?",
+      "gpus?",
+      "compute"
+     ]
+    },
+    "connectivity": {
+     "label": "Starlink (the Connectivity segment)",
+     "find": [
+      "connectivity revenues? (were|was|of)",
+      "connectivity revenues?",
+      "connectivity segment",
+      "consumer subscribers",
+      "\\barpu\\b",
+      "enterprise subscribers"
+     ],
+     "also": [
+      "connectivity adjusted ebitda",
+      "starlink",
+      "connectivity",
+      "broadband"
+     ]
+    },
+    "mobile": {
+     "label": "Starlink Mobile and spectrum",
+     "find": [
+      "starlink mobile",
+      "spectrum",
+      "\\d+ ?mhz",
+      "megahertz",
+      "direct[- ]to[- ]cell",
+      "fcc licenses?"
+     ],
+     "also": [
+      "mobile",
+      "licenses?"
+     ]
+    },
+    "aviation": {
+     "label": "Starlink on planes and ships",
+     "find": [
+      "aviation partnerships?",
+      "aircraft",
+      "airlines?",
+      "in-flight",
+      "cruise",
+      "vessels?"
+     ],
+     "also": [
+      "aviation",
+      "maritime"
+     ]
+    },
+    "launch": {
+     "label": "rocket launches (the Space segment)",
+     "find": [
+      "space revenues? (were|was|of)",
+      "space revenues?",
+      "customer launch(es)?",
+      "launch services revenues?",
+      "launch pipeline",
+      "national security space launch",
+      "space segment"
+     ],
+     "also": [
+      "launch(es|ed)?",
+      "falcon",
+      "nasa",
+      "missions?"
+     ]
+    },
+    "starship": {
+     "label": "Starship",
+     "find": [
+      "starship",
+      "starbase"
+     ],
+     "also": [
+      "lunar",
+      "v3 satellites",
+      "spaceport"
+     ]
+    },
+    "tesla": {
+     "label": "Tesla and the Terafab chip plan",
+     "find": [
+      "tesla",
+      "terafab",
+      "macrohard",
+      "megapacks?",
+      "special committee",
+      "potential combination",
+      "business combination"
+     ],
+     "also": []
+    }
+   },
+   "names": {
+    "ECHO": "EchoStar",
+    "RKLB": "Rocket Lab",
+    "ASTS": "AST SpaceMobile",
+    "GSAT": "Globalstar",
+    "VSAT": "Viasat|ViaSat",
+    "IRDM": "Iridium",
+    "FLY": "Firefly",
+    "LUNR": "Intuitive Machines",
+    "VOYG": "Voyager Technologies|Starlab",
+    "TMUS": "T-Mobile",
+    "CRWV": "CoreWeave|Coreweave",
+    "NBIS": "Nebius",
+    "IREN": "IREN",
+    "ANT": "Anthropic",
+    "GOOGL": "Google|Alphabet",
+    "NVDA": "NVIDIA|Nvidia",
+    "INTC": "Intel",
+    "TSLA": "Tesla",
+    "SEI": "Solaris",
+    "BA": "Boeing|United Launch Alliance|ULA",
+    "STM": "STMicroelectronics|STMicro",
+    "RBC": "RBC Bearings"
+   },
+   "links": [
+    {
+     "theme": "Space",
+     "topics": [
+      "launch",
+      "starship",
+      "connectivity",
+      "mobile"
+     ],
+     "why": "SpaceX sells rocket launches (Falcon 9, Starship) and Starlink satellite internet. The other space stocks either pay it to launch their spacecraft, compete with its rockets or with Starlink, or, in EchoStar's case, are selling it spectrum for SpaceX shares.",
+     "stocks": {
+      "ECHO": [
+       "direct",
+       "EchoStar is selling SpaceX its spectrum licenses for about $19.6 billion, of which about $11.1 billion is to be paid in about 261.8 million SpaceX shares (SpaceX's latest quarterly report): once the sale closes EchoStar will hold those SpaceX shares, so its stock moves with SpaceX's. Its satellite internet also competes with Starlink.",
+       [
+        "mobile",
+        "connectivity"
+       ]
+      ],
+      "RKLB": [
+       "rival",
+       "Rocket Lab's annual report names SpaceX among its main launch competitors. SpaceX's prospectus lists Rocket Lab as a competitor that flies small rockets and is expanding into medium-lift payloads.",
+       [
+        "launch",
+        "starship"
+       ]
+      ],
+      "ASTS": [
+       "rival",
+       "AST SpaceMobile builds satellites that connect straight to ordinary phones, the same service as Starlink Mobile: each company's filing names the other as a competitor.",
+       [
+        "mobile"
+       ]
+      ],
+      "GSAT": [
+       "direct",
+       "Globalstar pays SpaceX to launch its new satellites (launch agreements of August 2023 and June 2025). Its satellite-to-phone service also competes with Starlink Mobile: each company names the other as a competitor.",
+       [
+        "launch",
+        "mobile"
+       ]
+      ],
+      "VSAT": [
+       "rival",
+       "Viasat sells satellite internet to airlines, ships and governments and names SpaceX as a competitor in each. Its annual report says customers moving to low-orbit services, including Starlink, are disrupting its traditional satellite business.",
+       [
+        "aviation",
+        "connectivity"
+       ]
+      ],
+      "IRDM": [
+       "rival",
+       "Iridium's annual report says SpaceX's plan for a worldwide satellite-to-phone service, on the spectrum it agreed to buy in September 2025, could significantly increase competition for parts of Iridium's business.",
+       [
+        "mobile"
+       ]
+      ],
+      "FLY": [
+       "direct",
+       "Firefly's annual report calls SpaceX a strategic partner for payload processing and launch vehicles: its Blue Ghost moon lander flew on a SpaceX Falcon 9. Firefly's own rockets also compete with SpaceX for launches (SpaceX's prospectus lists it as a competitor).",
+       [
+        "launch",
+        "starship"
+       ]
+      ],
+      "LUNR": [
+       "direct",
+       "Intuitive Machines' annual report names SpaceX as its launch provider: each of its missions waits on a SpaceX launch.",
+       [
+        "launch",
+        "starship"
+       ]
+      ],
+      "VOYG": [
+       "direct",
+       "Starlab, the commercial space station venture that Voyager leads and majority-owns, has a launch contract on SpaceX's Starship (Voyager's annual report): Starship's progress is on Starlab's path to orbit.",
+       [
+        "starship",
+        "launch"
+       ]
+      ]
+     }
+    },
+    {
+     "theme": "Telecom",
+     "topics": [
+      "mobile",
+      "connectivity"
+     ],
+     "why": "Starlink connects ordinary phones from space through a carrier (T-Mobile in the U.S.), and sells home and business internet against the phone and cable networks. SpaceX is also buying spectrum for its Starlink Mobile plans.",
+     "stocks": {
+      "TMUS": [
+       "direct",
+       "T-Mobile is Starlink's U.S. carrier partner for satellite-to-phone service (SpaceX's prospectus names it). The same prospectus also lists T-Mobile among the networks Starlink's home internet competes with."
+      ]
+     }
+    },
+    {
+     "theme": "Neoclouds & AI Hosting",
+     "topics": [
+      "cloud",
+      "compute",
+      "si"
+     ],
+     "why": "SpaceX now rents out computing power from its own AI data centers (COLOSSUS) under cloud services agreements. That makes it a competitor of the AI clouds.",
+     "stocks": {
+      "CRWV": [
+       "rival",
+       "SpaceX's prospectus says renting out its spare computing power could make it a competitor of AI clouds such as CoreWeave: both rent computing power to AI companies."
+      ],
+      "NBIS": [
+       "rival",
+       "SpaceX's prospectus says renting out its spare computing power could make it a competitor of AI clouds such as Nebius: both rent computing power to AI companies."
+      ],
+      "IREN": [
+       "rival",
+       "IREN's annual report names SpaceX among the specialized AI clouds it competes with for customers."
+      ]
+     }
+    },
+    {
+     "theme": "AI Software & Data",
+     "topics": [
+      "cloud",
+      "si",
+      "compute"
+     ],
+     "why": "The AI model makers. Anthropic is a named customer of SpaceX's data centers and Google is a SpaceX shareholder; both also sell AI models against SpaceX's Grok.",
+     "stocks": {
+      "ANT": [
+       "direct",
+       "Anthropic rents computing power from SpaceX's AI arm: its prospectus says it agreed to spend up to $120.5 billion over terms running into 2029, about $3.1 billion a month once all capacity is delivered (expected December 2026). After an initial period either side can cancel on notice, so the full amount is not guaranteed. SpaceX also names Anthropic among Grok's main competitors.",
+       [
+        "cloud",
+        "si"
+       ]
+      ],
+      "GOOGL": [
+       "direct",
+       "Google is a SpaceX shareholder: SpaceX's prospectus names it among the existing investors with registration rights (the size of the stake is not given). The prospectus also names Google among the main AI competitors of SpaceX's Grok.",
+       [
+        "si"
+       ]
+      ]
+     }
+    },
+    {
+     "theme": "AI Chips & CPUs",
+     "topics": [
+      "compute",
+      "cloud",
+      "tesla"
+     ],
+     "why": "SpaceX's AI data centers run on NVIDIA chips today, and SpaceX plans its own chip factory, Terafab, with Tesla and Intel.",
+     "stocks": {
+      "NVDA": [
+       "direct",
+       "SpaceX's prospectus says the computing power it rents out at its COLOSSUS data centers includes about 325,000 NVIDIA GPUs: its AI build-out runs on NVIDIA chips, so its data-center spending is NVIDIA demand. Anthropic's prospectus also says the computing it rents from SpaceX is powered by NVIDIA GPUs.",
+       [
+        "compute",
+        "cloud"
+       ]
+      ],
+      "INTC": [
+       "direct",
+       "Intel joined Terafab, the chip factory SpaceX and Tesla plan, in April 2026 to help design, make and package its chips (SpaceX's prospectus). It is a plan, not a binding contract yet: the prospectus says neither Tesla nor Intel is obliged to stay in the project.",
+       [
+        "tesla",
+        "compute"
+       ]
+      ]
+     }
+    },
+    {
+     "theme": "Data Center Power & Cooling",
+     "topics": [
+      "compute",
+      "tesla"
+     ],
+     "why": "SpaceX's AI data centers use Tesla's Megapack batteries. The two companies share a CEO and are tied by a shareholding, joint projects and a possible combination.",
+     "stocks": {
+      "TSLA": [
+       "direct",
+       "Each company's board has formed a special committee to look at closer ties, up to a business combination (both companies' latest quarterly reports). Tesla is also a small SpaceX shareholder, sells it Megapack batteries for its AI data centers, and is its partner in the planned Terafab chip factory.",
+       [
+        "tesla",
+        "compute"
+       ]
+      ]
+     }
+    },
+    {
+     "theme": "Small-cap Oilfield Services",
+     "topics": [
+      "compute"
+     ],
+     "why": "Power for SpaceX's AI data centers, which were brought online almost entirely on power generated on site.",
+     "stocks": {
+      "SEI": [
+       "direct",
+       "Solaris and SpaceX's AI arm set up a joint venture, Stateline Power, in April 2025 to supply off-grid power to a SpaceX data-center campus under a long-term equipment rental (SpaceX's prospectus). Solaris owns the majority of the venture and SpaceX the rest."
+      ]
+     }
+    },
+    {
+     "theme": "Aerospace & Defense",
+     "topics": [
+      "launch",
+      "starship"
+     ],
+     "why": "The established defense and space contractors compete with SpaceX for government launch and space work.",
+     "stocks": {
+      "BA": [
+       "rival",
+       "Boeing's annual report names SpaceX as one of the five main competitors of its defense and space unit. Boeing and Lockheed Martin also jointly own United Launch Alliance, which SpaceX's prospectus names as an established launch competitor."
+      ]
+     }
+    },
+    {
+     "theme": "Analog & Auto Semis",
+     "topics": [
+      "connectivity",
+      "launch"
+     ],
+     "why": "A chip supplier that names SpaceX as a customer.",
+     "stocks": {
+      "STM": [
+       "direct",
+       "STMicro's annual report lists SpaceX among its ten major customers (next to Apple, Samsung and Tesla). It does not say which SpaceX products its chips go into."
+      ]
+     }
+    },
+    {
+     "theme": "Aerospace Supply Chain",
+     "topics": [
+      "launch",
+      "starship"
+     ],
+     "why": "A parts supplier that names SpaceX as a customer.",
+     "stocks": {
+      "RBC": [
+       "direct",
+       "RBC Bearings' annual report lists SpaceX among its largest aerospace and defense customers (with Boeing, Airbus, Lockheed Martin and Blue Origin)."
+      ]
+     }
+    }
+   ],
+   "evidence": {
+    "ECHO": [
+     "The total consideration for the acquisition of the Spectrum Licenses is approximately $19.6 billion, consisting of (i) approximately $11.1 billion in equity, payable through the issuance of approximately 261.8 million shares of the Company’s Class A common stock at a fixed value of $42.40 per share, and (ii) up to $8.5 billion related to the payoff of designated EchoStar debt, with any shortfall below $8.5 billion to be paid in cash.",
+     "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm",
+     "10-Q",
+     "2026-10-22",
+     "SPCX"
+    ],
+    "RKLB": [
+     "companies providing dedicated and rideshare launch vehicles to deliver payloads to generic and custom planes/inclinations and altitude trajectories, such as Northrop Grumman, SpaceX, United Launch Alliance (a joint venture between Lockheed Martin Corporation and The Boeing Company), Firefly, Blue Origin, and established Russian, Indian, Chinese, European and Japanese launch providers;",
+     "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000013/rklb-20251231.htm",
+     "10-K",
+     "2026-02-26"
+    ],
+    "ASTS": [
+     "We face competition from existing and new companies including SpaceX’s Starlink, which is developing satellite communications technology using LEO constellations to provide competitive services in the direct-to-device segment of the mobile satellite services industry.",
+     "https://www.sec.gov/Archives/edgar/data/1780312/000178031226000006/asts-20251231.htm",
+     "10-K",
+     "2026-03-02"
+    ],
+    "GSAT": [
+     "In each of August 2023 and June 2025, we entered into a Launch Services Agreement with Space Exploration Technologies Corp. (“SpaceX”) and certain related ancillary agreements (collectively, the “Launch Services Agreements”), providing for two launches of the replacement satellites that we are acquiring pursuant to the 2022 satellite procurement agreement with MDA Space.",
+     "https://www.sec.gov/Archives/edgar/data/1366868/000136686826000012/gsat-20251231.htm",
+     "10-K",
+     "2026-02-27"
+    ],
+    "VSAT": [
+     "For example, the traditional GEO satellite communications industry is experiencing significant disruption from customers' increasing adoption of LEO services, including Starlink, as well as increased reliance on other forms of data transmission, including Wi-Fi and cellular data services.",
+     "https://www.sec.gov/Archives/edgar/data/797721/000119312526248290/vsat-20260331.htm",
+     "10-K",
+     "2026-05-29"
+    ],
+    "IRDM": [
+     "In September 2025, SpaceX signed an agreement to acquire certain rights and licenses to an aggregate of 50MHz of S-band spectrum, and announced plans to develop a global satellite D2D service using the acquired spectrum. Although development of such a D2D service using the acquired spectrum faces regulatory, technical and business hurdles, if successfully deployed, it could significantly increase competition to portions of our business.",
+     "https://www.sec.gov/Archives/edgar/data/1418819/000141881926000009/irdm-20251231.htm",
+     "10-K",
+     "2026-02-12"
+    ],
+    "FLY": [
+     "SpaceX: We also have a strong strategic partnership with SpaceX for payload processing facilities and launch vehicles. Most recently, our Blue Ghost lander was launched on a SpaceX Falcon 9 rocket, ensuring a smooth start to our groundbreaking lunar mission.",
+     "https://www.sec.gov/Archives/edgar/data/1860160/000119312526116309/fly-20251231.htm",
+     "10-K",
+     "2026-03-20"
+    ],
+    "LUNR": [
+     "Prior to commencing missions, we must complete internal integration activities as well as launch vehicle integration with our launch provider, SpaceX.",
+     "https://www.sec.gov/Archives/edgar/data/1844452/000162828026019865/lunr-20251231.htm",
+     "10-K",
+     "2026-03-19"
+    ],
+    "VOYG": [
+     "Starlab JV partners include Airbus, Mitsubishi, MDA Space and Palantir as equity partners, and Hilton, Northrop Grumman and The Ohio State University as strategic partners. Starlab has secured a launch contract with SpaceX’s Starship launch vehicle.",
+     "https://www.sec.gov/Archives/edgar/data/1788060/000162828026016543/voyg-20251231.htm",
+     "10-K",
+     "2026-03-10"
+    ],
+    "TMUS": [
+     "We partner with MNOs including major wireless carriers like T-Mobile in the United States, and other international operators including One NZ, Optus, Telstra, Rogers, KDDI, Salt, Entel, Kyivstar, and VMO2.",
+     "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+     "424B4",
+     "2026-06-12",
+     "SPCX"
+    ],
+    "CRWV": [
+     "As we continue to build out our AI compute infrastructure, we intend to sell our excess capacity by offering it to a limited number of third parties and intend to continue to explore monetizing excess capacity, potentially positioning us to emerge as a competitor to AI cloud providers such as Coreweave and Nebius as well as hyperscalers.",
+     "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+     "424B4",
+     "2026-06-12",
+     "SPCX"
+    ],
+    "NBIS": [
+     "As we continue to build out our AI compute infrastructure, we intend to sell our excess capacity by offering it to a limited number of third parties and intend to continue to explore monetizing excess capacity, potentially positioning us to emerge as a competitor to AI cloud providers such as Coreweave and Nebius as well as hyperscalers.",
+     "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+     "424B4",
+     "2026-06-12",
+     "SPCX"
+    ],
+    "IREN": [
+     "As a global AI Cloud Services provider, we compete with hyperscalers, including Amazon Web Services, Google Cloud, Microsoft Azure and Oracle Cloud, as well as specialized AI Cloud Services providers, including CoreWeave, Nebius, Crusoe, Lambda, Nscale, SpaceX and others.",
+     "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/iren-20260630.htm",
+     "10-K",
+     "2026-08-27"
+    ],
+    "ANT": [
+     "Under the SpaceXAI Arrangements, we agreed to spend an aggregate of up to $120.5 billion over terms extending into 2029, consisting of approximately $3.1 billion in the aggregate per month once all capacity has been delivered, which we expect in December 2026, with different fees during capacity ramping periods.",
+     "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "424B4",
+     "2026-11-19"
+    ],
+    "GOOGL": [
+     "Certain existing investors in our equity securities, including entities affiliated with Elon Musk, Google, Valor, and DFJ Growth, are party to an Amended and Restated Investors’ Rights Agreement, dated as of August 4, 2020 (the “Investors’ Rights Agreement”).",
+     "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+     "424B4",
+     "2026-06-12",
+     "SPCX"
+    ],
+    "NVDA": [
+     "Compute capacity provided includes approximately 325,000 NVIDIA GPUs, backed by hyperscale-class CPUs, exabyte-scale storage and high-speed networking and interconnects purpose-built for AI workloads.",
+     "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+     "424B4",
+     "2026-06-12",
+     "SPCX"
+    ],
+    "INTC": [
+     "Intel joined the project in April 2026 and is expected to contribute its expertise in designing, fabricating, and packaging ultra-high performance chips to help Terafab scale.",
+     "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+     "424B4",
+     "2026-06-12",
+     "SPCX"
+    ],
+    "TSLA": [
+     "The Tesla board of directors has formed a special committee (the “Special Committee”) comprising disinterested directors to explore deepening Tesla’s relationship with SpaceX, which could be through certain arrangements including without limitation a business combination (a “Transaction”).",
+     "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+     "10-Q",
+     "2026-10-22"
+    ],
+    "SEI": [
+     "In April 2025, the Company, through its wholly-owned subsidiary CTC Property LLC (“CTC”), entered into a joint venture Stateline Power, LLC (“Stateline”), with Solaris Power Solutions Stateline, LLC (“Stateline Power Solutions”), a wholly owned subsidiary of Solaris Energy Infrastructure, Inc. (“Solaris”). Stateline was formed to provide off-grid power to CTC’s data center campus pursuant to a long-term equipment rental arrangement.",
+     "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+     "424B4",
+     "2026-06-12",
+     "SPCX"
+    ],
+    "BA": [
+     "BDS faces strong competition primarily from General Dynamics Corporation, Lockheed Martin Corporation, Northrop Grumman Corporation, RTX Corporation and SpaceX.",
+     "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+     "10-K",
+     "2026-01-30"
+    ],
+    "STM": [
+     "Our major customers include (in alphabetical order) Apple, Bosch, Continental, Denso, HP, Mobileye, Samsung, SpaceX, Tesla and Vitesco.",
+     "https://www.sec.gov/Archives/edgar/data/932787/000093278726000009/stm-20251231.htm",
+     "20-F",
+     "2026-02-26"
+    ],
+    "RBC": [
+     "Our largest Aerospace & Defense customers include the DOD, Boeing, Airbus, Newport News Shipbuilding, Lockheed Martin, Northrop Grumman, Raytheon, Blue Origin and SpaceX and various aftermarket distributors including National Precision Bearing.",
+     "https://www.sec.gov/Archives/edgar/data/1324948/000121390026057626/ea0288814-10k_rbcbear.htm",
+     "10-K",
+     "2026-05-15"
+    ]
+   }
+  },
+  "ANT": {
+   "name": "Anthropic",
+   "what": "Anthropic makes the Claude AI models and sells them to companies by usage, directly and through the Amazon, Google and Microsoft clouds. Its revenue growth is a direct reading of how fast companies are adopting AI. Almost all of its roughly $900 billion of signed commitments are for computing, so what it says about demand, capacity and spending is a reading for the clouds, chip makers and data-center companies it buys from, and for its rivals in AI models.",
+   "lead": [
+    "revenue",
+    "commitments"
+   ],
+   "relevant": "data ?cent(er|re)|capital expenditures|capex|infrastructure|capacity|cloud|\\bAI\\b|chips?|silicon|GPUs?|TPUs?|accelerators?|memory|compute|gigawatt|power|servers?|network|backlog|lease|commit|agreed to spend|invest|common stock|partner|compet|Claude|models?",
+   "topics": {
+    "revenue": {
+     "label": "revenue growth",
+     "find": [
+      "run-rate revenue",
+      "revenue (grew|increased|was \\$|of \\$|growing from)",
+      "revenue growth",
+      "net revenue retention"
+     ],
+     "also": [
+      "revenue",
+      "year over year",
+      "consumption-based",
+      "subscription-based"
+     ]
+    },
+    "customers": {
+     "label": "customers and company demand",
+     "find": [
+      "customers with \\$(100,000|1 million|10 million) or more",
+      "enterprise (adoption|customers?|deployments?)",
+      "fortune (10|500)",
+      "customer demand",
+      "adoption of claude"
+     ],
+     "also": [
+      "customers",
+      "usage",
+      "adoption",
+      "enterprises",
+      "tokens"
+     ]
+    },
+    "commitments": {
+     "label": "its computing commitments",
+     "find": [
+      "committed to spend",
+      "agreed to spend",
+      "committed spend",
+      "purchase commitments",
+      "contractual obligations",
+      "leases? (executed and )?not yet commenced",
+      "minimum payments?"
+     ],
+     "also": [
+      "commitments?",
+      "non-cancelable",
+      "lease obligations",
+      "compute and infrastructure"
+     ]
+    },
+    "supply": {
+     "label": "computing supply (short or enough)",
+     "find": [
+      "compute-constrained",
+      "demand (for compute )?(has )?exceed(s|ed) (the supply|available compute)",
+      "short-term compute",
+      "compute under short-term commitments",
+      "(come|comes|came|coming|brought) online"
+     ],
+     "also": [
+      "available compute",
+      "compute capacity",
+      "capacity",
+      "delivered",
+      "supply constraints?",
+      "gigawatts?"
+     ]
+    },
+    "capex": {
+     "label": "capital spending and its own data centers",
+     "find": [
+      "capital expenditures",
+      "anthropic direct",
+      "data center (capacity|leases?|facilit(y|ies)|infrastructure)",
+      "build-out"
+     ],
+     "also": [
+      "data centers?",
+      "power",
+      "infrastructure"
+     ]
+    },
+    "chips": {
+     "label": "chips",
+     "find": [
+      "trainium",
+      "\\btpus?\\b",
+      "nvidia",
+      "\\bamd\\b",
+      "accelerators?",
+      "multi-chip",
+      "chip (platforms?|famil(y|ies))",
+      "high-bandwidth memory"
+     ],
+     "also": [
+      "\\bgpus?\\b",
+      "chips?",
+      "memory"
+     ]
+    },
+    "cloud": {
+     "label": "its cloud partners",
+     "find": [
+      "\\bcsps?\\b",
+      "amazon",
+      "google",
+      "microsoft",
+      "\\baws\\b",
+      "\\bgcp\\b",
+      "azure",
+      "cloud (platforms?|partnerships?|providers?|marketplaces?)"
+     ],
+     "also": [
+      "cloud",
+      "distribution"
+     ]
+    },
+    "margins": {
+     "label": "margins and the cost of computing",
+     "find": [
+      "adjusted operating (margin|income|loss)",
+      "operating margin",
+      "operating (loss|income) was",
+      "compute and infrastructure expenses",
+      "revenue per dollar of compute",
+      "compute efficiency",
+      "cost of revenue"
+     ],
+     "also": [
+      "operating (loss|income)",
+      "margins?",
+      "net (loss|income)"
+     ]
+    },
+    "models": {
+     "label": "new models, its own apps and rivals",
+     "find": [
+      "mythos",
+      "\\bfable\\b",
+      "\\bopus\\b",
+      "claude code",
+      "claude cowork",
+      "first-party applications",
+      "frontier models?",
+      "compet(e|es|ed|ing|itors?|ition)",
+      "openai"
+     ],
+     "also": [
+      "claude platform",
+      "systems integrators",
+      "agents?",
+      "coding"
+     ]
+    },
+    "outlook": {
+     "label": "the outlook",
+     "find": [
+      "we expect (our )?(run-rate )?revenue",
+      "we expect (our )?(operating margin|capital expenditures|use of short-term compute)",
+      "revenue is expected to be",
+      "(outlook|guidance) for"
+     ],
+     "also": [
+      "we expect",
+      "outlook",
+      "guidance"
+     ]
+    }
+   },
+   "names": {
+    "AMZN": "Amazon|AWS|Trainium|Bedrock",
+    "GOOGL": "Google|Alphabet|GCP",
+    "MSFT": "Microsoft|Azure",
+    "HUT": "Hut 8",
+    "AVGO": "Broadcom",
+    "NVDA": "NVIDIA|Nvidia",
+    "AMD": "AMD|Advanced Micro Devices",
+    "TSM": "TSMC|Taiwan Semiconductor",
+    "SPCX": "SpaceXAI|SpaceX\\.AI|SpaceX|Space Exploration Technologies|xAI",
+    "MU": "Micron",
+    "SKHY": "SK hynix|SK Hynix",
+    "CRM": "Salesforce",
+    "ACN": "Accenture"
+   },
+   "links": [
+    {
+     "theme": "Neoclouds & AI Hosting",
+     "topics": [
+      "commitments",
+      "cloud",
+      "supply",
+      "capex"
+     ],
+     "why": "Anthropic gets its computing from a small number of clouds and suppliers. Amazon, Google and Microsoft are its three cloud providers and at the same time its shareholders, its sales channels and its competitors; its prospectus gives the size of each contract. What Anthropic says about demand and capacity is news for the companies that sell it computing. Its prospectus names Google, with OpenAI (private), as its primary competitor in AI models. Two more of its AI-cloud suppliers, Nscale and Lambda, are not in your stock list.",
+     "stocks": {
+      "AMZN": [
+       "direct",
+       "Anthropic's prospectus says it has committed to spend at least $110.0 billion on Amazon's cloud between May 2026 and April 2036, whatever it uses. Amazon also holds 14.6% of Anthropic after the IPO, supplies its Trainium chips and sells Claude through AWS."
+      ],
+      "GOOGL": [
+       "direct",
+       "Anthropic's prospectus says it has committed to spend at least about $121.3 billion on Google's cloud (agreement of March 2026), where it runs on Google's own TPU chips. Google also holds 13.4% of Anthropic after the IPO. The same prospectus names Google, with OpenAI, as Anthropic's primary competitor in AI models: its supplier, its shareholder and its rival at once."
+      ],
+      "MSFT": [
+       "direct",
+       "Anthropic's prospectus says it has committed to spend at least $47.2 billion on Microsoft's cloud between November 2026 and June 2033, and that its Microsoft capacity runs on NVIDIA chips. Microsoft also sells Claude through Azure and is buying $1.0 billion of Anthropic stock at the IPO."
+      ],
+      "HUT": [
+       "direct",
+       "Hut 8's annual report names a partnership with Anthropic and Fluidstack (December 2025) to develop AI data centers; as part of it Hut 8 leased 245 MW at its River Bend campus in Louisiana to Fluidstack for 15 years. Anthropic's prospectus names Fluidstack as a developer and operator of its own data centers.",
+       [
+        "capex",
+        "supply"
+       ]
+      ]
+     }
+    },
+    {
+     "theme": "AI Chips & CPUs",
+     "topics": [
+      "chips",
+      "commitments",
+      "supply"
+     ],
+     "why": "Anthropic runs Claude on four chip families: Amazon's Trainium, Google's TPUs (which reach it through Google and Broadcom), NVIDIA's and AMD's. The chip makers are also buying its stock at the IPO. Its computing commitments are orders for their chips, split between NVIDIA and NVIDIA's rivals.",
+     "stocks": {
+      "AVGO": [
+       "direct",
+       "Broadcom leases Anthropic the TPU-based AI hardware for data centers run on Anthropic's behalf: Anthropic's prospectus puts the rent over these five-year leases at about $161.2 billion. Anthropic can also borrow up to $42.0 billion from Broadcom (or a finance partner Broadcom names) to pay that rent if needed."
+      ],
+      "NVDA": [
+       "direct",
+       "NVIDIA is buying about $10.0 billion of Anthropic stock at the IPO, and Anthropic's prospectus calls it a strategic partner: Anthropic rents NVIDIA-based computing from Microsoft, SpaceXAI, Nscale and Lambda. Anthropic also runs on Amazon's, Google's and AMD's chips, so not all of its spending goes to NVIDIA."
+      ],
+      "AMD": [
+       "direct",
+       "AMD signed a supply agreement with Anthropic in July 2026 for its Helios rack systems with MI450 chips, and committed to buy up to $5.0 billion of Anthropic stock as the chips are delivered. Anthropic's prospectus expects to spend more than $20.0 billion if it takes the full first batch, which is due in 2027."
+      ],
+      "TSM": [
+       "direct",
+       "Anthropic's prospectus says most of the world's most advanced chip making is at Taiwan Semiconductor, which at times could not meet demand, so Anthropic did not always get enough chips in time. TSMC Partners, Ltd. (the prospectus calls it \"TSMC\") is also buying about $500 million of Anthropic stock at the IPO, next to NVIDIA, AMD and Broadcom.",
+       [
+        "chips",
+        "supply"
+       ]
+      ]
+     }
+    },
+    {
+     "theme": "Space",
+     "topics": [
+      "commitments",
+      "supply"
+     ],
+     "why": "SpaceX's AI subsidiary (SpaceXAI, formerly xAI) rents Anthropic computing capacity: one of Anthropic's largest single contracts.",
+     "stocks": {
+      "SPCX": [
+       "direct",
+       "Anthropic's prospectus says it agreed to spend up to $120.5 billion into 2029 to rent computing on NVIDIA chips from SpaceXAI, a wholly owned subsidiary of SpaceX (agreements of May to October 2026). From early 2027 either side can cancel on 90 days' notice. SpaceX's own prospectus also lists Anthropic among the key competitors of its AI business."
+      ]
+     }
+    },
+    {
+     "theme": "Memory & Storage",
+     "topics": [
+      "chips",
+      "supply"
+     ],
+     "why": "The AI chips Anthropic runs on need high-bandwidth memory, which its prospectus says comes largely from three makers that are still adding capacity to meet demand.",
+     "stocks": {
+      "MU": [
+       "direct",
+       "Micron is buying about $1.0 billion of Anthropic stock at the IPO. Anthropic's prospectus names Micron among the three makers of the high-bandwidth memory inside the AI chips it runs on."
+      ],
+      "SKHY": [
+       "step",
+       "Anthropic's prospectus names SK hynix among the three makers of the high-bandwidth memory inside the AI chips it runs on. No deal between the two is named."
+      ]
+     }
+    },
+    {
+     "theme": "Enterprise SaaS",
+     "topics": [
+      "models",
+      "customers"
+     ],
+     "why": "Software companies build on Claude and sell it on to their own customers. Anthropic's prospectus also says its own apps may compete with enterprise software companies in some categories, without naming any.",
+     "stocks": {
+      "CRM": [
+       "direct",
+       "Anthropic's prospectus says Salesforce has built AI products on Claude that reach millions of users, and names it as a data platform through which companies adopt Claude."
+      ]
+     }
+    },
+    {
+     "theme": "IT Services & Consulting",
+     "topics": [
+      "customers",
+      "models"
+     ],
+     "why": "The consulting firms through which large companies adopt Claude: Anthropic's prospectus names Accenture, Deloitte, KPMG and PwC (only Accenture is in your stock list).",
+     "stocks": {
+      "ACN": [
+       "direct",
+       "Anthropic's prospectus names Accenture among the consulting firms through which companies adopt Claude, and says the two each plan to invest at least $1 billion over five years in outside safety reviewers of AI models (terms not final)."
+      ]
+     }
+    }
+   ],
+   "evidence": {
+    "AMZN": [
+     "In April 2026, we entered into an agreement with Amazon, pursuant to which we committed to spend an aggregate of at least $110.0 billion between May 2026 and April 2036, regardless of actual usage",
+     "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "424B4",
+     "2026-11-19",
+     "ANT"
+    ],
+    "GOOGL": [
+     "In March 2026, we entered into a CSP hosting agreement with Google, which was subsequently amended between May and October 2026, pursuant to which we committed to spend at least approximately $121.3 billion",
+     "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "424B4",
+     "2026-11-19",
+     "ANT"
+    ],
+    "MSFT": [
+     "In November 2025, we entered into an agreement with Microsoft, which was subsequently amended between February and November 2026, pursuant to which we committed to spend an aggregate of at least $47.2 billion and up to $49.2 billion between November 2026 and June 2033, regardless of actual usage",
+     "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "424B4",
+     "2026-11-19",
+     "ANT"
+    ],
+    "HUT": [
+     "In December 2025, we announced a strategic partnership with Anthropic, PBC (“Anthropic”) and Fluidstack Ltd. (“Fluidstack”) to develop AI data center infrastructure. As part of the partnership, we entered into a 15-year, triple-net lease with Fluidstack for 245 MW of AI data center IT capacity at our River Bend campus (“River Bend”) in Louisiana",
+     "https://www.sec.gov/Archives/edgar/data/1964789/000110465926019392/hut-20251231x10k.htm",
+     "10-K",
+     "2026-02-25"
+    ],
+    "AVGO": [
+     "We have entered into five-year master equipment leases, including the 2026 Lease Arrangement, with Broadcom (and certain financing entities following the assignments described below), pursuant to which we receive such hardware for deployment in dedicated data center facilities operated by others on our behalf (the “Lease Arrangements”). These Lease Arrangements are accounted for as finance leases. Our rent payments over the life of these leases are equal to an aggregate of approximately $161.2 billion excluding interest",
+     "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "424B4",
+     "2026-11-19",
+     "ANT"
+    ],
+    "NVDA": [
+     "NVIDIA Corporation (“NVIDIA”) will purchase 120,481,927 shares of our Class N common stock for approximately $10.0 billion",
+     "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "424B4",
+     "2026-11-19",
+     "ANT"
+    ],
+    "AMD": [
+     "In July 2026, we entered into a hardware supply framework agreement (the “Hardware Supply Agreement”) with AMD to purchase, lease, or access AMD-based Helios rack-scale systems featuring AMD Instinct™ MI450 series GPUs. Pursuant to the terms of the Hardware Supply Agreement, AMD has provided a commitment to purchase up to $5.0 billion of our Class N common stock",
+     "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "424B4",
+     "2026-11-19",
+     "ANT"
+    ],
+    "TSM": [
+     "In addition, due to the demand for advanced chip manufacturing, Taiwan Semiconductor Manufacturing Company has, at times, been unable to fully satisfy market demand for chip manufacturing capacity, and as a result, we have not always been able to obtain sufficient quantities of chips on a timely basis",
+     "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "424B4",
+     "2026-11-19",
+     "ANT"
+    ],
+    "SPCX": [
+     "Between May and October 2026, we entered into and amended several agreements with SpaceX.AI LLC (formerly known as X.AI LLC) (“SpaceXAI”), a wholly owned subsidiary of Space Exploration Technologies Corp. (collectively, the “SpaceXAI Arrangements”), to access compute powered by NVIDIA GPUs. Under the SpaceXAI Arrangements, we agreed to spend an aggregate of up to $120.5 billion over terms extending into 2029",
+     "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "424B4",
+     "2026-11-19",
+     "ANT"
+    ],
+    "MU": [
+     "Micron Technology, Inc. (“Micron”) will purchase 12,048,192 shares of our Class N common stock for approximately $1.0 billion",
+     "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "424B4",
+     "2026-11-19",
+     "ANT"
+    ],
+    "SKHY": [
+     "In addition, both high-bandwidth memory, which is a key component in high-performance accelerators, and other high-performance memory products used in compute infrastructure, are largely manufactured by SK hynix Inc., Samsung Electronics Co., and Micron Technology, Inc",
+     "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "424B4",
+     "2026-11-19",
+     "ANT"
+    ],
+    "CRM": [
+     "Leading companies such as Legora and Salesforce have built AI-powered products on Claude that reach millions of end users",
+     "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "424B4",
+     "2026-11-19",
+     "ANT"
+    ],
+    "ACN": [
+     "As part of this program, we and Accenture each currently anticipate investing at least $1 billion over the next five years to build external reviewer capacity",
+     "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "424B4",
+     "2026-11-19",
+     "ANT"
     ]
    }
   }
