@@ -88,25 +88,51 @@ alone.
   Bullish 5 with the $38.7B guide (+4.7%), CIEN's Q1 guide, GWRE -0.7%; the portal serves main's page; the live Event card
   (COST Dec 10) on a phone-size page: 0 page errors. picks.yml not run by this session (this change does not touch
   Launches); a picks.yml run at 6:40 PM ET on main d2b87cc came from elsewhere (not this session).
-- **To judge with the user (not changed)**: COST Dec 10 reads "Somewhat bearish" on a revenue miss of -0.9% alone, so the
-  card names "Losers by the report: Retail ★DLTR ★DG WMT" (they were +2.3%, +2.5%, -0.2%). The user's words were "mainly
-  we focus on winner / if its gap down then losers with it": proposed = name losers only when the report is bearish AND
-  the stock is gapping down; a small miss alone names nobody.
-- **Not tested**: a real phone push of the gap-down line, the voice, premarket.yml / radar-day on GitHub (first real case:
-  the next heavyweight gapping down 5%+ on earnings). Small flaw: the rtdown line carries the "Launches" label in the log.
-- **OPEN (the user wants it, no source yet): the earnings CALL transcript into the Earnings grading and the pre-market code
-  grade** ("it would be great so we get call transcript to earnings grading as well", "if call says bottleneck servers it
-  would automatically know it"). The radar reads the SEC press release only; the Alpaca feed had no call text (AVGO: 2
-  items, both the release). **A source was found Dec 11 (the user approved the look): Yahoo's own call page
-  (finance.yahoo.com/quote/SYM/earnings/SYM-Q4-2026-earnings_call-<id>.html, listed on .../quote/SYM/earnings-calls/)
-  carries the full transcript in its HTML when a real browser (Playwright) opens it (AVGO Q4: ~47,000 characters, the
-  call ended ~6 PM ET Dec 9); plain curl gets 404.** Not built: explain first. AVGO's call never says "optics" or "laser"
-  (so COHR comes from the chain map, as the user said) but says "supply, wafers, memory, substrates, all been so tight and
-  precious", "supply prepayments" for "wafers and memory", "demand ... continues to exceed our ability to supply": facts
-  for Memory (MU) and a demand read. Plan to propose: a step in earnings.yml opens the call page for the week's
-  bellwethers in a browser, the sentences go through radar/theme_words.json (the stressed group first, with its quote),
-  and the call's demand / supply words into the earnings.py points and codegrade.py. Risks to say: Yahoo may block the
-  job's browser or change the page; the transcript appears some hours after the call.
+- **LIVE #2 (the user's "Yes go do it" to "go live with the three test-branch changes (call reader, code grade step,
+  losers rule)", Dec 11 2026 ~8:17 PM ET; main 4258b59):**
+  4. **The earnings CALL is read, by code** (the user: "it would be great so we get call transcript to earnings grading as
+     well", "no claude it has to be through code"). radar/calltext.py, a step of earnings.yml between earnings.py and
+     event.py. Source: Yahoo Finance's transcript page of the call (by Quartr; .../quote/SYM/earnings-calls/ lists it); a
+     real browser (Playwright's Chromium, as it comes) opens it, because the page answers a browser and not a plain
+     script. **Never send browser-style headers from a plain script: that was denied here (permission), and not worked
+     around.** Only short quotes are kept. From MANAGEMENT's words (the prepared-remarks speakers): (a) demand: strong
+     (demand over supply, sold out, supply constrained, can't meet demand, record backlog) = +1 point, weak (2+ weak
+     statements, no strong one) = -1, on the Earnings tab's read ("call: ..." in the why, a 🎧 link in the Read cell);
+     (b) short supply of what another theme sells (radar/theme_words.json "inputs") -> the Event card's "Short supply
+     named on the call" groups with their leaders (AVGO Dec 9: Memory ★MU, from the CFO's "secure supply, including wafers
+     and memory ... supply prepayments"); (c) other themes the call speaks about (2+ sentences) join the card's groups.
+     Which reports: every reported row, for 40 hours after the report, at most 6 looks, 5 calls a run, the largest first,
+     4 s between loads, Yahoo's first refusal ends the run. A morning call is on Yahoo hours later: it reaches the evening
+     runs, not that morning's open. AVGO: Bullish 5 -> Strong bullish 6 with its call (its 40 hours had passed at go live,
+     so the live row has no call; the next heavyweight gets it by itself).
+  5. **Code grade** (radar/codegrade.py earnings_news): a call that reads strong lifts a gap-up C to B (not past a weak
+     guide), a call that reads weak lifts a gap-down C to B; never an A by the call alone.
+  6. **Event card losers** (the user: "mainly we focus on winner / if its gap down then losers with it"): a bearish read
+     names losers only when the stock itself is down 3%+ (EV_LOSE_GAP on the page); else "A bearish read, but SYM is not
+     gapping down: no losers named". COST Dec 10 (-1.6%, a -0.9% revenue miss) no longer names DLTR / DG / WMT.
+  Also: radar-tools.yml cmd `calltext SYM SYM` (a test read into radar-data probe_calls.json, never the live tab); the
+  rules workbook's E1 sheet was defined twice in make_rules.py and the second replaced the first (the reader's rows,
+  Guidance and Read points among them, never reached the workbook): now one sheet with both halves.
+  Checked: 4 probe runs on GitHub (18 calls, 0 refusals by Yahoo; from this session's own address Yahoo refused after ~5
+  loads); the first real run on main (8:17 PM ET): "calls: 5 wanted, 4 read, 0 errors" (CIEN strong 3 = record backlog;
+  RH and PL mixed; HUBG no call listed), the tab and the cards built, 0 page errors on a phone-size page.
+  **Seen in that run, fixed on the test branch only:** Birkenstock's "laser-focused ... on that scarcity principle" was
+  read as Optics & CPO in short supply (a small-cap row's tooltip only; no Event card).
+- **RH Dec 10 (the user: "today $rh says somewhat bearish, but it looks like earnings call was really bad", "so i would
+  have shorted it when i saw ... somewhat bearish i didnt do anything")**: the tab read Somewhat bearish -2 ("revenue miss
+  -2.6%, +0.0% after hours"); RH closed $83.29 Dec 10, opened $77.22 and closed $64.46 Dec 11 (-22.6%). Three causes, all
+  three **built and tested on the test branch claude/epic-ride-xa6nmh (db4d02a), NOT live, waiting for the user's go
+  live**: (1) RH's 8-K has a one-page cover note as its first exhibit; the lowered outlook is in the shareholder letter
+  (the next exhibit): a short first exhibit with no figures -> the longest other exhibit is read (GV 10); "lower our
+  expectations" = lowered, a capex sentence is not. RH -> "guidance lowered, guide -7.0% vs street" = Bearish -9 already
+  on the evening of Dec 10. This week's other 52 releases read the same. (2) The saved reaction move was replaced on the
+  evening of the reaction day by the after-hours drift from that day's close (31 of 34 after-close reports this week),
+  and after Sunday's rebuild last week's rows took the rebuild day as their reaction day: now the next session is the
+  reaction day whenever the row is built, from its close the day's own move is kept ("-22.6% on the day"; the Move column
+  shows "day of Dec 11"), a finished day without it is filled from the daily closes (react_of, react_for, Y.closes;
+  14 cases pass). radar/alerts.py reads react_day == today in 3 places: it now gets the true session. (3) Call wording:
+  the outlook lowered / missed, a shortfall, a sharp or sudden downturn count as weak statements; scarce / scarcity
+  needs a supply word. The EPS estimate 3x apart rule (RH, CBRL, NAVN, SIG this week) was left alone.
 - **Offered, not agreed (each needs the user's go)**: heavyweights reading through at a 3% gap up; the Event "why" on phone
   alerts (bellwethers.json alert_reasons is still false); written maps for AVGO / MRVL / CIEN / MU; the "Why it is linked"
   column on a phone.
@@ -187,10 +213,13 @@ alone.
   skips a sent key, so it was "lost" at the next check (ZS Dec 11: BUY $262.66 11:30, out 11:31 at $266.48 over its $260.45
   level). Tested: update_holding with ZS's numbers (11:31 in box, 12:40 $259.80 out, 13:05 $261.10 BACK ON); page no errors.
   Rules workbook row "⚡ Episodic pivots: the buys of 1-EP/GAP names" extended. First live check: Mon Dec 14.
-- **OPEN (explained, waiting for the user's "go"): the 15-minute retest BUY can come late**: ZS Dec 11 candle 10:00-10:15,
-  alert 11:30. find_retest15 reads at most EPP_MAX_FETCH = 40 one-minute charts a run; 70 stocks were armed and the ~29 that
-  had touched are re-read every run, so later names (ZS 30th) waited. Proposed: its own cap of 80 and the names skipped last
-  run read first.
+- **LIVE (the user's "Go live", Dec 12 2026; main 80e3088, the rebased test/retest-late): the 15-minute retest BUY no longer
+  waits for a chart read**: ZS Dec 11 candle 10:00-10:15, alert 11:30 (find_retest15 read at most EPP_MAX_FETCH = 40 one-minute
+  charts a run; 70 stocks armed, the touched ones re-read every run). Now RT15_MAX_FETCH = 80 a run, and the names it could not
+  read (state rt15._skipped, 5-minute runs only) go first next run; the log prints "N left for the next run". Simulated on the
+  Dec 11 list: 40 -> 30 left every run, ZS skipped every other run; 80 -> all 70 read every run. Not tested here: how long 70
+  Yahoo chart reads take inside the live job. FIRST CHECK Mon Dec 14: the radar-day run times in the morning and whether the
+  retest BUYs come within a few minutes of their 15-minute candle.
 - Answered: LSCC Dec 11 not in the EP pullbacks box: its 10 EMA play was out since Dec 4 (traded $135.10 under the EP day's
   low $138.00, the agreed EP-low rule), 21 EMA ~$125 and gap retest $123.61 far; the pullback was its Launch retest
   (9:35 zone, 9:37 push, 10:15 RETEST BUY: 9:45 candle closed 138.32 under the 9:30 high 140.00 and touched again; 10:00
