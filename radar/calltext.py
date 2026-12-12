@@ -44,6 +44,8 @@ import earnings as E
 import event as EV
 
 NY = E.NY
+CV = 2                       # the call rules' version: a call read under an older one is read again while its 40 hours last
+                             # (2, Dec 11 2026: a cut outlook / a downturn = weak; scarce needs a supply word; "laser-focused")
 HOURS = 40                   # a report's call is looked for this long after the report
 TRIES = 6                    # ... and at most this many times
 PER_RUN = 5                  # calls read in one run (the largest companies first): Yahoo answers a few page loads in a row,
@@ -110,13 +112,15 @@ def pick(rows, now, only=(), force=False):
         if not (r.get("reported") and r.get("report_at")):
             continue
         if not force:
-            if (r.get("call") or {}).get("url") or (r.get("call_tries") or 0) >= TRIES:
+            c = r.get("call") or {}
+            if (c.get("url") and c.get("cv") == CV) or (r.get("call_tries") or 0) >= TRIES:
                 continue
             t0 = datetime.datetime.fromisoformat(r["report_at"]).replace(tzinfo=NY)
             if not (t0 <= now <= t0 + datetime.timedelta(hours=HOURS)):
                 continue
         out.append(r)
-    return sorted(out, key=lambda r: -(r.get("mcap_b") or 0))
+    # the reports with no call yet first, then the calls read under older rules; the largest companies first in each
+    return sorted(out, key=lambda r: (bool((r.get("call") or {}).get("url")), -(r.get("mcap_b") or 0)))
 
 
 # ───────── the page ─────────
@@ -368,7 +372,7 @@ def main():
                 if not pg.get("items"):
                     errs.append(f"{r['sym']}: the page has no transcript"); continue
                 r["call"] = dict(facts(pg, url, (r.get("themes") or "").split(" | ") if isinstance(r.get("themes"), str) else (), W),
-                                 read_at=now.isoformat(timespec="minutes"))
+                                 read_at=now.isoformat(timespec="minutes"), cv=CV)
                 rescore(r)
                 n_ok += 1
             except Refused as e:
