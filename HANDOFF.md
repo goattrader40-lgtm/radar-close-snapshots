@@ -135,14 +135,17 @@ alone.
   stocks, no tier change, 52 rank numbers moved (Medical Devices #55 -> #52, Oil & Gas E&P #195 -> #190). The portal
   shows the tick box. META reads as a new launch of Dec 11 in the rebuild (was Sep 21): the launch code and META's group
   were not touched by this change.
-- **TEST ONLY (test/profiles-cap, waiting for the user's "go live")**: radar/profiles.py: the second pass only when 150
-  or fewer stocks failed, one try each (RETRY_MAX); a blank industry from Yahoo keeps last week's. Tested against a fake
-  Yahoo: everything blocked = no second pass, all 3,001 keep last week's; a 36-stock burst = all 36 recovered; a blank
-  industry kept; LEN.B asked as LEN-B. Rules workbook row "Loose stocks" updated in the branch. Needed before the Dec 18
-  weekly refresh.
-- **OPEN (each needs the user's go)**: (1) + (2) the go live of test/profiles-cap (on main the second pass has no cap: if
-  Yahoo blocks the whole weekly download it could run for hours BEFORE the nightly files are published); (3) 3-stock unranked rows (Wall
-  Street Banks, Confectioners, eVTOL ...) and 9 ranked 1-stock "· other" rows still show: hide them too?; (4) not from this
+- **LIVE (the user's "Ok" to "Shall I put that fix live?", Dec 11 2026 ~7 PM ET; main 59f7c47, test/profiles-cap)**:
+  radar/profiles.py: the second pass only when 150 or fewer stocks failed, one try each (RETRY_MAX); a blank industry
+  from Yahoo keeps last week's. Tested against a fake Yahoo: everything blocked = no second pass, all 3,001 keep last
+  week's; a 36-stock burst = all 36 recovered; a blank industry kept; LEN.B asked as LEN-B. Rules workbook row "Loose
+  stocks". No rebuild needed (the script only runs in the weekly refresh). FIRST CHECK: the Dec 18 weekly refresh
+  (radar-data profiles.json built_at Dec 18, ~3,225 stocks with an industry, no new 1-stock rows on the Groups list).
+- The user (Dec 11, after the analysis): "I don't want you to mess up anything we have on our themes or industry ...
+  there was a few industry group they had only 1 or 2 stocks. That's what I asked you to do": keep to that; nothing
+  else on the Groups list was changed.
+- **OPEN (each needs the user's go)**: (1) 3-stock unranked rows (Wall
+  Street Banks, Confectioners, eVTOL ...) and 9 ranked 1-stock "· other" rows still show: hide them too?; (2) not from this
   change: `--regress` shows ~45 lines different from tools/expected_reads.txt on main already before it ("Tight at the base
   top" wording, extra "Retest ... held + confluence" days): needs its own look.
 
@@ -175,11 +178,19 @@ alone.
   title since Nov 10; LSCC 10:15 and ZS 11:30 Dec 11 sat in 👀 as heads-ups; the phone had them right). Rules workbook row
   "⚡ Episodic pivots: the buys of 1-EP/GAP names" (A1 Alerts). Playwright on Dec 11's alerts: ⚡ All 25 (Retest 9, Push 1,
   Breakout 1, Bull flag 1), no page errors.
-- **OPEN (found Dec 11, explained, waiting for the user's go): a 15-minute RETEST BUY (and undercut & reclaim BUY) drops to
-  "no longer holding" at the next check** although nothing failed: find_retest15 skips a key once sent, so update_holding's
-  still_holds can't find it (ZS Dec 11: BUY $262.66 at 11:30, "out" 11:31 at $266.48); it comes back only if the 3:45 PM
-  holding rule finds it (LSCC, SAIL did). Visible now that the page shows these buys in ⚡ (↓ Dropped out). Proposed: a
-  15-minute retest BUY holds until its stop (the low since the touch) trades, like the EP pullback BUY (radar/alerts.py).
+- **LIVE (the user's "Go live", Dec 11 2026 evening; main 8e8bd7d, the rebased test/retest-hold): the 15-minute RETEST BUY
+  (and BREAKOUT UNDERCUT & RECLAIM BUY) holds like the other buys** (the user: "apply the same thing to the retest, same
+  thing"; READY = the retest zone heads-up stays in 👀, only the BUY in the box). radar/alerts.py: BACK_RETEST; still_holds:
+  a sent "(15-min)" retest / reclaimbo2 holds while the price is over its breakout level (retest_level / reclaim_level); out
+  under it (↓ Dropped out); back over it = one "SYM RETEST BUY BACK ON" (no volume pace, BACK_EVERY 15 min, later ones
+  quiet, portal only like every BACK ON), its box ↩️ or ⚡ for a 1-EP/GAP name (docs BACKK, boxOfKey). Before: find_retest15
+  skips a sent key, so it was "lost" at the next check (ZS Dec 11: BUY $262.66 11:30, out 11:31 at $266.48 over its $260.45
+  level). Tested: update_holding with ZS's numbers (11:31 in box, 12:40 $259.80 out, 13:05 $261.10 BACK ON); page no errors.
+  Rules workbook row "⚡ Episodic pivots: the buys of 1-EP/GAP names" extended. First live check: Mon Dec 14.
+- **OPEN (explained, waiting for the user's "go"): the 15-minute retest BUY can come late**: ZS Dec 11 candle 10:00-10:15,
+  alert 11:30. find_retest15 reads at most EPP_MAX_FETCH = 40 one-minute charts a run; 70 stocks were armed and the ~29 that
+  had touched are re-read every run, so later names (ZS 30th) waited. Proposed: its own cap of 80 and the names skipped last
+  run read first.
 - Answered: LSCC Dec 11 not in the EP pullbacks box: its 10 EMA play was out since Dec 4 (traded $135.10 under the EP day's
   low $138.00, the agreed EP-low rule), 21 EMA ~$125 and gap retest $123.61 far; the pullback was its Launch retest
   (9:35 zone, 9:37 push, 10:15 RETEST BUY: 9:45 candle closed 138.32 under the 9:30 high 140.00 and touched again; 10:00
