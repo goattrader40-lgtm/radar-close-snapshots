@@ -114,7 +114,7 @@ alone.
   minutes of their 15-minute candle (the log line "N left for the next run"); (2) a RETEST BUY in its box while over its
   level, ↓ under it, "RETEST BUY BACK ON" over it again; (3) the ⚡ box's new tabs (Retest, Push, ...) on 1-EP/GAP names' buys.
 
-## Status at the end of the session "Radar: AVGO / CIEN / MRVL read-through question (Dec 11)" (Fri Dec 11 2026; session_01PkbDam2VJQzN5uEELwTnDT; in progress)
+## Status at the end of the session "Radar: AVGO / CIEN / MRVL read-through question (Dec 11)" (Fri Dec 11 - Sat Dec 12 2026; session_01PkbDam2VJQzN5uEELwTnDT; in progress)
 
 - **The question**: "Why i didnt get no read through from avgo or cien or 2 days ago from mrvl". Answered: the News
   read-through needs a 5%+ gap UP (AVGO +1.6% pre-market Dec 10, opened ~+4.5%; CIEN -6.9% = a gap down, never built; MRVL
@@ -209,9 +209,34 @@ alone.
   with LIVE #3, was denied by the permission check as not covered by that "Go live"; it waited for the user's go.)
   Checked: earnings.yml on main (success, 0 errors, "calls: 5 wanted, 4 read"): RH's call weak (4 statements) = RH
   **Bearish -10**; Birkenstock's Optics hit gone; CIEN strong and PL mixed as before; no other read changed.
+- **LIVE #5 (the user's "is it live?if not go live", Sat Dec 12 2026 ~7:50 AM ET; main 7347793)**, after "3#do for
+  AVGO/TSLA/SPCX/ANT/4#why i dont need on phone..5#fix":
+  1. **Four written maps** in radar/bellwethers.json next to NVDA, MSFT, GOOGL, AMZN, META: Broadcom (16 stocks: GOOGL,
+     META, ANT, TSM, ANET, EXTR, HPE, ASX, AMKR direct; NVDA, INTC, MRVL, CSCO, ALAB, CRDO, NTNX rival), Tesla (11: SPCX,
+     INTC, STM direct; UBER, LYFT, MBLY, LI, XPEV, FLNC, ENPH, SEDG rival), SpaceX (22: ECHO, GSAT, FLY, LUNR, VOYG,
+     TMUS, ANT, GOOGL, NVDA, INTC, TSLA, SEI, STM, RBC direct; RKLB, ASTS, VSAT, IRDM, CRWV, NBIS, IREN, BA rival),
+     Anthropic (13: AMZN, GOOGL, MSFT, HUT, AVGO, NVDA, AMD, TSM, SPCX, MU, CRM, ACN direct; SKHY one step). Every link
+     rests on a sentence of an SEC filing, found again in the filing by a separate check (62 sentences, 0 wrong); only
+     AVGO -> GOOGL / META have none (Broadcom's "Customer A"; the reason says so, as in the Google and Meta maps).
+     Left out for lack of proof: Anthropic CRWV / NBIS / IREN / ORCL and every power or data-center name; SpaceX VZ, T;
+     Tesla LCID; Broadcom IBM. **Anthropic has no results release yet**: its card starts with its first report, and its
+     topics (built from the Nov 19 2026 prospectus) need a look on that release.
+  2. **Proof in another company's filing**: an evidence entry may carry a fifth item = whose filing it is (radar/event.py
+     ev.of); the card then says "📄 SPCX's 424B4" / "AVGO's 10-K" / "ANT's 424B4" instead of "its 10-K" (Broadcom's
+     annual report on TSMC and its packagers; SpaceX's prospectus on Intel, NVIDIA, T-Mobile; Anthropic's on its clouds
+     and chip makers). Broadcom's "revenue guidance of approximately $38.7 billion" is now read as its guide (OUTLOOK).
+  3. **The gap-down read-through alert is labelled Pre-market** on the page's alert list (docs/index.html tabOfKey: rtdown
+     -> 'P'; it fell to the default Launches label). The gap-up read-through (newsgap) is untouched, as the user asked.
+  4. **"Why it is linked" on a phone**: the user does not need it; no change.
+  Checked: the five old maps' replayed cards identical before and after; replays AVGO Dec 9, TSLA Oct 21, SPCX Oct 20
+  build (16 / 11 / 22 level-1 rows) and show at phone width with 0 page errors; earnings.yml on main (run 48976310215,
+  success): events.json 363 bellwethers (361 before: SpaceX and Anthropic have a card of their own now), 0 errors, no
+  event open today. Not checked here: the moves on the new cards (Yahoo is blocked in the workspace). Seen on the
+  replays, existing rules, not the maps: Tesla's card lists Industrial Automation stocks at level 2 (its report speaks of
+  robots); some SpaceX sentences are cut short by the reader ("... 0.6 GW as of."). radar/probe_links.py knows Anthropic.
+  **First real-life checks**: the next Tesla / SpaceX report (late Jan 2027), Anthropic's first report, Broadcom in March.
 - **Offered, not agreed (each needs the user's go)**: heavyweights reading through at a 3% gap up; the Event "why" on phone
-  alerts (bellwethers.json alert_reasons is still false); written maps for AVGO / MRVL / CIEN / MU; the "Why it is linked"
-  column on a phone.
+  alerts (bellwethers.json alert_reasons is still false); written maps for MRVL / CIEN / MU.
 
 ## Status at the end of the session "Radar: industry groups with 1-3 stocks (Dec 11)" (Fri Dec 11 2026; session_01PkbDajN1znc6cEpFLsbAV9; in progress)
 
