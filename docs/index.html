@@ -6641,8 +6641,12 @@ defCalc('industry_perf', {
     if (!r.reported) gd.append(h('span', 'tgr-lbl', '—'));
     const gg = erPct(r.guide ? r.guide.growth : null); if (r.guide && r.guide.growth !== null && r.guide.growth !== undefined) gg.title = 'The guided revenue vs the same period a year ago';
     /* the move: pre-market / after hours / live */
-    const mv = erPct(r.move); if (r.px_kind) mv.append(h('span', 'tgr-lbl', r.px_kind + (r.px_time ? ' ' + r.px_time : '')));
-    if (r.px) mv.title = '$' + r.px + ' (' + r.px_kind + ')';
+    /* once the reaction session has closed: that DAY's move (RH Dec 11 2026: -22.6%), not the evening's drift from its close (+0.2%) */
+    const dayDone = r.react_kind === 'close' && r.react_for && r.react_move !== null && r.react_move !== undefined && (r.px_kind === 'after hours' || r.px_kind === 'close');
+    const mv = erPct(dayDone ? r.react_move : r.move);
+    if (dayDone) mv.append(h('span', 'tgr-lbl', 'day of ' + new Date(r.react_for + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })));
+    else if (r.px_kind) mv.append(h('span', 'tgr-lbl', r.px_kind + (r.px_time ? ' ' + r.px_time : '')));
+    if (r.px) mv.title = dayDone ? 'The reaction session\'s close vs the close before. Now $' + r.px + ' (' + r.px_kind + (r.move !== null && r.move !== undefined ? ' ' + (r.move > 0 ? '+' : '') + r.move + '%' : '') + ')' : '$' + r.px + ' (' + r.px_kind + ')';
     /* group rank, RS */
     const g = grBestEr(r.sym); const gc = grStockCell(g, r.sym, false);
     const rsv = num(rsAll[r.sym]); const rs = h('td', 'num' + (rsv !== null && rsv >= 97 ? ' tgr-up' : ''), rsv === null ? '—' : (rsv >= 97 ? '★ ' : '') + rsv);
@@ -6675,7 +6679,7 @@ defCalc('industry_perf', {
   const ER_COLS = [['Stock', ''], ['Read', 'Strong bullish / Bullish / Mixed / Somewhat bearish / Bearish, from fixed points (see How this tab works); hover for the points'],
     ['EPS', 'Adjusted EPS vs the estimate, and the surprise'], ['EPS growth', 'vs the same quarter a year ago (q/q = vs last quarter; n/m = a year-ago EPS under 5 cents)'], ['Revenue', 'Revenue vs the estimate, and the surprise'],
     ['Rev growth', 'vs the same quarter a year ago; q/q = vs last quarter; last q = last quarter\'s own y/y (▲ growth speeding up, ▼ slowing)'], ['Guidance', 'Read from the press release: raised / lowered / reaffirmed / given; the guided revenue vs the analysts (hover for the words)'],
-    ['Guide growth', 'The guided revenue vs the same period a year ago'], ['Move', 'Pre-market (after hours on the report evening, live in the session) vs the last close'],
+    ['Guide growth', 'The guided revenue vs the same period a year ago'], ['Move', 'Pre-market (after hours on the report evening, live in the session) vs the last close; once the reaction session has closed, that day\'s own move'],
     ['Group rank', 'The stock\'s best-ranked theme or industry after the last close'], ['RS', 'Market rank 1-99 after the last close (green 97+)'], ['Trend', 'Up / Turn up / Reclaim / Resting / Negative from the 5, 10, 21 and 50 EMA (live in the session); Nd = sessions in it'],
     ['vs 200 SMA', 'Pre-market price vs the 200-day SMA'], ['vs 50 EMA', 'Pre-market price vs the 50-day EMA'], ['vs 20D high', 'Pre-market price vs the highest high of the previous 20 sessions'],
     ['Over 52W low', 'Pre-market price above the 52-week low']];

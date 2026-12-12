@@ -54,7 +54,7 @@ def load_rules(path=RULES_FILE):
 
 RULES = load_rules()
 SEC_UA = (os.environ.get("SEC_UA") or "").strip() or "radar-close-snapshots research"
-GV = 9          # the press-release reader's version: a change re-reads every release of the week
+GV = 10         # the press-release reader's version: a change re-reads every release of the week
 MON = {m: i for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), 1)}
 
 
@@ -125,6 +125,43 @@ def back(d, n=1):
         if trading(d):
             n -= 1
     return d
+
+
+def fwd(d):
+    """the next trading day after d"""
+    d += datetime.timedelta(days=1)
+    while not trading(d):
+        d += datetime.timedelta(days=1)
+    return d
+
+
+def reaction_day(r):
+    """the session that reacts to a report (ISO): its own day, or the next session for a report after the close"""
+    return fwd(datetime.date.fromisoformat(r["date"])).isoformat() if r.get("when") == "amc" else r["date"]
+
+
+def react_of(r, kind, px, reg, prv, now, today):
+    """is the row's move the reaction to its report? Sets move_after and, when it is, the saved reaction (react_move,
+    react_kind): after hours on the report's own evening, then the pre-market and the session that react to it, and from
+    that session's close on the DAY's own move"""
+    # the reaction session of a report after the close is the NEXT session, not the first day the row is seen (a week's
+    # rows are rebuilt on Sunday: last week's reports got "react_day" = that Sunday and the weekend's quote as their move)
+    rday = reaction_day(r)
+    if r["when"] == "amc" and r["date"] < today:
+        r["react_day"] = rday
+    r["move_after"] = bool(px and now.isoformat() >= r["report_at"] and (
+        (r["when"] == "bmo" and r["date"] == today) or
+        (r["when"] == "amc" and ((r["date"] == today and kind == "after hours") or r["date"] < today <= rday))
+        or (r["when"] in ("dmh", "tns") and r["date"] <= today and r.get("reported"))))
+    if r["move_after"]:
+        mv, mk = r.get("move"), kind
+        # the evening of the reaction day: the day's own move (its close against the close before), not the evening's
+        # drift from that close. RH Dec 11 2026: -22.6% on the day ($83.29 -> $64.46) was saved as "+0.0% after hours"
+        # (31 of that week's 34 after-close reports had the evening's drift as their reaction)
+        if kind == "after hours" and reg and prv and rday == today and r["when"] in ("bmo", "amc"):
+            mv, mk = pct(reg, prv), "close"
+            r["react_for"] = today
+        r["react_move"], r["react_kind"] = mv, mk
 
 
 def reaction_days(now):
@@ -242,6 +279,24 @@ class Y:
         return round(max(h for _, h in bars), 4) if len(bars) >= 10 else None
 
 
+    def closes(self, s):
+        """{day: close} of the last 3 months"""
+        j = self.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(s)}?range=3mo&interval=1d")
+        r = j["chart"]["result"][0]
+        ts, cl = r.get("timestamp") or [], ((r.get("indicators") or {}).get("quote") or [{}])[0].get("close") or []
+        out = {datetime.datetime.fromtimestamp(t, NY).date().isoformat(): c for t, c in zip(ts, cl) if c}
+        # the newest bar has no close for some hours after the bell (RH Dec 11 2026, 8:24 PM: None): the session's last price
+        m = r.get("meta") or {}
+        if m.get("regularMarketPrice") and m.get("regularMarketTime"):
+            t = datetime.datetime.fromtimestamp(m["regularMarketTime"], NY)
+            if t.hour >= 16 or t.date() < datetime.datetime.now(NY).date():
+                out.setdefault(t.date().isoformat(), m["regularMarketPrice"])
+        return out
+
+
+COVER = 4000        # a first exhibit shorter than this with no figures in it is a cover note: the results are in the next one
+
+
 # ───────── SEC: the results press release ─────────
 class SEC:
     def __init__(self):
@@ -273,9 +328,27 @@ class SEC:
             pick = (ex or [d for d in htm if d != f["primaryDocument"][i]] or htm or [None])[0]
             if not pick:
                 return None
-            raw = http(base + pick, SEC_UA).decode("utf-8", "replace")
-            txt = re.sub(r"<[^>]+>", " ", re.sub(r"(?is)<(script|style).*?</\1>", " ", raw))
-            txt = re.sub(r"\s+", " ", html.unescape(txt)).strip()
+            def text_of(name):
+                raw = http(base + name, SEC_UA).decode("utf-8", "replace")
+                t = re.sub(r"<[^>]+>", " ", re.sub(r"(?is)<(script|style).*?</\1>", " ", raw))
+                return re.sub(r"\s+", " ", html.unescape(t)).strip()
+            txt = text_of(pick)
+            # a cover note ("has released its financial results ... in a shareholder letter"): the results and the outlook are
+            # in the filing's next exhibit. RH Dec 10 2026 (the user: "says somewhat bearish, but ... earnings call was really
+            # bad"): the one-page note was read, so the letter's lowered outlook (Q4 growth 7-9% = -7.0% vs the street) was
+            # missed. The longest other exhibit is read instead
+            if len(txt) < COVER and len(re.findall(r"\$\s?\d", txt)) < 3:
+                best = None
+                for name in [d for d in ex if d != pick][:3]:
+                    try:
+                        time.sleep(0.15)
+                        t2 = text_of(name)
+                    except Exception:
+                        continue
+                    if len(t2) > max(len(txt), len(best[1]) if best else 0):
+                        best = (name, t2)
+                if best:
+                    pick, txt = best
             return {"filed": acc_t.isoformat(timespec="minutes"), "url": base + pick, "text": txt}
         return None
 
@@ -460,8 +533,13 @@ def guidance(text, nq, fy):
     g = {"dir": "none"}
     up = re.search(r"\b(rais(?:e|es|ed|ing)|increas(?:e|es|ed|ing)|boost(?:s|ed)?|lift(?:s|ed)?|upgrad\w*)\b[^.;]{0,90}?\b(guidance|outlook|forecast|expectations)\b"
                    r"|\b(guidance|outlook)\b[^.;]{0,25}\b(raised|increased)\b", scan, re.I)
-    dn = re.search(r"\b(lower(?:s|ed|ing)?|reduc(?:e|es|ed|ing)|cut(?:s|ting)?|downgrad\w*|withdr[ae]w\w*)\b[^.;]{0,90}?\b(guidance|outlook|forecast)\b"
-                   r"|\b(guidance|outlook)\b[^.;]{0,25}\b(lowered|reduced|cut|withdrawn)\b", scan, re.I)
+    # lowered: also "lower our expectations" (as the raised side already reads "expectations"), and never from a sentence about
+    # spending ("we have reduced our capital plan from the last outlook": RH Dec 10 2026, whose letter says "prudent to lower
+    # our expectations")
+    dn = next((m for m in re.finditer(
+        r"\b(lower(?:s|ed|ing)?|reduc(?:e|es|ed|ing)|cut(?:s|ting)?|downgrad\w*|withdr[ae]w\w*)\b[^.;]{0,90}?\b(guidance|outlook|forecast|expectations)\b"
+        r"|\b(guidance|outlook)\b[^.;]{0,25}\b(lowered|reduced|cut|withdrawn)\b", scan, re.I)
+        if not re.search(r"\bcapital (plan|expenditures?|spending|investments?)\b|\bcapex\b", m.group(0), re.I)), None)
     keep = re.search(r"\b(reaffirm\w*|reiterat\w*|maintain\w*|confirm\w*)\b[^.;]{0,90}?\b(guidance|outlook|forecast)\b", scan, re.I)
     lt = lambda x: x if x and not re.search(r"long[- ]term|multi[- ]year", x.group(0), re.I) else None
     up, dn, keep = lt(up), lt(dn), lt(keep)          # a long-term target isn't this year's guide (ADEA Nov 2 2026)
@@ -737,7 +815,7 @@ def score(r):
     mv = r.get("move") if r.get("move_after") else None
     if mv is not None:
         p = 2 if mv >= 5 else 1 if mv >= 2 else -2 if mv <= -5 else -1 if mv <= -2 else 0
-        pts += p; why.append(f"{mv:+.1f}% {r.get('move_kind') or ''}".strip())
+        pts += p; why.append(f"{mv:+.1f}% {'on the day' if r.get('move_kind') == 'close' else r.get('move_kind') or ''}".strip())
     if not why:
         return None, None, None
     return next(n for lim, n in READS if pts >= lim), pts, ", ".join(why)
@@ -1044,15 +1122,7 @@ def main():
             r["vs200"] = pct(px, r["sma200"]) if r.get("sma200") else None
             r["vs50"] = pct(px, r["ema50"]) if r.get("ema50") else None
             r["over_low52"] = pct(px, r["low_52w"]) if r.get("low_52w") else None
-        # is the move the reaction to the report? (after hours on its evening, the next pre-market / session)
-        r["move_after"] = bool(px and now.isoformat() >= r["report_at"] and (
-            (r["when"] == "bmo" and r["date"] == today) or
-            (r["when"] == "amc" and ((r["date"] == today and kind == "after hours") or (r["date"] < today and r.get("react_day") in (None, today))))
-            or (r["when"] in ("dmh", "tns") and r["date"] <= today and r.get("reported"))))
-        if r["when"] == "amc" and r["date"] < today and not r.get("react_day"):
-            r["react_day"] = today
-        if r["move_after"]:
-            r["react_move"], r["react_kind"] = r.get("move"), kind
+        react_of(r, kind, px, reg, prv, now, today)
         r["move_kind"] = kind
 
     # 3. the 20-day high, the estimates (frozen at the report), EPS actual
@@ -1066,6 +1136,17 @@ def main():
             errors.append(f"bars {sym}: {e!r}"[:160])
         if r.get("px") and r.get("high20"):
             r["vs20h"] = pct(r["px"], r["high20"])
+        # a reaction day that is over without its close-to-close move saved (a run missed, last week's rows after the Sunday
+        # rebuild, a move saved before this rule): from the daily closes, once
+        rday = reaction_day(r)
+        if r.get("when") in ("bmo", "amc") and rday < today and now.isoformat() >= r["report_at"] and not (r.get("react_kind") == "close" and r.get("react_for") == rday):
+            try:
+                cl = y.closes(ysym)
+                days_ = sorted(d for d in cl if d < rday)
+                if rday in cl and days_:
+                    r["react_move"], r["react_kind"], r["react_for"] = pct(cl[rday], cl[days_[-1]]), "close", rday
+            except Exception as e:
+                errors.append(f"reaction {sym}: {e!r}"[:160])
         try:
             hist, trend, chart = y.summary(ysym, chart=True)
         except Exception as e:

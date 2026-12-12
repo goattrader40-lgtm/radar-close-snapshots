@@ -67,18 +67,25 @@ WEAK = [
     ("weak demand", r"\bdemand\b[^.]{0,20}\b(weaken\w+|soften\w+|slow(ed|ing|s)\b|declin\w+|deteriorat\w+)"),
     ("weak demand", r"\b(slowdown|decline|drop|deterioration|softening|pullback|weakening) in\b[^.]{0,40}\bdemand\b"),
     ("softness", r"\bsoftness\b|(?<!material )\bweakness in\b"),
+    # the outlook cut or missed, a downturn (RH Dec 10 2026: "falling short of the 5.5% midpoint of our guidance", "this sharp
+    # and sudden downturn", "prudent to lower our expectations"; its call counted one weak statement = mixed)
+    ("outlook lowered", r"\b(lower(ed|ing)?|reduc(e|ed|ing)|cut(ting)?|trimm(ed|ing)|revis(e|ed|ing) down(ward)?) (our|the|its) (full[- ]year |fiscal[- ]year |annual |quarterly |fourth[- ]quarter |q[1-4] |revenue |sales |earnings |growth |fy ?\d* ?)*(expectations?|outlook|guidance|forecasts?|targets?)\b"),
+    ("short of guidance", r"\b(fell|fall|falling|fallen|came in|coming in|were|was|landed) (well |just |slightly |meaningfully )?(short of|below)\b(?:[^.]|\.\d){0,60}\b(our|the) [^.]{0,30}\b(guidance|expectations?|outlook|forecast)\b|\b(revenue|sales|demand|bookings|orders?) shortfall\b|\bshortfall in (revenue|sales|demand|bookings|orders)\b"),
+    ("downturn", r"\b(sharp|sudden|abrupt|significant|severe|unexpected|steep|pronounced)( and (sharp|sudden|abrupt|unexpected))? (downturn|slowdown|deceleration|drop[- ]off|fall[- ]off)\b|\bdownturn in (our |the )?(business|demand|sales|orders|bookings|traffic|housing|the housing market)\b"),
     ("inventory digestion", r"\binventory (digestion|correction|destocking)\b|\bdestocking\b|\bdigest\w* (of )?(their |its |excess |the )?inventor"),
     ("push-outs", r"\bpush[- ]?outs?\b|\border (cancellations?|delays?)\b|\b(paus(e|ed|ing)|delay(ed|ing)|defer(red|ring)) (their |its )?(orders|spending|purchases|projects|deployments)\b"),
     ("longer sales cycles", r"\b(elongat\w+|longer|lengthen\w+|extended) (sales|deal) cycles\b"),
     ("cautious customers", r"\bcustomers? (are |remain |were |have been |became |being )?(more )?(cautious|hesitant)\b|\bbudget (scrutiny|pressure)\b"),
 ]
 # short supply. SURE words say it by themselves; LOOSE_T words (tight, constrained) also describe other things ("tighter
-# integration", "power constraints favor optics": Marvell and Credo, Dec 1 2026), so they count only in a sentence about
+# integration", "power constraints favor optics": Marvell and Credo, Dec 1 2026; "our scarcity principle": Birkenstock,
+# Dec 10 2026), so they count only in a sentence about
 # supply (SUPPLY) or right next to the thing named ("tight memory conditions")
-SURE = re.compile(r"\bshortages?\b|\b(in )?short supply\b|\bbottlenecks?\b|\bscarc(e|ity)\b|\bsold[- ]out\b|\bon allocation\b|"
+SURE = re.compile(r"\bshortages?\b|\b(in )?short supply\b|\bbottlenecks?\b|\bsold[- ]out\b|\bon allocation\b|"
                   r"\ballocat(ed|ing) (supply|capacity)\b|\blead[- ]times? (have |has |are |is )?(been )?(extend|stretch|lengthen|push)\w*|"
                   r"\blong(er)? lead[- ]times?\b|\bsecur(e|ed|ing) (enough |sufficient |more |our )?(supply|capacity)\b|\b(supply )?prepayments?\b", re.I)
-LOOSE_T = re.compile(r"\btight(ness|ening)?\b|\bconstrain(ed|ts?)\b", re.I)
+LOOSE_T = re.compile(r"\btight(ness|ening)?\b|\bconstrain(ed|ts?)\b|\bscarc(e|ity)\b", re.I)
+NOT_THING = re.compile(r"^[- ]?focus", re.I)      # "laser-focused on ... that scarcity principle" (Birkenstock, Dec 10 2026): not a laser
 SUPPLY = re.compile(r"\bsuppl(y|ies|iers?)\b|\bavailability\b|\bprocur\w+|\bsourcing\b", re.I)
 EASING = re.compile(r"\beas(e|ed|es|ing)\b|\bloosen\w*|\bnormaliz\w+|\babundan\w+|\boversuppl\w+|\bexcess (supply|inventory|capacity)\b|\bimprov\w+ (supply|availability)\b", re.I)
 BETWEEN = re.compile(r"^\s*((supply|supplies|markets?|conditions|availability|capacity)\s+)?((is|are|was|were|remains?|has been|have been|"
@@ -252,7 +259,7 @@ def tight_of(sents, W, skip=()):
         for s, who in sents:
             if EASING.search(s):
                 continue
-            ws = [m for p in pats for m in p.finditer(s)]
+            ws = [m for p in pats for m in p.finditer(s) if not NOT_THING.match(s[m.end():m.end() + 8])]
             if not ws:
                 continue
             dist = lambda a, b: max(a.start(), b.start()) - min(a.end(), b.end())
