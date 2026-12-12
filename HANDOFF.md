@@ -185,8 +185,7 @@ alone.
 - **RH Dec 10 (the user: "today $rh says somewhat bearish, but it looks like earnings call was really bad", "so i would
   have shorted it when i saw ... somewhat bearish i didnt do anything")**: the tab read Somewhat bearish -2 ("revenue miss
   -2.6%, +0.0% after hours"); RH closed $83.29 Dec 10, opened $77.22 and closed $64.46 Dec 11 (-22.6%). Three causes, all
-  three **built and tested on the test branch claude/epic-ride-xa6nmh (db4d02a), NOT live, waiting for the user's go
-  live**: (1) RH's 8-K has a one-page cover note as its first exhibit; the lowered outlook is in the shareholder letter
+  three **LIVE #3 (the user's "Go live", Dec 11 2026 ~8:32 PM ET; main d3d0a13)**: (1) RH's 8-K has a one-page cover note as its first exhibit; the lowered outlook is in the shareholder letter
   (the next exhibit): a short first exhibit with no figures -> the longest other exhibit is read (GV 10); "lower our
   expectations" = lowered, a capex sentence is not. RH -> "guidance lowered, guide -7.0% vs street" = Bearish -9 already
   on the evening of Dec 10. This week's other 52 releases read the same. (2) The saved reaction move was replaced on the
@@ -197,6 +196,17 @@ alone.
   14 cases pass). radar/alerts.py reads react_day == today in 3 places: it now gets the true session. (3) Call wording:
   the outlook lowered / missed, a shortfall, a sharp or sudden downturn count as weak statements; scarce / scarcity
   needs a supply word. The EPS estimate 3x apart rule (RH, CBRL, NAVN, SIG this week) was left alone.
+  **After the go live (checked)**: earnings.yml run by hand on main (success, 0 errors, 54 rows): the live tab reads RH
+  **Bearish -9** ("revenue miss -2.6%, guidance lowered, guide -7.0% vs street, -22.6% on the day", from rh-ex99d2.htm);
+  53 of 54 reactions are now the day's close-to-close move (before: 39 after-hours drifts, 5 pre-market, 8 none); 23
+  read labels changed with it, as the dry run said (e.g. PLAB Mixed -> Somewhat bearish -22.9%, BLBD -> Bearish -24.2%,
+  CHWY Mixed -> Bullish +28.2%, PL Bullish -> Mixed -4.1%, AVGO Bullish 5 -> Strong bullish 6 +2.0%); the Earnings tab
+  at phone width: 0 page errors. GitHub probe of the new call wording: RH's call mixed (1 weak) -> weak (4 statements),
+  CIEN still strong, Birkenstock's hit gone. **Not live, on the test branch (1007691), waiting for the user's go**: a
+  stored call is never read again, so the calls read before this wording (RH "mixed", Birkenstock's Optics hit in its
+  tooltip) keep the old reading until Sunday's rebuild; the fix = the call rules carry a version (CV 2 in
+  radar/calltext.py) and a call read under an older one is read again while its 40 hours last (my push of it to main
+  was denied by the permission check as not covered by "Go live": not worked around).
 - **Offered, not agreed (each needs the user's go)**: heavyweights reading through at a 3% gap up; the Event "why" on phone
   alerts (bellwethers.json alert_reasons is still false); written maps for AVGO / MRVL / CIEN / MU; the "Why it is linked"
   column on a phone.
