@@ -29,6 +29,15 @@ price and volume makes me decide, new direct link, fundamental news helps convic
               evening scan's group levels, 3 a group) of the bellwether's own themes, of the other themes of its chain when
               it is a heavyweight (radar/news_chains.json: AI chips -> servers, networking, optics, memory), and of any other
               theme its report speaks about. The price never picks a winner: each name's move is shown next to it.
+              LOSERS are named only while the bellwether itself is down 3%+ on the report (the user: "mainly we focus on
+              winner / if its gap down then losers with it"; Costco Dec 10 2026: a revenue miss of 0.9% alone named DLTR
+              and DG, +2.3% and +2.5%): the page decides it from the live move (docs/index.html EV_LOSE_GAP).
+  the call    (the user, Dec 11 2026: "we get call transcript to earnings grading as well", "if call says bottleneck servers,
+              it would automatically know it"): radar/calltext.py reads the call's transcript into the Earnings tab's row
+              ("call"). Here: the themes management speaks about join the report's ("in the report" groups, marked as said
+              on the call), and what it says is in SHORT SUPPLY (memory, optics, servers, power ...: theme_words.json
+              "inputs") comes first, "why": "tight", whatever the read: Broadcom Dec 9 2026, "supply, wafers, memory,
+              substrates, all been so tight" -> Memory & Storage's leaders. The call's demand statement is shown with it.
   the reason  for each linked stock one line: the event and its result, the stock's tie, the bellwether's sentence about that
               tie. radar/alerts.py puts it on that stock's alerts during the reaction session ("why:"); the Pre-market
               tab's Event card shows all of it.
@@ -478,25 +487,28 @@ def launch_leaders(path=None):
         return {}
 
 
-def winners_of(B, row, S, themes, xsaid, leaders, chains=None):
+def winners_of(B, row, S, themes, xsaid, leaders, chains=None, tight=None):
     """(verdict, groups): the report read from its facts, and who it speaks for (the user, Dec 11 2026; see the top of the file).
     verdict = {"read", "points", "why", "side": "winners" | "losers" | None}; groups = [{"theme", "why": "own" | "chain" |
     "said", "chain": its name, "quote": the report's sentence for "said", "stocks": [[sym, is a leader], ...]}]: its own
-    themes first, then its chain's, then the themes its report speaks about. No side (a mixed report) = no groups"""
+    themes first, then its chain's, then the themes its report speaks about. No side (a mixed report) = no groups.
+    tight = {theme: quote}: what its earnings call says is in short supply (radar/calltext.py; the user, Dec 11 2026: "if
+    call says bottleneck servers, it would automatically know it"): these groups come first with "why": "tight", whatever
+    the side, a mixed report included: the sellers of a scarce thing have the pricing"""
     read, pts, why = E.score(dict(row, move_after=False, move=None))         # the facts only: no price in the read
     side = "winners" if read in WIN_READS else "losers" if read in LOSE_READS else None
     verdict = {"read": read, "points": pts, "why": why, "side": side}
-    if not side:
-        return verdict, []
     mem = {t["theme"]: (t.get("members") or "").split() for t in themes or [] if t.get("theme")}
     mine = [t for t, m in mem.items() if B in m]
     cap = lambda x: (S.get(x) or {}).get("mcap_b") or 0
     heavy = cap(B) >= RT.BIG_CAP or any(B in sorted(mem[t], key=lambda x: -cap(x))[:RT.TOP_N] for t in mine)
-    want = [(t, "own", None) for t in mine]
-    for k in (RT.chains() if chains is None else chains) if heavy else []:
-        if set(k.get("themes") or []) & set(mine):
-            want += [(t, "chain", k["name"]) for t in k["themes"]]
-    want += [(t, "said", None) for t in (xsaid or {})]
+    want = [(t, "tight", None) for t in (tight or {}) if t not in mine]
+    if side:
+        want += [(t, "own", None) for t in mine]
+        for k in (RT.chains() if chains is None else chains) if heavy else []:
+            if set(k.get("themes") or []) & set(mine):
+                want += [(t, "chain", k["name"]) for t in k["themes"]]
+        want += [(t, "said", None) for t in (xsaid or {})]
     groups, done = [], set()
     for t, w, name in want:
         if t in done or t not in mem:
@@ -510,7 +522,12 @@ def winners_of(B, row, S, themes, xsaid, leaders, chains=None):
             if name:
                 g["chain"] = name
             if w == "said":
-                g["quote"] = ((xsaid.get(t) or [{}])[0]).get("text") or ""
+                q0 = (xsaid.get(t) or [{}])[0]
+                g["quote"] = q0.get("text") or ""
+                if q0.get("src") == "earnings call":
+                    g["src"] = "call"
+            if w == "tight":
+                g["quote"] = (tight.get(t) or {}).get("text") or ""
             groups.append(g)
     return verdict, groups
 
@@ -722,11 +739,20 @@ def build(bw, earn, S, prev, now, force=(), themes=None, W=None):
             if docs and status == "waiting":
                 status = "out"
         first = tuple(bw.get("first") or FIRST)
-        m2, said2 = with_themes(B, m, S, said, xsaid if status != "due" else {}, W, first)
+        # the earnings call (radar/calltext.py, on the Earnings tab's row): the themes it speaks about join the report's, what
+        # it says is in short supply comes first. Read from the row at every build, never kept from the build before
+        call = (row.get("call") or {}) if status == "out" else {}
+        cq = lambda q: {"text": q.get("text") or "", "src": "earnings call", "url": call.get("url")}
+        tight = {T: cq(q) for T, q in (call.get("tight") or {}).items() if T not in (m.get("home") or [])}
+        xall = dict({T: [q] for T, q in tight.items()}, **{T: qs for T, qs in (xsaid or {}).items() if T not in tight})
+        for T, qs in (call.get("themes") or {}).items():
+            if T not in xall and T not in (m.get("home") or []):
+                xall[T] = [cq(q) for q in qs]
+        m2, said2 = with_themes(B, m, S, said, xall if status != "due" else {}, W, first)
         linked = sorted({s for L in m2["links"] for s, v in L["stocks"].items() if s in S and v[0] in first})
         if not linked:
             continue
-        verdict, wins = winners_of(B, row, S, themes, xsaid, leaders) if status == "out" else (None, [])
+        verdict, wins = winners_of(B, row, S, themes, xall, leaders, tight=tight) if status == "out" else (None, [])
         mv = yahoo_moves([B] + sorted(set(linked) | {x for g in wins for x, _ in g["stocks"]}), now, errors)
         if not mv and old.get("moves"):
             mv = old["moves"]
@@ -736,6 +762,7 @@ def build(bw, earn, S, prev, now, force=(), themes=None, W=None):
                        "result": lead_words(m, said, row) if status == "out" else "", "read": row.get("read") if status == "out" else None,
                        "auto": bool(m.get("auto")), "home": m.get("home") or [], "fastest": fastest(m, said) if status == "out" else [],
                        "verdict": verdict, "winners": wins,
+                       "call": {k: call.get(k) for k in ("url", "title", "when", "demand") if call.get(k)} if call.get("url") else None,
                        "themes_said": xsaid, "filed": filed, "docs": docs, "said_all": said, "named": named, "heard_all": heard, "feed_n": feed_n, "own_row": bool(row.get("own")),
                        "moves": mv, "moves_at": now.isoformat(timespec="minutes"),
                        "links": links, "alerts": alerts, "themes": themes_})

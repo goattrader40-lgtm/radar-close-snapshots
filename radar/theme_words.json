@@ -604,6 +604,96 @@
    }
   }
  },
+ "_inputs_note": "'inputs': what each theme SELLS, in short words, for the earnings call's short-supply rule (radar/calltext.py; the user, Dec 11 2026: 'if call says bottleneck servers, it would automatically know it'). A management sentence with a tight word (tight, shortage, constrained, bottleneck, sold out, on allocation, lead times stretching, securing supply, prepayments) close to one of these words marks that theme as in short supply: its leaders go on the Event card's 'Short supply named on the call' line. Only themes whose product a customer can run short of; a theme not listed is never marked.",
+ "inputs": {
+  "Memory & Storage": [
+   "\\bmemory\\b",
+   "\\bdram\\b",
+   "\\bnand\\b",
+   "\\bhbm\\b",
+   "hard (disk )?drives?",
+   "\\bhdds?\\b",
+   "\\bssds?\\b"
+  ],
+  "Optics & CPO": [
+   "\\boptics\\b",
+   "\\boptical\\b",
+   "\\blasers?\\b",
+   "transceivers?",
+   "photonics?"
+  ],
+  "AI Servers & ODMs": [
+   "\\bservers?\\b",
+   "\\bracks?\\b"
+  ],
+  "AI Networking": [
+   "\\bswitch(es)?\\b",
+   "\\bnetworking\\b",
+   "\\baecs?\\b",
+   "retimers?",
+   "\\binterconnects?\\b"
+  ],
+  "AI Chips & CPUs": [
+   "\\bgpus?\\b",
+   "\\baccelerators?\\b",
+   "\\bcpus?\\b",
+   "\\bxpus?\\b"
+  ],
+  "Semi Test & Packaging": [
+   "advanced packaging",
+   "\\bcowos\\b",
+   "packaging capacity",
+   "test capacity"
+  ],
+  "Wafer Fab Equipment": [
+   "lithography",
+   "\\beuv\\b",
+   "fab equipment",
+   "wafer fab(rication)? equipment"
+  ],
+  "Data Center Power & Cooling": [
+   "(electric(al|ity)?|grid|data[- ]cent(er|re)) power",
+   "power (availability|supply|capacity|equipment|infrastructure)",
+   "\\btransformers?\\b",
+   "switchgear",
+   "liquid cooling",
+   "\\bcooling\\b"
+  ],
+  "Power Generation (AI Power)": [
+   "\\bturbines?\\b",
+   "power generation",
+   "\\belectricity\\b",
+   "generation capacity"
+  ],
+  "Fuel Cells & On-site Power": [
+   "fuel cells?",
+   "on-site power",
+   "behind-the-meter"
+  ],
+  "Data Center Builders & REITs": [
+   "data[- ]cent(er|re) (capacity|space|shells?)",
+   "colocation",
+   "powered shells?",
+   "powered land"
+  ],
+  "Neoclouds & AI Hosting": [
+   "gpu capacity",
+   "compute capacity",
+   "ai cloud capacity"
+  ],
+  "Nuclear & Uranium": [
+   "uranium",
+   "enrichment",
+   "nuclear fuel"
+  ],
+  "Rare Earths": [
+   "rare earths?",
+   "\\bmagnets?\\b"
+  ],
+  "Copper & Base Metals": [
+   "\\bcopper\\b"
+  ]
+ },
  "generic": {
   "revenue": {
    "label": "revenue",

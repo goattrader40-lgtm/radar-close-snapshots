@@ -692,7 +692,9 @@ def headline_guide(title, nq, fy, said=""):
 
 def score(r):
     """points: revenue surprise ±1/2, EPS surprise ±1/2, guidance (raised +2, above the street +1 more / +2 alone,
-    lowered -3, below the street -2; one product's guide raised +1 / lowered -1), revenue growth 25%+ +1 / shrinking -1, the move after the report ±1/2.
+    lowered -3, below the street -2; one product's guide raised +1 / lowered -1), revenue growth 25%+ +1 / shrinking -1, the
+    earnings call's demand (radar/calltext.py: management says demand is over supply, sold out, a record backlog +1; two or
+    more weak-demand statements and no strong one -1; the user, Dec 11 2026), the move after the report ±1/2.
     6+ Strong bullish, 3-5 Bullish, 0-2 Mixed, -1 to -3 Somewhat bearish, -4 or less Bearish."""
     pts, why = 0, []
     rs = r.get("rev_surprise")
@@ -727,6 +729,11 @@ def score(r):
             pts += 1; why.append(f"revenue +{gr:.0f}% y/y")
         elif gr < 0:
             pts -= 1; why.append(f"revenue {gr:.0f}% y/y")
+    cd = (r.get("call") or {}).get("demand") or {}
+    if cd.get("side") == "strong":
+        pts += 1; why.append(f"call: {cd.get('what') or 'demand over supply'}")
+    elif cd.get("side") == "weak":
+        pts -= 1; why.append(f"call: {cd.get('what') or 'weak demand'} ({cd.get('weak')} statements)")
     mv = r.get("move") if r.get("move_after") else None
     if mv is not None:
         p = 2 if mv >= 5 else 1 if mv >= 2 else -2 if mv <= -5 else -1 if mv <= -2 else 0

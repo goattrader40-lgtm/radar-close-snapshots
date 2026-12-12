@@ -14,7 +14,8 @@ Two layers, then one combined grade:
                      3+ points faster than last quarter; a signed takeover of the company; an FDA approval;
                      a signed contract worth 25%+ of the market cap
                   B  earnings: a modest beat-and-raise, a turnaround (last quarter shrinking, this one growing),
-                     growth 15%+ with a beat; positive trial data; a contract worth 5-25%
+                     growth 15%+ with a beat; positive trial data; a contract worth 5-25%; otherwise-C earnings whose
+                     call says demand is over supply / sold out / a record backlog (radar/calltext.py, Dec 11 2026)
                   C  no filing since the close (sector / macro / analyst / sympathy), mixed earnings, anything the code
                      can't classify, buying a company (the acquirer)
         gap-downs A  guidance cut / withdrawn, a big miss with a weak guide, a failed trial, a CRL, a CEO / CFO out
@@ -279,6 +280,13 @@ def earnings_news(e, direction):
         bits.append(f"guidance {d}" + (f" ({g.get('product')} only)" if g.get("kind") == "product" else ""))
     if vs is not None:
         bits.append(f"guide {vs:+.1f}% vs street")
+    # the earnings call's demand (radar/calltext.py; the user, Dec 11 2026: "and we get to our code grade for gap up and downs
+    # in premarket"): management saying demand is over supply / sold out / a record backlog lifts a gap-up's C to B unless
+    # the guide is weak; two or more weak-demand statements lift a gap-down's C to B. Never an A by the call alone
+    cd = (e.get("call") or {}).get("demand") or {}
+    call_up, call_dn = cd.get("side") == "strong", cd.get("side") == "weak"
+    if call_up or call_dn:
+        bits.append(f"call: {cd.get('what')}")
     infl, sc = "None", 0
     if acc is not None and acc >= 3:
         infl, sc = "Acceleration", min(10, 4 + int(acc // 3) + (2 if raised else 0))
@@ -293,12 +301,16 @@ def earnings_news(e, direction):
             gd = "A"
         elif raised or turn or (gr is not None and gr >= 15 and (rs is None or rs >= 0)) or (rs is not None and rs >= 2 and (gr or 0) >= 0):
             gd = "B"
+        elif call_up:
+            gd = "B"
         else:
             gd = "C"
     else:
         if (d == "lowered" and not prod) or (rs is not None and rs <= -2 and weak_guide):
             gd = "A"
         elif (rs is not None and rs < 0) or weak_guide or (gr is not None and gr < 0):
+            gd = "B"
+        elif call_dn:
             gd = "B"
         else:
             gd = "C"

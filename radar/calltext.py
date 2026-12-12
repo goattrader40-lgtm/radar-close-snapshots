@@ -1,0 +1,350 @@
+#!/usr/bin/env python3
+"""The earnings CALL, read by code (the user, Dec 11 2026, on Broadcom's report of Dec 9: "it would be great so we get call
+transcript to earnings grading as well", "and we get to our code grade for gap up and downs in premarket", "if call says
+bottleneck servers, it would automatically know it", "they wouldnt mention cohr or mu sometimes.. its about mapping";
+"no claude it has to be through code").
+
+Usage:
+  python3 radar/calltext.py need  <earnings.json>                      how many reports wait for their call now (0 = nothing to do)
+  python3 radar/calltext.py run   <earnings.json> [--max=5] [--only=SYM,SYM] [--force]
+                                                                        reads the calls, writes each row's "call" and its
+                                                                        read / points / why again, in place
+  python3 radar/calltext.py probe <out.json> SYM [SYM ...]             the newest call of each stock, for a test
+
+The source: the press release (SEC 8-K) has the numbers, not the call. Yahoo Finance shows each call's transcript (by
+Quartr) on its own page, listed under finance.yahoo.com/quote/SYM/earnings-calls/. The page answers a browser, not a plain
+script, so a real browser (Playwright's Chromium, as it comes: no disguise) opens the page and the text is read off it.
+Nothing of the transcript is kept but a few short quoted sentences, like the press release's.
+
+What is read, from MANAGEMENT's words only (the operator and the analysts' questions are left out):
+  1. demand: fact-like statements, not adjectives. Strong = demand over supply / capacity, sold out, supply- or capacity-
+     constrained, can't meet demand, record backlog / bookings / orders. Weak = weak / soft / slowing demand, softness,
+     inventory digestion / destocking, push-outs, order cancellations, longer sales cycles, cautious customers, paused
+     orders. A statement with "no" / "not" just before it is skipped. "strong" = 1+ strong statement and at least as many
+     as the weak ones; "weak" = 2+ weak statements and no strong one; both otherwise = "mixed".
+     -> the Earnings tab's points: strong +1, weak -1 (radar/earnings.py score), the pre-market code grade's reason and
+     its C -> B step (radar/codegrade.py earnings_news).
+  2. the other themes the call speaks about (radar/theme_words.json "themes", the press release's own rule: a theme word
+     with a number, or two of its words) -> the Event card's "in the report" groups.
+  3. what is in short supply: a sentence with a tight word (tight, shortage, constrained, bottleneck, sold out, on
+     allocation, lead times stretching, securing supply, prepayments) and what a theme sells (theme_words.json "inputs":
+     memory, optics, servers, power ...) -> that theme's leaders, on the Event card's "Short supply named on the call"
+     line: its sellers have the pricing whatever the reporting company's own read is (Broadcom Dec 9 2026: "supply,
+     wafers, memory, substrates, all been so tight" -> Memory & Storage: MU).
+A call is its report's when Yahoo dates it on the report's day or the day after. It is looked for from the report on, for
+40 hours, at most 6 times; a call before the open is on Yahoo hours later, so it reaches the evening runs, not that
+morning's open. Gently: at most 5 calls a run, the largest companies first, a pause between page loads, and when Yahoo
+refuses a page the run stops asking (nothing is retried in the same run); the Earnings job's next run goes on.
+"""
+import datetime, json, os, re, sys, time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import earnings as E
+import event as EV
+
+NY = E.NY
+HOURS = 40                   # a report's call is looked for this long after the report
+TRIES = 6                    # ... and at most this many times
+PER_RUN = 5                  # calls read in one run (the largest companies first): Yahoo answers a few page loads in a row,
+PAUSE = 4.0                  # then "not found" for a while (Dec 11 2026: 5 of 6 loads in 20 seconds). So: few calls a run,
+BUDGET = 240                 # seconds between loads, and the first refusal ends the run; the next run goes on
+LIST = "https://finance.yahoo.com/quote/{sym}/earnings-calls/"
+CALL_URL = re.compile(r"/quote/[^/]+/earnings/[A-Za-z0-9.\-]+-earnings_call-\d+\.html")
+WHEN = re.compile(r"\b([A-Z][a-z]{2})[a-z]* (\d{1,2}), (20\d\d)(?:, (\d{1,2}:\d\d [AP]M))?")
+
+NEG = re.compile(r"\b(no|not|never|without|neither|nor|absence of|hardly|rather than|instead of)\b|n't\b", re.I)
+STRONG = [
+    ("demand over supply", r"\bdemand\b[^.]{0,90}\b(exceed\w*|outstrip\w*|outpac\w*|ahead of|greater than|in excess of|more than)\b[^.]{0,60}\b(supply|capacity|ability to (supply|ship|deliver|build|serve))"),
+    ("supply constrained", r"\b(supply|capacity)[- ]constrained\b|\bconstrained (by|on) (supply|capacity)\b"),
+    ("sold out", r"\bsold[- ]out\b|\bfully (booked|allocated|sold|committed)\b"),
+    ("can't meet demand", r"\b(can't|cannot|can not|unable to|not able to|couldn't|could not) (meet|keep up with|satisfy|fulfill|serve)\b[^.]{0,40}\bdemand"),
+    ("record backlog", r"\brecord (backlog|bookings|orders?|order book|rpo|remaining performance obligations?)\b|\bbacklog\b[^.]{0,50}\b(a record|record high|all-time high|doubled|tripled)\b"),
+]
+WEAK = [
+    ("weak demand", r"\b(weak|weaker|soft|softer|sluggish|muted|subdued|tepid|slowing|declining|lower|reduced)\b (customer |consumer |end[- ]market |underlying |overall )?demand\b"),
+    ("weak demand", r"\bdemand\b[^.]{0,30}\b(remains?|is|was|has been|continues to be|were)\b[^.]{0,20}\b(weak|soft|sluggish|muted|subdued|challenging|challenged|under pressure)\b"),
+    ("weak demand", r"\bdemand\b[^.]{0,20}\b(weaken\w+|soften\w+|slow(ed|ing|s)\b|declin\w+|deteriorat\w+)"),
+    ("softness", r"\bsoftness\b"),
+    ("inventory digestion", r"\binventory (digestion|correction|destocking)\b|\bdestocking\b|\bdigest\w* (of )?(their |its |excess |the )?inventor"),
+    ("push-outs", r"\bpush[- ]?outs?\b|\border (cancellations?|delays?)\b|\b(paus(e|ed|ing)|delay(ed|ing)|defer(red|ring)) (their |its )?(orders|spending|purchases|projects|deployments)\b"),
+    ("longer sales cycles", r"\b(elongat\w+|longer|lengthen\w+|extended) (sales|deal) cycles\b"),
+    ("cautious customers", r"\bcustomers? (are |remain |were |have been |became |being )?(more )?(cautious|hesitant)\b|\bbudget (scrutiny|pressure)\b"),
+]
+TIGHT = re.compile(r"\btight(ness|er|ening)?\b|\bshortages?\b|\b(in )?short supply\b|\bconstrain(ed|ts?|ing)\b|\bbottlenecks?\b|\bscarc(e|ity)\b|"
+                   r"\bsold[- ]out\b|\bon allocation\b|\ballocat(ed|ing) (supply|capacity)\b|\blead[- ]times? (have |has |are |is )?(been )?(extend|stretch|lengthen|push)\w*|"
+                   r"\blong(er)? lead[- ]times?\b|\bsecur(e|ed|ing) (enough |sufficient |more |our )?(supply|capacity)\b|\b(supply )?prepayments?\b", re.I)
+LOOSE = re.compile(r"\beas(e|ed|es|ing)\b|\bloosen\w*|\bnormaliz\w+|\babundan\w+|\boversuppl\w+|\bexcess (supply|inventory|capacity)\b|\bimprov\w+ (supply|availability)\b", re.I)
+NEAR = 140                   # the tight word and the thing named stand this close (characters)
+
+
+def pick(rows, now, only=(), force=False):
+    """the reports whose call is wanted now, the largest companies first"""
+    out = []
+    for r in rows:
+        if only and r["sym"] not in only:
+            continue
+        if not (r.get("reported") and r.get("report_at")):
+            continue
+        if not force:
+            if (r.get("call") or {}).get("url") or (r.get("call_tries") or 0) >= TRIES:
+                continue
+            t0 = datetime.datetime.fromisoformat(r["report_at"]).replace(tzinfo=NY)
+            if not (t0 <= now <= t0 + datetime.timedelta(hours=HOURS)):
+                continue
+        out.append(r)
+    return sorted(out, key=lambda r: -(r.get("mcap_b") or 0))
+
+
+# ───────── the page ─────────
+JS_LINKS = "() => [...document.querySelectorAll('a[href*=\"earnings_call-\"]')].map((a) => a.getAttribute('href'))"
+JS_CALL = """() => {
+  const tx = (e) => (e ? (e.innerText || e.textContent || '').replace(/\\s+/g, ' ').trim() : '');
+  const items = [...document.querySelectorAll('div.items div.item')].map((it) => ({
+    who: tx(it.querySelector('.speakerInfo span')), role: tx(it.querySelector('.speakerDesc')),
+    text: [...it.children].filter((c) => c.tagName === 'P').map(tx).join(' ') }));
+  const h = tx(document.querySelector('h1')) || document.title;
+  const when = [...document.querySelectorAll('span')].map(tx).find((t) => /^[A-Z][a-z]{2}[a-z]* \\d{1,2}, 20\\d\\d/.test(t)) || '';
+  return { title: h, when, items };
+}"""
+
+
+class Refused(RuntimeError):
+    """Yahoo did not give the page (not found / too many requests): stop asking in this run"""
+
+
+class Browser:
+    """a real browser, as it comes; only the page itself is loaded (no pictures, ads or scripts: the text is in the page)"""
+    n = 0
+
+    def __init__(self):
+        from playwright.sync_api import sync_playwright
+        self.pw = sync_playwright().start()
+        exe = os.environ.get("CALL_CHROME") or None            # a test machine's own Chromium; unset = Playwright's
+        self.br = self.pw.chromium.launch(executable_path=exe) if exe else self.pw.chromium.launch()
+        self.ctx = self.br.new_context(locale="en-US")
+        self.ctx.route("**/*", lambda route: route.continue_() if route.request.resource_type == "document" else route.abort())
+        self.page = self.ctx.new_page()
+
+    def close(self):
+        try:
+            self.br.close(); self.pw.stop()
+        except Exception:
+            pass
+
+    def get(self, url, js):
+        if self.n:
+            time.sleep(PAUSE)
+        self.n += 1
+        resp = self.page.goto(url, wait_until="domcontentloaded", timeout=45000)
+        st = resp.status if resp else None
+        if st != 200:
+            raise Refused(f"HTTP {st}")
+        return self.page.evaluate(js)
+
+    def newest(self, sym):
+        """the newest call's page of a stock, or None"""
+        ys = sym.replace(".", "-")
+        hrefs = self.get(LIST.format(sym=ys), JS_LINKS) or []
+        for h in hrefs:
+            m = CALL_URL.search(h or "")
+            if m and f"/quote/{ys}/".lower() in m.group(0).lower():
+                return "https://finance.yahoo.com" + m.group(0)
+        return None
+
+    def call(self, url):
+        return self.get(url, JS_CALL)
+
+
+def call_day(when):
+    m = WHEN.search(when or "")
+    if not m or m.group(1) not in E.MON:
+        return None
+    return datetime.date(int(m.group(3)), E.MON[m.group(1)], int(m.group(2))).isoformat()
+
+
+# ───────── the reading (no browser: a list of {who, role, text}) ─────────
+def management(items):
+    """the company's own turns: not the operator, not the analysts. Without roles on the page: the speakers heard before
+    the questions start"""
+    turns = [i for i in items if (i.get("text") or "").strip()]
+    is_op = lambda i: re.match(r"operator\b", (i.get("who") or "").strip(), re.I)
+    if any(re.search(r"analyst", i.get("role") or "", re.I) for i in turns):
+        return [i for i in turns if not is_op(i) and not re.search(r"analyst", i.get("role") or "", re.I)]
+    own = set()
+    for i in turns:
+        if is_op(i):
+            if own and re.search(r"question", i["text"], re.I):
+                break
+            continue
+        own.add(i.get("who"))
+    return [i for i in turns if not is_op(i) and i.get("who") in own]
+
+
+def spoken(turns):
+    """[(sentence, who)] of the turns, the boilerplate left out"""
+    out = []
+    for i in turns:
+        who = " · ".join(x for x in ((i.get("who") or "").strip(), (i.get("role") or "").strip()) if x)
+        for s in re.split(r"(?<=[a-z0-9%\)”\"])[.!?]\s+(?=[A-Z“\"$])", i["text"]):
+            s = s.strip()
+            if 40 <= len(s) <= 520 and not EV.BOILER.search(s):
+                out.append((s if s[-1] in ".!?" else s + ".", who))
+    return out
+
+
+def negated(s, at):
+    return bool(NEG.search(s[max(0, at - 40):at]))
+
+
+def demand_of(sents):
+    """{"side": "strong" | "weak" | "mixed" | None, "strong": n, "weak": n, "what": the strongest statement's name, "q": [quotes]}"""
+    hit = {"strong": [], "weak": []}
+    for s, who in sents:
+        for side, pats in (("strong", STRONG), ("weak", WEAK)):
+            for name, p in pats:
+                m = re.search(p, s, re.I)
+                if m and not negated(s, m.start()):
+                    hit[side].append((name, s, who)); break
+    ns, nw = len(hit["strong"]), len(hit["weak"])
+    side = "strong" if ns >= 1 and ns >= nw else "weak" if nw >= 2 and ns == 0 else "mixed" if ns + nw else None
+    if not side:
+        return None
+    lead = hit["strong"] if side == "strong" else hit["weak"] if side == "weak" else hit["strong"][:1] + hit["weak"][:1]
+    order = [n for n, _ in (STRONG if side != "weak" else WEAK)]
+    lead = sorted(lead, key=lambda x: order.index(x[0]) if x[0] in order else 99) if side != "mixed" else lead
+    return {"side": side, "strong": ns, "weak": nw, "what": lead[0][0],
+            "q": [{"text": EV.short(s, 260), "who": who, "what": n} for n, s, who in lead[:2]]}
+
+
+def tight_of(sents, W, skip=()):
+    """{theme: {text, who}}: what the call says is in short supply, by what each theme sells (theme_words.json "inputs")"""
+    out = {}
+    for T, words in (W.get("inputs") or {}).items():
+        if T in skip or not words:
+            continue
+        pats = [re.compile(p, re.I) for p in words]
+        best = None
+        for s, who in sents:
+            if LOOSE.search(s):
+                continue
+            ts = [m for m in TIGHT.finditer(s) if not negated(s, m.start())]
+            ws = [m for p in pats for m in p.finditer(s)]
+            gap = min((max(a.start(), b.start()) - min(a.end(), b.end()) for a in ts for b in ws), default=None)
+            if gap is not None and gap <= NEAR and (best is None or gap < best[0]):
+                best = (gap, s, who)
+        if best:
+            out[T] = {"text": EV.short(best[1], 260), "who": best[2]}
+    return out
+
+
+def facts(page, url, own_themes, W):
+    """one call page -> what a row keeps of it"""
+    turns = management(page.get("items") or [])
+    sents = spoken(turns)
+    docs = [{"text": i["text"], "kind": "earnings call", "url": url} for i in turns]
+    themes = EV.themes_said(docs, W, tuple(own_themes)) if docs else {}
+    out = {"url": url, "title": (page.get("title") or "")[:140], "when": (page.get("when") or "")[:40], "day": call_day(page.get("when")),
+           "n": sum(len(i["text"]) for i in turns), "turns": len(turns)}
+    d = demand_of(sents)
+    if d:
+        out["demand"] = d
+    if themes:
+        out["themes"] = themes
+    t = tight_of(sents, W, tuple(own_themes))
+    if t:
+        out["tight"] = t
+    return out
+
+
+def rescore(r):
+    """the row's read again with its call in (earnings.py's own last step)"""
+    rr = dict(r, move=r.get("react_move"), move_after=r.get("react_move") is not None, move_kind=r.get("react_kind"))
+    r["read"], r["points"], r["why"] = E.score(rr) if r.get("reported") else (None, None, None)
+    if r.get("why") and r.get("rel_src"):
+        r["why"] += f" · from the {r['rel_src']}, no SEC filing yet"
+
+
+def load_words():
+    return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "theme_words.json")))
+
+
+def main():
+    mode = sys.argv[1] if len(sys.argv) > 1 else ""
+    opts = {a.split("=")[0]: (a.split("=", 1)[1] if "=" in a else "1") for a in sys.argv[2:] if a.startswith("--")}
+    args = [a for a in sys.argv[2:] if not a.startswith("--")]
+    now = datetime.datetime.now(NY)
+    W = load_words()
+    if mode == "probe":
+        out_p, syms = args[0], [s.upper() for s in args[1:]]
+        res, b = {"built_at": now.isoformat(timespec="seconds"), "calls": {}, "errors": []}, None
+        try:
+            b = Browser()
+            for sym in syms:
+                try:
+                    url = b.newest(sym)
+                    if not url:
+                        res["calls"][sym] = None; continue
+                    pg = b.call(url)
+                    res["calls"][sym] = facts(pg, url, (), W)
+                except Refused as e:
+                    res["errors"].append(f"{sym}: Yahoo refused the page ({e}): stopped asking"); break
+                except Exception as e:
+                    res["errors"].append(f"{sym}: {e!r}"[:200])
+        except Exception as e:
+            res["errors"].append(f"browser: {e!r}"[:200])
+        finally:
+            if b:
+                b.close()
+        json.dump(res, open(out_p, "w"), indent=1)
+        print(len(res["calls"]), "asked,", sum(1 for v in res["calls"].values() if v), "read,", len(res["errors"]), "errors")
+        return
+    earn_p = args[0]
+    doc = json.load(open(earn_p))
+    only = tuple(s.upper() for s in (opts.get("--only") or "").split(",") if s)
+    want = pick(doc.get("rows") or [], now, only, "--force" in opts)
+    if mode == "need":
+        print(len(want)); return
+    if mode != "run":
+        sys.exit(__doc__)
+    want = want[:int(opts.get("--max") or PER_RUN)]
+    if not want:
+        print("calls: nothing to read"); return
+    t_end, n_ok, errs, b = time.time() + BUDGET, 0, [], None
+    try:
+        b = Browser()
+        for r in want:
+            if time.time() > t_end:
+                break
+            try:
+                url = b.newest(r["sym"])
+                r["call_tries"] = (r.get("call_tries") or 0) + 1          # Yahoo answered: one look used
+                if not url:
+                    continue
+                pg = b.call(url)
+                day = call_day(pg.get("when"))
+                last = EV.next_session(r["date"])
+                if not day or not (r["date"] <= day <= last):              # an older quarter's call: this report's is not up yet
+                    continue
+                if not pg.get("items"):
+                    errs.append(f"{r['sym']}: the page has no transcript"); continue
+                r["call"] = dict(facts(pg, url, (r.get("themes") or "").split(" | ") if isinstance(r.get("themes"), str) else (), W),
+                                 read_at=now.isoformat(timespec="minutes"))
+                rescore(r)
+                n_ok += 1
+            except Refused as e:
+                errs.append(f"{r['sym']}: Yahoo refused the page ({e}): stopped asking in this run"); break
+            except Exception as e:
+                errs.append(f"{r['sym']}: {e!r}"[:160])
+    except Exception as e:
+        errs.append(f"browser: {e!r}"[:200])
+    finally:
+        if b:
+            b.close()
+    doc["call_errors"] = errs[:20]
+    json.dump(doc, open(earn_p + ".tmp", "w"), separators=(",", ":"), default=str)
+    os.replace(earn_p + ".tmp", earn_p)
+    print(f"calls: {len(want)} wanted, {n_ok} read, {len(errs)} errors", *errs[:5], sep="\n  " if errs else " ")
+
+
+if __name__ == "__main__":
+    main()
