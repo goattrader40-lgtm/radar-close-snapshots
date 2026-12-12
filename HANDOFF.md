@@ -187,10 +187,13 @@ alone.
   skips a sent key, so it was "lost" at the next check (ZS Dec 11: BUY $262.66 11:30, out 11:31 at $266.48 over its $260.45
   level). Tested: update_holding with ZS's numbers (11:31 in box, 12:40 $259.80 out, 13:05 $261.10 BACK ON); page no errors.
   Rules workbook row "⚡ Episodic pivots: the buys of 1-EP/GAP names" extended. First live check: Mon Dec 14.
-- **OPEN (explained, waiting for the user's "go"): the 15-minute retest BUY can come late**: ZS Dec 11 candle 10:00-10:15,
-  alert 11:30. find_retest15 reads at most EPP_MAX_FETCH = 40 one-minute charts a run; 70 stocks were armed and the ~29 that
-  had touched are re-read every run, so later names (ZS 30th) waited. Proposed: its own cap of 80 and the names skipped last
-  run read first.
+- **LIVE (the user's "Go live", Dec 12 2026; main 80e3088, the rebased test/retest-late): the 15-minute retest BUY no longer
+  waits for a chart read**: ZS Dec 11 candle 10:00-10:15, alert 11:30 (find_retest15 read at most EPP_MAX_FETCH = 40 one-minute
+  charts a run; 70 stocks armed, the touched ones re-read every run). Now RT15_MAX_FETCH = 80 a run, and the names it could not
+  read (state rt15._skipped, 5-minute runs only) go first next run; the log prints "N left for the next run". Simulated on the
+  Dec 11 list: 40 -> 30 left every run, ZS skipped every other run; 80 -> all 70 read every run. Not tested here: how long 70
+  Yahoo chart reads take inside the live job. FIRST CHECK Mon Dec 14: the radar-day run times in the morning and whether the
+  retest BUYs come within a few minutes of their 15-minute candle.
 - Answered: LSCC Dec 11 not in the EP pullbacks box: its 10 EMA play was out since Dec 4 (traded $135.10 under the EP day's
   low $138.00, the agreed EP-low rule), 21 EMA ~$125 and gap retest $123.61 far; the pullback was its Launch retest
   (9:35 zone, 9:37 push, 10:15 RETEST BUY: 9:45 candle closed 138.32 under the 9:30 high 140.00 and touched again; 10:00
