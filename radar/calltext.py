@@ -64,7 +64,8 @@ WEAK = [
     ("weak demand", r"\b(weak|weaker|soft|softer|sluggish|muted|subdued|tepid|slowing|declining|lower|reduced)\b (customer |consumer |end[- ]market |underlying |overall )?demand\b"),
     ("weak demand", r"\bdemand\b[^.]{0,30}\b(remains?|is|was|has been|continues to be|were)\b[^.]{0,20}\b(weak|soft|sluggish|muted|subdued|challenging|challenged|under pressure)\b"),
     ("weak demand", r"\bdemand\b[^.]{0,20}\b(weaken\w+|soften\w+|slow(ed|ing|s)\b|declin\w+|deteriorat\w+)"),
-    ("softness", r"\bsoftness\b"),
+    ("weak demand", r"\b(slowdown|decline|drop|deterioration|softening|pullback|weakening) in\b[^.]{0,40}\bdemand\b"),
+    ("softness", r"\bsoftness\b|(?<!material )\bweakness in\b"),
     ("inventory digestion", r"\binventory (digestion|correction|destocking)\b|\bdestocking\b|\bdigest\w* (of )?(their |its |excess |the )?inventor"),
     ("push-outs", r"\bpush[- ]?outs?\b|\border (cancellations?|delays?)\b|\b(paus(e|ed|ing)|delay(ed|ing)|defer(red|ring)) (their |its )?(orders|spending|purchases|projects|deployments)\b"),
     ("longer sales cycles", r"\b(elongat\w+|longer|lengthen\w+|extended) (sales|deal) cycles\b"),
@@ -164,20 +165,24 @@ def call_day(when):
 
 # ───────── the reading (no browser: a list of {who, role, text}) ─────────
 def management(items):
-    """the company's own turns: not the operator, not the analysts. Without roles on the page: the speakers heard before
-    the questions start"""
+    """the company's own turns: not the operator, not the analysts. The company's people are the speakers heard BEFORE the
+    questions start (the prepared remarks); an analyst can carry a title without the word (Toll Brothers Dec 8 2026: a
+    "Director of ..." asking "if demand continues to remain soft" was read as management). A call with no question
+    section found: everyone but the operator and the speakers marked as analysts"""
     turns = [i for i in items if (i.get("text") or "").strip()]
-    is_op = lambda i: re.match(r"operator\b", (i.get("who") or "").strip(), re.I)
-    if any(re.search(r"analyst", i.get("role") or "", re.I) for i in turns):
-        return [i for i in turns if not is_op(i) and not re.search(r"analyst", i.get("role") or "", re.I)]
-    own = set()
+    is_op = lambda i: bool(re.match(r"operator\b", (i.get("who") or "").strip(), re.I))
+    is_an = lambda i: bool(re.search(r"analyst", i.get("role") or "", re.I))
+    own, found = set(), False
     for i in turns:
         if is_op(i):
             if own and re.search(r"question", i["text"], re.I):
-                break
+                found = True; break
             continue
-        own.add(i.get("who"))
-    return [i for i in turns if not is_op(i) and i.get("who") in own]
+        if not is_an(i):
+            own.add((i.get("who") or "").strip())
+    if found and own:
+        return [i for i in turns if not is_op(i) and not is_an(i) and (i.get("who") or "").strip() in own]
+    return [i for i in turns if not is_op(i) and not is_an(i)]
 
 
 def spoken(turns):
@@ -198,8 +203,12 @@ def negated(s, at):
 
 def demand_of(sents):
     """{"side": "strong" | "weak" | "mixed" | None, "strong": n, "weak": n, "what": the strongest statement's name, "q": [quotes]}"""
-    hit = {"strong": [], "weak": []}
+    hit, seen = {"strong": [], "weak": []}, set()
     for s, who in sents:
+        key = re.sub(r"\W+", "", s.lower())[:60]
+        if key in seen:                       # the same sentence said twice counts once
+            continue
+        seen.add(key)
         for side, pats in (("strong", STRONG), ("weak", WEAK)):
             for name, p in pats:
                 m = re.search(p, s, re.I)
