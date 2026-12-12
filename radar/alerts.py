@@ -2502,6 +2502,9 @@ def find_epp(live, now, sent, state, bars_of=None, fast=False, day_bars_of=None)
     return out
 
 
+RT15_MAX_FETCH = 80                # charts the 15-minute retest check reads a run; the names it could not read go first next run
+                                   # (the user, Dec 11 2026: "Go"; ZS Dec 11: its 10:00-10:15 BUY came at 11:30, 70 names armed,
+                                   # at most 40 charts a run, the touched ones read first every run)
 RT15_FETCH_PCT = 3.0                # a name's 1-minute chart is read when its price is within this % over the zone top, or once touched
 
 
@@ -2518,8 +2521,11 @@ def find_retest15(live, doc, now, sent, state, bars_of=None, fast=False):
     if nowm < 30:                                         # the first 15-minute candle after a touch candle: 10:00 at the earliest
         return out
     memo = state.setdefault("rt15", {})
-    fetched = 0
-    for r in doc.get("launches", []) + doc.get("laggards", []) + s3_rows(doc):
+    fetched, waited = 0, set(memo.get("_skipped") or [])
+    skipped = []
+    cand = doc.get("launches", []) + doc.get("laggards", []) + s3_rows(doc)
+    cand = [r for r in cand if r.get("symbol") in waited] + [r for r in cand if r.get("symbol") not in waited]   # last run's skipped first
+    for r in cand:
         sym = r.get("symbol")
         q = rows.get(sym)
         if not q or not q[0] or (r.get("cycle_warn") or "").startswith("END OF CYCLE") or gob_of(r, q):
@@ -2538,8 +2544,9 @@ def find_retest15(live, doc, now, sent, state, bars_of=None, fast=False):
             continue
         if not memo.get(key) and (fast or price > top * (1 + RT15_FETCH_PCT / 100)):
             continue
-        if fetched >= EPP_MAX_FETCH:
-            break
+        if fetched >= RT15_MAX_FETCH:
+            skipped.append(sym)                           # not read this run: first in line next run
+            continue
         bars, fetched = bars_of(sym), fetched + 1
         if not bars:
             continue
@@ -2564,6 +2571,10 @@ def find_retest15(live, doc, now, sent, state, bars_of=None, fast=False):
                     + (f", zone ${z[0]:.2f}-${z[1]:.2f}" if key.endswith(":retest") else "") + ")"
                     f" · stop ${stop:.2f}, the low since the touch: risk {risk:.1f}% = {risk / adr:.1f} ADR"
                     f" · broken {r.get('retest_from') or r.get('last_breakout_date')} · leg {r.get('leg')}" + since(r), "high", tvs))
+    if not fast:                                          # the 1-minute check reads only touched names: keeps the 5-minute list
+        memo["_skipped"] = skipped
+        if skipped:
+            print(f"15-minute retest: {fetched} charts read, {len(skipped)} left for the next run (first then): {' '.join(skipped)}")
     return out
 
 
