@@ -1,0 +1,156 @@
+{
+ "built_at": "2026-12-11T20:28:07-05:00",
+ "calls": {
+  "RH": {
+   "url": "https://finance.yahoo.com/quote/RH/earnings/RH-Q3-2027-earnings_call-749607.html",
+   "title": "RH (RH) Q3 FY2027 earnings call transcript",
+   "when": "Dec 10, 2026, 5:00 PM EST",
+   "day": "2026-12-10",
+   "n": 60523,
+   "turns": 149,
+   "demand": {
+    "side": "weak",
+    "strong": 0,
+    "weak": 4,
+    "what": "weak demand",
+    "q": [
+     {
+      "text": "Our slowdown in demand corresponded with mortgage rates rising from the mid-6% range in late August to the mid-7% range by mid-October, resulting in a sharp drop in mortgage purchase applications from flat in late August, down 10% in late September, and down \u2026",
+      "who": "Gary Friedman \u00b7 CEO, Chairman",
+      "what": "weak demand"
+     },
+     {
+      "text": "While we believe our product elevation and brand expansion strategies will mitigate the impact of the sharp and prudent to lower our expectations and adjust our priorities to reflect the realities of the current market.",
+      "who": "Gary Friedman \u00b7 CEO, Chairman",
+      "what": "outlook lowered"
+     }
+    ]
+   },
+   "themes": {
+    "Homebuilders & Housing": [
+     {
+      "text": "When you think how long this housing market's been down or frozen, the average home sales per year is $5 million-$5.5 million, and we've been at $4.06 million for four straight years.",
+      "src": "earnings call",
+      "url": "https://finance.yahoo.com/quote/RH/earnings/RH-Q3-2027-earnings_call-749607.html"
+     },
+     {
+      "text": "It's the traditional and furniture art, the traditional and classic architecture is 60% of the luxury housing market, and it should be reflective of 50%-60% of the furniture that reflects in it.",
+      "src": "earnings call",
+      "url": "https://finance.yahoo.com/quote/RH/earnings/RH-Q3-2027-earnings_call-749607.html"
+     }
+    ]
+   }
+  },
+  "BIRK": {
+   "url": "https://finance.yahoo.com/quote/BIRK/earnings/BIRK-Q4-2026-earnings_call-734494.html",
+   "title": "Birkenstock Holding plc (BIRK) Q4 FY2026 earnings call transcript",
+   "when": "Dec 10, 2026, 8:00 AM EST",
+   "day": "2026-12-10",
+   "n": 40267,
+   "turns": 54
+  },
+  "CIEN": {
+   "url": "https://finance.yahoo.com/quote/CIEN/earnings/CIEN-Q4-2026-earnings_call-727779.html",
+   "title": "Ciena Corporation (CIEN) Q4 FY2026 earnings call transcript",
+   "when": "Dec 10, 2026, 8:30 AM EST",
+   "day": "2026-12-10",
+   "n": 37969,
+   "turns": 67,
+   "demand": {
+    "side": "strong",
+    "strong": 3,
+    "weak": 0,
+    "what": "record backlog",
+    "q": [
+     {
+      "text": "We received record orders, ending the year with $10.9 billion of backlog, with deliveries into 2028 and customer commitments extending into 2029.",
+      "who": "Marc Graff \u00b7 CFO",
+      "what": "record backlog"
+     },
+     {
+      "text": "We enter fiscal 2027 with record backlog, expanded customer commitments, greater supply visibility, and a clear path to further revenue growth and operating leverage.",
+      "who": "Marc Graff \u00b7 CFO",
+      "what": "record backlog"
+     }
+    ]
+   },
+   "tight": {
+    "Optics & CPO": {
+     "text": "This will support ongoing efforts to further secure supply and invest in next-generation optical technology.",
+     "who": "Marc Graff \u00b7 CFO"
+    }
+   }
+  },
+  "PL": {
+   "url": "https://finance.yahoo.com/quote/PL/earnings/PL-Q3-2027-earnings_call-744136.html",
+   "title": "Planet Labs PBC (PL) Q3 FY2027 earnings call transcript",
+   "when": "Dec 10, 2026, 5:00 PM EST",
+   "day": "2026-12-10",
+   "n": 47698,
+   "turns": 76,
+   "demand": {
+    "side": "mixed",
+    "strong": 0,
+    "weak": 1,
+    "what": "push-outs",
+    "q": [
+     {
+      "text": "Some quarters, you'll see those push out a month or two, and they'll fall into the subsequent quarter.",
+      "who": "Ashley Fieglein Johnson \u00b7 CFO, President",
+      "what": "push-outs"
+     }
+    ]
+   },
+   "themes": {
+    "Space": [
+     {
+      "text": "Planet has now successfully launched over 700 satellites on 41 launches across 10 rocket types.",
+      "src": "earnings call",
+      "url": "https://finance.yahoo.com/quote/PL/earnings/PL-Q3-2027-earnings_call-744136.html"
+     },
+     {
+      "text": "We successfully launched 21 satellites of four different kinds on two rockets, including our first 30 cm class Pelican and our first Suncatcher satellite for Google.",
+      "src": "earnings call",
+      "url": "https://finance.yahoo.com/quote/PL/earnings/PL-Q3-2027-earnings_call-744136.html"
+     }
+    ]
+   }
+  },
+  "TOL": {
+   "url": "https://finance.yahoo.com/quote/TOL/earnings/TOL-Q4-2026-earnings_call-736397.html",
+   "title": "Toll Brothers, Inc. (TOL) Q4 FY2026 earnings call transcript",
+   "when": "Dec 8, 2026, 8:30 AM EST",
+   "day": "2026-12-08",
+   "n": 34486,
+   "turns": 56,
+   "demand": {
+    "side": "mixed",
+    "strong": 0,
+    "weak": 1,
+    "what": "weak demand",
+    "q": [
+     {
+      "text": "Consistent with widely reported trends, we experienced a meaningful slowdown in buyer demand beginning in late September as mortgage rates approached 7.5% and affordability pressures, economic uncertainty, stock market volatility, global tensions, and \u2026",
+      "who": "Douglas C. Yearley, Jr. \u00b7 Executive Chairman",
+      "what": "weak demand"
+     }
+    ]
+   },
+   "themes": {
+    "Homebuilders & Housing": [
+     {
+      "text": "Consistent with widely reported trends, we experienced a meaningful slowdown in buyer demand beginning in late September as mortgage rates approached 7.5% and affordability pressures, economic uncertainty, stock market volatility, global tensions, and weakening consumer sentiment further weighed on \u2026",
+      "src": "earnings call",
+      "url": "https://finance.yahoo.com/quote/TOL/earnings/TOL-Q4-2026-earnings_call-736397.html"
+     },
+     {
+      "text": "Our cancellation rate as a percentage of backlog was 3.8% in the fourth quarter.",
+      "src": "earnings call",
+      "url": "https://finance.yahoo.com/quote/TOL/earnings/TOL-Q4-2026-earnings_call-736397.html"
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

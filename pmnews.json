@@ -1,0 +1,550 @@
+{
+"built_at": "2026-12-11T08:36:46-05:00",
+"day": "2026-12-11",
+"window": [
+"2026-12-10T16:00:00-05:00",
+"2026-12-11T08:36:30.722675-05:00"
+],
+"news": {
+"CORT": {
+"news": "C",
+"catalyst": "FDA / trial (headline)",
+"reason": "Corcept Receives Extension of FDA Review Period for Its New Drug Application for Relacorilant to Treat Patients with Hypercortisolism (Business Wire 8:00 AM ET)",
+"flags": "headline only: no SEC filing on it yet",
+"sources": [
+"https://finance.yahoo.com/healthcare/articles/corcept-receives-extension-fda-review-130000819.html",
+"https://www.sec.gov/Archives/edgar/data/1088856/000195004726012120/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 20.67,
+"pm_last": 83.32,
+"dropped": "",
+"evidence": "headline",
+"headline": {
+"kind": "FDA / trial",
+"title": "Corcept Receives Extension of FDA Review Period for Its New Drug Application for Relacorilant to Treat Patients with Hypercortisolism",
+"source": "Business Wire",
+"url": "https://finance.yahoo.com/healthcare/articles/corcept-receives-extension-fda-review-130000819.html",
+"at": "8:00 AM ET",
+"ts": "2026-12-11T08:00-05:00"
+}
+},
+"OPTU": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -16.6,
+"pm_last": 0.6672,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"GME": {
+"news": "B",
+"catalyst": "Offering / dilution",
+"reason": "Filed since the close: 424B5, 8-K 8.01,9.01. 8-K false 0001326380 0001326380 2026-12-10 2026-12-10 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 8-K Curre",
+"flags": "dilution: 424B5",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1326380/000119312526493260/d86160d8k.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -14.31,
+"pm_last": 21.61,
+"dropped": "",
+"evidence": "filing",
+"headline": {
+"kind": "In the news",
+"title": "GameStop Stock Sinks as Planned Offering Threatens Dilution",
+"source": "Barrons.com",
+"url": "https://finance.yahoo.com/m/e6b00f1b-f23d-3225-acfe-a0339d7bbc6a/gamestop-stock-sinks-as.html",
+"at": "7:39 AM ET",
+"ts": "2026-12-11T07:39-05:00"
+}
+},
+"PL": {
+"news": "B",
+"catalyst": "Earnings beat",
+"reason": "revenue beat +2.6%; revenue +32% y/y (last q +58%: slower); guide -6.4% vs street",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1836833/000119312526493171/pl-ex99_1.htm"
+],
+"inflection": "Deterioration",
+"inflection_score": 5,
+"direction": "down",
+"gap_pct": -13.06,
+"pm_last": 10.78,
+"dropped": "under 20% over the 52-week low",
+"evidence": "filing",
+"headline": {
+"kind": "Deal / contract",
+"title": "Planet Signs \u20ac450 Million Agreement in Europe",
+"source": "Business Wire",
+"url": "https://finance.yahoo.com/technology/articles/planet-signs-450-million-agreement-210400441.html",
+"at": "Dec 10 4:04 PM ET",
+"ts": "2026-12-10T16:04-05:00"
+}
+},
+"SSL": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -9.92,
+"pm_last": 10.62,
+"dropped": "20-day average $ volume under $20M",
+"evidence": "none"
+},
+"BXDC": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 8.26,
+"pm_last": 16.25,
+"dropped": "under 20% over the 52-week low",
+"evidence": "none"
+},
+"RH": {
+"news": "B",
+"catalyst": "Earnings miss",
+"reason": "revenue miss -2.6%; revenue +3% y/y (last q +3%: same)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1528849/000110465926136259/rh-ex99d1.htm",
+"https://www.sec.gov/Archives/edgar/data/1528849/000110465926136370/rh-ex99d2.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -7.35,
+"pm_last": 77.0209,
+"dropped": "under 20% over the 52-week low",
+"evidence": "filing",
+"headline": {
+"kind": "Earnings",
+"title": "RH Reports Third Quarter Fiscal 2026 Results",
+"source": "Business Wire",
+"url": "https://finance.yahoo.com/markets/stocks/articles/rh-reports-third-quarter-fiscal-211800061.html",
+"at": "Dec 10 4:18 PM ET",
+"ts": "2026-12-10T16:18-05:00"
+}
+},
+"CLVT": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.28,
+"pm_last": 2.21,
+"dropped": "20-day average $ volume under $20M",
+"evidence": "none"
+},
+"EMAT": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.28,
+"pm_last": 0.7295,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"RZLT": {
+"news": "C",
+"catalyst": "Earlier news (Wed Dec 9): FDA / trial",
+"reason": "Rezolute Announces Conclusion of Phase 3 upLIFT Study Treatment Period (Fiscal.ai Dec 9 9:03 AM ET); today: No company news: No SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://www.globenewswire.com/news-release/2026/12/09/3418132/0/en/rezolute-to-host-conference-call-to-review-topline-results-from-the-phase-3-uplift-study-in-tumor-hyperinsulinism.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.08,
+"pm_last": 4.54,
+"dropped": "market cap under $0.7B",
+"evidence": "none",
+"earlier": {
+"label": "Wed Dec 9",
+"date": "2026-12-09",
+"kind": "FDA / trial",
+"text": "Rezolute Announces Conclusion of Phase 3 upLIFT Study Treatment Period",
+"source": "Fiscal.ai",
+"url": "https://www.globenewswire.com/news-release/2026/12/09/3418132/0/en/rezolute-to-host-conference-call-to-review-topline-results-from-the-phase-3-uplift-study-in-tumor-hyperinsulinism.html",
+"at": "Dec 9 9:03 AM ET"
+}
+},
+"NAT": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -6.92,
+"pm_last": 6.7108,
+"dropped": "",
+"evidence": "none"
+},
+"MITK": {
+"news": "C",
+"catalyst": "Earnings",
+"reason": "guide +0.2% vs street",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/807863/000080786326000048/mitk-20260930xexx991xq426e.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.27,
+"pm_last": 17.64,
+"dropped": "20-day average volume under 700K",
+"evidence": "filing",
+"headline": {
+"kind": "Earnings",
+"title": "Mitek Q4 Adjusted Earnings Fall, Revenue Rises; Issues Guidance",
+"source": "MT Newswires",
+"url": "https://finance.yahoo.com/markets/stocks/articles/mitek-q4-adjusted-earnings-fall-211806224.html",
+"at": "Dec 10 4:18 PM ET",
+"ts": "2026-12-10T16:18-05:00"
+}
+},
+"IOND": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.23,
+"pm_last": 58.0,
+"dropped": "20-day average volume under 700K",
+"evidence": "none"
+},
+"JBLU": {
+"news": "C",
+"catalyst": "Sector move: Airlines",
+"reason": "3 Airlines stocks gapping up 5%+ (UAL, RYAAY); headline: Morgan Stanley Adjusts JetBlue Airways Price Target (Fiscal.ai Dec 10 5:32 PM ET); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://www.moomoo.com/news/post/1007118754/morgan-stanley-maintains-jetblue-airways-jbluus-with-hold-rating-cuts"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.09,
+"pm_last": 3.395,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none",
+"headline": {
+"kind": "Analyst note",
+"title": "Morgan Stanley Adjusts JetBlue Airways Price Target",
+"source": "Fiscal.ai",
+"url": "https://www.moomoo.com/news/post/1007118754/morgan-stanley-maintains-jetblue-airways-jbluus-with-hold-rating-cuts",
+"at": "Dec 10 5:32 PM ET",
+"ts": "2026-12-10T17:32-05:00"
+}
+},
+"TRLV": {
+"news": "C",
+"catalyst": "Earnings (headline)",
+"reason": "Trulieve Applauds Trump Administration for Updating FinCEN Guidance (PR Newswire Dec 10 6:12 PM ET)",
+"flags": "headline only: no SEC filing on it yet",
+"sources": [
+"https://finance.yahoo.com/economy/policy/articles/trulieve-applauds-trump-administration-updating-231200123.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.05,
+"pm_last": 9.279,
+"dropped": "20-day average $ volume under $20M",
+"evidence": "headline",
+"headline": {
+"kind": "Earnings",
+"title": "Trulieve Applauds Trump Administration for Updating FinCEN Guidance",
+"source": "PR Newswire",
+"url": "https://finance.yahoo.com/economy/policy/articles/trulieve-applauds-trump-administration-updating-231200123.html",
+"at": "Dec 10 6:12 PM ET",
+"ts": "2026-12-10T18:12-05:00"
+}
+},
+"RYAAY": {
+"news": "C",
+"catalyst": "Sector move: Airlines",
+"reason": "3 Airlines stocks gapping up 5%+ (UAL, JBLU); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.89,
+"pm_last": 58.95,
+"dropped": "ADR under 3%",
+"evidence": "none"
+},
+"DELL": {
+"news": "C",
+"catalyst": "Deal / contract (headline)",
+"reason": "Dell Technologies Shares Decline Amid Potential Shift in Nvidia Supply Model (Fiscal.ai 8:02 AM ET)",
+"flags": "headline only: no SEC filing on it yet",
+"sources": [
+"https://www.moomoo.com/hans/news/post/1007382339/dell-gamestop-chevron-planet-labs-and-more-stocks-that-explain"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.83,
+"pm_last": 310.5,
+"dropped": "",
+"evidence": "headline",
+"headline": {
+"kind": "Deal / contract",
+"title": "Dell Technologies Shares Decline Amid Potential Shift in Nvidia Supply Model",
+"source": "Fiscal.ai",
+"url": "https://www.moomoo.com/hans/news/post/1007382339/dell-gamestop-chevron-planet-labs-and-more-stocks-that-explain",
+"at": "8:02 AM ET",
+"ts": "2026-12-11T08:02-05:00"
+}
+},
+"LI": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.82,
+"pm_last": 11.27,
+"dropped": "under 20% over the 52-week low",
+"evidence": "none"
+},
+"CHYM": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.77,
+"pm_last": 31.5,
+"dropped": "",
+"evidence": "none"
+},
+"RY": {
+"news": "F",
+"catalyst": "Dilution / warning",
+"reason": "F by rule: dilution: 424B2",
+"flags": "dilution: 424B2",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1000275/000095010326019124/",
+"https://www.sec.gov/Archives/edgar/data/1000275/000095010326019125/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.71,
+"pm_last": 191.5735,
+"dropped": "ADR under 3%",
+"evidence": "filing",
+"headline": {
+"kind": "Analyst note",
+"title": "Wells Fargo Initiates Coverage of Royal Bank of Canada with Overweight Rating",
+"source": "Fiscal.ai",
+"url": "https://www.marketscreener.com/news/wells-fargo-initiates-royal-bank-of-canada-at-overweight-price-target-is-ca-315-ce7850d8de8ef522",
+"at": "7:32 AM ET",
+"ts": "2026-12-11T07:32-05:00"
+}
+},
+"IDXX": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.57,
+"pm_last": 747.02,
+"dropped": "20-day average volume under 700K",
+"evidence": "none"
+},
+"THM": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.56,
+"pm_last": 1.33,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"WTI": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.32,
+"pm_last": 2.7836,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"UAL": {
+"news": "C",
+"catalyst": "Sector move: Airlines",
+"reason": "3 Airlines stocks gapping up 5%+ (RYAAY, JBLU); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.24,
+"pm_last": 107.5,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none"
+},
+"QSPC": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.23,
+"pm_last": 4.7355,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"PFG": {
+"news": "C",
+"catalyst": "In the news (headline)",
+"reason": "Principal Financial Group, American Express Reporting Outages (Barrons.com Dec 10 6:03 PM ET); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://finance.yahoo.com/m/2c20bdae-b68f-309e-8891-1ca74e38f3be/principal-financial-group%2C.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.21,
+"pm_last": 93.0,
+"dropped": "ADR under 3%",
+"evidence": "none",
+"headline": {
+"kind": "In the news",
+"title": "Principal Financial Group, American Express Reporting Outages",
+"source": "Barrons.com",
+"url": "https://finance.yahoo.com/m/2c20bdae-b68f-309e-8891-1ca74e38f3be/principal-financial-group%2C.html",
+"at": "Dec 10 6:03 PM ET",
+"ts": "2026-12-10T18:03-05:00"
+}
+},
+"EQNR": {
+"news": "C",
+"catalyst": "In the news (headline)",
+"reason": "Equinor Receives Clearance for North Sea Exploration Drilling (Fiscal.ai Dec 10 4:01 PM ET); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://www.finanznachrichten.de/nachrichten-branche/oel-gas.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.13,
+"pm_last": 37.39,
+"dropped": "ADR under 3%",
+"evidence": "none",
+"headline": {
+"kind": "In the news",
+"title": "Equinor Receives Clearance for North Sea Exploration Drilling",
+"source": "Fiscal.ai",
+"url": "https://www.finanznachrichten.de/nachrichten-branche/oel-gas.htm",
+"at": "Dec 10 4:01 PM ET",
+"ts": "2026-12-10T16:01-05:00"
+}
+},
+"KOS": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.09,
+"pm_last": 1.4806,
+"dropped": "",
+"evidence": "none"
+},
+"MBX": {
+"news": "B",
+"catalyst": "Offering / dilution",
+"reason": "MBX Biosciences Announces Pricing of Public Offering (GlobeNewswire Dec 10 9:09 PM ET, the company's release)",
+"flags": "dilution: an offering in the release; the company's release on a newswire: no SEC filing on it yet",
+"sources": [
+"https://finance.yahoo.com/healthcare/articles/mbx-biosciences-announces-pricing-public-020900753.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.09,
+"pm_last": 78.73,
+"dropped": "",
+"evidence": "release",
+"headline": {
+"kind": "Offering",
+"title": "MBX Biosciences Announces Pricing of Public Offering",
+"source": "GlobeNewswire",
+"url": "https://finance.yahoo.com/healthcare/articles/mbx-biosciences-announces-pricing-public-020900753.html",
+"at": "Dec 10 9:09 PM ET",
+"ts": "2026-12-10T21:09-05:00"
+}
+}
+}
+}

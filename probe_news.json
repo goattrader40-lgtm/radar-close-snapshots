@@ -1,0 +1,202 @@
+{
+ "from": "2026-12-09T16:00:00-05:00",
+ "to": "2026-12-10T20:00:00-05:00",
+ "symbols": [
+  "AVGO"
+ ],
+ "alpaca": {
+  "ok": true,
+  "n": 2,
+  "secs": 0.1,
+  "items": [
+   {
+    "created_at": "2026-12-09T22:31:27Z",
+    "headline": "Broadcom Reports Fiscal Fourth-Quarter 2026 Financial Results and Announces $20 Billion Buyback Authorization",
+    "summary": "Broadcom beat analyst expectations for its fiscal fourth quarter with $35.44 billion in revenue and $3.91 adjusted EPS, while also authorizing a new $20 billion share repurchase program.",
+    "source": "fiscal.ai",
+    "author": "",
+    "url": "https://www.morningstar.com/news/dow-jones/202612099216/broadcom-gets-20-billion-buyback-authorization-as-ai-demand-boosts-4q-revenue",
+    "symbols": [
+     "AVGO"
+    ]
+   },
+   {
+    "created_at": "2026-12-09T21:32:06Z",
+    "headline": "Broadcom Reports Fiscal Q4 2026 Financial Results and Increases Dividend",
+    "summary": "Broadcom announced fiscal fourth-quarter 2026 results that exceeded analyst expectations for both revenue and earnings, while providing a strong revenue outlook for the first quarter of 2027.",
+    "source": "fiscal.ai",
+    "author": "",
+    "url": "https://www.marketscreener.com/news/broadcom-fiscal-q4-adjusted-earnings-revenue-rise-guides-q1-ce7850dbdd88f22d",
+    "symbols": [
+     "AVGO"
+    ]
+   }
+  ]
+ },
+ "yahoo": {
+  "AVGO": [
+   {
+    "at": "2026-12-11T16:35:16-05:00",
+    "title": "Stocks to Watch Recap: Nvidia, GameStop, RH, Stellantis",
+    "publisher": "The Wall Street Journal",
+    "link": "https://finance.yahoo.com/m/1f0393e2-87d7-374c-86d3-22a158a9ebee/stocks-to-watch-recap%3A.html",
+    "tickers": [
+     "NVDA",
+     "RH",
+     "UAL",
+     "GME",
+     "STLA",
+     "GME31248-USD",
+     "NBIS",
+     "AAL",
+     "DAL",
+     "CRWV",
+     "CL=F",
+     "^GSPC",
+     "MU",
+     "STLA",
+     "AVGO"
+    ]
+   },
+   {
+    "at": "2026-12-11T16:21:45-05:00",
+    "title": "Update: Equity Indexes Mixed Amid Gains in Technology, Communication Services",
+    "publisher": "MT Newswires",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/equity-indexes-mixed-amid-gains-212145329.html",
+    "tickers": [
+     "AVGO",
+     "^DJI",
+     "^GSPC",
+     "CL=F",
+     "^IXIC"
+    ]
+   },
+   {
+    "at": "2026-12-11T16:14:30-05:00",
+    "title": "Broadcom Stock Gains Attention After AI Revenue Jumps 245% And Outlook Rises",
+    "publisher": "Simply Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-stock-gains-attention-ai-211430212.html",
+    "tickers": [
+     "AVGO"
+    ]
+   },
+   {
+    "at": "2026-12-11T16:08:00-05:00",
+    "title": "Wall Street\u2019s Hopes for a December Rally Fade With the Winter Sunlight",
+    "publisher": "Barrons.com",
+    "link": "https://finance.yahoo.com/m/c81eb734-d2e6-3163-a28b-654e8938e9bf/wall-street%E2%80%99s-hopes-for-a.html",
+    "tickers": [
+     "AVGO",
+     "COST",
+     "NVDA",
+     "^IXIC",
+     "^GSPC"
+    ]
+   },
+   {
+    "at": "2026-12-11T16:06:15-05:00",
+    "title": "This week\u2019s earnings: AI infrastructure wins while consumer and software guidance disappoints",
+    "publisher": "Investing.com",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/week-earnings-ai-infrastructure-wins-210615811.html",
+    "tickers": [
+     "SNPS",
+     "AVGO",
+     "LULU"
+    ]
+   },
+   {
+    "at": "2026-12-11T15:20:00-05:00",
+    "title": "Why Broadcom Stock Is Jumping Again",
+    "publisher": "Motley Fool",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/why-broadcom-stock-jumping-again-202000707.html",
+    "tickers": [
+     "AVGO",
+     "NVDA",
+     "^GSPC",
+     "^IXIC"
+    ]
+   },
+   {
+    "at": "2026-12-11T15:09:04-05:00",
+    "title": "AMD Is Down 19% in a Month as NVIDIA\u2019s Turmoil Hits AI Chip Stocks. What Will It Take to Get AMD Stock Back to $500?",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/technology/ai/articles/amd-down-19-month-nvidia-200904667.html",
+    "tickers": [
+     "AMD",
+     "NVDA",
+     "AVGO",
+     "TSM"
+    ]
+   },
+   {
+    "at": "2026-12-11T14:51:41-05:00",
+    "title": "Coherent Soars 5% as Broadcom CEO Says AI Chip Revenue \u201cIncreased 245% Year-Over-Year\u201d",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/technology/ai/articles/coherent-soars-5-broadcom-ceo-195141336.html",
+    "tickers": [
+     "COHR",
+     "AVGO",
+     "CLS",
+     "LITE",
+     "MRVL"
+    ]
+   },
+   {
+    "at": "2026-12-11T14:50:01-05:00",
+    "title": "Why IREN Stock Is Falling Again",
+    "publisher": "Motley Fool",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/why-iren-stock-falling-again-195001820.html",
+    "tickers": [
+     "IREN",
+     "AVGO",
+     "^GSPC",
+     "^IXIC",
+     "NBIS"
+    ]
+   },
+   {
+    "at": "2026-12-11T14:41:20-05:00",
+    "title": "Investing.com\u2019s stocks of the week",
+    "publisher": "Investing.com",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/investing-com-stocks-week-194120724.html",
+    "tickers": [
+     "ADBE",
+     "NVDA",
+     "AVGO"
+    ]
+   },
+   {
+    "at": "2026-12-11T14:40:37-05:00",
+    "title": "Broadcom Soars 9% in Chip Rebound as Analyst Eyes Mystery Customer: \u201cPerhaps the Fifth Is xAI\u201d",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-soars-9-chip-rebound-194037961.html",
+    "tickers": [
+     "AVGO",
+     "MRVL",
+     "GOOGN",
+     "CLS"
+    ]
+   },
+   {
+    "at": "2026-12-11T14:18:54-05:00",
+    "title": "Memory Giant Micron Stock Rallies With Earnings Due; Oracle, Nike Also On Deck",
+    "publisher": "Investor's Business Daily",
+    "link": "https://finance.yahoo.com/m/58a500f2-3cc2-34c7-af8f-1143c8426931/memory-giant-micron-stock.html",
+    "tickers": [
+     "NKE",
+     "MU",
+     "ORCL",
+     "SAIL",
+     "NAVN",
+     "AVGO",
+     "^IXIC",
+     "BB",
+     "CTAS",
+     "FDS",
+     "HEI",
+     "JBL"
+    ]
+   }
+  ]
+ }
+}
