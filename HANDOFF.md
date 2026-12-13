@@ -114,7 +114,7 @@ alone.
   minutes of their 15-minute candle (the log line "N left for the next run"); (2) a RETEST BUY in its box while over its
   level, ↓ under it, "RETEST BUY BACK ON" over it again; (3) the ⚡ box's new tabs (Retest, Push, ...) on 1-EP/GAP names' buys.
 
-## Status at the end of the session "Radar: AVGO / CIEN / MRVL read-through question (Dec 11)" (Fri Dec 11 - Sat Dec 12 2026; session_01PkbDam2VJQzN5uEELwTnDT; in progress)
+## Status at the end of the session "Radar: AVGO / CIEN / MRVL read-through question (Dec 11)" (Fri Dec 11 - Sun Dec 13 2026; session_01PkbDam2VJQzN5uEELwTnDT)
 
 - **The question**: "Why i didnt get no read through from avgo or cien or 2 days ago from mrvl". Answered: the News
   read-through needs a 5%+ gap UP (AVGO +1.6% pre-market Dec 10, opened ~+4.5%; CIEN -6.9% = a gap down, never built; MRVL
@@ -254,6 +254,23 @@ alone.
   712, start watch 435 -> 372, gap out of base watch 399 -> 404 (in ASML, CAT, ETN, META, SCCO, UNH; out GPN); 10
   companies of $100B+ sit at 3.5-4% (GOOGL, META, ASML, CSCO, UNH, IBM, CAT, ETN, SCCO, NEM). The Watchlist lists
   apply it from the next evening scan. No 2-year check (a list threshold, not a pattern or buy point).
+  **After the go live (checked)**: picks.yml run by hand on main (run 49014820943, success, 2:15 PM ET Sat Dec 12): the
+  live Launches list (Dec 11 close) is exactly the dry run: 149 launches (out DAL, AMRX, ROIV, BIIB, BMRN, DBX, VVV; in
+  VIK), Start days 79, 50 EMA undercut 18, 3-SETUPS 97 unchanged, the alerts' watch 712; launch.json liquidity carries
+  min_adr 4 / big_min_adr 3.5; the public page shows "a launch day needs 4%+, a $100B+ company 3.5%+". picks.yml does not
+  rebuild gob_watch (kept from the Dec 11 evening scan, 399 rows): ASML, CAT, ETN, META, SCCO, UNH join it at the next
+  evening scan, Mon Dec 14 4:40 PM ET, which is also the first one to apply 4% to the Watchlist lists.
+- **Answered, no change**: "Whats my current requirement for adr for all wl+launches+alerts" (a table of every ADR
+  minimum, before the 4% change); "so anything below 3.5adr wont show in gainers tab?" = yes, the Gainers tab's own ADR
+  box is 3.5% (left alone); "Whats open" and "3#?4#? 5#?" (the offered items explained); "show me in table format two
+  things i didnt change.. and also left alone" and "still didnt undertsand 2 things you didn change" (the 3.2% off line
+  and the lists testing ADR only on the day a stock comes on, explained with DOCU Nov 11 and 2-POOL's 68 of 214).
+- **First things to check**: Mon Dec 14 4:40 PM evening scan: the Watchlist lists take no new name under 4% (3.5% for
+  $100B+) and gob_watch gains ASML / CAT / ETN / META / SCCO / UNH; Sun Dec 13 6 PM Earnings rebuild: last week's rows
+  keep their own reaction day ("day of ..."), not the rebuild day; the first gap-down read-through phone line (key
+  SYM:rtdown, labelled Pre-market on the page); the first heavyweight's call on the Event card and the call-based code
+  grade step (C -> B); the new written maps on their first real reports (Tesla / SpaceX late Jan 2027, Anthropic's first
+  report, Broadcom in March: their moves were not testable here, Yahoo blocked).
 - **Offered, not agreed (each needs the user's go)**: heavyweights reading through at a 3% gap up; the Event "why" on phone
   alerts (bellwethers.json alert_reasons is still false); written maps for MRVL / CIEN / MU; the code grade's ADR 3.5%
   and the Morning breakout boxes to the 4% rule (the user said "left alone good").
@@ -571,6 +588,10 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- Earnings reader / call reader / Event read-through and written maps (live Dec 11-12) and the ADR 4% minimum ($100B+
+  3.5%, live Dec 12): first checks Sun Dec 13 6 PM (reaction days) and Mon Dec 14 evening scan (lists at 4%, gob_watch);
+  offered, not agreed: heavyweights at a 3% gap up, Event "why" on phone alerts, maps for MRVL / CIEN / MU, the code
+  grade and Morning breakout boxes to 4% ["Radar: AVGO / CIEN / MRVL read-through question (Dec 11)", above].
 - Retest BUY hold / BACK ON, the 80-chart retest cap, 1-EP/GAP buys in ⚡ (live Dec 11-12): first live check Mon Dec 14
   ["Radar: ATEN Nov 25 retest alert (Dec 8)", above].
 - BULL FLAG list (live Dec 7 2026): first BULL FLAG BREAKOUT alerts Tue Dec 8, first list written by the evening scan; the
