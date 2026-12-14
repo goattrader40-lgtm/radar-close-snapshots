@@ -165,10 +165,16 @@ alone.
   Aerospace Components #24/213; and at the margin ELVN, BURL, TEM, where the theme's and the industry's rank are close).
   `tools/replay.py --regress` reads the same on main's code and the test code. Playwright with the dry-run files: the
   sections above, 0 page errors.
-- **Not rebuilt by hand (pushed 15 minutes before the open)**: the industry groups come with tonight's daily build
-  (stocks.json / groups.json), the theme sections with the evening scan (launch.json). FIRST CHECK tonight: the Groups list
-  shows the three new groups, Space shows "Earth imaging · 1 stock", Aerospace & Defense shows its two sections; if
-  launch.json still has the old industry groups after the evening scan, run picks.yml.
+- **Checked after the evening builds (Dec 14 2026, 6:45 PM ET check-in; no hand rebuild was needed)**: the daily build
+  (radar-data build.json built 21:17 UTC) has Space: Launch & Spacecraft (RKLB RDW FLY LUNR PL BKSY VOYG MDA), Drones &
+  Defense Tech (KTOS AVAV MRCY KRMN UMAC), Defense Primes & Electronics (GD LMT NOC RTX LHX HII), no tight "Aerospace &
+  Defense" group, 150 groups; the evening scan (setups/launch.json made 21:32 UTC, after the build) ranks them #184, #123
+  and #24 of 213 and "Aerospace & Defense · other" #61; no ★ tier on any of them. Theme sections in launch.json and on
+  the live portal (Playwright, 0 page errors): Space with "Earth imaging · 1 stock · no top leader" (PL), Aerospace &
+  Defense with Defense primes (NOC top leader) + Defense electronics (LHX), Defense Tech & Drones with Missile systems
+  (KRMN) and "top leader MRCY (not listed: under this list's volume floor)", Aerospace Supply Chain with Aerospace
+  materials (ATI) + Engines, parts & aftermarket (LOAR). Seen, not from this change: Aerospace Components now holds HXL
+  too (score 0.60, the test's line; both morning dry runs had it out at 6 stocks).
 - Not done: KRMN, BKSY and the other names keep their themes; BA, EMBJ, TXT, AXON, the gun makers and the parts names stay
   under "Aerospace & Defense · other".
 
