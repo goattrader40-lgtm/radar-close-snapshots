@@ -50,6 +50,128 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status at the end of the session "Radar: EP voice read-out (Dec 14)" (Mon Dec 14 2026; session_01PkbDamuZd3Q7agSvqXP6yq; in progress)
+
+- **LIVE (the user's "go live...", Dec 14 2026 ~11:30 AM ET; main d9a6503, built on this session's branch
+  claude/jolly-rubin-10tlko as the test branch): three changes for 1-EP/GAP names.**
+  1. **The voice names the buy point** (the user: "when ther eis pull bakc retest all it says is episodic pivot..it shoudl
+     say EP ,and then name of buy point"). Since Dec 11 the buys of 1-EP/GAP names sit in ⚡ and the voice took its first
+     words from the box. docs/index.html epBuySay: "E P, breakout retest buy, Z S" (ZS Dec 14 10:30; LSCC Dec 11 10:15) ·
+     "E P, push, L S C C" (Dec 11 9:37) · "E P, undercut and reclaim buy" · "E P, 21 E M A undercut and reclaim" · "E P,
+     pattern breakout, L S C C, Base top, 155.74, volume 2.9 times, base 7 days" · "E P, bull flag breakout" · "E P,
+     launch, two stars, ..."; back in its box "..., back on". Volume as before (launches and breakouts yes, pullbacks no).
+     The real EP day keeps "Episodic pivot", a power day "Power day".
+  2. **ZS Dec 14: the 21 EMA READY at 9:35, not 10:00** (the user: "look at 935 was zd pulling back to its 21 ema, i need
+     that to get to ep box (not abbuy yet buy touching the 21 ema ,could be buy lster...).so its ready ,not buy"). ZS opened
+     $253.50, low $252.83 on the 9:30 candle (within 1% of the 21 EMA $250.87 = a READY touch), but was $264.77 at the
+     9:35 run, 5.5% over, and the job reads a chart only within 5% (EPP_FETCH_PCT): READY came at 10:00 ($262.89). Now
+     radar/alerts.py find_epp also reads the chart at the first 5-minute run when today's open was within 5% over the
+     level (once a stock and play: memo SYM:open<play>). Replay of the day's bars: main READY 10:00, new code 9:35. Not
+     caught: a stock that opens more than 5% over, touches and bounces inside one 5-minute candle. The user read the buy
+     at "10am"; the code's is the 10:30 RETEST BUY $266.46 (the 9:45-10:00 candle closed $263.30 under the 9:30 candle's
+     high $269.99): told, no change asked.
+  3. **EP names' READY lines in ⚡, a new "Ready" tab, read out** (the user: "3b3im only asking you for ep names,so ep
+     names ready ,goes in subgroup inside ep... and read otu fix that too for ep"). docs/index.html EP_READY /
+     epReadyMoved / epReady / readyBell / epReadySay: the heads-ups zone ("pulling back to its breakout level"), ema21zone
+     ("at its 21 EMA in the base") and reclaimbo ("back over its breakout level") of a stock on tonight's 1-EP/GAP list
+     -> ⚡ "Ready" (set when they fire); still heads-ups (no 🔔, the pop-up fades), the heads-up's soft tick and the voice,
+     also when the job grouped them. One READY a stock a check, none when the stock has a buy in that check; the READY
+     part is always read right after the EP buys. **Short since the second go live the same day (main 1efe159; the user:
+     "thats too big of a read ou t when day is busy... 'ep-ready,zs' is enouhg..", then "go live")**: "E P ready, Z S";
+     2+ stocks "E P ready, Z S, K Y M R, K D, and 7 more" (the first version named the buy point and the EMAs: "E P
+     ready, breakout retest, Z S, 10 and 21 E M A"). The EP pullback plan's READY says the same short words ("E P
+     ready, Z S", not "E P pullback ready, 21 E M A, Z S": told to the user before the go, no objection). The buys keep
+     their buy point.
+     **Decided by Claude, told to the user before the go**: the EP pullback plan's own READY lines (EP PULLBACK READY,
+     GAP DAY RETEST READY) are read out too (they were silent); the GAP DAY RETEST READY sits in ⚡ (was 👀); the "EP
+     pullback" tab stays, "Ready" is a separate tab; not moved: ema21strong ("entry: back over its 21 EMA on a strong
+     day"), ema50back, touch.
+  Rules workbook: row "EP pullback READY" (the open) and the new row "⚡ Episodic pivots: the READY lines of 1-EP/GAP
+  names, and the voice" (rules/make_rules.py re-run). Legend "ln-alert-more" says it. Phone alerts unchanged. No
+  Launches rebuild (no scanner change), no 2-year check (no rule of a pattern or buy point).
+- **LIVE (the user's "ok...if its 21 ema tuch then yes go live", Dec 14 2026 ~12:15 PM ET; main 1e2991f): a buy at the 21
+  EMA needs a close back over the 21 EMA.** Asked: "howcome sls ep pullback buy shows sls now.its nto even above 21 ema".
+  SLS Dec 14: 21 EMA $15.04, low $14.41 on the 9:30 candle (READY 9:35), EP PULLBACK BUY - 21 EMA $14.76 at 11:30 (the
+  11:15 candle closed over 11:00's high $14.69 and the last touch close $14.68), 1.9% under the 21 EMA: the Dec 2 rule had no
+  such condition (off only when the gap fills).
+  1. **The 21 EMA play** (radar/epp.py check21): after a touch of the 21 EMA (the last touch candle not in the gap zone) the
+     15-minute buy candle must also CLOSE above the 21 EMA (the last close's value); the next morning's 9:30 candle the same.
+     A gap-zone touch as before. The user: "sls looks like was simplpe pullback so 21 ema reclaim is must!!!!". Replay (Yahoo
+     1-minute bars): HAWK Nov 25 BUY 10:45 $16.14, DLTR Dec 1 3:45 PM $143.07, DLTR Dec 2 9:45 $143.35, ADMA Dec 1 2:15 PM
+     $13.18 the same; SLS Dec 14 no buy.
+  2. **The breakout-level RETEST BUY (15-min)** (the user, while it was built: "if its specific ly 21 ema buy then yes if tis
+     retest of breakout level,then no needed", then "actually if both happens same time then we need 21 ema to be reclaim
+     then we get alert for buy"): when the 21 EMA sits at the breakout level (Claude's reading of "both": the heads-up's
+     confluence, the 21 EMA within 1 ADR of the level's band), the buy candle must also close above the 21 EMA
+     (epp.check_level15 `over`, alerts.py find_retest15 `e21c`; the alert text names the 21 EMA). A retest without the 21
+     EMA at the level and the undercut & reclaim: unchanged. All 32 RETEST BUYs of Dec 11 and Dec 14 replayed: 29 the same
+     (LSCC Dec 11 10:15, ZS Dec 11 / Dec 14, DLTR Dec 14 among them); AVPT Dec 11 10:30 $17.47 -> 10:45 $17.53; NAMS Dec 11
+     10:30 $22.78 -> 11:00 $23.36; PTRN Dec 11 11:00 $20.83 (21 EMA $20.90) -> no buy.
+  Rules workbook rows "EP pullback BUY" and the 15-minute retest BUY, the two legends. **No 2-year check run**: asked with
+  the reason, the user answered with the go; radar-tools has no run for these 15-minute buys. The day job loads its code
+  when it starts: the job running at the go (started 8:47 AM) keeps the old rule until the next job starts; SLS's Dec 14 BUY
+  line stays in ⚡ until its stop $14.41.
+- **Checked**: Playwright replay of the job's alerts of Dec 14 and Dec 11 (Dec 10 lists) on main's page and the test
+  page, the clock set to 9:36 / 10:01 / 10:31 / 10:46 (Dec 11: 9:36 / 9:38 / 10:16 / 11:31), the voice captured: the
+  lines above, ⚡ Ready 12 lines on Dec 14 (👀 60 -> 48), 16 on Dec 11 (👀 83 -> 67), 0 page errors.
+  `tools/replay.py --regress` the same on main's code and the test code.
+- **Answered, no change**: ★★★ HIGH CONVICTION on a retest = a pullback entry on a launch in a ★ Top / Strong group, RS
+  80+, Trend Up (+0.68R on 169; buy near the close, stop under the day's low).
+- **Seen, not changed**: the "confluence first" voice line needs 2 boxes; a 1-EP/GAP name's pattern breakout + pullback
+  buy are both in ⚡ since Dec 11, so it no longer forms for them. Lines already in a browser's log keep their box.
+- FIRST CHECK next session day: at 9:35 the ⚡ Ready tab fills and the voice says "E P ready, ..."; an EP pullback name
+  that opens near its level gets its READY at 9:35.
+
+## Status at the end of the session "Radar: space/aerospace sub-groups (Dec 14)" (Mon Dec 14 2026; session_01PkbDamFAYqJrxikHqecz4f; in progress)
+
+- **LIVE (the user's "Go live", Dec 14 2026 ~midnight ET; main ab5b7a8, fast-forward of test/theme-sections): a theme's
+  business-line sections stay in every order.** The user (a screenshot of Space sorted by 1M, no sections): "sometimes that
+  sub category shows sometimes its not ... some bug 1#..fix whatever right". Cause: docs/index.html drew the sections only in
+  the Leaders-first order with no column sort (secOn), so one click on a column header, Tightest first or Biggest move hid
+  them until Leaders first was clicked again. Now secOn = the theme has sections; the rows are grouped by section (the
+  scan's order of sections), the chosen order sorts inside each one, stocks without price history last. Legend "About this
+  list" says so. No rule change (rules workbook unchanged), no Launches rebuild (portal only). Playwright on the Dec 11
+  data, main's page vs the test page: Space, Cybersecurity, Defense Tech & Drones lose their sections on main in the 1M
+  sort / Tightest first / Biggest move and keep them on the test page; Aerospace & Defense (no sections) the same; 0 page
+  errors.
+- **LIVE (the user's "do all go live what makes sense", Dec 14 2026 ~9:15 AM ET; main 97d1d9c, test/aero-split merged with
+  main): the Space / aerospace split.** Asked first: "i thought space aerospace theme industry has been sub categorized".
+  1. **A hand-made theme line keeps its name with 1 stock** (scanner/launch.py group_rank, `one`): its own section, no top
+     leader, the stock keeps its tag of the whole theme; the sections need one line of 2+ stocks and a second line. Space:
+     Earth imaging with PL (BKSY's market cap $0.68B is under the scanner's $700M floor, scanner/settings.json min_mcap, so
+     it has no price history in the scan); Aerospace & Defense theme: its sections are back (Defense primes RTX NOC GD LMT
+     HII, Defense electronics LHX; DRS is not in the theme any more).
+  2. **Industry list: Yahoo's Aerospace & Defense split by business** (radar/industry_groups.json hand lists, each company
+     checked on Finviz): Space: Launch & Spacecraft (RKLB SPCX FLY MDA LUNR RDW VOYG PL BKSY YSS SATL HAWK), Drones & Defense
+     Tech (AVAV KTOS MRCY KRMN ONDS RCAT UMAC AVEX LYNX), Defense Primes & Electronics (LMT RTX NOC GD HII LHX DRS ESLT CW).
+     Before: one tight group "Aerospace & Defense" mixed drones and space (AVAV KTOS MRCY with RKLB MDA PL FLY LUNR RDW
+     VOYG, #185/211) and 34 stocks sat in "Aerospace & Defense · other". **Aerospace Components left as it was**: adding TDG
+     LOAR AIR ATRO DCO HONA ARXS DPC FTAI was tried in the first dry run and the co-movement test then dropped HWM and WWD.
+  3. **Theme lines by hand** (radar/theme_lines.json): Defense Tech & Drones: Missile systems (KRMN, was "Other lines");
+     Aerospace Supply Chain: Engines, parts & aftermarket (GE HWM HEI WWD SARO VSEC TDG LOAR AIR), Aerospace materials (ATI
+     CRS HXL) (was the automatic split: Aerospace Components / "Aerospace & Defense" LOAR TDG CRS AIR / Other lines ATI).
+  4. **Portal**: a section's top leader that the list hides (liquidRow: under $0.7B, $20M a day or 700k shares) is marked
+     "(not listed: under this list's volume floor)" (Defense Tech & Drones: "Defense electronics & AI · 1 stock · top leader
+     MRCY" over BBAI alone; HII the same in Aerospace & Defense). Legend updated.
+  Rules workbook rows "Industry groups" and "Business lines by hand" (rules/make_rules.py re-run).
+- **Checked (radar-tools `groupsdry` on main and on the test branch, Dec 11 close)**: themes 118 -> 118, no member change;
+  Groups 148 -> 150 (Aerospace & Defense gone; Space: Launch & Spacecraft 8 tight: RKLB RDW FLY LUNR PL BKSY VOYG MDA, SPCX
+  fails the co-movement test and stays under "· other"; Drones & Defense Tech 5: KTOS AVAV MRCY KRMN UMAC; Defense Primes &
+  Electronics 6: GD LMT NOC RTX LHX HII, shown under the theme's name Aerospace & Defense as the same pack); ranks: Space
+  #187/213, Drones & Defense Tech #133/213, Defense Primes #29/213, "Aerospace & Defense · other" #90 -> #65; Launches the
+  same 149 stocks (Start days 79, 3-SETUPS 97, off-list 174 the same), no ★ Top / Strong change, 171 rank numbers move
+  (211 -> 213 groups; all by 3 places or fewer but "· other" above and Banks: Canada #149 -> #154); 18 rows show another
+  group in their tag (AVAV, MRCY, KTOS, KRMN -> Drones & Defense Tech; WWD, HWM, SARO: Aerospace Supply Chain #14/117 ->
+  Aerospace Components #24/213; and at the margin ELVN, BURL, TEM, where the theme's and the industry's rank are close).
+  `tools/replay.py --regress` reads the same on main's code and the test code. Playwright with the dry-run files: the
+  sections above, 0 page errors.
+- **Not rebuilt by hand (pushed 15 minutes before the open)**: the industry groups come with tonight's daily build
+  (stocks.json / groups.json), the theme sections with the evening scan (launch.json). FIRST CHECK tonight: the Groups list
+  shows the three new groups, Space shows "Earth imaging · 1 stock", Aerospace & Defense shows its two sections; if
+  launch.json still has the old industry groups after the evening scan, run picks.yml.
+- Not done: KRMN, BKSY and the other names keep their themes; BA, EMBJ, TXT, AXON, the gun makers and the parts names stay
+  under "Aerospace & Defense · other".
+
 ## Status at the end of the session "Radar: ATEN Nov 25 retest alert (Dec 8)" (Tue Dec 8 - Sat Dec 12 2026; session_01PkbDams4oTCVaRicZqhQ7t)
 
 - **LIVE (the user's "go live", Dec 9 2026 evening ET; main cfcba61, the rebased test/scan-hve-bf): HVE and BULL FLAG in the

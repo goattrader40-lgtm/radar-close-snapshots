@@ -836,13 +836,18 @@ def group_rank(A, cal, stocks_rows, back=5):
                 by[(hl.get(s) or "Other lines") if hl else (line_of.get(s) or "Other")].append(s)
             nmin = 2 if hl else 3
             big = [k for k, v_ in by.items() if len(v_) >= nmin and k != "Other lines"]
-            if len(big) < 2:
+            # a hand-made line keeps its name with 1 stock (the user, Dec 14 2026, Space: PL sat alone under "Other lines"
+            # once BKSY fell under the $700M floor, and Aerospace & Defense lost its sections once DRS left the theme and
+            # Defense electronics held only LHX): the 1-stock line is its own section with no top leader, its stock keeps
+            # the tag it has in the whole theme; sections need one full line (2+ stocks) and a second line of any size
+            one = [k for k, v_ in by.items() if hl and len(v_) < nmin and k != "Other lines"]
+            if len(big) + len(one) < 2 or not big:
                 continue
-            rest = [s for k, v_ in by.items() if k not in big for s in v_]
-            parts = [(k, by[k]) for k in big] + ([("Other lines", rest)] if rest else [])
+            rest = [s for k, v_ in by.items() if k not in big and k not in one for s in v_]
+            parts = [(k, by[k]) for k in big + one] + ([("Other lines", rest)] if rest else [])
             out_ = []
             for k, v_ in parts:
-                if k == "Other lines":
+                if k == "Other lines" or k in one:
                     al = [s for s in t_["order_all"] if s in v_]
                     t2 = dict(order_all=al, lead="", leaders=[s for s in al if t_["tier"][s] == 0],
                               followers=[s for s in al if t_["tier"][s] == 1], lag=[s for s in al if t_["tier"][s] == 3])
@@ -850,7 +855,7 @@ def group_rank(A, cal, stocks_rows, back=5):
                     t2 = tagged(v_, ms, nmin)
                 first = t2["order_all"][0]
                 x_ = ret_all[first][cols[0]]
-                out_.append((k == "Other lines", -(x_[0] + x_[3]), -len(v_),
+                out_.append(((k == "Other lines") * 2 + (k in one), -(x_[0] + x_[3]), -len(v_),
                              dict(name=k, stocks=" ".join(t2["order_all"]), lead=t2["lead"], leaders=" ".join(t2["leaders"]),
                                   followers=" ".join(t2["followers"]), lag=" ".join(t2["lag"]))))
             subs[g] = [d_ for *_, d_ in sorted(out_, key=lambda x: x[:3])]

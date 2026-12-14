@@ -6,6 +6,7 @@
   "pruned by the same co-movement test as the themes (score vs the rest of the group 0.6+, 120 sessions to the last",
   "Friday); a stock that fails it ranks under '<broad industry> · other' with no Top / Strong tier.",
   "Edit a list here to move a stock; the next evening's build uses it.",
+  "Dec 14 2026 (the user: 'i thought space aerospace theme industry has been sub categorized'; 'do all go live what makes sense'): Yahoo's Aerospace & Defense split by business (each company checked on Finviz): Space: Launch & Spacecraft (rockets, spacecraft, lunar, earth imaging and space-based sensing), Drones & Defense Tech (unmanned systems, missiles, defense electronics and software), Defense Primes & Electronics (the prime contractors and their electronics suppliers). Aerospace Components is left as it was: adding the parts and aftermarket names (TDG LOAR AIR ATRO DCO HONA ARXS DPC FTAI) was tried in the dry run and the co-movement test then dropped HWM and WWD from the group. Left under Aerospace & Defense: those parts names, the plane makers (BA EMBJ TXT), AXON, the gun makers, BWXT, CAE and the rest. Before: one tight group mixed drones and space (AVAV KTOS MRCY with RKLB MDA PL FLY LUNR RDW VOYG) and 34 stocks sat in 'Aerospace & Defense · other'.",
   "Dec 3 2026 (the user, RNG: it does not belong with BOX / DOCU): Software: Collaboration & Communications split by business into Communications & Contact Center (cloud phone and contact-center software: RNG ZM FIVN NICE EGHT OOMA) and Collaboration & Work Management (documents, e-signature, work management, low-code: BOX DBX DOCU APPN MNDY ASAN FRSH PEGA).",
   "Dec 2 2026 (the user: 'Software · other' is no group): the 131 stocks there checked online (business, filings, Yahoo / Finviz industry); new lines Software: Infrastructure & IT Management, ATMs & Retail Checkout Tech, Travel Tech & Online Travel; a hand list named like a Yahoo industry (Electronics & Computer Distribution, Financial Data & Stock Exchanges) adds stocks to that industry group. Left out: MGRT, MTC (micro-caps, ambiguous), PAYO (cash buyout pending)."
  ],
@@ -107,6 +108,9 @@
   "Online Marketplaces & Listings": "ZG Z CARG CARS YELP UPWK FVRR ZIP GRPN EVER MAX NRDS",
   "Network & App Delivery": "FFIV AKAM FSLY NTCT ATEN RDWR",
   "Aerospace Components": "GE HWM HEI WWD SARO VSEC HXL",
+  "Space: Launch & Spacecraft": "RKLB SPCX FLY MDA LUNR RDW VOYG PL BKSY YSS SATL HAWK",
+  "Drones & Defense Tech": "AVAV KTOS MRCY KRMN ONDS RCAT UMAC AVEX LYNX",
+  "Defense Primes & Electronics": "LMT RTX NOC GD HII LHX DRS ESLT CW",
   "Gold": "EGO",
   "Medical Devices": "SIBN",
   "Oil & Gas Equipment & Services": "NESR",

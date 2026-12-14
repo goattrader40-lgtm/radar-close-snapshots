@@ -2410,7 +2410,7 @@ def event_reasons(path, today):
 
 # ───────── EP pullbacks (the user, Nov 23 2026) ─────────
 EPP = {"rows": {}, "rules": {}}    # setups/ep_pullback.json (the evening scan); main() fills it (--epp)
-EPP_FETCH_PCT = 5.0                # a name's 1-minute chart is read when its price is within this % over its EMA level, or once READY
+EPP_FETCH_PCT = 5.0                # a name's 1-minute chart is read when its price (or, once, today's open: Dec 14 2026) is within this % over its EMA level, or once READY
 EPP_MAX_FETCH = 40                 # charts read a run
 
 
@@ -2489,12 +2489,21 @@ def find_epp(live, now, sent, state, bars_of=None, fast=False, day_bars_of=None)
                     out.append((kb, b["title"], b["msg"], "high", tvs))
                 continue
             top = max(p["level"], r.get("gt") or 0) if play == "21" else p["level"]
+            far = price > top * (1 + EPP_FETCH_PCT / 100)
+            # the open counts too, once (the user, Dec 14 2026, ZS: opened $253.50, 1% over its 21 EMA $250.87, low $252.83 on
+            # the 9:30 candle = a READY touch, but $264.77 at the 9:35 run, 5.5% over, so its chart was not read until it came
+            # back within 5% at 10:00: READY 25 minutes late). A name that opened within EPP_FETCH_PCT % over the level has
+            # its chart read at the first 5-minute run even when the price has run away since; no touch there = not again
+            # for the open (the price coming back within the distance reads it as before)
+            ko, op = f"{sym}:open{play}", (q[5] if len(q) > 5 else None)
+            by_open = bool(far and not fast and kr not in sent and nowm >= 5 and not memo.get(ko) and not morning
+                           and op and op <= top * (1 + EPP_FETCH_PCT / 100))
             if morning:
                 # past 10:30 the next-morning buy is over; its chart is read on the 5-minute runs, once the price is over
                 # yesterday's close (the buy needs a close over it; the 10 EMA can be far under: DNTH Dec 11 2026, 8%)
                 if nowm > epp.M10_LAST_END + epp.GD_CANDLE or fast or memo.get(f"{sym}:off{play}") or price <= float(p["cont"]["yclose"]):
                     continue
-            elif memo.get(f"{sym}:off{play}") or (kr not in sent and (fast or price > top * (1 + EPP_FETCH_PCT / 100))):
+            elif memo.get(f"{sym}:off{play}") or (kr not in sent and (fast or far) and not by_open):
                 continue
             if sym not in charts:
                 if fetched >= EPP_MAX_FETCH:
@@ -2502,6 +2511,8 @@ def find_epp(live, now, sent, state, bars_of=None, fast=False, day_bars_of=None)
                 charts[sym], fetched = bars_of(sym), fetched + 1
             if not charts[sym]:
                 continue
+            if by_open:
+                memo[ko] = True
             lv, c0, l0 = p["level"], r["c0"], r["l0"]
             if play == "gr":                                  # the gap retest (the user, Dec 3 2026, ZS Nov 25)
                 out += eppgr_items(sym, r, p, charts[sym], nowm, price, tvs, sent, memo, first, day_bars_of or chart_bars_day,
@@ -2588,10 +2599,18 @@ def find_retest15(live, doc, now, sent, state, bars_of=None, fast=False):
             continue
         price, tvs, adr = q[0], r.get("tv") or sym, r.get("adr_pct") or 5.0
         z, lvb, rl = r.get("retest_zone"), r.get("retest_level"), r.get("reclaim_level")
+        e21c = None
         if z and lvb and r.get("retest_away"):
             key, lv = f"{sym}:retest", lvb
             need = min(r.get("retest_need_low") or 0, 1e9 if r.get("retest_testing") else (r.get("retest_low") or 1e9))
             top, bottom = min(z[1], need), z[0]
+            # the 21 EMA at the breakout level (the same confluence as the "pulling back to its breakout level + 21 EMA"
+            # heads-up: within 1 ADR of the level's band): both pullbacks at once, so the buy candle must also close back
+            # over the 21 EMA (the user, Dec 14 2026: "if both happens same time then we need 21 ema to be reclaim then we
+            # get alert for buy"; a retest of the breakout level alone: "no needed")
+            e21, lvw0 = r.get("ema21"), r.get("retest_level_wick") or lvb
+            if e21 and lvb * (1 - adr / 100) <= e21 <= lvw0 * (1 + adr / 100):
+                e21c = e21
         elif rl:
             key, lv, top, bottom = f"{sym}:reclaimbo2", rl, rl, 0
         else:
@@ -2606,7 +2625,7 @@ def find_retest15(live, doc, now, sent, state, bars_of=None, fast=False):
         bars, fetched = bars_of(sym), fetched + 1
         if not bars:
             continue
-        res = epp.check_level15(bars, lv, top, bottom, now_min=nowm)
+        res = epp.check_level15(bars, lv, top, bottom, now_min=nowm, over=e21c)
         if res["off"]:
             memo[key] = "off"
             print(f"{key}: the 15-minute retest is off, today's low {res['low']} under the zone {bottom}")
@@ -2622,7 +2641,7 @@ def find_retest15(live, doc, now, sent, state, bars_of=None, fast=False):
         what = ("RETEST BUY" if key.endswith(":retest") else "BREAKOUT UNDERCUT & RECLAIM BUY")
         out.append((key, f"{sym} {what} (15-min) ${px:.2f}",
                     f"the {epp.hhmm(start)}-{epp.hhmm(end)} 15-minute candle closed ${px:.2f} over the previous candle's high ${ph:.2f},"
-                    f" the last touch candle's close ${lt:.2f}, the breakout level {lvs} and VWAP ${vw:.2f}"
+                    f" the last touch candle's close ${lt:.2f}, the breakout level {lvs}" + (f", the 21 EMA ${e21c:.2f}" if e21c else "") + f" and VWAP ${vw:.2f}"
                     f" · touched at {epp.hhmm(res['touch'][0])} (low ${res['touch'][1]:.2f}"
                     + (f", zone ${z[0]:.2f}-${z[1]:.2f}" if key.endswith(":retest") else "") + ")"
                     f" · stop ${stop:.2f}, the low since the touch: risk {risk:.1f}% = {risk / adr:.1f} ADR"
@@ -2674,7 +2693,7 @@ def epp21_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_o
         conf = (f" · 21 EMA + gap confluence: the gap top ${gt:.2f} is within 1% of the 21 EMA ${lv:.2f}"   # REZI Nov 20 2026
                 if p.get("conf") and gt else "")
         rule = ("the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch "
-                "candle's close"
+                "candle's close" + ("" if how == "gap" else f" and above the 21 EMA ${lv:.2f}")
                 + (f"; this morning (the day after the first touch) also the 9:30-9:45 candle itself: a close above ${carry[1]:.2f}"
                    f" and ${carry[0]:.2f}" if carry and t0 < epp.CANDLE else ""))
         out.append((kr, f"{sym} EP PULLBACK READY - 21 EMA" + (" + GAP" if p.get("conf") else ""),
