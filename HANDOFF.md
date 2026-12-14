@@ -89,6 +89,28 @@ alone.
   Rules workbook: row "EP pullback READY" (the open) and the new row "⚡ Episodic pivots: the READY lines of 1-EP/GAP
   names, and the voice" (rules/make_rules.py re-run). Legend "ln-alert-more" says it. Phone alerts unchanged. No
   Launches rebuild (no scanner change), no 2-year check (no rule of a pattern or buy point).
+- **LIVE (the user's "ok...if its 21 ema tuch then yes go live", Dec 14 2026 ~12:15 PM ET; main 1e2991f): a buy at the 21
+  EMA needs a close back over the 21 EMA.** Asked: "howcome sls ep pullback buy shows sls now.its nto even above 21 ema".
+  SLS Dec 14: 21 EMA $15.04, low $14.41 on the 9:30 candle (READY 9:35), EP PULLBACK BUY - 21 EMA $14.76 at 11:30 (the
+  11:15 candle closed over 11:00's high $14.69 and the last touch close $14.68), 1.9% under the 21 EMA: the Dec 2 rule had no
+  such condition (off only when the gap fills).
+  1. **The 21 EMA play** (radar/epp.py check21): after a touch of the 21 EMA (the last touch candle not in the gap zone) the
+     15-minute buy candle must also CLOSE above the 21 EMA (the last close's value); the next morning's 9:30 candle the same.
+     A gap-zone touch as before. The user: "sls looks like was simplpe pullback so 21 ema reclaim is must!!!!". Replay (Yahoo
+     1-minute bars): HAWK Nov 25 BUY 10:45 $16.14, DLTR Dec 1 3:45 PM $143.07, DLTR Dec 2 9:45 $143.35, ADMA Dec 1 2:15 PM
+     $13.18 the same; SLS Dec 14 no buy.
+  2. **The breakout-level RETEST BUY (15-min)** (the user, while it was built: "if its specific ly 21 ema buy then yes if tis
+     retest of breakout level,then no needed", then "actually if both happens same time then we need 21 ema to be reclaim
+     then we get alert for buy"): when the 21 EMA sits at the breakout level (Claude's reading of "both": the heads-up's
+     confluence, the 21 EMA within 1 ADR of the level's band), the buy candle must also close above the 21 EMA
+     (epp.check_level15 `over`, alerts.py find_retest15 `e21c`; the alert text names the 21 EMA). A retest without the 21
+     EMA at the level and the undercut & reclaim: unchanged. All 32 RETEST BUYs of Dec 11 and Dec 14 replayed: 29 the same
+     (LSCC Dec 11 10:15, ZS Dec 11 / Dec 14, DLTR Dec 14 among them); AVPT Dec 11 10:30 $17.47 -> 10:45 $17.53; NAMS Dec 11
+     10:30 $22.78 -> 11:00 $23.36; PTRN Dec 11 11:00 $20.83 (21 EMA $20.90) -> no buy.
+  Rules workbook rows "EP pullback BUY" and the 15-minute retest BUY, the two legends. **No 2-year check run**: asked with
+  the reason, the user answered with the go; radar-tools has no run for these 15-minute buys. The day job loads its code
+  when it starts: the job running at the go (started 8:47 AM) keeps the old rule until the next job starts; SLS's Dec 14 BUY
+  line stays in ⚡ until its stop $14.41.
 - **Checked**: Playwright replay of the job's alerts of Dec 14 and Dec 11 (Dec 10 lists) on main's page and the test
   page, the clock set to 9:36 / 10:01 / 10:31 / 10:46 (Dec 11: 9:36 / 9:38 / 10:16 / 11:31), the voice captured: the
   lines above, ⚡ Ready 12 lines on Dec 14 (👀 60 -> 48), 16 on Dec 11 (👀 83 -> 67), 0 page errors.
