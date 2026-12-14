@@ -62,16 +62,43 @@ alone.
   data, main's page vs the test page: Space, Cybersecurity, Defense Tech & Drones lose their sections on main in the 1M
   sort / Tightest first / Biggest move and keep them on the test page; Aerospace & Defense (no sections) the same; 0 page
   errors.
-- **Found, not changed (waiting for the user's decision)**: (1) Space: Earth imaging (PL BKSY in radar/theme_lines.json)
-  shows as "Other lines · 1 stock" with PL: BKSY's market cap is $0.68B, under the scanner's $700M floor
-  (scanner/settings.json min_mcap), so it has no price history in the evening scan and a hand line needs 2 stocks;
-  (2) the theme Aerospace & Defense has no sections: Defense electronics has only LHX (DRS is not in the theme any
-  more), so one line of 2+ is left and group_rank draws none; (3) Defense Tech & Drones: the header "Defense electronics &
-  AI · 1 stock · top leader MRCY" shows only BBAI (the page's liquidRow hides MRCY, under 700k shares a
-  day, like HII in Aerospace & Defense; the scan still names it the line's top leader); (4) the Industry list: "Aerospace & Defense" (AVAV MRCY KTOS with RKLB PL MDA RDW VOYG FLY LUNR) and
-  "Aerospace & Defense · other" (34 stocks) are not split by business; sections exist for themes only. Proposed: a hand
-  line keeps its name with 1 stock; a split of the industry group (explain first; the user, Dec 11: "I don't want you to
-  mess up anything we have on our themes or industry").
+- **LIVE (the user's "do all go live what makes sense", Dec 14 2026 ~9:15 AM ET; main 97d1d9c, test/aero-split merged with
+  main): the Space / aerospace split.** Asked first: "i thought space aerospace theme industry has been sub categorized".
+  1. **A hand-made theme line keeps its name with 1 stock** (scanner/launch.py group_rank, `one`): its own section, no top
+     leader, the stock keeps its tag of the whole theme; the sections need one line of 2+ stocks and a second line. Space:
+     Earth imaging with PL (BKSY's market cap $0.68B is under the scanner's $700M floor, scanner/settings.json min_mcap, so
+     it has no price history in the scan); Aerospace & Defense theme: its sections are back (Defense primes RTX NOC GD LMT
+     HII, Defense electronics LHX; DRS is not in the theme any more).
+  2. **Industry list: Yahoo's Aerospace & Defense split by business** (radar/industry_groups.json hand lists, each company
+     checked on Finviz): Space: Launch & Spacecraft (RKLB SPCX FLY MDA LUNR RDW VOYG PL BKSY YSS SATL HAWK), Drones & Defense
+     Tech (AVAV KTOS MRCY KRMN ONDS RCAT UMAC AVEX LYNX), Defense Primes & Electronics (LMT RTX NOC GD HII LHX DRS ESLT CW).
+     Before: one tight group "Aerospace & Defense" mixed drones and space (AVAV KTOS MRCY with RKLB MDA PL FLY LUNR RDW
+     VOYG, #185/211) and 34 stocks sat in "Aerospace & Defense · other". **Aerospace Components left as it was**: adding TDG
+     LOAR AIR ATRO DCO HONA ARXS DPC FTAI was tried in the first dry run and the co-movement test then dropped HWM and WWD.
+  3. **Theme lines by hand** (radar/theme_lines.json): Defense Tech & Drones: Missile systems (KRMN, was "Other lines");
+     Aerospace Supply Chain: Engines, parts & aftermarket (GE HWM HEI WWD SARO VSEC TDG LOAR AIR), Aerospace materials (ATI
+     CRS HXL) (was the automatic split: Aerospace Components / "Aerospace & Defense" LOAR TDG CRS AIR / Other lines ATI).
+  4. **Portal**: a section's top leader that the list hides (liquidRow: under $0.7B, $20M a day or 700k shares) is marked
+     "(not listed: under this list's volume floor)" (Defense Tech & Drones: "Defense electronics & AI · 1 stock · top leader
+     MRCY" over BBAI alone; HII the same in Aerospace & Defense). Legend updated.
+  Rules workbook rows "Industry groups" and "Business lines by hand" (rules/make_rules.py re-run).
+- **Checked (radar-tools `groupsdry` on main and on the test branch, Dec 11 close)**: themes 118 -> 118, no member change;
+  Groups 148 -> 150 (Aerospace & Defense gone; Space: Launch & Spacecraft 8 tight: RKLB RDW FLY LUNR PL BKSY VOYG MDA, SPCX
+  fails the co-movement test and stays under "· other"; Drones & Defense Tech 5: KTOS AVAV MRCY KRMN UMAC; Defense Primes &
+  Electronics 6: GD LMT NOC RTX LHX HII, shown under the theme's name Aerospace & Defense as the same pack); ranks: Space
+  #187/213, Drones & Defense Tech #133/213, Defense Primes #29/213, "Aerospace & Defense · other" #90 -> #65; Launches the
+  same 149 stocks (Start days 79, 3-SETUPS 97, off-list 174 the same), no ★ Top / Strong change, 171 rank numbers move
+  (211 -> 213 groups; all by 3 places or fewer but "· other" above and Banks: Canada #149 -> #154); 18 rows show another
+  group in their tag (AVAV, MRCY, KTOS, KRMN -> Drones & Defense Tech; WWD, HWM, SARO: Aerospace Supply Chain #14/117 ->
+  Aerospace Components #24/213; and at the margin ELVN, BURL, TEM, where the theme's and the industry's rank are close).
+  `tools/replay.py --regress` reads the same on main's code and the test code. Playwright with the dry-run files: the
+  sections above, 0 page errors.
+- **Not rebuilt by hand (pushed 15 minutes before the open)**: the industry groups come with tonight's daily build
+  (stocks.json / groups.json), the theme sections with the evening scan (launch.json). FIRST CHECK tonight: the Groups list
+  shows the three new groups, Space shows "Earth imaging · 1 stock", Aerospace & Defense shows its two sections; if
+  launch.json still has the old industry groups after the evening scan, run picks.yml.
+- Not done: KRMN, BKSY and the other names keep their themes; BA, EMBJ, TXT, AXON, the gun makers and the parts names stay
+  under "Aerospace & Defense · other".
 
 ## Status at the end of the session "Radar: ATEN Nov 25 retest alert (Dec 8)" (Tue Dec 8 - Sat Dec 12 2026; session_01PkbDams4oTCVaRicZqhQ7t)
 
