@@ -2392,7 +2392,7 @@ def event_reasons(path, today):
 
 # ───────── EP pullbacks (the user, Nov 23 2026) ─────────
 EPP = {"rows": {}, "rules": {}}    # setups/ep_pullback.json (the evening scan); main() fills it (--epp)
-EPP_FETCH_PCT = 5.0                # a name's 1-minute chart is read when its price is within this % over its EMA level, or once READY
+EPP_FETCH_PCT = 5.0                # a name's 1-minute chart is read when its price (or, once, today's open: Dec 14 2026) is within this % over its EMA level, or once READY
 EPP_MAX_FETCH = 40                 # charts read a run
 
 
@@ -2468,7 +2468,16 @@ def find_epp(live, now, sent, state, bars_of=None, fast=False, day_bars_of=None)
                     out.append((kb, b["title"], b["msg"], "high", tvs))
                 continue
             top = max(p["level"], r.get("gt") or 0) if play == "21" else p["level"]
-            if memo.get(f"{sym}:off{play}") or (kr not in sent and (fast or price > top * (1 + EPP_FETCH_PCT / 100))):
+            far = price > top * (1 + EPP_FETCH_PCT / 100)
+            # the open counts too, once (the user, Dec 14 2026, ZS: opened $253.50, 1% over its 21 EMA $250.87, low $252.83 on
+            # the 9:30 candle = a READY touch, but $264.77 at the 9:35 run, 5.5% over, so its chart was not read until it came
+            # back within 5% at 10:00: READY 25 minutes late). A name that opened within EPP_FETCH_PCT % over the level has
+            # its chart read at the first 5-minute run even when the price has run away since; no touch there = not again
+            # for the open (the price coming back within the distance reads it as before)
+            ko, op = f"{sym}:open{play}", (q[5] if len(q) > 5 else None)
+            by_open = bool(far and not fast and kr not in sent and nowm >= 5 and not memo.get(ko)
+                           and op and op <= top * (1 + EPP_FETCH_PCT / 100))
+            if memo.get(f"{sym}:off{play}") or (kr not in sent and (fast or far) and not by_open):
                 continue
             if sym not in charts:
                 if fetched >= EPP_MAX_FETCH:
@@ -2476,6 +2485,8 @@ def find_epp(live, now, sent, state, bars_of=None, fast=False, day_bars_of=None)
                 charts[sym], fetched = bars_of(sym), fetched + 1
             if not charts[sym]:
                 continue
+            if by_open:
+                memo[ko] = True
             lv, c0, l0 = p["level"], r["c0"], r["l0"]
             if play == "gr":                                  # the gap retest (the user, Dec 3 2026, ZS Nov 25)
                 out += eppgr_items(sym, r, p, charts[sym], nowm, price, tvs, sent, memo, first, day_bars_of or chart_bars_day,
