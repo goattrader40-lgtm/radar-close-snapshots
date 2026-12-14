@@ -1,6 +1,6 @@
 {
- "date": "2026-12-11",
- "made_at": "2026-12-11T16:33:56-05:00",
+ "date": "2026-12-14",
+ "made_at": "2026-12-14T16:33:11-05:00",
  "rules": {
   "up_days": 3,
   "gain3_pct": 50.0,
@@ -13,7 +13,20 @@
   "reentry": true,
   "max_gap_need_pct": 150.0
  },
- "rows": {},
+ "rows": {
+  "CNEY": {
+   "tv": "NASDAQ:CNEY",
+   "name": "CN Energy Group Inc. Class A Ordinary Shares",
+   "close": 2.73,
+   "gain3": 773.9,
+   "up_days": 3,
+   "dvol_m": 30.5,
+   "lo20": 0.3124,
+   "run20": 773.9,
+   "need_open": 5.0,
+   "gap_need": 83.2
+  }
+ },
  "shorts": [
   {
    "symbol": "BNAI",
@@ -87,17 +100,6 @@
   "max_rows": 15,
   "last_entry_min": 360
  },
- "blowoff": {
-  "MMYT": {
-   "tv": "NASDAQ:MMYT",
-   "name": "MakeMyTrip Limited Ordinary Shares",
-   "close": 60.2,
-   "high": 60.27,
-   "day_pct": 13.2,
-   "up_days": 5,
-   "dvol_m": 108.3,
-   "dvol_x": 3.6
-  }
- },
- "stocks": 5377
+ "blowoff": {},
+ "stocks": 5369
 }
