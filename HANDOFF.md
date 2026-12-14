@@ -50,6 +50,29 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status at the end of the session "Radar: space/aerospace sub-groups (Dec 14)" (Mon Dec 14 2026; session_01PkbDamFAYqJrxikHqecz4f; in progress)
+
+- **LIVE (the user's "Go live", Dec 14 2026 ~midnight ET; main ab5b7a8, fast-forward of test/theme-sections): a theme's
+  business-line sections stay in every order.** The user (a screenshot of Space sorted by 1M, no sections): "sometimes that
+  sub category shows sometimes its not ... some bug 1#..fix whatever right". Cause: docs/index.html drew the sections only in
+  the Leaders-first order with no column sort (secOn), so one click on a column header, Tightest first or Biggest move hid
+  them until Leaders first was clicked again. Now secOn = the theme has sections; the rows are grouped by section (the
+  scan's order of sections), the chosen order sorts inside each one, stocks without price history last. Legend "About this
+  list" says so. No rule change (rules workbook unchanged), no Launches rebuild (portal only). Playwright on the Dec 11
+  data, main's page vs the test page: Space, Cybersecurity, Defense Tech & Drones lose their sections on main in the 1M
+  sort / Tightest first / Biggest move and keep them on the test page; Aerospace & Defense (no sections) the same; 0 page
+  errors.
+- **Found, not changed (waiting for the user's decision)**: (1) Space: Earth imaging (PL BKSY in radar/theme_lines.json)
+  shows as "Other lines · 1 stock" with PL: BKSY's market cap is $0.68B, under the scanner's $700M floor
+  (scanner/settings.json min_mcap), so it has no price history in the evening scan and a hand line needs 2 stocks;
+  (2) the theme Aerospace & Defense has no sections: Defense electronics has only LHX (DRS is not in the theme any
+  more), so one line of 2+ is left and group_rank draws none; (3) Defense Tech & Drones: the header "Defense electronics &
+  AI · 1 stock · top leader MRCY" shows only BBAI (MRCY is in Friday's launch.json order, not in the page's theme rows:
+  not looked into); (4) the Industry list: "Aerospace & Defense" (AVAV MRCY KTOS with RKLB PL MDA RDW VOYG FLY LUNR) and
+  "Aerospace & Defense · other" (34 stocks) are not split by business; sections exist for themes only. Proposed: a hand
+  line keeps its name with 1 stock; a split of the industry group (explain first; the user, Dec 11: "I don't want you to
+  mess up anything we have on our themes or industry").
+
 ## Status at the end of the session "Radar: ATEN Nov 25 retest alert (Dec 8)" (Tue Dec 8 - Sat Dec 12 2026; session_01PkbDams4oTCVaRicZqhQ7t)
 
 - **LIVE (the user's "go live", Dec 9 2026 evening ET; main cfcba61, the rebased test/scan-hve-bf): HVE and BULL FLAG in the
