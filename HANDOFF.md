@@ -76,8 +76,12 @@ alone.
      ("at its 21 EMA in the base") and reclaimbo ("back over its breakout level") of a stock on tonight's 1-EP/GAP list
      -> ⚡ "Ready" (set when they fire); still heads-ups (no 🔔, the pop-up fades), the heads-up's soft tick and the voice,
      also when the job grouped them. One READY a stock a check, none when the stock has a buy in that check; the READY
-     part is always read right after the EP buys: "E P ready, breakout retest, Z S, 10 and 21 E M A"; 2+ stocks: "E P
-     ready, 10 stocks. breakout retest, Z S. 21 E M A, K Y M R. 21 E M A, K D. And 7 more ready".
+     part is always read right after the EP buys. **Short since the second go live the same day (main 1efe159; the user:
+     "thats too big of a read ou t when day is busy... 'ep-ready,zs' is enouhg..", then "go live")**: "E P ready, Z S";
+     2+ stocks "E P ready, Z S, K Y M R, K D, and 7 more" (the first version named the buy point and the EMAs: "E P
+     ready, breakout retest, Z S, 10 and 21 E M A"). The EP pullback plan's READY says the same short words ("E P
+     ready, Z S", not "E P pullback ready, 21 E M A, Z S": told to the user before the go, no objection). The buys keep
+     their buy point.
      **Decided by Claude, told to the user before the go**: the EP pullback plan's own READY lines (EP PULLBACK READY,
      GAP DAY RETEST READY) are read out too (they were silent); the GAP DAY RETEST READY sits in ⚡ (was 👀); the "EP
      pullback" tab stays, "Ready" is a separate tab; not moved: ema21strong ("entry: back over its 21 EMA on a strong
