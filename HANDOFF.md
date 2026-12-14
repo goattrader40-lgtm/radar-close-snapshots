@@ -67,8 +67,8 @@ alone.
   (scanner/settings.json min_mcap), so it has no price history in the evening scan and a hand line needs 2 stocks;
   (2) the theme Aerospace & Defense has no sections: Defense electronics has only LHX (DRS is not in the theme any
   more), so one line of 2+ is left and group_rank draws none; (3) Defense Tech & Drones: the header "Defense electronics &
-  AI · 1 stock · top leader MRCY" shows only BBAI (MRCY is in Friday's launch.json order, not in the page's theme rows:
-  not looked into); (4) the Industry list: "Aerospace & Defense" (AVAV MRCY KTOS with RKLB PL MDA RDW VOYG FLY LUNR) and
+  AI · 1 stock · top leader MRCY" shows only BBAI (the page's liquidRow hides MRCY, under 700k shares a
+  day, like HII in Aerospace & Defense; the scan still names it the line's top leader); (4) the Industry list: "Aerospace & Defense" (AVAV MRCY KTOS with RKLB PL MDA RDW VOYG FLY LUNR) and
   "Aerospace & Defense · other" (34 stocks) are not split by business; sections exist for themes only. Proposed: a hand
   line keeps its name with 1 stock; a split of the industry group (explain first; the user, Dec 11: "I don't want you to
   mess up anything we have on our themes or industry").
