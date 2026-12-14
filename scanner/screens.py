@@ -90,6 +90,54 @@ class Stock:
         """closed below the daily 50 EMA on each of the last n days"""
         return i - n + 1 >= 0 and all(self.c[k] < self.ema50[k] for k in range(i - n + 1, i + 1))
 
+    def ep_hit(self, i, cfg, std=None):
+        """the EP rule alone at bar i: "EP-GAPUP-BREAKOUT", "EP-UNDER-50" or None (screens() and the spacing read it)"""
+        S, X = cfg["standard"], cfg["screeners"]
+        if i < 2:
+            return None
+        if std is None:
+            std = self.standard(i, S)
+        c = self.c[i]
+        gap = 100 * (self.o[i] / self.c[i - 1] - 1)
+        chg = 100 * (c / self.c[i - 1] - 1)
+        # the gap day also has to CLOSE up 5%+ (the user, Nov 14 2026: a gap that fades is no EP; an up day of 4%+ still
+        # goes on 1-UPDAY)
+        if std and gap > X["EP-GAPUP-BREAKOUT"]["gap_pct"] and self.relvol[i] >= X["EP-GAPUP-BREAKOUT"]["rel_vol"] \
+                and chg >= X["EP-GAPUP-BREAKOUT"].get("close_chg_pct", 0):
+            return "EP-GAPUP-BREAKOUT"
+        # an EP under its 50 EMA that closes over its 1-month closing high (the user, Dec 2 2026, CBRS Dec 1: gap +16%,
+        # 2.6x, closed 116.77 = its highest close in 21 sessions, 7% under its 50 EMA 124.5): a hit of its own name, so
+        # 1-EP/GAP takes it and the EP PULLBACKS (launch.py, which reads EP-GAPUP-BREAKOUT) stay as they were
+        E = X["EP-GAPUP-BREAKOUT"]
+        nd = E.get("under_ema50_close_high_days") or 0
+        if not std and nd and i - nd >= 0 and not np.isnan(self.ema50[i]) and c <= self.ema50[i] and self.standard(i, S, ema50_test=False) \
+                and gap >= E.get("under_ema50_gap_pct", E["gap_pct"]) and self.relvol[i] >= E["rel_vol"] and chg >= E.get("close_chg_pct", 0) \
+                and c > self.c[i - nd:i].max():
+            return "EP-UNDER-50"
+        return None
+
+    def ep_last(self, i, cfg, back=60):
+        """the newest EP day that COUNTS up to bar i (included), or None: an EP day needs space_sessions_close sessions without
+        one before it (Dec 14 2026: the TradingView script's rule, the user's "yes" to row 5 of the comparison; the user,
+        Dec 8 2026, FFIV: EP Dec 3, gap +6.1% Dec 7 = no new EP; "5"; at the daily close sessions 1-5 after an EP day that
+        counted are no new EP, Dec 12 2026). Read forward over the last `back` sessions, so a gap day that did not count
+        does not block the next one."""
+        n = int(cfg["screeners"]["EP-GAPUP-BREAKOUT"].get("space_sessions_close") or 0)
+        last = None
+        for q in range(max(2, i - back), i + 1):
+            if self.ep_hit(q, cfg) and (last is None or q - last > n):
+                last = q
+        return last
+
+    def ep_blocked(self, i, cfg):
+        """the EP day (bar) that makes bar i no new EP: a counted EP day 1 to space_sessions_close sessions before it; None
+        when bar i is free (0 = the spacing is off)"""
+        n = int(cfg["screeners"]["EP-GAPUP-BREAKOUT"].get("space_sessions_close") or 0)
+        if n <= 0 or i < 3:
+            return None
+        last = self.ep_last(i - 1, cfg)
+        return last if last is not None and i - last <= n else None
+
     def screens(self, i, cfg):
         """names of the screeners this stock passes today (standard filters included)"""
         S, X = cfg["standard"], cfg["screeners"]
@@ -102,18 +150,9 @@ class Stock:
         chg = 100 * (c / self.c[i - 1] - 1)
         # the gap day also has to CLOSE up 5%+ (the user, Nov 14 2026: a gap that fades is no EP; an up day of 4%+ still
         # goes on 1-UPDAY)
-        if std and gap > X["EP-GAPUP-BREAKOUT"]["gap_pct"] and self.relvol[i] >= X["EP-GAPUP-BREAKOUT"]["rel_vol"] \
-                and chg >= X["EP-GAPUP-BREAKOUT"].get("close_chg_pct", 0):
-            hits.append("EP-GAPUP-BREAKOUT")
-        # an EP under its 50 EMA that closes over its 1-month closing high (the user, Dec 2 2026, CBRS Dec 1: gap +16%,
-        # 2.6x, closed 116.77 = its highest close in 21 sessions, 7% under its 50 EMA 124.5): a hit of its own name, so
-        # 1-EP/GAP takes it and the EP PULLBACKS (launch.py, which reads EP-GAPUP-BREAKOUT) stay as they were
-        E = X["EP-GAPUP-BREAKOUT"]
-        nd = E.get("under_ema50_close_high_days") or 0
-        if not std and nd and i - nd >= 0 and not np.isnan(self.ema50[i]) and c <= self.ema50[i] and self.standard(i, S, ema50_test=False) \
-                and gap >= E.get("under_ema50_gap_pct", E["gap_pct"]) and self.relvol[i] >= E["rel_vol"] and chg >= E.get("close_chg_pct", 0) \
-                and c > self.c[i - nd:i].max():
-            hits.append("EP-UNDER-50")
+        ep = self.ep_hit(i, cfg, std)
+        if ep:
+            hits.append(ep)
         if std and chg >= X["HOTTEST STOCKS"]["chg_pct"] and self.relvol[i] >= X["HOTTEST STOCKS"]["rel_vol"]:
             hits.append("HOTTEST STOCKS")
         nb = X["50 EMA FIRST CLOSE"]["closes_below_before"]

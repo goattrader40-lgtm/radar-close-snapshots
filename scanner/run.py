@@ -271,7 +271,19 @@ def step(state, d, stocks, cfg, cal, log):
     # 2) step 1 and 2 additions
     for sym, h in hits.items():
         st = today[sym]; i = st.pos[d]
-        if "EP-GAPUP-BREAKOUT" in h or "EP-UNDER-50" in h:
+        # no new EP in the sessions after an EP day (Dec 14 2026: the TradingView script's rule, the user's "yes"; FFIV: EP
+        # Dec 3, gap +6.1% Dec 7 = no new EP; SAIL: EP Dec 3, gap Dec 8): the stock keeps its EP day and its section; a stock
+        # not on 1-EP/GAP is not added by this gap (it can still go on 1-UPDAY)
+        blk = st.ep_blocked(i, cfg) if ("EP-GAPUP-BREAKOUT" in h or "EP-UNDER-50" in h) else None
+        # the list's own EP day counts too: one it took under an older rule or one added by hand (FFIV Dec 3 2026)
+        ja = st.pos.get((lists["1-EP/GAP"].get(sym) or {}).get("added"))
+        nsp = int(cfg["screeners"]["EP-GAPUP-BREAKOUT"].get("space_sessions_close") or 0)
+        if ("EP-GAPUP-BREAKOUT" in h or "EP-UNDER-50" in h) and ja is not None and 0 < i - ja <= nsp and (blk is None or ja > blk):
+            blk = ja
+        if blk is not None:
+            print(f"1-EP/GAP: {sym} gap day {d} is {i - blk} sessions after its EP day {st.dates[blk]}: no new EP")
+            log.append(dict(date=d, list="1-EP/GAP", sym=sym, action="no new EP", why=f"{i - blk} sessions after its EP day {st.dates[blk]}"))
+        if blk is None and ("EP-GAPUP-BREAKOUT" in h or "EP-UNDER-50" in h):
             gap = round(100 * (st.o[i] / st.c[i - 1] - 1), 1)
             u50 = "EP-UNDER-50" in h
             # pre_close: the close before the gap, the line an EP has to hold (the first gap's while it is on the list)

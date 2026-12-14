@@ -39,6 +39,10 @@
 
   "screeners": {
     "EP-GAPUP-BREAKOUT": {"gap_pct": 5, "rel_vol": 2, "close_chg_pct": 5,
+                          "space_sessions_close": 5,
+                          "_space_sessions_close": "no new EP in the sessions after an EP day (Dec 14 2026, the user's 'yes' to the TradingView script's rule; FFIV: EP Dec 3, gap +6.1% Dec 7 = no new EP): at the daily close (1-EP/GAP, EP PULLBACKS) sessions 1 to this many; 0 = off",
+                          "space_sessions_live": 4,
+                          "_space_sessions_live": "... and for the live EPISODIC PIVOT / POWER DAY alert sessions 1 to this many (the script: 4 intraday, 5 at the close)",
                           "_close_chg_pct": "the gap day must also CLOSE up this much or more vs the day before (the user, Nov 14 2026: 'it has to close above 5% for the day'); 0 = off",
                           "under_ema50_close_high_days": 21,
                           "under_ema50_gap_pct": 8,
@@ -83,6 +87,10 @@
     "_e10_max_sessions": "the 10 EMA touch has to come within this many sessions after the EP day",
     "e10_floor_adr": 1.25,
     "_e10_floor_adr": "the 10 EMA play: no daily close more than this many ADRs (the stock's 20-day ADR on the EP day, fixed) under the EP day's close since the EP, and no buy under that line; and never a trade under the EP day's low (the user, Dec 2 2026: LFTO Nov 25; was a flat 5%)",
+    "e10_morning_top_half": false,
+    "_e10_morning_top_half": "the 10 EMA next-morning buy (Dec 14 2026): true = the touch day also has to close in the top half of its range (the TradingView script's daily tag, Dec 12 2026, NEO Dec 10). Off: AMTM Dec 9, the agreed example, closed in the lower quarter of its range",
+    "e21_from_session": 6,
+    "_e21_from_session": "the 21 EMA play starts at this session after the EP day (the user, Dec 14 2026: sessions 6-30, the TradingView script's; was 1). A touch in the sessions before is no play and uses nothing up",
     "e21_max_sessions": 30,
     "_e21_max_sessions": "the 21 EMA touch has to come within this many sessions after the EP day (and the gap intact: never a trade under the close before the EP day)",
     "max_gap_pct": null,

@@ -100,7 +100,15 @@ Alerts, each stock and kind once a day (alerts.json keeps what was sent, on the 
               still over the EP day's low), BUY (trigger) when a 15-minute candle closes back over the EMA and VWAP
               (the 10 EMA: not under its floor, 1.25 ADR under the EP close; both: over the EP day's low), with its stop (today's low) and first sale (+10%).
               Read from today's 1-minute chart for the names within 5% of their level; a BUY holds in its box while
-              the price stays over its stop. In the portal's ⚡ Episodic pivots box (the user: "same box")
+              the price stays over its stop. In the portal's ⚡ Episodic pivots box (the user: "same box").
+              Dec 14 2026 (the TradingView "EP Buy Points" script's rules the user said yes to): the 10 EMA touch is read
+              against today's live 10 EMA; the 10 EMA NEXT-MORNING buy (a touch day that closed back over its 10 EMA with no
+              intraday buy: a 5-minute close over yesterday's close, the 10 EMA and VWAP by 10:30); the 21 EMA play from
+              session 6; the trend at the buy (21 EMA over the 50 EMA, the price over the 50 EMA) for the 10 / 21 EMA buys
+              and a gap retest of a gap-down zone; no play after a daily close under the close before the EP day
+  eporb       EP ORH BREAKOUT (Dec 14 2026): after a stock's EPISODIC PIVOT / POWER DAY alert, the first 1-minute candle
+              from 9:35 that closes over the 5-minute opening range high; once a day, stop the day's low (find_eporb).
+              No EPISODIC PIVOT / POWER DAY alert in the 4 sessions after an EP day (launch.json ep_block)
   ebd         EARNINGS BREAKDOWN, the short side (the user, Nov 28 2026; the gap-down study, tools/gapdown): a stock that
               reported since the last close and gaps down 8%+ trades under the low of its first 3-minute candle; stop =
               that candle's high, out at the close; the alert says the Earnings tab's grade, the candle's size in ADRs
@@ -144,7 +152,7 @@ MAX_TRIGGERS = 15             # triggers a run that always get their own push (a
 # the buys (the user, Nov 3 2026: "so it gets my attention"); everything else is a heads-up. The 21 EMA retest alone is a
 # heads-up (the user: "21 ema retest is not a strong sign by itself"); with the breakout level under it (ema21bl) a trigger
 TRIGGERS = {"power", "catalyst", "basebreak", "launch", "reversal", "laggard", "breakout", "retest", "reclaimbo2",
-            "ema50", "push", "pop", "gapbase", "gob1", "gob3", "gob5", "confirm", "s3", "ema21bl", "ep", "mbo", "mbo2", "epb10", "epb21", "epbgr", "gdb",
+            "ema50", "push", "pop", "gapbase", "gob1", "gob3", "gob5", "confirm", "s3", "ema21bl", "ep", "mbo", "mbo2", "epb10", "epb21", "epbgr", "gdb", "eporb",
             "ebd",                # ebd: the earnings breakdown, the short side (the user, Nov 28 2026)
             "paras", "parar", "parac",      # parabolic shorts: the short, its re-entry, the cover at the next close
             "parab", "parab2",              # the blow-off gap-down short: the 1st (loud), the 2nd (its line in the log and 🔻 only)
@@ -197,7 +205,7 @@ def short(a):
 
 # a few words for each kind, for the group-move lines (RPD 21 EMA + breakout level 3:46)
 KIND_WORDS = {"ebd": "earnings breakdown (short)", "ebdr": "earnings breakdown ready (short)", "ebdr2": "earnings breakdown ready (short)", "epr10": "EP pullback ready (10 EMA)", "epb10": "EP pullback buy (10 EMA)", "epr21": "EP pullback ready (21 EMA)",
-              "epb21": "EP pullback buy (21 EMA)", "eprgr": "EP pullback ready (gap retest)", "epbgr": "EP pullback buy (gap retest)", "gdr": "gap-day retest ready", "gdb": "gap-day retest buy", "retest": "retest holding", "zone": "in the retest zone", "ema21": "21 EMA retest", "ema21bl": "21 EMA + breakout level",
+              "epb21": "EP pullback buy (21 EMA)", "eprgr": "EP pullback ready (gap retest)", "epbgr": "EP pullback buy (gap retest)", "gdr": "gap-day retest ready", "eporb": "EP opening range breakout", "gdb": "gap-day retest buy", "retest": "retest holding", "zone": "in the retest zone", "ema21": "21 EMA retest", "ema21bl": "21 EMA + breakout level",
               "ema21zone": "at the 21 EMA", "breakout": "breakout", "flattop": "flat top breakout", "bflag": "bull flag breakout", "touch": "touched the buy point", "confirm": "breakout confirmed",
               "power": "power day", "catalyst": "catalyst gap", "basebreak": "base high cleared", "launch": "launch",
               "reversal": "reversal launch", "laggard": "laggard launch", "reclaimbo": "back over its breakout level",
@@ -503,6 +511,7 @@ def theme_tag(doc, sym, w):
                    else "follower" if sym in (r.get("followers") or "").split() else "laggard" if sym in (r.get("lag") or "").split() else "")
             return f" · {tag} in it" if tag else ""
     return ""
+_EP_BLOCKED = set()      # this run's gap days inside the 4 sessions after an EP day (printed once)
 _EP_NEED_ORH = {}        # symbol -> its 21-day closing high, for an EP / power day found this run that opened under it
 _EP_ORH = {}             # symbol -> today's 3-minute opening range high (kept in the state file: read once a stock a day)
 
@@ -740,6 +749,7 @@ def find(live, doc, now=None):
     d0 = datetime.date.fromisoformat(doc["date"])                 # the last close the watch list was built from
     after_close = datetime.datetime(d0.year, d0.month, d0.day, 15, 30, tzinfo=NY).timestamp()
     _EP_NEED_ORH.clear()
+    _EP_BLOCKED.clear()
     for sym, w, only_ep in ep_names(doc):
         q = rows.get(sym)
         if not q or len(q) < 5 or q[4] is None:
@@ -760,6 +770,14 @@ def find(live, doc, now=None):
         ep_base = (gap is not None and (not s50 or price > s50) and price >= EP_MIN_PRICE and (not hc21 or price > hc21))
         power = ep_base and rv >= R.get("power_rv", 4) and gap >= R.get("power_gap", 8) and chg >= R.get("power_chg", 10)
         ep = ep_base and rv >= EP_RV and gap >= EP_GAP
+        # no new EP in the 4 sessions after an EP day (Dec 14 2026: the TradingView script's rule, the user's "yes" to row 5 of
+        # the comparison; FFIV: EP Dec 3 2026, gap +6.1% Dec 7 = no new EP): launch.json ep_block, from the evening scan
+        blk = (doc.get("ep_block") or {}).get(sym)
+        if blk and (power or ep):
+            if sym not in _EP_BLOCKED:
+                _EP_BLOCKED.add(sym)
+                print(f"{sym}: no EP / power day alert, session {blk[1]} after its EP day {blk[0]} (no new EP in the 4 sessions after one)")
+            power = ep = False
         opened_under = bool(hc21 and op and op <= hc21)
         if (power or ep) and opened_under:
             _EP_NEED_ORH[sym] = hc21                               # main(): only over its 3-minute opening range high too
@@ -2457,9 +2475,12 @@ def find_epp(live, now, sent, state, bars_of=None, fast=False, day_bars_of=None)
         if not q or not q[0]:
             continue
         price, tvs = q[0], r.get("tv") or sym
+        trend = (r.get("e21"), r.get("e50"))               # the 21 / 50 EMA at the last close (epp.trend_ok; Dec 14 2026)
         for play in ("10", "21", "gr"):
             p = r.get("p" + play) or {}
-            if p.get("status") != "wait":
+            # the 10 EMA next-morning buy (status "morning", the evening scan; Dec 14 2026, AMTM Dec 9-10)
+            morning = play == "10" and p.get("status") == "morning" and (p.get("cont") or {}).get("yclose")
+            if p.get("status") != "wait" and not morning:
                 continue
             kr, kb = f"{sym}:epr{play}", f"{sym}:epb{play}"
             if kb in sent:                                  # bought today: in its box while over its stop
@@ -2468,7 +2489,12 @@ def find_epp(live, now, sent, state, bars_of=None, fast=False, day_bars_of=None)
                     out.append((kb, b["title"], b["msg"], "high", tvs))
                 continue
             top = max(p["level"], r.get("gt") or 0) if play == "21" else p["level"]
-            if memo.get(f"{sym}:off{play}") or (kr not in sent and (fast or price > top * (1 + EPP_FETCH_PCT / 100))):
+            if morning:
+                # past 10:30 the next-morning buy is over; its chart is read on the 5-minute runs, once the price is over
+                # yesterday's close (the buy needs a close over it; the 10 EMA can be far under: DNTH Dec 11 2026, 8%)
+                if nowm > epp.M10_LAST_END + epp.GD_CANDLE or fast or memo.get(f"{sym}:off{play}") or price <= float(p["cont"]["yclose"]):
+                    continue
+            elif memo.get(f"{sym}:off{play}") or (kr not in sent and (fast or price > top * (1 + EPP_FETCH_PCT / 100))):
                 continue
             if sym not in charts:
                 if fetched >= EPP_MAX_FETCH:
@@ -2484,7 +2510,28 @@ def find_epp(live, now, sent, state, bars_of=None, fast=False, day_bars_of=None)
             if play == "21" and r.get("pc") is not None:      # the user's 21 EMA rule of Dec 2 2026 (radar/epp.py check21)
                 out += epp21_items(sym, r, p, charts[sym], nowm, price, tvs, sent, memo, first, day_bars_of or chart_bars_day)
                 continue
-            res = epp.check(charts[sym], play, lv, c0, l0, floor=p.get("floor") if play == "10" else None, now_min=nowm)
+            if morning:
+                res = epp.check10m(charts[sym], lv, float(p["cont"]["yclose"]), l0, floor=p.get("floor"), trend=trend, now_min=nowm)
+                if res["off"]:
+                    memo[f"{sym}:off{play}"] = True
+                    print(f"{sym}: EP pullback 10 EMA next-morning buy off (under the EP day's low {l0})")
+                elif res["buy"]:
+                    end, px, stop, vw, start = res["buy"]
+                    risk = 100 * (px / stop - 1)
+                    adr = _ADR.get(sym) or r.get("adr")
+                    title = f"{sym} EP PULLBACK BUY - 10 EMA (next morning) ${px:.2f}"
+                    msg = (f"the {epp.hhmm(start)}-{epp.hhmm(end)} 5-minute candle closed ${px:.2f} over yesterday's close ${float(p['cont']['yclose']):.2f}, the 10 EMA ${lv:.2f} and VWAP ${vw:.2f}"
+                           f" · yesterday touched the 10 EMA and closed back over it, no intraday buy"
+                           f" · stop ${stop:.2f}, today's low: risk {risk:.1f}%" + (f" = {risk / adr:.1f} ADR" if adr else "")
+                           + f" · first sale ${px * (1 + first / 100):.2f} (+{first:g}%), then breakeven, the rest on a daily close under the 21 EMA"
+                           + f" · EP {r['ep']} (close ${c0:.2f}, low ${l0:.2f}), {r.get('days')} sessions ago")
+                    memo[kb] = {"stop": stop, "entry": px, "title": title, "msg": msg}
+                    out.append((kb, title, msg, "high", tvs))
+                continue
+            # the 10 EMA: today's live EMA for the touch, and the trend at the buy (Dec 14 2026)
+            res = epp.check(charts[sym], play, lv, c0, l0, floor=p.get("floor") if play == "10" else None, now_min=nowm,
+                            live=play == "10", trend=trend)
+            lvl = epp.live_ema(lv, price, epp.K10) if play == "10" else lv     # the EMA now, for the texts
             if res["off"]:
                 memo[f"{sym}:off{play}"] = True
                 print(f"{sym}: EP pullback {play} EMA off (under the EP day's low {l0})")
@@ -2494,7 +2541,7 @@ def find_epp(live, now, sent, state, bars_of=None, fast=False, day_bars_of=None)
                 risk = 100 * (px / stop - 1)
                 adr = _ADR.get(sym) or r.get("adr")
                 title = f"{sym} EP PULLBACK BUY - {play} EMA ${px:.2f}"
-                msg = (f"the {epp.hhmm(start)}-{epp.hhmm(end)} candle closed ${px:.2f} over the {play} EMA ${lv:.2f} and VWAP ${vw:.2f}"
+                msg = (f"the {epp.hhmm(start)}-{epp.hhmm(end)} candle closed ${px:.2f} over the {play} EMA ${epp.live_ema(lv, px, epp.K10) if play == '10' else lv:.2f} and VWAP ${vw:.2f}"
                        f" · stop ${stop:.2f}, today's low: risk {risk:.1f}%" + (f" = {risk / adr:.1f} ADR" if adr else "")
                        + f" · first sale ${px * (1 + first / 100):.2f} (+{first:g}%), then breakeven, the rest on a daily close under the 21 EMA"
                        + f" · EP {r['ep']} (close ${c0:.2f}, low ${l0:.2f}), {r.get('days')} sessions ago · ready at {epp.hhmm(res['ready'][0])}")
@@ -2505,7 +2552,7 @@ def find_epp(live, now, sent, state, bars_of=None, fast=False, day_bars_of=None)
                 how = (f"traded under the EP day's close ${c0:.2f}" if play == "10" else f"still over the EP day's low ${l0:.2f}")
                 need = (f"not under ${p['floor']:.2f}, while today's low stays over ${l0:.2f}" if play == "10" else f"while today's low stays over ${l0:.2f}")
                 out.append((kr, f"{sym} EP PULLBACK READY - {play} EMA",
-                            f"touched the {play} EMA ${lv:.2f} by {epp.hhmm(t0)} and {how} (EP {r['ep']}, {r.get('days')} sessions ago)"
+                            f"touched the {play} EMA ${lvl:.2f}" + (" (today's, live)" if play == "10" else "") + f" by {epp.hhmm(t0)} and {how} (EP {r['ep']}, {r.get('days')} sessions ago)"
                             f" · now ${price:.2f}, VWAP ${res['vwap']:.2f} · the buy: a 15-minute candle closing over ${lv:.2f} and VWAP, {need}"
                             f" · stop: today's low, now ${res['low']:.2f}", "default", tvs))
     return out
@@ -2602,7 +2649,7 @@ def epp21_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_o
             yb = day_bars_of(sym, cont["date"])
             memo[kc] = list(epp.carry21(yb, cont["level"], gt) or []) if yb else None
         carry = memo.get(kc) or None
-    res = epp.check21(bars, lv, gt, pc, prior_low=prior, now_min=nowm, carry=carry)
+    res = epp.check21(bars, lv, gt, pc, prior_low=prior, now_min=nowm, carry=carry, trend=(r.get("e21"), r.get("e50")))
     if res["off"]:
         memo[f"{sym}:off21"] = True
         print(f"{sym}: EP pullback 21 EMA off (the gap filled: under ${pc:.2f})")
@@ -2664,7 +2711,8 @@ def eppgr_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_o
             memo[kc] = [cz[0], cz[1], list(cz[2])] if cz else None
         carry = memo.get(kc)
         carry = (carry[0], carry[1], tuple(carry[2])) if carry else None
-    res = epp.check_zone5(bars, zones, now_min=nowm, last_end=385, carry=carry, clear15=True)     # away from the zone (Dec 7 2026, SAIL)
+    res = epp.check_zone5(bars, zones, now_min=nowm, last_end=385, carry=carry, clear15=True,     # away from the zone (Dec 7 2026, SAIL)
+                          trend=(r.get("e21"), r.get("e50")))                                     # a gap-down zone: the trend too (Dec 14 2026)
     zt = lambda z: f"its {z[2]} zone ${z[1]:.2f}-{z[0]:.2f}"
     ep = f"EP {r['ep']} (close ${r['c0']:.2f}), {r.get('days')} sessions ago"
     if res["buy"]:
@@ -2674,7 +2722,7 @@ def eppgr_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_o
         adr = _ADR.get(sym) or r.get("adr")
         title = f"{sym} EP PULLBACK BUY - GAP RETEST ${px:.2f} · {epp.zone_tag(zb[2])}"
         msg = (f"the {epp.hhmm(start)}-{epp.hhmm(end)} 5-minute candle closed ${px:.2f} above the previous candle's high ${ph:.2f}, the last touch"
-               f" candle's high ${th:.2f} and {zt(zb)}" + (" (the gap-down day's open or close - the day before's low)" if zb[2].endswith("gap-down") else " (highest close - highest high)") + (" · the morning after the touch day" if start == 0 and carry else "")
+               f" candle's high ${th:.2f} and {zt(zb)}" + (" (the gap-down day's body top - the body bottom above it)" if zb[2].endswith("gap-down") else " (highest close - highest high)") + (" · the morning after the touch day" if start == 0 and carry else "")
                + f" · stop ${stop:.2f}, the low since the touch: risk {risk:.1f}%" + (f" = {risk / adr:.1f} ADR" if adr else "") + f" · {ep}")
         memo[kb] = {"stop": stop, "entry": px, "title": title, "msg": msg}
         out.append((kb, title, msg, "high", tvs))
@@ -2782,7 +2830,7 @@ def find_gapday(live, doc, now, sent, state, bars_of=None, fast=False):
         if gap < EP_GAP or rv < EP_RV or op < EP_MIN_PRICE or (s50 and op <= s50):
             continue
         adr = _ADR.get(sym) or 0
-        zones = epp.base_zone(op, h21.get(sym), c21.get(sym), gaps.get(sym), adr)
+        zones = epp.base_zone(op, h21.get(sym), c21.get(sym), gaps.get(sym), adr, max_pct=epp.GD_DAY_TOUCH_MAX_PCT)   # the gap day: at most 0.5% (Dec 14 2026)
         if not zones:
             continue
         top = max(z[3] for z in zones)                 # the higher zone's touch line
@@ -2795,7 +2843,7 @@ def find_gapday(live, doc, now, sent, state, bars_of=None, fast=False):
             continue
         res = epp.check_gapday5(bars, zones, prev, now_min=nowm)
         zt = lambda z: f"its {z[2]} zone ${z[1]:.2f}-{z[0]:.2f}"
-        zone = " and ".join(zt(z) for z in zones) + (" (the gap-down day's open or close - the day before's low)" if zones[0][2].endswith("gap-down") else " (highest close - highest high)")
+        zone = " and ".join(zt(z) for z in zones) + (" (the gap-down day's body top - the body bottom above it)" if zones[0][2].endswith("gap-down") else " (highest close - highest high)")
         if res["off"]:
             memo[f"{sym}:off"] = True
             print(f"{sym}: gap-day retest off (the gap filled: under ${prev:.2f})")
@@ -2819,11 +2867,79 @@ def find_gapday(live, doc, now, sent, state, bars_of=None, fast=False):
         elif res["touch"] and kr not in sent and nowm <= epp.GD_LAST_END:
             t0, low0, zr = res["touch"]
             out.append((kr, f"{sym} GAP DAY RETEST READY · {epp.zone_tag(zr[2])}",
-                        f"back at {zt(zr)} on the {epp.hhmm(t0)} 5-minute candle (low ${low0:.2f}; a touch = within {epp.GD_TOUCH_ADR:g} ADR (at most {epp.GD_TOUCH_MAX_PCT:g}%) over"
+                        f"back at {zt(zr)} on the {epp.hhmm(t0)} 5-minute candle (low ${low0:.2f}; a touch = within {epp.GD_TOUCH_ADR:g} ADR (at most {epp.GD_DAY_TOUCH_MAX_PCT:g}%) over"
                         f" ${zr[0]:.2f}, up to ${zr[3]:.2f}) · opened ${op:.2f} (gap {gap:+.1f}%) · now ${price:.2f}"
                         f" · the buy: the first 5-minute candle that closes above the previous candle's high, the last touch candle's"
                         f" high and the zone's high ${zr[0]:.2f}, by {epp.hhmm(epp.GD_LAST_END)} · stop: today's low, now ${res['low']:.2f} · off under yesterday's close ${prev:.2f}", "default", tvs))
     return out
+
+# ───────── the EP / power day's opening range breakout (Dec 14 2026) ─────────
+# The user's entry ("enters only on a break of the 5-minute opening range high; stop under the day's low") as its own alert,
+# the TradingView script's 1+2b (the user's "yes" to row 8 of the comparison): a stock whose EPISODIC PIVOT / POWER DAY alert
+# went out today; the first finished 1-minute candle, from 9:35 and from 5 minutes before that alert on, that CLOSES over the
+# high of 9:30-9:35 (radar/epp.py check_orb). Once a stock a day; stop = the day's low at that candle; it holds in the ⚡ box
+# while the price is over that stop. No rule of its own beyond the EP alert's (gap, volume pace, 50 EMA, 21-day closing high,
+# 52-week low, the 4-session spacing).
+EPORB_MAX_FETCH = 20               # charts read a run
+
+
+def find_eporb(live, doc, now, sent, state, bars_of=None):
+    """EP ORH BREAKOUT (the rule above). A BUY is found again every run while the price holds over its stop"""
+    out, rows = [], live.get("rows") or {}
+    bars_of = bars_of or chart_bars_today
+    nowm = now.hour * 60 + now.minute - 570
+    if nowm <= epp.ORB_MIN:
+        return out
+    memo = state.setdefault("eporb", {})
+    W = {s_: w_ for s_, w_, _ in ep_names(doc)}
+    at = {}                                             # symbol -> (minutes after 9:30 of its EP / power day alert, its name)
+    for it in state.get("items") or []:
+        k_ = str(it.get("key") or "")
+        if k_.endswith((":ep", ":power")) and k_ in sent:
+            try:
+                hh, mm = str(it.get("time") or "").split(":")[:2]
+                m_ = int(hh) * 60 + int(mm) - 570
+            except ValueError:
+                m_ = 0
+            s_ = k_.split(":")[0]
+            if s_ not in at or m_ < at[s_][0]:
+                at[s_] = (m_, "POWER DAY" if k_.endswith(":power") else "EPISODIC PIVOT")
+    fetched = 0
+    for sym, (m0, name) in sorted(at.items()):
+        kb = f"{sym}:eporb"
+        q = rows.get(sym)
+        if not q or not q[0]:
+            continue
+        price, rv = q[0], (q[4] if len(q) > 4 else None)
+        tvs = (W.get(sym) or [None] * 11)[10] or sym
+        if kb in sent:                                  # fired today: in its box while over its stop
+            b = memo.get(kb)
+            if b and price > b["stop"]:
+                out.append((kb, b["title"], b["msg"], "high", tvs))
+            continue
+        if fetched >= EPORB_MAX_FETCH:
+            continue
+        bars, fetched = bars_of(sym), fetched + 1
+        if not bars:
+            continue
+        res = epp.check_orb(bars, from_min=max(0, m0 - 5), now_min=nowm)
+        if not res["buy"]:
+            continue
+        end, px, stop, start = res["buy"]
+        if price <= stop:                               # already back under the day's low at the breakout: no buy any more
+            memo[kb] = {"stop": stop, "entry": px, "title": "", "msg": ""}
+            continue
+        risk = 100 * (px / stop - 1)
+        adr = _ADR.get(sym)
+        title = f"{sym} EP ORH BREAKOUT ${px:.2f}"
+        msg = (f"the {epp.hhmm(start)} 1-minute candle closed ${px:.2f} over the {epp.ORB_MIN}-minute opening range high ${res['orh']:.2f}"
+               f" · stop ${stop:.2f}, today's low: risk {risk:.1f}%" + (f" = {risk / adr:.1f} ADR" if adr else "")
+               + (f" · vol {rv:.1f}x for the time of day" if rv is not None else "")
+               + f" · after its {name} alert at {epp.hhmm(m0)}")
+        memo[kb] = {"stop": stop, "entry": px, "title": title, "msg": msg}
+        out.append((kb, title, msg, "high", tvs))
+    return out
+
 
 # ───────── parabolic shorts (the user, Nov 28 2026) ─────────
 PARA = {"date": None, "rows": {}, "shorts": [], "rules": {}, "blowoff": {}}    # setups/parabolic.json (scanner/parabolic.py); main() fills it (--para)
@@ -3517,6 +3633,10 @@ def main():
             found += find_gapday(live, doc, now, sent, state, fast=fast)
         except Exception as e:                          # never at the cost of the other alerts
             print(f"gap-day retest alerts: {e!r}", file=sys.stderr)
+        try:
+            found += find_eporb(live, doc, now, sent, state)
+        except Exception as e:                          # never at the cost of the other alerts
+            print(f"EP opening range breakouts: {e!r}", file=sys.stderr)
         try:                                            # the 15-minute retest / reclaim buy wins over the 3:45 PM one (same key)
             r15 = find_retest15(live, doc, now, sent, state, fast=fast)
             k15 = {a[0] for a in r15}
@@ -3547,7 +3667,7 @@ def main():
     s3free = {x["symbol"] for x in s3_rows(doc) if x.get("u200_ok") or x.get("ep")}
     found = [a for a in found if not (a[0].endswith(":s3") or a[0].split(":")[0] in s3syms) or a[0].split(":")[0] in s3free
              or over_sma200(a[0].split(":")[0], live)
-             or a[0].split(":")[-1][:3] in ("epr", "epb", "epl") or a[0].split(":")[-1].startswith("para") or a[0].endswith((":hve", ":hve950"))]     # an EP pullback / a parabolic short / a record-volume day keeps its own rules
+             or a[0].split(":")[-1][:3] in ("epr", "epb", "epl", "epo") or a[0].split(":")[-1].startswith("para") or a[0].endswith((":hve", ":hve950"))]     # an EP pullback / a parabolic short / a record-volume day keeps its own rules
     gbars = {}
     cat_before = {k.split(":")[0] for k in sent if k.endswith(":catalyst")}
     cat_now = {a[0].split(":")[0] for a in found if a[0].endswith(":catalyst") and a[0] not in sent}

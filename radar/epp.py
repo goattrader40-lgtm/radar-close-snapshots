@@ -28,6 +28,29 @@ today's 1-minute chart; this module is the rule both the alerts and the tests us
 CANDLE = 15          # minutes of the confirming candle (the user's choice after the test: 15)
 LAST_WINDOW = 25     # 15-minute windows in a session (9:30-4:00 = 26); the 26th (3:45-4:00) is no buy
 
+# ───────── Dec 14 2026: the TradingView script's rules the user took over (rows 14, 16 and 24 of the comparison) ─────────
+# Today's EMA, live (the user, Dec 10 2026, VRDN Nov 17: "it has to use same day's 10 ema"; Dec 11: "intraday has to use
+# live ema"): last night's daily EMA moved by the price now, the value the daily chart's line shows.
+K10, K21, K50 = 2 / 11, 2 / 22, 2 / 51
+M10_LAST_END = 60    # the 10 EMA next-morning buy: its last 5-minute candle ends 10:30 (minutes after 9:30)
+
+
+def live_ema(level, price, k):
+    """today's EMA at this price: its value at the last close moved by the price now"""
+    return level + k * (price - level)
+
+
+def trend_ok(c, trend):
+    """every buy AFTER the EP day (10 EMA, 21 EMA, the gap-down zone's retest; the user, Dec 10-11 2026: "close above 50 ema
+    for all of them", the 21 EMA over the 50 EMA): the buy candle closes over the daily 50 EMA and today's 21 EMA (live) is
+    over today's 50 EMA (live; over last night's 50 EMA the 50 is rising). trend = (the 21 EMA, the 50 EMA) at the last
+    close; None or a missing value = not checked. Not the gap day itself, and not a retest of an old resistance (the
+    1-month base: CHYM Sep 24 - Oct 1 2026 was 8% under its 50 EMA)"""
+    if not trend or not trend[0] or not trend[1]:
+        return True
+    e21, e50 = trend
+    return c > e50 and live_ema(e21, c, K21) > live_ema(e50, c, K50)
+
 
 def vwap_lows(bars):
     """today's VWAP and lowest low up to each 1-minute bar (bars: [(minute after 9:30, o, h, l, c, v)], sorted)"""
@@ -42,8 +65,11 @@ def vwap_lows(bars):
     return vw, lows
 
 
-def check(bars, play, level, c0, l0, floor=None, now_min=None, candle=CANDLE):
+def check(bars, play, level, c0, l0, floor=None, now_min=None, candle=CANDLE, live=False, trend=None):
     """the state of one EP pullback today from its 1-minute bars.
+    live (the 10 EMA play since Dec 14 2026): the touch is read against TODAY's 10 EMA, live (live_ema: a minute's low at or
+    under the EMA at that minute's close), not its value at the last close; a close over the live EMA is the same as a close
+    over last night's, so the buy candle's test does not change. trend = (21 EMA, 50 EMA) at the last close: trend_ok.
     play "10" or "21"; level = the EMA's value at the last close; c0 / l0 = the EP day's close / low; floor = the lowest buy
     (play 10: 1.25 ADR under c0, from the evening list); now_min = minutes since 9:30 now (None = the whole day is known: the tests).
     Returns {"ready": (minute, low so far) | None, "buy": (candle end minute, price, stop, vwap, candle start minute) | None,
@@ -58,7 +84,7 @@ def check(bars, play, level, c0, l0, floor=None, now_min=None, candle=CANDLE):
             return out
     vw, lows = vwap_lows(bars)
     out["low"], out["vwap"] = lows[-1], vw[-1]
-    jt = next((j for j, b in enumerate(bars) if b[3] <= level), None)          # the touch
+    jt = next((j for j, b in enumerate(bars) if b[3] <= (live_ema(level, b[4], K10) if live else level)), None)   # the touch
     if jt is None:
         return out
     if play == "10":
@@ -89,11 +115,71 @@ def check(bars, play, level, c0, l0, floor=None, now_min=None, candle=CANDLE):
         if lows[j] < l0:
             out["off"] = True
             return out
-        if c > level and c > vw[j] and c > lows[j] and (floor is None or c >= floor):
+        if c > level and c > vw[j] and c > lows[j] and (floor is None or c >= floor) and trend_ok(c, trend):
             out["buy"] = (end, c, lows[j], vw[j], w * candle)
             return out
     if lows[-1] < l0:
         out["off"] = True
+    return out
+
+
+def check10m(bars, level, yclose, l0, floor=None, trend=None, now_min=None, last_end=M10_LAST_END):
+    """the 10 EMA play's NEXT-MORNING buy (the user, Dec 10 2026, AMTM Dec 9-10; in the radar since Dec 14 2026): yesterday
+    touched its 10 EMA and closed back over it in the top half of its range, with no intraday 10 EMA buy (the evening list's
+    p10 "cont"). BUY = the first 5-minute candle, ending by 10:30, that closes over yesterday's close, over the 10 EMA
+    (level: its value at the last close; a close over it is a close over today's live one), over VWAP, not under the
+    floor, with the trend (trend_ok); once. Off once today's low is under the EP day's low. Stop = today's low.
+    Returns {"buy": (candle end minute, price, stop, vwap, candle start minute) | None, "off", "low", "vwap"}"""
+    bars = sorted(b for b in bars if b and b[0] is not None and 0 <= b[0] < 390)
+    out = {"buy": None, "off": False, "low": None, "vwap": None}
+    if now_min is not None:
+        bars = [b for b in bars if b[0] < now_min]
+    if not bars:
+        return out
+    vw, lows = vwap_lows(bars)
+    out["low"], out["vwap"] = lows[-1], vw[-1]
+    last = {}
+    for j, b in enumerate(bars):
+        last[b[0] // GD_CANDLE] = j
+    for w in sorted(last):
+        end = (w + 1) * GD_CANDLE
+        if end > last_end or (now_min is not None and now_min < end):
+            break
+        j = last[w]
+        c = bars[j][4]
+        if lows[j] < l0:
+            out["off"] = True
+            return out
+        if c > yclose and c > level and c > vw[j] and (floor is None or c >= floor) and trend_ok(c, trend):
+            out["buy"] = (end, c, lows[j], vw[j], w * GD_CANDLE)
+            return out
+    if lows[-1] < l0:
+        out["off"] = True
+    return out
+
+
+ORB_MIN = 5          # the EP / power day's opening range: 9:30-9:35
+
+
+def check_orb(bars, n=ORB_MIN, from_min=0, now_min=None):
+    """the opening range breakout of an EP / power day (the user's entry: "enters only on a break of the 5-minute opening
+    range high; stop under the day's low"; the TradingView script's 1+2b; in the radar since Dec 14 2026): the first finished
+    1-minute candle, from 9:35 and from from_min on, that CLOSES over the high of the first n minutes.
+    Returns {"orh": the range's high | None, "buy": (minute after the candle, close, the day's low so far, the candle's
+    minute) | None}"""
+    bars = sorted(b for b in bars if b and b[0] is not None and 0 <= b[0] < 390)
+    if now_min is not None:
+        bars = [b for b in bars if b[0] < now_min]
+    rng = [b[2] for b in bars if b[0] < n]
+    out = {"orh": max(rng) if rng and bars[-1][0] >= n - 1 else None, "buy": None}
+    if out["orh"] is None:
+        return out
+    low = None
+    for b in bars:
+        low = b[3] if low is None else min(low, b[3])
+        if b[0] >= max(n, from_min) and b[4] > out["orh"]:
+            out["buy"] = (b[0] + 1, b[4], low, b[0])
+            break
     return out
 
 
@@ -194,7 +280,7 @@ def check_level15(bars, level, top, bottom, now_min=None):
     return out
 
 
-def check21(bars, level, gap_top, gap_line, prior_low=None, now_min=None, carry=None):
+def check21(bars, level, gap_top, gap_line, prior_low=None, now_min=None, carry=None, trend=None):
     """the 21 EMA play today from its 1-minute bars (the user, Dec 2 2026, HAWK Nov 25).
     level = the 21 EMA at the last close; gap_top = the gap zone's top (the high of the day before the EP day, capped at the
     EP day's low); gap_line = the close before the EP day (a trade under it = the gap filled: off); prior_low = the lowest
@@ -210,6 +296,7 @@ def check21(bars, level, gap_top, gap_line, prior_low=None, now_min=None, carry=
     the touch zone itself, closes above the high of yesterday's last 15-minute candle and above yesterday's last touch
     candle's close (DLTR Dec 2: low 141.52, high 143.41 over 143.09, close 143.35 over 142.11: $143.35 at 9:45).
     Not the 3:45-4:00 candle. Stop = the lowest low since the first touch (an earlier touch day's low counts).
+    trend = (21 EMA, 50 EMA) at the last close (Dec 14 2026): the BUY candle also passes trend_ok, else the check reads on.
     Returns {"ready": (minute, low, "gap" | "ema") | None, "buy": (end, price, stop, vwap, start, rule) | None,
     "off": the gap filled, "low", "vwap"}"""
     bars = sorted(b for b in bars if b and b[0] is not None and 0 <= b[0] < 390)
@@ -242,14 +329,14 @@ def check21(bars, level, gap_top, gap_line, prior_low=None, now_min=None, carry=
         if lows[j] < gap_line:                   # the gap filled before a buy
             out["off"] = True
             return out
-        if w == 0 and carry and inr(lo) and cl > carry[1] and cl > carry[0]:     # the next morning's continuation
+        if w == 0 and carry and inr(lo) and cl > carry[1] and cl > carry[0] and trend_ok(cl, trend):     # the next morning's continuation
             stop = min(lows[j], prior_low) if prior_low else lows[j]
             out["buy"] = (CANDLE, cl, stop, vw[j], 0,
                           f"15-minute candle, the morning after the first touch: back in the touch zone (low {lo:.2f}), a close above the high of "
                           f"yesterday's last 15-minute candle ({cl:.2f} over {carry[1]:.2f}) and a close above yesterday's last touch candle's close ({carry[0]:.2f})")
             return out
         prev = c.get(w - 1)
-        if last_touch is not None and prev is not None and w < LAST_WINDOW and cl > prev[1] and cl > last_touch:
+        if last_touch is not None and prev is not None and w < LAST_WINDOW and cl > prev[1] and cl > last_touch and trend_ok(cl, trend):
             stop = min(lows[j], prior_low) if prior_low else lows[j]
             out["buy"] = ((w + 1) * CANDLE, cl, stop, vw[j], w * CANDLE,
                           f"15-minute candle: a close above the previous candle's high ({cl:.2f} over {prev[1]:.2f}) and a close above the last touch candle's close ({last_touch:.2f})")
@@ -276,24 +363,43 @@ CLEAR_15 = 15        # the days after the EP day: the BUY candle's 15-minute can
 GD_TOUCH_ADR = 0.25  # a low within this part of an ADR over a zone's highest high is a touch,
 GD_TOUCH_MAX_PCT = 1.0  # but at most 1% over it (the user, Dec 5 2026, ZS Nov 23: a 6% ADR made the band 1.5%, the 10:10 low
                         # $223.35 a touch 1.5% over the zone; "even for 4 ADRs it would make 1%")
+GD_DAY_TOUCH_MAX_PCT = 0.5   # ON THE GAP DAY at most 0.5% over it (Dec 14 2026: the TradingView script's GD touch tolerance, the
+                             # user's "yes" to row 11 of the comparison); the days after the EP day keep the 1%
 GD_LAST_END = 105    # the last gap-day buy candle ends at 11:15 (minutes after 9:30; the user, Dec 5 2026: 11:05, then ZS Nov 23
                      # "11:15 is the buy time": the 11:10-11:15 candle $221.21)
 
 
-def touch_line(hi, adr):
-    """the touch line over a zone's highest high: 0.25 ADR, at most 1%"""
-    return hi * (1 + min(GD_TOUCH_ADR * (adr or 0), GD_TOUCH_MAX_PCT) / 100)
+def touch_line(hi, adr, max_pct=GD_TOUCH_MAX_PCT):
+    """the touch line over a zone's highest high: 0.25 ADR, at most max_pct % (1%; the gap day 0.5%: GD_DAY_TOUCH_MAX_PCT)"""
+    return hi * (1 + min(GD_TOUCH_ADR * (adr or 0), max_pct) / 100)
 
 
 def gap_windows(o, h, l, c, dates, end):
-    """the unfilled gap-down areas of the 21 sessions up to `end` (included): a day q whose high is under the day before's low;
-    the area = the gap-down day's open or close (the higher) - the day before's low; unfilled = no high since reached that low.
+    """the unfilled gap-down areas of the 21 sessions up to `end` (included), BODY TO BODY (Dec 14 2026: the TradingView
+    script's zone, the user's "yes" to row 10 of the comparison; the user, Dec 9 2026, IONQ: "lowest body to highest body
+    empty space, wick ok"):
+      a REAL gap down on day q: its high under the day before's low (AVAV Nov 11-12 2026: the wicks overlap, high $125.44
+      over the low $123.84 = no gap);
+      bottom = the gap-down day's body top (its open or close, the higher);
+      top = the day before's body bottom (its open or close, the lower), cut down by the bodies of the days before it that
+      reach into the space (walking back until a body bottom is at or under the gap day's body top; ZS: Nov 3's body 220.79
+      cut into the Nov 4-5 gap -> $216.62-220.79);
+      unfilled = no BODY from the gap day on reached that top (wicks may: IONQ EP Dec 3 2026, the Nov 13 gap $30.01-30.86).
+    Until Dec 14 2026: up to the day before's LOW, unfilled = no HIGH since reached it (ZS $216.62-220.07).
     [(top, bottom, date of the gap-down day)]"""
     out = []
     for q in range(max(1, end - 19), end + 1):
-        top = float(l[q - 1])
-        if float(h[q]) < top and float(max(h[q:end + 1])) < top:
-            out.append((top, float(max(o[q], c[q])), str(dates[q])))
+        btop = float(max(o[q], c[q]))
+        top = float(min(o[q - 1], c[q - 1]))
+        if not (btop < top and float(h[q]) < float(l[q - 1])):
+            continue
+        for j in range(q - 2, max(q - 61, -1), -1):
+            bb = float(min(o[j], c[j]))
+            if bb <= btop:
+                break
+            top = min(top, bb)
+        if max(float(max(o[k], c[k])) for k in range(q, end + 1)) < top:
+            out.append((top, btop, str(dates[q])))
     return out
 
 
@@ -303,16 +409,17 @@ def zone_tag(name):
     return "1 MONTH" if str(name).startswith("1 month") else ("gap-down zone" if str(name).endswith("gap-down") else str(name))
 
 
-def base_zone(op, hi21, hc21, gaps, adr):
+def base_zone(op, hi21, hc21, gaps, adr, max_pct=GD_TOUCH_MAX_PCT):
     """the zone the gap cleared, for both retests (the gap day and the days after the EP; the user, Dec 5 2026: "lowest is 1
     month base; anything lower than that has to have this kind of setup: clear gap zone as in PD/ZS"):
       the 1-month base (highest close - highest high of the last 21 sessions) when the open cleared its high;
-      else the highest unfilled gap-down area of those 21 sessions under the open (gap_windows: PD Dec 4 $15.52-15.72, the Nov 20
-      gap down; ZS Nov 23 $216.62-220.07, the Nov 5 gap down);
+      else the highest unfilled gap-down area of those 21 sessions under the open (gap_windows, body to body since Dec 14
+      2026: ZS Nov 23 $216.62-220.79, the Nov 5 gap down);
       else none (no play).
+    max_pct: the touch line's cap in % (1; the gap day 0.5: GD_DAY_TOUCH_MAX_PCT).
     [(highest high or the area's top, highest close or the area's bottom, name, touch line)]"""
     if op and hi21 and hc21 and op > hi21:
-        return [(float(hi21), float(hc21), "1 month", touch_line(hi21, adr))]
+        return [(float(hi21), float(hc21), "1 month", touch_line(hi21, adr, max_pct))]
     g = [x for x in (gaps or []) if op and x[0] < op]
     if g:
         top, bot, d = max(g, key=lambda x: x[0])
@@ -321,8 +428,13 @@ def base_zone(op, hi21, hc21, gaps, adr):
             d = datetime.date.fromisoformat(d[:10]).strftime("%b %d").replace(" 0", " ")   # "Nov 5"
         except ValueError:
             pass
-        return [(top, bot, f"{d} gap-down", touch_line(top, adr))]
+        return [(top, bot, f"{d} gap-down", touch_line(top, adr, max_pct))]
     return []
+
+
+def is_gapdown(zone):
+    """a base_zone zone that is a gap-down area (its name ends "gap-down"), not the 1-month base"""
+    return str(zone[2]).endswith("gap-down")
 
 
 def candles5(bars, size=GD_CANDLE):
@@ -338,18 +450,15 @@ def candles5(bars, size=GD_CANDLE):
 
 
 def touch_low(w, cd):
-    """the candle's low that counts for a touch: the 9:30 candle's only after its high (the user, Dec 5 2026: "930 candle can
-    be a touch but if it pulls down first then goes up" it is none: BIIB Dec 3 dipped to $271.00 in its first minutes, then
-    ran to $295); None when nothing counts"""
-    if w > 0:
-        return cd[2]
-    m = cd[4]
-    k = max(range(len(m)), key=lambda i: m[i][2])          # the minute of the candle's high (the first one)
-    after = [b[3] for b in m[k + 1:]]
-    return min(after) if after else None
+    """the candle's low that counts for a touch: every 5-minute candle's whole low, the 9:30 one too (Dec 14 2026: the
+    TradingView script's rule, the user's "yes" to row 11 of the comparison; the user, Dec 12 2026, NAVN Dec 11: the 9:30
+    candle dipped into the zone first and spiked after).
+    Until Dec 14 2026 the 9:30 candle counted only after its high (the user, Dec 5 2026: "930 candle can be a touch but if
+    it pulls down first then goes up" it is none: BIIB Dec 3 dipped to $271.00 in its first minutes, then ran to $295)"""
+    return cd[2]
 
 
-def check_zone5(bars, zones, pc=None, now_min=None, last_end=GD_LAST_END, carry=None, size=GD_CANDLE, hod_adr=None, adr=None, clear15=False):
+def check_zone5(bars, zones, pc=None, now_min=None, last_end=GD_LAST_END, carry=None, size=GD_CANDLE, hod_adr=None, adr=None, clear15=False, trend=None):
     """the 5-minute retest of the zones (base_zone: (highest high, highest close, name, touch line)), on the gap day
     (check_gapday5) and on the days after it (the live gap retest, eppgr_items; the user, Dec 5 2026: "buy lets do it same
     5min, and make sure it is clearing the zone").
@@ -366,6 +475,9 @@ def check_zone5(bars, zones, pc=None, now_min=None, last_end=GD_LAST_END, carry=
     15-minute candle that it didn't touch the zone, so it's away from the zone"): a BUY candle counts only when no 5-minute
     candle of its 15-minute candle (9:30, 9:45, 10:00 ...) up to it, itself included, touched a zone (SAIL Dec 7: 14:10-14:15
     closed $24.52 over 14:10's high, but 14:00-14:15 had touched the zone: no buy then); the check reads on.
+    trend (the days after the EP day, Dec 14 2026) = (21 EMA, 50 EMA) at the last close: a BUY off a GAP-DOWN zone also passes
+    trend_ok (the candle closes over the 50 EMA, today's 21 EMA over today's 50 EMA), else the check reads on; a BUY off the
+    1-month base (an old resistance) needs no such test (the TradingView script, the user, Dec 13 2026, CHYM).
     Stop = the lowest low since the first touch (the gap day: since the open, the day's low).
     Only complete candles (now_min: the minutes after 9:30 that are out).
     Returns {"touch": (minute, low, zone) | None, "buy": (end, price, stop, start, prev_high, touch_high, zone) | None,
@@ -393,7 +505,8 @@ def check_zone5(bars, zones, pc=None, now_min=None, last_end=GD_LAST_END, carry=
         prev = c.get(w - 1)
         in15 = clear15 and any(touch_low(k, c[k]) is not None and any(touch_low(k, c[k]) <= z[3] for z in zones)
                                for k in range(w - w % (CLEAR_15 // size), w + 1) if k in c)
-        if touch is not None and prev is not None and cl > prev[1] and cl > touch[0] and cl > touch[1][0] and not in15:
+        if (touch is not None and prev is not None and cl > prev[1] and cl > touch[0] and cl > touch[1][0] and not in15
+                and (not is_gapdown(touch[1]) or trend_ok(cl, trend))):
             if hod_adr and adr and (hod / cl - 1) * 100 / adr < hod_adr:
                 out["skipped"].append((w * size, cl, hod))   # too close to the day's high: read on
             else:
@@ -401,7 +514,7 @@ def check_zone5(bars, zones, pc=None, now_min=None, last_end=GD_LAST_END, carry=
                 return out
         tl = touch_low(w, c[w])
         hit = [z for z in zones if tl is not None and tl <= z[3]]
-        if w == 0 and carry and hit and cl > carry[0] and cl > carry[1] and cl > carry[2][0]:
+        if w == 0 and carry and hit and cl > carry[0] and cl > carry[1] and cl > carry[2][0] and (not is_gapdown(carry[2]) or trend_ok(cl, trend)):
             # the morning after the touch day: the 9:30 candle back in the touch zone closing above yesterday's highs
             out.update(touch=(0, tl, carry[2]), buy=(size, cl, lo, 0, carry[1], carry[0], carry[2]), low=low, tlow=lo)
             return out

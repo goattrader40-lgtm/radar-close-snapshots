@@ -3611,8 +3611,8 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_pat
     buy), then the stop at the buy price, the rest out on a close under the 21 EMA (from session 6 without the sale). A closed
     trade stays 5 sessions"""
     cfg = json.load(open(os.path.join(HERE, "settings.json")))
-    P = dict(e10_max_sessions=10, e10_floor_adr=1.25, e21_max_sessions=30, max_gap_pct=None, skip_industries=["Biotechnology", "Pharmaceuticals"],
-             near_adr=0.75, near_pct=3, first_sale_pct=10)
+    P = dict(e10_max_sessions=10, e10_floor_adr=1.25, e21_max_sessions=30, e21_from_session=6, max_gap_pct=None,
+             skip_industries=["Biotechnology", "Pharmaceuticals"], near_adr=0.75, near_pct=3, first_sale_pct=10)
     P.update({k: v for k, v in (cfg.get("ep_pullback") or {}).items() if not k.startswith("_")})
     X = cfg["screeners"]["EP-GAPUP-BREAKOUT"]
     try:
@@ -3623,8 +3623,16 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_pat
     sys.path.insert(0, os.path.join(os.path.dirname(HERE), "radar"))
     import epp                                            # radar/epp.py: the 21 EMA play's tolerance (TOL21)
     n10, n21, fl = int(P["e10_max_sessions"]), int(P["e21_max_sessions"]), float(P["e10_floor_adr"])
+    n21from = max(1, int(P.get("e21_from_session") or 1))
     gmax = P.get("max_gap_pct")
     today, rows = cal[-1], {}
+    bought10 = set()                                      # today's intraday 10 EMA buys (no next-morning buy after one)
+    try:
+        al_ = json.load(open(alerts_path)) if alerts_path else {}
+        if al_.get("date") == today:
+            bought10 = {it.get("key", "")[:-6] for it in al_.get("items") or [] if it.get("key", "").endswith(":epb10")}
+    except Exception as e:
+        print("ep pullback: today's alerts not read:", repr(e))
     eplist, why_not = {}, {}                              # 1-EP/GAP: symbol -> its EP day; why a list stock is not written
     try:
         if watchlist_path:
@@ -3643,7 +3651,8 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_pat
         j, gap = None, None
         for q in range(i, max(i - n21, 1), -1):          # the newest EP day: tomorrow is 1 to n21 sessions after it
             g = 100 * (st.o[q] / st.c[q - 1] - 1)
-            if X["gap_pct"] < g and (gmax is None or g <= gmax) and "EP-GAPUP-BREAKOUT" in st.screens(q, cfg):
+            # (Dec 14 2026: a gap day 1-5 sessions after an EP day that counted is no new EP, scanner/screens.py ep_blocked)
+            if X["gap_pct"] < g and (gmax is None or g <= gmax) and "EP-GAPUP-BREAKOUT" in st.screens(q, cfg) and st.ep_blocked(q, cfg) is None:
                 j, gap = q, g
                 break
         src = "scan"
@@ -3665,7 +3674,13 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_pat
         floor = C0 * (1 - fl * adr0 / 100)
 
         def touch(em):
-            return next((q for q in range(j + 1, i + 1) if st.l[q] <= em[q - 1]), None)
+            # that day's own 10 EMA (Dec 14 2026, with the live 10 EMA of radar/epp.py check; the user, Dec 10 2026, VRDN Nov
+            # 17: "it has to use same day's 10 ema"; was the EMA at the close before); a day with an intraday 10 EMA BUY is one
+            return next((q for q in range(j + 1, i + 1) if st.l[q] <= em[q] or (q == i and s in bought10)), None)
+
+        # the EP is over once a day closes under the close before the EP day (Dec 14 2026, the script's rule; INFQ: EP Dec 3
+        # 2026, Dec 4 closed under Dec 2's close): no later buy of any play
+        dead = next((q for q in range(j + 1, i + 1) if st.c[q] < PC), None)
 
         def touch21(q):                                  # the 21 EMA play's touch (the user, Dec 2 2026): within TOL21 % or in the gap zone
             return st.l[q] <= a.e21[q - 1] * (1 + epp.TOL21 / 100) or st.l[q] <= GT
@@ -3681,7 +3696,9 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_pat
                 # morning (the continuation: DLTR Dec 1 3:45 PM, Dec 2 9:45 AM), then used; off once the gap filled (a trade
                 # under the close before the EP day) or past the sessions limit
                 t = None
-                tt = [q for q in range(j + 1, i + 1) if touch21(q)]
+                # from session e21_from_session after the EP day (Dec 14 2026: 6, the script's rule, the user Dec 12 2026:
+                # no 21 EMA buy in sessions 1-5); a touch before that uses nothing
+                tt = [q for q in range(j + n21from, i + 1) if touch21(q)]
                 if tt:
                     p["first_touch"] = st.dates[tt[0]]
                     p["tlow"] = fnum(float(st.l[tt[0]:i + 1].min()), 4)   # the stop of a next-morning buy: the lowest low since the first touch
@@ -3700,8 +3717,24 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_pat
                 p["status"] = "out"
             elif name == "p21" and i > j and float(st.l[j + 1:i + 1].min()) < PC:
                 p["status"] = "out"
+            elif name == "p21" and days < n21from:
+                p["status"] = "early"                              # tomorrow is session 1-5: the 21 EMA play starts at session 6
             else:
                 p["status"] = "wait" if p["up"] else "flat"
+            # the 10 EMA NEXT-MORNING buy (Dec 14 2026: the script's rule, the user, Dec 10 2026, AMTM Dec 9-10): today was the
+            # first touch day (within the sessions limit, the guards intact), it closed back over its own 10 EMA, the 21 EMA
+            # over the 50 EMA with the 50 rising and the close over the 50, and no intraday 10 EMA BUY came: tomorrow, by
+            # 10:30, a 5-minute close over today's close, the 10 EMA and VWAP is the buy (radar/epp.py check10m). The status
+            # "morning" (one morning; the evening after it is "used"). The script's daily tag also wants the close in the top
+            # half of the day's range (its Dec 12 2026 rule, NEO Dec 10): off here (settings e10_morning_top_half), because
+            # AMTM Dec 9, the agreed example, closed $24.59 in the lower quarter of $24.43-25.11 and bought $24.67 on Dec 10
+            if (name == "p10" and t == i and i > j and i - j <= lim and s not in bought10 and dead is None
+                    and float(st.c[j + 1:i + 1].min()) >= floor and float(st.l[j + 1:i + 1].min()) >= L0
+                    and st.c[i] > em[i] and (not P.get("e10_morning_top_half") or st.c[i] > (st.h[i] + st.l[i]) / 2)
+                    and a.e21[i] > a.e50[i] and a.e50[i] > a.e50[i - 1] and st.c[i] > a.e50[i]):
+                p.update(status="morning", cont=dict(date=st.dates[i], yclose=fnum(float(st.c[i]), 4)))
+            if dead is not None and p["status"] in ("wait", "flat", "early", "morning"):
+                p.update(status="out", dead=st.dates[dead])
             plays[name] = p
         # the gap retest (the user, Dec 3 2026, ZS Nov 23-25; Dec 5 2026, BOX Dec 2-3, PD Dec 4): the zone the EP day gapped over
         # (radar/epp.py base_zone): the 1-month base (highest close - highest high of the 21 sessions before it) when the EP day
@@ -3735,6 +3768,8 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_pat
                 p["status"] = "late"
             else:
                 p["status"] = "wait"
+            if dead is not None and p["status"] == "wait":
+                p.update(status="out", dead=st.dates[dead])
             z.update(p)
         if zs:
             # the row the page reads: the higher zone still waiting (or touched today), else the first; its zones in "zones"
@@ -3742,7 +3777,7 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_pat
             top_ = max(live_ or zs, key=lambda z: z["hi"])
             plays["pgr"] = dict({k: v for k, v in top_.items() if k not in ("hi",)},
                                 zones=[{k: v for k, v in z.items() if k != "hi"} for z in zs])
-        if not any(p["status"] in ("wait", "flat") or p.get("touched") == today for p in plays.values()):
+        if not any(p["status"] in ("wait", "flat", "morning") or p.get("touched") == today for p in plays.values()):
             if s in eplist:
                 why_not[s] = "10 EMA " + plays["p10"]["status"] + ", 21 EMA " + plays["p21"]["status"] + \
                     (", gap retest " + plays["pgr"]["status"] if "pgr" in plays else ", no gap retest (no zone: opened under its 1-month high, no gap-down area under the open)")
@@ -3750,6 +3785,7 @@ def write_ep_pullback(path, A, cal, stocks_path, alerts_path=None, watchlist_pat
         r_ = S.get(s) or {}
         rows[s] = dict(ep=st.dates[j], c0=fnum(C0, 4), l0=fnum(L0, 4), pc=fnum(PC, 4), gt=fnum(GT, 4), gb=fnum(GB, 4),
                        gap=fnum(gap, 1), days=days, close=fnum(float(st.c[i]), 4),
+                       e21=fnum(float(a.e21[i]), 4), e50=fnum(float(a.e50[i]), 4),      # the trend test at a buy (radar/epp.py trend_ok, Dec 14 2026)
                        tv=r_.get("tv_symbol"), adr=fnum(r_.get("adr_20"), 1), adr0=fnum(adr0, 2), src=src, **plays)
     for s in eplist:
         if s not in rows and s not in why_not:
@@ -4041,7 +4077,7 @@ def launch_day_rank(ghist, sym, k):
     return txt, tier, round(100 * float(p), 1)
 
 
-def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None, removed=None, s3=None, grank=None, gbest=None, ghist=None, gobw=None, epf=None):
+def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None, removed=None, s3=None, grank=None, gbest=None, ghist=None, gobw=None, epf=None, epdays=None):
     pos = {d: k for k, d in enumerate(cal)}
     today = cal[-1]
     T = len(cal) - 1
@@ -4261,6 +4297,26 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
                     [st.dates[g], fnum(a.hi20[g])] if g >= 0 else None,
                     " ".join(sorted({x for t in groups.get(s, ([], []))[0] for x in leaders.get(t, ()) if x != s})) or None,
                     fnum(st.c[i - 49:i + 1].mean()) if i >= 49 else None, fnum(st.low52[i])]
+    # ep_block (Dec 14 2026: the TradingView script's rule, the user's "yes" to row 5 of the comparison; FFIV: EP Dec 3 2026,
+    # gap +6.1% Dec 7 = no new EP): the names whose NEXT session is 1 to space_sessions_live (4) sessions after an EP day that
+    # counted: no EPISODIC PIVOT / POWER DAY alert that day (radar/alerts.py find). {symbol: [EP day, the next session's number]}
+    ep_block = {}
+    try:
+        cfg_ = json.load(open(os.path.join(HERE, "settings.json")))
+        nlive = int(cfg_["screeners"]["EP-GAPUP-BREAKOUT"].get("space_sessions_live") or 0)
+        for s in (list(watch) + list(ep_watch)) if nlive > 0 else []:
+            st = A[s].st
+            i = len(st.dates) - 1
+            last = st.ep_last(i, cfg_) if any(st.o[q] > 1.05 * st.c[q - 1] for q in range(max(2, i - nlive + 1), i + 1)) else None
+            # the 1-EP/GAP list's own EP day counts too: a day the list took under an older rule or one added by hand
+            # (FFIV Dec 3 2026: on the list, ADR 3.6%, under the 4% of Dec 12)
+            jl = st.pos.get((epdays or {}).get(s))
+            if jl is not None and (last is None or jl > last):
+                last = jl
+            if last is not None and i + 1 - last <= nlive:
+                ep_block[s] = [st.dates[last], int(i + 1 - last)]
+    except Exception as e:                                # never at the cost of the watch list
+        print("ep_block not built:", repr(e))
     # the watch list's group rank and RS for the live launch alerts (the user, Nov 3 2026: the phone said "theme ...
     # (turning up)" from the old status): [15] "★ Top <group> #r/N · #p of n in it", [16] RS
     if gbest:
@@ -4355,7 +4411,7 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
                # to carry them): the Resistance column you can add there (the user, Nov 21 2026)
                watch_resistance={s_: resistance(A[s_], len(A[s_].st.dates) - 1) for s_ in watch if s_ in A},
                # off the list by the 50 EMA / rising-EMA rule, still inside 62 sessions of their high: back on at a breakout
-               off_watch=sorted({x[0]: x for x in sorted(off_watch, key=lambda x: x[1])}.values()), watch=watch, ep_watch=ep_watch, watch_close_high_21d=watch_hc21, watch_high_21d=watch_hi21, watch_close_high_10d=watch_hc10, watch_high_10d=watch_hi10, watch_gapdowns=watch_gd, groups=[g for g in G if g["status"] != "Not trending"],
+               off_watch=sorted({x[0]: x for x in sorted(off_watch, key=lambda x: x[1])}.values()), watch=watch, ep_watch=ep_watch, ep_block=ep_block, watch_close_high_21d=watch_hc21, watch_high_21d=watch_hi21, watch_close_high_10d=watch_hc10, watch_high_10d=watch_hi10, watch_gapdowns=watch_gd, groups=[g for g in G if g["status"] != "Not trending"],
                catalyst_days=sorted([s, d, w] for (s, d), w in CATALYST_DAYS.items()),
                news_days=sorted([s, d, w] for (s, d), w in NEWS_DAYS.items()),
                # 3-SETUPS for the live alerts (desktop: every trigger; phone: Ready only); kept from the evening scan when
@@ -4504,7 +4560,8 @@ def main():
     except Exception as e:                       # the rank must never stop the launch list
         print("group rank failed:", e)
     daily(A, groups, GS, cal, S, a.out, news_of(a.gradelog) if a.gradelog else {}, earnings_of(a.live, cal) if a.live else {},
-          picks_of(a.picks) if a.picks else {}, removed_of(a.picks) if a.picks else {}, s3, grank, gbest, ghist, gobw, epf)
+          picks_of(a.picks) if a.picks else {}, removed_of(a.picks) if a.picks else {}, s3, grank, gbest, ghist, gobw, epf,
+          {r["symbol"]: r.get("added") for r in (wl.get("lists") or {}).get("1-EP/GAP") or []} if a.watchlist else None)
     if a.watchlist:                              # the evening scan: the levels for tomorrow's morning breakout alerts, and the report
         try:
             d_ = json.load(open(a.out))
