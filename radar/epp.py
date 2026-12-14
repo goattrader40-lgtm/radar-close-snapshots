@@ -146,7 +146,7 @@ def carry21(bars, level, gap_top):
     return (c[touch[-1]][2], c[max(c)][0])
 
 
-def check_level15(bars, level, top, bottom, now_min=None):
+def check_level15(bars, level, top, bottom, now_min=None, over=None):
     """the 15-minute buy of a base breakout's retest and of its undercut & reclaim (the user, Dec 4 2026: "15 mins buy i agree",
     like the EP 21 EMA play below, check21, "has to be above vwap as well, if not then 345 regular backup end of day one").
     level = the breakout level (the bodies' top: ANF 171.09); top = the zone's top a low has to reach (the retest: the zone top
@@ -156,6 +156,9 @@ def check_level15(bars, level, top, bottom, now_min=None):
     above the high of the 15-minute candle before it, above the close of the last touch candle, above the level and above
     VWAP (at that candle's last minute). Not the 3:45-4:00 candle (the 3:45 PM "holding into the close" alert is the backup).
     Stop = the lowest low since the first touch.
+    over = the 21 EMA when it sits at the breakout level (the retest's confluence): the buy candle must close above it too
+    (the user, Dec 14 2026: "if tis retest of breakout level,then no needed", then "actually if both happens same time then
+    we need 21 ema to be reclaim then we get alert for buy"); None = no such condition.
     Returns {"touch": (minute, low) | None, "buy": (end, price, stop, vwap, start, prev_high, last_touch) | None, "off", "low", "vwap"}"""
     bars = sorted(b for b in bars if b and b[0] is not None and 0 <= b[0] < 390)
     out = {"touch": None, "buy": None, "off": False, "low": None, "vwap": None}
@@ -181,7 +184,7 @@ def check_level15(bars, level, top, bottom, now_min=None):
             return out
         prev = c.get(w - 1)
         if (last_touch is not None and prev is not None and w < LAST_WINDOW and cl > prev[1] and cl > last_touch
-                and cl > level and cl > vw[j]):
+                and cl > level and cl > vw[j] and (over is None or cl > over)):
             out["buy"] = ((w + 1) * CANDLE, cl, lows[j], vw[j], w * CANDLE, prev[1], last_touch)
             return out
         if lo <= top:
@@ -210,6 +213,10 @@ def check21(bars, level, gap_top, gap_line, prior_low=None, now_min=None, carry=
     the touch zone itself, closes above the high of yesterday's last 15-minute candle and above yesterday's last touch
     candle's close (DLTR Dec 2: low 141.52, high 143.41 over 143.09, close 143.35 over 142.11: $143.35 at 9:45).
     Not the 3:45-4:00 candle. Stop = the lowest low since the first touch (an earlier touch day's low counts).
+    A 21 EMA touch buys only back over the 21 EMA (the user, Dec 14 2026: SLS, 21 EMA 15.04, low 14.41 on the 9:30 candle,
+    BUY 14.76 on the 11:15 candle, 1.9% under it: "its not even above 21 ema"; "if its 21 ema touch then yes go live"):
+    when the last touch candle touched the 21 EMA and not the gap zone, the buy candle must also CLOSE above the 21 EMA
+    (level); the same for the next morning's 9:30 candle. A gap-zone touch is as before (its level is the gap).
     Returns {"ready": (minute, low, "gap" | "ema") | None, "buy": (end, price, stop, vwap, start, rule) | None,
     "off": the gap filled, "low", "vwap"}"""
     bars = sorted(b for b in bars if b and b[0] is not None and 0 <= b[0] < 390)
@@ -236,26 +243,28 @@ def check21(bars, level, gap_top, gap_line, prior_low=None, now_min=None, carry=
         else:
             c[w][1] = max(c[w][1], b[2]); c[w][2] = min(c[w][2], b[3]); c[w][3] = b[4]; c[w][4] = j
     done = [w for w in sorted(c) if now_min is None or (w + 1) * CANDLE <= now_min]
-    last_touch = None
+    last_touch, last_gap = None, False
     for w in done:
         o, h, lo, cl, j = c[w]
         if lows[j] < gap_line:                   # the gap filled before a buy
             out["off"] = True
             return out
-        if w == 0 and carry and inr(lo) and cl > carry[1] and cl > carry[0]:     # the next morning's continuation
+        if w == 0 and carry and inr(lo) and cl > carry[1] and cl > carry[0] and (isgap(lo) or cl > level):     # the next morning's continuation
             stop = min(lows[j], prior_low) if prior_low else lows[j]
             out["buy"] = (CANDLE, cl, stop, vw[j], 0,
                           f"15-minute candle, the morning after the first touch: back in the touch zone (low {lo:.2f}), a close above the high of "
                           f"yesterday's last 15-minute candle ({cl:.2f} over {carry[1]:.2f}) and a close above yesterday's last touch candle's close ({carry[0]:.2f})")
             return out
         prev = c.get(w - 1)
-        if last_touch is not None and prev is not None and w < LAST_WINDOW and cl > prev[1] and cl > last_touch:
+        if last_touch is not None and prev is not None and w < LAST_WINDOW and cl > prev[1] and cl > last_touch \
+                and (last_gap or cl > level):          # a 21 EMA touch: back over the 21 EMA too (SLS Dec 14 2026)
             stop = min(lows[j], prior_low) if prior_low else lows[j]
             out["buy"] = ((w + 1) * CANDLE, cl, stop, vw[j], w * CANDLE,
-                          f"15-minute candle: a close above the previous candle's high ({cl:.2f} over {prev[1]:.2f}) and a close above the last touch candle's close ({last_touch:.2f})")
+                          f"15-minute candle: a close above the previous candle's high ({cl:.2f} over {prev[1]:.2f}) and a close above the last touch candle's close ({last_touch:.2f})"
+                          + ("" if last_gap else f" and above the 21 EMA ({level:.2f})"))
             return out
         if inr(lo):
-            last_touch = cl
+            last_touch, last_gap = cl, isgap(lo)
     if lows[-1] < gap_line:
         out["off"] = True
     return out

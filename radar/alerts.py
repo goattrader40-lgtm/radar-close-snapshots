@@ -2552,10 +2552,18 @@ def find_retest15(live, doc, now, sent, state, bars_of=None, fast=False):
             continue
         price, tvs, adr = q[0], r.get("tv") or sym, r.get("adr_pct") or 5.0
         z, lvb, rl = r.get("retest_zone"), r.get("retest_level"), r.get("reclaim_level")
+        e21c = None
         if z and lvb and r.get("retest_away"):
             key, lv = f"{sym}:retest", lvb
             need = min(r.get("retest_need_low") or 0, 1e9 if r.get("retest_testing") else (r.get("retest_low") or 1e9))
             top, bottom = min(z[1], need), z[0]
+            # the 21 EMA at the breakout level (the same confluence as the "pulling back to its breakout level + 21 EMA"
+            # heads-up: within 1 ADR of the level's band): both pullbacks at once, so the buy candle must also close back
+            # over the 21 EMA (the user, Dec 14 2026: "if both happens same time then we need 21 ema to be reclaim then we
+            # get alert for buy"; a retest of the breakout level alone: "no needed")
+            e21, lvw0 = r.get("ema21"), r.get("retest_level_wick") or lvb
+            if e21 and lvb * (1 - adr / 100) <= e21 <= lvw0 * (1 + adr / 100):
+                e21c = e21
         elif rl:
             key, lv, top, bottom = f"{sym}:reclaimbo2", rl, rl, 0
         else:
@@ -2570,7 +2578,7 @@ def find_retest15(live, doc, now, sent, state, bars_of=None, fast=False):
         bars, fetched = bars_of(sym), fetched + 1
         if not bars:
             continue
-        res = epp.check_level15(bars, lv, top, bottom, now_min=nowm)
+        res = epp.check_level15(bars, lv, top, bottom, now_min=nowm, over=e21c)
         if res["off"]:
             memo[key] = "off"
             print(f"{key}: the 15-minute retest is off, today's low {res['low']} under the zone {bottom}")
@@ -2586,7 +2594,7 @@ def find_retest15(live, doc, now, sent, state, bars_of=None, fast=False):
         what = ("RETEST BUY" if key.endswith(":retest") else "BREAKOUT UNDERCUT & RECLAIM BUY")
         out.append((key, f"{sym} {what} (15-min) ${px:.2f}",
                     f"the {epp.hhmm(start)}-{epp.hhmm(end)} 15-minute candle closed ${px:.2f} over the previous candle's high ${ph:.2f},"
-                    f" the last touch candle's close ${lt:.2f}, the breakout level {lvs} and VWAP ${vw:.2f}"
+                    f" the last touch candle's close ${lt:.2f}, the breakout level {lvs}" + (f", the 21 EMA ${e21c:.2f}" if e21c else "") + f" and VWAP ${vw:.2f}"
                     f" · touched at {epp.hhmm(res['touch'][0])} (low ${res['touch'][1]:.2f}"
                     + (f", zone ${z[0]:.2f}-${z[1]:.2f}" if key.endswith(":retest") else "") + ")"
                     f" · stop ${stop:.2f}, the low since the touch: risk {risk:.1f}% = {risk / adr:.1f} ADR"
@@ -2638,7 +2646,7 @@ def epp21_items(sym, r, p, bars, nowm, price, tvs, sent, memo, first, day_bars_o
         conf = (f" · 21 EMA + gap confluence: the gap top ${gt:.2f} is within 1% of the 21 EMA ${lv:.2f}"   # REZI Nov 20 2026
                 if p.get("conf") and gt else "")
         rule = ("the buy: the first 15-minute candle that closes above the high of the one before it and above the last touch "
-                "candle's close"
+                "candle's close" + ("" if how == "gap" else f" and above the 21 EMA ${lv:.2f}")
                 + (f"; this morning (the day after the first touch) also the 9:30-9:45 candle itself: a close above ${carry[1]:.2f}"
                    f" and ${carry[0]:.2f}" if carry and t0 < epp.CANDLE else ""))
         out.append((kr, f"{sym} EP PULLBACK READY - 21 EMA" + (" + GAP" if p.get("conf") else ""),
