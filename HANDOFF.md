@@ -50,6 +50,52 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status at the end of the session "Radar: EP voice read-out (Dec 14)" (Mon Dec 14 2026; session_01PkbDamuZd3Q7agSvqXP6yq; in progress)
+
+- **LIVE (the user's "go live...", Dec 14 2026 ~11:30 AM ET; main d9a6503, built on this session's branch
+  claude/jolly-rubin-10tlko as the test branch): three changes for 1-EP/GAP names.**
+  1. **The voice names the buy point** (the user: "when ther eis pull bakc retest all it says is episodic pivot..it shoudl
+     say EP ,and then name of buy point"). Since Dec 11 the buys of 1-EP/GAP names sit in ⚡ and the voice took its first
+     words from the box. docs/index.html epBuySay: "E P, breakout retest buy, Z S" (ZS Dec 14 10:30; LSCC Dec 11 10:15) ·
+     "E P, push, L S C C" (Dec 11 9:37) · "E P, undercut and reclaim buy" · "E P, 21 E M A undercut and reclaim" · "E P,
+     pattern breakout, L S C C, Base top, 155.74, volume 2.9 times, base 7 days" · "E P, bull flag breakout" · "E P,
+     launch, two stars, ..."; back in its box "..., back on". Volume as before (launches and breakouts yes, pullbacks no).
+     The real EP day keeps "Episodic pivot", a power day "Power day".
+  2. **ZS Dec 14: the 21 EMA READY at 9:35, not 10:00** (the user: "look at 935 was zd pulling back to its 21 ema, i need
+     that to get to ep box (not abbuy yet buy touching the 21 ema ,could be buy lster...).so its ready ,not buy"). ZS opened
+     $253.50, low $252.83 on the 9:30 candle (within 1% of the 21 EMA $250.87 = a READY touch), but was $264.77 at the
+     9:35 run, 5.5% over, and the job reads a chart only within 5% (EPP_FETCH_PCT): READY came at 10:00 ($262.89). Now
+     radar/alerts.py find_epp also reads the chart at the first 5-minute run when today's open was within 5% over the
+     level (once a stock and play: memo SYM:open<play>). Replay of the day's bars: main READY 10:00, new code 9:35. Not
+     caught: a stock that opens more than 5% over, touches and bounces inside one 5-minute candle. The user read the buy
+     at "10am"; the code's is the 10:30 RETEST BUY $266.46 (the 9:45-10:00 candle closed $263.30 under the 9:30 candle's
+     high $269.99): told, no change asked.
+  3. **EP names' READY lines in ⚡, a new "Ready" tab, read out** (the user: "3b3im only asking you for ep names,so ep
+     names ready ,goes in subgroup inside ep... and read otu fix that too for ep"). docs/index.html EP_READY /
+     epReadyMoved / epReady / readyBell / epReadySay: the heads-ups zone ("pulling back to its breakout level"), ema21zone
+     ("at its 21 EMA in the base") and reclaimbo ("back over its breakout level") of a stock on tonight's 1-EP/GAP list
+     -> ⚡ "Ready" (set when they fire); still heads-ups (no 🔔, the pop-up fades), the heads-up's soft tick and the voice,
+     also when the job grouped them. One READY a stock a check, none when the stock has a buy in that check; the READY
+     part is always read right after the EP buys: "E P ready, breakout retest, Z S, 10 and 21 E M A"; 2+ stocks: "E P
+     ready, 10 stocks. breakout retest, Z S. 21 E M A, K Y M R. 21 E M A, K D. And 7 more ready".
+     **Decided by Claude, told to the user before the go**: the EP pullback plan's own READY lines (EP PULLBACK READY,
+     GAP DAY RETEST READY) are read out too (they were silent); the GAP DAY RETEST READY sits in ⚡ (was 👀); the "EP
+     pullback" tab stays, "Ready" is a separate tab; not moved: ema21strong ("entry: back over its 21 EMA on a strong
+     day"), ema50back, touch.
+  Rules workbook: row "EP pullback READY" (the open) and the new row "⚡ Episodic pivots: the READY lines of 1-EP/GAP
+  names, and the voice" (rules/make_rules.py re-run). Legend "ln-alert-more" says it. Phone alerts unchanged. No
+  Launches rebuild (no scanner change), no 2-year check (no rule of a pattern or buy point).
+- **Checked**: Playwright replay of the job's alerts of Dec 14 and Dec 11 (Dec 10 lists) on main's page and the test
+  page, the clock set to 9:36 / 10:01 / 10:31 / 10:46 (Dec 11: 9:36 / 9:38 / 10:16 / 11:31), the voice captured: the
+  lines above, ⚡ Ready 12 lines on Dec 14 (👀 60 -> 48), 16 on Dec 11 (👀 83 -> 67), 0 page errors.
+  `tools/replay.py --regress` the same on main's code and the test code.
+- **Answered, no change**: ★★★ HIGH CONVICTION on a retest = a pullback entry on a launch in a ★ Top / Strong group, RS
+  80+, Trend Up (+0.68R on 169; buy near the close, stop under the day's low).
+- **Seen, not changed**: the "confluence first" voice line needs 2 boxes; a 1-EP/GAP name's pattern breakout + pullback
+  buy are both in ⚡ since Dec 11, so it no longer forms for them. Lines already in a browser's log keep their box.
+- FIRST CHECK next session day: at 9:35 the ⚡ Ready tab fills and the voice says "E P ready, ..."; an EP pullback name
+  that opens near its level gets its READY at 9:35.
+
 ## Status at the end of the session "Radar: space/aerospace sub-groups (Dec 14)" (Mon Dec 14 2026; session_01PkbDamFAYqJrxikHqecz4f; in progress)
 
 - **LIVE (the user's "Go live", Dec 14 2026 ~midnight ET; main ab5b7a8, fast-forward of test/theme-sections): a theme's
