@@ -1,5 +1,5 @@
 {
-  "_about": "A theme's business lines by hand (the user, Dec 2 2026), where one industry group holds the whole theme and the automatic split by industry group can't see the types. scanner/launch.py group_rank (GR_LINES): each line is read on its own (its top leader, leaders, followers, mid level, laggards), 2 stocks are enough, no 'Other lines'. A theme member not listed here goes to 'Other lines' until it is added. Only the split of these themes reads this file: industry ranks, tiers, RS, alerts and Launches don't. '_fallback': {theme: {industry list of radar/industry_groups.json 'hand': line}}: a member not listed takes its line from that list (the theme's own list first).",
+  "_about": "A theme's business lines by hand (the user, Dec 2 2026), where one industry group holds the whole theme and the automatic split by industry group can't see the types. scanner/launch.py group_rank (GR_LINES): each line is read on its own (its top leader, leaders, followers, mid level, laggards), 2 stocks are enough, no 'Other lines'. A line left with 1 stock keeps its name (Dec 14 2026: Space's Earth imaging with PL, Aerospace & Defense's Defense electronics with LHX): its own section, no top leader, the stock keeps the tag it has in the whole theme; the sections need one line of 2+ stocks and a second line. A theme member not listed here goes to 'Other lines' until it is added. Only the split of these themes reads this file: industry ranks, tiers, RS, alerts and Launches don't. '_fallback': {theme: {industry list of radar/industry_groups.json 'hand': line}}: a member not listed takes its line from that list (the theme's own list first).",
   "Cybersecurity": {
     "Network & SASE": "PANW FTNT ZS NTSK NET",
     "Endpoint & Identity": "CRWD S OKTA SAIL",
@@ -85,6 +85,11 @@
   },
   "Defense Tech & Drones": {
     "Drones": "AVAV KTOS UMAC ONDS RCAT",
-    "Defense electronics & AI": "MRCY BBAI"
+    "Defense electronics & AI": "MRCY BBAI",
+    "Missile systems": "KRMN"
+  },
+  "Aerospace Supply Chain": {
+    "Engines, parts & aftermarket": "GE HWM HEI WWD SARO VSEC TDG LOAR AIR",
+    "Aerospace materials": "ATI CRS HXL"
   }
 }
