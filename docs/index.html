@@ -5537,24 +5537,17 @@ defCalc('industry_perf', {
     return 'E P, pattern breakout' + st + sp + back + (back ? volSay(full) : patternSay(b));
   };
   /* a READY line of an EP name, read out too (the user, Dec 14 2026: "ep names ready, goes in subgroup inside ep... and read
-     out fix that too for ep"): the EP pullback plan's own READY keeps its words ("E P pullback ready, 21 E M A, Z S" / "E P
-     retest ready, Z S, 1 month"); a 1-EP/GAP name's pullback heads-up: "E P ready, breakout retest, Z S, 10 and 21 E M A" ·
-     "E P ready, 21 E M A, K D" · "E P ready, back over its breakout level, B O X" */
-  const epReadySay = (b) => {
-    if (!b.ready) return '';
-    const kind = String(b.key || '').split(':')[1] || '', t = String(b.title || ''), sp = b.sym ? ', ' + b.sym.split('').join(' ') : '';
-    if (!EP_READY[kind]) return '';
-    const em = (() => { const m = /(?:breakout level|\$[\d,.]+) (?:\+|and its) ((?:\d+ EMA(?: & )?)+)/.exec(t); return m ? ', ' + m[1].replace(/ EMA/g, '').split(' & ').join(' and ') + ' E M A' : ''; })();
-    if (kind === 'ema21zone') return 'E P ready, 21 E M A' + sp;
-    if (kind === 'zone') return 'E P ready, breakout retest' + sp + em;
-    return 'E P ready, back over its breakout level' + sp + (/pulling back to|retesting/.test(t) ? em : '');
-  };
+     out fix that too for ep"), short (the same day, after the first version named the buy point and the EMAs: "thats too
+     big of a read out when day is busy... 'ep-ready,zs' is enough"): "E P ready, Z S", for the moved heads-ups and the EP
+     pullback plan's own READY lines alike */
+  const epReadySay = (b) => (b.ready ? 'E P ready' + (b.sym ? ', ' + b.sym.split('').join(' ') : '') : '');
   /* the words for one alert: the box, the stars, the ticker spelled out (KD -> "K D"); a group move: its group. With the
      volume (and "light" under 1x) for 🚀 launches, ⚡ EPs and power days, 🎯 pattern breakouts and 📈 morning breakouts; the
      pattern breakouts also say the pattern, the price point and the base's days. No volume for ↩️ pullbacks / retests,
      👀 heads-ups, 👥 group moves, ⏰ pre-market */
   const sayOf = (b) => {
     if (b.say) return b.say;
+    if (b.ready) return epReadySay(b);
     const full = String(b.title || '') + ' — ' + String(b.body || '');
     { const tt = String(b.title || ''), sp = b.sym ? b.sym.split('').join(' ') : '';      /* the gap retests (the user, Dec 5 2026): */
       const zw = / · 1 MONTH\b/.test(tt) ? '1 month' : (/gap-down zone/.test(tt) ? 'gap-down' : '');
@@ -5572,7 +5565,6 @@ defCalc('industry_perf', {
     if (isStart(b)) return 'Start day' + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + volSay(full);
     if (isNewsGap(b)) return newsGapSay(b);
     if (/ W (CROSSING THE 200|closed over its 200)/.test(b.title)) return 'W ' + (/CROSSING/.test(b.title) ? 'crossing' : 'closed over') + ' the two hundred, ' + (b.sym || '').split('').join(' ');
-    { const r = epReadySay(b); if (r) return r; }
     { const r = epBuySay(b); if (r) return r; }
     /* "Theme moving up, Cybersecurity, 3 breakouts" (the user, Nov 18 2026) */
     if (b.box === 't') { const m = /(THEME|GROUP) MOVING UP: ([^(:]+)(?: \([^)]*\))?: (\d+) morning breakouts/.exec(b.title); return (m && m[1] === 'GROUP' ? 'Group' : 'Theme') + ' moving up' + (m ? ', ' + m[2].trim().replace(/&/g, 'and') + ', ' + m[3] + ' breakouts' : ''); }
@@ -5648,16 +5640,13 @@ defCalc('industry_perf', {
     const kinds = [...new Set(list.map(sndOf))].sort((a, c) => BOX_RANK[a] - BOX_RANK[c]).slice(0, 3);
     kinds.forEach((k, i) => setTimeout(() => chime(k), i * 800));
     let conf = []; try { conf = confOf(list); } catch (e) { conf = []; }
-    /* the EP READY lines (Dec 14 2026): after the EP buys; one a stock (the plan's own READY first, then the breakout
-       retest, the 21 EMA, back over the level), none for a stock with a buy in this check; 2+ stocks = one part that
-       names the first three, without the EMAs at the level: "E P ready, 9 stocks. breakout retest, Z S. 21 E M A, K D. ... And 6 more ready" */
+    /* the EP READY lines (Dec 14 2026): after the EP buys; one a stock, none for a stock with a buy in this check; only
+       the tickers ("ep-ready, zs is enough"): "E P ready, Z S"; 2+ stocks = one part with the first three: "E P ready,
+       Z S, K Y M R, K D, and 7 more" */
     const rdy = (() => {
-      const buy = new Set(list.filter((b) => !b.ready).map((b) => b.sym)), rk = (b) => { const k = String(b.key).split(':')[1] || ''; return EP_READY[k] ? ({ zone: 1, ema21zone: 2, reclaimbo: 3 })[k] : 0; };
-      const by = new Map();
-      list.filter((b) => b.ready && !buy.has(b.sym)).forEach((b) => { const o = by.get(b.sym); if (!o || rk(b) < rk(o)) by.set(b.sym, b); });
-      const a = [...by.values()];
-      if (a.length < 2) return a.map(sayOf);
-      return ['E P ready, ' + a.length + ' stocks. ' + a.slice(0, 3).map((b) => (/ GAP DAY RETEST | - GAP RETEST/.test(b.title) ? 'gap retest, ' : '') + sayOf(b).replace(/^E P (pullback |retest )?ready, /, '').replace(/, \d+(?: and \d+)* E M A$/, '')).join('. ') + (a.length > 3 ? '. And ' + (a.length - 3) + ' more ready' : '')];
+      const buy = new Set(list.filter((b) => !b.ready).map((b) => b.sym));
+      const a = [...new Set(list.filter((b) => b.ready && b.sym && !buy.has(b.sym)).map((b) => b.sym))];
+      return a.length ? ['E P ready, ' + a.slice(0, 3).map((x) => x.split('').join(' ')).join(', ') + (a.length > 3 ? ', and ' + (a.length - 3) + ' more' : '')] : [];
     })();
     list = list.filter((b) => !b.ready);
     const cs = new Set(conf.map((x) => x.sym)), eps = list.filter((b) => b.box === 'e' && !cs.has(b.sym));
