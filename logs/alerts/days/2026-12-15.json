@@ -1657,6 +1657,27 @@
     "Defense Tech & Drones",
     "Drones & Defense Tech"
    ]
+  },
+  {
+   "key": "ZS:retestback1450",
+   "time": "14:50",
+   "title": "ZS RETEST BUY BACK ON +2.8%",
+   "msg": "back over its breakout level $260.45 (first alert 11:30) \u00b7 $260.72 \u00b7 +2.8% \u00b7 vol 0.3x for the time of day",
+   "tv": "NASDAQ:ZS",
+   "kind": "trigger",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cybersecurity"
+   ]
+  },
+  {
+   "key": "GEO:ema21zone",
+   "time": "15:21",
+   "title": "GEO at its 21 EMA in the base",
+   "msg": "$32.71 at the 21 EMA $32.55 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -2.9% \u00b7 vol 0.9x \u00b7 leg 1 \u00b7 launched 2026-11-06 (C)",
+   "tv": "NYSE:GEO",
+   "kind": "heads-up",
+   "groups": []
   }
  ],
  "log": [
@@ -1820,7 +1841,9 @@
   "14:25 LFST FLAT TOP BREAKOUT $14.93 \u00b7 vol 0.3x: $14.93 over the flat top $14.91 (band $14.71-$14.91, 5 tries: Nov 9-Nov 11, Nov 23-Nov 24, Nov 27, Dec 7-Dec 9, Dec 14; the Nov 5 wick $15.66 left out) \u00b7 +1.7% \u00b7 vol 0.3x for the time of day \u00b7 retests: the band, the touch zone $14.91 down to 1.5 ADR under $14.71",
   "14:25 EXTR RETEST BUY BACK ON +2.9%: back over its breakout level $28.70 (first alert 13:15) \u00b7 $28.74 \u00b7 +2.9% \u00b7 vol 1.0x for the time of day \u00b7 quiet: its BACK ON today was at 13:20",
   "14:25 CALY RETEST BUY BACK ON -0.6%: back over its breakout level $17.43 (first alert 14:15) \u00b7 $17.45 \u00b7 -0.6% \u00b7 vol 1.0x for the time of day",
-  "14:30 AVAV pulling back to its breakout level + 10 EMA & 50 EMA: $128.59 in the retest zone $112.59-$128.67 \u00b7 level $126.37-$127.67 (bodies-wicks) (broken 2026-12-09) \u00b7 at the 10 EMA ($120.67 at the last close) & 50 EMA ($120.03 at the last close) \u00b7 a heads-up: the buy is the close holding over $126.37 \u00b7 -1.3% \u00b7 vol 0.7x \u00b7 leg 1 \u00b7 launched 2026-12-09 (A+)"
+  "14:30 AVAV pulling back to its breakout level + 10 EMA & 50 EMA: $128.59 in the retest zone $112.59-$128.67 \u00b7 level $126.37-$127.67 (bodies-wicks) (broken 2026-12-09) \u00b7 at the 10 EMA ($120.67 at the last close) & 50 EMA ($120.03 at the last close) \u00b7 a heads-up: the buy is the close holding over $126.37 \u00b7 -1.3% \u00b7 vol 0.7x \u00b7 leg 1 \u00b7 launched 2026-12-09 (A+)",
+  "14:50 ZS RETEST BUY BACK ON +2.8%: back over its breakout level $260.45 (first alert 11:30) \u00b7 $260.72 \u00b7 +2.8% \u00b7 vol 0.3x for the time of day",
+  "15:21 GEO at its 21 EMA in the base: $32.71 at the 21 EMA $32.55 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -2.9% \u00b7 vol 0.9x \u00b7 leg 1 \u00b7 launched 2026-11-06 (C)"
  ],
  "lost": {
   "OLLI:gapbase": {
@@ -1867,17 +1890,9 @@
    "at": "12:50",
    "price": 22.63
   },
-  "PANW:breakout": {
-   "at": "12:55",
-   "price": 443.7
-  },
   "QLYS:breakout": {
    "at": "13:35",
    "price": 235.09
-  },
-  "ZS:retest": {
-   "at": "13:35",
-   "price": 260.19
   },
   "HAWK:push": {
    "at": "14:05",
@@ -1898,6 +1913,22 @@
   "NET:catalyst": {
    "at": "14:35",
    "price": 348.32
+  },
+  "LFST:flattop": {
+   "at": "14:50",
+   "price": 14.91
+  },
+  "ADPT:bflag": {
+   "at": "15:01",
+   "price": 30.36
+  },
+  "PANW:breakout": {
+   "at": "15:08",
+   "price": 444.37
+  },
+  "SN:breakout": {
+   "at": "15:17",
+   "price": 244.34
   }
  },
  "back": {
@@ -1958,8 +1989,8 @@
    "price": 432.93
   },
   "SN:breakout": {
-   "at": "14:40",
-   "price": 244.69
+   "at": "15:05",
+   "price": 244.59
   },
   "HAWK:push": {
    "at": "13:55",
@@ -1974,8 +2005,8 @@
    "price": 30.45
   },
   "PANW:breakout": {
-   "at": "12:30",
-   "price": 446.2
+   "at": "15:07",
+   "price": 445.31
   },
   "AMPL:push": {
    "at": "11:38",
@@ -2012,10 +2043,14 @@
   "LFST:flattop": {
    "at": "14:40",
    "price": 14.94
+  },
+  "ZS:retest": {
+   "at": "14:50",
+   "price": 260.72
   }
  },
  "hold": {
-  "at": "14:40",
+  "at": "15:25",
   "keys": [
    "LSCC:gapbase",
    "RLAY:gapbase",
@@ -2023,7 +2058,6 @@
    "RLAY:gob3",
    "RLAY:power",
    "STOK:pop",
-   "SN:breakout",
    "SPCX:breakout",
    "FRVO:breakout",
    "AMLX:breakout",
@@ -2033,20 +2067,18 @@
    "S:epb10",
    "PANW:retest",
    "BIP:retest",
-   "ADPT:bflag",
    "ZS:epb21",
    "TENB:retest",
    "SAIL:retest",
    "AMPL:retest",
    "GRDN:retest",
    "NAVN:retest",
+   "ZS:retest",
    "LIFE:breakout",
    "BBNX:breakout",
-   "LSCC:gob3",
-   "LFST:flattop"
+   "LSCC:gob3"
   ],
   "now": [
-   "ADPT:bflag",
    "AMLX:breakout",
    "BB:breakout",
    "BBNX:breakout",
@@ -2055,7 +2087,6 @@
    "KOD:ep",
    "KOD:gapbase",
    "KOD:gob3",
-   "LFST:flattop",
    "LIFE:breakout",
    "LSCC:gapbase",
    "LSCC:gob3",
@@ -2065,7 +2096,6 @@
    "RLAY:gob3",
    "RLAY:power",
    "S:epb10",
-   "SN:breakout",
    "SPCX:breakout",
    "STOK:pop",
    "ZS:epb21"
