@@ -1,6 +1,6 @@
 {
- "date": "2026-12-14",
- "made_at": "2026-12-14T16:33:11-05:00",
+ "date": "2026-12-15",
+ "made_at": "2026-12-15T16:34:35-05:00",
  "rules": {
   "up_days": 3,
   "gain3_pct": 50.0,
@@ -14,17 +14,17 @@
   "max_gap_need_pct": 150.0
  },
  "rows": {
-  "CNEY": {
-   "tv": "NASDAQ:CNEY",
-   "name": "CN Energy Group Inc. Class A Ordinary Shares",
-   "close": 2.73,
-   "gain3": 773.9,
+  "YAAS": {
+   "tv": "NASDAQ:YAAS",
+   "name": "Youxin Technology Ltd Class A Ordinary shares",
+   "close": 3.9,
+   "gain3": 172.7,
    "up_days": 3,
-   "dvol_m": 30.5,
-   "lo20": 0.3124,
-   "run20": 773.9,
+   "dvol_m": 114.2,
+   "lo20": 1.4301,
+   "run20": 172.7,
    "need_open": 5.0,
-   "gap_need": 83.2
+   "gap_need": 28.2
   }
  },
  "shorts": [
@@ -73,22 +73,6 @@
    "exit_date": "2026-12-02",
    "pct": -19.9,
    "r": -1.0
-  },
-  {
-   "symbol": "AEHL",
-   "tv": "NASDAQ:AEHL",
-   "date": "2026-11-30",
-   "time": "12:01",
-   "kind": "opening low",
-   "entry": 18.51,
-   "stop": 25.42,
-   "status": "covered",
-   "close": 13,
-   "pct_now": 29.8,
-   "exit": 11.12,
-   "exit_date": "2026-12-01",
-   "pct": 39.9,
-   "r": 1.07
   }
  ],
  "blowoff_rules": {
@@ -100,6 +84,27 @@
   "max_rows": 15,
   "last_entry_min": 360
  },
- "blowoff": {},
- "stocks": 5369
+ "blowoff": {
+  "RLAY": {
+   "tv": "NASDAQ:RLAY",
+   "name": "Relay Therapeutics, Inc. Common Stock",
+   "close": 22.81,
+   "high": 23.12,
+   "day_pct": 16.5,
+   "up_days": 3,
+   "dvol_m": 302.3,
+   "dvol_x": 5.3
+  },
+  "MANE": {
+   "tv": "NYSE:MANE",
+   "name": "Veradermics, Incorporated",
+   "close": 147.17,
+   "high": 149.38,
+   "day_pct": 14.3,
+   "up_days": 3,
+   "dvol_m": 196.7,
+   "dvol_x": 3.3
+  }
+ },
+ "stocks": 5372
 }
