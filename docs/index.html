@@ -161,6 +161,9 @@
   .tgr-chip.pm-on { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
   .tgr-sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .rt-tk { white-space: nowrap; }
+  #pm-sub { flex-wrap: wrap; }
+  #pm-sub button.pm-none:not([aria-pressed="true"]) { opacity: .45; }
+  #premarket > .pm-off { display: none !important; }
   .rt-table { width: auto; min-width: min(100%, 24rem); margin: 4px 0 12px 14px; }
   .rt-table th, .rt-table th:first-child, .rt-table td:first-child { position: static; box-shadow: none; }
   .rt-table td:first-child { background: transparent; }
@@ -665,6 +668,9 @@
 
   <!-- ───────── Tab 3: pre-market gappers ───────── -->
   <section class="tgr-page" id="premarket" role="tabpanel" aria-labelledby="tab-premarket" hidden>
+    <div class="tgr-bar" id="pm-subbar"><span class="tgr-seg" id="pm-sub" role="group" aria-label="Which part of the Pre-market tab to show"><button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="event" aria-pressed="false">Event</button><button type="button" data-v="theme" aria-pressed="false">Theme event</button><button type="button" data-v="rt" aria-pressed="false">News read-through</button><button type="button" data-v="launch" aria-pressed="false">Launch watch</button><button type="button" data-v="scanner" aria-pressed="false">Scanner</button><button type="button" data-v="grades" aria-pressed="false">Grades</button></span>
+      <span class="tgr-lbl" title="All = every part, one under the other, as before. The number on a button = what that part holds right now (events open, stocks with news, starred names gapping up, stocks passing the scanner, graded gappers shown); a greyed button has nothing today. The page keeps your last choice in this browser.">ⓘ</span></div>
+    <p class="tgr-note" id="pm-sub-empty" hidden></p>
     <div class="tgr-card tgr-hc" id="evl-card" hidden>
       <div class="tgr-cardhead">
         <h2 id="evl-h">Event</h2>
@@ -3618,6 +3624,50 @@ defCalc('industry_perf', {
   };
   $('#evl-pick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { EVSEL = b.dataset.id; draw(); } });
   $('#evl-all').addEventListener('click', () => { EVALL = !EVALL; draw(); });
+  /* Pre-market sub-tabs (the user, Dec 16 2026: "i would rather have premarket to be more organized than now, maybe all event,
+     theme event, news read through, launchwatch, grades all becomes subtab"): All (every part, one under the other, as
+     before) · Event · Theme event · News read-through · Launch watch · Scanner · Grades (the Graded gappers with their
+     rules box and legend, and the Track record). Only what is shown changes: each part draws as before. The choice is kept
+     in this browser (radar-pm-sub). A number on a button = what the part holds now; greyed = nothing today (the part's
+     card is hidden or its table is empty), so a new read-through is seen from any sub-tab */
+  const PM_SUB_OF = { 'evl-card': 'event', 'rt-card': 'rt', 'pme-card': 'theme', 'pms-card': 'launch', 'pml-card': 'scanner', 'pmg-h': 'grades' };
+  const PM_SUB_NAME = { all: 'All', event: 'Event', theme: 'Theme event', rt: 'News read-through', launch: 'Launch watch', scanner: 'Scanner', grades: 'Grades' };
+  const PM_SUB_NONE = { event: 'No event is open today: no bellwether reporting.', theme: 'No theme event today: no area with 8+ stocks gapping together.', rt: 'No news read-through today: no stock up 5%+ on news with its theme moving.' };
+  let PMSUB = 'all';
+  try { const v = localStorage.getItem('radar-pm-sub'); if (PM_SUB_NAME[v]) PMSUB = v; } catch (e) { PMSUB = 'all'; }
+  const pmSubSync = () => {
+    const sec = $('#premarket'); if (!sec) return;
+    let cur = null;
+    [...sec.children].forEach((el) => {
+      if (el.id === 'pm-subbar' || el.id === 'pm-sub-empty') return;
+      if (PM_SUB_OF[el.id]) cur = PM_SUB_OF[el.id];      /* the parts follow each other; everything from the Graded gappers heading on is Grades */
+      if (!cur) return;
+      el.dataset.pmsub = cur;
+      el.classList.toggle('pm-off', PMSUB !== 'all' && PMSUB !== cur);
+    });
+    const shown = (id) => { const c = $(id); return !!c && !c.hidden; }, trs = (id) => document.querySelectorAll(id + ' tbody tr').length;
+    const n = { event: shown('#evl-card') ? Math.max(1, document.querySelectorAll('#evl-pick button').length) : 0, theme: shown('#pme-card') ? 1 : 0,
+      rt: shown('#rt-card') ? document.querySelectorAll('#rt-body .rt-table').length : 0, launch: trs('#pms-table'), scanner: trs('#pml-table'), grades: trs('#pm-table') };
+    document.querySelectorAll('#pm-sub button').forEach((b) => {
+      const v = b.dataset.v, txt = PM_SUB_NAME[v] + (v !== 'all' && n[v] ? ' ' + n[v] : ''), on = String(v === PMSUB);
+      if (b.textContent !== txt) b.textContent = txt;
+      if (b.getAttribute('aria-pressed') !== on) b.setAttribute('aria-pressed', on);
+      b.classList.toggle('pm-none', v !== 'all' && !n[v]);
+    });
+    const em = $('#pm-sub-empty'), msg = PM_SUB_NONE[PMSUB] && !n[PMSUB] ? PM_SUB_NONE[PMSUB] : '';
+    if (em.textContent !== msg) em.textContent = msg;
+    if (em.hidden !== !msg) em.hidden = !msg;
+  };
+  const pmSubShow = (v, soft) => {      /* soft: a pop-up's click moves to its part only when a single part is showing (All already has it) */
+    if (!PM_SUB_NAME[v] || (soft && PMSUB === 'all')) return;
+    PMSUB = v; try { localStorage.setItem('radar-pm-sub', v); } catch (e) { /* private window: not kept */ }
+    pmSubSync();
+  };
+  $('#pm-sub').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pmSubShow(b.dataset.v); });
+  /* the parts show, hide and fill by themselves (each draw, every refresh): the buttons follow what is on the page */
+  { let t = null; try { new MutationObserver(() => { if (t) return; t = setTimeout(() => { t = null; try { pmSubSync(); } catch (e) { /* the page isn't drawn yet */ } }, 0); })
+      .observe($('#premarket'), { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); } catch (e) { /* no observer: the buttons still work */ }
+    try { pmSubSync(); } catch (e) { /* first draw comes later */ } }
   const drawPmLive = (symMap) => {
     syncPm();
     const table = $('#pml-table'), tb = table.querySelector('tbody'); tb.replaceChildren();
@@ -5753,7 +5803,7 @@ defCalc('industry_perf', {
     try {
       /* a trigger stays on the screen until you close it; a heads-up fades as before */
       const n = new Notification(trig ? '🔔 ' + title : title, { body, tag: key, requireInteraction: trig && !/:ebdr2?$/.test(String(key)) /* 🔻 READY: sound and voice, the pop-up fades */, silent: quiet });
-      n.onclick = () => { if (/^PM:pm/.test(String(key))) { window.focus(); showTab('premarket'); } else if (sum || !tvs) showLog(); else openTV(tv(tvs)); n.close(); };
+      n.onclick = () => { if (/^PM:pm/.test(String(key))) { window.focus(); pmSubShow('grades', true); showTab('premarket'); } else if (sum || !tvs) showLog(); else openTV(tv(tvs)); n.close(); };
     } catch (e) { /* blocked */ }
     if (trig) {
       safe('Sounds', () => {

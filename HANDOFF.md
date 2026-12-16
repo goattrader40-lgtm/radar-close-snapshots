@@ -83,6 +83,24 @@ alone.
   the same card forced to a gap DOWN ("Read-through DOWN ..."); the alerts' voice line the same as on main; 0 page
   errors. `tools/replay.py --regress` not run (no scanner code touched). No ★ Top / Strong theme was on the card that
   day: that wording is untested on live data.
+- **LIVE (the user's "Yes do it and get other taks u fibished go live, do both live at the same time", Dec 16 2026
+  afternoon ET; built on the session branch): sub-tabs on the Pre-market tab** (the user: "i would rather have premarket
+  to be more organized than now, maybe all event, theme event, news read through, launchwatch, grades all becomes
+  subtab what you think?"). The read-through card above was already live when they wrote it. docs/index.html: a bar at
+  the top of the tab (#pm-sub): All · Event · Theme event · News read-through · Launch watch · Scanner · Grades
+  (PM_SUB_OF, pmSubSync, pmSubShow). All = every part one under the other, as before. Grades = the Graded gappers
+  (heading, Gap ups / A & B buttons, the rules box, the legend, the table) + the Track record. **Scanner is its own
+  sub-tab (Claude's addition, told before the go, no objection).** A number on a button = what the part holds now
+  (events open, read-through cards, the Launch watch / Scanner / Graded tables' rows as filtered); a part with nothing
+  is greyed and says so when opened ("No event is open today ..."). The choice is kept in the browser (radar-pm-sub).
+  A grade pop-up's click opens Grades when a single part is showing. Only what is shown changes (a class pm-off on the
+  section's children; a MutationObserver keeps the buttons in step with each draw): no card's content, no alert, no
+  rule (rules workbook unchanged), no Launches rebuild.
+  Checked (Playwright, the Dec 16 data, 1300 px and 390 px): "All | Event 1 | Theme event 1 | News read-through 8 |
+  Launch watch 31 | Scanner 113 | Grades 5"; each sub-tab shows only its part; All the same parts as before; the choice
+  survives a reload and a refresh cycle; a part forced empty greys its button and shows its note; 0 page errors.
+  Seen, not from this change: at 390 px the Theme event card makes the page scroll sideways (718 px; the same on the
+  page before); the Launch watch note reads "more than 1000000% over its 200 SMA" (the rules' max_ext200 as it is).
 - FIRST CHECK: the next morning's card on the user's phone (length: MRVL's card was 37 rows); a card with a ★ Top /
   Strong theme.
 
