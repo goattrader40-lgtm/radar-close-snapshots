@@ -1,6 +1,6 @@
 {
- "date": "2026-12-15",
- "made_at": "2026-12-15T16:34:35-05:00",
+ "date": "2026-12-16",
+ "made_at": "2026-12-16T16:33:15-05:00",
  "rules": {
   "up_days": 3,
   "gain3_pct": 50.0,
@@ -13,20 +13,7 @@
   "reentry": true,
   "max_gap_need_pct": 150.0
  },
- "rows": {
-  "YAAS": {
-   "tv": "NASDAQ:YAAS",
-   "name": "Youxin Technology Ltd Class A Ordinary shares",
-   "close": 3.9,
-   "gain3": 172.7,
-   "up_days": 3,
-   "dvol_m": 114.2,
-   "lo20": 1.4301,
-   "run20": 172.7,
-   "need_open": 5.0,
-   "gap_need": 28.2
-  }
- },
+ "rows": {},
  "shorts": [
   {
    "symbol": "BNAI",
@@ -43,36 +30,6 @@
    "exit_date": "2026-12-03",
    "pct": 35.6,
    "r": 3.39
-  },
-  {
-   "symbol": "BNAI",
-   "tv": "NASDAQ:BNAI",
-   "date": "2026-12-02",
-   "time": "10:23",
-   "kind": "opening low",
-   "entry": 14.7,
-   "stop": 17.55,
-   "status": "stopped",
-   "exit": 17.55,
-   "exit_date": "2026-12-02",
-   "pct": -19.4,
-   "r": -1.0
-  },
-  {
-   "symbol": "RETO",
-   "tv": "NASDAQ:RETO",
-   "date": "2026-12-01",
-   "time": "09:44",
-   "kind": "opening low",
-   "entry": 12.48,
-   "stop": 14.969,
-   "status": "stopped next day",
-   "close": 11.19,
-   "pct_now": 10.3,
-   "exit": 14.969,
-   "exit_date": "2026-12-02",
-   "pct": -19.9,
-   "r": -1.0
   }
  ],
  "blowoff_rules": {
@@ -85,26 +42,36 @@
   "last_entry_min": 360
  },
  "blowoff": {
-  "RLAY": {
-   "tv": "NASDAQ:RLAY",
-   "name": "Relay Therapeutics, Inc. Common Stock",
-   "close": 22.81,
-   "high": 23.12,
-   "day_pct": 16.5,
-   "up_days": 3,
-   "dvol_m": 302.3,
-   "dvol_x": 5.3
+  "XENE": {
+   "tv": "NASDAQ:XENE",
+   "name": "Xenon Pharmaceuticals Inc. Common Shares",
+   "close": 52.86,
+   "high": 55.44,
+   "day_pct": 24.9,
+   "up_days": 4,
+   "dvol_m": 546.3,
+   "dvol_x": 10.1
   },
-  "MANE": {
-   "tv": "NYSE:MANE",
-   "name": "Veradermics, Incorporated",
-   "close": 147.17,
-   "high": 149.38,
-   "day_pct": 14.3,
-   "up_days": 3,
-   "dvol_m": 196.7,
-   "dvol_x": 3.3
+  "FRVO": {
+   "tv": "NASDAQ:FRVO",
+   "name": "Fervo Energy Company Class A common stock",
+   "close": 16.55,
+   "high": 17.04,
+   "day_pct": 22.6,
+   "up_days": 4,
+   "dvol_m": 367.6,
+   "dvol_x": 4.3
+  },
+  "JBL": {
+   "tv": "NYSE:JBL",
+   "name": "Jabil Inc.",
+   "close": 287.42,
+   "high": 293.5,
+   "day_pct": 21.0,
+   "up_days": 4,
+   "dvol_m": 1337.1,
+   "dvol_x": 4.8
   }
  },
- "stocks": 5372
+ "stocks": 5370
 }
