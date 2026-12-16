@@ -161,6 +161,10 @@
   .tgr-chip.pm-on { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
   .tgr-sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .rt-tk { white-space: nowrap; }
+  .rt-table { width: auto; min-width: min(100%, 24rem); margin: 4px 0 12px 14px; }
+  .rt-table th, .rt-table th:first-child, .rt-table td:first-child { position: static; box-shadow: none; }
+  .rt-table td:first-child { background: transparent; }
+  .rt-table tr.rt-chain td { padding-top: .6rem; border-bottom: 0; }
   .tgr-tk { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); text-decoration: none; border-bottom: 1px dotted var(--color-fg-muted); }
   .tgr-tk:hover { border-bottom-style: solid; }
   .tgr-tks { display: flex; flex-wrap: wrap; gap: 2px var(--cds-gap-sm); }
@@ -686,7 +690,7 @@
         <span class="tgr-lbl" id="rt-time">—</span>
       </div>
       <details class="tgr-legend tgr-more" data-key="readthrough"><summary>What the news read-through is</summary>
-      <p class="tgr-note">A stock up 5%+ before the open on news of its own (the code's news, from the 8:05 run on). <b>What the news is</b>: read from its headline and text: what is being bought or built, the size when the news gives one, and the buyer named (Dec 1, 2026, Bloom Energy: an order for an AI data center, buyer SpaceX). <b>Its theme</b>: the other stocks of its own theme up 3%+ (Hut 8's $7.2B lease: GLXY, KEEL, CIFR …). <b>Read-through</b>: only for a <b>big firm deal</b> (an order, a contract, a lease or a supply agreement of $1B+ or 10%+ of the company's value; with no figure, from one of its theme's 3 largest stocks or a $25B+ company): the other themes the same money goes to, each with its stocks up 1%+: the theme's leaders first (★, the leaders of Groups &amp; Themes after the last close, up to 4), then the biggest move first. A <b>results gap</b> (not a miss) from one of its theme's 3 largest stocks or a $25B+ company reads through its chain the same way. The chains are written out: <b>AI data-center power</b> (fuel cells, power &amp; cooling, power generation, data center builders), <b>AI hardware</b> (AI chips, servers, networking, optics, memory), <b>Chip making</b> (wafer fab equipment, subsystems, test &amp; packaging), <b>Nuclear power</b> (nuclear &amp; uranium, power generation). A small deal, a partnership, a buyback, an analyst note or a takeover shows its own theme only, and so does a stock of a theme in no chain. A dot (•) = the stock is on Launches, Start days, 3-SETUPS or a Watchlist list. <b>The way down</b> (Dec 11, 2026; Ciena's report of Dec 10, −6.9% before the open): one of its theme's 3 largest stocks or a $25B+ company <b>down 5%+</b> before the open on its earnings report (a beat that is sold counts) or on deal / order news: its own theme's stocks down 3%+, then <b>Read-through DOWN</b>: the other themes of its chain with their stocks down 1%+, the theme's leaders first (★), then the biggest drop first. A warning for those groups, not a buy point; it also goes to the phone once, 9:20–9:29 ("CIEN GAP DOWN −6.9% pre-market · READ-THROUGH DOWN"). A smaller company's gap down, an offering, an analyst note or a leadership change reads through nothing. The moves follow the pre-market scan, then the live prices. Nothing here changes a grade, a list or a rule.</p>
+      <p class="tgr-note">A stock up 5%+ before the open on news of its own (the code's news, from the 8:05 run on). <b>What the news is</b>: read from its headline and text: what is being bought or built, the size when the news gives one, and the buyer named (Dec 1, 2026, Bloom Energy: an order for an AI data center, buyer SpaceX). <b>Its theme</b>: the other stocks of its own theme up 3%+ (Hut 8's $7.2B lease: GLXY, KEEL, CIFR …). <b>Read-through</b>: only for a <b>big firm deal</b> (an order, a contract, a lease or a supply agreement of $1B+ or 10%+ of the company's value; with no figure, from one of its theme's 3 largest stocks or a $25B+ company): the other themes the same money goes to, each with its stocks up 1%+: the theme's leaders first (★, the leaders of Groups &amp; Themes after the last close, up to 4), then the biggest move first. A <b>results gap</b> (not a miss) from one of its theme's 3 largest stocks or a $25B+ company reads through its chain the same way. The chains are written out: <b>AI data-center power</b> (fuel cells, power &amp; cooling, power generation, data center builders), <b>AI hardware</b> (AI chips, servers, networking, optics, memory), <b>Chip making</b> (wafer fab equipment, subsystems, test &amp; packaging), <b>Nuclear power</b> (nuclear &amp; uranium, power generation). A small deal, a partnership, a buyback, an analyst note or a takeover shows its own theme only, and so does a stock of a theme in no chain. A dot (•) = the stock is on Launches, Start days, 3-SETUPS or a Watchlist list. <b>The way down</b> (Dec 11, 2026; Ciena's report of Dec 10, −6.9% before the open): one of its theme's 3 largest stocks or a $25B+ company <b>down 5%+</b> before the open on its earnings report (a beat that is sold counts) or on deal / order news: its own theme's stocks down 3%+, then <b>Read-through DOWN</b>: the other themes of its chain with their stocks down 1%+, the theme's leaders first (★), then the biggest drop first. A warning for those groups, not a buy point; it also goes to the phone once, 9:20–9:29 ("CIEN GAP DOWN −6.9% pre-market · READ-THROUGH DOWN"). A smaller company's gap down, an offering, an analyst note or a leadership change reads through nothing. The moves follow the pre-market scan, then the live prices. <b>RS, tag and the theme's rating</b> (Dec 16, 2026): each theme's head row shows its rank among the themes after the last close (★ Top = top 3%, Strong = top 3–10%, else #rank/all); each stock shows its <b>RS</b> (its rank against the whole market after the last close, 1–99; ★ from 97; — = no RS in the scan) and its <b>tag inside that theme</b> (Top leader / Leader / Follower / Mid level / Laggard). The tag is the stock's level in the <b>whole theme</b>, the same one as the ★; the Groups &amp; themes list reads the tags inside each business line, so a stock can read differently there (FN: a leader of Optics &amp; CPO, mid level inside its Optical Networking line). A stock in two themes has a tag in each. RS and the tags are last night's, not live. Nothing here changes a grade, a list or a rule.</p>
       </details>
       <div id="rt-body"></div>
     </div>
@@ -3545,11 +3549,46 @@ defCalc('industry_perf', {
       if (v !== null && v !== undefined) sp.append(h('span', tone(v), ' ' + pct(v)));
       return sp;
     };
-    const row = (label, cls, stocks, tops) => {
-      const p = h('p', 'tgr-note'); p.style.margin = '2px 0 2px 14px';
-      p.append(h('b', cls, label + ': '));
-      stocks.forEach((x, i) => { if (i) p.append(', '); p.append(tk(x[0], x[1], i < tops, x[2])); });
-      return p;
+    /* RS, the tag and the theme's rating on the card (the user, Dec 16 2026: "i want to see stocks rs, and groups rating, and
+       stocks if leaders and so on"): a small table a card: a head row a theme with its rank after the last close ("★ Top
+       #2/117", "Strong #9/117", "#79/117"), then a row a stock: its move, its RS (market rank 1-99, launch.json
+       group_rank.rs; ★ and green from 97) and its tag inside THAT theme (Top leader / Leader / Follower / Mid level /
+       Laggard; CLS is in AI Servers and in AI Networking, a tag for each). The tag is the WHOLE theme's level (the row's
+       lead / leaders / followers / lag, the same ones as the card's ★ and the voice's "leader, theme ..."), not the
+       business line's as in the Groups & themes list: the card has no business-line sections (Optics & CPO Dec 16 2026:
+       FN and VIAV are leaders of the theme, mid level inside Optical Networking; HPE is the top leader of the AI Servers
+       line, a laggard of AI Servers & ODMs). The ★ before a ticker and the • stay. Which stocks show and their order:
+       unchanged (radar/readthrough.py) */
+    const rsAll = ldocRS();
+    const rsTd = (sym) => { const v = num(rsAll[sym]); const td = h('td', 'num' + (v !== null && v >= 97 ? ' tgr-up' : ''), v === null ? '—' : (v >= 97 ? '★ ' : '') + v); td.title = 'RS = its rank against the whole market after the last close, 1-99 (99 = the best)'; return td; };
+    const roleIn = (theme, sym) => {
+      const g = theme ? grOf('theme', theme, true) : null;
+      if (!(g && g.order_all && g.leaders !== undefined && !g.wide && !g.loose)) return null;
+      const has = (v) => String(v || '').split(' ').includes(sym);
+      if (!has(g.order_all)) return null;
+      return { k: sym === g.lead ? 'top' : has(g.leaders) ? 'lead' : has(g.followers) ? 'fol' : has(g.lag) ? 'lag' : 'mid', where: g.group, soft: true };
+    };
+    const tagTd = (theme, sym) => { const td = h('td'), ro = roleIn(theme, sym); if (ro) { const x = roleSpan(ro); x.style.marginLeft = '0'; td.append(x); } else td.append(h('span', 'tgr-lbl', '—')); return td; };
+    const rateOf = (theme) => { const g = grOf('theme', theme, true); if (!g) return null; const x = h('span', g.tier ? 'tgr-up' : 'tgr-lbl', (g.tier === 'Top' ? '★ Top ' : g.tier === 'Strong' ? 'Strong ' : '') + '#' + g.rank + '/' + g.of); x.title = grTitle(g); return x; };
+    const newTable = () => {
+      const t = h('table', 'tgr-table rt-table'), hd = h('thead'), tr = h('tr');
+      [['Stock', ''], ['Move', 'num'], ['RS', 'num'], ['Tag in its theme', '']].forEach(([x, c]) => tr.append(h('th', c, x)));
+      hd.append(tr); t.append(hd, h('tbody')); return t;
+    };
+    const headRow = (tb, cls, kids) => { const tr = h('tr', cls), td = h('td'); td.colSpan = 4; td.style.whiteSpace = 'normal'; td.append(...kids); tr.append(td); tb.append(tr); };
+    const rows = (tb, label, theme, stocks, tops) => {
+      const kids = [h('b', '', label)], rt = rateOf(theme);
+      if (rt) kids.push(' · ', rt);
+      headRow(tb, 'tgr-subhead', kids);
+      stocks.forEach((x, i) => {
+        const tr = h('tr'), key = h('td', 'key'), a = h('a', 'tgr-tk', x[0]), st = by.get(x[0]), v = mv(x[0], x[1]);
+        a.href = tv((st && st.tv_symbol) || x[0]); a.target = TVTAB;
+        if (i < tops) key.append(h('span', '', '★ '));
+        key.append(a);
+        if (x[2]) { const d = h('span', 'tgr-lbl', '•'); d.title = 'On Launches, Start days, 3-SETUPS or a Watchlist list'; key.append(d); }
+        tr.append(key, h('td', 'num ' + tone(v), v !== null && v !== undefined ? pct(v) : '—'), rsTd(x[0]), tagTd(theme, x[0]));
+        tb.append(tr);
+      });
     };
     $('#rt-time').textContent = (live ? 'Live prices' : 'Scan at ' + fTime(PML.saved_at) + ' ET') + ' · ' + cards.length + (cards.length === 1 ? ' stock' : ' stocks') + ' with news';
     const body = $('#rt-body'); body.replaceChildren();
@@ -3557,18 +3596,24 @@ defCalc('industry_perf', {
     cards.slice().sort((a, b) => ((b.read || []).length > 0) - ((a.read || []).length > 0) || b.chg - a.chg).forEach((c) => {
       const p = h('p', 'tgr-note'); p.style.marginBottom = '2px';
       const dn = c.dir === 'down';      /* the way down (the user, Dec 11 2026: CIEN Dec 10, MRVL Dec 2): a heavyweight down 5%+ on its report or deal news */
-      p.append(tk(c.sym, c.chg, false, false), ' — ' + c.news);
+      p.append(tk(c.sym, c.chg, false, false));
+      { /* the stock with the news: its RS and its tag in its own theme (the card's first theme line with one; else its first theme) */
+        const v = num(rsAll[c.sym]), own = (c.peers || []).map((x) => x.theme).concat(String((by.get(c.sym) || {}).themes || '').split(' | ').filter(Boolean));
+        let ro = null; for (const t of own) { ro = roleIn(t, c.sym); if (ro) break; }
+        if (v !== null) p.append(h('span', v >= 97 ? 'tgr-up' : 'tgr-lbl', ' · RS ' + (v >= 97 ? '★ ' : '') + v));
+        if (ro) p.append(roleSpan(ro)); }
+      p.append(' — ' + c.news);
       if (/^https:\/\//.test(c.url || '')) { const l = h('a', '', ' 📰'); l.href = c.url; l.target = '_blank'; l.rel = 'noopener'; p.append(l); }
       if (!c.own) p.append(h('span', 'tgr-lbl', ' (a headline: the code has no filing or release on it yet)'));
       body.append(p);
       if (c.what) { const w = h('p', 'tgr-note'); w.style.margin = '2px 0 2px 14px'; w.append(h('b', '', 'What the news is: '), c.what); body.append(w); }
-      (c.peers || []).forEach((t) => body.append(row('Its theme, ' + t.theme + (dn ? ' (down 3%+)' : ' (up 3%+)'), '', t.stocks, t.stars || 0)));
+      const t = newTable(), tb = t.querySelector('tbody');
+      (c.peers || []).forEach((x) => rows(tb, 'Its theme, ' + x.theme + (dn ? ' (down 3%+)' : ' (up 3%+)'), x.theme, x.stocks, x.stars || 0));
       if ((c.read || []).length) {
-        const q = h('p', 'tgr-note'); q.style.margin = '4px 0 2px 14px';
-        q.append(h('b', dn ? 'tgr-dn' : 'tgr-up', (dn ? 'Read-through DOWN: ' : 'Read-through: ') + c.chain), h('span', 'tgr-lbl', dn ? ' · the other themes this news weighs on, down 1%+, ★ = the theme\u2019s leaders · a warning, not a buy point' : ' · the other themes this news speaks for, up 1%+, ★ = the theme\u2019s leaders'));
-        body.append(q);
-        c.read.forEach((t) => body.append(row(t.theme, '', t.stocks, t.stars === undefined ? 2 : t.stars)));
+        headRow(tb, 'rt-chain', [h('b', dn ? 'tgr-dn' : 'tgr-up', (dn ? 'Read-through DOWN: ' : 'Read-through: ') + c.chain), h('span', 'tgr-lbl', dn ? ' · the other themes this news weighs on, down 1%+, ★ = the theme’s leaders · a warning, not a buy point' : ' · the other themes this news speaks for, up 1%+, ★ = the theme’s leaders')]);
+        c.read.forEach((x) => rows(tb, x.theme, x.theme, x.stocks, x.stars === undefined ? 2 : x.stars));
       }
+      if (tb.children.length) body.append(t);
     });
   };
   $('#evl-pick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { EVSEL = b.dataset.id; draw(); } });
