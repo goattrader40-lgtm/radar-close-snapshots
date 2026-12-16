@@ -59,7 +59,7 @@ alone.
   reloaded page silent until one click on it. Offered if it comes back and a click doesn't help: read each alert as its
   own short sentence and clear a stuck voice before speaking (that day's 9:36 line was ~60 words in one utterance; the
   page's say() never clears the speech queue). Not built.
-- **LIVE (the user's "go build it and go live", Dec 16 2026 ~10:30 AM ET; main 422090b, built on this session's branch
+- **LIVE (the user's "go build it and go live", Dec 16 2026 ~1:15 PM ET; main 422090b, built on this session's branch
   claude/practical-carson-tccox3 as the test branch): the News read-through card shows each stock's RS and tag and each
   theme's rating** (the user: "I see news read through today i need you add something there, i want to see stocks rs,
   and groups rating, and stocks if leaders and so on"; then "No need for so on").
