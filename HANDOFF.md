@@ -50,6 +50,42 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status at the end of the session "Radar: alerts not reading out (Dec 16)" (Wed Dec 16 2026; session_01PkbDaiA5P4kMVJgB63UakU; in progress)
+
+- **Answered, no change**: "why alerts doesnt read out anything?" (9:38 AM ET). The day job had sent 110 alerts
+  (9:20-9:35); a Playwright replay of main's page on the day's 9:35 data at 9:36 built the voice line (Power day FLEX,
+  FRVO, Episodic pivot MU, "E P ready, A V A V, D O C U, Z S, and 10 more"), 0 page errors. So the silence was in the
+  browser; the user: "as soon as i texted you it started sounding". Not proven which cause: most likely Chrome keeping a
+  reloaded page silent until one click on it. Offered if it comes back and a click doesn't help: read each alert as its
+  own short sentence and clear a stuck voice before speaking (that day's 9:36 line was ~60 words in one utterance; the
+  page's say() never clears the speech queue). Not built.
+- **LIVE (the user's "go build it and go live", Dec 16 2026 ~10:30 AM ET; main 422090b, built on this session's branch
+  claude/practical-carson-tccox3 as the test branch): the News read-through card shows each stock's RS and tag and each
+  theme's rating** (the user: "I see news read through today i need you add something there, i want to see stocks rs,
+  and groups rating, and stocks if leaders and so on"; then "No need for so on").
+  docs/index.html drawReadThrough: a small table for each stock with news (class rt-table; the first column and the
+  header are not pinned). A head row a theme with its rank after the last close ("★ Top #2/117", "Strong #9/117",
+  "#79/117"; grOf + grTitle); a row a stock: move, RS (ldocRS = launch.json group_rank.rs; ★ and green from 97; "—"
+  when the evening scan gives none: NVDA, POET, POWI that day) and its tag in THAT theme (roleIn). The stock with the
+  news has its RS and tag beside its move.
+  **Decided by Claude, to tell the user**: the tag is the stock's level in the WHOLE theme (the group_rank row's lead /
+  leaders / followers / lag: the card's ★ and the voice's "leader, theme ..."), not inside its business line as on the
+  Groups & themes list and the other tabs' tags (rolesOf): the first build used the business-line tags and read FN and
+  VIAV "Mid level" beside their ★, and three "Top leader" in Analog & Auto Semis (MPWR, MCHP, NXPI). A stock in two
+  themes has a tag in each (CLS). Layout: a table, one row a stock (told before the go).
+  Not touched: radar/readthrough.py (which stocks, their order, the ★, the •), the phone line, the alerts, Launches.
+  Legend ("What the news read-through is") and the rules workbook row "News read-through card: each stock's RS and
+  tag, each theme's rating" (rules/make_rules.py re-run). No Launches rebuild (portal only), no 2-year check.
+- **Checked** (Playwright, the Dec 16 pre-market data, the clock at 9:27 AM ET; main's page vs the new page): 8 cards;
+  MRVL's card: AI Networking #100/117 (AVGO RS 71 Leader), AI Servers & ODMs #79/117 (SANM RS 38 Top leader, FLEX RS 26
+  Leader, DELL RS 9 Laggard), Optics & CPO #105/117 (COHR RS 48 Top leader, FN RS 35 Leader, VIAV RS 46 Leader), Memory
+  & Storage #101/117 (WDC RS 33 Top leader, MU RS 32 Leader); desktop 1300 px and phone 390 px (no sideways scroll);
+  the same card forced to a gap DOWN ("Read-through DOWN ..."); the alerts' voice line the same as on main; 0 page
+  errors. `tools/replay.py --regress` not run (no scanner code touched). No ★ Top / Strong theme was on the card that
+  day: that wording is untested on live data.
+- FIRST CHECK: the next morning's card on the user's phone (length: MRVL's card was 37 rows); a card with a ★ Top /
+  Strong theme.
+
 ## Status at the end of the session "Radar: EP voice read-out (Dec 14)" (Mon Dec 14 2026; session_01PkbDamuZd3Q7agSvqXP6yq; in progress)
 
 - **LIVE (the user's "go live...", Dec 14 2026 ~11:30 AM ET; main d9a6503, built on this session's branch
