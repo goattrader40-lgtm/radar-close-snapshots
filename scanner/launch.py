@@ -2734,6 +2734,9 @@ def follow(a, i0, i, pick=False):
     return out
 
 
+OVER_CAP = {}                                     # {symbol: Arr} of the stocks over the market-cap ceiling, set by load()
+
+
 def load(bars_path, stocks_path):
     cfg = json.load(open(os.path.join(HERE, "settings.json")))
     D = run.load_bars(bars_path)
@@ -2751,6 +2754,17 @@ def load(bars_path, stocks_path):
     LIQ.update({k: v for k, v in cfg.get("launch", {}).items() if not k.startswith("_")})
     # a stock whose bars start after the file's first session listed during it (the file reaches 2 years back)
     A = {s: Arr(st, LIQ, new_listing=st.dates[0] > cal[5], sym=s) for s, st in stocks.items()}
+    # the stocks over the scans' market-cap ceiling (settings.json standard.max_mcap, $2T: AAPL MSFT GOOGL NVDA AMZN, and
+    # SPCX on the days it closes over it), for the group ranks and the leader tags only (OVER_CAP; main() adds them for
+    # group_rank / rank_history). The user, Dec 17 2026: "i want all names to be there in themes and groups even bigger
+    # names" (SPCX, $1,999B, was in the scan Dec 15 and out Dec 16: Space's Launch line lost its top leader, the theme went
+    # #71 -> #95). The lists (Launches, the Watchlist lists, the alerts) keep the ceiling: the user, Nov 2 2026, "no $2T+ stocks"
+    OVER_CAP.clear()
+    try:
+        big, _ = run.build(D, dict(cfg, standard=dict(S, min_mcap=S["max_mcap"], max_mcap=float("inf"))))
+        OVER_CAP.update({s: Arr(st, LIQ, new_listing=st.dates[0] > cal[5], sym=s) for s, st in big.items() if s not in stocks})
+    except Exception as e:                        # never at the cost of the scan
+        print("stocks over the market-cap ceiling not loaded:", repr(e))
     themes_path = os.path.join(os.path.dirname(stocks_path or ""), "themes.json")
     groups = groups_of(json.load(open(stocks_path)), json.load(open(themes_path)) if os.path.exists(themes_path) else []) \
         if stocks_path and os.path.exists(stocks_path) else {}
@@ -4384,7 +4398,7 @@ def backtest(A, groups, GS, cal, S, out_path, stocks_rows=None):
     ev = detect(A, groups, GS, cal, S)
     # the group rank and the market rank on the launch day (at its close: known that evening), for the table by tier
     try:
-        gbest_h, mk_h = rank_history(A, cal, stocks_rows) if stocks_rows else ({}, {})
+        gbest_h, mk_h = rank_history(dict(A, **OVER_CAP), cal, stocks_rows) if stocks_rows else ({}, {})
     except Exception as e:
         print("rank history failed:", e)
         gbest_h, mk_h = {}, {}
@@ -4496,8 +4510,10 @@ def main():
     grank, gbest, ghist = None, None, None
     try:
         stocks_rows = json.load(open(a.stocks))
-        ghist = rank_history(A, cal, stocks_rows, full=True)[2:]
-        grank = group_rank(A, cal, stocks_rows)
+        A_rank = dict(A, **OVER_CAP)              # the ranks and the tags read every name, the $2T+ stocks too (Dec 17 2026)
+        ghist = rank_history(A_rank, cal, stocks_rows, full=True)[2:]
+        grank = group_rank(A_rank, cal, stocks_rows)
+        print("group rank: with", len(OVER_CAP), "stocks over the market-cap ceiling:", " ".join(sorted(OVER_CAP)))
         rsmap = grank.pop("_rs", {})
         grank["rs_week"] = grank.pop("_rsw", {})  # the short-term RS (1 week and 1 month) next to it (the user, Nov 10 2026)
         grank["rs"] = rsmap                       # every stock's RS, for the Watchlist column (the user, Nov 3 2026)
