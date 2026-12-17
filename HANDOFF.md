@@ -319,14 +319,26 @@ alone.
   `tools/replay.py --regress` reads the same on main's code and the test code; Playwright with the dry-run files: Space
   and AI Chips & CPUs as above, no "Not ranked" row for SPCX, 0 page errors. (CCU, CPF, GHC, OFG differed between the two
   dry runs: Yahoo's download misses, not this change.)
-- **The Launches rebuild was NOT saved (picks.yml by hand, 8:24 PM ET)**: its guard (the user, Nov 4) kept the Dec 16
-  list because Yahoo served the bars without Dec 16 that evening ("the rebuild is of the 2026-12-15 close, older than
-  the list on the portal"). The job's log shows the new code at work ("group rank: with 7 stocks over the market-cap
-  ceiling"). FIRST CHECK Thu Dec 17 morning: setups/launch.json group_rank has SPCX in Space's Launch line and NVDA in
-  AI Chips & CPUs (the next scan that reads the Dec 16 bar, or picks.yml by hand before the open); else the Dec 17
-  evening scan.
-- Offered, no answer: SPCX exempt from the ceiling on the lists too (it leaves Launches / the watch list on the days it
-  closes over $2,000B).
+- The first Launches rebuild (picks.yml by hand, 8:24 PM ET Dec 16) was not saved: its guard (the user, Nov 4) kept the
+  Dec 16 list because Yahoo served the bars without Dec 16 at that hour. The 9:48 PM ET rebuild (below) was saved.
+- **LIVE (the user's "no keep it there fix that" then "Go live SPCX fix", Wed Dec 16 2026 ~9:45 PM ET; main 93e482a,
+  test/spcx-keep merged with main): SPCX stays on the lists over the $2T ceiling, by name.** scanner/settings.json
+  standard.max_mcap_keep: ["SPCX"], read by the new screens.mcap_ok (the two places the ceiling is applied: run.build and
+  Stock.standard). AAPL AMZN GOOG GOOGL MSFT NVDA stay off the lists (in the group ranks only, OVER_CAP). Portal legend
+  "About this list" and the rules workbook row "Every name, the $2T+ stocks too" each got a sentence. No 2-year check
+  (no pattern, buy point or rule changed).
+- **Checked before the go**: `tools/replay.py --regress` the same on main's code and the test code; `groupsdry` on main
+  and on the test branch (Dec 15 close): SPCX back on watch, watch_resistance and the four 10/21-day high lists (150.38
+  high, 149.25 close), its Oct 21 earnings day back in catalyst_days / news_days, every other row of every list and the
+  whole group rank identical (16 stocks' RS 1W-1M +-1); the Dec 15 evening scan replayed locally on the same bars with
+  SPCX's market cap set to $2,050B: main's code leaves SPCX off 2-POOL, the fix keeps it (as in the real Dec 15 scan),
+  every other row identical; page with the new legend sentence: 0 errors.
+- **Checked after the go (picks.yml by hand, saved 9:48 PM ET, launches commit 0e3d374, the Dec 16 close)**: log "group
+  rank: with 6 stocks over the market-cap ceiling: AAPL AMZN GOOG GOOGL MSFT NVDA"; SPCX on watch, watch_resistance and
+  the 10/21-day high lists; none of the six on any list; Space #90/117 with Launch's top leader SPCX; NVDA in AI Chips &
+  CPUs; Launches 143, Start days 89, 3-SETUPS 75. **The evening scan's own file (setups/latest.json, the Dec 16 scan)
+  still has no SPCX row**: scanner/state.json kept it on 2-POOL (added Dec 11, first close back above the 50 EMA), so
+  the Dec 17 evening scan shows it again. FIRST CHECK Thu Dec 17 evening: SPCX on 2-POOL in setups/latest.json.
 - Not done: KRMN, BKSY and the other names keep their themes; BA, EMBJ, TXT, AXON, the gun makers and the parts names stay
   under "Aerospace & Defense · other".
 
