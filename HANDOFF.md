@@ -101,6 +101,36 @@ alone.
   survives a reload and a refresh cycle; a part forced empty greys its button and shows its note; 0 page errors.
   Seen, not from this change: at 390 px the Theme event card makes the page scroll sideways (718 px; the same on the
   page before); the Launch watch note reads "more than 1000000% over its 200 SMA" (the rules' max_ext200 as it is).
+- **LIVE (the user's "go live", Dec 16 2026 evening ET; built on test/news-buyer): the news that caused the move: a
+  buyer's own purchase is "Acquisition", a deal comes first.** The user (a post on STM's multi-billion AWS laser deal):
+  "i see news read through didnt map it correctly. it wasnt even on there", then "usually if company buys smaller
+  player usually its a win for that company not the buyers stock.. logic is wrong... it has to map it correctly that
+  what caused the move", "i agree with 1 and 2,3". STM Dec 16 (+8.5% pre-market) was on the card as "Takeover / sale
+  talk: STMicroelectronics acquires laser capabilities from Almae ..." (GlobeNewswire 1:00 AM), its own theme only;
+  the code had the 1:15 AM release "... further expands strategic engagement with Amazon Web Services to supply
+  lasers at scale ..." and the WSJ's "AWS, STMicroelectronics Expand Multibillion-Dollar Supply Deal ..." (news_seen)
+  but sale talk is the first kind and a deal beats it only with a $ figure in its headline.
+  1. radar/codegrade.py is_buyer (BUYS, SOLD) in best_headline: the company named at the start of the title + a buying
+     verb, no word of a company being sold -> kind "Acquisition" (RANK: under every real cause, over "In the news").
+     Not in FUND_HL: an Acquisition does not count for the "Earlier news" link.
+  2. So a deal / results / analyst headline of the same morning is the one shown.
+  3. radar/newsread.py: "multibillion-dollar" with no figure = $1B+ for the big-deal rule (multi; shown as
+     "multibillion-dollar"); "supply deal" is a firm deal (ORDER).
+  Replays: Dec 16's kept headlines (45 stocks, 142 headlines), old vs new pick: STM and AG change (AG: "First Majestic
+  Silver to Acquire Endeavour Silver ..." -> Acquisition). radar-tools `pmnews 2026-12-16T09:21` on main and on the
+  test branch (85 stocks): 2 change: STM -> "Deal / contract (headline)" with the AWS release, ASX ("ASE Technology
+  Subsidiary Acquires Assets from Advantest ...") -> "Acquisition (headline)"; both still news C. STM's card with the
+  new pick: "optics supply, buyer named: Amazon", read-through Optics & CPO (COHR, FN, VIAV, TTMI, MXL, SMTC, TSEM,
+  CIEN, AAOI, AXTI, GLW, LITE, POET). Test headlines: "Synopsys to Acquire Ansys" = Acquisition for SNPS, Takeover /
+  sale talk for ANSS; "to Be Acquired by", "Explores Sale", a merger, "in Talks to Acquire" stay sale talk. Fix 3 alone
+  changes no other card of Dec 16.
+  Told to the user: radar-data keeps one day of headlines, so only Dec 16 could be replayed; the WSJ headline alone
+  reads a big deal with Amazon named but no optics read-through (no laser / optics word in it). SIVE is not in the scan.
+  Legend ("What the news read-through is") and the rules workbook row "The news that caused the move ...". No 2-year
+  check (no pattern or buy point), no Launches rebuild. `tools/replay.py --regress` not run (no scanner code touched).
+  **Offered, not built**: reading a stock's other headlines of the same kind together (the release's "lasers" + the
+  WSJ's "multibillion-dollar").
+  FIRST CHECK: the next morning's News column and read-through card for a stock with an acquisition headline.
 - FIRST CHECK: the next morning's card on the user's phone (length: MRVL's card was 37 rows); a card with a ★ Top /
   Strong theme.
 
