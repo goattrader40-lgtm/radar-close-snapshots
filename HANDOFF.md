@@ -259,6 +259,36 @@ alone.
   (KRMN) and "top leader MRCY (not listed: under this list's volume floor)", Aerospace Supply Chain with Aerospace
   materials (ATI) + Engines, parts & aftermarket (LOAR). Seen, not from this change: Aerospace Components now holds HXL
   too (score 0.60, the test's line; both morning dry runs had it out at 6 stocks).
+- **LIVE (the user's "add them to their groups/themes no need to run 2 year check" then "go live", Wed Dec 16 2026
+  ~8:25 PM ET; main 8cb43af, test/all-names merged with main): the group ranks and the leader tags read every name, the
+  $2T+ stocks too.** Asked "All live here?" (Dec 16): SPCX was missing from Space's Launch line. Cause: the scans skip
+  stocks over scanner/settings.json standard.max_mcap ($2T; the user, Nov 2: "no $2T+ stocks"), and SPCX sits on the line
+  ($1,999B at the Dec 16 close, ~$2,027B the day before): in the Dec 15 scan, out on Dec 16 (Launch line RKLB FLY, Space
+  #71 -> #95, SPCX off the scan's watch list). The user: "i want all names to be there in themes and groups even bigger
+  names"; "when i was saying nothing over 2t it was for trading purposes". Now scanner/launch.py load() also builds the
+  stocks over the ceiling (OVER_CAP: AAPL AMZN GOOG GOOGL MSFT NVDA SPCX) and main() / backtest() add them for group_rank
+  and rank_history only; **the lists keep the ceiling** (Launches, the Watchlist lists, the alerts: run.build is
+  unchanged). Rules workbook row "Every name, the $2T+ stocks too" (G2); portal legend "About this list". No 2-year
+  check (the user).
+- **Checked (radar-tools `groupsdry` on main and on the test branch; both read the Dec 15 close, Yahoo's evening bars)**:
+  Space #81 -> #71 with Launch = SPCX RKLB FLY, top leader SPCX; AI Chips & CPUs #109 -> #110 with NVDA (Laggard that
+  day); AAPL in Computers & Hardware · other, AMZN in General & Online Retail · other, GOOGL / GOOG in Internet Media &
+  Services · other, MSFT in Software · other, NVDA in Semiconductors & Chip Equipment · other, SPCX in Aerospace & Defense ·
+  other (#72 -> #58); Launches 134, Start days 71, 3-SETUPS 75, off-list 195 the same stocks, none of the seven on any
+  list; 68 rank numbers move (all by 3 or fewer but Space and A&D · other), RS +-1 on some stocks; ONE tier change: the
+  industry group Network & App Delivery #22 Strong -> #23 no tier (on the 10% line that day; #12 on the Dec 16 close).
+  Only the ranked (tradable) stocks get an RS: NVDA and SPCX do, AAPL MSFT GOOGL AMZN are tagged without one.
+  `tools/replay.py --regress` reads the same on main's code and the test code; Playwright with the dry-run files: Space
+  and AI Chips & CPUs as above, no "Not ranked" row for SPCX, 0 page errors. (CCU, CPF, GHC, OFG differed between the two
+  dry runs: Yahoo's download misses, not this change.)
+- **The Launches rebuild was NOT saved (picks.yml by hand, 8:24 PM ET)**: its guard (the user, Nov 4) kept the Dec 16
+  list because Yahoo served the bars without Dec 16 that evening ("the rebuild is of the 2026-12-15 close, older than
+  the list on the portal"). The job's log shows the new code at work ("group rank: with 7 stocks over the market-cap
+  ceiling"). FIRST CHECK Thu Dec 17 morning: setups/launch.json group_rank has SPCX in Space's Launch line and NVDA in
+  AI Chips & CPUs (the next scan that reads the Dec 16 bar, or picks.yml by hand before the open); else the Dec 17
+  evening scan.
+- Offered, no answer: SPCX exempt from the ceiling on the lists too (it leaves Launches / the watch list on the days it
+  closes over $2,000B).
 - Not done: KRMN, BKSY and the other names keep their themes; BA, EMBJ, TXT, AXON, the gun makers and the parts names stay
   under "Aerospace & Defense · other".
 
