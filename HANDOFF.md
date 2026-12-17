@@ -131,6 +131,44 @@ alone.
   **Offered, not built**: reading a stock's other headlines of the same kind together (the release's "lasers" + the
   WSJ's "multibillion-dollar").
   FIRST CHECK: the next morning's News column and read-through card for a stock with an acquisition headline.
+- **LIVE (the user's "you need figure out what thmes it belongs to.. agree with your proposals", then "go live", Dec 16
+  2026 ~9:50 PM ET; built on test/frvo-grader, merged with main): four fixes from FRVO Dec 16** (9:01 AM release + 8-K
+  7.01 "Fervo Energy Secures $4.8 Billion Conditional Commitment from the U.S. Department of Energy to Fund 1 GW
+  Expansion at Cape Station"; +9.2% at the 9:25 scan, closed +22.6%; market cap $4.9B; listed May 13 2026; in no
+  theme; the user: "frvo today not in a red through and not in graders list either").
+  1) **"Government funding"** (radar/codegrade.py gov_funding, classify, KINDS, RANK, FUND_SEC / FUND_HL): a US
+  government loan / loan guarantee / grant / funding commitment with a dollar figure: news B from 10% of the market
+  cap, else C, never A; C when only an application / letter of interest / non-binding; a government order or contract
+  stays "Contract / agreement", an equity stake "Investment". Not backtested (too few cases): told to the user.
+  2) **New issues** (stage_new, NEW_ISSUE_MIN 55): no 200 SMA made the chart read fail ("no daily bars"). Now the
+  stage from the 21 and 50 EMA alone, the same eligibility tests without the 200 ones, the news grade straight (no ⤴
+  reversal step up, no W), flagged "new issue: no 200 SMA yet"; the row has `new_issue`.
+  3) **Code-only rows in the Grades table** (docs/index.html drawPremarket, codeOnly): a stock in codegrade.json's
+  rows that is not on Claude's 8:55 list gets a row after Claude's, marked "code" (gap / volume from the last
+  pre-market scan, the levels from the code's row). Alerts unchanged (grade alerts stay Claude's).
+  4) **A big deal's card with nobody moving** (radar/readthrough.py find "alone", radar/newsread.py kind "funding"):
+  government money is read by its size ($1B+ or 10%+ of the cap = big); a stock up 5%+ on a big deal or big
+  government money of its own gets its card even in no theme / with no theme stock up 3%+ ("FRVO is in no theme, so
+  there are no theme peers to show"); a results gap alone still shows no card. The NEWS GAP alert gains "news read:
+  government money, $4.8B".
+  **FRVO's theme** (the user asked Claude to work it out): by business Power Generation (AI Power) (geothermal power
+  for utilities and AI data centers: its release and SEC filings, SIC 4911). By moves no theme reaches the 0.6 rule
+  (108 sessions May 21 - Oct 23 from history/bars_2y.json.gz, market removed): Power Generation 0.35, Power & Grid
+  Contractors 0.52, Nuclear & Uranium 0.40 (OKLO 0.48), ORA 0.42, Fuel Cells 0.37, Solar 0.29, oil services -0.01. So
+  radar/theme_adds.json has "Power Generation (AI Power)": "FRVO" as a waiting-list entry: it joins the week it tracks
+  at 0.6+ and changes nothing until then. Dec 16 pre-market: CEG +0.8%, VST +1.6%, TLN 0.0%, ORA +1.4% (no sympathy).
+  **Checked**: radar-tools `codelive 2026-12-16T09:18` on main and on the test branch (13 rows + 72 news-only stocks):
+  only FRVO (news C "Filing, not classified", "—" -> news B "Government funding", stage 1 basing, eligible at $14.74
+  over the 50 EMA $12.15 and the 21-day closing high $13.50, grade B) and ALMR (a new issue too: "no daily bars" ->
+  stage 4 downtrend, grade C as before) change. Local replay of Dec 16's kept headlines (90 stocks): only FRVO.
+  Playwright on Dec 16's data at 1300 and 390 px: FRVO's card and its "code" row (MPWR, PRAX, MLTX too under Show
+  all), 0 page errors. New-issue study on the saved bars (chart only, Dec 2024 - Oct 2026; the grader's backtest skips
+  stocks without a 200 SMA): 61 eligible new-issue gap-ups ran 20%+ 49%, +4.4% after 20 sessions (892 seasoned
+  eligible: 34%, -0.2%); the 140 not eligible -5.8%. No 2-year check, `tools/replay.py --regress` not run (no pattern,
+  buy point or scanner code touched). Legend, the Code grade column's hover text and the rules workbook row
+  "Government funding, new issues and code-only rows ...".
+  FIRST CHECK: the next morning's Grades table (a "code" row when the code's list has a name Claude's doesn't) and the
+  next government-funding or new-issue gapper.
 - FIRST CHECK: the next morning's card on the user's phone (length: MRVL's card was 37 rows); a card with a ★ Top /
   Strong theme.
 
@@ -259,6 +297,36 @@ alone.
   (KRMN) and "top leader MRCY (not listed: under this list's volume floor)", Aerospace Supply Chain with Aerospace
   materials (ATI) + Engines, parts & aftermarket (LOAR). Seen, not from this change: Aerospace Components now holds HXL
   too (score 0.60, the test's line; both morning dry runs had it out at 6 stocks).
+- **LIVE (the user's "add them to their groups/themes no need to run 2 year check" then "go live", Wed Dec 16 2026
+  ~8:25 PM ET; main 8cb43af, test/all-names merged with main): the group ranks and the leader tags read every name, the
+  $2T+ stocks too.** Asked "All live here?" (Dec 16): SPCX was missing from Space's Launch line. Cause: the scans skip
+  stocks over scanner/settings.json standard.max_mcap ($2T; the user, Nov 2: "no $2T+ stocks"), and SPCX sits on the line
+  ($1,999B at the Dec 16 close, ~$2,027B the day before): in the Dec 15 scan, out on Dec 16 (Launch line RKLB FLY, Space
+  #71 -> #95, SPCX off the scan's watch list). The user: "i want all names to be there in themes and groups even bigger
+  names"; "when i was saying nothing over 2t it was for trading purposes". Now scanner/launch.py load() also builds the
+  stocks over the ceiling (OVER_CAP: AAPL AMZN GOOG GOOGL MSFT NVDA SPCX) and main() / backtest() add them for group_rank
+  and rank_history only; **the lists keep the ceiling** (Launches, the Watchlist lists, the alerts: run.build is
+  unchanged). Rules workbook row "Every name, the $2T+ stocks too" (G2); portal legend "About this list". No 2-year
+  check (the user).
+- **Checked (radar-tools `groupsdry` on main and on the test branch; both read the Dec 15 close, Yahoo's evening bars)**:
+  Space #81 -> #71 with Launch = SPCX RKLB FLY, top leader SPCX; AI Chips & CPUs #109 -> #110 with NVDA (Laggard that
+  day); AAPL in Computers & Hardware · other, AMZN in General & Online Retail · other, GOOGL / GOOG in Internet Media &
+  Services · other, MSFT in Software · other, NVDA in Semiconductors & Chip Equipment · other, SPCX in Aerospace & Defense ·
+  other (#72 -> #58); Launches 134, Start days 71, 3-SETUPS 75, off-list 195 the same stocks, none of the seven on any
+  list; 68 rank numbers move (all by 3 or fewer but Space and A&D · other), RS +-1 on some stocks; ONE tier change: the
+  industry group Network & App Delivery #22 Strong -> #23 no tier (on the 10% line that day; #12 on the Dec 16 close).
+  Only the ranked (tradable) stocks get an RS: NVDA and SPCX do, AAPL MSFT GOOGL AMZN are tagged without one.
+  `tools/replay.py --regress` reads the same on main's code and the test code; Playwright with the dry-run files: Space
+  and AI Chips & CPUs as above, no "Not ranked" row for SPCX, 0 page errors. (CCU, CPF, GHC, OFG differed between the two
+  dry runs: Yahoo's download misses, not this change.)
+- **The Launches rebuild was NOT saved (picks.yml by hand, 8:24 PM ET)**: its guard (the user, Nov 4) kept the Dec 16
+  list because Yahoo served the bars without Dec 16 that evening ("the rebuild is of the 2026-12-15 close, older than
+  the list on the portal"). The job's log shows the new code at work ("group rank: with 7 stocks over the market-cap
+  ceiling"). FIRST CHECK Thu Dec 17 morning: setups/launch.json group_rank has SPCX in Space's Launch line and NVDA in
+  AI Chips & CPUs (the next scan that reads the Dec 16 bar, or picks.yml by hand before the open); else the Dec 17
+  evening scan.
+- Offered, no answer: SPCX exempt from the ceiling on the lists too (it leaves Launches / the watch list on the days it
+  closes over $2,000B).
 - Not done: KRMN, BKSY and the other names keep their themes; BA, EMBJ, TXT, AXON, the gun makers and the parts names stay
   under "Aerospace & Defense · other".
 

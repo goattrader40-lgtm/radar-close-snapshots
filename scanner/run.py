@@ -89,7 +89,7 @@ def build(D, cfg):
     stocks = {}
     for sym, bars in D["bars"].items():
         mc = D["market_cap"].get(sym, 0)
-        if sym == "SPY" or not (S["min_mcap"] <= mc <= S["max_mcap"]) or len(bars) < 60:
+        if sym == "SPY" or not screens.mcap_ok(S, sym, mc) or len(bars) < 60:
             continue
         st = screens.Stock(sym, bars, bench, p, mc, D.get("exchange", {}).get(sym))
         st.hhhl_struct = structure_hhhl(st, P)
