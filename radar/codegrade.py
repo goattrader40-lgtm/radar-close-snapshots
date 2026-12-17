@@ -14,7 +14,8 @@ Two layers, then one combined grade:
                      3+ points faster than last quarter; a signed takeover of the company; an FDA approval;
                      a signed contract worth 25%+ of the market cap
                   B  earnings: a modest beat-and-raise, a turnaround (last quarter shrinking, this one growing),
-                     growth 15%+ with a beat; positive trial data; a contract worth 5-25%; otherwise-C earnings whose
+                     growth 15%+ with a beat; positive trial data; a contract worth 5-25%; a US government loan / grant /
+                     funding commitment worth 10%+ of the market cap ("Government funding"); otherwise-C earnings whose
                      call says demand is over supply / sold out / a record backlog (radar/calltext.py, Dec 11 2026)
                   C  no filing since the close (sector / macro / analyst / sympathy), mixed earnings, anything the code
                      can't classify, buying a company (the acquirer)
@@ -24,7 +25,10 @@ Two layers, then one combined grade:
                   C  no filing, a good report sold off
   STAGE (the last close; "rising" = higher than 5 sessions ago): 2 uptrend = 21 EMA > 50 EMA > 200 SMA, the 21 and
         the 50 rising; 3 pullback / chop = over the 200, the 50 over it, not 2; 1 basing / turning = over the 200 with the
-        50 still under it, or under the 200 without 4; 4 downtrend = under the 200, the 21 under the 50, both falling
+        50 still under it, or under the 200 without 4; 4 downtrend = under the 200, the 21 under the 50, both falling.
+        A NEW ISSUE (under 200 sessions: no 200 SMA; 55+ sessions needed) is read from the 21 and the 50 EMA alone: 2 = the 21
+        over the 50, both rising; 3 = the 21 over the 50, not 2; 4 = the 21 under the 50, both falling; 1 = the rest. Its
+        gap gets the news grade straight: no reversal step up, no laggard W (Dec 16 2026, FRVO)
   ELIGIBLE (gap-ups at the pre-market price): 30%+ over the 52-week low, ADR 3.5%+, over the 50 EMA, at most 20% under
         the 200 SMA, over the highest close of the last 21 sessions (else it gaps into chop); else "—". No cap over the
         200; extension = the ATR multiple from the 50 SMA: 10x+ flagged "extended", 15x+ at most C. A 5-8% gap one grade lower;
@@ -230,6 +234,39 @@ INVESTED = re.compile(r"\b(?:strategic|equity|minority|growth)(?: equity| growth
                       r"\b(?:receives?|secures?|closes?) .{0,50}\binvestment\b", re.I)
 
 
+# Money from the US government: a loan, a loan guarantee, a grant or a funding commitment with a dollar figure (the user,
+# Dec 16 2026, FRVO: "Fervo Energy Secures $4.8 Billion Conditional Commitment from the U.S. Department of Energy to Fund 1 GW
+# Expansion at Cape Station", an 8-K 7.01 at 9:01 AM, +9% pre-market, closed +22.6%; the code read "Filing, not classified",
+# news C: "not in a read through and not in graders list either"). Its own kind, "Government funding": B when the amount
+# is 10%+ of the market cap, else C; never A (money lent or granted, not revenue; mostly conditional), and C when it is
+# only an application, a letter of interest or non-binding. A government CONTRACT (an order, a task order, a purchase)
+# stays "Contract / agreement": that is revenue. Money the government INVESTS for a stake stays "Investment in the company"
+GOV_BODY = re.compile(r"\bDepartment of (?:Energy|Defense|War|Commerce|Transportation|the Interior|Agriculture|Health)\b|Loan Programs Office|"
+                      r"Energy Dominance Financing|CHIPS (?:and Science )?Act|CHIPS Program Office|Export-Import Bank|Development Finance Corporation|"
+                      r"Defense Production Act|\b(?:U\.?S\.?|federal) government\b|\bfederal (?:funding|grant|loan)\b|"
+                      r"(?-i:\b(?:DOE|DoD|DOD|DoW|DARPA|BARDA|ARPA-[EH]|EXIM|NIH|NASA)\b)", re.I)
+GOV_MONEY = re.compile(r"\b(?:conditional commitment|loan guarantees?|loans?|grants?|funding|financing|to fund|direct funding|incentives?|cost[- ]share)\b", re.I)
+GOV_SALE = re.compile(r"\b(?:contracts?|(?:task|delivery|purchase|production) orders?|orders?|procure\w*|IDIQ|to (?:supply|deliver|provide)|"
+                      r"private placement|offering|equity (?:stake|investment)|invests?\b)", re.I)
+GOV_SOFT = re.compile(r"\b(?:appl(?:y|ies|ied|ication)|letter of (?:interest|intent)|non-?binding|invited to|seeks?|seeking|eligible for|propos\w+)\b", re.I)
+GOV_SHARE = 0.10            # B from 10% of the market cap
+
+
+def gov_funding(own, mcap):
+    """the first words of a release (its title) -> (grade, the amount, its share of the market cap, a note) for a US
+    government loan / grant / funding commitment with a dollar figure, or None"""
+    head = own[:300]
+    if not (GOV_BODY.search(head) and GOV_MONEY.search(head)) or GOV_SALE.search(head):
+        return None
+    v = money_first(head)
+    if not v:
+        return None
+    share = v / (mcap * 1e9) if mcap else 0
+    if GOV_SOFT.search(head):
+        return "C", v, share, "not a commitment yet (an application / a letter of interest / non-binding)"
+    return ("B" if share >= GOV_SHARE else "C"), v, share, ("conditional " if re.search(r"conditional", head, re.I) else "") + "government loan / grant, not revenue"
+
+
 def named_news(own, mcap):
     """a buyback, a settlement or money invested in the company in a release's first words -> (label, the amount note)"""
     lab = "Buyback" if BUYBACK.search(own[:300]) else "Settlement" if SETTLED.search(own[:300]) else "Investment in the company" if INVESTED.search(own[:300]) else None
@@ -382,6 +419,15 @@ def classify(fs, texts, direction, mcap, e=None):
         out.update(news="A" if direction == "down" else "C", catalyst="Failed trial", reason=lead[:200])
     elif re.search(r"positive (?:topline|top-line|phase)|met (?:its|the) primary endpoint|statistically significant", head, re.I):
         out.update(news="B" if direction == "up" else "C", catalyst="Positive trial data", reason=lead[:200], inflection="New business", inflection_score=5)
+    elif any(gov_funding(tidy(x[1])[:700], mcap) for x in read):          # a government loan / grant / commitment (FRVO Dec 16 2026)
+        url, t = next(x for x in read if gov_funding(tidy(x[1])[:700], mcap))
+        own = tidy(t)[:700]
+        g, v, share, note = gov_funding(own, mcap)
+        if url:
+            out["sources"] = ([url] + [u for u in out["sources"] if u != url])[:3]
+        out.update(news=g if direction == "up" else "C", catalyst="Government funding",
+                   reason=f"{own[:160]} ... (${v / 1e6:,.0f}M = {share * 100:.0f}% of the market cap; {note})",
+                   flags="; ".join(x for x in (out["flags"], note) if x))
     elif re.search(CONTRACT, head, re.I) and money_max(head) > 0:
         # the release that holds the deal gives the text, the link and the amount: its first dollar figure (the title's),
         # not the biggest one of every filing (the user, Dec 1 2026, HUT: the row said $35,400M, the lease is $7.2 billion)
@@ -446,6 +492,22 @@ def stage(c, e21, e50, s200, e21_ago, e50_ago, both=True):
     if e21 > e50 > s200 and r21 and (r50 or not both):
         return 2
     return 3
+
+
+NEW_ISSUE_MIN = 55 # a new issue's chart read needs 55 sessions: the 50 EMA and its level 5 sessions before
+
+
+def stage_new(e21, e50, e21_ago, e50_ago):
+    """the stage of a NEW ISSUE: under 200 sessions of history, so no 200 SMA (the user, Dec 16 2026, FRVO: listed May 13 2026,
+    +9% pre-market on a $4.8B Department of Energy loan commitment; the chart read failed on the missing 200 SMA, the row said
+    "no daily bars" and got no grade). The same stages from the 21 and the 50 EMA alone: 2 uptrend = the 21 over the 50, both
+    rising; 4 downtrend = the 21 under the 50, both falling; 3 pullback / chop = the 21 over the 50, not 2; 1 basing / turning
+    = the 21 under the 50, not 4. Its gap is graded straight (the news grade): no reversal step up and no laggard W, both
+    are rules about the 200 SMA"""
+    r21, r50 = e21 > e21_ago, e50 > e50_ago
+    if e21 > e50:
+        return 2 if (r21 and r50) else 3
+    return 4 if (not r21 and not r50) else 1
 
 
 def eligible(px, prev_c, e50, s200, hi, adr, gap, over_low52, max_ext=MAX_EXT200, max_under=MAX_UNDER200):
@@ -687,15 +749,20 @@ def live(pm_path, stocks_path, earn_path, out_path, asof=None, grade=True):
         # the chart: the stage at the last close, then the gap at the pre-market price
         px, lo52 = r.get("pm_last"), st.get("low_52w")
         ol = round((px / lo52 - 1) * 100, 1) if lo52 and px else None
+        short = ""
         try:
             cl, hi, lo = yahoo_bars(sym, day)
             E21, E50 = ema_series(cl, 21), ema_series(cl, 50)
             e21, e50 = E21[-1], E50[-1]
             s200 = sum(cl[-200:]) / 200 if len(cl) >= 200 else st.get("sma200")
+            newi = not s200                                       # a new issue: no 200 SMA yet (FRVO Dec 16 2026)
+            if newi and len(cl) < NEW_ISSUE_MIN:
+                short = f"new issue: only {len(cl)} sessions of history ({NEW_ISSUE_MIN}+ for the 21 and 50 EMA read)"
+                raise ValueError(short)
             hi21 = max(cl[-21:]) if len(cl) >= 21 else None          # the highest close of the last 21 sessions
-            stg = stage(cl[-1], e21, e50, s200, E21[-1 - SLOPE], E50[-1 - SLOPE])
+            stg = stage_new(e21, e50, E21[-1 - SLOPE], E50[-1 - SLOPE]) if newi else stage(cl[-1], e21, e50, s200, E21[-1 - SLOPE], E50[-1 - SLOPE])
             ok, why = eligible(px, cl[-1], e50, s200, hi21, st.get("adr_20"), r.get("gap_pct") or 0, ol) if d == "up" else (True, "")
-            ev = event(stg, px, s200) if d == "up" else None      # the events are a gap-up idea
+            ev = ("trend" if newi else event(stg, px, s200)) if d == "up" else None      # the events are a gap-up idea
             # under the 21-day closing high (the last test: every other rule passed) still gets its grade, stated
             # (the user, Dec 5 2026, PD Dec 4: "we still have to grade it ... but it could stated it so i know"): its news
             # grade straight (no ⤴ reversal: that needs the 21-day high), W under the 200; it stays not eligible, so no
@@ -706,18 +773,21 @@ def live(pm_path, stocks_path, earn_path, out_path, asof=None, grade=True):
             sma50 = sum(cl[-50:]) / 50 if len(cl) >= 50 else None
             tr = [max(hi[k] - lo[k], abs(hi[k] - cl[k - 1]), abs(lo[k] - cl[k - 1])) for k in range(len(cl) - 14, len(cl))] if len(cl) > 15 else []
             mult = atr_mult(px, sma50, sum(tr) / len(tr) if tr else None, cl[-1])
-            broke = bool(d == "down" and stg == 2 and px < e50 and px < s200)
+            broke = bool(d == "down" and stg == 2 and px < e50 and (newi or px < s200))
             lv = dict(e21=round(e21, 2), e50=round(e50, 2), s200=round(s200, 2) if s200 else None, hi21=round(hi21, 2) if hi21 else None,
                       e21_rising=E21[-1] > E21[-1 - SLOPE], e50_rising=E50[-1] > E50[-1 - SLOPE], ext200=round(100 * (cl[-1] / s200 - 1), 1) if s200 else None,
                       sma50=round(sma50, 2) if sma50 else None, atr_mult=mult)
         except Exception as ex:
-            stg, ok, why, ev, broke, lv, mult, u21 = None, False, "no daily bars", None, False, {}, None, False
+            stg, ok, why, ev, broke, lv, mult, u21 = None, False, short or "no daily bars", None, False, {}, None, False
+            newi = False
             print("bars", sym, repr(ex)[:120])
         earn = bool(er or E.get(sym))
         grp = GRP.get(sym) if GRP else None
         fin = combine(nw["news"], ev, d, ok or u21, earn, broke, r.get("gap_pct"), mult, grp)
         if u21:
             nw["flags"] = "; ".join(x for x in (f"under the 21-day closing high ${lv.get('hi21'):.2f} (graded, no alert)", nw["flags"]) if x)
+        if newi:
+            nw["flags"] = "; ".join(x for x in (nw["flags"], "new issue: no 200 SMA yet (chart read from the 21 and 50 EMA; no reversal step up)") if x)
         if d == "up" and mult is not None and mult >= EXTENDED:
             nw["flags"] = "; ".join(x for x in (nw["flags"], f"extended: {mult:.0f}x ATR over the 50 SMA" + (" (15x+: at most C)" if mult >= TOO_EXTENDED else "")) if x)
         if d == "up" and (ok or u21) and nw["news"] in ("A", "B") and (r.get("gap_pct") or 0) < MIN_GAP_AB:
@@ -727,7 +797,7 @@ def live(pm_path, stocks_path, earn_path, out_path, asof=None, grade=True):
         ch = {2: "uptrend", 3: "pullback", 1: "basing", 4: "downtrend"}.get(stg, "unknown")
         sx = STR.get(sym) or ("", None, None)
         out[sym] = dict(nw, direction=d, stage=stg, chart=ch, event=ev if ok else None, eligible=ok, not_eligible=why, grade=fin, group=grp,
-                        under_hi21=u21,
+                        under_hi21=u21, new_issue=newi,
                         _cmb=dict(ev=ev, ok=ok or u21, earn=earn, broke=broke, gap=r.get("gap_pct"), mult=mult, grp=grp),
                         star=sx[0], trend=sx[1], group_tier=sx[2],
                         levels=lv, claude=r.get("grade"), pm_last=px, over_low52=ol)
@@ -869,12 +939,17 @@ KINDS = [("Analyst upgrade", r"\bupgrad"), ("Analyst downgrade", r"\bdowngrad"),
          ("Buyback", r"\b(?:buyback|repurchase)\b"),
          ("Settlement", r"\bsettle(?:s|d|ment)?\b.{0,90}\b(?:litigation|lawsuits?|claims?|disputes?|investigations?|patent|class action|DOJ|SEC|FTC|charges)\b|"
                         r"\b(?:litigation|lawsuits?|claims?|disputes?|investigations?|class action|charges|patent|DOJ|SEC|FTC)\b.{0,70}\bsettle(?:s|d|ment)?\b"),
+         # a US government loan / grant / funding commitment (FRVO Dec 16 2026); an order or a contract stays a deal
+         ("Government funding", r"(?=.*(?:\bDepartment of (?:Energy|Defense|War|Commerce|Transportation)\b|Loan Programs Office|CHIPS (?:and Science )?Act|"
+                                r"Export-Import Bank|\b(?:U\.?S\.?|federal) government\b|(?-i:\b(?:DOE|DoD|DOD|DoW|DARPA|BARDA|EXIM)\b)))"
+                                r"(?!.*\b(?:contracts?|orders?|procure\w*|IDIQ)\b)"
+                                r".*\b(?:conditional commitment|loan guarantees?|loans?|grants?|funding|financing|to fund)\b"),
          ("Investment", r"\b(?:strategic |equity |minority )+investment\b|\binvests? \$|\bto invest \$|\$[\d.,]+ ?(?:million|billion|[mb])\b (?:strategic |equity )*investment\b|\btakes? .{0,20}stake in\b"),
          ("Deal / contract", r"\b(?:agreement|deal|contract|orders?|award\w*|partnership|partners? with|collaborat\w*|selected|selects|chosen|chooses|taps?|deploys?|to deploy|inks?|signs?|wins?|role in|supply)\b"),
          ("Earnings", r"\b(?:results|earnings|Q[1-4]|quarter|guidance|outlook)\b")]
 # the reason an analyst gave, at the end of a headline ("..., Citing AI Game Development Tools"; "... Says AI Tools Could Spark a Game Boom")
 WHY_ANALYST = re.compile(r",?\s*\b(citing|cites|says|sees|amid|thanks to|due to)\b\s+(.{4,120})$", re.I)
-RANK = ["Takeover / sale talk", "FDA / trial", "Offering", "Deal / contract", "Buyback", "Settlement", "Investment", "Earnings", "Analyst upgrade",
+RANK = ["Takeover / sale talk", "FDA / trial", "Offering", "Deal / contract", "Government funding", "Buyback", "Settlement", "Investment", "Earnings", "Analyst upgrade",
         "Analyst downgrade", "Acquisition", "In the news", "Analyst note"]
 # The company is the BUYER: "Acquisition", not "Takeover / sale talk" (the user, Dec 16 2026, STM: "usually if company buys
 # smaller player usually its a win for that company not the buyers stock.. logic is wrong... it has to map it correctly that
@@ -1269,8 +1344,8 @@ def sector_moves(out, news, every, S, area=None):
 EARLIER_SESSIONS = 2        # at most 2 sessions back: on Mon Nov 9, news from Wed Nov 4 4 PM to Fri Nov 6 4 PM
 EARLIER_BUDGET = 150        # seconds for the SEC part (the headlines are one call)
 FUND_SEC = ("Earnings", "Signed takeover", "FDA approval", "FDA rejection", "Failed trial", "Positive trial data",
-            "Contract / agreement", "Dilution / warning", "Offering / dilution")
-FUND_HL = ("Takeover / sale talk", "FDA / trial", "Offering", "Deal / contract", "Earnings")
+            "Contract / agreement", "Government funding", "Dilution / warning", "Offering / dilution")
+FUND_HL = ("Takeover / sale talk", "FDA / trial", "Offering", "Deal / contract", "Government funding", "Earnings")
 
 
 def close_back(day, n):

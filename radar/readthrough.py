@@ -122,8 +122,9 @@ def ranked(got, lead_list, down=False):
 def find(pm_rows, news, themes, listed=(), ch=None, mcap=None, leaders=None):
     """[card, ...], the biggest gap first. card = {"sym", "chg", "news", "url", "own", "kind", "what", "named", "big", "peers":
     [{"theme", "stocks": [[sym, chg, listed, own news], ...]}], "chain": name or None, "read": [{"theme", "stocks": [[sym, chg,
-    listed], ...], "why": "chain" | "news"}]}; only leaders with peers or a read-through. mcap = {sym: $B} (None: every
-    leader counts as a heavyweight)"""
+    listed], ...], "why": "chain" | "news"}]}; only leaders with peers or a read-through, or with a big deal of their
+    own ("alone": "no theme" | "theme quiet" then, no peers and no read). mcap = {sym: $B} (None: every leader counts as a
+    heavyweight)"""
     ch = chains() if ch is None else ch
     mem = {t["theme"]: (t.get("members") or "").split() for t in themes if t.get("theme")}
     chg = lambda s: pm_rows[s][1] if pm_rows.get(s) and pm_rows[s][0] is not None and pm_rows[s][1] is not None else None
@@ -164,10 +165,15 @@ def find(pm_rows, news, themes, listed=(), ch=None, mcap=None, leaders=None):
                 read.append({"theme": t, "stocks": [[x, v, x in listed] for v, x in got], "why": why, **({} if st_ is None else {"stars": st_})})
         if not own and not read:        # a headline on a sector-move row counts only for a read-through
             continue
-        if peers or read:
+        # a big deal of its own shows even with nobody moving with it: a stock in no theme has no "its theme" line and no
+        # chain (the user, Dec 16 2026, FRVO +9%: a $4.8B Department of Energy loan commitment, "not in a read through");
+        # the card then says what the news is and that no theme stock moves with it ("alone")
+        solo = own and rd["big"] and rd["kind"] in ("demand", "funding")       # a deal / government money, not a report
+        if peers or read or solo:
             out.append({"sym": sym, "chg": c, "news": words, "url": url if str(url).startswith("https://") else "", "own": own,
                         "kind": rd["kind"], "what": newsread.words(rd), "named": rd["named"], "big": rd["big"],
-                        "peers": peers, "chain": name if read else None, "read": read})
+                        "peers": peers, "chain": name if read else None, "read": read,
+                        **({} if peers or read else {"alone": "no theme" if not mine else "theme quiet"})})
     return out
 
 

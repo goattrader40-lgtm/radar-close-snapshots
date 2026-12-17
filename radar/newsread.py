@@ -45,7 +45,7 @@ TOPICS = [   # (what the news is, the themes it is about, the wider block, every
     ("an order or a deal for an AI data center", [], "AI build-out", [DC_SITE, ORDER]),
     ("government money", [], None,
      [r"department of (commerce|energy|defense|war)|federal funding|chips (and science )?act|u\.s\. (army|navy|air force|space force|government)|\bdoe\b|darpa|\bnasa\b|pentagon|missile[- ]defense",
-      r"award\w*|agreement|funding|contracts?|selected|program"]),
+      r"award\w*|agreement|funding|contracts?|selected|program|commitment|loans?|grants?|to fund|financing"]),
     ("a tariff or a rule", [], None, [r"tariffs?|executive order|import dut(y|ies)", r".+"]),
 ]
 BUYERS = [("NVDA", "NVIDIA", r"nvidia"), ("MSFT", "Microsoft", r"microsoft"), ("GOOGL", "Google", r"google|alphabet"), ("AMZN", "Amazon", r"amazon|\baws\b"),
@@ -64,6 +64,8 @@ def kind_of(r, text=None):
     text = text_of(r) if text is None else text
     if c.startswith(("Deal / contract", "Contract / agreement")):
         return "demand"
+    if c.startswith("Government funding"):        # a US government loan / grant / commitment (codegrade, FRVO Dec 16 2026)
+        return "funding"
     if c.startswith("Earnings"):
         return "earnings" if not re.search(r"miss|cut", c, re.I) else "earnings miss"
     if c.startswith(("In the news", "Filing, not classified", "Headline")) or c.startswith(NO_OWN):
@@ -90,6 +92,14 @@ def read(r, sym="", text=None, mcap_b=None, heavy=False):
     out = {"kind": k, "topic": None, "about": [], "named": [], "amount": None, "multi": False, "firm": False, "big": False}
     if k == "earnings":            # a results gap of a heavyweight speaks for its chain like a big deal (the user, Dec 2 2026: "its news?")
         out["big"] = bool(heavy)
+        return out
+    if k == "funding":
+        # money from the government with its dollar figure: read like a firm deal by its size ($1B+ or 10%+ of the market
+        # cap = big), named "government money"; it speaks for no other theme by itself (the user, Dec 16 2026, FRVO: a
+        # $4.8B Department of Energy loan commitment, "not in a read through")
+        out.update(topic="government money", amount=amount(text), firm=True)
+        a = out["amount"]
+        out["big"] = bool(a and (a >= BIG_AMOUNT or (mcap_b and a / (mcap_b * 1000) >= BIG_SHARE)))
         return out
     if k != "demand":
         return out
