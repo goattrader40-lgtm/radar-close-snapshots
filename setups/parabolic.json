@@ -1,6 +1,6 @@
 {
- "date": "2026-12-16",
- "made_at": "2026-12-16T16:33:15-05:00",
+ "date": "2026-12-17",
+ "made_at": "2026-12-17T17:11:10-05:00",
  "rules": {
   "up_days": 3,
   "gain3_pct": 50.0,
@@ -13,25 +13,33 @@
   "reentry": true,
   "max_gap_need_pct": 150.0
  },
- "rows": {},
- "shorts": [
-  {
-   "symbol": "BNAI",
-   "tv": "NASDAQ:BNAI",
-   "date": "2026-12-02",
-   "time": "11:25",
-   "kind": "re-entry",
-   "entry": 16.075,
-   "stop": 17.76,
-   "status": "covered",
-   "close": 16.19,
-   "pct_now": -0.7,
-   "exit": 10.36,
-   "exit_date": "2026-12-03",
-   "pct": 35.6,
-   "r": 3.39
+ "rows": {
+  "WOLF": {
+   "tv": "NYSE:WOLF",
+   "name": "Wolfspeed, Inc.",
+   "close": 29.58,
+   "gain3": 64.0,
+   "up_days": 4,
+   "dvol_m": 427.8,
+   "lo20": 17.83,
+   "run20": 65.9,
+   "need_open": 41.01,
+   "gap_need": 38.6
+  },
+  "KYTX": {
+   "tv": "NASDAQ:KYTX",
+   "name": "Kyverna Therapeutics, Inc. Common Stock",
+   "close": 6.28,
+   "gain3": 58.6,
+   "up_days": 3,
+   "dvol_m": 26.4,
+   "lo20": 3.96,
+   "run20": 58.6,
+   "need_open": 9.11,
+   "gap_need": 45.0
   }
- ],
+ },
+ "shorts": [],
  "blowoff_rules": {
   "up_days": 3,
   "day_pct": 10.0,
@@ -42,36 +50,26 @@
   "last_entry_min": 360
  },
  "blowoff": {
-  "XENE": {
-   "tv": "NASDAQ:XENE",
-   "name": "Xenon Pharmaceuticals Inc. Common Shares",
-   "close": 52.86,
-   "high": 55.44,
-   "day_pct": 24.9,
+  "WOLF": {
+   "tv": "NYSE:WOLF",
+   "name": "Wolfspeed, Inc.",
+   "close": 29.58,
+   "high": 29.8657,
+   "day_pct": 36.7,
    "up_days": 4,
-   "dvol_m": 546.3,
-   "dvol_x": 10.1
+   "dvol_m": 427.8,
+   "dvol_x": 8.2
   },
-  "FRVO": {
-   "tv": "NASDAQ:FRVO",
-   "name": "Fervo Energy Company Class A common stock",
-   "close": 16.55,
-   "high": 17.04,
-   "day_pct": 22.6,
-   "up_days": 4,
-   "dvol_m": 367.6,
-   "dvol_x": 4.3
-  },
-  "JBL": {
-   "tv": "NYSE:JBL",
-   "name": "Jabil Inc.",
-   "close": 287.42,
-   "high": 293.5,
-   "day_pct": 21.0,
-   "up_days": 4,
-   "dvol_m": 1337.1,
-   "dvol_x": 4.8
+  "KYTX": {
+   "tv": "NASDAQ:KYTX",
+   "name": "Kyverna Therapeutics, Inc. Common Stock",
+   "close": 6.28,
+   "high": 6.32,
+   "day_pct": 26.6,
+   "up_days": 3,
+   "dvol_m": 26.4,
+   "dvol_x": 5.3
   }
  },
- "stocks": 5370
+ "stocks": 5382
 }
