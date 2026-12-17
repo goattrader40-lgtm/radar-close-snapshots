@@ -2480,6 +2480,385 @@
    "tv": "NYSE:HAWK",
    "kind": "trigger",
    "groups": []
+  },
+  {
+   "key": "ADPT:breakout",
+   "time": "14:50",
+   "title": "ADPT C breakout: Base top",
+   "msg": "$32.27 over the base top $32.22 (set 2026-12-09; decisive with a close more than 0.5% over it, $32.38: within 0.5% a breakout with caution) \u00b7 1st breakout since the launch, group not top 10% Genomics & Diagnostics #24/117 \u00b7 also pushed out of the 10 & 21 EMA with a gap (opened over yesterday's candle) \u00b7 +7.3% \u00b7 vol 1.1x for the time of day \u00b7 would be leg 2 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-11-30) \u00b7 GENOMICS & DIAGNOSTICS MOVE: also GH touched the buy point 10:10, NTRA start 10:10, ILMN start 10:45, TWST start 11:53",
+   "tv": "NASDAQ:ADPT",
+   "kind": "trigger",
+   "groups": [
+    "Genomics & Diagnostics"
+   ]
+  },
+  {
+   "key": "ILMN:breakout",
+   "time": "14:55",
+   "title": "ILMN breakout: Base top",
+   "msg": "$223.68 over the base top $223.47 \u00b7 +6.2% \u00b7 vol 1.2x for the time of day \u00b7 over the 5-min opening range high $215.35 \u00b7 a start day today \u00b7 GENOMICS & DIAGNOSTICS MOVE: also GH touched the buy point 10:10, NTRA start 10:10, TWST start 11:53, ADPT breakout 14:50",
+   "tv": "NASDAQ:ILMN",
+   "kind": "trigger",
+   "groups": [
+    "Genomics & Diagnostics",
+    "Diagnostics & Research"
+   ]
+  },
+  {
+   "key": "SONO:ema21strong",
+   "time": "14:55",
+   "title": "SONO entry: back over its 21 EMA on a strong day",
+   "msg": "closed under the 21 EMA $18.27 (over the 50 EMA $17.70), now $19.07 back over it \u00b7 +5.5% (1.3 ADR) \u00b7 vol 1.3x for the time of day \u00b7 the 21 EMA undercut & reclaim on a strong day, a short swing entry; the close confirms it \u00b7 3-SETUPS Setting up (from 2-POOL 2026-11-09)",
+   "tv": "NASDAQ:SONO",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "FWRG:breakout",
+   "time": "15:00",
+   "title": "FWRG C breakout: Base top",
+   "msg": "$14.20 over the base top $14.19 (set 2026-12-07; nothing traded above it for 204 sessions; decisive with a close more than 0.5% over it, $14.26: within 0.5% a breakout with caution) \u00b7 1st breakout since the launch, group not top 10% Hospitality & Leisure \u00b7 other #91/213 \u00b7 +3.3% \u00b7 vol 1.3x for the time of day \u00b7 base 7 days \u00b7 would be leg 2 \u00b7 launched 2026-11-03 (C)",
+   "tv": "NASDAQ:FWRG",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "ANET:breakout",
+   "time": "15:00",
+   "title": "ANET breakout: Base top \u00b7 FLAT BASE, 3 touches",
+   "msg": "$205.06 over the base top $204.66 \u00b7 flat base: 3 touches of $201.75-$204.66 since 2026-12-03 \u00b7 +7.7% \u00b7 vol 1.1x for the time of day \u00b7 over the 5-min opening range high $201.35 \u00b7 on 2-POOL \u00b7 AI NETWORKING MOVE: also CLS newsgap 09:20, MRVL newsgap 09:25, ALAB start 15:00 \u00b7 NETWORKING EQUIPMENT MOVE: also EXTR in the retest zone 09:35",
+   "tv": "NYSE:ANET",
+   "kind": "trigger",
+   "groups": [
+    "AI Networking",
+    "Networking Equipment"
+   ]
+  },
+  {
+   "key": "ALAB:start",
+   "time": "15:00",
+   "title": "ALAB START DAY: over its 21 EMA after a downtrend",
+   "msg": "+9.6% (1.0 ADR) \u00b7 vol 0.8x for the time of day (light volume, under 1x) \u00b7 $205.83 over the 21 EMA $202.64 (the last close's), still under the 50 EMA $232.77: the close over it is the confirmation \u00b7 over the 5-min opening range high $203.90 \u00b7 stop: today's low $191.91 (0.8 ADR) \u00b7 AI NETWORKING MOVE: also CLS newsgap 09:20, MRVL newsgap 09:25, ANET early gap 09:31 \u00b7 SEMIS: AI CONNECTIVITY & INTERCONNECT MOVE: also MRVL newsgap 09:25, MXL newsgap 09:25, MTSI early gap 09:31, RMBS early gap 09:31",
+   "tv": "NASDAQ:ALAB",
+   "kind": "heads-up",
+   "groups": [
+    "AI Networking",
+    "Semis: AI Connectivity & Interconnect"
+   ]
+  },
+  {
+   "key": "FWRG:touch",
+   "time": "15:01",
+   "title": "FWRG touched its buy point, back under",
+   "msg": "traded up to $14.21 today, over the buy point $14.19, now $14.18 (-0.1%) \u00b7 not a breakout yet: that alert comes when it trades over $14.19 at a check \u00b7 +3.2% \u00b7 vol 1.3x \u00b7 launched 2026-11-03 (C)",
+   "tv": "NASDAQ:FWRG",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "ACM:retestback1503",
+   "time": "15:03",
+   "title": "ACM RETEST BUY BACK ON +1.5%",
+   "msg": "back over its breakout level $82.38 (first alert 11:45) \u00b7 $82.40 \u00b7 +1.5% \u00b7 vol 0.6x for the time of day \u00b7 quiet: its BACK ON today was at 11:47",
+   "tv": "NYSE:ACM",
+   "kind": "trigger",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "DLTR:retestback1503",
+   "time": "15:03",
+   "title": "DLTR RETEST BUY BACK ON +3.3%",
+   "msg": "back over its breakout level $147.00 (first alert 13:15) \u00b7 $147.04 \u00b7 +3.3% \u00b7 vol 0.9x for the time of day \u00b7 quiet: its BACK ON today was at 14:15",
+   "tv": "NASDAQ:DLTR",
+   "kind": "trigger",
+   "groups": [
+    "Retail",
+    "Discount Stores"
+   ],
+   "grouped": true
+  },
+  {
+   "key": "MKSI:start",
+   "time": "15:04",
+   "title": "MKSI START DAY: over its 21 EMA after a downtrend",
+   "msg": "+7.4% (1.4 ADR) \u00b7 vol 0.9x for the time of day (light volume, under 1x) \u00b7 $206.38 over the 21 EMA $201.83 (the last close's), still under the 50 EMA $215.27: the close over it is the confirmation \u00b7 over the 5-min opening range high $206.15 \u00b7 stop: today's low $198.85 (0.7 ADR) \u00b7 SEMI SUBSYSTEMS MOVE: also ICHR newsgap 09:20 \u00b7 SEMI MATERIALS & SUBSYSTEMS MOVE: also ICHR newsgap 09:20, ENTG start 11:44",
+   "tv": "NASDAQ:MKSI",
+   "kind": "heads-up",
+   "groups": [
+    "Semi Subsystems",
+    "Semi Materials & Subsystems"
+   ]
+  },
+  {
+   "key": "grp:Semi Subsystems",
+   "time": "15:04",
+   "title": "GROUP MOVE: Semi Subsystems (#117/117, 3 stocks): ICHR, MKSI",
+   "msg": "ICHR newsgap 09:20 \u00b7 MKSI start 15:04 \u00b7 2 stocks of Semi Subsystems alerting today \u00b7 Semi Subsystems +11.7% on average; moving the other way: Airlines -2.5%, Silver Miners -2.4%, IT Services & Consulting -2.2%",
+   "tv": "",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "TENB:retestback1505",
+   "time": "15:05",
+   "title": "TENB RETEST BUY BACK ON +0.2%",
+   "msg": "back over its breakout level $52.49 (first alert 14:15) \u00b7 $52.50 \u00b7 +0.2% \u00b7 vol 0.7x for the time of day",
+   "tv": "NASDAQ:TENB",
+   "kind": "trigger",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cybersecurity"
+   ]
+  },
+  {
+   "key": "MRVL:start",
+   "time": "15:17",
+   "title": "MRVL START DAY: over its 21 EMA after a downtrend",
+   "msg": "+7.4% (1.0 ADR) \u00b7 vol 0.8x for the time of day (light volume, under 1x) \u00b7 $160.18 over the 21 EMA $152.95 (the last close's), still under the 50 EMA $175.03: the close over it is the confirmation \u00b7 over the 5-min opening range high $159.00 \u00b7 stop: today's low $151.70 (0.8 ADR) \u00b7 AI NETWORKING MOVE: also CLS newsgap 09:20, ANET early gap 09:31, ALAB start 15:00 \u00b7 SEMIS: AI CONNECTIVITY & INTERCONNECT MOVE: also MXL newsgap 09:25, MTSI early gap 09:31, RMBS early gap 09:31, ALAB start 15:00",
+   "tv": "NASDAQ:MRVL",
+   "kind": "heads-up",
+   "groups": [
+    "AI Networking",
+    "Semis: AI Connectivity & Interconnect"
+   ]
+  },
+  {
+   "key": "ACM:retestback1519",
+   "time": "15:19",
+   "title": "ACM RETEST BUY BACK ON +1.5%",
+   "msg": "back over its breakout level $82.38 (first alert 11:45) \u00b7 $82.42 \u00b7 +1.5% \u00b7 vol 0.6x for the time of day \u00b7 quiet: its BACK ON today was at 11:47",
+   "tv": "NYSE:ACM",
+   "kind": "trigger",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "REPL:retestback1527",
+   "time": "15:27",
+   "title": "REPL RETEST BUY BACK ON -1.2%",
+   "msg": "back over its breakout level $23.54 (first alert 10:45) \u00b7 $23.56 \u00b7 -1.2% \u00b7 vol 1.2x for the time of day",
+   "tv": "NASDAQ:REPL",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "CELH:retestback1527",
+   "time": "15:27",
+   "title": "CELH RETEST BUY BACK ON -2.2%",
+   "msg": "back over its breakout level $33.84 (first alert 11:00) \u00b7 $33.90 \u00b7 -2.2% \u00b7 vol 0.6x for the time of day \u00b7 quiet: its BACK ON today was at 11:10",
+   "tv": "NASDAQ:CELH",
+   "kind": "trigger",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "ADPT:touch",
+   "time": "15:28",
+   "title": "ADPT touched its buy point, back under",
+   "msg": "traded up to $32.55 today, over the buy point $32.22, now $32.20 (-0.0%) \u00b7 not a breakout yet: that alert comes when it trades over $32.22 at a check \u00b7 +7.1% \u00b7 vol 1.1x \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-11-30) \u00b7 GENOMICS & DIAGNOSTICS MOVE: also GH touched the buy point 10:10, NTRA start 10:10, ILMN start 10:45, TWST start 11:53",
+   "tv": "NASDAQ:ADPT",
+   "kind": "heads-up",
+   "groups": [
+    "Genomics & Diagnostics"
+   ]
+  },
+  {
+   "key": "CART:start",
+   "time": "15:35",
+   "title": "CART START DAY: over its 21 EMA after a downtrend",
+   "msg": "+1.6% (1.1 ADR) \u00b7 vol 1.0x for the time of day (light volume, under 1x) \u00b7 $56.91 over the 21 EMA $56.72 (the last close's), over the 50 EMA $55.10 too \u00b7 over the 5-min opening range high $56.21 \u00b7 stop: today's low $55.59 (1.6 ADR)",
+   "tv": "NASDAQ:CART",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "TENB:retestback1536",
+   "time": "15:36",
+   "title": "TENB RETEST BUY BACK ON +0.3%",
+   "msg": "back over its breakout level $52.49 (first alert 14:15) \u00b7 $52.55 \u00b7 +0.3% \u00b7 vol 0.8x for the time of day \u00b7 quiet: its BACK ON today was at 15:05",
+   "tv": "NASDAQ:TENB",
+   "kind": "trigger",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cybersecurity"
+   ],
+   "grouped": true
+  },
+  {
+   "key": "CDNA:breakout",
+   "time": "15:38",
+   "title": "CDNA breakout: Base top",
+   "msg": "$88.39 over the base top $88.22 \u00b7 +8.2% \u00b7 vol 1.8x for the time of day \u00b7 over the 5-min opening range high $84.30 \u00b7 on 1-UPDAY, 2-POOL",
+   "tv": "NASDAQ:CDNA",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "AMLX:breakoutback1540",
+   "time": "15:40",
+   "title": "AMLX PATTERN BREAKOUT BACK ON +2.7%",
+   "msg": "breakout: meets its rules again (first alert 13:50) \u00b7 $34.38 \u00b7 +2.7% \u00b7 vol 1.7x for the time of day \u00b7 quiet: its BACK ON today was at 14:40",
+   "tv": "NASDAQ:AMLX",
+   "kind": "trigger",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "ZS:reclaimbo2",
+   "time": "15:45",
+   "title": "ZS BREAKOUT UNDERCUT & RECLAIM holding into the close",
+   "msg": "$262.93 back over the breakout level $260.45 after closing under it, holding over the 50 EMA \u00b7 the buy: at the close, if it holds \u00b7 +1.7% \u00b7 vol 0.6x \u00b7 leg 1 \u00b7 launched 2026-11-30 (A) \u00b7 over VWAP $261.59 \u00b7 CYBERSECURITY MOVE: also TENB breakout 09:35, PANW breakout 09:35, OKTA breakout 09:35, S bull flag breakout 09:35, QLYS in the retest zone 09:45, FROG ema21strong 09:50 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also TENB breakout 09:35, PANW breakout 09:35, OKTA breakout 09:35, S bull flag breakout 09:35, QLYS in the retest zone 09:45",
+   "tv": "NASDAQ:ZS",
+   "kind": "trigger",
+   "groups": [
+    "Cybersecurity",
+    "Software: Cybersecurity"
+   ]
+  },
+  {
+   "key": "KYMR:ema21",
+   "time": "15:45",
+   "title": "KYMR 21 EMA UNDERCUT & RECLAIM holding into the close",
+   "msg": "back over the 21 EMA $154.87 (the last close's) at $154.92 \u00b7 the buy: at the close, if it holds over it \u00b7 +1.5% \u00b7 vol 0.6x \u00b7 leg 1 \u00b7 launched 2026-11-23 (A) \u00b7 today's low $151.11 under it",
+   "tv": "NASDAQ:KYMR",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "FLYW:reclaimbo2",
+   "time": "15:45",
+   "title": "FLYW BREAKOUT UNDERCUT & RECLAIM holding into the close",
+   "msg": "$22.45 back over the breakout level $22.35 after closing under it, holding over the 50 EMA \u00b7 the buy: at the close, if it holds \u00b7 +1.2% \u00b7 vol 0.6x \u00b7 leg 2 \u00b7 launched 2026-11-04 (A) \u00b7 over VWAP $22.44",
+   "tv": "NASDAQ:FLYW",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "SN:ema21bl",
+   "time": "15:45",
+   "title": "SN 21 EMA RETEST + BREAKOUT LEVEL $230.09 holding into the close",
+   "msg": "back over the 21 EMA $239.37 (the last close's) at $243.91 \u00b7 the buy: at the close, if it holds over it \u00b7 +0.2% \u00b7 vol 0.8x \u00b7 leg 4 \u00b7 launched 2026-08-05 (C) \u00b7 today's low $237.27 under it \u00b7 also holding over its breakout level $230.09 (broken 2026-11-27): 2 confluences",
+   "tv": "NYSE:SN",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "TRAX:ema21",
+   "time": "15:45",
+   "title": "TRAX 21 EMA UNDERCUT & RECLAIM holding into the close",
+   "msg": "back over the 21 EMA $47.77 (the last close's) at $49.06 \u00b7 the buy: at the close, if it holds over it \u00b7 +3.6% \u00b7 vol 1.1x \u00b7 leg 2 \u00b7 launched 2026-07-10 (B) \u00b7 today's low $46.60 under it",
+   "tv": "NASDAQ:TRAX",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "GRDN:ema21bl",
+   "time": "15:45",
+   "title": "GRDN 21 EMA RETEST + BREAKOUT LEVEL $50.33 holding into the close",
+   "msg": "back over the 21 EMA $50.70 (the last close's) at $51.13 \u00b7 the buy: at the close, if it holds over it \u00b7 +1.1% \u00b7 vol 0.7x \u00b7 leg 2 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-12-04) \u00b7 today's low $50.01 under it \u00b7 also holding over its breakout level $50.33 (broken 2026-11-25): 2 confluences",
+   "tv": "NYSE:GRDN",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "CYRX:ema50",
+   "time": "15:45",
+   "title": "CYRX 50 EMA UNDERCUT & RECLAIM holding into the close",
+   "msg": "back over the 50 EMA $18.59 (the last close's) at $18.60 after 2 closes under it (2026-12-14 & 2026-12-15) \u00b7 the buy: at the close, if it holds over it \u00b7 +2.4% \u00b7 vol 1.4x \u00b7 launched 2026-11-09 (C) \u00b7 today's low $18.02 under it",
+   "tv": "NASDAQ:CYRX",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "SONO:ema21",
+   "time": "15:45",
+   "title": "SONO 21 EMA RETEST holding into the close",
+   "msg": "back over the 21 EMA $18.27 (the last close's) at $19.16 \u00b7 the buy: at the close, if it holds over it \u00b7 +6.1% \u00b7 vol 1.9x \u00b7 leg 2 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-11-09) \u00b7 today's low $17.96 under it",
+   "tv": "NASDAQ:SONO",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "CDNA:breakoutback1547",
+   "time": "15:47",
+   "title": "CDNA PATTERN BREAKOUT BACK ON +8.0%",
+   "msg": "breakout: meets its rules again (first alert 15:38) \u00b7 $88.24 \u00b7 +8.0% \u00b7 vol 1.8x for the time of day",
+   "tv": "NASDAQ:CDNA",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "CHYM:ema21",
+   "time": "15:52",
+   "title": "CHYM 21 EMA UNDERCUT & RECLAIM holding into the close",
+   "msg": "back over the 21 EMA $33.70 (the last close's) at $33.72 \u00b7 the buy: at the close, if it holds over it \u00b7 +1.1% \u00b7 vol 0.7x \u00b7 leg 2 \u00b7 launched 2026-11-09 (C) \u00b7 today's low $32.71 under it",
+   "tv": "NASDAQ:CHYM",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "GDYN:ema21bl",
+   "time": "15:53",
+   "title": "GDYN 21 EMA RETEST + BREAKOUT LEVEL $14.14 holding into the close",
+   "msg": "back over the 21 EMA $14.06 (the last close's) at $14.25 \u00b7 the buy: at the close, if it holds over it \u00b7 -3.1% \u00b7 vol 0.9x \u00b7 leg 2 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-11-06) \u00b7 today's low $13.89 under it \u00b7 also holding over its breakout level $14.14 (broken 2026-11-27): 2 confluences",
+   "tv": "NASDAQ:GDYN",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "AMD:start",
+   "time": "15:55",
+   "title": "AMD START DAY: over its 21 EMA after a downtrend",
+   "msg": "+10.3% (1.4 ADR) \u00b7 vol 0.8x for the time of day (light volume, under 1x) \u00b7 $458.44 over the 21 EMA $447.38 (the last close's), still under the 50 EMA $481.41: the close over it is the confirmation \u00b7 over the 5-min opening range high $445.78 \u00b7 stop: today's low $429.73 (0.9 ADR) \u00b7 AI CHIPS & CPUS MOVE: also UMC newsgap 09:20, ARM early gap 09:31 \u00b7 SEMIS: AI ACCELERATORS & CPUS MOVE: also ARM early gap 09:31",
+   "tv": "NASDAQ:AMD",
+   "kind": "heads-up",
+   "groups": [
+    "AI Chips & CPUs",
+    "Semis: AI Accelerators & CPUs"
+   ]
+  },
+  {
+   "key": "grp:Semis: AI Accelerators & CPUs",
+   "time": "15:55",
+   "title": "GROUP MOVE: Semis: AI Accelerators & CPUs (#201/213, 4 stocks): ARM, AMD",
+   "msg": "ARM early gap 09:31 \u00b7 AMD start 15:55 \u00b7 2 stocks of Semis: AI Accelerators & CPUs alerting today \u00b7 Semis: AI Accelerators & CPUs +8.4% on average; moving the other way: Hotel REITs -3.4%, Mortgage REITs -2.8%, Aerospace Supply Chain -2.8%",
+   "tv": "",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "VSH:start",
+   "time": "15:56",
+   "title": "VSH START DAY: over its 21 EMA after a downtrend",
+   "msg": "+8.3% (1.4 ADR) \u00b7 vol 1.1x for the time of day \u00b7 $24.52 over the 21 EMA $24.48 (the last close's), still under the 50 EMA $26.68: the close over it is the confirmation \u00b7 over the 5-min opening range high $23.92 \u00b7 stop: today's low $23.24 (0.9 ADR) \u00b7 GAN & SIC POWER MOVE: also WOLF early gap 09:31",
+   "tv": "NYSE:VSH",
+   "kind": "heads-up",
+   "groups": [
+    "GaN & SiC Power",
+    "Connectors & Passive Components"
+   ]
+  },
+  {
+   "key": "grp:GaN & SiC Power",
+   "time": "15:56",
+   "title": "GROUP MOVE: GaN & SiC Power (#106/117, 4 stocks): WOLF, VSH",
+   "msg": "WOLF early gap 09:31 \u00b7 VSH start 15:56 \u00b7 2 stocks of GaN & SiC Power alerting today \u00b7 GaN & SiC Power +6.9% on average; moving the other way: Silver Miners -3.1%, Airlines -2.9%, Space -2.5%",
+   "tv": "",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "FN:start",
+   "time": "16:00",
+   "title": "FN START DAY: over its 21 EMA after a downtrend",
+   "msg": "+10.6% (1.4 ADR) \u00b7 vol 0.8x for the time of day (light volume, under 1x) \u00b7 $361.36 over the 21 EMA $328.55 (the last close's), over the 50 EMA $350.93 too \u00b7 over the 5-min opening range high $351.52 \u00b7 stop: today's low $334.00 (1.1 ADR) \u00b7 OPTICS & CPO MOVE: also TTMI newsgap 09:20, MXL newsgap 09:25, COHR early gap 09:31, MTSI early gap 09:31, VIAV early gap 09:31, CIEN start 11:47 \u00b7 OPTICAL NETWORKING & PHOTONICS MOVE: also COHR early gap 09:31, VIAV early gap 09:31, CIEN start 11:47",
+   "tv": "NYSE:FN",
+   "kind": "heads-up",
+   "groups": [
+    "Optics & CPO",
+    "Optical Networking & Photonics"
+   ]
   }
  ],
  "log": [
@@ -2718,7 +3097,44 @@
   "14:15 DLTR RETEST BUY BACK ON +3.3%: back over its breakout level $147.00 (first alert 13:15) \u00b7 $147.06 \u00b7 +3.3% \u00b7 vol 0.8x for the time of day",
   "14:25 AMLX touched its buy point, back under: traded up to $34.40 today, over the buy point $34.11, now $34.09 (-0.0%) \u00b7 not a breakout yet: that alert comes when it trades over $34.11 at a check \u00b7 +1.8% \u00b7 vol 1.5x \u00b7 3-SETUPS Triggered today (from 1-UPDAY 2026-12-15)",
   "14:40 AMLX PATTERN BREAKOUT BACK ON +2.2%: breakout: meets its rules again (first alert 13:50) \u00b7 $34.24 \u00b7 +2.2% \u00b7 vol 1.5x for the time of day",
-  "14:45 HAWK RETEST BUY (15-min) $18.92: the 14:30-14:45 15-minute candle closed $18.92 over the previous candle's high $18.80, the last touch candle's close $18.76, the breakout level $18.87-$19.28, the 21 EMA $18.19 and VWAP $18.56 \u00b7 touched at 09:30 (low $18.92, zone $17.05-$19.28) \u00b7 stop $18.15, the low since the touch: risk 4.2% = 0.7 ADR \u00b7 broken 2026-12-01 \u00b7 leg 1 \u00b7 launched 2026-11-13 (A+) \u00b7 today's low $18.15"
+  "14:45 HAWK RETEST BUY (15-min) $18.92: the 14:30-14:45 15-minute candle closed $18.92 over the previous candle's high $18.80, the last touch candle's close $18.76, the breakout level $18.87-$19.28, the 21 EMA $18.19 and VWAP $18.56 \u00b7 touched at 09:30 (low $18.92, zone $17.05-$19.28) \u00b7 stop $18.15, the low since the touch: risk 4.2% = 0.7 ADR \u00b7 broken 2026-12-01 \u00b7 leg 1 \u00b7 launched 2026-11-13 (A+) \u00b7 today's low $18.15",
+  "14:50 ADPT C breakout: Base top: $32.27 over the base top $32.22 (set 2026-12-09; decisive with a close more than 0.5% over it, $32.38: within 0.5% a breakout with caution) \u00b7 1st breakout since the launch, group not top 10% Genomics & Diagnostics #24/117 \u00b7 also pushed out of the 10 & 21 EMA with a gap (opened over yesterday's candle) \u00b7 +7.3% \u00b7 vol 1.1x for the time of day \u00b7 would be leg 2 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-11-30) \u00b7 GENOMICS & DIAGNOSTICS MOVE: also GH touched the buy point 10:10, NTRA start 10:10, ILMN start 10:45, TWST start 11:53",
+  "14:55 ILMN breakout: Base top: $223.68 over the base top $223.47 \u00b7 +6.2% \u00b7 vol 1.2x for the time of day \u00b7 over the 5-min opening range high $215.35 \u00b7 a start day today \u00b7 GENOMICS & DIAGNOSTICS MOVE: also GH touched the buy point 10:10, NTRA start 10:10, TWST start 11:53, ADPT breakout 14:50",
+  "14:55 SONO entry: back over its 21 EMA on a strong day: closed under the 21 EMA $18.27 (over the 50 EMA $17.70), now $19.07 back over it \u00b7 +5.5% (1.3 ADR) \u00b7 vol 1.3x for the time of day \u00b7 the 21 EMA undercut & reclaim on a strong day, a short swing entry; the close confirms it \u00b7 3-SETUPS Setting up (from 2-POOL 2026-11-09)",
+  "15:00 FWRG C breakout: Base top: $14.20 over the base top $14.19 (set 2026-12-07; nothing traded above it for 204 sessions; decisive with a close more than 0.5% over it, $14.26: within 0.5% a breakout with caution) \u00b7 1st breakout since the launch, group not top 10% Hospitality & Leisure \u00b7 other #91/213 \u00b7 +3.3% \u00b7 vol 1.3x for the time of day \u00b7 base 7 days \u00b7 would be leg 2 \u00b7 launched 2026-11-03 (C)",
+  "15:00 ANET breakout: Base top \u00b7 FLAT BASE, 3 touches: $205.06 over the base top $204.66 \u00b7 flat base: 3 touches of $201.75-$204.66 since 2026-12-03 \u00b7 +7.7% \u00b7 vol 1.1x for the time of day \u00b7 over the 5-min opening range high $201.35 \u00b7 on 2-POOL \u00b7 AI NETWORKING MOVE: also CLS newsgap 09:20, MRVL newsgap 09:25, ALAB start 15:00 \u00b7 NETWORKING EQUIPMENT MOVE: also EXTR in the retest zone 09:35",
+  "15:00 ALAB START DAY: over its 21 EMA after a downtrend: +9.6% (1.0 ADR) \u00b7 vol 0.8x for the time of day (light volume, under 1x) \u00b7 $205.83 over the 21 EMA $202.64 (the last close's), still under the 50 EMA $232.77: the close over it is the confirmation \u00b7 over the 5-min opening range high $203.90 \u00b7 stop: today's low $191.91 (0.8 ADR) \u00b7 AI NETWORKING MOVE: also CLS newsgap 09:20, MRVL newsgap 09:25, ANET early gap 09:31 \u00b7 SEMIS: AI CONNECTIVITY & INTERCONNECT MOVE: also MRVL newsgap 09:25, MXL newsgap 09:25, MTSI early gap 09:31, RMBS early gap 09:31",
+  "15:01 FWRG touched its buy point, back under: traded up to $14.21 today, over the buy point $14.19, now $14.18 (-0.1%) \u00b7 not a breakout yet: that alert comes when it trades over $14.19 at a check \u00b7 +3.2% \u00b7 vol 1.3x \u00b7 launched 2026-11-03 (C)",
+  "15:03 ACM RETEST BUY BACK ON +1.5%: back over its breakout level $82.38 (first alert 11:45) \u00b7 $82.40 \u00b7 +1.5% \u00b7 vol 0.6x for the time of day \u00b7 quiet: its BACK ON today was at 11:47",
+  "15:03 DLTR RETEST BUY BACK ON +3.3%: back over its breakout level $147.00 (first alert 13:15) \u00b7 $147.04 \u00b7 +3.3% \u00b7 vol 0.9x for the time of day \u00b7 quiet: its BACK ON today was at 14:15",
+  "15:04 MKSI START DAY: over its 21 EMA after a downtrend: +7.4% (1.4 ADR) \u00b7 vol 0.9x for the time of day (light volume, under 1x) \u00b7 $206.38 over the 21 EMA $201.83 (the last close's), still under the 50 EMA $215.27: the close over it is the confirmation \u00b7 over the 5-min opening range high $206.15 \u00b7 stop: today's low $198.85 (0.7 ADR) \u00b7 SEMI SUBSYSTEMS MOVE: also ICHR newsgap 09:20 \u00b7 SEMI MATERIALS & SUBSYSTEMS MOVE: also ICHR newsgap 09:20, ENTG start 11:44",
+  "15:04 GROUP MOVE: Semi Subsystems (#117/117, 3 stocks): ICHR, MKSI: ICHR newsgap 09:20 \u00b7 MKSI start 15:04 \u00b7 2 stocks of Semi Subsystems alerting today \u00b7 Semi Subsystems +11.7% on average; moving the other way: Airlines -2.5%, Silver Miners -2.4%, IT Services & Consulting -2.2%",
+  "15:05 TENB RETEST BUY BACK ON +0.2%: back over its breakout level $52.49 (first alert 14:15) \u00b7 $52.50 \u00b7 +0.2% \u00b7 vol 0.7x for the time of day",
+  "15:17 MRVL START DAY: over its 21 EMA after a downtrend: +7.4% (1.0 ADR) \u00b7 vol 0.8x for the time of day (light volume, under 1x) \u00b7 $160.18 over the 21 EMA $152.95 (the last close's), still under the 50 EMA $175.03: the close over it is the confirmation \u00b7 over the 5-min opening range high $159.00 \u00b7 stop: today's low $151.70 (0.8 ADR) \u00b7 AI NETWORKING MOVE: also CLS newsgap 09:20, ANET early gap 09:31, ALAB start 15:00 \u00b7 SEMIS: AI CONNECTIVITY & INTERCONNECT MOVE: also MXL newsgap 09:25, MTSI early gap 09:31, RMBS early gap 09:31, ALAB start 15:00",
+  "15:19 ACM RETEST BUY BACK ON +1.5%: back over its breakout level $82.38 (first alert 11:45) \u00b7 $82.42 \u00b7 +1.5% \u00b7 vol 0.6x for the time of day \u00b7 quiet: its BACK ON today was at 11:47",
+  "15:27 REPL RETEST BUY BACK ON -1.2%: back over its breakout level $23.54 (first alert 10:45) \u00b7 $23.56 \u00b7 -1.2% \u00b7 vol 1.2x for the time of day",
+  "15:27 CELH RETEST BUY BACK ON -2.2%: back over its breakout level $33.84 (first alert 11:00) \u00b7 $33.90 \u00b7 -2.2% \u00b7 vol 0.6x for the time of day \u00b7 quiet: its BACK ON today was at 11:10",
+  "15:28 ADPT touched its buy point, back under: traded up to $32.55 today, over the buy point $32.22, now $32.20 (-0.0%) \u00b7 not a breakout yet: that alert comes when it trades over $32.22 at a check \u00b7 +7.1% \u00b7 vol 1.1x \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-11-30) \u00b7 GENOMICS & DIAGNOSTICS MOVE: also GH touched the buy point 10:10, NTRA start 10:10, ILMN start 10:45, TWST start 11:53",
+  "15:35 CART START DAY: over its 21 EMA after a downtrend: +1.6% (1.1 ADR) \u00b7 vol 1.0x for the time of day (light volume, under 1x) \u00b7 $56.91 over the 21 EMA $56.72 (the last close's), over the 50 EMA $55.10 too \u00b7 over the 5-min opening range high $56.21 \u00b7 stop: today's low $55.59 (1.6 ADR)",
+  "15:36 TENB RETEST BUY BACK ON +0.3%: back over its breakout level $52.49 (first alert 14:15) \u00b7 $52.55 \u00b7 +0.3% \u00b7 vol 0.8x for the time of day \u00b7 quiet: its BACK ON today was at 15:05",
+  "15:38 CDNA breakout: Base top: $88.39 over the base top $88.22 \u00b7 +8.2% \u00b7 vol 1.8x for the time of day \u00b7 over the 5-min opening range high $84.30 \u00b7 on 1-UPDAY, 2-POOL",
+  "15:40 AMLX PATTERN BREAKOUT BACK ON +2.7%: breakout: meets its rules again (first alert 13:50) \u00b7 $34.38 \u00b7 +2.7% \u00b7 vol 1.7x for the time of day \u00b7 quiet: its BACK ON today was at 14:40",
+  "15:45 ZS BREAKOUT UNDERCUT & RECLAIM holding into the close: $262.93 back over the breakout level $260.45 after closing under it, holding over the 50 EMA \u00b7 the buy: at the close, if it holds \u00b7 +1.7% \u00b7 vol 0.6x \u00b7 leg 1 \u00b7 launched 2026-11-30 (A) \u00b7 over VWAP $261.59 \u00b7 CYBERSECURITY MOVE: also TENB breakout 09:35, PANW breakout 09:35, OKTA breakout 09:35, S bull flag breakout 09:35, QLYS in the retest zone 09:45, FROG ema21strong 09:50 \u00b7 SOFTWARE: CYBERSECURITY MOVE: also TENB breakout 09:35, PANW breakout 09:35, OKTA breakout 09:35, S bull flag breakout 09:35, QLYS in the retest zone 09:45",
+  "15:45 KYMR 21 EMA UNDERCUT & RECLAIM holding into the close: back over the 21 EMA $154.87 (the last close's) at $154.92 \u00b7 the buy: at the close, if it holds over it \u00b7 +1.5% \u00b7 vol 0.6x \u00b7 leg 1 \u00b7 launched 2026-11-23 (A) \u00b7 today's low $151.11 under it",
+  "15:45 FLYW BREAKOUT UNDERCUT & RECLAIM holding into the close: $22.45 back over the breakout level $22.35 after closing under it, holding over the 50 EMA \u00b7 the buy: at the close, if it holds \u00b7 +1.2% \u00b7 vol 0.6x \u00b7 leg 2 \u00b7 launched 2026-11-04 (A) \u00b7 over VWAP $22.44",
+  "15:45 SN 21 EMA RETEST + BREAKOUT LEVEL $230.09 holding into the close: back over the 21 EMA $239.37 (the last close's) at $243.91 \u00b7 the buy: at the close, if it holds over it \u00b7 +0.2% \u00b7 vol 0.8x \u00b7 leg 4 \u00b7 launched 2026-08-05 (C) \u00b7 today's low $237.27 under it \u00b7 also holding over its breakout level $230.09 (broken 2026-11-27): 2 confluences",
+  "15:45 TRAX 21 EMA UNDERCUT & RECLAIM holding into the close: back over the 21 EMA $47.77 (the last close's) at $49.06 \u00b7 the buy: at the close, if it holds over it \u00b7 +3.6% \u00b7 vol 1.1x \u00b7 leg 2 \u00b7 launched 2026-07-10 (B) \u00b7 today's low $46.60 under it",
+  "15:45 GRDN 21 EMA RETEST + BREAKOUT LEVEL $50.33 holding into the close: back over the 21 EMA $50.70 (the last close's) at $51.13 \u00b7 the buy: at the close, if it holds over it \u00b7 +1.1% \u00b7 vol 0.7x \u00b7 leg 2 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-12-04) \u00b7 today's low $50.01 under it \u00b7 also holding over its breakout level $50.33 (broken 2026-11-25): 2 confluences",
+  "15:45 CYRX 50 EMA UNDERCUT & RECLAIM holding into the close: back over the 50 EMA $18.59 (the last close's) at $18.60 after 2 closes under it (2026-12-14 & 2026-12-15) \u00b7 the buy: at the close, if it holds over it \u00b7 +2.4% \u00b7 vol 1.4x \u00b7 launched 2026-11-09 (C) \u00b7 today's low $18.02 under it",
+  "15:45 SONO 21 EMA RETEST holding into the close: back over the 21 EMA $18.27 (the last close's) at $19.16 \u00b7 the buy: at the close, if it holds over it \u00b7 +6.1% \u00b7 vol 1.9x \u00b7 leg 2 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-11-09) \u00b7 today's low $17.96 under it",
+  "15:47 CDNA PATTERN BREAKOUT BACK ON +8.0%: breakout: meets its rules again (first alert 15:38) \u00b7 $88.24 \u00b7 +8.0% \u00b7 vol 1.8x for the time of day",
+  "15:52 CHYM 21 EMA UNDERCUT & RECLAIM holding into the close: back over the 21 EMA $33.70 (the last close's) at $33.72 \u00b7 the buy: at the close, if it holds over it \u00b7 +1.1% \u00b7 vol 0.7x \u00b7 leg 2 \u00b7 launched 2026-11-09 (C) \u00b7 today's low $32.71 under it",
+  "15:53 GDYN 21 EMA RETEST + BREAKOUT LEVEL $14.14 holding into the close: back over the 21 EMA $14.06 (the last close's) at $14.25 \u00b7 the buy: at the close, if it holds over it \u00b7 -3.1% \u00b7 vol 0.9x \u00b7 leg 2 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-11-06) \u00b7 today's low $13.89 under it \u00b7 also holding over its breakout level $14.14 (broken 2026-11-27): 2 confluences",
+  "15:55 AMD START DAY: over its 21 EMA after a downtrend: +10.3% (1.4 ADR) \u00b7 vol 0.8x for the time of day (light volume, under 1x) \u00b7 $458.44 over the 21 EMA $447.38 (the last close's), still under the 50 EMA $481.41: the close over it is the confirmation \u00b7 over the 5-min opening range high $445.78 \u00b7 stop: today's low $429.73 (0.9 ADR) \u00b7 AI CHIPS & CPUS MOVE: also UMC newsgap 09:20, ARM early gap 09:31 \u00b7 SEMIS: AI ACCELERATORS & CPUS MOVE: also ARM early gap 09:31",
+  "15:55 GROUP MOVE: Semis: AI Accelerators & CPUs (#201/213, 4 stocks): ARM, AMD: ARM early gap 09:31 \u00b7 AMD start 15:55 \u00b7 2 stocks of Semis: AI Accelerators & CPUs alerting today \u00b7 Semis: AI Accelerators & CPUs +8.4% on average; moving the other way: Hotel REITs -3.4%, Mortgage REITs -2.8%, Aerospace Supply Chain -2.8%",
+  "15:56 VSH START DAY: over its 21 EMA after a downtrend: +8.3% (1.4 ADR) \u00b7 vol 1.1x for the time of day \u00b7 $24.52 over the 21 EMA $24.48 (the last close's), still under the 50 EMA $26.68: the close over it is the confirmation \u00b7 over the 5-min opening range high $23.92 \u00b7 stop: today's low $23.24 (0.9 ADR) \u00b7 GAN & SIC POWER MOVE: also WOLF early gap 09:31",
+  "15:56 GROUP MOVE: GaN & SiC Power (#106/117, 4 stocks): WOLF, VSH: WOLF early gap 09:31 \u00b7 VSH start 15:56 \u00b7 2 stocks of GaN & SiC Power alerting today \u00b7 GaN & SiC Power +6.9% on average; moving the other way: Silver Miners -3.1%, Airlines -2.9%, Space -2.5%",
+  "16:00 FN START DAY: over its 21 EMA after a downtrend: +10.6% (1.4 ADR) \u00b7 vol 0.8x for the time of day (light volume, under 1x) \u00b7 $361.36 over the 21 EMA $328.55 (the last close's), over the 50 EMA $350.93 too \u00b7 over the 5-min opening range high $351.52 \u00b7 stop: today's low $334.00 (1.1 ADR) \u00b7 OPTICS & CPO MOVE: also TTMI newsgap 09:20, MXL newsgap 09:25, COHR early gap 09:31, MTSI early gap 09:31, VIAV early gap 09:31, CIEN start 11:47 \u00b7 OPTICAL NETWORKING & PHOTONICS MOVE: also COHR early gap 09:31, VIAV early gap 09:31, CIEN start 11:47"
  ],
  "lost": {
   "FLEX:power": {
@@ -2761,25 +3177,9 @@
    "at": "10:33",
    "price": 144.0
   },
-  "S:bflag": {
-   "at": "10:57",
-   "price": 32.01
-  },
-  "OKTA:breakout": {
-   "at": "10:58",
-   "price": 205.96
-  },
-  "REPL:retest": {
-   "at": "11:01",
-   "price": 23.54
-  },
   "ORKA:hve": {
    "at": "13:05",
    "price": 120.1
-  },
-  "BB:breakout": {
-   "at": "14:05",
-   "price": 11.46
   },
   "SMMT:bflag": {
    "at": "14:05",
@@ -2789,9 +3189,81 @@
    "at": "14:05",
    "price": 14.94
   },
+  "HAWK:retest": {
+   "at": "15:10",
+   "price": 18.83
+  },
   "GKOS:flattop": {
-   "at": "14:05",
-   "price": 270.55
+   "at": "15:20",
+   "price": 270.58
+  },
+  "ACM:retest": {
+   "at": "15:22",
+   "price": 82.33
+  },
+  "S:bflag": {
+   "at": "15:31",
+   "price": 31.97
+  },
+  "REPL:retest": {
+   "at": "15:31",
+   "price": 23.5
+  },
+  "TENB:retest": {
+   "at": "15:40",
+   "price": 52.46
+  },
+  "DLTR:retest": {
+   "at": "15:45",
+   "price": 147.0
+  },
+  "GCT:push": {
+   "at": "15:46",
+   "price": 68.89
+  },
+  "CYRX:ema50": {
+   "at": "15:46",
+   "price": 18.58
+  },
+  "CDNA:breakout": {
+   "at": "15:48",
+   "price": 88.02
+  },
+  "ANET:breakout": {
+   "at": "15:56",
+   "price": 204.56
+  },
+  "BB:breakout": {
+   "at": "15:59",
+   "price": 11.45
+  },
+  "FRVO:power": {
+   "at": "16:00",
+   "price": 16.55
+  },
+  "COMP:ema21zone": {
+   "at": "16:00",
+   "price": 10.27,
+   "why": "close21",
+   "ema21": 10.52
+  },
+  "IRON:ema21zone": {
+   "at": "16:00",
+   "price": 82.03,
+   "why": "close21",
+   "ema21": 83.4
+  },
+  "PENN:ema21zone": {
+   "at": "16:00",
+   "price": 17.86,
+   "why": "close21",
+   "ema21": 18.38
+  },
+  "PACS:ema21zone": {
+   "at": "16:00",
+   "price": 47.01,
+   "why": "close21",
+   "ema21": 47.21
   }
  },
  "back": {
@@ -2800,8 +3272,8 @@
    "price": 449.0
   },
   "OKTA:breakout": {
-   "at": "10:52",
-   "price": 207.13
+   "at": "15:05",
+   "price": 207.0
   },
   "GCT:push": {
    "at": "14:30",
@@ -2820,8 +3292,8 @@
    "price": 431.41
   },
   "S:bflag": {
-   "at": "10:56",
-   "price": 32.06
+   "at": "15:30",
+   "price": 32.05
   },
   "MDLN:breakout": {
    "at": "12:20",
@@ -2832,8 +3304,8 @@
    "price": 65.07
   },
   "CELH:retest": {
-   "at": "13:05",
-   "price": 34.02
+   "at": "15:27",
+   "price": 33.9
   },
   "PANW:breakout": {
    "at": "11:14",
@@ -2852,8 +3324,8 @@
    "price": 269.39
   },
   "ACM:retest": {
-   "at": "13:15",
-   "price": 82.59
+   "at": "15:19",
+   "price": 82.42
   },
   "EXTR:push": {
    "at": "12:45",
@@ -2872,36 +3344,71 @@
    "price": 71.88
   },
   "GKOS:flattop": {
-   "at": "14:00",
-   "price": 270.73
+   "at": "15:18",
+   "price": 270.62
   },
   "BB:breakout": {
-   "at": "14:00",
-   "price": 11.48
+   "at": "15:58",
+   "price": 11.47
   },
   "SMMT:bflag": {
    "at": "14:00",
    "price": 23.22
   },
   "DLTR:retest": {
-   "at": "14:15",
-   "price": 147.06
+   "at": "15:03",
+   "price": 147.04
   },
   "AMLX:breakout": {
-   "at": "14:40",
-   "price": 34.24
+   "at": "15:54",
+   "price": 34.17
+  },
+  "FWRG:breakout": {
+   "at": "15:03",
+   "price": 14.2
+  },
+  "TENB:retest": {
+   "at": "15:36",
+   "price": 52.55
+  },
+  "ILMN:breakout": {
+   "at": "15:36",
+   "price": 223.75
+  },
+  "REPL:retest": {
+   "at": "15:27",
+   "price": 23.56
+  },
+  "ADPT:breakout": {
+   "at": "15:53",
+   "price": 32.24
+  },
+  "CDNA:breakout": {
+   "at": "15:47",
+   "price": 88.24
+  },
+  "KYMR:ema21": {
+   "at": "15:55",
+   "price": 154.94
+  },
+  "ANET:breakout": {
+   "at": "15:50",
+   "price": 204.74
+  },
+  "GDYN:ema21bl": {
+   "at": "15:55",
+   "price": 14.29
   }
  },
  "hold": {
-  "at": "14:45",
+  "at": "16:10",
   "keys": [
    "ALKS:gapbase",
-   "FRVO:power",
    "XENE:power",
    "ALKS:power",
    "CRTO:ep",
    "PANW:breakout",
-   "GCT:push",
+   "OKTA:breakout",
    "MDLN:breakout",
    "ALKS:gob3",
    "CRTO:breakout",
@@ -2924,45 +3431,78 @@
    "RAL:breakout",
    "PD:epb21",
    "ZS:retest",
-   "ACM:retest",
    "EXTR:push",
    "BIP:retest",
    "VCEL:breakout",
-   "DLTR:retest",
    "AMLX:breakout",
-   "TENB:retest",
-   "HAWK:retest"
+   "ADPT:breakout",
+   "ILMN:breakout",
+   "FWRG:breakout",
+   "ZS:reclaimbo2",
+   "KYMR:ema21",
+   "FLYW:reclaimbo2",
+   "SN:ema21bl",
+   "TRAX:ema21",
+   "GRDN:ema21bl",
+   "CHYM:ema21",
+   "GDYN:ema21bl"
   ],
   "now": [
+   "ADPT:breakout",
    "ALKS:gapbase",
    "ALKS:gob3",
    "ALKS:power",
    "AMLX:breakout",
    "AMTM:epb21",
+   "ANF:retest",
    "AVPT:breakout",
    "AXGN:breakout",
    "BIIB:epb10",
+   "BIP:retest",
+   "CELH:retest",
+   "CHTR:retest",
+   "CHWY:retest",
+   "CHYM:ema21",
    "CRTO:breakout",
    "CRTO:ep",
+   "ELAN:retest",
    "EXTR:push",
+   "EXTR:retest",
    "FFIV:breakout",
-   "FRVO:power",
-   "GCT:push",
+   "FLYW:reclaimbo2",
+   "FRVO:ep",
+   "FWRG:breakout",
+   "GCT:retest",
    "GH:breakout",
-   "HAWK:retest",
+   "GRDN:retest",
+   "ILMN:breakout",
    "JBL:power",
+   "KYMR:ema21",
+   "LFTO:retest",
+   "MANE:retest",
    "MDLN:breakout",
+   "NAMS:retest",
+   "NAVN:retest",
+   "OKTA:breakout",
    "ORKA:breakout",
    "ORKA:launch",
    "PANW:bflag",
    "PANW:breakout",
+   "PANW:retest",
    "PD:epb21",
    "PRM:epb21",
    "RAL:breakout",
+   "SN:retest",
+   "STOK:retest",
+   "TRAX:ema21",
    "VCEL:breakout",
    "VERX:epbgr",
+   "VSTS:retest",
    "XENE:basebreak",
-   "XENE:power"
+   "XENE:power",
+   "XERS:retest",
+   "ZS:reclaimbo2",
+   "ZS:retest"
   ]
  },
  "ebd_stopped": {},
