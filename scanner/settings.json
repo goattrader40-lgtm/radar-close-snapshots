@@ -26,6 +26,8 @@
     "min_price": 10,
     "min_mcap": 700e6,
     "max_mcap": 2e12,
+    "max_mcap_keep": ["SPCX"],
+    "_max_mcap_keep": "stocks the $2T ceiling does not take off the lists (the user, Dec 17 2026: SPCX sits right at $2,000B and dropped off Launches and the Watchlist on the days it closed over it: 'keep it there'). AAPL MSFT GOOGL NVDA AMZN stay off the lists (they are in the theme and group ranks only).",
     "min_avg_vol_20d": 700000,
     "min_dollar_vol_20d_millions": 20,
     "min_adr": 4,

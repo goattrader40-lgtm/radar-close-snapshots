@@ -2759,6 +2759,7 @@ def load(bars_path, stocks_path):
     # group_rank / rank_history). The user, Dec 17 2026: "i want all names to be there in themes and groups even bigger
     # names" (SPCX, $1,999B, was in the scan Dec 15 and out Dec 16: Space's Launch line lost its top leader, the theme went
     # #71 -> #95). The lists (Launches, the Watchlist lists, the alerts) keep the ceiling: the user, Nov 2 2026, "no $2T+ stocks"
+    # (but SPCX, named in standard.max_mcap_keep, stays in the scan itself: screens.mcap_ok, Dec 17 2026)
     OVER_CAP.clear()
     try:
         big, _ = run.build(D, dict(cfg, standard=dict(S, min_mcap=S["max_mcap"], max_mcap=float("inf"))))

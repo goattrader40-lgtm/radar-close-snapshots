@@ -38,6 +38,13 @@ def min_adr_of(S, mcap):
     return S.get("big_min_adr", S["min_adr"]) if big and (mcap or 0) >= big * 1e9 else S["min_adr"]
 
 
+def mcap_ok(S, sym, mc):
+    """market cap inside the scans' range ($700M to $2T). A stock named in settings.json standard.max_mcap_keep has no
+    ceiling: SPCX sits right at $2,000B and fell off Launches and the Watchlist lists on the days it closed over it (the
+    user, Dec 17 2026: "keep it there"). The other $2T+ stocks stay off the lists (the user, Nov 2 2026)."""
+    return bool(S["min_mcap"] <= mc and (mc <= S["max_mcap"] or sym in (S.get("max_mcap_keep") or ())))
+
+
 class Stock:
     """Everything the screeners and lists need for one symbol, for every bar."""
 
@@ -72,7 +79,7 @@ class Stock:
     def standard(self, i, S, ema50_test=True):
         # ADR: 4%+, a $100B+ company 3.5%+ (min_adr_of; the user, Dec 12 2026)
         c = self.c[i]
-        return bool(c >= S["min_price"] and S["min_mcap"] <= self.mcap <= S["max_mcap"]
+        return bool(c >= S["min_price"] and mcap_ok(S, self.sym, self.mcap)
                     and self.avgv20[i] >= S["min_avg_vol_20d"] and self.dv20[i] >= S["min_dollar_vol_20d_millions"]
                     and self.adr[i] >= min_adr_of(S, self.mcap) and (not (ema50_test and S["above_ema50"]) or self.ema50[i] < c)
                     and c >= self.low52[i] * (1 + S["min_pct_above_52w_low"] / 100))
