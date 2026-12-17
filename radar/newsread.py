@@ -4,7 +4,7 @@ BIG firm deal (the user, Dec 2 2026: "its all about mapping it"; "spacex deal, b
 ... if AEHR takes some kind of contract ... $50 million deal, its totally different"). radar/readthrough.py asks it; nothing
 here changes a grade, a list or the News column.
 
-  read(row, sym, mcap_b=None, heavy=False) -> {"kind", "topic", "about": [theme, ...], "named": [...], "amount", "firm", "big"}
+  read(row, sym, mcap_b=None, heavy=False) -> {"kind", "topic", "about": [theme, ...], "named": [...], "amount", "multi", "firm", "big"}
 
 kind    from the code's own label of the news (radar/codegrade.py: the News column): "demand" = a deal, a contract, an order,
         a lease, a supply agreement; "earnings" = a results gap that is not a miss (big when the company is a heavyweight:
@@ -14,14 +14,16 @@ topic   for "demand", from the title and the text the row holds (TOPICS, the fir
         themes that is about ("power for an AI data center" -> the power themes)
 named   the big buyers in the text (NVIDIA, Microsoft, Google, SpaceX, "a hyperscaler", "an AI lab" ...), never the stock itself
 big     a firm deal (an order, a contract, a lease, a supply or purchase agreement: not a partnership or a collaboration) that
-        is $1B+ or 10%+ of the company's market cap when the news gives a figure; with no figure, the company has to be a
+        is $1B+ or 10%+ of the company's market cap when the news gives a figure ("multibillion-dollar" with no figure = $1B+:
+        multi, Dec 16 2026); with no figure, the company has to be a
         heavyweight (one of its theme's 3 largest, or $25B+). Only a big deal reads through to other themes.
 """
 import re
 
 DEMAND = (r"\b(contracts?|award(ed|s)?|orders?|agreements?|leases?|supply|partnership|collaborat\w+|partners? with|selected by|design win|"
           r"secures?|wins?|deploy\w*|licens\w+)\b")
-ORDER = r"\b(contracts?|award(ed|s)?|orders?|supply agreements?|leases?|design win|deploy\w*|purchase agreements?|licens\w+)\b"   # a firm deal, not a partnership
+ORDER = r"\b(contracts?|award(ed|s)?|orders?|supply (agreements?|deals?)|leases?|design win|deploy\w*|purchase agreements?|licens\w+)\b"   # a firm deal, not a partnership
+MULTI_B = r"\bmulti-?\s?billion\b"       # "Multibillion-Dollar Supply Deal" (WSJ on STM / AWS, Dec 16 2026): $1B+ with no figure given
 MW = r"\b\d[\d,.]*\s?(mw|gw|megawatts?|gigawatts?)\b"
 DC = r"data[- ]cent(er|re)s?|hyperscal\w+|\bai (factory|factories|campus\w*|infrastructure|hosting|cloud|lab)|frontier ai|critical it load"
 DC_SITE = r"data[- ]cent(er|re)s?|hyperscal\w+|\bai (factory|factories|campus\w*)"          # the building itself
@@ -85,7 +87,7 @@ def amount(text):
 def read(r, sym="", text=None, mcap_b=None, heavy=False):
     text = text_of(r) if text is None else text
     k = kind_of(r, text)
-    out = {"kind": k, "topic": None, "about": [], "named": [], "amount": None, "firm": False, "big": False}
+    out = {"kind": k, "topic": None, "about": [], "named": [], "amount": None, "multi": False, "firm": False, "big": False}
     if k == "earnings":            # a results gap of a heavyweight speaks for its chain like a big deal (the user, Dec 2 2026: "its news?")
         out["big"] = bool(heavy)
         return out
@@ -97,9 +99,10 @@ def read(r, sym="", text=None, mcap_b=None, heavy=False):
             break
     out["named"] = [nm for tk, nm, rx in BUYERS if tk != sym and re.search(rx, text, re.I)]
     out["amount"], out["firm"] = amount(text), bool(re.search(ORDER, text, re.I))
+    out["multi"] = not out["amount"] and bool(re.search(MULTI_B, text, re.I))
     if out["firm"]:
         a = out["amount"]
-        out["big"] = (a >= BIG_AMOUNT or bool(mcap_b and a / (mcap_b * 1000) >= BIG_SHARE)) if a else bool(heavy)
+        out["big"] = (a >= BIG_AMOUNT or bool(mcap_b and a / (mcap_b * 1000) >= BIG_SHARE)) if a else bool(heavy or out["multi"])
     return out
 
 
@@ -110,5 +113,5 @@ def words(rd):
     if not rd or not (rd.get("topic") or rd.get("big")):
         return ""
     amt = rd.get("amount")
-    return ((rd.get("topic") or "a firm deal") + (f", ${amt / 1000:.1f}B" if amt and amt >= 1000 else f", ${amt:.0f}M" if amt else "")
+    return ((rd.get("topic") or "a firm deal") + (f", ${amt / 1000:.1f}B" if amt and amt >= 1000 else f", ${amt:.0f}M" if amt else ", multibillion-dollar" if rd.get("multi") else "")
             + (", buyer named: " + ", ".join(rd["named"][:3]) if rd.get("named") else "") + ("" if rd.get("big") else " (not a big deal: its own theme only)"))

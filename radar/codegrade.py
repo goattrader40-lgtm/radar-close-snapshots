@@ -875,7 +875,29 @@ KINDS = [("Analyst upgrade", r"\bupgrad"), ("Analyst downgrade", r"\bdowngrad"),
 # the reason an analyst gave, at the end of a headline ("..., Citing AI Game Development Tools"; "... Says AI Tools Could Spark a Game Boom")
 WHY_ANALYST = re.compile(r",?\s*\b(citing|cites|says|sees|amid|thanks to|due to)\b\s+(.{4,120})$", re.I)
 RANK = ["Takeover / sale talk", "FDA / trial", "Offering", "Deal / contract", "Buyback", "Settlement", "Investment", "Earnings", "Analyst upgrade",
-        "Analyst downgrade", "In the news", "Analyst note"]
+        "Analyst downgrade", "Acquisition", "In the news", "Analyst note"]
+# The company is the BUYER: "Acquisition", not "Takeover / sale talk" (the user, Dec 16 2026, STM: "usually if company buys
+# smaller player usually its a win for that company not the buyers stock.. logic is wrong... it has to map it correctly that
+# what caused the move"). STM gapped +8.5% on its Amazon Web Services laser supply deal (GlobeNewswire 1:15 AM: "... further
+# expands strategic engagement with Amazon Web Services to supply lasers at scale for cloud optical interconnect deployment
+# in AI data centers"); the code kept its 1:00 AM release "STMicroelectronics acquires laser capabilities from Almae ..."
+# as sale talk, the first kind, so the card showed no deal, no buyer and no Optics & CPO read-through. Now: the company
+# named at the start of the title (own_title) + a buying verb, and none of the words of a company being sold = its own
+# purchase: "Acquisition", ranked under every real cause (a deal, results, an analyst action) and over "In the news"; with
+# no other headline it is still the label. Sale talk stays for a company being bought, a buyout, a bid, a merger, a sale
+# explored. ASX the same day: "ASE Technology Subsidiary Acquires Assets from Advantest ..." read sale talk too.
+BUYS = re.compile(r"\b(?:acquires|to acquire|will acquire|has acquired|acquiring|agrees? to acquire|agreement to acquire|"
+                  r"(?:completes?|closes?|announces?|finali[sz]es?|completion of) (?:the |its |an? )?(?:\w+ ){0,2}acquisition of)\b", re.I)
+SOLD = re.compile(r"\bto be (?:acquired|bought|taken private)\b|\b(?:acquired|bought) by\b|\bacquisition by\b|buyout|takeover|take-private|taken private|"
+                  r"explor\w* (?:a )?sale|strategic alternatives|suitors?|\bbids?\b|\bmerg(?:er|es?|ing)\b|proposals?|\boffers?\b|unsolicited|"
+                  r"\breceiv\w+|\breject\w*|\btalks\b|approach\w*", re.I)
+
+
+def is_buyer(title, sym, name):
+    """the title says this company buys something: it is named at the start, with a buying verb after its name, and
+    nothing says a company is being sold"""
+    m = BUYS.search(title or "")
+    return bool(m) and not SOLD.search(title) and own_title(title[:m.start() + 1], sym, name)
 WHY = re.compile(r"what'?s (?:going on|happening)|why is|here'?s why|trading (?:higher|lower)|shares (?:rise|jump|surge|soar|climb|rebound|fall|drop|slide|sink|tumble)|"
                  r"stock is (?:surging|soaring|rising|gaining|falling|sliding)|(?:rebounds?|rall(?:y|ies)|jumps?|surges?|soars?) (?:\d|after|on)", re.I)
 NOISE = re.compile(r"inducement|equity awards? to|announces? (?:the )?(?:date|dates|timing)\b|release date|(?:conference|earnings) call\b|webcast|"
@@ -1058,6 +1080,8 @@ def best_headline(sym, name, arts, kinds=None):
         kind = "In the news" if OPINION.search(t) else next((k for k, rx in KINDS if re.search(rx, t, re.I)), "In the news")
         if kind == "Takeover / sale talk" and MASTER_AGR.search(t):
             kind = "Deal / contract"                    # an agreement between companies, not a sale of this one
+        elif kind == "Takeover / sale talk" and is_buyer(t, sym, name):
+            kind = "Acquisition"                        # its own purchase: not a sale of this company (STM Dec 16 2026)
         if kinds and kind not in kinds:
             continue
         # a deal with its dollar amount is the news of the day: before sale talk (HUT Dec 1 2026: "Hut 8 Signs $7.2 Billion
