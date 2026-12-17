@@ -132,7 +132,7 @@ alone.
   WSJ's "multibillion-dollar").
   FIRST CHECK: the next morning's News column and read-through card for a stock with an acquisition headline.
 - **LIVE (the user's "you need figure out what thmes it belongs to.. agree with your proposals", then "go live", Dec 16
-  2026 ~9:50 PM ET; built on test/frvo-grader, merged with main): four fixes from FRVO Dec 16** (9:01 AM release + 8-K
+  2026 ~9:50 PM ET; main d628d7c = test/frvo-grader merged with main): four fixes from FRVO Dec 16** (9:01 AM release + 8-K
   7.01 "Fervo Energy Secures $4.8 Billion Conditional Commitment from the U.S. Department of Energy to Fund 1 GW
   Expansion at Cape Station"; +9.2% at the 9:25 scan, closed +22.6%; market cap $4.9B; listed May 13 2026; in no
   theme; the user: "frvo today not in a red through and not in graders list either").
