@@ -421,7 +421,7 @@ def classify(fs, texts, direction, mcap, e=None):
         out.update(news="B" if direction == "up" else "C", catalyst="Positive trial data", reason=lead[:200], inflection="New business", inflection_score=5)
     elif any(gov_funding(tidy(x[1])[:700], mcap) for x in read):          # a government loan / grant / commitment (FRVO Dec 16 2026)
         url, t = next(x for x in read if gov_funding(tidy(x[1])[:700], mcap))
-        own = tidy(t)[:700]
+        own = re.sub(r"^Press Release [\d./-]+\s+", "", tidy(t)[:700])     # FRVO's exhibit began "Press Release 12.16.26 Fervo ..."
         g, v, share, note = gov_funding(own, mcap)
         if url:
             out["sources"] = ([url] + [u for u in out["sources"] if u != url])[:3]
