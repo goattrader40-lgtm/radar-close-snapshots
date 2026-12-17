@@ -339,6 +339,10 @@ alone.
   CPUs; Launches 143, Start days 89, 3-SETUPS 75. **The evening scan's own file (setups/latest.json, the Dec 16 scan)
   still has no SPCX row**: scanner/state.json kept it on 2-POOL (added Dec 11, first close back above the 50 EMA), so
   the Dec 17 evening scan shows it again. FIRST CHECK Thu Dec 17 evening: SPCX on 2-POOL in setups/latest.json.
+- Morning look (Thu Dec 17, 7:00 AM ET, the scheduled check-in; nothing run, nothing changed): setups/launch.json is
+  still the 9:48 PM ET rebuild (the Dec 16 close): SPCX on the watch lists and top leader of Space's Launch line (Space
+  #90/117), NVDA in AI Chips & CPUs, none of AAPL AMZN GOOG GOOGL MSFT NVDA on a list; live portal 0 page errors. The
+  evening check (SPCX on 2-POOL after the Dec 17 scan) is still open.
 - Not done: KRMN, BKSY and the other names keep their themes; BA, EMBJ, TXT, AXON, the gun makers and the parts names stay
   under "Aerospace & Defense · other".
 
