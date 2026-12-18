@@ -52,7 +52,16 @@ jobs:
                       print(f"{ex} list: attempt {attempt + 1} failed: {e}")
                       time.sleep(10)
               if not rows:
-                  sys.exit(f"could not download the {ex} list")
+                  # Nasdaq's list did not answer (Dec 17-18 2026: every try timed out, no close was saved and the next
+                  # morning's pre-market gaps were measured from the close before): use the stocks of the last saved close
+                  try:
+                      syms = {r["symbol"] for r in json.load(open("close/latest.json"))["rows"]}
+                  except Exception:
+                      syms = set()
+                  if len(syms) < 2000:
+                      sys.exit(f"could not download the {ex} list")
+                  print(f"could not download the {ex} list: using the {len(syms)} stocks of the last saved close")
+                  break
               for r in rows:
                   try:
                       mc = float(r.get("marketCap") or 0)
