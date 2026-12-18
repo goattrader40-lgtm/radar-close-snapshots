@@ -516,7 +516,8 @@ def rt_refresh():
     la = os.path.join(OUT, "launch.json")
     r = sh(sys.executable, os.path.join(HERE, "readthrough.py"), "--refresh", p, news or "-", os.path.join(OUT, "base_themes.json"),
            la if os.path.exists(la) else "-", os.path.join(OUT, "base_stocks.json"), "--earnings=" + (rt_file("earnings.json") or "-"),
-           "--events=" + (rt_file("events.json") or "-"), "--live=" + os.path.join(OUT, "live.json"), *(["--reread"] if reread else []), check=False)
+           "--events=" + (rt_file("events.json") or "-"), "--live=" + os.path.join(OUT, "live.json"), "--at=" + now().strftime("%H:%M"),
+           *(["--reread"] if reread else []), check=False)
     txt = (r.stdout or r.stderr).strip()
     if r.returncode or not txt.endswith("same"):
         log("read-through:", txt[-400:])
