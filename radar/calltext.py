@@ -88,7 +88,8 @@ WEAK = [
                               r" (the |our |their |near[- ]term |short[- ]term |current |customer |consumer |end[- ]market |overall |industry |unit |bit )*demand\b"),
     ("demand under pressure", r"\bdemand (is |was |has been |have been |are |were |being |getting )+(negatively |adversely )?(impacted|affected|pressured|hurt|hit)\b"),
     ("demand headwinds", r"\bheadwinds?\b[^.]{0,80}\b(demand|orders|bookings|spending)\b|\b(demand|orders|bookings|spending)\b[^.]{0,60}\bheadwinds?\b|"
-                         r"\bnear[- ]term (demand )?(headwinds?|pressures?|weakness|softness)\b"),
+                         r"\bnear[- ]term demand (headwinds?|pressures?|weakness|softness)\b"),      # with "demand": Oracle's "near-term pressure from the
+                                                                                   # ramp-up of projects" (Dec 14 2026) is about margins
     # the outlook cut or missed, a downturn (RH Dec 10 2026: "falling short of the 5.5% midpoint of our guidance", "this sharp
     # and sudden downturn", "prudent to lower our expectations"; its call counted one weak statement = mixed)
     ("outlook lowered", r"\b(lower(ed|ing)?|reduc(e|ed|ing)|cut(ting)?|trimm(ed|ing)|revis(e|ed|ing) down(ward)?) (our|the|its) (full[- ]year |fiscal[- ]year |annual |quarterly |fourth[- ]quarter |q[1-4] |revenue |sales |earnings |growth |fy ?\d* ?)*(expectations?|outlook|guidance|forecasts?|targets?)\b"),
