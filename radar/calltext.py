@@ -87,7 +87,7 @@ WEAK = [
     ("demand under pressure", r"(?<!positively )(?<!favorably )\b(affect(s|ed|ing)|impact(s|ed|ing)|weigh(s|ed|ing) on|pressur(e|es|ed|ing)|hurt(s|ing)?|dampen(s|ed|ing)?|hold(s|ing)? back|held back)\b"
                               r" (the |our |their |near[- ]term |short[- ]term |current |customer |consumer |end[- ]market |overall |industry |unit |bit )*demand\b"),
     ("demand under pressure", r"\bdemand (is |was |has been |have been |are |were |being |getting )+(negatively |adversely )?(impacted|affected|pressured|hurt|hit)\b"),
-    ("demand headwinds", r"\bheadwinds?\b[^.]{0,80}\b(demand|orders|bookings|shipments|spending)\b|\b(demand|orders|bookings|shipments|spending)\b[^.]{0,60}\bheadwinds?\b|"
+    ("demand headwinds", r"\bheadwinds?\b[^.]{0,80}\b(demand|orders|bookings|spending)\b|\b(demand|orders|bookings|spending)\b[^.]{0,60}\bheadwinds?\b|"
                          r"\bnear[- ]term (demand )?(headwinds?|pressures?|weakness|softness)\b"),
     # the outlook cut or missed, a downturn (RH Dec 10 2026: "falling short of the 5.5% midpoint of our guidance", "this sharp
     # and sudden downturn", "prudent to lower our expectations"; its call counted one weak statement = mixed)
@@ -244,6 +244,11 @@ def spoken(turns):
     return out
 
 
+# a headwind in a comparison with last year is arithmetic, not demand (Nike Dec 17 2026: "second quarter revenues in the prior
+# year included approximately 400 basis points of headwinds associated with increased wholesale shipments")
+COMP = re.compile(r"\bbasis points?\b|\bbps\b|\bprior[- ]year\b|\byear[- ]ago\b|\blast year\b|\bcomparisons?\b|\bcomps?\b|\bforeign (exchange|currency)\b|\bfx\b|\bcurrency\b", re.I)
+
+
 def negated(s, at):
     return bool(NEG.search(s[max(0, at - 40):at]))
 
@@ -259,6 +264,8 @@ def demand_of(sents, all_hits=False):
         for side, pats in (("strong", STRONG), ("weak", WEAK)):
             for name, p in pats:
                 m = re.search(p, s, re.I)
+                if m and name == "demand headwinds" and COMP.search(s):
+                    continue                  # a comparison's headwind, not demand
                 if m and not negated(s, m.start()):
                     hit[side].append((name, s, who)); break
     ns, nw = len(hit["strong"]), len(hit["weak"])
@@ -321,7 +328,7 @@ def soft_of(sents, W, me=""):
             pats = [re.compile(p, re.I) for p in spec.get("find") or []]
             best, n = None, 0
             for s, who in sents:
-                hits = [m for rx in weak for m in rx.finditer(s) if not negated(s, m.start())]
+                hits = [m for (nm_, _), rx in zip(WEAK, weak) for m in rx.finditer(s) if not negated(s, m.start()) and not (nm_ == "demand headwinds" and COMP.search(s))]
                 if not hits or any(m for rx in strong for m in rx.finditer(s) if not negated(s, m.start())):
                     continue
                 ws = [m for p in pats for m in p.finditer(s) if not VERSUS.search(s[max(0, m.start() - 24):m.start()])]
