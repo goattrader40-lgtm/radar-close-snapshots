@@ -324,9 +324,15 @@ def build(pm_rows, news, themes, launch, stocks, earn_rows=None, events=None, da
         cards = find(pm_rows, nw, themes, ls, mcap=mc, leaders=ld)
         # the same map on the way down: a heavyweight down 5%+ on its report or deal news (the user, Dec 11 2026: "2# do that")
         cards += find_down(pm_rows, nw, themes, ls, mcap=mc, leaders=ld)
-    rep = reported_for(earn_rows, day, events) if earn_rows or events else {}
-    add_reads(cards, rep, pm_rows, ls)
-    return cards, (reports_of(rep, cards, themes, pm_rows, ls) if rep else {"rows": [], "mixed": []})
+    reports = {"rows": [], "mixed": []}
+    try:                                           # never at the cost of the cards
+        rep = reported_for(earn_rows, day, events) if earn_rows or events else {}
+        add_reads(cards, rep, pm_rows, ls)
+        if rep:
+            reports = reports_of(rep, cards, themes, pm_rows, ls)
+    except Exception as e:
+        print(f"read-through, the reports: {e!r}", file=sys.stderr)
+    return cards, reports
 
 
 def names(t, down=False):
