@@ -21,7 +21,8 @@ What is read, from MANAGEMENT's words only (the operator and the analysts' quest
      constrained, can't meet demand, record backlog / bookings / orders. Weak = weak / soft / slowing demand, softness,
      inventory digestion / destocking, push-outs, order cancellations, longer sales cycles, cautious customers, paused
      orders, and (Dec 18 2026) near-term headwinds: something named as affecting / weighing on demand, a headwind to
-     demand or orders, a weak consumer or end market. A statement with "no" / "not" just before it is skipped.
+     demand or orders (not one in a comparison with last year, in basis points or from currency), a weak consumer or end
+     market. A statement with "no" / "not" just before it is skipped.
      "strong" = 1+ strong statement and NO weak one; "weak" = 2+ weak statements and no strong one; both kinds in one
      call, or a single weak statement = "mixed" (the user, Dec 18 2026, on Micron's call of Dec 17: four "demand exceeds
      supply" sentences for 2027 and the CEO naming near-term headwinds, "more so in NAND versus DRAM"; the call read
