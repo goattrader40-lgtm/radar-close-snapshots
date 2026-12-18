@@ -26,7 +26,8 @@ With the code's news of the day too (codegrade.json, else pmnews.json) it adds "
 (radar/readthrough.py: a stock gapping on its own news, its theme's peers and the other themes its news speaks for; the user,
 Dec 1 2026, BE's SpaceX order), which the portal shows as the News read-through card. launch.json marks the listed stocks.
 With earnings.json and events.json after it ("-" = none), a card of a stock that has just reported carries its report read
-("er": Bullish / Mixed / Bearish from the report's facts, no price; the user, Dec 18 2026).
+("er": Bullish / Mixed / Bearish from the report's facts, no price) and what its call names as weak ("soft"), and the
+reports with no card are listed ("reports"; the user, Dec 18 2026: "it has to be premarket").
   python3 radar/pmlive.py <stocks.json> <out.json> [themes.json [news.json [launch.json|- [earnings.json|- [events.json|-]]]]]
 """
 import os
@@ -192,34 +193,23 @@ def main():
                 print(theme_event.line(e, got), file=sys.stderr)
         except Exception as e:
             print(f"theme events: {e}", file=sys.stderr)
-    read = []
+    read, reports = [], {"rows": [], "mixed": []}
     if len(sys.argv) > 4:                                         # the news read-through of this scan (never stops the scan)
         try:
             import readthrough
-            cg = json.load(open(sys.argv[4]))
-            if cg.get("day") == now.date().isoformat():
-                th = json.load(open(sys.argv[3]))
-                la = json.load(open(sys.argv[5])) if len(sys.argv) > 5 and sys.argv[5] != "-" else None
-                ls = readthrough.listed_of(la) if la else set()
-                read = readthrough.find(got, readthrough.load_news(cg), th.get("themes", []) if isinstance(th, dict) else th, ls,
-                                        mcap={r["symbol"]: r.get("mcap_b") for r in stocks}, leaders=readthrough.leaders_of(la) if la else None)
-                # the same map on the way down: a heavyweight down 5%+ on its report or deal news (the user, Dec 11 2026: "2# do that")
-                read += readthrough.find_down(got, readthrough.load_news(cg), th.get("themes", []) if isinstance(th, dict) else th, ls,
-                                              mcap={r["symbol"]: r.get("mcap_b") for r in stocks}, leaders=readthrough.leaders_of(la) if la else None)
-                # each card of a stock that has just reported carries its report read, facts only (the user, Dec 18 2026:
-                # "i wanted at least reading of bearish or bullish"): argv 6 = earnings.json, argv 7 = events.json, "-" = none
-                ld_ = lambda i: json.load(open(sys.argv[i])) if len(sys.argv) > i and sys.argv[i] != "-" and os.path.exists(sys.argv[i]) else None
-                try:
-                    rep = readthrough.reported_for((ld_(6) or {}).get("rows"), now.date().isoformat(), ld_(7))
-                    readthrough.add_reads(read, rep)
-                except Exception as e:
-                    print(f"read-through, the report read: {e}", file=sys.stderr)
-                for c in read:
-                    print(f"read-through: {c['sym']} {c['chg']:+.1f}% {readthrough.line(c)}", file=sys.stderr)
+            # argv: 3 themes, 4 the code's news, 5 launch.json, 6 earnings.json, 7 events.json; "-" = none
+            ld_ = lambda i: json.load(open(sys.argv[i])) if len(sys.argv) > i and sys.argv[i] != "-" and os.path.exists(sys.argv[i]) else None
+            th = json.load(open(sys.argv[3]))
+            # the cards (a stock gapping on its own news, its peers, the read-through, both ways), each reporter's read on its
+            # card, the reports with no card and what a call names as weak (the user, Dec 18 2026: all of it before the open)
+            read, reports = readthrough.build(got, ld_(4), th.get("themes", []) if isinstance(th, dict) else th, ld_(5), stocks,
+                                              (ld_(6) or {}).get("rows"), ld_(7), now.date().isoformat())
+            for c in read:
+                print(f"read-through: {c['sym']} {c['chg']:+.1f}% {readthrough.line(c)}", file=sys.stderr)
         except Exception as e:
             print(f"read-through: {e}", file=sys.stderr)
     json.dump({"saved_at": now.isoformat(timespec="seconds"), "date": now.date().isoformat(), "scanned": len(syms),
-               "events": events, "readthrough": read, "vol_asof": vol_asof.strftime("%H:%M") if vol_asof else None, "vol_source": "alpaca sip" if vols else "none", "quotes": len(quotes),
+               "events": events, "readthrough": read, "reports": reports, "vol_asof": vol_asof.strftime("%H:%M") if vol_asof else None, "vol_source": "alpaca sip" if vols else "none", "quotes": len(quotes),
                "rows": got}, open(out_p, "w"), separators=(",", ":"))
     print(json.dumps({"saved_at": now.isoformat(timespec="seconds"), "scanned": len(syms), "with_premarket": len(got),
                       "with_volume": sum(1 for r in got.values() if r[3]), "yahoo_quotes": len(quotes), "vol_asof": vol_asof.strftime("%H:%M") if vol_asof else None,

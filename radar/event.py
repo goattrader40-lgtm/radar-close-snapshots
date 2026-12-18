@@ -33,6 +33,9 @@ price and volume makes me decide, new direct link, fundamental news helps convic
               their price targets by 8:20 the next morning and MU opened 7% lower; the user: "mu reading is wrong") two
               more facts are in the score: a call that speaks of strong AND weak demand is mixed (no point), and 3+
               analysts cutting their target with none raising takes 2 points (radar/targets.py, "pt" on the event).
+              And what the call names as WEAK, by product, is shown with its sellers ("call.soft": NAND flash -> SNDK,
+              SIMO, SKHY; radar/calltext.py soft_of, theme_words.json "products"; the user: "sndk weakness should have
+              been in news read through come on its simple mapping"), whatever the read: a warning, not a short.
               LOSERS are named only while the bellwether itself is down 3%+ on the report (the user: "mainly we focus on
               winner / if its gap down then losers with it"; Costco Dec 10 2026: a revenue miss of 0.9% alone named DLTR
               and DG, +2.3% and +2.5%): the page decides it from the live move (docs/index.html EV_LOSE_GAP).
@@ -761,7 +764,10 @@ def build(bw, earn, S, prev, now, force=(), themes=None, W=None):
         if not linked:
             continue
         verdict, wins = winners_of(B, row, S, themes, xall, leaders, tight=tight) if status == "out" else (None, [])
-        mv = yahoo_moves([B] + sorted(set(linked) | {x for g in wins for x, _ in g["stocks"]}), now, errors)
+        # what the call names as weak, by product, with its sellers (radar/calltext.py soft_of; the user, Dec 18 2026: Micron's
+        # call -> Sandisk): shown on the card whatever the read, a warning
+        soft = [q for q in (call.get("soft") or []) if q.get("stocks")]
+        mv = yahoo_moves([B] + sorted(set(linked) | {x for g in wins for x, _ in g["stocks"]} | {x for q in soft for x in q["stocks"] if x in S}), now, errors)
         if not mv and old.get("moves"):
             mv = old["moves"]
         links, alerts, themes_, lead = assemble(B, m2, row, S, said2, heard, mv, status, named, first)
@@ -770,7 +776,7 @@ def build(bw, earn, S, prev, now, force=(), themes=None, W=None):
                        "result": lead_words(m, said, row) if status == "out" else "", "read": row.get("read") if status == "out" else None,
                        "auto": bool(m.get("auto")), "home": m.get("home") or [], "fastest": fastest(m, said) if status == "out" else [],
                        "verdict": verdict, "winners": wins,
-                       "call": {k: call.get(k) for k in ("url", "title", "when", "demand") if call.get(k)} if call.get("url") else None,
+                       "call": {k: call.get(k) for k in ("url", "title", "when", "demand", "soft") if call.get(k)} if call.get("url") else None,
                        # the analysts' price targets after the report (radar/targets.py, on the Earnings tab's row; Dec 18 2026)
                        "pt": {k: (row.get("pt") or {}).get(k) for k in ("cuts", "raises", "q")} if status == "out" and row.get("pt") else None,
                        "themes_said": xsaid, "filed": filed, "docs": docs, "said_all": said, "named": named, "heard_all": heard, "feed_n": feed_n, "own_row": bool(row.get("own")),

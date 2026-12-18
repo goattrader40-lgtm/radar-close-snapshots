@@ -694,6 +694,47 @@
    "\\bcopper\\b"
   ]
  },
+ "_products_note": "'products': the products inside a theme and the stocks that sell each, for the earnings call's WEAK-SPOT rule (radar/calltext.py soft_of; the user, Dec 18 2026, on Micron's call of Dec 17: 'sndk weakness should have been in news read through come on its simple mapping china inventory pc and excess chinese inventory nand'). A management sentence with a weak-demand statement that names a product (not the one after 'versus' / 'than') marks that product weak: its sellers are listed on the reporter's Event card and its News read-through card as a warning ('Weak on the call: NAND flash -> SNDK'). The stocks are written by hand, the purest seller first; the reporter itself is left out. Micron: export controls, the consumer and China named as hitting near-term demand, 'certainly more so in NAND versus DRAM' -> NAND flash: Sandisk (NAND only), then Silicon Motion (NAND controllers), SK hynix and Micron (DRAM and NAND). Western Digital and Seagate sell hard drives, not NAND (Sandisk was split from Western Digital in 2025).",
+ "products": {
+  "Memory & Storage": {
+   "NAND flash": {
+    "find": [
+     "\\bnand\\b",
+     "flash memory",
+     "\\bssds?\\b",
+     "solid[- ]state drives?"
+    ],
+    "stocks": [
+     "SNDK",
+     "SIMO",
+     "SKHY",
+     "MU"
+    ]
+   },
+   "DRAM and HBM": {
+    "find": [
+     "\\bdram\\b",
+     "\\bhbm",
+     "high-bandwidth memory"
+    ],
+    "stocks": [
+     "MU",
+     "SKHY"
+    ]
+   },
+   "hard drives": {
+    "find": [
+     "hard (disk )?drives?",
+     "\\bhdds?\\b",
+     "nearline"
+    ],
+    "stocks": [
+     "STX",
+     "WDC"
+    ]
+   }
+  }
+ },
  "generic": {
   "revenue": {
    "label": "revenue",

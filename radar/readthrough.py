@@ -39,15 +39,18 @@ read through"; "2# do that"), the same map on the way down (find_down):
 A smaller company's gap down reads through nothing (its own trouble); an offering, an analyst note, a leadership change
 or a drug item neither.
 Since Dec 18 2026 (the user, on BlackBerry's report of Dec 17: flat before the open, +8.7% on the day, in no theme: "bb is
-no where"; "i wanted at least reading of bearish or bullish"):
+no where"; "i wanted at least reading of bearish or bullish"; "after open i dont need it it has to be premarket ... i only
+check premarket arnd 845"), all of it before the open, with every pre-market scan:
   the report read   every card of a stock that has just reported carries the Earnings tab's read of the report from its
                     facts only, no price ("er": Bullish 4, with its why), as on the Event card
-  after the open    a stock that reported since the last close and is up OPEN_GAP (5%)+ on the day on OPEN_VOL (2x)+ the
-                    usual volume for the time of day gets a card then ("open": true, find_open), with its report read, its
-                    theme's stocks up PEER_MIN+ and, for a heavyweight, its chain's other themes up RT_MIN+ (live moves). A
-                    stock in no theme, or with nobody moving with it, shows anyway ("alone"): the read is the point
-  read again        the pre-market cards are built again after the open with the code's news as it stands then (refresh):
-                    Micron's red card of Dec 18 was never shown, the last scan (9:27:38) ran a minute before its news was read
+  the reports       a stock that reported since the last close and has NO card (no 5% gap, or nobody moving with it) is
+                    listed under the cards with its report read ("reports": BlackBerry -0.1% before the open, Bullish);
+                    the mixed reads as one line of tickers
+  weak on the call  (the user, on Micron's call of Dec 17: "sndk weakness should have been in news read through come on
+                    its simple mapping china inventory pc and excess chinese inventory nand"): the products the
+                    reporter's call names as weak (radar/calltext.py soft_of, theme_words.json "products") with their
+                    sellers and their pre-market moves ("soft": NAND flash -> SNDK -7.2%, SKHY -5.3%), on its card or
+                    its line of the reports. A warning, not a short.
 A stock is "listed" when it is on Launches, START DAYS, 3-SETUPS or a Watchlist list (launch.json): marked, not ranked.
 Nothing here changes a grade, a list or a rule: radar/newsgap.py adds one line to the NEWS GAP alert, radar/pmlive.py puts
 the cards into premarket_live.json ("readthrough") for the Pre-market tab.
@@ -69,8 +72,7 @@ STAR_MAX = 4         # leaders starred on a theme's line
 NAMES = 4            # names of a theme in the alert line: its leaders, then its biggest movers
 RT_MAX = 14          # stocks kept of a read-through theme (the card shows them all; the alert line its top 2)
 NO_OWN = ("No company news", "Sector move", "Earlier news")
-OPEN_GAP = 5.0       # after the open: a stock that has just reported, up this much on the day, %
-OPEN_VOL = 2.0       # ... on this volume pace for the time of day (live.json's relative volume at time)
+CLEAR = ("Strong bullish", "Bullish", "Somewhat bearish", "Bearish")     # the reads a report gets a line of its own for
 
 
 def chains(path=None):
@@ -242,12 +244,12 @@ def find_down(pm_rows, news, themes, listed=(), ch=None, mcap=None, leaders=None
     return sorted(out, key=lambda c_: c_["chg"])
 
 
-# ───────── the report read on a card, and the cards after the open (Dec 18 2026) ─────────
+# ───────── the report read, the reports with no card, the call's weak products (Dec 18 2026) ─────────
 def reported_for(earn_rows, day, events=None):
-    """{SYM: {"er": the report read, "url": its release}}: the reports the session `day` reacts to (out before its open or
-    after the close before). The Earnings tab's rows, and the bellwethers that are not on the tab (radar-data events.json: a
-    card's own row, e.g. Darden; their read is the Event card's verdict). The read = the report's facts only, no price
-    (radar/earnings.py score; the Event card's rule, Dec 11 2026)"""
+    """{SYM: {"er": the report read, "url": its release, "soft": the products its call names as weak}}: the reports the
+    session `day` reacts to (out before its open or after the close before). The Earnings tab's rows, and the bellwethers
+    that are not on the tab (radar-data events.json: a card's own row, e.g. Darden; their read is the Event card's verdict).
+    The read = the report's facts only, no price (radar/earnings.py score; the Event card's rule, Dec 11 2026)"""
     import earnings as E
     out = {}
     for r in earn_rows or []:
@@ -255,110 +257,76 @@ def reported_for(earn_rows, day, events=None):
             if r.get("reported") and r.get("when") in ("bmo", "amc") and E.reaction_day(r) == day:
                 read, pts, why = E.score(dict(r, move_after=False, move=None))
                 if read:
-                    out[r["sym"]] = {"er": {"read": read, "points": pts, "why": why}, "url": r.get("rel_url") or ""}
+                    out[r["sym"]] = {"er": {"read": read, "points": pts, "why": why}, "url": r.get("rel_url") or "",
+                                     "soft": (r.get("call") or {}).get("soft") or []}
         except Exception:
             continue
     for ev in (events or {}).get("events") or []:
         v = ev.get("verdict") or {}
         if ev.get("sym") not in out and ev.get("kind") == "earnings" and ev.get("status") == "out" and ev.get("react_day") == day and v.get("read"):
             out[ev["sym"]] = {"er": {"read": v["read"], "points": v.get("points"), "why": v.get("why") or ""},
-                              "url": next((d.get("url") for d in ev.get("docs") or [] if d.get("url")), "")}
+                              "url": next((d.get("url") for d in ev.get("docs") or [] if d.get("url")), ""), "soft": []}
     return out
 
 
-def add_reads(cards, rep):
-    """each card of a stock that has just reported gets its report read ("er")"""
+def soft_lines(soft, pm_rows, listed=()):
+    """the call's weak products with their sellers' pre-market moves: [{"product", "theme", "text", "who", "stocks": [[SYM,
+    change % or None, listed], ...]}]. Every seller is shown, moving or not: the reader judges"""
+    chg = lambda x: pm_rows[x][1] if pm_rows.get(x) and pm_rows[x][1] is not None else None
+    return [{"product": q.get("product"), "theme": q.get("theme"), "text": q.get("text") or "", "who": (q.get("who") or "").split(" · ")[0],
+             "stocks": [[x, chg(x), x in listed] for x in q.get("stocks") or []]} for q in soft or [] if q.get("stocks")]
+
+
+def add_reads(cards, rep, pm_rows=None, listed=()):
+    """each card of a stock that has just reported gets its report read ("er") and its call's weak products ("soft")"""
     for c in cards:
         e = rep.get(c.get("sym"))
+        c.pop("er", None); c.pop("soft", None)
         if e:
             c["er"] = e["er"]
-        else:
-            c.pop("er", None)
+            sl = soft_lines(e.get("soft"), pm_rows or {}, listed)
+            if sl:
+                c["soft"] = sl
     return cards
 
 
-def find_open(live_rows, rep, themes, listed=(), ch=None, mcap=None, leaders=None, have=(), at=""):
-    """the cards after the open: [card, ...] for the stocks of `rep` (reported_for) not in `have`, up OPEN_GAP+ on the day on
-    OPEN_VOL+ the usual volume for the time of day. A card is find()'s with "open": True, "at": the time, "vol": the pace,
-    "er": the report read; its peers and read-through are measured on the live moves. live_rows = live.json's rows
-    ([price, change %, volume, time, relative volume at time, ...])"""
-    ch = chains() if ch is None else ch
+def reports_of(rep, cards, themes, pm_rows, listed=()):
+    """the reports with no card -> {"rows": [{"sym", "chg", "er", "url", "themes", "listed", "soft"}], "mixed": [[SYM, change %],
+    ...]}: a line each for a clear read (CLEAR) or a call that names a weak product, the most bullish first; the mixed
+    reads as tickers only. chg = the pre-market change (None = no pre-market trade yet)"""
+    have = {c["sym"] for c in cards}
     mem = {t["theme"]: (t.get("members") or "").split() for t in themes if t.get("theme")}
-    chg = lambda s: live_rows[s][1] if live_rows.get(s) and live_rows[s][0] is not None and live_rows[s][1] is not None else None
-    lead_of = lambda t: (leaders or {}).get(t) if leaders is not None else None
-    out = []
+    chg = lambda x: pm_rows[x][1] if pm_rows.get(x) and pm_rows[x][1] is not None else None
+    rows, mixed = [], []
     for sym, e in rep.items():
-        row = live_rows.get(sym)
-        c, rv = chg(sym), (row[4] if row and len(row) > 4 else None)
-        if sym in have or c is None or c < OPEN_GAP or rv is None or rv < OPEN_VOL:
+        if sym in have:
             continue
-        er = e["er"]
-        mine = [t for t, m in mem.items() if sym in m]
-        heavy = bool(mcap) and ((mcap.get(sym) or 0) >= BIG_CAP or any(sym in sorted(mem[t], key=lambda x: -(mcap.get(x) or 0))[:TOP_N] for t in mine))
-        peers = []
-        for t in mine:
-            got, st_ = ranked([(chg(x), x) for x in mem[t] if x != sym and (chg(x) or 0) >= PEER_MIN], lead_of(t))
-            if got:
-                peers.append({"theme": t, "stocks": [[x, v, x in listed, x in rep] for v, x in got], "stars": st_ or 0})
-        want, name = [], None
-        for k in ch if heavy else []:               # a heavyweight's results speak for its chain, as before the open
-            if set(k.get("themes") or []) & set(mine):
-                want += k["themes"]
-                name = name or k["name"]
-        read, seen, done = [], {sym} | {x[0] for p_ in peers for x in p_["stocks"]}, set()
-        for t in want:
-            if t in mine or t not in mem or t in done:
-                continue
-            done.add(t)
-            got, st_ = ranked([(chg(x), x) for x in mem[t] if x not in seen and (chg(x) or 0) >= RT_MIN], lead_of(t))
-            got = got[:RT_MAX]
-            seen |= {x for _, x in got}
-            if got:
-                read.append({"theme": t, "stocks": [[x, v, x in listed] for v, x in got], "why": "chain", **({} if st_ is None else {"stars": st_})})
-        url = e.get("url") or ""
-        out.append({"sym": sym, "chg": c, "news": "Earnings: " + er["why"], "url": url if str(url).startswith("https://") else "", "own": True,
-                    "kind": "earnings", "what": "its earnings report, running after the open" + (": from one of its theme's largest stocks" if heavy and mine else ""),
-                    "named": [], "big": heavy, "peers": peers, "chain": name if read else None, "read": read,
-                    "open": True, "at": at, "vol": rv, "er": er,
-                    **({} if peers or read else {"alone": "no theme" if not mine else "theme quiet"})})
-    return sorted(out, key=lambda c_: -c_["chg"])
+        sl = soft_lines(e.get("soft"), pm_rows, listed)
+        if e["er"]["read"] in CLEAR or sl:
+            url = e.get("url") or ""
+            rows.append({"sym": sym, "chg": chg(sym), "er": e["er"], "url": url if str(url).startswith("https://") else "",
+                         "themes": [t for t, m in mem.items() if sym in m], "listed": sym in listed, **({"soft": sl} if sl else {})})
+        else:
+            mixed.append([sym, chg(sym)])
+    rows.sort(key=lambda r: (-(r["er"].get("points") or 0), r["sym"]))
+    return {"rows": rows, "mixed": sorted(mixed)}
 
 
-def shape(c):
-    """what a card says, without its prices: a card is written again only when this changes (the page shows the live moves)"""
-    er = c.get("er") or {}
-    return [c.get("sym"), c.get("dir"), c.get("news"), er.get("read"), er.get("points"), c.get("alone"), c.get("chain"),
-            [[p_["theme"], sorted(x[0] for x in p_["stocks"])] for p_ in c.get("peers") or []],
-            [[t["theme"], sorted(x[0] for x in t["stocks"])] for t in c.get("read") or []]]
-
-
-def refresh(pm, news, themes, launch, stocks, earn_rows=None, live=None, reread=False, now_hm="", events=None):
-    """premarket_live.json's cards after the open -> (the cards, changed?): the pre-market cards built again with the news as
-    it stands (reread), every card's report read, and the cards after the open (from 9:35; their theme lines follow the live
-    moves; a card once shown stays for the day, with the time it first showed)"""
-    was = pm.get("readthrough") or []
-    pre, opn = [c for c in was if not c.get("open")], [c for c in was if c.get("open")]
+def build(pm_rows, news, themes, launch, stocks, earn_rows=None, events=None, day=""):
+    """one pre-market scan's read-through -> (cards, reports): the cards of the stocks gapping on news (find, find_down; none
+    without the code's news of `day`), each reporter's read on its card, and the reports with no card (radar/pmlive.py)"""
     ls = listed_of(launch) if launch else set()
     ld = leaders_of(launch) if launch else None
     mc = {r["symbol"]: r.get("mcap_b") for r in stocks or []}
-    day = pm.get("date")
-    if reread and news and news.get("day") == day and pm.get("rows"):
+    cards = []
+    if news and news.get("day") == day:
         nw = load_news(news)
-        pre = find(pm["rows"], nw, themes, ls, mcap=mc, leaders=ld) + find_down(pm["rows"], nw, themes, ls, mcap=mc, leaders=ld)
+        cards = find(pm_rows, nw, themes, ls, mcap=mc, leaders=ld)
+        # the same map on the way down: a heavyweight down 5%+ on its report or deal news (the user, Dec 11 2026: "2# do that")
+        cards += find_down(pm_rows, nw, themes, ls, mcap=mc, leaders=ld)
     rep = reported_for(earn_rows, day, events) if earn_rows or events else {}
-    if rep:
-        add_reads(pre, rep)
-    if live and live.get("session") == day and live.get("rows") and rep and now_hm >= "09:35":
-        old = {c["sym"]: c for c in opn}
-        new = {c["sym"]: c for c in find_open(live["rows"], rep, themes, ls, mcap=mc, leaders=ld, have={c["sym"] for c in pre}, at=now_hm)}
-        for sym, c in new.items():
-            if sym in old:
-                c["at"] = old[sym].get("at") or c["at"]
-                if shape(c) == shape(old[sym]):
-                    new[sym] = old[sym]                # the same card: only its prices moved
-        opn = [new.get(c["sym"], c) for c in opn] + [c for sym, c in new.items() if sym not in old]
-    cards = pre + opn
-    return cards, json.dumps(cards, sort_keys=True) != json.dumps(was, sort_keys=True)
+    add_reads(cards, rep, pm_rows, ls)
+    return cards, (reports_of(rep, cards, themes, pm_rows, ls) if rep else {"rows": [], "mixed": []})
 
 
 def names(t, down=False):
@@ -408,27 +376,27 @@ def _load(p):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "--refresh":
-        # python3 radar/readthrough.py --refresh <premarket_live.json> <news.json | -> <themes.json> <launch.json | -> <stocks.json>
-        #         [--earnings=earnings.json] [--events=events.json] [--live=live.json] [--reread] [--at=HH:MM]
-        # (the day job, after the open)
-        import datetime, zoneinfo
+    if len(sys.argv) > 1 and sys.argv[1] == "--build":
+        # a replay of one saved pre-market scan, as radar/pmlive.py builds it (a test; nothing is written):
+        # python3 radar/readthrough.py --build <premarket_live.json> <news.json | -> <themes.json> <launch.json | -> <stocks.json>
+        #         [--earnings=earnings.json] [--events=events.json]
         opts = {a.split("=")[0]: (a.split("=", 1)[1] if "=" in a else "1") for a in sys.argv[2:] if a.startswith("--")}
         args = [a for a in sys.argv[2:] if not a.startswith("--")]
         pm, th = json.load(open(args[0])), json.load(open(args[2]))
         th = th.get("themes", []) if isinstance(th, dict) else th
-        ej = _load(opts.get("--earnings")) or {}
-        at = opts.get("--at") or datetime.datetime.now(zoneinfo.ZoneInfo("America/New_York")).strftime("%H:%M")
-        cards, changed = refresh(pm, _load(args[1]), th, _load(args[3]), _load(args[4]) or [], ej.get("rows"), _load(opts.get("--live")),
-                                 "--reread" in opts, at, _load(opts.get("--events")))
-        if changed:
-            pm["readthrough"], pm["read_at"] = cards, at
-            json.dump(pm, open(args[0] + ".tmp", "w"), separators=(",", ":"))
-            os.replace(args[0] + ".tmp", args[0])
+        cards, reports = build(pm["rows"], _load(args[1]), th, _load(args[3]), _load(args[4]) or [], (_load(opts.get("--earnings")) or {}).get("rows"),
+                               _load(opts.get("--events")), pm.get("date"))
         for c_ in cards:
-            print(c_["sym"], f"{c_['chg']:+.1f}%", "| after the open" if c_.get("open") else "| DOWN" if c_.get("dir") == "down" else "|",
-                  (c_.get("er") or {}).get("read") or "-", "| peers:", [(p_["theme"], len(p_["stocks"])) for p_ in c_["peers"]], "| read:", [t["theme"] for t in c_["read"]])
-        print("read-through:", len(cards), "cards,", "changed" if changed else "same")
+            print(c_["sym"], f"{c_['chg']:+.1f}%", "| DOWN" if c_.get("dir") == "down" else "|", (c_.get("er") or {}).get("read") or "-",
+                  "| peers:", [(p_["theme"], len(p_["stocks"])) for p_ in c_["peers"]], "| read:", [t["theme"] for t in c_["read"]],
+                  "| weak on the call:", [(q["product"], q["stocks"]) for q in c_.get("soft") or []])
+        for r_ in reports["rows"]:
+            print("report:", r_["sym"], r_["chg"], "|", r_["er"]["read"], r_["er"]["points"], "|", r_["er"]["why"][:90], "| themes:", r_["themes"] or "none",
+                  "| weak on the call:", [(q["product"], q["stocks"]) for q in r_.get("soft") or []])
+        print("mixed reports:", reports["mixed"])
+        if "--out" in opts:
+            pm["readthrough"], pm["reports"] = cards, reports
+            json.dump(pm, open(opts["--out"], "w"), separators=(",", ":"))
         sys.exit(0)
     pm, cg, th = (json.load(open(p)) for p in sys.argv[1:4])
     th = th.get("themes", []) if isinstance(th, dict) else th

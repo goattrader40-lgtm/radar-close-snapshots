@@ -36,6 +36,13 @@ What is read, from MANAGEMENT's words only (the operator and the analysts' quest
      servers, power ...) -> that theme's leaders, on the Event card's "Short supply named on the call"
      line: its sellers have the pricing whatever the reporting company's own read is (Broadcom Dec 9 2026: "supply,
      wafers, memory, substrates, all been so tight" -> Memory & Storage: MU).
+  4. what is WEAK, by product (soft_of; the user, Dec 18 2026, on Micron's call of Dec 17: "sndk weakness should have been
+     in news read through come on its simple mapping china inventory pc and excess chinese inventory nand"): a sentence
+     with a weak-demand statement and no strong one that names a product of radar/theme_words.json "products" within
+     140 characters of it marks that product weak. The product after "versus" / "than" is the one NOT meant ("near-term
+     demand getting impacted, and certainly more so in NAND versus DRAM" -> NAND flash, not DRAM). -> the product's
+     sellers, the purest first, the reporter left out (NAND flash: SNDK, SIMO, SKHY), on the reporter's Event card and
+     its News read-through card before the open: "Weak on the call: NAND flash". A warning, not a short.
 A call is its report's when Yahoo dates it on the report's day or the day after. It is looked for from the report on, for
 40 hours, at most 6 times; a call before the open is on Yahoo hours later, so it reaches the evening runs, not that
 morning's open. Gently: at most 5 calls a run, the largest companies first, a pause between page loads, and when Yahoo
@@ -79,6 +86,7 @@ WEAK = [
     # weighing on / pressuring demand, a headwind to demand or orders. Not "positively impact demand"
     ("demand under pressure", r"(?<!positively )(?<!favorably )\b(affect(s|ed|ing)|impact(s|ed|ing)|weigh(s|ed|ing) on|pressur(e|es|ed|ing)|hurt(s|ing)?|dampen(s|ed|ing)?|hold(s|ing)? back|held back)\b"
                               r" (the |our |their |near[- ]term |short[- ]term |current |customer |consumer |end[- ]market |overall |industry |unit |bit )*demand\b"),
+    ("demand under pressure", r"\bdemand (is |was |has been |have been |are |were |being |getting )+(negatively |adversely )?(impacted|affected|pressured|hurt|hit)\b"),
     ("demand headwinds", r"\bheadwinds?\b[^.]{0,80}\b(demand|orders|bookings|shipments|spending)\b|\b(demand|orders|bookings|shipments|spending)\b[^.]{0,60}\bheadwinds?\b|"
                          r"\bnear[- ]term (demand )?(headwinds?|pressures?|weakness|softness)\b"),
     # the outlook cut or missed, a downturn (RH Dec 10 2026: "falling short of the 5.5% midpoint of our guidance", "this sharp
@@ -297,8 +305,41 @@ def tight_of(sents, W, skip=()):
     return out
 
 
-def facts(page, url, own_themes, W, all_hits=False):
-    """one call page -> what a row keeps of it (all_hits: a test, every counted demand statement)"""
+VERSUS = re.compile(r"\b(versus|vs\.?|than|compared (to|with)|relative to|as opposed to|unlike)\s+(the |our )?$", re.I)
+
+
+def soft_of(sents, W, me=""):
+    """[{"theme", "product", "stocks", "n", "text", "who"}]: the products the call names as weak (theme_words.json "products";
+    the user, Dec 18 2026: Micron's call -> Sandisk). A sentence counts when it has a weak-demand statement (WEAK, not
+    negated), no strong one, and the product's word within NEAR characters of the weak words; a product named right after
+    "versus" / "than" is the one that is not meant. `me` (the reporter) is left out of the stocks; n = the sentences"""
+    weak = [re.compile(rx, re.I) for _, rx in WEAK]
+    strong = [re.compile(rx, re.I) for _, rx in STRONG]
+    out = []
+    for T, prods in (W.get("products") or {}).items():
+        for name, spec in prods.items():
+            pats = [re.compile(p, re.I) for p in spec.get("find") or []]
+            best, n = None, 0
+            for s, who in sents:
+                hits = [m for rx in weak for m in rx.finditer(s) if not negated(s, m.start())]
+                if not hits or any(m for rx in strong for m in rx.finditer(s) if not negated(s, m.start())):
+                    continue
+                ws = [m for p in pats for m in p.finditer(s) if not VERSUS.search(s[max(0, m.start() - 24):m.start()])]
+                if not ws:
+                    continue
+                gap = min(max(a.start(), b.start()) - min(a.end(), b.end()) for a in hits for b in ws)
+                if gap <= NEAR:
+                    n += 1
+                    if best is None or gap < best[0]:
+                        best = (gap, s, who)
+            stocks = [x for x in spec.get("stocks") or [] if x != me]
+            if best and stocks:
+                out.append({"theme": T, "product": name, "stocks": stocks, "n": n, "text": EV.short(best[1], 260), "who": best[2]})
+    return sorted(out, key=lambda x: -x["n"])
+
+
+def facts(page, url, own_themes, W, all_hits=False, me=""):
+    """one call page -> what a row keeps of it (all_hits: a test, every counted demand statement; me: the reporter)"""
     turns = management(page.get("items") or [])
     sents = spoken(turns)
     docs = [{"text": i["text"], "kind": "earnings call", "url": url} for i in turns]
@@ -310,6 +351,9 @@ def facts(page, url, own_themes, W, all_hits=False):
     d = demand_of(sents, all_hits)
     if d:
         out["demand"] = d
+    soft = soft_of(sents, W, me)
+    if soft:
+        out["soft"] = soft
     if themes:
         out["themes"] = themes
     t = tight_of(sents, W, tuple(own_themes))
@@ -347,7 +391,7 @@ def main():
                     if not url:
                         res["calls"][sym] = None; continue
                     pg = b.call(url)
-                    res["calls"][sym] = facts(pg, url, (), W, all_hits=True)
+                    res["calls"][sym] = facts(pg, url, (), W, all_hits=True, me=sym)
                 except Refused as e:
                     res["errors"].append(f"{sym}: Yahoo refused the page ({e}): stopped asking"); break
                 except Exception as e:
@@ -389,7 +433,7 @@ def main():
                     continue
                 if not pg.get("items"):
                     errs.append(f"{r['sym']}: the page has no transcript"); continue
-                r["call"] = dict(facts(pg, url, (r.get("themes") or "").split(" | ") if isinstance(r.get("themes"), str) else (), W),
+                r["call"] = dict(facts(pg, url, (r.get("themes") or "").split(" | ") if isinstance(r.get("themes"), str) else (), W, me=r["sym"]),
                                  read_at=now.isoformat(timespec="minutes"), cv=CV)
                 rescore(r)
                 n_ok += 1
