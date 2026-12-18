@@ -321,9 +321,16 @@ def earnings_news(e, direction):
     # in premarket"): management saying demand is over supply / sold out / a record backlog lifts a gap-up's C to B unless
     # the guide is weak; two or more weak-demand statements lift a gap-down's C to B. Never an A by the call alone
     cd = (e.get("call") or {}).get("demand") or {}
-    call_up, call_dn = cd.get("side") == "strong", cd.get("side") == "weak"
+    from earnings import call_side                       # strong with a weak statement beside it = mixed (Dec 18 2026)
+    cs = call_side(cd)
+    call_up, call_dn = cs == "strong", cs == "weak"
     if call_up or call_dn:
         bits.append(f"call: {cd.get('what')}")
+    elif cs == "mixed" and cd.get("strong") and cd.get("weak"):     # both kinds in one call (Micron, Dec 17 2026): said, no step
+        bits.append(f"call mixed: {cd.get('what')}, but {cd.get('weak_what') or 'weak demand'} too")
+    pt = e.get("pt") or {}                               # the analysts' targets after the report (radar/targets.py): said, no step
+    if (pt.get("cuts") or 0) >= 3 and not pt.get("raises"):
+        bits.append(f"analysts: {pt['cuts']} target cuts, no raise")
     infl, sc = "None", 0
     if acc is not None and acc >= 3:
         infl, sc = "Acceleration", min(10, 4 + int(acc // 3) + (2 if raised else 0))
@@ -740,6 +747,10 @@ def live(pm_path, stocks_path, earn_path, out_path, asof=None, grade=True):
     day = rows[0].get("scan_date") if rows else gappers_day(pm_path) or datetime.datetime.now(NY).date().isoformat()
     t_to = datetime.datetime.fromisoformat(asof).replace(tzinfo=NY) if asof else datetime.datetime.now(NY)
     t_from = last_close_time(day)
+    # the reports this morning's gaps react to: out since the last close (after it, or before today's open)
+    REPORTERS.clear()
+    REPORTERS.update({s: (S.get(s) or {}).get("name") or e_.get("name") or "" for s, e_ in E.items()
+                      if t_from.strftime("%Y-%m-%dT%H:%M") <= str(e_.get("report_at") or "") <= t_to.strftime("%Y-%m-%dT%H:%M")})
     out = {}
     for r in rows:
         sym, d = r["symbol"], r["direction"]
@@ -1144,6 +1155,19 @@ def mentions(title, sym, name):
     return any(re.search(rf"(?<![A-Za-z]){re.escape(k)}(?![A-Za-z])", title, re.I) for k in keys)
 
 
+# The companies with a report of their own in today's window ({SYM: name}, set by live() from the Earnings tab's rows). A
+# results / guidance headline that names one of them is THAT company's report: for any other stock it is not earnings news
+# of its own (the user, Dec 18 2026: Sandisk, -7% before the open, read "Earnings (headline): Micron's disappointing guidance
+# drags down Nvidia, Sandisk, and other chip stocks"; Sandisk had not reported, Micron had, the evening before). The stock
+# keeps the headline as "In the news", so its row reads as the sector move it is.
+REPORTERS = {}
+
+
+def others_report(title, sym):
+    """the title names another company that has just reported (and this stock has no report of its own)"""
+    return sym not in REPORTERS and any(mentions(title, s, n) for s, n in REPORTERS.items() if s != sym)
+
+
 def best_headline(sym, name, arts, kinds=None):
     """its own headline (not a list of movers), the biggest kind of event first, the earliest of that kind (the release
     before the "why is it moving" pieces) -> {kind, title, source, at, url, ts} or None; kinds: only those kinds"""
@@ -1157,6 +1181,8 @@ def best_headline(sym, name, arts, kinds=None):
             kind = "Deal / contract"                    # an agreement between companies, not a sale of this one
         elif kind == "Takeover / sale talk" and is_buyer(t, sym, name):
             kind = "Acquisition"                        # its own purchase: not a sale of this company (STM Dec 16 2026)
+        elif kind == "Earnings" and others_report(t, sym):
+            kind = "In the news"                        # another company's report (SNDK on Micron's guidance, Dec 18 2026)
         if kinds and kind not in kinds:
             continue
         # a deal with its dollar amount is the news of the day: before sale talk (HUT Dec 1 2026: "Hut 8 Signs $7.2 Billion

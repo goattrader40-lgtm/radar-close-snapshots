@@ -20,10 +20,14 @@ What is read, from MANAGEMENT's words only (the operator and the analysts' quest
   1. demand: fact-like statements, not adjectives. Strong = demand over supply / capacity, sold out, supply- or capacity-
      constrained, can't meet demand, record backlog / bookings / orders. Weak = weak / soft / slowing demand, softness,
      inventory digestion / destocking, push-outs, order cancellations, longer sales cycles, cautious customers, paused
-     orders. A statement with "no" / "not" just before it is skipped. "strong" = 1+ strong statement and at least as many
-     as the weak ones; "weak" = 2+ weak statements and no strong one; both otherwise = "mixed".
-     -> the Earnings tab's points: strong +1, weak -1 (radar/earnings.py score), the pre-market code grade's reason and
-     its C -> B step (radar/codegrade.py earnings_news).
+     orders, and (Dec 18 2026) near-term headwinds: something named as affecting / weighing on demand, a headwind to
+     demand or orders, a weak consumer or end market. A statement with "no" / "not" just before it is skipped.
+     "strong" = 1+ strong statement and NO weak one; "weak" = 2+ weak statements and no strong one; both kinds in one
+     call, or a single weak statement = "mixed" (the user, Dec 18 2026, on Micron's call of Dec 17: four "demand exceeds
+     supply" sentences for 2027 and the CEO naming near-term headwinds, "more so in NAND versus DRAM"; the call read
+     strong, the report Bullish with the memory names as winners, and MU fell 7%, SNDK 4%: "mu reading is wrong").
+     -> the Earnings tab's points: strong +1, weak -1, mixed 0 (radar/earnings.py score), the pre-market code grade's
+     reason and its C -> B step (radar/codegrade.py earnings_news).
   2. the other themes the call speaks about (radar/theme_words.json "themes", the press release's own rule: a theme word
      with a number, or two of its words; on a call, two such sentences) -> the Event card's "in the report" groups.
   3. what is in short supply: a sentence with a short-supply word (shortage, short supply, bottleneck, scarce, sold out,
@@ -44,8 +48,9 @@ import earnings as E
 import event as EV
 
 NY = E.NY
-CV = 2                       # the call rules' version: a call read under an older one is read again while its 40 hours last
-                             # (2, Dec 11 2026: a cut outlook / a downturn = weak; scarce needs a supply word; "laser-focused")
+CV = 3                       # the call rules' version: a call read under an older one is read again while its 40 hours last
+                             # (2, Dec 11 2026: a cut outlook / a downturn = weak; scarce needs a supply word; "laser-focused";
+                             #  3, Dec 18 2026: near-term headwinds = weak; strong and weak statements in one call = mixed)
 HOURS = 40                   # a report's call is looked for this long after the report
 TRIES = 6                    # ... and at most this many times
 PER_RUN = 5                  # calls read in one run (the largest companies first): Yahoo answers a few page loads in a row,
@@ -68,7 +73,14 @@ WEAK = [
     ("weak demand", r"\bdemand\b[^.]{0,30}\b(remains?|is|was|has been|continues to be|were)\b[^.]{0,20}\b(weak|soft|sluggish|muted|subdued|challenging|challenged|under pressure)\b"),
     ("weak demand", r"\bdemand\b[^.]{0,20}\b(weaken\w+|soften\w+|slow(ed|ing|s)\b|declin\w+|deteriorat\w+)"),
     ("weak demand", r"\b(slowdown|decline|drop|deterioration|softening|pullback|weakening) in\b[^.]{0,40}\bdemand\b"),
-    ("softness", r"\bsoftness\b|(?<!material )\bweakness in\b"),
+    ("softness", r"\bsoftness\b|(?<!material )\bweakness (in|among|across)\b|\b(consumer|smartphone|handset|pc|china|end[- ]market|market|macro|demand|volume) weakness\b"),
+    # near-term headwinds (Micron Dec 17 2026: export controls, data-center financing and a weak consumer named as "affecting
+    # near-term demand, and certainly more so in NAND versus DRAM"; none of it counted): something named as affecting /
+    # weighing on / pressuring demand, a headwind to demand or orders. Not "positively impact demand"
+    ("demand under pressure", r"(?<!positively )(?<!favorably )\b(affect(s|ed|ing)|impact(s|ed|ing)|weigh(s|ed|ing) on|pressur(e|es|ed|ing)|hurt(s|ing)?|dampen(s|ed|ing)?|hold(s|ing)? back|held back)\b"
+                              r" (the |our |their |near[- ]term |short[- ]term |current |customer |consumer |end[- ]market |overall |industry |unit |bit )*demand\b"),
+    ("demand headwinds", r"\bheadwinds?\b[^.]{0,80}\b(demand|orders|bookings|shipments|spending)\b|\b(demand|orders|bookings|shipments|spending)\b[^.]{0,60}\bheadwinds?\b|"
+                         r"\bnear[- ]term (demand )?(headwinds?|pressures?|weakness|softness)\b"),
     # the outlook cut or missed, a downturn (RH Dec 10 2026: "falling short of the 5.5% midpoint of our guidance", "this sharp
     # and sudden downturn", "prudent to lower our expectations"; its call counted one weak statement = mixed)
     ("outlook lowered", r"\b(lower(ed|ing)?|reduc(e|ed|ing)|cut(ting)?|trimm(ed|ing)|revis(e|ed|ing) down(ward)?) (our|the|its) (full[- ]year |fiscal[- ]year |annual |quarterly |fourth[- ]quarter |q[1-4] |revenue |sales |earnings |growth |fy ?\d* ?)*(expectations?|outlook|guidance|forecasts?|targets?)\b"),
@@ -228,7 +240,7 @@ def negated(s, at):
     return bool(NEG.search(s[max(0, at - 40):at]))
 
 
-def demand_of(sents):
+def demand_of(sents, all_hits=False):
     """{"side": "strong" | "weak" | "mixed" | None, "strong": n, "weak": n, "what": the strongest statement's name, "q": [quotes]}"""
     hit, seen = {"strong": [], "weak": []}, set()
     for s, who in sents:
@@ -242,14 +254,20 @@ def demand_of(sents):
                 if m and not negated(s, m.start()):
                     hit[side].append((name, s, who)); break
     ns, nw = len(hit["strong"]), len(hit["weak"])
-    side = "strong" if ns >= 1 and ns >= nw else "weak" if nw >= 2 and ns == 0 else "mixed" if ns + nw else None
+    # strong only with no weak statement beside it (Dec 18 2026, Micron: 4 strong and the near-term headwinds read "strong")
+    side = "strong" if ns >= 1 and nw == 0 else "weak" if nw >= 2 and ns == 0 else "mixed" if ns + nw else None
     if not side:
         return None
     lead = hit["strong"] if side == "strong" else hit["weak"] if side == "weak" else hit["strong"][:1] + hit["weak"][:1]
     order = [n for n, _ in (STRONG if side != "weak" else WEAK)]
     lead = sorted(lead, key=lambda x: order.index(x[0]) if x[0] in order else 99) if side != "mixed" else lead
-    return {"side": side, "strong": ns, "weak": nw, "what": lead[0][0],
-            "q": [{"text": EV.short(s, 260), "who": who, "what": n} for n, s, who in lead[:2]]}
+    out = {"side": side, "strong": ns, "weak": nw, "what": lead[0][0],
+           "q": [{"text": EV.short(s, 260), "who": who, "what": n} for n, s, who in lead[:2]]}
+    if side == "mixed" and ns and nw:      # both kinds: the weak statement's name too ("demand over supply, but softness")
+        out["weak_what"] = hit["weak"][0][0]
+    if all_hits:                           # a test (probe): every counted statement, short
+        out["hits"] = [{"side": k, "what": n, "text": EV.short(s, 200), "who": who.split(" · ")[0]} for k in ("strong", "weak") for n, s, who in hit[k]]
+    return out
 
 
 def tight_of(sents, W, skip=()):
@@ -279,8 +297,8 @@ def tight_of(sents, W, skip=()):
     return out
 
 
-def facts(page, url, own_themes, W):
-    """one call page -> what a row keeps of it"""
+def facts(page, url, own_themes, W, all_hits=False):
+    """one call page -> what a row keeps of it (all_hits: a test, every counted demand statement)"""
     turns = management(page.get("items") or [])
     sents = spoken(turns)
     docs = [{"text": i["text"], "kind": "earnings call", "url": url} for i in turns]
@@ -289,7 +307,7 @@ def facts(page, url, own_themes, W):
     themes = {T: qs for T, qs in (EV.themes_said(docs, W, tuple(own_themes)) if docs else {}).items() if len(qs) >= 2}
     out = {"url": url, "title": (page.get("title") or "")[:140], "when": (page.get("when") or "")[:40], "day": call_day(page.get("when")),
            "n": sum(len(i["text"]) for i in turns), "turns": len(turns)}
-    d = demand_of(sents)
+    d = demand_of(sents, all_hits)
     if d:
         out["demand"] = d
     if themes:
@@ -329,7 +347,7 @@ def main():
                     if not url:
                         res["calls"][sym] = None; continue
                     pg = b.call(url)
-                    res["calls"][sym] = facts(pg, url, (), W)
+                    res["calls"][sym] = facts(pg, url, (), W, all_hits=True)
                 except Refused as e:
                     res["errors"].append(f"{sym}: Yahoo refused the page ({e}): stopped asking"); break
                 except Exception as e:

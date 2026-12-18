@@ -29,6 +29,10 @@ price and volume makes me decide, new direct link, fundamental news helps convic
               evening scan's group levels, 3 a group) of the bellwether's own themes, of the other themes of its chain when
               it is a heavyweight (radar/news_chains.json: AI chips -> servers, networking, optics, memory), and of any other
               theme its report speaks about. The price never picks a winner: each name's move is shown next to it.
+              Since Dec 18 2026 (Micron's report of Dec 17: a beat read Bullish, the memory names as winners; four firms cut
+              their price targets by 8:20 the next morning and MU opened 7% lower; the user: "mu reading is wrong") two
+              more facts are in the score: a call that speaks of strong AND weak demand is mixed (no point), and 3+
+              analysts cutting their target with none raising takes 2 points (radar/targets.py, "pt" on the event).
               LOSERS are named only while the bellwether itself is down 3%+ on the report (the user: "mainly we focus on
               winner / if its gap down then losers with it"; Costco Dec 10 2026: a revenue miss of 0.9% alone named DLTR
               and DG, +2.3% and +2.5%): the page decides it from the live move (docs/index.html EV_LOSE_GAP).
@@ -767,6 +771,8 @@ def build(bw, earn, S, prev, now, force=(), themes=None, W=None):
                        "auto": bool(m.get("auto")), "home": m.get("home") or [], "fastest": fastest(m, said) if status == "out" else [],
                        "verdict": verdict, "winners": wins,
                        "call": {k: call.get(k) for k in ("url", "title", "when", "demand") if call.get(k)} if call.get("url") else None,
+                       # the analysts' price targets after the report (radar/targets.py, on the Earnings tab's row; Dec 18 2026)
+                       "pt": {k: (row.get("pt") or {}).get(k) for k in ("cuts", "raises", "q")} if status == "out" and row.get("pt") else None,
                        "themes_said": xsaid, "filed": filed, "docs": docs, "said_all": said, "named": named, "heard_all": heard, "feed_n": feed_n, "own_row": bool(row.get("own")),
                        "moves": mv, "moves_at": now.isoformat(timespec="minutes"),
                        "links": links, "alerts": alerts, "themes": themes_})

@@ -64,6 +64,12 @@ jobs:
               && timeout 420 python3 radar/calltext.py run /tmp/earnings.json ) || echo "calls: not read this run"
             python3 -c "import json; json.load(open('/tmp/earnings.json'))" 2>/dev/null || cp /tmp/earnings_nocall.json /tmp/earnings.json
           fi
+          # the analysts' price targets after a report (radar/targets.py; the user, Dec 18 2026, Micron's report of Dec 17):
+          # 3+ firms cutting their target and none raising = -2 on the read; never at the cost of the Earnings tab
+          git show origin/radar-data:news_seen.json > /tmp/rd/news_seen.json 2>/dev/null || echo '{}' > /tmp/rd/news_seen.json
+          cp /tmp/earnings.json /tmp/earnings_nopt.json
+          timeout 150 python3 radar/targets.py run /tmp/earnings.json --seen=/tmp/rd/news_seen.json || echo "targets: not counted this run"
+          python3 -c "import json; json.load(open('/tmp/earnings.json'))" 2>/dev/null || cp /tmp/earnings_nopt.json /tmp/earnings.json
           # the event links (radar/event.py): a bellwether of radar/bellwethers.json on the tab -> radar-data events.json
           # (the Pre-market tab's Event card, the alerts' "why" line); never at the cost of the Earnings tab
           git show origin/radar-data:events.json > /tmp/rd/events_prev.json 2>/dev/null || echo '{}' > /tmp/rd/events_prev.json

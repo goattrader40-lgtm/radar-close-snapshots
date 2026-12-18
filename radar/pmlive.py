@@ -25,6 +25,9 @@ With themes.json it adds "events": the theme events of this scan (radar/theme_ev
 With the code's news of the day too (codegrade.json, else pmnews.json) it adds "readthrough": the news read-through cards
 (radar/readthrough.py: a stock gapping on its own news, its theme's peers and the other themes its news speaks for; the user,
 Dec 1 2026, BE's SpaceX order), which the portal shows as the News read-through card. launch.json marks the listed stocks.
+With earnings.json and events.json after it ("-" = none), a card of a stock that has just reported carries its report read
+("er": Bullish / Mixed / Bearish from the report's facts, no price; the user, Dec 18 2026).
+  python3 radar/pmlive.py <stocks.json> <out.json> [themes.json [news.json [launch.json|- [earnings.json|- [events.json|-]]]]]
 """
 import os
 import concurrent.futures as cf, datetime, json, sys, time, urllib.error, urllib.parse, urllib.request, zoneinfo
@@ -196,13 +199,21 @@ def main():
             cg = json.load(open(sys.argv[4]))
             if cg.get("day") == now.date().isoformat():
                 th = json.load(open(sys.argv[3]))
-                la = json.load(open(sys.argv[5])) if len(sys.argv) > 5 else None
+                la = json.load(open(sys.argv[5])) if len(sys.argv) > 5 and sys.argv[5] != "-" else None
                 ls = readthrough.listed_of(la) if la else set()
                 read = readthrough.find(got, readthrough.load_news(cg), th.get("themes", []) if isinstance(th, dict) else th, ls,
                                         mcap={r["symbol"]: r.get("mcap_b") for r in stocks}, leaders=readthrough.leaders_of(la) if la else None)
                 # the same map on the way down: a heavyweight down 5%+ on its report or deal news (the user, Dec 11 2026: "2# do that")
                 read += readthrough.find_down(got, readthrough.load_news(cg), th.get("themes", []) if isinstance(th, dict) else th, ls,
                                               mcap={r["symbol"]: r.get("mcap_b") for r in stocks}, leaders=readthrough.leaders_of(la) if la else None)
+                # each card of a stock that has just reported carries its report read, facts only (the user, Dec 18 2026:
+                # "i wanted at least reading of bearish or bullish"): argv 6 = earnings.json, argv 7 = events.json, "-" = none
+                ld_ = lambda i: json.load(open(sys.argv[i])) if len(sys.argv) > i and sys.argv[i] != "-" and os.path.exists(sys.argv[i]) else None
+                try:
+                    rep = readthrough.reported_for((ld_(6) or {}).get("rows"), now.date().isoformat(), ld_(7))
+                    readthrough.add_reads(read, rep)
+                except Exception as e:
+                    print(f"read-through, the report read: {e}", file=sys.stderr)
                 for c in read:
                     print(f"read-through: {c['sym']} {c['chg']:+.1f}% {readthrough.line(c)}", file=sys.stderr)
         except Exception as e:

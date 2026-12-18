@@ -144,6 +144,15 @@ def live_once():
         log((r.stdout or r.stderr).strip()[-600:])
         if r.returncode == 0 and os.path.exists(os.path.join(OUT, "alerts.json")):
             files.append(os.path.join(OUT, "alerts.json"))
+    # the News read-through after the open (the user, Dec 18 2026): the cards re-read, and a card for a stock running on
+    # its report after the open. Only the 9:30-4:00 session's updates; published with the prices when a card changed
+    if (9, 30) <= hm(now()) < (16, 5):
+        try:
+            rp = rt_refresh()
+            if rp:
+                files.append(rp)
+        except Exception as e:
+            log("read-through refresh failed:", e)
     sh(sys.executable, os.path.join(HERE, "publish.py"), "live " + now().strftime("%F %H:%M"), *files)
     return True
 
@@ -470,6 +479,50 @@ def daily():
         log("volume curves failed:", e)
 
 
+def rt_file(name, secs=280):
+    """a radar-data file for the News read-through, kept in this job's folder as rt_<name> and read again after `secs`
+    seconds -> its path, or None"""
+    p = os.path.join(OUT, "rt_" + name)
+    if not (os.path.exists(p) and time.time() - os.path.getmtime(p) < secs):
+        txt = data_file(name)
+        if txt:
+            open(p, "w").write(txt)
+    return p if os.path.exists(p) else None
+
+
+def rt_refresh():
+    """the News read-through after the open (radar/readthrough.py refresh; the user, Dec 18 2026, BlackBerry and Micron) ->
+    premarket_live.json's path when its cards changed, else None. Each 5-minute live update:
+      9:30-9:44    the pre-market cards are built again with the code's news as it stands (the 9:20 grading can end after the
+                   last pre-market scan: Dec 18 2026, 9:28:32 against 9:27:38, and Micron's red card never showed)
+      all session  every card of a stock that has just reported carries its report read as the Earnings tab has it now
+      from 9:35    a stock that reported since the last close, up 5%+ on 2x+ the usual volume, gets a card
+    Never stops the live update."""
+    day_, p = now().date().isoformat(), os.path.join(OUT, "premarket_live.json")
+    try:
+        mine = json.load(open(p)).get("date") == day_
+    except Exception:
+        mine = False
+    if not mine:                                   # a fresh job after a handover: the morning's scan from radar-data
+        txt = data_file("premarket_live.json")
+        try:
+            if not (txt and json.loads(txt).get("date") == day_):
+                return None
+        except Exception:
+            return None
+        open(p, "w").write(txt)
+    reread = hm(now()) < (9, 45)
+    news = rt_file("codegrade.json", 60) if reread else None
+    la = os.path.join(OUT, "launch.json")
+    r = sh(sys.executable, os.path.join(HERE, "readthrough.py"), "--refresh", p, news or "-", os.path.join(OUT, "base_themes.json"),
+           la if os.path.exists(la) else "-", os.path.join(OUT, "base_stocks.json"), "--earnings=" + (rt_file("earnings.json") or "-"),
+           "--events=" + (rt_file("events.json") or "-"), "--live=" + os.path.join(OUT, "live.json"), *(["--reread"] if reread else []), check=False)
+    txt = (r.stdout or r.stderr).strip()
+    if r.returncode or not txt.endswith("same"):
+        log("read-through:", txt[-400:])
+    return p if r.returncode == 0 and txt.endswith("changed") else None
+
+
 def pm_once():
     """one live pre-market scan -> premarket_live.json on radar-data"""
     os.makedirs(OUT, exist_ok=True)
@@ -492,7 +545,10 @@ def pm_once():
             la = main_file("setups/launch.json")
             if la:
                 open(os.path.join(OUT, "pm_launch.json"), "w").write(la)
-                extra.append(os.path.join(OUT, "pm_launch.json"))
+            extra.append(os.path.join(OUT, "pm_launch.json") if la else "-")
+            # the report read on a card of a stock that has just reported (the user, Dec 18 2026): the Earnings tab's rows
+            # and the bellwethers' events
+            extra += [rt_file("earnings.json") or "-", rt_file("events.json") or "-"]
     r = sh(sys.executable, os.path.join(HERE, "pmlive.py"), p, os.path.join(OUT, "premarket_live.json"), *extra, check=False)
     log("pre-market:", (r.stdout or r.stderr).strip()[-300:])
     if r.returncode:

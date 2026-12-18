@@ -715,6 +715,14 @@ def product_of(s):
 
 # ───────── the read ─────────
 READS = [(6, "Strong bullish"), (3, "Bullish"), (0, "Mixed"), (-3, "Somewhat bearish"), (-99, "Bearish")]
+PT_CUTS = 3     # analysts' price targets after the report (radar/targets.py): this many firms cut and none raised = -2
+
+
+def call_side(cd):
+    """the call's demand side by today's rule, also for a call read before Dec 18 2026: strong with a weak statement beside
+    it is mixed (Micron Dec 17 2026 was stored "strong" on 4 strong and 1 weak statement)"""
+    side = (cd or {}).get("side")
+    return "mixed" if side == "strong" and (cd.get("weak") or 0) >= 1 else side
 
 
 def headline_guide(title, nq, fy, said=""):
@@ -771,8 +779,12 @@ def headline_guide(title, nq, fy, said=""):
 def score(r):
     """points: revenue surprise ±1/2, EPS surprise ±1/2, guidance (raised +2, above the street +1 more / +2 alone,
     lowered -3, below the street -2; one product's guide raised +1 / lowered -1), revenue growth 25%+ +1 / shrinking -1, the
-    earnings call's demand (radar/calltext.py: management says demand is over supply, sold out, a record backlog +1; two or
-    more weak-demand statements and no strong one -1; the user, Dec 11 2026), the move after the report ±1/2.
+    earnings call's demand (radar/calltext.py: management says demand is over supply, sold out, a record backlog and
+    nothing weak +1; two or more weak-demand statements and no strong one -1; strong and weak statements in one call =
+    mixed, 0, said in the why; the user, Dec 11 and Dec 18 2026), the analysts' price targets after the report
+    (radar/targets.py: PT_CUTS or more firms cut and none raised -2; the user, Dec 18 2026, Micron's report of Dec 17:
+    Bullish on a beat while the CEO named near-term demand headwinds and four firms cut their targets by the open),
+    the move after the report ±1/2.
     6+ Strong bullish, 3-5 Bullish, 0-2 Mixed, -1 to -3 Somewhat bearish, -4 or less Bearish."""
     pts, why = 0, []
     rs = r.get("rev_surprise")
@@ -808,10 +820,17 @@ def score(r):
         elif gr < 0:
             pts -= 1; why.append(f"revenue {gr:.0f}% y/y")
     cd = (r.get("call") or {}).get("demand") or {}
-    if cd.get("side") == "strong":
+    side = call_side(cd)
+    if side == "strong":
         pts += 1; why.append(f"call: {cd.get('what') or 'demand over supply'}")
-    elif cd.get("side") == "weak":
+    elif side == "weak":
         pts -= 1; why.append(f"call: {cd.get('what') or 'weak demand'} ({cd.get('weak')} statements)")
+    elif side == "mixed" and cd.get("strong") and cd.get("weak"):      # both kinds: no point, but said
+        why.append(f"call mixed: {cd.get('what') or 'demand over supply'}, but {cd.get('weak_what') or 'weak demand'} too "
+                   f"({cd.get('strong')} strong, {cd.get('weak')} weak statements)")
+    pt = r.get("pt") or {}
+    if (pt.get("cuts") or 0) >= PT_CUTS and not pt.get("raises"):
+        pts -= 2; why.append(f"analysts: {pt['cuts']} target cuts, no raise")
     mv = r.get("move") if r.get("move_after") else None
     if mv is not None:
         p = 2 if mv >= 5 else 1 if mv >= 2 else -2 if mv <= -5 else -1 if mv <= -2 else 0
