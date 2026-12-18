@@ -50,6 +50,70 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status at the end of the session "Radar: event & news read-through flaws - BB, MU (Dec 18)" (Fri Dec 18 2026; session_01PkbDajNktymAs8d1a86CvM; in progress)
+
+- **Asked (Fri Dec 18, ~5 PM ET)**: "Some isues flaws i see event and news read through..1#bb is no where,2#mu readung
+  is wrong". After the explanation and 6 proposals: "Yes,agreed.. i wanted at least reading of bearish or bullish ...
+  earning page code needs to be adjusted too for mu", "Ok do it". After the first test build (cards after the open):
+  "1#agter open i dont need it it has to be premarket 2#sndk weakness should have been in news read through come on
+  its simple mapping china inventory pc and excess chinese inventory anan etc....i only check premarket arnd 845".
+  Then "go live" (~6:15 PM ET).
+- **The facts**: BB reported Thu Dec 17 5:13 PM (revenue $164M vs $150M, +9.1%; EPS $0.09 vs $0.05; outlook raised);
+  $11.70, -0.1%, at 9:27 AM; in no theme (best co-movement App Delivery & Edge 0.45, Cybersecurity 0.40, under the
+  0.6 rule) and no bellwether, so no card anywhere; closed $12.73, +8.7%. MU reported Dec 17 after the close (revenue
+  +2.3%, EPS +3.9% vs the street, guide $68.0B = +0.9%): Event card "Bullish" 5 with Memory & Storage, AI Chips,
+  Servers, Networking and Optics as winners; four target cuts 8:15-8:19 AM (KeyBanc $1,750 -> $1,000, Needham $1,650
+  -> $1,100, Raymond James $1,500 -> $990, Morgan Stanley $1,080 -> $1,000); MU -7.0% pre-market, closed -6.2%, SNDK
+  -4.4%, SKHY -3.3%. The call counted 4 strong / 1 weak = "strong"; the CEO had named near-term demand headwinds,
+  "certainly more so in NAND versus DRAM".
+- **LIVE (the user's "go live", Dec 18 ~6:17 PM ET; main fee4c60; tested first on claude/fervent-sagan-yw89c1)**:
+  1. **Call reader** (radar/calltext.py, CV 3): near-term headwinds to demand count as weak ("affecting / impacting /
+     weighing on demand", "demand getting impacted", a headwind to demand / orders / bookings / spending, a weak
+     consumer / China / PC / end market). **Strong = 1+ strong and NO weak statement (+1); both kinds in one call =
+     mixed, 0**; weak = 2+ weak and no strong (-1). A call stored under the old rule reads the same way (earnings.py
+     call_side). Not weak: a headwind in a prior-year / basis-points / currency comparison (Nike), "near-term
+     pressure" without the word demand (Oracle: margins). A mixed call no longer lifts a gap-up's code grade C -> B.
+  2. **Analysts' price targets** (new radar/targets.py, a step of earnings.yml after the calls): firms that changed
+     their target between the report and 8 PM of the day that prices it, from the headlines (Alpaca, Yahoo, the kept
+     headlines). **3+ cuts and no raise = -2 on the read** (earnings.py PT_CUTS). Earnings tab "🎯 4 target cuts",
+     Event card "Analysts after the report", the code grade's reason (text only).
+  3. **Weak on the call** (calltext.py soft_of; radar/theme_words.json "products", written by hand): a weak-demand
+     sentence with no strong statement that names a product within 140 characters marks it weak; the product after
+     "versus" / "than" is not meant. Its sellers, the purest first, show with their moves on the reporter's Event card
+     and its read-through card / report line. Written so far, memory only: NAND flash = SNDK, SIMO, SKHY, MU; DRAM
+     and HBM = MU, SKHY; hard drives = STX, WDC. The user was asked to correct any name.
+  4. **News read-through, all before the open** (readthrough.py build, called by pmlive.py at every pre-market scan;
+     day.py pm_once passes earnings.json and events.json): every card of a stock that has just reported carries its
+     report read (facts only, no price); **the reports with no card are listed under the cards** ("Reported since
+     the last close, no card": a line each for a clear read or a weak product, most bullish first; Mixed reads as one
+     line of tickers); it needs no news run. premarket_live.json has a new key "reports". **Nothing after the open**
+     (the first build's after-open cards and re-read at the open were taken out again: the day job's live step is as
+     before).
+  5. **Another company's report is not the stock's own earnings news** (codegrade.py others_report): SNDK read
+     "Earnings (headline): Micron's disappointing guidance drags down Nvidia, Sandisk..."; now "In the news", so its
+     row reads "Sector move: Memory & Storage" and it gets no card of its own as if it had reported.
+  Rules workbook re-run (rows "Read points", "Earnings call", "Analysts' price targets after a report", "Event card",
+  "News read-through before the open", "A headline about another company's report"); the page's three legends.
+  radar-tools has a new test command `targets SYM=YYYY-MM-DDTHH:MM ...` (-> probe_targets.json), as its own step:
+  **the Run step's script is at GitHub's 21,000-character limit, a new command there breaks the whole workflow**.
+- **Checked**: radar-tools on the test branch: `calltext` on the real transcripts of the week's 8 calls: only MU
+  changes (strong 4/1 -> mixed 4/4, NAND flash 2 sentences, DRAM not marked); JBL, LEN, NKE, ORCL strong, RH weak, PL
+  mixed, BB none. `targets`: MU 4 cuts 0 raises, BB 1 raise, CCL / NKE / JBL / LEN none. `codelive
+  2026-12-18T09:28`: only SNDK changes. Replay of the 9:27:38 scan: cards DRI and MU (red, "Weak on the call: NAND
+  flash: SNDK -7.2%, SIMO -2.0%, SKHY -5.3%"); reports BB -0.1% Bullish 4, NKE -2.3% Somewhat bearish; Mixed: CCL.
+  pmlive.py run end to end locally. Playwright, 1300 and 390 px, 0 errors, test data and after the go-live the public
+  page on the live data. After the push: Earnings job run 50409141683 on main: MU Bullish 3 -> Mixed 0 (Event card
+  Bullish 5 -> Mixed 2, no winners, 4 cuts, NAND line). `tools/replay.py --regress` not run (no scanner code
+  touched), no 2-year check (no pattern or buy point), no Launches rebuild.
+- **Told to the user**: the mixed call alone leaves MU at Bullish 4; the target cuts make it Mixed, so the card turns
+  with the 8:35 AM Earnings run, not the evening before. BB's theme: none fits, left out. Dec 18 morning nothing
+  could show at 8:45: the day job only started at 9:27 (the open item on GitHub's schedules). Not built: the guide's
+  slowdown quarter on quarter; products for the other themes.
+- **FIRST CHECK (Mon Dec 21, pre-market, the user looks around 8:45)**: the News read-through card shows "Reported
+  since the last close, no card" when a stock reported (premarket_live.json "reports"); the pre-market log line
+  "read-through, the reports:" = an error in that part (the cards are kept). The first evening with a big report: the
+  targets step's line in the Earnings job ("targets: N reports in their window").
+
 ## Status at the end of the session "Radar: MU earnings reaction missing on list (Dec 18)" (Fri Dec 18 2026; session_01PkbDamGdcNqRDB3MTBAgsg; in progress)
 
 - **What happened (Fri Dec 18, 9:00-9:28 AM ET)**: the user: "wy mu doesnt show today earnings reactions it shows in card
