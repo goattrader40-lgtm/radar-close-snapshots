@@ -50,6 +50,33 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status at the end of the session "Radar: MU earnings reaction missing on list (Dec 18)" (Fri Dec 18 2026; session_01PkbDamGdcNqRDB3MTBAgsg; in progress)
+
+- **What happened (Fri Dec 18, 9:00-9:28 AM ET)**: the user: "wy mu doesnt show today earnings reactions it shows in card
+  but not on list", then "premarket scanner shows yetserdays info .you gotta fix it now". Two causes:
+  1. **Thursday's close was never saved**: Nasdaq's stock list (snapshot.yml, api.nasdaq.com) timed out on every try
+     Dec 17 evening (5 runs) and again Dec 18 9:08 AM. radar-data stayed as of Dec 16, so the pre-market scanner measured
+     its gaps from Wednesday's close (AMD "+9.65%" for a real -1.7% vs Thursday's 507.18; MU "-0.33%" for a real -7%),
+     and Thursday evening's Watchlist / Launches were built on Dec 16 data.
+  2. **GitHub's schedule started nothing that morning**: no Earnings run (earnings.json still Thursday 8:40 PM, its
+     react.t0 = Dec 17, so "Today's reactions" showed Thursday's names and MU, out Thursday after the close, only under
+     All week) and no day job until one was started by hand at 8:47 AM, which then caught up until 9:03.
+- **LIVE (the user's "you gotta fix it now" + their approval of the push, Dec 18 ~9:19 AM ET; main 4246e41)**:
+  snapshot.yml: when Nasdaq's list does not answer, the close job uses the stocks of the last saved close
+  (close/latest.json; at least 2,000 of them, else it fails as before). Tested first on the session branch
+  (run 50312805244: 3,647 stocks, all dated Dec 17); that run's close/latest.json went to main with the fix. No rule,
+  threshold, alert or Launches change: no workbook row, no 2-year check, no Launches rebuild.
+- **Then**: the day job restarted (9:19) to refresh with Thursday's closes (build.json asof Dec 17 at 9:22). **daily()
+  always ends with volprofile() (5-12 minutes)**, which would have run past the open, so the job was cancelled and
+  started again at 9:27: scanner right at 9:27:38 (AMD -1.0%, MU -7.0%, INTC -2.2%, WOLF -1.8%), live prices 9:30:21.
+  Earnings rebuilt 9:04 (the day job's own 9:05 slot): MU under Today's reactions.
+- **Open / to watch**:
+  - close/latest.json's saved_at is Dec 18 9:13 AM, so the day job's 4:06 PM check (close_saved_today) will not start
+    the close job that day: a reminder in this session (4:04 PM ET) starts snapshot.yml by hand and checks the refresh.
+  - Thursday evening's Watchlist / Launches (Dec 16 data) were not rebuilt in the morning (not asked).
+  - Not built, to propose: a catch-up refresh in the morning that skips the volume curves when they are current; the
+    Earnings tab's "Today's reactions" days from the clock instead of the file's; why GitHub's schedules did not start.
+
 ## Status at the end of the session "Radar: alerts not reading out (Dec 16)" (Wed Dec 16 2026; session_01PkbDaiA5P4kMVJgB63UakU; in progress)
 
 - **Answered, no change**: "why alerts doesnt read out anything?" (9:38 AM ET). The day job had sent 110 alerts
