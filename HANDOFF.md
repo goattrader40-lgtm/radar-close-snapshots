@@ -161,6 +161,22 @@ alone.
      process" -> gap_base_patch), so a change of what the list shows is on the page the same day: scanner.yml with
      `lists_only=1` (run 50538464854, commit 7298d03). Only safe while Yahoo has no bar after state.json "asof" (a
      weekend, or before the open): during a session a run by hand would scan the unfinished day.
+  7. **A real gap only** (the user, Sat Dec 19 ~4:40 PM ET: "you did something wrong... you have avgo there.. its low
+     literally touching high of pevious day of 16th decemer not a real gap. low cant touch previous days high", then
+     "go live", ~5:45 PM ET; main de3c330): settings "GAP OUT OF BASE" **gap_holds**: the gap day's LOW stays over the
+     high of the day before (screens.py gap_base). AVGO Dec 17 2026 opened 369.91, low 368.00 under Dec 16's high
+     368.52: off. Also off: MIR (Oct 29, low 16.75 vs 16.78), TENB (Oct 6, low 38.55 vs 38.73), VCEL (on 1-EP/GAP).
+     KOD's Dec 15 re-gap filled (low 118.10 vs 121.39): it stays from its Sep 28 gap (low 60.49 vs 33.71), line 31.
+     CSCO Dec 3: low 104.93 over Dec 2's high 101.95. **When the rules that put a stock on change, the list is built
+     again from the last 120 sessions** (run.py gap_base_rules, state.json "gap_base_rules"; show_min_adr does not count):
+     the scanner.yml lists_only run 50544409155 did it (commit 09dc170): **GOB = ANRO, CSCO, ATEN, KOD, CDNA**. Over 120
+     sessions 136 names came on under the old rule, 109 under the new (about 1 in 5 was a filled gap). The rebuild ran
+     BEFORE the ADR change below on purpose, so CSCO (on since Dec 3 at 3.67% under the $100B+ rule) keeps its place.
+     Asked mid-run "and you understand that it has ot be gap out of base correct": yes: the open over the 20-day base
+     high (set 5+ sessions ago), the day before closed at or under it, the low over the day before's high, the close
+     over the base high. The low may dip under the base high itself (CSCO 104.93 vs 105.08, ANRO 33.72 vs 33.74):
+     told the user, to change on their word. The GAP OUT OF BASE phone alert is unchanged (it rings before the day's
+     low is known).
   Rules workbook re-run (row "GOB = gap out of base" in W1 Watchlist lists). radar-tools has a new test command
   `gapbasedry` (its own step -> radar-data gapbase_dry.json: the list as a first run would build it, with every add
   and removal of the 120 sessions, the names on 1-EP/GAP marked on_ep).
@@ -174,6 +190,22 @@ alone.
   `tools/replay.py --regress`: the same output on main and on the branch (**it already differs from
   tools/expected_reads.txt on main itself: not from this work, not looked into**). No 2-year check (a list, not a
   pattern or buy point).
+- **LIVE (the user, Sat Dec 19 ~5:45 PM ET: "go live... you can only do exception for 1t+ companies for 3.5% adr..but
+  do live now"; main fe9d52d / e7df039, page wording 711db50): ADR 4%+ for every stock, 3.5% only for a $1T+ company**
+  (it was every $100B+ company since Dec 12; asked first: "to get any watchlist it has to be 4% adr even big
+  companies... im talking about the wl we have and in launches as well", "yes 4% adr.."). big_mcap_b 100 -> 1000 in
+  scanner/settings.json standard + launch, scanner/launch.py LIQ (Launches, Start days, 3-SETUPS, the gap out of base
+  watch), radar/alerts.py BIG_MCAP_B (group move, flat top), the page's group-move count (capOfG >= 1000) and legends
+  ("$1T+"), the rules workbook. Kept: the 3.2% off line, the test on the 3-month high ADR, names already on a list (the
+  lists test ADR the day a stock comes on), BULL FLAG 5%. The first test (no exception at all, test/adr-4-all, not
+  merged) showed META (Launches, $1.8T, 3.64%) and TSM (gob_watch, $1.8T, 3.78%) leaving: with $1T+ both stay.
+  **After the go live (checked)**: picks.yml run 50544960092 (commit 9a0fe59): launch.json liquidity big_mcap_b 1000;
+  Start days lose CSCO's Dec 3 row (3.67% that day; DHT came in from the rebuild); the launch alerts' watch loses ABNB,
+  CVS, DE, EQIX, IBM, NEM, PBR, REGN, SPOT, TMUS, UBER, UNH; the start watch CVS, DE, NEM, PBR, UBER, UNH; Launches 178
+  -> 180 (AGLT, VIA: the rebuild on Friday's bars, not the ADR rule: the main-branch dry run before the change had 180
+  too). gob_watch (428) is rebuilt only by the evening scan: SCCO ($120B, 3.54%) leaves it Mon Dec 21. A scanner.yml
+  lists_only run (50544961629) put the new standard rules into latest.json for the Watchlist's rules box (run.py
+  gap_base_patch now writes settings.standard too). Public page: GOB (5), "$1T+" in every legend, 0 errors.
 - **Asked in between**: "This gob wl not only will scan our watchlisted we created plus the market wl ?" -> yes, the
   whole market: every US stock over $700M of the evening scan (about 3,000), on no other list needed.
 - **Told to the user**: the 200 SMA rule keeps the Dec 17 chip names off although they rang as gap out of base that
@@ -182,7 +214,8 @@ alone.
   base ALERT uses the Launches engine's base high, the list a plain 20-session high, so the two do not always agree.
   Estimates on 3,740 stocks, 12 months to Oct 23 2026, before the 200 SMA rule: about 1.4 new names a day, the list
   holds about 45, a median stay of 20 sessions.
-- **FIRST CHECK (Mon Dec 21, the evening scan ~4:30 PM ET)**: the first normal run with GOB: the scan's count line
+- **FIRST CHECK (Mon Dec 21, the evening scan ~4:30 PM ET)**: SCCO leaves gob_watch, no $100B-$1T company under 4%
+  comes on a list or Launches; the first normal run with GOB (no rebuild: state.json "gap_base_rules" matches): the scan's count line
   and setups/latest.json counts carry "GOB", its adds and removals show in the Watchlist's changes table, and its rows
   get the Resistance column (the first run's rows have none: launch.py was skipped on purpose).
 
