@@ -32,6 +32,11 @@ ROOT = os.path.dirname(HERE)
 STATE = os.path.join(HERE, "state.json")
 OUT = os.path.join(ROOT, "setups")
 LISTS = ["1-EP/GAP", "1-UPDAY", "2-POOL", "3-SETUPS"]
+# 1-GAP/BASE: the first day through a 20-day base, on a gap (the user, Dec 19 2026; screens.Stock.gap_base). It is NOT in LISTS:
+# its rows live under their own key (state.json "gap_base", latest.json "gap_base"), so 3-SETUPS, the alerts, TREND and every
+# other reader of the four lists stay as they are ("Launches and the alerts stay as they are", agreed that day)
+GB = "1-GAP/BASE"
+GB_SEED = 120          # the first run replays this many sessions, so the list starts with the names that still hold
 SETUP_SCREENS = {"DAILY TIGHTNESS": "Tight", "PULLBACK TO 21EMA-MAIN": "PB 21", "PULLBACK TO 50EMA": "PB 50"}
 GRADE = {0: "", 1: "A+", 2: "A", 3: "B"}
 PBE_DAYS = 4   # MSF v29.1 'Today is at least the Nth day since the 20-day high' (21 / 50 EMA pullback triggers)
@@ -181,6 +186,116 @@ def hand_adds(state, stocks, cfg, cal, log, last, added):
         res(True, e["why"] + f" (from the {d0} close)")
 
 
+def gap_base_step(state, d, today, cfg, log):
+    """1-GAP/BASE at the close of day d (the user, Dec 19 2026). It leaves ONLY on a close below the low of the day before
+    the gap, or 2 closes in a row below the 50 EMA ("no it doesnt leave,it only leaves when it closes below the prior days
+    low,or 2 closes below 50 ema"): no time limit, and a close back under the base high does not take it off. A stock that
+    gaps out of a new base while it is on the list moves to that day's section with the new base high; the line it must
+    hold stays the first one (as 1-UPDAY keeps the low of the first day, Nov 14 2026)"""
+    if not cfg["screeners"].get("GAP OUT OF BASE"):
+        return
+    gb = state.setdefault("gap_base", {})
+    nb = cfg["lists"]["delete_after_closes_below_ema50"]
+    for sym in list(gb):
+        st = today.get(sym)
+        if st is None:
+            continue
+        i, e = st.pos[d], gb[sym]
+        why = (f"closed below the low of the day before the gap {e['pre_low']}" if e.get("pre_low") and st.c[i] < e["pre_low"]
+               else f"{nb} closes in a row below the 50 EMA" if st.below50(i, nb) else None)
+        if why:
+            gb.pop(sym)
+            log.append(dict(date=d, list=GB, sym=sym, action="removed", why=why))
+    for sym, st in today.items():
+        g = st.gap_base(st.pos[d], cfg)
+        if not g:
+            continue
+        hd = datetime.date.fromisoformat(g["base_high_date"])
+        e = gb.get(sym)
+        line = e["pre_low"] if e else g["pre_low"]
+        why = f"gap +{g['gap_pct']}%, opened {g['open_over_base_pct']:+.1f}% over its 20-day base high {g['base_high']:g} ({hd:%b} {hd.day}); off under {line:g}"
+        if e is None:
+            e = gb[sym] = dict(first_day=d, pre_low=g["pre_low"])
+            log.append(dict(date=d, list=GB, sym=sym, action="added", why=why))
+        e.update(section=d, added=d, why=why, base_high=g["base_high"], base_high_date=g["base_high_date"], gap_pct=g["gap_pct"])
+
+
+def gap_base_seed(state, stocks, cfg, cal, upto):
+    """the list's first run: replay the last GB_SEED sessions up to `upto`, so it starts with every name that came on in
+    that time and still holds its two lines (nothing goes into the changes log)"""
+    state["gap_base"] = {}
+    for d in [x for x in cal if x <= upto][-GB_SEED:]:
+        gap_base_step(state, d, {s: st for s, st in stocks.items() if d in st.pos}, cfg, [])
+
+
+def gap_base_rows(state, today, d, P, hidden=False):
+    """the rows of 1-GAP/BASE. Higher wins (the user, Dec 19 2026: "if name on ep it stays there if it doesnt quakify ep
+    qualifys this stays in this one wl"): a stock on 1-EP/GAP is shown there only; it keeps its line here in state.json and
+    shows here when it leaves 1-EP/GAP while it still holds this list's two lines (as 1-UPDAY does, Nov 21 2026)"""
+    hide = set(state["lists"]["1-EP/GAP"])
+    rows = [dict(details(s, today[s], d, e, P, GB), **({"on_ep": s in hide} if hidden else {}))
+            for s, e in (state.get("gap_base") or {}).items() if s in today and (hidden or s not in hide)]
+    rows.sort(key=lambda r: r["symbol"])
+    rows.sort(key=lambda r: r.get("section", ""), reverse=True)
+    return rows
+
+
+def gap_base_files(rows):
+    """the TradingView import file of 1-GAP/BASE: a ### line per gap day, the newest first"""
+    secs = {}
+    for r in rows:
+        secs.setdefault(r.get("section", ""), []).append(r["tv"])
+    lines = []
+    for s_ in sorted(secs, reverse=True):
+        lines.append("###" + s_)
+        lines.extend(secs[s_])
+    os.makedirs(os.path.join(OUT, "tradingview"), exist_ok=True)
+    with open(os.path.join(OUT, "tradingview", GB.replace("/", "-") + ".txt"), "w") as f:
+        f.write("\n".join(lines) + "\n")
+
+
+def gap_base_patch(state, stocks, cfg, P):
+    """the list's first run on a close that was already scanned (a run by hand after the go live): 1-GAP/BASE goes into
+    the files as they stand (latest.json gap_base + its count, the day's history file, its TradingView file, the README);
+    nothing else in them changes"""
+    d = state["asof"]
+    lp = os.path.join(OUT, "latest.json")
+    doc = json.load(open(lp))
+    if doc.get("date") != d:
+        print(GB, "not written: latest.json is of", doc.get("date"), "and the lists of", d)
+        return
+    rows = gap_base_rows(state, {s: st for s, st in stocks.items() if d in st.pos}, d, P)
+    doc["gap_base"] = rows
+    doc.setdefault("counts", {})[GB] = len(rows)
+    doc.setdefault("settings", {})["screeners"] = cfg["screeners"]      # the list's rules, for the portal's rules box
+    with open(lp, "w") as f:
+        json.dump(doc, f, indent=1)
+    hp = os.path.join(OUT, "history", d + ".json")
+    if os.path.exists(hp):
+        h = json.load(open(hp))
+        h["gap_base"] = [r["symbol"] for r in rows]
+        h.setdefault("counts", {})[GB] = len(rows)
+        json.dump(h, open(hp, "w"), separators=(",", ":"))
+    gap_base_files(rows)
+    with open(os.path.join(OUT, "README.md"), "w") as f:
+        f.write(summary_md(doc))
+    print(GB, "written:", len(rows), "rows")
+
+
+def gap_base_dry(state, stocks, cfg, cal, P, last, out):
+    """test only (radar-tools "gapbasedry"): the list as its first run would build it at the close `last`, with every
+    add and removal of the replayed sessions; writes `out` and nothing else. Rows of a stock on 1-EP/GAP are kept and
+    marked on_ep (the page hides them: higher wins)"""
+    st2, log = dict(lists=state["lists"], gap_base={}), []
+    for d in [x for x in cal if x <= last][-GB_SEED:]:
+        gap_base_step(st2, d, {s: st for s, st in stocks.items() if d in st.pos}, cfg, log)
+    rows = gap_base_rows(st2, {s: st for s, st in stocks.items() if last in st.pos}, last, P, hidden=True)
+    json.dump(dict(date=last, made_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), sessions=GB_SEED,
+                   rules=cfg["screeners"]["GAP OUT OF BASE"], rows=rows, log=log, state=st2["gap_base"]), open(out, "w"), separators=(",", ":"))
+    print(GB, "dry run at", last, ":", sum(1 for r in rows if not r["on_ep"]), "shown,", sum(1 for r in rows if r["on_ep"]), "on 1-EP/GAP,",
+          sum(1 for x in log if x["action"] == "added"), "came on and", sum(1 for x in log if x["action"] == "removed"), "left in", GB_SEED, "sessions")
+
+
 def step(state, d, stocks, cfg, cal, log):
     L = cfg["lists"]
     lists = state["lists"]
@@ -305,6 +420,7 @@ def step(state, d, stocks, cfg, cal, log):
             if sym in state.get("_prev3", ()):
                 lists[name][sym]["promoted"] = True
     lists["3-SETUPS"] = {}
+    gap_base_step(state, d, today, cfg, log)            # 1-GAP/BASE, its own key (not one of LISTS)
     state["asof"] = d
 
 
@@ -449,8 +565,9 @@ def write_outputs(state, stocks, cfg, P, log, d):
             rows.sort(key=lambda r: r.get("section", ""), reverse=name.startswith("1-"))
         full[name] = rows
     changes = [x for x in log if x["date"] == d]
+    gbr = gap_base_rows(state, today, d, P)             # 1-GAP/BASE: its own key, beside the four lists
     doc = dict(date=d, made_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-               counts={n: len(full[n]) for n in LISTS}, changes_today=changes, lists=full,
+               counts=dict({n: len(full[n]) for n in LISTS}, **{GB: len(gbr)}), changes_today=changes, lists=full, gap_base=gbr,
                # your Adds on 1-EP/GAP the scan has read (symbol|at -> added / not added and why), for the portal
                hand_adds=state.get("hand_done", {}),
                # the rules behind each list, for the portal's "what puts a stock on this list" box
@@ -459,8 +576,8 @@ def write_outputs(state, stocks, cfg, P, log, d):
     with open(os.path.join(OUT, "latest.json"), "w") as f:
         json.dump(doc, f, indent=1)
     with open(os.path.join(OUT, "history", d + ".json"), "w") as f:   # the day's 3-SETUPS, list sizes and changes
-        json.dump({k: v for k, v in doc.items() if k != "lists"} | {"setups": full["3-SETUPS"],
-                  "lists": {n: [r["symbol"] for r in full[n]] for n in LISTS}}, f, separators=(",", ":"))
+        json.dump({k: v for k, v in doc.items() if k not in ("lists", "gap_base")} | {"setups": full["3-SETUPS"],
+                  "lists": {n: [r["symbol"] for r in full[n]] for n in LISTS}, "gap_base": [r["symbol"] for r in gbr]}, f, separators=(",", ":"))
     # TradingView import files: one per list, a ### line per section
     for name in LISTS:
         secs = {}
@@ -474,6 +591,7 @@ def write_outputs(state, stocks, cfg, P, log, d):
                 lines.extend(secs[s])
         with open(os.path.join(OUT, "tradingview", name.replace("/", "-") + ".txt"), "w") as f:
             f.write("\n".join(lines) + "\n")
+    gap_base_files(gbr)
     with open(os.path.join(OUT, "README.md"), "w") as f:
         f.write(summary_md(doc))
 
@@ -509,6 +627,13 @@ def summary_md(doc):
             secs.setdefault(r.get("section", ""), []).append(r["symbol"])
         for s in sorted(secs, reverse=True):
             out.append(f"- **{s}**: " + ", ".join(sorted(secs[s])))
+    if doc.get("gap_base") is not None:                 # 1-GAP/BASE (its own key)
+        out += ["", f"## {GB}", ""]
+        secs = {}
+        for r in doc["gap_base"]:
+            secs.setdefault(r.get("section", ""), []).append(r["symbol"])
+        for s in sorted(secs, reverse=True):
+            out.append(f"- **{s}**: " + ", ".join(sorted(secs[s])))
     return "\n".join(out) + "\n"
 
 
@@ -517,6 +642,7 @@ def main():
     ap.add_argument("--bars", required=True)
     ap.add_argument("--backfill", type=int, default=0)
     ap.add_argument("--date")
+    ap.add_argument("--gap-base-dry", help="test only: write 1-GAP/BASE as its first run would build it to this file; nothing else is written")
     a = ap.parse_args()
     cfg = json.load(open(os.path.join(HERE, "settings.json")))
     D = load_bars(a.bars)
@@ -532,6 +658,23 @@ def main():
         state = json.load(open(STATE))
         days = [x for x in cal if state["asof"] < x <= last]
     log = state.setdefault("log", [])
+    if a.gap_base_dry:
+        gap_base_dry(state, stocks, cfg, cal, P, last, a.gap_base_dry)
+        return
+    # 1-GAP/BASE (the user, Dec 19 2026): on its first run the list replays the last GB_SEED sessions up to the day before
+    # the first new day; with no new day (a run by hand after the go live) it is added to the files as they stand
+    if "gap_base" not in state and cfg["screeners"].get("GAP OUT OF BASE"):
+        prior = [x for x in cal if (x < days[0] if days else x <= (state.get("asof") or last))]
+        if prior:
+            gap_base_seed(state, stocks, cfg, cal, prior[-1])
+        else:
+            state["gap_base"] = {}
+        print(GB, "first run:", len(state["gap_base"]), "names hold from the last", GB_SEED, "sessions")
+        if not days and state.get("asof"):
+            gap_base_patch(state, stocks, cfg, P)
+            with open(STATE, "w") as f:
+                json.dump(state, f, indent=1, sort_keys=True)
+            return
     try:                                                # last night's 3-SETUPS (scanner/launch.py), for the promotion
         state["_prev3"] = {r["symbol"] for r in json.load(open(os.path.join(OUT, "latest.json")))["lists"].get("3-SETUPS", [])}
     except Exception:

@@ -3900,7 +3900,7 @@ def write_watchlist(rows, wl_path, wl):
     the README (run.py builds the other three lists before this)"""
     wl["lists"]["3-SETUPS"] = rows
     wl["counts"]["3-SETUPS"] = len(rows)
-    for lst in wl["lists"].values():                    # the overhead highs, on every list
+    for lst in list(wl["lists"].values()) + [wl.get("gap_base") or []]:    # the overhead highs, on every list (and 1-GAP/BASE, its own key)
         for r in lst:
             a = RES_A.get(r.get("symbol"))
             if a is not None:

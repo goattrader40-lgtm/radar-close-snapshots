@@ -97,6 +97,40 @@ class Stock:
         """closed below the daily 50 EMA on each of the last n days"""
         return i - n + 1 >= 0 and all(self.c[k] < self.ema50[k] for k in range(i - n + 1, i + 1))
 
+    def gap_base(self, i, cfg):
+        """the first day through a 20-day base, on a gap (the list 1-GAP/BASE; the user, Dec 19 2026: "stocks that gapped out
+        of base at least(20 day base)and closed above it", "it would be 1st day of breaking 20 day base with gap"; CSCO Dec 3
+        2026: base high 105.08 of Nov 4, closed 101.44 the day before, opened 106.41, closed 109.06): None, or the day's facts.
+          the base high   the highest high of the last base_days (20) sessions, set min_sessions_since_high (5)+ sessions ago:
+                          a stock that made that high in the last days already broke out then, so this gap is not the first
+                          day (the user agreed the 5, Dec 19 2026)
+          the gap         the day before closed at or under the base high; today OPENS over it, and over last night's 50 EMA
+                          (the gap out of base alert's rule, Dec 1 2026)
+          the close       over the base high, above the 200 SMA ("above 200 sma"; no 200 SMA yet = no), and the standard list
+                          rules at this close ($10+, market cap, 700K+ shares and $20M+ a day, ADR 4%+ or 3.5%+ for a $100B+
+                          company, over the 50 EMA, 30%+ over the 52-week low)
+        No volume rule ("no volume requirement") and no gap size."""
+        G = cfg["screeners"].get("GAP OUT OF BASE")
+        if not G or i < G["base_days"] + 1:
+            return None
+        n = G["base_days"]
+        w = self.h[i - n:i]
+        bh = float(w.max())
+        since = 1 + int(np.argmax(w[::-1]))             # sessions from the base high (the latest bar at that price) to today
+        if since < G.get("min_sessions_since_high", 1):
+            return None
+        if not (self.c[i - 1] <= bh < self.o[i] and self.c[i] > bh):
+            return None
+        if G.get("open_above_ema50") and not self.o[i] > self.ema50[i - 1]:
+            return None
+        if G.get("above_sma200") and not self.c[i] > self.sma200[i]:
+            return None
+        if not self.standard(i, cfg["standard"]):
+            return None
+        return dict(base_high=round(bh, 4), base_high_date=self.dates[i - since], sessions_since_high=since,
+                    gap_pct=round(100 * (self.o[i] / self.c[i - 1] - 1), 1), open_over_base_pct=round(100 * (self.o[i] / bh - 1), 1),
+                    pre_low=round(float(self.l[i - 1]), 4))
+
     def screens(self, i, cfg):
         """names of the screeners this stock passes today (standard filters included)"""
         S, X = cfg["standard"], cfg["screeners"]
