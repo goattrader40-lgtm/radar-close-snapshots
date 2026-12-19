@@ -228,13 +228,22 @@ def gap_base_seed(state, stocks, cfg, cal, upto):
         gap_base_step(state, d, {s: st for s, st in stocks.items() if d in st.pos}, cfg, [])
 
 
-def gap_base_rows(state, today, d, P, hidden=False):
+def gap_base_rows(state, today, d, P, cfg, hidden=False):
     """the rows of GOB. Higher wins (the user, Dec 19 2026: "if name on ep it stays there if it doesnt quakify ep
     qualifys this stays in this one wl"): a stock on 1-EP/GAP is shown there only; it keeps its line here in state.json and
-    shows here when it leaves 1-EP/GAP while it still holds this list's two lines (as 1-UPDAY does, Nov 21 2026)"""
+    shows here when it leaves 1-EP/GAP while it still holds this list's two lines (as 1-UPDAY does, Nov 21 2026).
+    Only names that move (the user, Dec 19 2026, with LIND 1.6%, SLN 0.3% and ARX 0.2% on the list after their buyout
+    gaps: "i only need 4%adr names there for wl"): a name is shown only while its 20-day ADR at this close is at the
+    standard minimum (4%+, a $100B+ company 3.5%+). Under it the name is hidden, not removed ("it only leaves when it
+    closes below the prior days low,or 2 closes below 50 ema"): it shows again when its ADR is back"""
     hide = set(state["lists"]["1-EP/GAP"])
-    rows = [dict(details(s, today[s], d, e, P, GB), **({"on_ep": s in hide} if hidden else {}))
-            for s, e in (state.get("gap_base") or {}).items() if s in today and (hidden or s not in hide)]
+    need = bool((cfg["screeners"].get("GAP OUT OF BASE") or {}).get("show_min_adr"))
+
+    def low(s):                                         # ADR under the minimum at this close (no ADR yet = under)
+        st = today[s]
+        return need and not st.adr[st.pos[d]] >= screens.min_adr_of(cfg["standard"], st.mcap)
+    rows = [dict(details(s, today[s], d, e, P, GB), **({"on_ep": s in hide, "low_adr": bool(low(s))} if hidden else {}))
+            for s, e in (state.get("gap_base") or {}).items() if s in today and (hidden or (s not in hide and not low(s)))]
     rows.sort(key=lambda r: r["symbol"])
     rows.sort(key=lambda r: r.get("section", ""), reverse=True)
     return rows
@@ -264,7 +273,7 @@ def gap_base_patch(state, stocks, cfg, P):
     if doc.get("date") != d:
         print(GB, "not written: latest.json is of", doc.get("date"), "and the lists of", d)
         return
-    rows = gap_base_rows(state, {s: st for s, st in stocks.items() if d in st.pos}, d, P)
+    rows = gap_base_rows(state, {s: st for s, st in stocks.items() if d in st.pos}, d, P, cfg)
     doc["gap_base"] = rows
     doc.setdefault("counts", {})[GB] = len(rows)
     doc.setdefault("settings", {})["screeners"] = cfg["screeners"]      # the list's rules, for the portal's rules box
@@ -289,10 +298,11 @@ def gap_base_dry(state, stocks, cfg, cal, P, last, out):
     st2, log = dict(lists=state["lists"], gap_base={}), []
     for d in [x for x in cal if x <= last][-GB_SEED:]:
         gap_base_step(st2, d, {s: st for s, st in stocks.items() if d in st.pos}, cfg, log)
-    rows = gap_base_rows(st2, {s: st for s, st in stocks.items() if last in st.pos}, last, P, hidden=True)
+    rows = gap_base_rows(st2, {s: st for s, st in stocks.items() if last in st.pos}, last, P, cfg, hidden=True)
     json.dump(dict(date=last, made_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), sessions=GB_SEED,
                    rules=cfg["screeners"]["GAP OUT OF BASE"], rows=rows, log=log, state=st2["gap_base"]), open(out, "w"), separators=(",", ":"))
-    print(GB, "dry run at", last, ":", sum(1 for r in rows if not r["on_ep"]), "shown,", sum(1 for r in rows if r["on_ep"]), "on 1-EP/GAP,",
+    print(GB, "dry run at", last, ":", sum(1 for r in rows if not r["on_ep"] and not r["low_adr"]), "shown,", sum(1 for r in rows if r["on_ep"]), "on 1-EP/GAP,",
+          sum(1 for r in rows if r["low_adr"] and not r["on_ep"]), "hidden for their ADR,",
           sum(1 for x in log if x["action"] == "added"), "came on and", sum(1 for x in log if x["action"] == "removed"), "left in", GB_SEED, "sessions")
 
 
@@ -565,7 +575,7 @@ def write_outputs(state, stocks, cfg, P, log, d):
             rows.sort(key=lambda r: r.get("section", ""), reverse=name.startswith("1-"))
         full[name] = rows
     changes = [x for x in log if x["date"] == d]
-    gbr = gap_base_rows(state, today, d, P)             # GOB: its own key, beside the four lists
+    gbr = gap_base_rows(state, today, d, P, cfg)           # GOB: its own key, beside the four lists
     doc = dict(date=d, made_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                counts=dict({n: len(full[n]) for n in LISTS}, **{GB: len(gbr)}), changes_today=changes, lists=full, gap_base=gbr,
                # your Adds on 1-EP/GAP the scan has read (symbol|at -> added / not added and why), for the portal
@@ -688,7 +698,9 @@ def main():
         print(d, {n_: len(state["lists"][n_]) for n_ in LISTS})
     if not days:
         print("nothing new to process (last processed", state["asof"], ")")
-        return
+        if state.get("asof") and cfg["screeners"].get("GAP OUT OF BASE"):   # a run by hand on a scanned close: GOB's rows are
+            gap_base_patch(state, stocks, cfg, P)                           # written again from state.json (a change of what
+        return                                                              # it shows is on the page the same day)
     try:                                                # your Add on 1-EP/GAP (the portal saves it in picks.json)
         added = json.load(open(os.path.join(OUT, "picks.json"))).get("added_lists") or {}
     except Exception:
