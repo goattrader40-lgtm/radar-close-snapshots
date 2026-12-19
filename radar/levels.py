@@ -16,6 +16,7 @@ from 9:33 (the user, Nov 18 2026), the 5-minute one (9:30-9:35)
 from 9:36: a stock first read before 9:36 is read again when its next range is finished (9:32, 9:36), then never again
 that day. Run by radar/day.py after each 5-minute live update and each minute's movers read, from 9:31. A stock not in it
 (not up 2%+ yet) has no value: the + Filter leaves it out while that filter is set.
+Also "market": QQQ's last price and 5-minute opening range, for the market light on the Alerts tab (MARKET, below).
 """
 import concurrent.futures, datetime, json, os, sys, urllib.request, zoneinfo
 
@@ -24,6 +25,39 @@ MAX_NEW = 1200            # new stocks a run (a market-wide gap day: the biggest
 
 
 RANGES = (1, 2, 3, 5)       # the opening ranges kept, in minutes (3: the user, Nov 18 2026)
+
+# the market light on the Alerts tab (the user, Dec 18 2026, test; display only, no alert reads it): QQQ against its own
+# 5-minute opening range. In the 11 sessions of Dec 4-18 2026 the buys lost on each of the 5 days QQQ was not over that
+# high at 9:45 (94 trades, about -0.5R each) and made about +0.4R a trade on the 6 days it was. levels.json "market":
+# {"QQQ": {"hi": 5-min high, "lo": 5-min low, "px": last price, "at": "HH:MM"}}; hi / lo from 9:36, the price at every run
+MARKET = ("QQQ",)
+
+
+def market_row(sym, today, done, now, was):
+    """the market light's row for one ETF: its last price, and from 9:36 its 5-minute opening range (Yahoo's 5-minute
+    chart: the 9:30 bar, the same source as the stocks' 5-minute range); a read that fails keeps the row as it was"""
+    row = dict(was or {})
+    try:
+        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=1d&interval=5m"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            res = json.load(r)["chart"]["result"][0]
+        qd = res["indicators"]["quote"][0]
+        px, last = (res.get("meta") or {}).get("regularMarketPrice"), None
+        for t, hi, lo, cl in zip(res.get("timestamp") or [], qd.get("high") or [], qd.get("low") or [], qd.get("close") or []):
+            d = datetime.datetime.fromtimestamp(t, NY)
+            if d.date() != today or (d.hour, d.minute) < (9, 30):
+                continue
+            if (d.hour, d.minute) == (9, 30) and done >= 5 and hi and lo:
+                row["hi"], row["lo"] = round(hi, 2), round(lo, 2)
+            if cl:
+                last = cl
+        px = px or last
+        if px:
+            row["px"], row["at"] = round(px, 2), now.strftime("%H:%M")
+    except Exception:
+        pass
+    return row
 
 
 def ranges_of(bars, done):
@@ -111,6 +145,8 @@ def main():
                 part[s] = done
         elif v is False:
             doc.setdefault("none", []).append(s)            # no 9:30 bar (a late open, a halt): not asked again today
+    mk = doc.get("market") or {}
+    doc["market"] = {s: r for s, r in ((s, market_row(s, today, done, now, mk.get(s))) for s in MARKET) if r}
     doc["saved_at"] = now.isoformat(timespec="seconds")
     json.dump(doc, open(out_p, "w"), separators=(",", ":"))
     print(f"levels: {sum(1 for v in got.values() if v)} opening ranges read ({len(syms)} asked, {done} min finished), {len(doc['rows'])} today")
