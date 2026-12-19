@@ -1,0 +1,1225 @@
+{
+"built_at": "2026-12-16T08:36:25-05:00",
+"day": "2026-12-16",
+"window": [
+"2026-12-15T16:00:00-05:00",
+"2026-12-16T08:35:55.892141-05:00"
+],
+"news": {
+"ANNX": {
+"news": "C",
+"catalyst": "FDA / trial (headline)",
+"reason": "Annexon Announces Vonaprument Phase 3 ARCHER II Trial in Geographic Atrophy Continues to Month 24 Primary Endpoint (GlobeNewswire Dec 15 4:01 PM ET); SEC: Filing, not classified: Filed since the close: 8-K 7.01,8.01,9.01. Annexon Announces Vonaprument Phase 3 ARCHER II Trial in ",
+"flags": "headline only: no SEC filing on it yet",
+"sources": [
+"https://finance.yahoo.com/healthcare/articles/annexon-announces-vonaprument-phase-3-210100258.html",
+"https://www.sec.gov/Archives/edgar/data/1528115/000119312526497468/d151981dex991.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -35.38,
+"pm_last": 1.79,
+"dropped": "market cap under $0.7B",
+"evidence": "headline",
+"headline": {
+"kind": "FDA / trial",
+"title": "Annexon Announces Vonaprument Phase 3 ARCHER II Trial in Geographic Atrophy Continues to Month 24 Primary Endpoint",
+"source": "GlobeNewswire",
+"url": "https://finance.yahoo.com/healthcare/articles/annexon-announces-vonaprument-phase-3-210100258.html",
+"at": "Dec 15 4:01 PM ET",
+"ts": "2026-12-15T16:01-05:00"
+}
+},
+"LAES": {
+"news": "C",
+"catalyst": "Financing / other agreement",
+"reason": "SEALSQ Corp Announces $150 Million Securities Purchase Agreement (Fiscal.ai 3:02 AM ET, the company's release) ($150M = 17% of the market cap; an amount, but not a customer contract (financing, a purchase or a settlement)",
+"flags": "the company's release on a newswire: no SEC filing on it yet",
+"sources": [
+"https://www.globenewswire.com/news-release/2026/12/16/3422310/0/en/sealsq-announces-150-0-million-registered-direct-offering.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -26.75,
+"pm_last": 2.93,
+"dropped": "",
+"evidence": "release",
+"headline": {
+"kind": "Deal / contract",
+"title": "SEALSQ Corp Announces $150 Million Securities Purchase Agreement",
+"source": "Fiscal.ai",
+"url": "https://www.globenewswire.com/news-release/2026/12/16/3422310/0/en/sealsq-announces-150-0-million-registered-direct-offering.html",
+"at": "3:02 AM ET",
+"ts": "2026-12-16T03:02-05:00"
+}
+},
+"XENE": {
+"news": "B",
+"catalyst": "Positive trial data",
+"reason": "Xenon Announces Positive Topline Data from Phase 3 X-NOVA2 Trial of Azetukalner in Major Depressive Disorder (GlobeNewswire 7:00 AM ET, the company's release)",
+"flags": "the company's release on a newswire: no SEC filing on it yet",
+"sources": [
+"https://finance.yahoo.com/healthcare/articles/xenon-announces-positive-topline-data-120000555.html"
+],
+"inflection": "New business",
+"inflection_score": 5,
+"direction": "up",
+"gap_pct": 22.92,
+"pm_last": 52.03,
+"dropped": "",
+"evidence": "release",
+"headline": {
+"kind": "FDA / trial",
+"title": "Xenon Announces Positive Topline Data from Phase 3 X-NOVA2 Trial of Azetukalner in Major Depressive Disorder",
+"source": "GlobeNewswire",
+"url": "https://finance.yahoo.com/healthcare/articles/xenon-announces-positive-topline-data-120000555.html",
+"at": "7:00 AM ET",
+"ts": "2026-12-16T07:00-05:00"
+}
+},
+"JBL": {
+"news": "A",
+"catalyst": "Earnings beat + raise",
+"reason": "revenue beat +13.5%; revenue +50% y/y; guidance raised; guide +12.5% vs street",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/898293/000162828026079456/jbl-20261216ex991.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 18.59,
+"pm_last": 282.0,
+"dropped": "",
+"evidence": "filing",
+"headline": {
+"kind": "Earnings",
+"title": "Jabil Posts First Quarter Results",
+"source": "Business Wire",
+"url": "https://finance.yahoo.com/markets/stocks/articles/jabil-posts-first-quarter-results-123000632.html",
+"at": "7:30 AM ET",
+"ts": "2026-12-16T07:30-05:00"
+}
+},
+"GYRE": {
+"news": "C",
+"catalyst": "Sector move: Biotechnology",
+"reason": "4 Biotechnology stocks gapping up 5%+ (ALKS, XENE, PROK); with their own news: ALKS (Positive trial data), XENE (Positive trial data); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 16.93,
+"pm_last": 5.25,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"PRAX": {
+"news": "C",
+"catalyst": "FDA / trial (headline)",
+"reason": "Praxis Precision Medicines Provides Regulatory and Clinical Update (GlobeNewswire Dec 15 6:00 PM ET)",
+"flags": "headline only: no SEC filing on it yet",
+"sources": [
+"https://finance.yahoo.com/healthcare/articles/praxis-precision-medicines-provides-regulatory-230000260.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -16.12,
+"pm_last": 326.0,
+"dropped": "20-day average volume under 700K",
+"evidence": "headline",
+"headline": {
+"kind": "FDA / trial",
+"title": "Praxis Precision Medicines Provides Regulatory and Clinical Update",
+"source": "GlobeNewswire",
+"url": "https://finance.yahoo.com/healthcare/articles/praxis-precision-medicines-provides-regulatory-230000260.html",
+"at": "Dec 15 6:00 PM ET",
+"ts": "2026-12-15T18:00-05:00"
+}
+},
+"EXK": {
+"news": "C",
+"catalyst": "Earnings",
+"reason": "earnings release (numbers not read)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1277866/000117184326008075/exh_991.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 14.78,
+"pm_last": 7.6904,
+"dropped": "",
+"evidence": "filing",
+"headline": {
+"kind": "Takeover / sale talk",
+"title": "First Majestic Silver to Acquire Endeavour Silver in $2.6 Billion Deal",
+"source": "MT Newswires",
+"url": "https://finance.yahoo.com/markets/stocks/articles/first-majestic-silver-acquire-endeavour-114116321.html",
+"at": "6:41 AM ET",
+"ts": "2026-12-16T06:41-05:00"
+}
+},
+"ALKS": {
+"news": "B",
+"catalyst": "Positive trial data",
+"reason": "Alkermes Contacts: For Investors: Sandy Coombs, +1 781 609 6377 For Media: Gretchen Murphy,+1 781 609 6419 Alkermes Announces Positive Topline Results From Vibrance-3 Phase 2 Study of Alixorexton in P",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1520262/000119312526498464/alks-ex99_1.htm"
+],
+"inflection": "New business",
+"inflection_score": 5,
+"direction": "up",
+"gap_pct": 13.79,
+"pm_last": 60.75,
+"dropped": "",
+"evidence": "filing",
+"headline": {
+"kind": "FDA / trial",
+"title": "Alkermes Announces Positive Topline Results From Vibrance-3 Phase 2 Study of Alixorexton in Patients With Idiopathic Hypersomnia",
+"source": "Business Wire",
+"url": "https://finance.yahoo.com/healthcare/articles/alkermes-announces-positive-topline-results-120000546.html",
+"at": "7:00 AM ET",
+"ts": "2026-12-16T07:00-05:00"
+}
+},
+"ALMR": {
+"news": "C",
+"catalyst": "Sector move: Biotechnology",
+"reason": "3 Biotechnology stocks gapping down 5%+ (ANNX, STTK); with their own news: ANNX (FDA / trial (headline)); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -13.59,
+"pm_last": 25.5,
+"dropped": "",
+"evidence": "none"
+},
+"AG": {
+"news": "C",
+"catalyst": "Earnings",
+"reason": "earnings release (numbers not read)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1308648/000106299326006563/exhibit99-1.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -11.13,
+"pm_last": 10.46,
+"dropped": "under 20% over the 52-week low",
+"evidence": "filing",
+"headline": {
+"kind": "Takeover / sale talk",
+"title": "First Majestic Silver to Acquire Endeavour Silver in $2.6 Billion Deal",
+"source": "MT Newswires",
+"url": "https://finance.yahoo.com/markets/stocks/articles/first-majestic-silver-acquire-endeavour-114116321.html",
+"at": "6:41 AM ET",
+"ts": "2026-12-16T06:41-05:00"
+}
+},
+"TMC": {
+"news": "C",
+"catalyst": "Filing, not classified",
+"reason": "Filed since the close: 8-K 7.01,9.01. Industry First: NOAA Certifies TMC USA\u2019s Consolidated Application for a Commercial Deep-Sea Nodule Recovery Permit and an Exploration Licens",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1798562/000162828026079393/tmc-20261215xexx991.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 10.11,
+"pm_last": 2.07,
+"dropped": "20-day average $ volume under $20M",
+"evidence": "none",
+"headline": {
+"kind": "In the news",
+"title": "TMC shares jump 13% after NOAA certifies deep-sea mining application",
+"source": "Investing.com",
+"url": "https://finance.yahoo.com/markets/stocks/articles/tmc-shares-jump-13-noaa-125857047.html",
+"at": "7:58 AM ET",
+"ts": "2026-12-16T07:58-05:00"
+}
+},
+"ECX": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -10.0,
+"pm_last": 0.9,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"STM": {
+"news": "C",
+"catalyst": "Takeover / sale talk (headline)",
+"reason": "STMicroelectronics acquires laser capabilities from Almae and unveils ST Lumiere, the industry\u2019s most comprehensive semiconductor technology platform, to tackle the AI infrastructure connectivity bottleneck (GlobeNewswire 1:00 AM ET)",
+"flags": "headline only: no SEC filing on it yet",
+"sources": [
+"https://finance.yahoo.com/technology/ai/articles/stmicroelectronics-acquires-laser-capabilities-almae-060000818.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 8.48,
+"pm_last": 43.36,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "headline",
+"headline": {
+"kind": "Takeover / sale talk",
+"title": "STMicroelectronics acquires laser capabilities from Almae and unveils ST Lumiere, the industry\u2019s most comprehensive semiconductor technology platform, to tackle the AI infrastructure connectivity bottleneck",
+"source": "GlobeNewswire",
+"url": "https://finance.yahoo.com/technology/ai/articles/stmicroelectronics-acquires-laser-capabilities-almae-060000818.html",
+"at": "1:00 AM ET",
+"ts": "2026-12-16T01:00-05:00"
+}
+},
+"GRAL": {
+"news": "A",
+"catalyst": "FDA approval",
+"reason": "NEWS RELEASE FDA Approves GRAIL\u2019s Galleri \u00ae as the First and Only Approved Multi-Cancer Detection Test Galleri is Intended for Screening Adults 50 Years of Age or Older for Multiple Types of Cancer, I",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1699031/000162828026079335/ex991december152026pressre.htm"
+],
+"inflection": "New business",
+"inflection_score": 7,
+"direction": "up",
+"gap_pct": 8.33,
+"pm_last": 94.25,
+"dropped": "20-day average volume under 700K",
+"evidence": "filing",
+"headline": {
+"kind": "Deal / contract",
+"title": "Grail Wins Approval For Cancer-Detecting Blood Test; Why The Stock Looks Gory",
+"source": "Investor's Business Daily",
+"url": "https://finance.yahoo.com/m/1f37dfc6-9aa4-3ae0-92e8-ec9f0c804dcf/grail-wins-approval-for.html",
+"at": "Dec 15 4:25 PM ET",
+"ts": "2026-12-15T16:25-05:00"
+}
+},
+"PROK": {
+"news": "C",
+"catalyst": "Filing, not classified",
+"reason": "Filed since the close: 4, SCHEDULE 13D/A. ",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1850270/000101143826000757/",
+"https://www.sec.gov/Archives/edgar/data/1850270/000119312526497465/",
+"https://www.sec.gov/Archives/edgar/data/1850270/000114036126048197/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 8.12,
+"pm_last": 1.2001,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"IQ": {
+"news": "C",
+"catalyst": "Earnings",
+"reason": "earnings release (numbers not read)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1722608/000119312526498379/d133140dex991.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -7.71,
+"pm_last": 0.4799,
+"dropped": "market cap under $0.7B",
+"evidence": "filing",
+"headline": {
+"kind": "In the news",
+"title": "iQIYI Announces Change to ADS-to-Share Ratio",
+"source": "Fiscal.ai",
+"url": "https://www.globenewswire.com/news-release/2026/12/16/3422376/0/en/iqiyi-announces-plan-to-implement-ads-ratio-change.html",
+"at": "4:31 AM ET",
+"ts": "2026-12-16T04:31-05:00"
+}
+},
+"ICHR": {
+"news": "C",
+"catalyst": "Analyst upgrade (headline)",
+"reason": "Oppenheimer Upgrades Ichor to Outperform, $50 Price Target (MT Newswires 7:24 AM ET)",
+"flags": "headline only: no SEC filing on it yet",
+"sources": [
+"https://finance.yahoo.com/markets/stocks/articles/oppenheimer-upgrades-ichor-outperform-50-122412114.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.59,
+"pm_last": 26.79,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "headline",
+"headline": {
+"kind": "Analyst upgrade",
+"title": "Oppenheimer Upgrades Ichor to Outperform, $50 Price Target",
+"source": "MT Newswires",
+"url": "https://finance.yahoo.com/markets/stocks/articles/oppenheimer-upgrades-ichor-outperform-50-122412114.html",
+"at": "7:24 AM ET",
+"ts": "2026-12-16T07:24-05:00"
+}
+},
+"CBRS": {
+"news": "C",
+"catalyst": "Analyst note (headline)",
+"reason": "Susquehanna Initiates Coverage of Cerebras Systems with Positive Rating (Fiscal.ai 7:31 AM ET); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://www.marketscreener.com/news/susquehanna-initiates-cerebras-systems-at-positive-with-150-price-target-ce7850dfd180f127"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.49,
+"pm_last": 117.13,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none",
+"headline": {
+"kind": "Analyst note",
+"title": "Susquehanna Initiates Coverage of Cerebras Systems with Positive Rating",
+"source": "Fiscal.ai",
+"url": "https://www.marketscreener.com/news/susquehanna-initiates-cerebras-systems-at-positive-with-150-price-target-ce7850dfd180f127",
+"at": "7:31 AM ET",
+"ts": "2026-12-16T07:31-05:00"
+}
+},
+"MXL": {
+"news": "C",
+"catalyst": "Sector move: Optics & CPO",
+"reason": "7 Optics & CPO stocks gapping up 5%+ (CIEN, TSEM, FN, SMTC, TTMI, AXTI); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.48,
+"pm_last": 46.29,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none"
+},
+"LPTH": {
+"news": "C",
+"catalyst": "Contract / agreement",
+"reason": "LightPath Technologies Receives $19.9 Million Follow-On Optical Assembly Order from Leading C-UAS & Defense Systems Supplier (ACCESS Newswire Dec 15 4:30 PM ET, the company's release) ($20M = 5% of the market cap)",
+"flags": "the company's release on a newswire: no SEC filing on it yet",
+"sources": [
+"https://finance.yahoo.com/technology/articles/lightpath-technologies-receives-19-9-213000190.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.29,
+"pm_last": 6.18,
+"dropped": "market cap under $0.7B",
+"evidence": "release",
+"headline": {
+"kind": "Deal / contract",
+"title": "LightPath Technologies Receives $19.9 Million Follow-On Optical Assembly Order from Leading C-UAS & Defense Systems Supplier",
+"source": "ACCESS Newswire",
+"url": "https://finance.yahoo.com/technology/articles/lightpath-technologies-receives-19-9-213000190.html",
+"at": "Dec 15 4:30 PM ET",
+"ts": "2026-12-15T16:30-05:00"
+}
+},
+"NNBR": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.17,
+"pm_last": 3.44,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"EMAT": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.12,
+"pm_last": 0.707,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"TTMI": {
+"news": "C",
+"catalyst": "Sector move: Optics & CPO",
+"reason": "7 Optics & CPO stocks gapping up 5%+ (CIEN, TSEM, FN, SMTC, MXL, AXTI); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.96,
+"pm_last": 63.2131,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none"
+},
+"AEHR": {
+"news": "C",
+"catalyst": "Sector move: Semi Test & Packaging",
+"reason": "7 Semi Test & Packaging stocks gapping up 5%+ (TER, ONTO, AMKR, FORM, ACMR, COHU); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.9,
+"pm_last": 46.3524,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none"
+},
+"PENG": {
+"news": "C",
+"catalyst": "Sector move: AI Networking",
+"reason": "4 AI Networking stocks gapping up 5%+ (ALAB, CLS, CRDO); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.88,
+"pm_last": 37.75,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none"
+},
+"WYFI": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.67,
+"pm_last": 9.75,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"FLEX": {
+"news": "C",
+"catalyst": "Sector move: AI Servers & ODMs",
+"reason": "4 AI Servers & ODMs stocks gapping up 5%+ (CLS, JBL, SANM); with their own news: JBL (Earnings beat + raise); its own: Filing, not classified: Filed since the close: 8-K 8.01. flex-20261215 0000866374 false SG 0000866374 2026-12-15 2026-12-15 UNITED STATES SECURITIES AND EXCHANGE CO",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/866374/000086637426000054/flex-20261215.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.54,
+"pm_last": 79.562,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none"
+},
+"CLS": {
+"news": "C",
+"catalyst": "Sector move: AI Servers & ODMs",
+"reason": "4 AI Servers & ODMs stocks gapping up 5%+ (FLEX, JBL, SANM); with their own news: JBL (Earnings beat + raise); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.53,
+"pm_last": 216.76,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none"
+},
+"AMD": {
+"news": "C",
+"catalyst": "Sector move: AI Chips & CPUs",
+"reason": "3 AI Chips & CPUs stocks gapping up 5%+ (ARM, UMC); with their own news: UMC (Earnings); headline: Deloitte Announces Strategic Relationship with AMD to Accelerate Enterprise AI with Core-Optimized Infrastructure for the Hybrid Era (PR Newswire 8:00 AM ET); no news since the last close, only routine filings (144, 4)",
+"flags": "",
+"sources": [
+"https://finance.yahoo.com/technology/ai/articles/deloitte-announces-strategic-relationship-amd-130000302.html",
+"https://www.sec.gov/Archives/edgar/data/2488/000000248826000225/",
+"https://www.sec.gov/Archives/edgar/data/2488/000000248826000227/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.49,
+"pm_last": 442.78,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none",
+"headline": {
+"kind": "In the news",
+"title": "Deloitte Announces Strategic Relationship with AMD to Accelerate Enterprise AI with Core-Optimized Infrastructure for the Hybrid Era",
+"source": "PR Newswire",
+"url": "https://finance.yahoo.com/technology/ai/articles/deloitte-announces-strategic-relationship-amd-130000302.html",
+"at": "8:00 AM ET",
+"ts": "2026-12-16T08:00-05:00"
+}
+},
+"TSEM": {
+"news": "C",
+"catalyst": "Sector move: Optics & CPO",
+"reason": "7 Optics & CPO stocks gapping up 5%+ (CIEN, FN, SMTC, TTMI, MXL, AXTI); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.47,
+"pm_last": 131.15,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none"
+},
+"BGIN": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -6.46,
+"pm_last": 4.2,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"SMTC": {
+"news": "C",
+"catalyst": "Sector move: Optics & CPO",
+"reason": "7 Optics & CPO stocks gapping up 5%+ (CIEN, TSEM, FN, TTMI, MXL, AXTI); headline: Semtech Connects the Physical World to AI at CES 2027 (Business Wire 8:00 AM ET); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://finance.yahoo.com/technology/ai/articles/semtech-connects-physical-world-ai-130000742.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.37,
+"pm_last": 113.99,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none",
+"headline": {
+"kind": "In the news",
+"title": "Semtech Connects the Physical World to AI at CES 2027",
+"source": "Business Wire",
+"url": "https://finance.yahoo.com/technology/ai/articles/semtech-connects-physical-world-ai-130000742.html",
+"at": "8:00 AM ET",
+"ts": "2026-12-16T08:00-05:00"
+}
+},
+"NUAI": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.3,
+"pm_last": 5.0388,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"UCTT": {
+"news": "C",
+"catalyst": "Sector move: Semi Materials & Subsystems",
+"reason": "3 Semi Materials & Subsystems stocks gapping up 5%+ (AXTI, ICHR); with their own news: ICHR (Analyst upgrade (headline)); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.22,
+"pm_last": 36.06,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none"
+},
+"SITM": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.12,
+"pm_last": 147.75,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none"
+},
+"CRDO": {
+"news": "C",
+"catalyst": "Sector move: AI Networking",
+"reason": "4 AI Networking stocks gapping up 5%+ (ALAB, CLS, PENG); no news since the last close, only routine filings (4)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1807794/000162828026079294/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.04,
+"pm_last": 89.4,
+"dropped": "under 20% over the 52-week low",
+"evidence": "none"
+},
+"ONTO": {
+"news": "C",
+"catalyst": "Sector move: Semi Test & Packaging",
+"reason": "7 Semi Test & Packaging stocks gapping up 5%+ (TER, AMKR, FORM, ACMR, COHU, AEHR); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.04,
+"pm_last": 175.06,
+"dropped": "under 20% over the 52-week low",
+"evidence": "none"
+},
+"LXU": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.02,
+"pm_last": 9.87,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"FORM": {
+"news": "C",
+"catalyst": "Sector move: Semi Test & Packaging",
+"reason": "7 Semi Test & Packaging stocks gapping up 5%+ (TER, ONTO, AMKR, ACMR, COHU, AEHR); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.93,
+"pm_last": 77.5,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none"
+},
+"STTK": {
+"news": "C",
+"catalyst": "Sector move: Biotechnology",
+"reason": "3 Biotechnology stocks gapping down 5%+ (ALMR, ANNX); with their own news: ANNX (FDA / trial (headline)); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.88,
+"pm_last": 4.0,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"ALAB": {
+"news": "C",
+"catalyst": "Sector move: AI Networking",
+"reason": "4 AI Networking stocks gapping up 5%+ (CLS, CRDO, PENG); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.8,
+"pm_last": 198.7,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none"
+},
+"ARM": {
+"news": "C",
+"catalyst": "Sector move: AI Chips & CPUs",
+"reason": "3 AI Chips & CPUs stocks gapping up 5%+ (AMD, UMC); with their own news: UMC (Earnings); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.79,
+"pm_last": 165.5,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none"
+},
+"TER": {
+"news": "C",
+"catalyst": "Sector move: Semi Test & Packaging",
+"reason": "7 Semi Test & Packaging stocks gapping up 5%+ (ONTO, AMKR, FORM, ACMR, COHU, AEHR); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.79,
+"pm_last": 230.5428,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none"
+},
+"VSH": {
+"news": "C",
+"catalyst": "Sector move: AI & Semis",
+"reason": "34 AI & Semis stocks gapping up 5%+ (SKHY, AMD, LRCX, KLAC, ARM, STX, ...); with their own news: ASX (Takeover / sale talk (headline)), STM (Takeover / sale talk (headline)), UMC (Earnings); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.79,
+"pm_last": 23.9606,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none"
+},
+"WOLF": {
+"news": "C",
+"catalyst": "Sector move: AI & Semis",
+"reason": "34 AI & Semis stocks gapping up 5%+ (SKHY, AMD, LRCX, KLAC, ARM, STX, ...); with their own news: ASX (Takeover / sale talk (headline)), STM (Takeover / sale talk (headline)), UMC (Earnings); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.79,
+"pm_last": 21.55,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none"
+},
+"INSW": {
+"news": "C",
+"catalyst": "Executive change",
+"reason": "false 0001679049 true 0001679049 2026-12-15 2026-12-15 0001679049 us-gaap:CommonStockMember 2026-12-15 2026-12-15 0001679049 insw:RightscommonstockMember 2026-12-15 2026-12-15 iso4217:USD xbrli:shares",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1679049/000110465926137418/tm2631962d1_8k.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.78,
+"pm_last": 95.2354,
+"dropped": "20-day average volume under 700K",
+"evidence": "none"
+},
+"CRTO": {
+"news": "C",
+"catalyst": "Buying a company",
+"reason": "The company is the acquirer: AppLovin Submits Binding Offer to Acquire Criteo for $27.50 Per Share in Cash to Accelerate Growth of Consumer Advertising Business Proposed Transaction Would B",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1576427/000119312526498526/d169843dex991.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.67,
+"pm_last": 26.46,
+"dropped": "",
+"evidence": "filing",
+"headline": {
+"kind": "Takeover / sale talk",
+"title": "AppLovin Submits Binding Offer to Acquire Criteo for $27.50 Per Share in Cash to Accelerate Growth of Consumer Advertising Business",
+"source": "Business Wire",
+"url": "https://finance.yahoo.com/media-advertising/articles/applovin-submits-binding-offer-acquire-130500242.html",
+"at": "8:05 AM ET",
+"ts": "2026-12-16T08:05-05:00"
+}
+},
+"AXTI": {
+"news": "C",
+"catalyst": "Sector move: Optics & CPO",
+"reason": "7 Optics & CPO stocks gapping up 5%+ (CIEN, TSEM, FN, SMTC, TTMI, MXL); no news since the last close, only routine filings (4)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1051627/000143774926039954/",
+"https://www.sec.gov/Archives/edgar/data/1051627/000143774926039958/",
+"https://www.sec.gov/Archives/edgar/data/1051627/000143774926039959/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.55,
+"pm_last": 33.439,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none"
+},
+"WULF": {
+"news": "C",
+"catalyst": "Sector move: Neoclouds & AI Hosting",
+"reason": "3 Neoclouds & AI Hosting stocks gapping up 5%+ (CRWV, APLD); headline: KBW Maintains Buy Rating on TeraWulf, Lowers Price Target (Fiscal.ai Dec 15 6:01 PM ET); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://www.moomoo.com/news/post/1007643101/kbw-maintains-terawulf-wulfus-with-buy-rating-cuts-target-price"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.54,
+"pm_last": 9.72,
+"dropped": "under 20% over the 52-week low",
+"evidence": "none",
+"headline": {
+"kind": "Analyst note",
+"title": "KBW Maintains Buy Rating on TeraWulf, Lowers Price Target",
+"source": "Fiscal.ai",
+"url": "https://www.moomoo.com/news/post/1007643101/kbw-maintains-terawulf-wulfus-with-buy-rating-cuts-target-price",
+"at": "Dec 15 6:01 PM ET",
+"ts": "2026-12-15T18:01-05:00"
+}
+},
+"ACMR": {
+"news": "C",
+"catalyst": "Sector move: Semi Test & Packaging",
+"reason": "7 Semi Test & Packaging stocks gapping up 5%+ (TER, ONTO, AMKR, FORM, COHU, AEHR); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.48,
+"pm_last": 38.08,
+"dropped": "under 20% over the 52-week low",
+"evidence": "none"
+},
+"STX": {
+"news": "C",
+"catalyst": "Sector move: AI & Semis",
+"reason": "34 AI & Semis stocks gapping up 5%+ (SKHY, AMD, LRCX, KLAC, ARM, ASX, ...); with their own news: ASX (Takeover / sale talk (headline)), STM (Takeover / sale talk (headline)), UMC (Earnings); no news since the last close, only routine filings (4)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1137789/000113778926000352/",
+"https://www.sec.gov/Archives/edgar/data/1137789/000113778926000353/",
+"https://www.sec.gov/Archives/edgar/data/1137789/000113778926000354/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.35,
+"pm_last": 538.0,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none"
+},
+"KLAC": {
+"news": "C",
+"catalyst": "Sector move: Semi Equipment: Front-End",
+"reason": "4 Semi Equipment: Front-End stocks gapping up 5%+ (LRCX, ONTO, ACMR); no news since the last close, only routine filings (4)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/319201/000119312526497462/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.28,
+"pm_last": 139.72,
+"dropped": "under 20% over the 52-week low",
+"evidence": "none"
+},
+"CRWV": {
+"news": "C",
+"catalyst": "Sector move: Neoclouds & AI Hosting",
+"reason": "3 Neoclouds & AI Hosting stocks gapping up 5%+ (WULF, APLD); headline: CoreWeave CFO Nitin Agrawal Sells Shares Worth $2.7 Million (Fiscal.ai 7:31 AM ET); no news since the last close, only routine filings (4)",
+"flags": "",
+"sources": [
+"https://www.moomoo.com/hant/news/post/1007757686/coreweave-insider-sold-shares-worth-2741272-according-to-a-recent",
+"https://www.sec.gov/Archives/edgar/data/1769628/000176962826000498/",
+"https://www.sec.gov/Archives/edgar/data/1769628/000176962826000500/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.27,
+"pm_last": 43.4125,
+"dropped": "under 20% over the 52-week low",
+"evidence": "none",
+"headline": {
+"kind": "In the news",
+"title": "CoreWeave CFO Nitin Agrawal Sells Shares Worth $2.7 Million",
+"source": "Fiscal.ai",
+"url": "https://www.moomoo.com/hant/news/post/1007757686/coreweave-insider-sold-shares-worth-2741272-according-to-a-recent",
+"at": "7:31 AM ET",
+"ts": "2026-12-16T07:31-05:00"
+}
+},
+"LRCX": {
+"news": "C",
+"catalyst": "Earlier news (Tue Dec 15): Deal / contract",
+"reason": "Lam Research Partners with Arizona State University for Semiconductor Engineering Education (Fiscal.ai Dec 15 9:31 AM ET); today: Sector move: Semi Equipment: Front-End: 4 Semi Equipment: Front-End stocks gapping up 5%+ (KLAC, ONTO, ACMR); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://www.prnewswire.com/news-releases/lam-research-teams-up-with-arizona-state-university-to-prepare-future-semiconductor-engineers-for-the-ai-era-302967128.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.27,
+"pm_last": 180.3,
+"dropped": "under 20% over the 52-week low",
+"evidence": "none",
+"earlier": {
+"label": "Tue Dec 15",
+"date": "2026-12-15",
+"kind": "Deal / contract",
+"text": "Lam Research Partners with Arizona State University for Semiconductor Engineering Education",
+"source": "Fiscal.ai",
+"url": "https://www.prnewswire.com/news-releases/lam-research-teams-up-with-arizona-state-university-to-prepare-future-semiconductor-engineers-for-the-ai-era-302967128.html",
+"at": "Dec 15 9:31 AM ET"
+}
+},
+"UMC": {
+"news": "C",
+"catalyst": "Earnings",
+"reason": "earnings release (numbers not read)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1033767/000119312526498401/umc-ex99.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.24,
+"pm_last": 12.66,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "filing",
+"headline": {
+"kind": "Deal / contract",
+"title": "UMC and Silicon Box Collaborate to Advance Panel Level Packaging Solution for AI Chip Integration",
+"source": "Business Wire",
+"url": "https://finance.yahoo.com/technology/ai/articles/umc-silicon-box-collaborate-advance-060000318.html",
+"at": "1:00 AM ET",
+"ts": "2026-12-16T01:00-05:00"
+}
+},
+"SKHY": {
+"news": "C",
+"catalyst": "Earlier news (Tue Dec 15): Earnings",
+"reason": "earnings release (numbers not read) (SEC Dec 15 6:02 AM ET); today: Sector move: AI & Semis: 34 AI & Semis stocks gapping up 5%+ (AMD, LRCX, KLAC, ARM, STX, ASX, ...); with their own news: ASX (Takeover / sale talk (headline)), STM (Takeover / sale talk",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/2120882/000119312526496654/d177874d6k.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.22,
+"pm_last": 123.59,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none",
+"earlier": {
+"label": "Tue Dec 15",
+"date": "2026-12-15",
+"kind": "Earnings",
+"text": "earnings release (numbers not read)",
+"source": "SEC",
+"url": "https://www.sec.gov/Archives/edgar/data/2120882/000119312526496654/d177874d6k.htm",
+"at": "Dec 15 6:02 AM ET"
+}
+},
+"CIEN": {
+"news": "C",
+"catalyst": "Sector move: Optics & CPO",
+"reason": "7 Optics & CPO stocks gapping up 5%+ (TSEM, FN, SMTC, TTMI, MXL, AXTI); headline: Susquehanna Initiates Coverage of Ciena with Positive Rating (Fiscal.ai 7:31 AM ET); its own: After earnings (Dec 10): Reported Thu Dec 10 before the open: revenue miss -3.2%, EPS beat +2.9%, guidance raised, guide -9.3% vs street, revenue +26% y/y, -11.6% on",
+"flags": "",
+"sources": [
+"https://www.marketscreener.com/news/susquehanna-initiates-ciena-at-positive-with-350-price-target-ce7850dfd180f126",
+"https://www.sec.gov/Archives/edgar/data/936395/000195004726012251/",
+"https://www.sec.gov/Archives/edgar/data/936395/000195004726012287/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.19,
+"pm_last": 258.6,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none",
+"headline": {
+"kind": "Analyst note",
+"title": "Susquehanna Initiates Coverage of Ciena with Positive Rating",
+"source": "Fiscal.ai",
+"url": "https://www.marketscreener.com/news/susquehanna-initiates-ciena-at-positive-with-350-price-target-ce7850dfd180f126",
+"at": "7:31 AM ET",
+"ts": "2026-12-16T07:31-05:00"
+}
+},
+"APLD": {
+"news": "C",
+"catalyst": "Sector move: Neoclouds & AI Hosting",
+"reason": "3 Neoclouds & AI Hosting stocks gapping up 5%+ (CRWV, WULF); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.16,
+"pm_last": 10.905,
+"dropped": "under 20% over the 52-week low",
+"evidence": "none"
+},
+"AMKR": {
+"news": "C",
+"catalyst": "Sector move: Semi Test & Packaging",
+"reason": "7 Semi Test & Packaging stocks gapping up 5%+ (TER, ONTO, FORM, ACMR, COHU, AEHR); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.15,
+"pm_last": 30.45,
+"dropped": "under 20% over the 52-week low",
+"evidence": "none"
+},
+"FN": {
+"news": "C",
+"catalyst": "Sector move: Optics & CPO",
+"reason": "7 Optics & CPO stocks gapping up 5%+ (CIEN, TSEM, SMTC, TTMI, MXL, AXTI); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.15,
+"pm_last": 343.2,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none"
+},
+"SANM": {
+"news": "C",
+"catalyst": "Sector move: AI Servers & ODMs",
+"reason": "4 AI Servers & ODMs stocks gapping up 5%+ (FLEX, CLS, JBL); with their own news: JBL (Earnings beat + raise); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.1,
+"pm_last": 168.85,
+"dropped": "",
+"evidence": "none"
+},
+"AEVA": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.06,
+"pm_last": 9.13,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"ASX": {
+"news": "C",
+"catalyst": "Takeover / sale talk (headline)",
+"reason": "ASE Technology Subsidiary Acquires Assets from Advantest for NT$9.57 Billion (Fiscal.ai 4:31 AM ET)",
+"flags": "headline only: no SEC filing on it yet",
+"sources": [
+"https://www.marketscreener.com/news/ase-technology-unit-buys-assets-for-nt-9-57-billion-from-advantest-ce7850dfde8cf021"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.03,
+"pm_last": 30.29,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "headline",
+"headline": {
+"kind": "Takeover / sale talk",
+"title": "ASE Technology Subsidiary Acquires Assets from Advantest for NT$9.57 Billion",
+"source": "Fiscal.ai",
+"url": "https://www.marketscreener.com/news/ase-technology-unit-buys-assets-for-nt-9-57-billion-from-advantest-ce7850dfde8cf021",
+"at": "4:31 AM ET",
+"ts": "2026-12-16T04:31-05:00"
+}
+},
+"COHU": {
+"news": "C",
+"catalyst": "Sector move: Semi Test & Packaging",
+"reason": "7 Semi Test & Packaging stocks gapping up 5%+ (TER, ONTO, AMKR, FORM, ACMR, AEHR); no news since the last close, only routine filings (144)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/21535/000195004726012259/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.02,
+"pm_last": 40.16,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none"
+},
+"STDN": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.02,
+"pm_last": 7.7508,
+"dropped": "20-day average volume under 700K",
+"evidence": "none"
+},
+"HEI": {
+"news": "C",
+"catalyst": "Earnings",
+"reason": "earnings release (numbers not read)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/46619/000004661926000023/a10312026ex991earningsrele.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.0,
+"pm_last": 339.41,
+"dropped": "20-day average volume under 700K",
+"evidence": "filing",
+"headline": {
+"kind": "Earnings",
+"title": "Heico earnings outlook among four companies reporting Dec. 15",
+"source": "Investing.com",
+"url": "https://finance.yahoo.com/markets/stocks/articles/heico-earnings-outlook-among-four-210337100.html",
+"at": "Dec 15 4:03 PM ET",
+"ts": "2026-12-15T16:03-05:00"
+}
+}
+}
+}
