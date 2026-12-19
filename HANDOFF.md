@@ -121,7 +121,8 @@ alone.
   1. **Thursday's close was never saved**: Nasdaq's stock list (snapshot.yml, api.nasdaq.com) timed out on every try
      Dec 17 evening (5 runs) and again Dec 18 9:08 AM. radar-data stayed as of Dec 16, so the pre-market scanner measured
      its gaps from Wednesday's close (AMD "+9.65%" for a real -1.7% vs Thursday's 507.18; MU "-0.33%" for a real -7%),
-     and Thursday evening's Watchlist / Launches were built on Dec 16 data.
+     (Thursday evening's Watchlist / Launches were NOT affected: the evening scan reads its own prices; checked Dec 18,
+     MU 859.81, AMD 507.18, group ranks as of Dec 17. An earlier note here said the opposite: it was wrong.)
   2. **GitHub's schedule started nothing that morning**: no Earnings run (earnings.json still Thursday 8:40 PM, its
      react.t0 = Dec 17, so "Today's reactions" showed Thursday's names and MU, out Thursday after the close, only under
      All week) and no day job until one was started by hand at 8:47 AM, which then caught up until 9:03.
@@ -135,11 +136,42 @@ alone.
   started again at 9:27: scanner right at 9:27:38 (AMD -1.0%, MU -7.0%, INTC -2.2%, WOLF -1.8%), live prices 9:30:21.
   Earnings rebuilt 9:04 (the day job's own 9:05 slot): MU under Today's reactions.
 - **Open / to watch**:
-  - close/latest.json's saved_at is Dec 18 9:13 AM, so the day job's 4:06 PM check (close_saved_today) will not start
-    the close job that day: a reminder in this session (4:04 PM ET) starts snapshot.yml by hand and checks the refresh.
-  - Thursday evening's Watchlist / Launches (Dec 16 data) were not rebuilt in the morning (not asked).
+  - Done Dec 18 4:05 PM: the close job was started by hand (close/latest.json's saved_at was 9:13 AM, so the day job's
+    4:06 PM check would not have started it): 3,646 stocks, build.json asof Dec 18 at 4:17 PM, evening scan fine.
+  - Dec 18 3:08 PM: the day job's handover failed (GitHub 503 at checkout), the next one started 3:13: a 5-minute gap.
   - Not built, to propose: a catch-up refresh in the morning that skips the volume curves when they are current; the
     Earnings tab's "Today's reactions" days from the clock instead of the file's; why GitHub's schedules did not start.
+
+- **LIVE Sat Dec 19 2026 (the user: "Go live"; first session Mon Dec 21): the voice in a packed check, and a QQQ
+  market light.** The user, Dec 18: "at 935 is most important and busy part", "ready is not buy yet, so it shouldnt even
+  be alerted (meaning reading out, just gets to its box)", "volume important if not over 1x+ we dont read out when its
+  packed", then "come up with real edge" -> a study of his own alerts (Dec 4-18, 11 sessions, 236 alerts bought on the
+  break of the 5-minute opening range high, stop the day's low, sold at the close: HVE +0.66R a trade, 4x+ volume
+  +0.27R, gap 3%+ +0.38R, under 1x -0.28R, on 1-EP/GAP -0.09R vs +0.07R; scripts were in the session's scratchpad, not
+  in the repo) and his "Ok" to testing two things:
+  1. **docs/index.html, announce() -> packedParts / packOf / isPacked**: packed = every check 9:30-9:40 ET (by the
+     alerts' own time) and any later check with more than 3 buys. Reads at most 3 stocks, one line a stock: HVE, then
+     power days / EPs (their early gaps too), bigger gap first; earnings buys on 1x+; shorts; buys on 4x+ by gap; buys
+     on 1x-4x by move x volume; theme / group lines only if there is room. Not read: under 1x, EP READY lines; no
+     priority for the 1-EP/GAP list. The buys the job folds into "N more heads-ups" (radar/alerts.py MAX_TRIGGERS 15)
+     are ranked too, voice only. Outside a packed check the Nov 30 order stays; EP READY lines only when the check has
+     fewer than 3 buys. Two wording fixes in sayOf: "Gap out of base and power gap, S T X" for a combined 9:31 title;
+     an EPISODIC PIVOT + GAP DAY RETEST READY title is read as the episodic pivot. Sounds, pop-ups, boxes unchanged.
+     Replay (old page vs new, 0 page errors): Dec 18 9:35 ZS 0.7x / S 1.2x / LSCC + 4 READY names -> NTSK (HVE), BB
+     (earnings, 6.8x, was folded), FTNT 5.0x; Dec 17 9:35 LGN / RMBS / SHAZ + 8 READY -> WOLF power day (gap 28%), KOD,
+     STX; Dec 17 9:40 SMMT 0.3x / ANET 0.9x / MRVL -> STX 2.3x, MRVL 1.9x, one group move.
+  2. **Market light (display only)**: radar/levels.py writes levels.json "market" {"QQQ": {hi, lo, px, at}} (Yahoo's
+     5-minute chart; hi / lo from 9:36) at every run; the Alerts tab shows 🟢 over the 5-minute opening range high /
+     🔴 under its low / 🟡 inside (drawMarket, #ln-market). No alert, voice or list reads it. Dec 4-18: the buys lost
+     on the 5 days QQQ was not over that high at 9:45 (94 trades, about -0.5R) and made about +0.4R on the other 6.
+  Workbook: two rows after "The voice: what is read out" (rules/make_rules.py). No 2-year check (reading order and a
+  display line), no Launches change, no Launches rebuild.
+  **To check Mon Dec 21 after 9:36 AM**: levels.json has "market" and the light shows; the first packed read-outs.
+  **Open**: the user asked "can we have more instead of 3 voice?" (not decided: see the session's last messages); the
+  weekly re-run of the study; proposed and NOT approved: early gap at 3% for list names, the 9:31 gap-out-of-base line
+  under 👀 Early gap, gap out of base at 9:31 without a volume number, a 9:21 "possible gap out of base" heads-up.
+  tools/replay.py --regress prints differences from the agreed reads on main itself (same output on the test branch):
+  not looked into.
 
 ## Status at the end of the session "Radar: alerts not reading out (Dec 16)" (Wed Dec 16 2026; session_01PkbDaiA5P4kMVJgB63UakU; in progress)
 
