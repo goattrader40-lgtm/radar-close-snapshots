@@ -50,7 +50,7 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
-## Status at the end of the session "Radar: event & news read-through flaws - BB, MU (Dec 18)" (Fri Dec 18 - Sat Dec 19 2026; session_01PkbDajNktymAs8d1a86CvM; in progress)
+## Status at the end of the session "Radar: event & news read-through flaws - BB, MU (Dec 18)" (Fri Dec 18 - Sat Dec 19 2026; session_01PkbDajNktymAs8d1a86CvM)
 
 - **Asked (Fri Dec 18, ~5 PM ET)**: "Some isues flaws i see event and news read through..1#bb is no where,2#mu readung
   is wrong". After the explanation and 6 proposals: "Yes,agreed.. i wanted at least reading of bearish or bullish ...
@@ -214,6 +214,28 @@ alone.
   base ALERT uses the Launches engine's base high, the list a plain 20-session high, so the two do not always agree.
   Estimates on 3,740 stocks, 12 months to Oct 23 2026, before the 200 SMA rule: about 1.4 new names a day, the list
   holds about 45, a median stay of 20 sessions.
+- **Answered at the end, no change**: "hwocome only 5 names?" -> since Jul 1 (120 sessions) 109 came on (about 1 a
+  day), 52 left on 2 closes under the 50 EMA and 32 under their line, 25 hold: 15 of them show on 1-EP/GAP (higher
+  wins: KMX, RLAY, CHWY, DOCU, AMTM, DLTR, ENR, CGON, AZTA, XERS, PRCH, UPBD, AXGN, XNCR, IRON), 5 are hidden for an ADR
+  now under 4% (LIND, BBIO, SLN, ARX, KNSA), 5 shown. On the saved bars (May 5 - Oct 23 2026, 120 sessions) the gap-day
+  funnel: 9,593 opened over a 20-day high with the day before under it -> 1,521 with that high set 5+ sessions ago ->
+  978 closed over it -> 757 real gaps -> 721 opened over the 50 EMA -> 569 over the 200 SMA -> 531 $10+ / market cap
+  -> 361 volume -> 139 ADR 4%+ = on the list (the 50 EMA close and 52-week low rules removed none). "whast
+  requirement to get to that wl?" -> the rules listed in plain words. "left:closed under lines#waht lines?" -> the low
+  of the day before the gap, fixed on the gap day ("off under ..." in Why): ANRO 31.57, CSCO 100.63, ATEN 26.57, KOD 31,
+  CDNA 28.86; DXC left Dec 14 under 14.50, DNLI Dec 18 under 22.73. Offered, no answer: show the 1-EP/GAP names on GOB
+  too (the biggest lever: 15 of 25).
+- **Test only, not merged**: test/adr-4-all (no big-company exception at all: replaced by the $1T+ rule the user chose).
+  test/gap-base, test/gob-real-gap and test/adr-1t are merged into main.
+- **OPEN (each needs the user's go)**: (1) the gap day's low may dip under the base high itself as long as it stays over
+  the day before's high (CSCO Dec 3 104.93 vs 105.08, ANRO Dec 17 33.72 vs 33.74): the user to say if the low must stay
+  over the base high too (both would leave); (2) show the 1-EP/GAP names on GOB as well (offered); (3) KOD's line stays
+  31 at a $121 price (the user kept the first line, "As its"); (4) the Watchlist table is wider than a 1300 px window on
+  GOB and 1-UPDAY because of the long Why text (1-UPDAY on main before this work too), not raised as a change; (5) the
+  examples replay already differs from tools/expected_reads.txt on main (also in the Dec 11 groups session); (6) a rule
+  change of GOB rebuilds it from the last 120 sessions only: a name that came on earlier would drop at such a rebuild
+  (none today: the oldest, CDNA Jul 31, is inside the window). From the BB / MU part: the guide's quarter-on-quarter
+  slowdown and the products for the other themes, not built.
 - **FIRST CHECK (Mon Dec 21, the evening scan ~4:30 PM ET)**: SCCO leaves gob_watch, no $100B-$1T company under 4%
   comes on a list or Launches; the first normal run with GOB (no rebuild: state.json "gap_base_rules" matches): the scan's count line
   and setups/latest.json counts carry "GOB", its adds and removals show in the Watchlist's changes table, and its rows
@@ -1065,8 +1087,12 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- GOB (gap out of base) Watchlist list and the ADR 4% rule with 3.5% only for $1T+ companies (both live Dec 19): first
+  check the Mon Dec 21 evening scan; open: a low under the base high, the 1-EP/GAP names on GOB too, the wide Why text;
+  the BB / MU reads (live Dec 18): first check Mon Dec 21 pre-market ~8:45 ["Radar: event & news read-through flaws -
+  BB, MU (Dec 18)", above].
 - Earnings reader / call reader / Event read-through and written maps (live Dec 11-12) and the ADR 4% minimum ($100B+
-  3.5%, live Dec 12): first checks Sun Dec 13 6 PM (reaction days) and Mon Dec 14 evening scan (lists at 4%, gob_watch);
+  3.5%, live Dec 12; $1T+ only since Dec 19): first checks Sun Dec 13 6 PM (reaction days) and Mon Dec 14 evening scan (lists at 4%, gob_watch);
   offered, not agreed: heavyweights at a 3% gap up, Event "why" on phone alerts, maps for MRVL / CIEN / MU, the code
   grade and Morning breakout boxes to 4% ["Radar: AVGO / CIEN / MRVL read-through question (Dec 11)", above].
 - Retest BUY hold / BACK ON, the 80-chart retest cap, 1-EP/GAP buys in ⚡ (live Dec 11-12): first live check Mon Dec 14
