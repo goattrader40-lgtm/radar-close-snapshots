@@ -376,10 +376,8 @@ Triggered today / Ready (the trigger within 0.7 ADR) / Setting up, from the Laun
 
 ## GOB
 
-- **2026-12-17**: ANRO, AVGO
-- **2026-12-15**: KOD
+- **2026-12-17**: ANRO
 - **2026-12-03**: CSCO
 - **2026-11-11**: ATEN
-- **2026-10-29**: MIR
-- **2026-10-06**: TENB
+- **2026-09-28**: KOD
 - **2026-07-31**: CDNA
