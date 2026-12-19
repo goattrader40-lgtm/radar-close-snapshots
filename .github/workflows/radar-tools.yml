@@ -64,7 +64,7 @@ jobs:
           mkdir -p /tmp/rd && git show origin/radar-data:stocks.json > /tmp/rd/stocks.json
           python3 scanner/bullflag.py --bars /tmp/bars.json.gz --stocks /tmp/rd/stocks.json --out /tmp/bullflag_dry.json --history /tmp/probe_bullflag.json --days 60 || true
           python3 radar/publish.py "bull flag dry run" /tmp/bullflag_dry.json /tmp/probe_bullflag.json
-      - name: The 1-GAP/BASE list, dry (scanner/run.py --gap-base-dry; the user, Dec 19 2026; test only -> radar-data gapbase_dry.json)
+      - name: The GOB list, dry (scanner/run.py --gap-base-dry; the user, Dec 19 2026; test only -> radar-data gapbase_dry.json)
         if: inputs.cmd == 'gapbasedry'
         env:
           GH_TOKEN: ${{ github.token }}

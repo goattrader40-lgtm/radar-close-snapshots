@@ -32,10 +32,10 @@ ROOT = os.path.dirname(HERE)
 STATE = os.path.join(HERE, "state.json")
 OUT = os.path.join(ROOT, "setups")
 LISTS = ["1-EP/GAP", "1-UPDAY", "2-POOL", "3-SETUPS"]
-# 1-GAP/BASE: the first day through a 20-day base, on a gap (the user, Dec 19 2026; screens.Stock.gap_base). It is NOT in LISTS:
+# GOB (gap out of base; the user, Dec 19 2026: "call it GOB"): the first day through a 20-day base, on a gap (screens.Stock.gap_base). It is NOT in LISTS:
 # its rows live under their own key (state.json "gap_base", latest.json "gap_base"), so 3-SETUPS, the alerts, TREND and every
 # other reader of the four lists stay as they are ("Launches and the alerts stay as they are", agreed that day)
-GB = "1-GAP/BASE"
+GB = "GOB"
 GB_SEED = 120          # the first run replays this many sessions, so the list starts with the names that still hold
 SETUP_SCREENS = {"DAILY TIGHTNESS": "Tight", "PULLBACK TO 21EMA-MAIN": "PB 21", "PULLBACK TO 50EMA": "PB 50"}
 GRADE = {0: "", 1: "A+", 2: "A", 3: "B"}
@@ -187,7 +187,7 @@ def hand_adds(state, stocks, cfg, cal, log, last, added):
 
 
 def gap_base_step(state, d, today, cfg, log):
-    """1-GAP/BASE at the close of day d (the user, Dec 19 2026). It leaves ONLY on a close below the low of the day before
+    """GOB at the close of day d (the user, Dec 19 2026). It leaves ONLY on a close below the low of the day before
     the gap, or 2 closes in a row below the 50 EMA ("no it doesnt leave,it only leaves when it closes below the prior days
     low,or 2 closes below 50 ema"): no time limit, and a close back under the base high does not take it off. A stock that
     gaps out of a new base while it is on the list moves to that day's section with the new base high; the line it must
@@ -229,7 +229,7 @@ def gap_base_seed(state, stocks, cfg, cal, upto):
 
 
 def gap_base_rows(state, today, d, P, hidden=False):
-    """the rows of 1-GAP/BASE. Higher wins (the user, Dec 19 2026: "if name on ep it stays there if it doesnt quakify ep
+    """the rows of GOB. Higher wins (the user, Dec 19 2026: "if name on ep it stays there if it doesnt quakify ep
     qualifys this stays in this one wl"): a stock on 1-EP/GAP is shown there only; it keeps its line here in state.json and
     shows here when it leaves 1-EP/GAP while it still holds this list's two lines (as 1-UPDAY does, Nov 21 2026)"""
     hide = set(state["lists"]["1-EP/GAP"])
@@ -241,7 +241,7 @@ def gap_base_rows(state, today, d, P, hidden=False):
 
 
 def gap_base_files(rows):
-    """the TradingView import file of 1-GAP/BASE: a ### line per gap day, the newest first"""
+    """the TradingView import file of GOB: a ### line per gap day, the newest first"""
     secs = {}
     for r in rows:
         secs.setdefault(r.get("section", ""), []).append(r["tv"])
@@ -255,7 +255,7 @@ def gap_base_files(rows):
 
 
 def gap_base_patch(state, stocks, cfg, P):
-    """the list's first run on a close that was already scanned (a run by hand after the go live): 1-GAP/BASE goes into
+    """the list's first run on a close that was already scanned (a run by hand after the go live): GOB goes into
     the files as they stand (latest.json gap_base + its count, the day's history file, its TradingView file, the README);
     nothing else in them changes"""
     d = state["asof"]
@@ -420,7 +420,7 @@ def step(state, d, stocks, cfg, cal, log):
             if sym in state.get("_prev3", ()):
                 lists[name][sym]["promoted"] = True
     lists["3-SETUPS"] = {}
-    gap_base_step(state, d, today, cfg, log)            # 1-GAP/BASE, its own key (not one of LISTS)
+    gap_base_step(state, d, today, cfg, log)            # GOB, its own key (not one of LISTS)
     state["asof"] = d
 
 
@@ -565,7 +565,7 @@ def write_outputs(state, stocks, cfg, P, log, d):
             rows.sort(key=lambda r: r.get("section", ""), reverse=name.startswith("1-"))
         full[name] = rows
     changes = [x for x in log if x["date"] == d]
-    gbr = gap_base_rows(state, today, d, P)             # 1-GAP/BASE: its own key, beside the four lists
+    gbr = gap_base_rows(state, today, d, P)             # GOB: its own key, beside the four lists
     doc = dict(date=d, made_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                counts=dict({n: len(full[n]) for n in LISTS}, **{GB: len(gbr)}), changes_today=changes, lists=full, gap_base=gbr,
                # your Adds on 1-EP/GAP the scan has read (symbol|at -> added / not added and why), for the portal
@@ -627,7 +627,7 @@ def summary_md(doc):
             secs.setdefault(r.get("section", ""), []).append(r["symbol"])
         for s in sorted(secs, reverse=True):
             out.append(f"- **{s}**: " + ", ".join(sorted(secs[s])))
-    if doc.get("gap_base") is not None:                 # 1-GAP/BASE (its own key)
+    if doc.get("gap_base") is not None:                 # GOB (its own key)
         out += ["", f"## {GB}", ""]
         secs = {}
         for r in doc["gap_base"]:
@@ -642,7 +642,7 @@ def main():
     ap.add_argument("--bars", required=True)
     ap.add_argument("--backfill", type=int, default=0)
     ap.add_argument("--date")
-    ap.add_argument("--gap-base-dry", help="test only: write 1-GAP/BASE as its first run would build it to this file; nothing else is written")
+    ap.add_argument("--gap-base-dry", help="test only: write GOB as its first run would build it to this file; nothing else is written")
     a = ap.parse_args()
     cfg = json.load(open(os.path.join(HERE, "settings.json")))
     D = load_bars(a.bars)
@@ -661,7 +661,7 @@ def main():
     if a.gap_base_dry:
         gap_base_dry(state, stocks, cfg, cal, P, last, a.gap_base_dry)
         return
-    # 1-GAP/BASE (the user, Dec 19 2026): on its first run the list replays the last GB_SEED sessions up to the day before
+    # GOB (the user, Dec 19 2026): on its first run the list replays the last GB_SEED sessions up to the day before
     # the first new day; with no new day (a run by hand after the go live) it is added to the files as they stand
     if "gap_base" not in state and cfg["screeners"].get("GAP OUT OF BASE"):
         prior = [x for x in cal if (x < days[0] if days else x <= (state.get("asof") or last))]

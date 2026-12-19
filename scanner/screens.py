@@ -98,7 +98,7 @@ class Stock:
         return i - n + 1 >= 0 and all(self.c[k] < self.ema50[k] for k in range(i - n + 1, i + 1))
 
     def gap_base(self, i, cfg):
-        """the first day through a 20-day base, on a gap (the list 1-GAP/BASE; the user, Dec 19 2026: "stocks that gapped out
+        """the first day through a 20-day base, on a gap (the list GOB; the user, Dec 19 2026: "stocks that gapped out
         of base at least(20 day base)and closed above it", "it would be 1st day of breaking 20 day base with gap"; CSCO Dec 3
         2026: base high 105.08 of Nov 4, closed 101.44 the day before, opened 106.41, closed 109.06): None, or the day's facts.
           the base high   the highest high of the last base_days (20) sessions, set min_sessions_since_high (5)+ sessions ago:

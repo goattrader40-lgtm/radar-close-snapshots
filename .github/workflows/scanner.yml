@@ -24,6 +24,9 @@ on:
       auto:
         description: "1 = started by the day job: the same checks as a scheduled run"
         default: "0"
+      lists_only:
+        description: "1 = only the list step: no Launches rebuild, no parabolic list, no phone heads-ups, no 5-minute bars (a run by hand that adds a new list to the files, as GOB on Dec 19 2026)"
+        default: "0"
 
 permissions:
   contents: write
@@ -91,7 +94,7 @@ jobs:
           fi
 
       - name: Trend launches (launch days, their themes and the bases that follow)
-        if: steps.gate.outputs.go == 'yes'
+        if: steps.gate.outputs.go == 'yes' && github.event.inputs.lists_only != '1'
         continue-on-error: true
         run: |
           git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data
@@ -106,7 +109,7 @@ jobs:
           python3 scanner/launch.py --bars /tmp/bars.json.gz --stocks /tmp/rd/stocks.json --out setups/launch.json --backtest setups/launch_backtest.json --gradelog /tmp/rd/gradelog.json --live /tmp/rd/live.json --picks setups/picks.json --watchlist setups/latest.json --alerts /tmp/rd/alerts.json
 
       - name: Parabolic shorts list (every US stock from Alpaca; radar/para.py). May fail without touching the steps above
-        if: steps.gate.outputs.go == 'yes'
+        if: steps.gate.outputs.go == 'yes' && github.event.inputs.lists_only != '1'
         continue-on-error: true
         env:
           ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
@@ -117,14 +120,14 @@ jobs:
           python3 scanner/parabolic.py --out setups/parabolic.json --alerts /tmp/rd/alerts.json
 
       - name: After-close heads-ups to the phone (tight under a buy point, retest held)
-        if: steps.gate.outputs.go == 'yes'
+        if: steps.gate.outputs.go == 'yes' && github.event.inputs.lists_only != '1'
         continue-on-error: true
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python3 radar/eod_alerts.py setups/launch.json
 
       - name: Save today's 5-minute bars for the 21 / 50 EMA trigger test
-        if: steps.gate.outputs.go == 'yes'
+        if: steps.gate.outputs.go == 'yes' && github.event.inputs.lists_only != '1'
         continue-on-error: true
         run: python3 scanner/intraday.py /tmp/bars.json.gz
 
