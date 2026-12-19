@@ -220,10 +220,18 @@ def gap_base_step(state, d, today, cfg, log):
         e.update(section=d, added=d, why=why, base_high=g["base_high"], base_high_date=g["base_high_date"], gap_pct=g["gap_pct"])
 
 
+def gap_base_rules(cfg):
+    """the rules that put a stock on GOB (settings "GAP OUT OF BASE" without show_min_adr, which only hides rows): when they
+    change, the list is built again from the last GB_SEED sessions with the new rules (the user, Dec 19 2026: "low cant
+    touch previous days high": AVGO, on since Dec 17, had to come off the day the rule went live)"""
+    return {k: v for k, v in (cfg["screeners"].get("GAP OUT OF BASE") or {}).items() if k != "show_min_adr"}
+
+
 def gap_base_seed(state, stocks, cfg, cal, upto):
-    """the list's first run: replay the last GB_SEED sessions up to `upto`, so it starts with every name that came on in
-    that time and still holds its two lines (nothing goes into the changes log)"""
+    """the list's first run, or its rebuild when its rules changed: replay the last GB_SEED sessions up to `upto`, so it
+    holds every name that came on in that time and still holds its two lines (nothing goes into the changes log)"""
     state["gap_base"] = {}
+    state["gap_base_rules"] = gap_base_rules(cfg)
     for d in [x for x in cal if x <= upto][-GB_SEED:]:
         gap_base_step(state, d, {s: st for s, st in stocks.items() if d in st.pos}, cfg, [])
 
@@ -671,15 +679,19 @@ def main():
     if a.gap_base_dry:
         gap_base_dry(state, stocks, cfg, cal, P, last, a.gap_base_dry)
         return
-    # GOB (the user, Dec 19 2026): on its first run the list replays the last GB_SEED sessions up to the day before
-    # the first new day; with no new day (a run by hand after the go live) it is added to the files as they stand
-    if "gap_base" not in state and cfg["screeners"].get("GAP OUT OF BASE"):
+    # GOB (the user, Dec 19 2026): on its first run, and when its rules changed, the list replays the last GB_SEED sessions
+    # up to the day before the first new day; with no new day (a run by hand after the go live) it is added to the files
+    # as they stand
+    if cfg["screeners"].get("GAP OUT OF BASE") and ("gap_base" not in state or state.get("gap_base_rules") != gap_base_rules(cfg)):
+        before = set(state.get("gap_base") or {})
         prior = [x for x in cal if (x < days[0] if days else x <= (state.get("asof") or last))]
         if prior:
             gap_base_seed(state, stocks, cfg, cal, prior[-1])
         else:
-            state["gap_base"] = {}
-        print(GB, "first run:", len(state["gap_base"]), "names hold from the last", GB_SEED, "sessions")
+            state["gap_base"], state["gap_base_rules"] = {}, gap_base_rules(cfg)
+        print(GB, "built from the last", GB_SEED, "sessions:", len(state["gap_base"]), "names hold" + (
+            f"; with the new rules off: {' '.join(sorted(before - set(state['gap_base']))) or '-'}, on: "
+            f"{' '.join(sorted(set(state['gap_base']) - before)) or '-'}" if before else ""))
         if not days and state.get("asof"):
             gap_base_patch(state, stocks, cfg, P)
             with open(STATE, "w") as f:

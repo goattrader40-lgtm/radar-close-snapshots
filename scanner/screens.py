@@ -106,6 +106,9 @@ class Stock:
                           day (the user agreed the 5, Dec 19 2026)
           the gap         the day before closed at or under the base high; today OPENS over it, and over last night's 50 EMA
                           (the gap out of base alert's rule, Dec 1 2026)
+          a real gap      (gap_holds) the day's LOW stays over the high of the day before: the gap is not filled (the user,
+                          Dec 19 2026: "low cant touch previous days high", AVGO Dec 17 2026: opened 369.91, low 368.00,
+                          under Dec 16's high 368.52: not a real gap; CSCO Dec 3: low 104.93 over Dec 2's high 101.95)
           the close       over the base high, above the 200 SMA ("above 200 sma"; no 200 SMA yet = no), and the standard list
                           rules at this close ($10+, market cap, 700K+ shares and $20M+ a day, ADR 4%+ or 3.5%+ for a $100B+
                           company, over the 50 EMA, 30%+ over the 52-week low)
@@ -120,6 +123,8 @@ class Stock:
         if since < G.get("min_sessions_since_high", 1):
             return None
         if not (self.c[i - 1] <= bh < self.o[i] and self.c[i] > bh):
+            return None
+        if G.get("gap_holds") and not self.l[i] > self.h[i - 1]:      # the low touched the day before's high: no real gap
             return None
         if G.get("open_above_ema50") and not self.o[i] > self.ema50[i - 1]:
             return None
