@@ -50,7 +50,7 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
-## Status at the end of the session "Radar: event & news read-through flaws - BB, MU (Dec 18)" (Fri Dec 18 - Sat Dec 19 2026; session_01PkbDajNktymAs8d1a86CvM; in progress)
+## Status at the end of the session "Radar: event & news read-through flaws - BB, MU (Dec 18)" (Fri Dec 18 - Sat Dec 19 2026; session_01PkbDajNktymAs8d1a86CvM)
 
 - **Asked (Fri Dec 18, ~5 PM ET)**: "Some isues flaws i see event and news read through..1#bb is no where,2#mu readung
   is wrong". After the explanation and 6 proposals: "Yes,agreed.. i wanted at least reading of bearish or bullish ...
@@ -214,6 +214,28 @@ alone.
   base ALERT uses the Launches engine's base high, the list a plain 20-session high, so the two do not always agree.
   Estimates on 3,740 stocks, 12 months to Oct 23 2026, before the 200 SMA rule: about 1.4 new names a day, the list
   holds about 45, a median stay of 20 sessions.
+- **Answered at the end, no change**: "hwocome only 5 names?" -> since Jul 1 (120 sessions) 109 came on (about 1 a
+  day), 52 left on 2 closes under the 50 EMA and 32 under their line, 25 hold: 15 of them show on 1-EP/GAP (higher
+  wins: KMX, RLAY, CHWY, DOCU, AMTM, DLTR, ENR, CGON, AZTA, XERS, PRCH, UPBD, AXGN, XNCR, IRON), 5 are hidden for an ADR
+  now under 4% (LIND, BBIO, SLN, ARX, KNSA), 5 shown. On the saved bars (May 5 - Oct 23 2026, 120 sessions) the gap-day
+  funnel: 9,593 opened over a 20-day high with the day before under it -> 1,521 with that high set 5+ sessions ago ->
+  978 closed over it -> 757 real gaps -> 721 opened over the 50 EMA -> 569 over the 200 SMA -> 531 $10+ / market cap
+  -> 361 volume -> 139 ADR 4%+ = on the list (the 50 EMA close and 52-week low rules removed none). "whast
+  requirement to get to that wl?" -> the rules listed in plain words. "left:closed under lines#waht lines?" -> the low
+  of the day before the gap, fixed on the gap day ("off under ..." in Why): ANRO 31.57, CSCO 100.63, ATEN 26.57, KOD 31,
+  CDNA 28.86; DXC left Dec 14 under 14.50, DNLI Dec 18 under 22.73. Offered, no answer: show the 1-EP/GAP names on GOB
+  too (the biggest lever: 15 of 25).
+- **Test only, not merged**: test/adr-4-all (no big-company exception at all: replaced by the $1T+ rule the user chose).
+  test/gap-base, test/gob-real-gap and test/adr-1t are merged into main.
+- **OPEN (each needs the user's go)**: (1) the gap day's low may dip under the base high itself as long as it stays over
+  the day before's high (CSCO Dec 3 104.93 vs 105.08, ANRO Dec 17 33.72 vs 33.74): the user to say if the low must stay
+  over the base high too (both would leave); (2) show the 1-EP/GAP names on GOB as well (offered); (3) KOD's line stays
+  31 at a $121 price (the user kept the first line, "As its"); (4) the Watchlist table is wider than a 1300 px window on
+  GOB and 1-UPDAY because of the long Why text (1-UPDAY on main before this work too), not raised as a change; (5) the
+  examples replay already differs from tools/expected_reads.txt on main (also in the Dec 11 groups session); (6) a rule
+  change of GOB rebuilds it from the last 120 sessions only: a name that came on earlier would drop at such a rebuild
+  (none today: the oldest, CDNA Jul 31, is inside the window). From the BB / MU part: the guide's quarter-on-quarter
+  slowdown and the products for the other themes, not built.
 - **FIRST CHECK (Mon Dec 21, the evening scan ~4:30 PM ET)**: SCCO leaves gob_watch, no $100B-$1T company under 4%
   comes on a list or Launches; the first normal run with GOB (no rebuild: state.json "gap_base_rules" matches): the scan's count line
   and setups/latest.json counts carry "GOB", its adds and removals show in the Watchlist's changes table, and its rows
@@ -321,565 +343,6 @@ alone.
   **To check Mon Dec 21**: the 9:20 line, the 9:31 line, the first packed read-outs, the QQQ light, the corrected opens.
   **Open**: the backup for the open (above); whether the short words should also apply outside packed checks;
   reading more than 5 gaps out of base in a group.
-
-## Status at the end of the session "Radar: alerts not reading out (Dec 16)" (Wed Dec 16 2026; session_01PkbDaiA5P4kMVJgB63UakU; in progress)
-
-- **Answered, no change**: "why alerts doesnt read out anything?" (9:38 AM ET). The day job had sent 110 alerts
-  (9:20-9:35); a Playwright replay of main's page on the day's 9:35 data at 9:36 built the voice line (Power day FLEX,
-  FRVO, Episodic pivot MU, "E P ready, A V A V, D O C U, Z S, and 10 more"), 0 page errors. So the silence was in the
-  browser; the user: "as soon as i texted you it started sounding". Not proven which cause: most likely Chrome keeping a
-  reloaded page silent until one click on it. Offered if it comes back and a click doesn't help: read each alert as its
-  own short sentence and clear a stuck voice before speaking (that day's 9:36 line was ~60 words in one utterance; the
-  page's say() never clears the speech queue). Not built.
-- **LIVE (the user's "go build it and go live", Dec 16 2026 ~1:15 PM ET; main 422090b, built on this session's branch
-  claude/practical-carson-tccox3 as the test branch): the News read-through card shows each stock's RS and tag and each
-  theme's rating** (the user: "I see news read through today i need you add something there, i want to see stocks rs,
-  and groups rating, and stocks if leaders and so on"; then "No need for so on").
-  docs/index.html drawReadThrough: a small table for each stock with news (class rt-table; the first column and the
-  header are not pinned). A head row a theme with its rank after the last close ("★ Top #2/117", "Strong #9/117",
-  "#79/117"; grOf + grTitle); a row a stock: move, RS (ldocRS = launch.json group_rank.rs; ★ and green from 97; "—"
-  when the evening scan gives none: NVDA, POET, POWI that day) and its tag in THAT theme (roleIn). The stock with the
-  news has its RS and tag beside its move.
-  **Decided by Claude, to tell the user**: the tag is the stock's level in the WHOLE theme (the group_rank row's lead /
-  leaders / followers / lag: the card's ★ and the voice's "leader, theme ..."), not inside its business line as on the
-  Groups & themes list and the other tabs' tags (rolesOf): the first build used the business-line tags and read FN and
-  VIAV "Mid level" beside their ★, and three "Top leader" in Analog & Auto Semis (MPWR, MCHP, NXPI). A stock in two
-  themes has a tag in each (CLS). Layout: a table, one row a stock (told before the go).
-  Not touched: radar/readthrough.py (which stocks, their order, the ★, the •), the phone line, the alerts, Launches.
-  Legend ("What the news read-through is") and the rules workbook row "News read-through card: each stock's RS and
-  tag, each theme's rating" (rules/make_rules.py re-run). No Launches rebuild (portal only), no 2-year check.
-- **Checked** (Playwright, the Dec 16 pre-market data, the clock at 9:27 AM ET; main's page vs the new page): 8 cards;
-  MRVL's card: AI Networking #100/117 (AVGO RS 71 Leader), AI Servers & ODMs #79/117 (SANM RS 38 Top leader, FLEX RS 26
-  Leader, DELL RS 9 Laggard), Optics & CPO #105/117 (COHR RS 48 Top leader, FN RS 35 Leader, VIAV RS 46 Leader), Memory
-  & Storage #101/117 (WDC RS 33 Top leader, MU RS 32 Leader); desktop 1300 px and phone 390 px (no sideways scroll);
-  the same card forced to a gap DOWN ("Read-through DOWN ..."); the alerts' voice line the same as on main; 0 page
-  errors. `tools/replay.py --regress` not run (no scanner code touched). No ★ Top / Strong theme was on the card that
-  day: that wording is untested on live data.
-- **LIVE (the user's "Yes do it and get other taks u fibished go live, do both live at the same time", Dec 16 2026
-  afternoon ET; built on the session branch): sub-tabs on the Pre-market tab** (the user: "i would rather have premarket
-  to be more organized than now, maybe all event, theme event, news read through, launchwatch, grades all becomes
-  subtab what you think?"). The read-through card above was already live when they wrote it. docs/index.html: a bar at
-  the top of the tab (#pm-sub): All · Event · Theme event · News read-through · Launch watch · Scanner · Grades
-  (PM_SUB_OF, pmSubSync, pmSubShow). All = every part one under the other, as before. Grades = the Graded gappers
-  (heading, Gap ups / A & B buttons, the rules box, the legend, the table) + the Track record. **Scanner is its own
-  sub-tab (Claude's addition, told before the go, no objection).** A number on a button = what the part holds now
-  (events open, read-through cards, the Launch watch / Scanner / Graded tables' rows as filtered); a part with nothing
-  is greyed and says so when opened ("No event is open today ..."). The choice is kept in the browser (radar-pm-sub).
-  A grade pop-up's click opens Grades when a single part is showing. Only what is shown changes (a class pm-off on the
-  section's children; a MutationObserver keeps the buttons in step with each draw): no card's content, no alert, no
-  rule (rules workbook unchanged), no Launches rebuild.
-  Checked (Playwright, the Dec 16 data, 1300 px and 390 px): "All | Event 1 | Theme event 1 | News read-through 8 |
-  Launch watch 31 | Scanner 113 | Grades 5"; each sub-tab shows only its part; All the same parts as before; the choice
-  survives a reload and a refresh cycle; a part forced empty greys its button and shows its note; 0 page errors.
-  Seen, not from this change: at 390 px the Theme event card makes the page scroll sideways (718 px; the same on the
-  page before); the Launch watch note reads "more than 1000000% over its 200 SMA" (the rules' max_ext200 as it is).
-- **LIVE (the user's "go live", Dec 16 2026 evening ET; built on test/news-buyer): the news that caused the move: a
-  buyer's own purchase is "Acquisition", a deal comes first.** The user (a post on STM's multi-billion AWS laser deal):
-  "i see news read through didnt map it correctly. it wasnt even on there", then "usually if company buys smaller
-  player usually its a win for that company not the buyers stock.. logic is wrong... it has to map it correctly that
-  what caused the move", "i agree with 1 and 2,3". STM Dec 16 (+8.5% pre-market) was on the card as "Takeover / sale
-  talk: STMicroelectronics acquires laser capabilities from Almae ..." (GlobeNewswire 1:00 AM), its own theme only;
-  the code had the 1:15 AM release "... further expands strategic engagement with Amazon Web Services to supply
-  lasers at scale ..." and the WSJ's "AWS, STMicroelectronics Expand Multibillion-Dollar Supply Deal ..." (news_seen)
-  but sale talk is the first kind and a deal beats it only with a $ figure in its headline.
-  1. radar/codegrade.py is_buyer (BUYS, SOLD) in best_headline: the company named at the start of the title + a buying
-     verb, no word of a company being sold -> kind "Acquisition" (RANK: under every real cause, over "In the news").
-     Not in FUND_HL: an Acquisition does not count for the "Earlier news" link.
-  2. So a deal / results / analyst headline of the same morning is the one shown.
-  3. radar/newsread.py: "multibillion-dollar" with no figure = $1B+ for the big-deal rule (multi; shown as
-     "multibillion-dollar"); "supply deal" is a firm deal (ORDER).
-  Replays: Dec 16's kept headlines (45 stocks, 142 headlines), old vs new pick: STM and AG change (AG: "First Majestic
-  Silver to Acquire Endeavour Silver ..." -> Acquisition). radar-tools `pmnews 2026-12-16T09:21` on main and on the
-  test branch (85 stocks): 2 change: STM -> "Deal / contract (headline)" with the AWS release, ASX ("ASE Technology
-  Subsidiary Acquires Assets from Advantest ...") -> "Acquisition (headline)"; both still news C. STM's card with the
-  new pick: "optics supply, buyer named: Amazon", read-through Optics & CPO (COHR, FN, VIAV, TTMI, MXL, SMTC, TSEM,
-  CIEN, AAOI, AXTI, GLW, LITE, POET). Test headlines: "Synopsys to Acquire Ansys" = Acquisition for SNPS, Takeover /
-  sale talk for ANSS; "to Be Acquired by", "Explores Sale", a merger, "in Talks to Acquire" stay sale talk. Fix 3 alone
-  changes no other card of Dec 16.
-  Told to the user: radar-data keeps one day of headlines, so only Dec 16 could be replayed; the WSJ headline alone
-  reads a big deal with Amazon named but no optics read-through (no laser / optics word in it). SIVE is not in the scan.
-  Legend ("What the news read-through is") and the rules workbook row "The news that caused the move ...". No 2-year
-  check (no pattern or buy point), no Launches rebuild. `tools/replay.py --regress` not run (no scanner code touched).
-  **Offered, not built**: reading a stock's other headlines of the same kind together (the release's "lasers" + the
-  WSJ's "multibillion-dollar").
-  FIRST CHECK: the next morning's News column and read-through card for a stock with an acquisition headline.
-- **LIVE (the user's "you need figure out what thmes it belongs to.. agree with your proposals", then "go live", Dec 16
-  2026 ~9:50 PM ET; main d628d7c = test/frvo-grader merged with main): four fixes from FRVO Dec 16** (9:01 AM release + 8-K
-  7.01 "Fervo Energy Secures $4.8 Billion Conditional Commitment from the U.S. Department of Energy to Fund 1 GW
-  Expansion at Cape Station"; +9.2% at the 9:25 scan, closed +22.6%; market cap $4.9B; listed May 13 2026; in no
-  theme; the user: "frvo today not in a red through and not in graders list either").
-  1) **"Government funding"** (radar/codegrade.py gov_funding, classify, KINDS, RANK, FUND_SEC / FUND_HL): a US
-  government loan / loan guarantee / grant / funding commitment with a dollar figure: news B from 10% of the market
-  cap, else C, never A; C when only an application / letter of interest / non-binding; a government order or contract
-  stays "Contract / agreement", an equity stake "Investment". Not backtested (too few cases): told to the user.
-  2) **New issues** (stage_new, NEW_ISSUE_MIN 55): no 200 SMA made the chart read fail ("no daily bars"). Now the
-  stage from the 21 and 50 EMA alone, the same eligibility tests without the 200 ones, the news grade straight (no ⤴
-  reversal step up, no W), flagged "new issue: no 200 SMA yet"; the row has `new_issue`.
-  3) **Code-only rows in the Grades table** (docs/index.html drawPremarket, codeOnly): a stock in codegrade.json's
-  rows that is not on Claude's 8:55 list gets a row after Claude's, marked "code" (gap / volume from the last
-  pre-market scan, the levels from the code's row). Alerts unchanged (grade alerts stay Claude's).
-  4) **A big deal's card with nobody moving** (radar/readthrough.py find "alone", radar/newsread.py kind "funding"):
-  government money is read by its size ($1B+ or 10%+ of the cap = big); a stock up 5%+ on a big deal or big
-  government money of its own gets its card even in no theme / with no theme stock up 3%+ ("FRVO is in no theme, so
-  there are no theme peers to show"); a results gap alone still shows no card. The NEWS GAP alert gains "news read:
-  government money, $4.8B".
-  **FRVO's theme** (the user asked Claude to work it out): by business Power Generation (AI Power) (geothermal power
-  for utilities and AI data centers: its release and SEC filings, SIC 4911). By moves no theme reaches the 0.6 rule
-  (108 sessions May 21 - Oct 23 from history/bars_2y.json.gz, market removed): Power Generation 0.35, Power & Grid
-  Contractors 0.52, Nuclear & Uranium 0.40 (OKLO 0.48), ORA 0.42, Fuel Cells 0.37, Solar 0.29, oil services -0.01. So
-  radar/theme_adds.json has "Power Generation (AI Power)": "FRVO" as a waiting-list entry: it joins the week it tracks
-  at 0.6+ and changes nothing until then. Dec 16 pre-market: CEG +0.8%, VST +1.6%, TLN 0.0%, ORA +1.4% (no sympathy).
-  **Checked**: radar-tools `codelive 2026-12-16T09:18` on main and on the test branch (13 rows + 72 news-only stocks):
-  only FRVO (news C "Filing, not classified", "—" -> news B "Government funding", stage 1 basing, eligible at $14.74
-  over the 50 EMA $12.15 and the 21-day closing high $13.50, grade B) and ALMR (a new issue too: "no daily bars" ->
-  stage 4 downtrend, grade C as before) change. Local replay of Dec 16's kept headlines (90 stocks): only FRVO.
-  Playwright on Dec 16's data at 1300 and 390 px: FRVO's card and its "code" row (MPWR, PRAX, MLTX too under Show
-  all), 0 page errors. New-issue study on the saved bars (chart only, Dec 2024 - Oct 2026; the grader's backtest skips
-  stocks without a 200 SMA): 61 eligible new-issue gap-ups ran 20%+ 49%, +4.4% after 20 sessions (892 seasoned
-  eligible: 34%, -0.2%); the 140 not eligible -5.8%. No 2-year check, `tools/replay.py --regress` not run (no pattern,
-  buy point or scanner code touched). Legend, the Code grade column's hover text and the rules workbook row
-  "Government funding, new issues and code-only rows ...".
-  FIRST CHECK: the next morning's Grades table (a "code" row when the code's list has a name Claude's doesn't) and the
-  next government-funding or new-issue gapper.
-- FIRST CHECK: the next morning's card on the user's phone (length: MRVL's card was 37 rows); a card with a ★ Top /
-  Strong theme.
-
-## Status at the end of the session "Radar: EP voice read-out (Dec 14)" (Mon Dec 14 2026; session_01PkbDamuZd3Q7agSvqXP6yq; in progress)
-
-- **LIVE (the user's "go live...", Dec 14 2026 ~11:30 AM ET; main d9a6503, built on this session's branch
-  claude/jolly-rubin-10tlko as the test branch): three changes for 1-EP/GAP names.**
-  1. **The voice names the buy point** (the user: "when ther eis pull bakc retest all it says is episodic pivot..it shoudl
-     say EP ,and then name of buy point"). Since Dec 11 the buys of 1-EP/GAP names sit in ⚡ and the voice took its first
-     words from the box. docs/index.html epBuySay: "E P, breakout retest buy, Z S" (ZS Dec 14 10:30; LSCC Dec 11 10:15) ·
-     "E P, push, L S C C" (Dec 11 9:37) · "E P, undercut and reclaim buy" · "E P, 21 E M A undercut and reclaim" · "E P,
-     pattern breakout, L S C C, Base top, 155.74, volume 2.9 times, base 7 days" · "E P, bull flag breakout" · "E P,
-     launch, two stars, ..."; back in its box "..., back on". Volume as before (launches and breakouts yes, pullbacks no).
-     The real EP day keeps "Episodic pivot", a power day "Power day".
-  2. **ZS Dec 14: the 21 EMA READY at 9:35, not 10:00** (the user: "look at 935 was zd pulling back to its 21 ema, i need
-     that to get to ep box (not abbuy yet buy touching the 21 ema ,could be buy lster...).so its ready ,not buy"). ZS opened
-     $253.50, low $252.83 on the 9:30 candle (within 1% of the 21 EMA $250.87 = a READY touch), but was $264.77 at the
-     9:35 run, 5.5% over, and the job reads a chart only within 5% (EPP_FETCH_PCT): READY came at 10:00 ($262.89). Now
-     radar/alerts.py find_epp also reads the chart at the first 5-minute run when today's open was within 5% over the
-     level (once a stock and play: memo SYM:open<play>). Replay of the day's bars: main READY 10:00, new code 9:35. Not
-     caught: a stock that opens more than 5% over, touches and bounces inside one 5-minute candle. The user read the buy
-     at "10am"; the code's is the 10:30 RETEST BUY $266.46 (the 9:45-10:00 candle closed $263.30 under the 9:30 candle's
-     high $269.99): told, no change asked.
-  3. **EP names' READY lines in ⚡, a new "Ready" tab, read out** (the user: "3b3im only asking you for ep names,so ep
-     names ready ,goes in subgroup inside ep... and read otu fix that too for ep"). docs/index.html EP_READY /
-     epReadyMoved / epReady / readyBell / epReadySay: the heads-ups zone ("pulling back to its breakout level"), ema21zone
-     ("at its 21 EMA in the base") and reclaimbo ("back over its breakout level") of a stock on tonight's 1-EP/GAP list
-     -> ⚡ "Ready" (set when they fire); still heads-ups (no 🔔, the pop-up fades), the heads-up's soft tick and the voice,
-     also when the job grouped them. One READY a stock a check, none when the stock has a buy in that check; the READY
-     part is always read right after the EP buys. **Short since the second go live the same day (main 1efe159; the user:
-     "thats too big of a read ou t when day is busy... 'ep-ready,zs' is enouhg..", then "go live")**: "E P ready, Z S";
-     2+ stocks "E P ready, Z S, K Y M R, K D, and 7 more" (the first version named the buy point and the EMAs: "E P
-     ready, breakout retest, Z S, 10 and 21 E M A"). The EP pullback plan's READY says the same short words ("E P
-     ready, Z S", not "E P pullback ready, 21 E M A, Z S": told to the user before the go, no objection). The buys keep
-     their buy point.
-     **Decided by Claude, told to the user before the go**: the EP pullback plan's own READY lines (EP PULLBACK READY,
-     GAP DAY RETEST READY) are read out too (they were silent); the GAP DAY RETEST READY sits in ⚡ (was 👀); the "EP
-     pullback" tab stays, "Ready" is a separate tab; not moved: ema21strong ("entry: back over its 21 EMA on a strong
-     day"), ema50back, touch.
-  Rules workbook: row "EP pullback READY" (the open) and the new row "⚡ Episodic pivots: the READY lines of 1-EP/GAP
-  names, and the voice" (rules/make_rules.py re-run). Legend "ln-alert-more" says it. Phone alerts unchanged. No
-  Launches rebuild (no scanner change), no 2-year check (no rule of a pattern or buy point).
-- **LIVE (the user's "ok...if its 21 ema tuch then yes go live", Dec 14 2026 ~12:15 PM ET; main 1e2991f): a buy at the 21
-  EMA needs a close back over the 21 EMA.** Asked: "howcome sls ep pullback buy shows sls now.its nto even above 21 ema".
-  SLS Dec 14: 21 EMA $15.04, low $14.41 on the 9:30 candle (READY 9:35), EP PULLBACK BUY - 21 EMA $14.76 at 11:30 (the
-  11:15 candle closed over 11:00's high $14.69 and the last touch close $14.68), 1.9% under the 21 EMA: the Dec 2 rule had no
-  such condition (off only when the gap fills).
-  1. **The 21 EMA play** (radar/epp.py check21): after a touch of the 21 EMA (the last touch candle not in the gap zone) the
-     15-minute buy candle must also CLOSE above the 21 EMA (the last close's value); the next morning's 9:30 candle the same.
-     A gap-zone touch as before. The user: "sls looks like was simplpe pullback so 21 ema reclaim is must!!!!". Replay (Yahoo
-     1-minute bars): HAWK Nov 25 BUY 10:45 $16.14, DLTR Dec 1 3:45 PM $143.07, DLTR Dec 2 9:45 $143.35, ADMA Dec 1 2:15 PM
-     $13.18 the same; SLS Dec 14 no buy.
-  2. **The breakout-level RETEST BUY (15-min)** (the user, while it was built: "if its specific ly 21 ema buy then yes if tis
-     retest of breakout level,then no needed", then "actually if both happens same time then we need 21 ema to be reclaim
-     then we get alert for buy"): when the 21 EMA sits at the breakout level (Claude's reading of "both": the heads-up's
-     confluence, the 21 EMA within 1 ADR of the level's band), the buy candle must also close above the 21 EMA
-     (epp.check_level15 `over`, alerts.py find_retest15 `e21c`; the alert text names the 21 EMA). A retest without the 21
-     EMA at the level and the undercut & reclaim: unchanged. All 32 RETEST BUYs of Dec 11 and Dec 14 replayed: 29 the same
-     (LSCC Dec 11 10:15, ZS Dec 11 / Dec 14, DLTR Dec 14 among them); AVPT Dec 11 10:30 $17.47 -> 10:45 $17.53; NAMS Dec 11
-     10:30 $22.78 -> 11:00 $23.36; PTRN Dec 11 11:00 $20.83 (21 EMA $20.90) -> no buy.
-  Rules workbook rows "EP pullback BUY" and the 15-minute retest BUY, the two legends. **No 2-year check run**: asked with
-  the reason, the user answered with the go; radar-tools has no run for these 15-minute buys. The day job loads its code
-  when it starts: the job running at the go (started 8:47 AM) keeps the old rule until the next job starts; SLS's Dec 14 BUY
-  line stays in ⚡ until its stop $14.41.
-- **Checked**: Playwright replay of the job's alerts of Dec 14 and Dec 11 (Dec 10 lists) on main's page and the test
-  page, the clock set to 9:36 / 10:01 / 10:31 / 10:46 (Dec 11: 9:36 / 9:38 / 10:16 / 11:31), the voice captured: the
-  lines above, ⚡ Ready 12 lines on Dec 14 (👀 60 -> 48), 16 on Dec 11 (👀 83 -> 67), 0 page errors.
-  `tools/replay.py --regress` the same on main's code and the test code.
-- **Answered, no change**: ★★★ HIGH CONVICTION on a retest = a pullback entry on a launch in a ★ Top / Strong group, RS
-  80+, Trend Up (+0.68R on 169; buy near the close, stop under the day's low).
-- **Seen, not changed**: the "confluence first" voice line needs 2 boxes; a 1-EP/GAP name's pattern breakout + pullback
-  buy are both in ⚡ since Dec 11, so it no longer forms for them. Lines already in a browser's log keep their box.
-- FIRST CHECK next session day: at 9:35 the ⚡ Ready tab fills and the voice says "E P ready, ..."; an EP pullback name
-  that opens near its level gets its READY at 9:35.
-
-## Status at the end of the session "Radar: space/aerospace sub-groups (Dec 14)" (Mon Dec 14 2026; session_01PkbDamFAYqJrxikHqecz4f; in progress)
-
-- **LIVE (the user's "Go live", Dec 14 2026 ~midnight ET; main ab5b7a8, fast-forward of test/theme-sections): a theme's
-  business-line sections stay in every order.** The user (a screenshot of Space sorted by 1M, no sections): "sometimes that
-  sub category shows sometimes its not ... some bug 1#..fix whatever right". Cause: docs/index.html drew the sections only in
-  the Leaders-first order with no column sort (secOn), so one click on a column header, Tightest first or Biggest move hid
-  them until Leaders first was clicked again. Now secOn = the theme has sections; the rows are grouped by section (the
-  scan's order of sections), the chosen order sorts inside each one, stocks without price history last. Legend "About this
-  list" says so. No rule change (rules workbook unchanged), no Launches rebuild (portal only). Playwright on the Dec 11
-  data, main's page vs the test page: Space, Cybersecurity, Defense Tech & Drones lose their sections on main in the 1M
-  sort / Tightest first / Biggest move and keep them on the test page; Aerospace & Defense (no sections) the same; 0 page
-  errors.
-- **LIVE (the user's "do all go live what makes sense", Dec 14 2026 ~9:15 AM ET; main 97d1d9c, test/aero-split merged with
-  main): the Space / aerospace split.** Asked first: "i thought space aerospace theme industry has been sub categorized".
-  1. **A hand-made theme line keeps its name with 1 stock** (scanner/launch.py group_rank, `one`): its own section, no top
-     leader, the stock keeps its tag of the whole theme; the sections need one line of 2+ stocks and a second line. Space:
-     Earth imaging with PL (BKSY's market cap $0.68B is under the scanner's $700M floor, scanner/settings.json min_mcap, so
-     it has no price history in the scan); Aerospace & Defense theme: its sections are back (Defense primes RTX NOC GD LMT
-     HII, Defense electronics LHX; DRS is not in the theme any more).
-  2. **Industry list: Yahoo's Aerospace & Defense split by business** (radar/industry_groups.json hand lists, each company
-     checked on Finviz): Space: Launch & Spacecraft (RKLB SPCX FLY MDA LUNR RDW VOYG PL BKSY YSS SATL HAWK), Drones & Defense
-     Tech (AVAV KTOS MRCY KRMN ONDS RCAT UMAC AVEX LYNX), Defense Primes & Electronics (LMT RTX NOC GD HII LHX DRS ESLT CW).
-     Before: one tight group "Aerospace & Defense" mixed drones and space (AVAV KTOS MRCY with RKLB MDA PL FLY LUNR RDW
-     VOYG, #185/211) and 34 stocks sat in "Aerospace & Defense · other". **Aerospace Components left as it was**: adding TDG
-     LOAR AIR ATRO DCO HONA ARXS DPC FTAI was tried in the first dry run and the co-movement test then dropped HWM and WWD.
-  3. **Theme lines by hand** (radar/theme_lines.json): Defense Tech & Drones: Missile systems (KRMN, was "Other lines");
-     Aerospace Supply Chain: Engines, parts & aftermarket (GE HWM HEI WWD SARO VSEC TDG LOAR AIR), Aerospace materials (ATI
-     CRS HXL) (was the automatic split: Aerospace Components / "Aerospace & Defense" LOAR TDG CRS AIR / Other lines ATI).
-  4. **Portal**: a section's top leader that the list hides (liquidRow: under $0.7B, $20M a day or 700k shares) is marked
-     "(not listed: under this list's volume floor)" (Defense Tech & Drones: "Defense electronics & AI · 1 stock · top leader
-     MRCY" over BBAI alone; HII the same in Aerospace & Defense). Legend updated.
-  Rules workbook rows "Industry groups" and "Business lines by hand" (rules/make_rules.py re-run).
-- **Checked (radar-tools `groupsdry` on main and on the test branch, Dec 11 close)**: themes 118 -> 118, no member change;
-  Groups 148 -> 150 (Aerospace & Defense gone; Space: Launch & Spacecraft 8 tight: RKLB RDW FLY LUNR PL BKSY VOYG MDA, SPCX
-  fails the co-movement test and stays under "· other"; Drones & Defense Tech 5: KTOS AVAV MRCY KRMN UMAC; Defense Primes &
-  Electronics 6: GD LMT NOC RTX LHX HII, shown under the theme's name Aerospace & Defense as the same pack); ranks: Space
-  #187/213, Drones & Defense Tech #133/213, Defense Primes #29/213, "Aerospace & Defense · other" #90 -> #65; Launches the
-  same 149 stocks (Start days 79, 3-SETUPS 97, off-list 174 the same), no ★ Top / Strong change, 171 rank numbers move
-  (211 -> 213 groups; all by 3 places or fewer but "· other" above and Banks: Canada #149 -> #154); 18 rows show another
-  group in their tag (AVAV, MRCY, KTOS, KRMN -> Drones & Defense Tech; WWD, HWM, SARO: Aerospace Supply Chain #14/117 ->
-  Aerospace Components #24/213; and at the margin ELVN, BURL, TEM, where the theme's and the industry's rank are close).
-  `tools/replay.py --regress` reads the same on main's code and the test code. Playwright with the dry-run files: the
-  sections above, 0 page errors.
-- **Checked after the evening builds (Dec 14 2026, 6:45 PM ET check-in; no hand rebuild was needed)**: the daily build
-  (radar-data build.json built 21:17 UTC) has Space: Launch & Spacecraft (RKLB RDW FLY LUNR PL BKSY VOYG MDA), Drones &
-  Defense Tech (KTOS AVAV MRCY KRMN UMAC), Defense Primes & Electronics (GD LMT NOC RTX LHX HII), no tight "Aerospace &
-  Defense" group, 150 groups; the evening scan (setups/launch.json made 21:32 UTC, after the build) ranks them #184, #123
-  and #24 of 213 and "Aerospace & Defense · other" #61; no ★ tier on any of them. Theme sections in launch.json and on
-  the live portal (Playwright, 0 page errors): Space with "Earth imaging · 1 stock · no top leader" (PL), Aerospace &
-  Defense with Defense primes (NOC top leader) + Defense electronics (LHX), Defense Tech & Drones with Missile systems
-  (KRMN) and "top leader MRCY (not listed: under this list's volume floor)", Aerospace Supply Chain with Aerospace
-  materials (ATI) + Engines, parts & aftermarket (LOAR). Seen, not from this change: Aerospace Components now holds HXL
-  too (score 0.60, the test's line; both morning dry runs had it out at 6 stocks).
-- **LIVE (the user's "add them to their groups/themes no need to run 2 year check" then "go live", Wed Dec 16 2026
-  ~8:25 PM ET; main 8cb43af, test/all-names merged with main): the group ranks and the leader tags read every name, the
-  $2T+ stocks too.** Asked "All live here?" (Dec 16): SPCX was missing from Space's Launch line. Cause: the scans skip
-  stocks over scanner/settings.json standard.max_mcap ($2T; the user, Nov 2: "no $2T+ stocks"), and SPCX sits on the line
-  ($1,999B at the Dec 16 close, ~$2,027B the day before): in the Dec 15 scan, out on Dec 16 (Launch line RKLB FLY, Space
-  #71 -> #95, SPCX off the scan's watch list). The user: "i want all names to be there in themes and groups even bigger
-  names"; "when i was saying nothing over 2t it was for trading purposes". Now scanner/launch.py load() also builds the
-  stocks over the ceiling (OVER_CAP: AAPL AMZN GOOG GOOGL MSFT NVDA SPCX) and main() / backtest() add them for group_rank
-  and rank_history only; **the lists keep the ceiling** (Launches, the Watchlist lists, the alerts: run.build is
-  unchanged). Rules workbook row "Every name, the $2T+ stocks too" (G2); portal legend "About this list". No 2-year
-  check (the user).
-- **Checked (radar-tools `groupsdry` on main and on the test branch; both read the Dec 15 close, Yahoo's evening bars)**:
-  Space #81 -> #71 with Launch = SPCX RKLB FLY, top leader SPCX; AI Chips & CPUs #109 -> #110 with NVDA (Laggard that
-  day); AAPL in Computers & Hardware · other, AMZN in General & Online Retail · other, GOOGL / GOOG in Internet Media &
-  Services · other, MSFT in Software · other, NVDA in Semiconductors & Chip Equipment · other, SPCX in Aerospace & Defense ·
-  other (#72 -> #58); Launches 134, Start days 71, 3-SETUPS 75, off-list 195 the same stocks, none of the seven on any
-  list; 68 rank numbers move (all by 3 or fewer but Space and A&D · other), RS +-1 on some stocks; ONE tier change: the
-  industry group Network & App Delivery #22 Strong -> #23 no tier (on the 10% line that day; #12 on the Dec 16 close).
-  Only the ranked (tradable) stocks get an RS: NVDA and SPCX do, AAPL MSFT GOOGL AMZN are tagged without one.
-  `tools/replay.py --regress` reads the same on main's code and the test code; Playwright with the dry-run files: Space
-  and AI Chips & CPUs as above, no "Not ranked" row for SPCX, 0 page errors. (CCU, CPF, GHC, OFG differed between the two
-  dry runs: Yahoo's download misses, not this change.)
-- The first Launches rebuild (picks.yml by hand, 8:24 PM ET Dec 16) was not saved: its guard (the user, Nov 4) kept the
-  Dec 16 list because Yahoo served the bars without Dec 16 at that hour. The 9:48 PM ET rebuild (below) was saved.
-- **LIVE (the user's "no keep it there fix that" then "Go live SPCX fix", Wed Dec 16 2026 ~9:45 PM ET; main 93e482a,
-  test/spcx-keep merged with main): SPCX stays on the lists over the $2T ceiling, by name.** scanner/settings.json
-  standard.max_mcap_keep: ["SPCX"], read by the new screens.mcap_ok (the two places the ceiling is applied: run.build and
-  Stock.standard). AAPL AMZN GOOG GOOGL MSFT NVDA stay off the lists (in the group ranks only, OVER_CAP). Portal legend
-  "About this list" and the rules workbook row "Every name, the $2T+ stocks too" each got a sentence. No 2-year check
-  (no pattern, buy point or rule changed).
-- **Checked before the go**: `tools/replay.py --regress` the same on main's code and the test code; `groupsdry` on main
-  and on the test branch (Dec 15 close): SPCX back on watch, watch_resistance and the four 10/21-day high lists (150.38
-  high, 149.25 close), its Oct 21 earnings day back in catalyst_days / news_days, every other row of every list and the
-  whole group rank identical (16 stocks' RS 1W-1M +-1); the Dec 15 evening scan replayed locally on the same bars with
-  SPCX's market cap set to $2,050B: main's code leaves SPCX off 2-POOL, the fix keeps it (as in the real Dec 15 scan),
-  every other row identical; page with the new legend sentence: 0 errors.
-- **Checked after the go (picks.yml by hand, saved 9:48 PM ET, launches commit 0e3d374, the Dec 16 close)**: log "group
-  rank: with 6 stocks over the market-cap ceiling: AAPL AMZN GOOG GOOGL MSFT NVDA"; SPCX on watch, watch_resistance and
-  the 10/21-day high lists; none of the six on any list; Space #90/117 with Launch's top leader SPCX; NVDA in AI Chips &
-  CPUs; Launches 143, Start days 89, 3-SETUPS 75. **The evening scan's own file (setups/latest.json, the Dec 16 scan)
-  still has no SPCX row**: scanner/state.json kept it on 2-POOL (added Dec 11, first close back above the 50 EMA), so
-  the Dec 17 evening scan shows it again. FIRST CHECK Thu Dec 17 evening: SPCX on 2-POOL in setups/latest.json.
-- Morning look (Thu Dec 17, 7:00 AM ET, the scheduled check-in; nothing run, nothing changed): setups/launch.json is
-  still the 9:48 PM ET rebuild (the Dec 16 close): SPCX on the watch lists and top leader of Space's Launch line (Space
-  #90/117), NVDA in AI Chips & CPUs, none of AAPL AMZN GOOG GOOGL MSFT NVDA on a list; live portal 0 page errors. The
-  evening check (SPCX on 2-POOL after the Dec 17 scan) is still open.
-- Not done: KRMN, BKSY and the other names keep their themes; BA, EMBJ, TXT, AXON, the gun makers and the parts names stay
-  under "Aerospace & Defense · other".
-
-## Status at the end of the session "Radar: ATEN Nov 25 retest alert (Dec 8)" (Tue Dec 8 - Sat Dec 12 2026; session_01PkbDams4oTCVaRicZqhQ7t)
-
-- **LIVE (the user's "go live", Dec 9 2026 evening ET; main cfcba61, the rebased test/scan-hve-bf): HVE and BULL FLAG in the
-  Scan bar** of the Pre-market scanner and Gainers (the user: "why hve and bullfag wl isnot here"; docs/index.html SCAN_LISTS,
-  scanSet, scanOn). HVE = hveAll() without the ✕, only 4%+ days while "Up 4%+ days only" is ticked; BULL FLAG = Ready,
-  Triggered, Tried, Forming / Ready following the list's tick boxes (radar-bf-forming / radar-bf-ready). The files load on
-  the Scan tabs too (hveLoad / bfLoad), the counts redraw once they arrive. Playwright: both tabs, both lists, the tick
-  boxes (HVE 19 -> 15 with 4%+, BULL FLAG 19 -> 7 without Forming), no page errors. START DAYS, EP PULLBACKS, PARABOLIC
-  offered for the Scan bar: added Dec 11 (next item).
-- **LIVE (the user's "go live", Dec 11 2026; main 413b76b, fast-forward of test/scan-rs-fix): three portal fixes** (the
-  user's "1#go 2#go 3#go"):
-  1. **Columns on themes with sections**: isStock() looked only at the first tbody row; a theme with business lines starts
-     with a section row ("Drones · 3 stocks · top leader AVAV"), so the added columns (the user's RS / RS 1W-1M) and the
-     "+ Add" box were hidden there (Defense Tech & Drones, Cybersecurity; Memory worked). Now any row with a ticker counts.
-     Playwright: RS + RS 1W-1M added on Defense Tech (AVAV 98/52), shown on Cybersecurity and Memory.
-  2. **Scan bar: START DAYS, EP PULLBACKS, PARABOLIC** too (START DAYS without the ✕; EP PULLBACKS the plan's plays, only
-     BUY / READY / NEAR while its "Now only" box is ticked; PARABOLIC its list). Dec 11 counts 88 / 53 / 0.
-  3. **Earnings tab Who line** reads the saved rules (erWho from errSaved: earnings/rules.json); it said ADR 3.5% and 30% over
-     the 52-week low (the Nov 3 defaults) while the saved rules are ADR 3%, no 52-week-low rule (Nov 17, ACM).
-  No rule change (rules workbook unchanged). No page errors.
-- **LIVE (the user's "fix it and go live", Dec 11 2026 evening; main c7fa38e + 4926722, workbook 0e07288): the buys of
-  1-EP/GAP names in ⚡ Episodic pivots** (the user: "any buys for ep wl names i want to be shown in ep box, and their
-  appropriate sub groups", "1#agreed" = moved, one alert one box). docs/index.html epMoved / EP_MOVE in boxOfKey: every
-  trigger of the 🚀 / 🎯 / ↩️ boxes of a stock on tonight's 1-EP/GAP list -> ⚡ (set when it fires); new ⚡ tabs Retest, Push,
-  21 / 50 EMA, Breakout, Bull flag, Launch; a moved buy that stops holding -> ↓ Dropped out. 📈 / 🔻 / group moves and
-  heads-ups unchanged. Plus: **the 15-minute RETEST BUY is a trigger on the page** (isTrigger: 'retest' needed " + " in the
-  title since Nov 10; LSCC 10:15 and ZS 11:30 Dec 11 sat in 👀 as heads-ups; the phone had them right). Rules workbook row
-  "⚡ Episodic pivots: the buys of 1-EP/GAP names" (A1 Alerts). Playwright on Dec 11's alerts: ⚡ All 25 (Retest 9, Push 1,
-  Breakout 1, Bull flag 1), no page errors.
-- **LIVE (the user's "Go live", Dec 11 2026 evening; main 8e8bd7d, the rebased test/retest-hold): the 15-minute RETEST BUY
-  (and BREAKOUT UNDERCUT & RECLAIM BUY) holds like the other buys** (the user: "apply the same thing to the retest, same
-  thing"; READY = the retest zone heads-up stays in 👀, only the BUY in the box). radar/alerts.py: BACK_RETEST; still_holds:
-  a sent "(15-min)" retest / reclaimbo2 holds while the price is over its breakout level (retest_level / reclaim_level); out
-  under it (↓ Dropped out); back over it = one "SYM RETEST BUY BACK ON" (no volume pace, BACK_EVERY 15 min, later ones
-  quiet, portal only like every BACK ON), its box ↩️ or ⚡ for a 1-EP/GAP name (docs BACKK, boxOfKey). Before: find_retest15
-  skips a sent key, so it was "lost" at the next check (ZS Dec 11: BUY $262.66 11:30, out 11:31 at $266.48 over its $260.45
-  level). Tested: update_holding with ZS's numbers (11:31 in box, 12:40 $259.80 out, 13:05 $261.10 BACK ON); page no errors.
-  Rules workbook row "⚡ Episodic pivots: the buys of 1-EP/GAP names" extended. First live check: Mon Dec 14.
-- **LIVE (the user's "Go live", Dec 12 2026; main 80e3088, the rebased test/retest-late): the 15-minute retest BUY no longer
-  waits for a chart read**: ZS Dec 11 candle 10:00-10:15, alert 11:30 (find_retest15 read at most EPP_MAX_FETCH = 40 one-minute
-  charts a run; 70 stocks armed, the touched ones re-read every run). Now RT15_MAX_FETCH = 80 a run, and the names it could not
-  read (state rt15._skipped, 5-minute runs only) go first next run; the log prints "N left for the next run". Simulated on the
-  Dec 11 list: 40 -> 30 left every run, ZS skipped every other run; 80 -> all 70 read every run. Not tested here: how long 70
-  Yahoo chart reads take inside the live job. FIRST CHECK Mon Dec 14: the radar-day run times in the morning and whether the
-  retest BUYs come within a few minutes of their 15-minute candle.
-- Answered: LSCC Dec 11 not in the EP pullbacks box: its 10 EMA play was out since Dec 4 (traded $135.10 under the EP day's
-  low $138.00, the agreed EP-low rule), 21 EMA ~$125 and gap retest $123.61 far; the pullback was its Launch retest
-  (9:35 zone, 9:37 push, 10:15 RETEST BUY: 9:45 candle closed 138.32 under the 9:30 high 140.00 and touched again; 10:00
-  candle 143.03 over 141.14, 138.32, 135.61, VWAP 139.52). The 15-min BUY rule is in the Excel, sheet "L7 Live lists".
-- The user's answers Dec 11: AZTA (EP 21 EMA BUY $46.15 under the 21 EMA $46.70, per the Dec 2 rule): "leave it alone";
-  AVAV / CHWY / NAVN on Earnings, the portal "not reachable": all good.
-- Answered with no change: ATEN Nov 25 (Launch, breakout Nov 18, retest zone 27.21-30.22, level 29.79-29.85; low 29.56 at
-  10:24): by the alerts code live that day, the 9:35 "pulling back to its breakout level + 10 EMA & 21 EMA" heads-up ($30.17)
-  and the 3:45 PM "RETEST HOLDING into the close" ($30.87); not provable as sent (the alert log starts Dec 7; radar-data
-  keeps no history). The evening scan read the retest held.
-- Answered: AVAV, CHWY, NAVN on the Earnings tab: all three in earnings.json (Dec 9 20:27 build) and shown by the page with
-  default settings (All week, Today's reactions; AVAV in the under-200 table, Trend "—"); asked the user for their view.
-- Test only: nothing (test/scan-hve-bf, test/scan-rs-fix, test/ep-box-buys, test/retest-hold, test/retest-late are all on
-  main). Not in tools/examples.txt: replay.py replays launches and picks, not the alert boxes or the 15-minute BUY.
-- OPEN: none waiting for the user's go from this session.
-  FIRST CHECK Mon Dec 14: (1) the radar-day run times with up to 80 retest charts a run, and the retest BUYs within a few
-  minutes of their 15-minute candle (the log line "N left for the next run"); (2) a RETEST BUY in its box while over its
-  level, ↓ under it, "RETEST BUY BACK ON" over it again; (3) the ⚡ box's new tabs (Retest, Push, ...) on 1-EP/GAP names' buys.
-
-## Status at the end of the session "Radar: AVGO / CIEN / MRVL read-through question (Dec 11)" (Fri Dec 11 - Sun Dec 13 2026; session_01PkbDam2VJQzN5uEELwTnDT)
-
-- **The question**: "Why i didnt get no read through from avgo or cien or 2 days ago from mrvl". Answered: the News
-  read-through needs a 5%+ gap UP (AVGO +1.6% pre-market Dec 10, opened ~+4.5%; CIEN -6.9% = a gap down, never built; MRVL
-  reported Dec 1, -6.4% Dec 2); the Event card never goes to the phone; AVGO's guide was misread (-29.7%), so "Mixed".
-- **LIVE (the user's "Do it" to "go live with the three test-branch changes", Dec 11 2026 ~6:45 PM ET; main c51b8ab = the
-  session branch claude/epic-ride-xa6nmh merged with main d2b87cc):**
-  1. **News read-through on the way down** (the user: "yes add news read through for gap downs"; radar/readthrough.py
-     find_down, radar/pmlive.py, radar/newsgap.py find_gapdown, the page's drawReadThrough): a heavyweight ($25B+ or top 3
-     of its theme) down 5%+ pre-market on its own earnings / demand news -> its theme's stocks down 3%+ and its chain's other
-     themes' stocks down 1%+: a red card on the Pre-market tab and one phone line "SYM GAP DOWN -x% pre-market ·
-     READ-THROUGH DOWN ... a warning for these groups, not a buy point" (key SYM:rtdown, a heads-up, 9:20-9:29). **The gap-up
-     read-through is untouched** (the user: "dont mess that one"; old vs new find() + line() identical on Dec 11's scan).
-     Replays: CIEN Dec 10 -6.9% -> VIAV -3.6, MXL -3.5, AAOI -3.1 (CIEN closed -11.6%, the chain -4 to -8%); MRVL Dec 2
-     -6.4% -> ALAB -8.9, CRDO -7.5, PENG -3.0 (MRVL closed +0.2%: the warning is not always right).
-  2. **Guidance reader** (radar/earnings.py GV 9; the user's "4# do it"): (a) a "$" figure of one business line ("AI
-     semiconductor revenue of $26B") waits for the company's own figure: AVGO -29.7% -> $38.7B +4.7%, Mixed -> Bullish;
-     GWRE -26.6% -> -0.7%; (b) at a fourth-quarter report the new year's guide is not measured against the finished year's
-     estimate: CIEN +33.8% -> its Q1 guide $1.85B +0.3%. This week's 52 SEC releases: 49 read the same.
-  3. **Event card: the report read, winners / losers** (radar/event.py GV 5 winners_of, launch_leaders; docs/index.html
-     #evl-read, #evl-all). The user: "earnings/news read has to be based on facts ... winners looser ... then it can shows
-     reaction of stocks", "its about mapping", "it should show i judge myself, example winner / but premarket reaction bad".
-     The read = the Earnings tab's points WITHOUT the price move; Bullish / Strong bullish = winners, Somewhat bearish /
-     Bearish = losers, Mixed = none. Who: the leaders (★, from last night's Launches group_rank) then the largest, 3 per
-     group, of its own themes, of its chain's other themes when it is a heavyweight, and of a theme its report speaks about;
-     each name's move beside it, the price never picks a winner. AVGO Dec 9: Bullish -> Optics ★COHR ★VIAV ★FN, Memory ★MU
-     ★WDC (Dec 11 closes: COHR +7.0%, MU +6.6%). CIEN Dec 10: Strong bullish with the stock -5% pre-market. The table shows
-     direct ties, rivals and the stocks moving 2%+ ("Show all N linked" button). themes_said: a sentence found only by the
-     company's own theme's words no longer links another theme (COST "Comparable Sales" -> Apparel & Mall Retail gone);
-     MRVL Dec 1 and NVDA Nov 17 links unchanged.
-  Rules workbook rows: Guidance (extended), "News read-through on the way down", "Event card: the report read ...".
-  Playwright on the merged page (phone size): the down card, the 9:25 alert line, the AVGO / CIEN Event cards, 0 page errors.
-- **Everything by code** (the user: "no claude it has to be through code!!!! all earnings related"): the 8:45 AM Claude run
-  stays on gap grading only.
-- **After the go live (checked)**: earnings.yml run by hand on main (success, 6:44 PM ET): the live Earnings tab reads AVGO
-  Bullish 5 with the $38.7B guide (+4.7%), CIEN's Q1 guide, GWRE -0.7%; the portal serves main's page; the live Event card
-  (COST Dec 10) on a phone-size page: 0 page errors. picks.yml not run by this session (this change does not touch
-  Launches); a picks.yml run at 6:40 PM ET on main d2b87cc came from elsewhere (not this session).
-- **LIVE #2 (the user's "Yes go do it" to "go live with the three test-branch changes (call reader, code grade step,
-  losers rule)", Dec 11 2026 ~8:17 PM ET; main 4258b59):**
-  4. **The earnings CALL is read, by code** (the user: "it would be great so we get call transcript to earnings grading as
-     well", "no claude it has to be through code"). radar/calltext.py, a step of earnings.yml between earnings.py and
-     event.py. Source: Yahoo Finance's transcript page of the call (by Quartr; .../quote/SYM/earnings-calls/ lists it); a
-     real browser (Playwright's Chromium, as it comes) opens it, because the page answers a browser and not a plain
-     script. **Never send browser-style headers from a plain script: that was denied here (permission), and not worked
-     around.** Only short quotes are kept. From MANAGEMENT's words (the prepared-remarks speakers): (a) demand: strong
-     (demand over supply, sold out, supply constrained, can't meet demand, record backlog) = +1 point, weak (2+ weak
-     statements, no strong one) = -1, on the Earnings tab's read ("call: ..." in the why, a 🎧 link in the Read cell);
-     (b) short supply of what another theme sells (radar/theme_words.json "inputs") -> the Event card's "Short supply
-     named on the call" groups with their leaders (AVGO Dec 9: Memory ★MU, from the CFO's "secure supply, including wafers
-     and memory ... supply prepayments"); (c) other themes the call speaks about (2+ sentences) join the card's groups.
-     Which reports: every reported row, for 40 hours after the report, at most 6 looks, 5 calls a run, the largest first,
-     4 s between loads, Yahoo's first refusal ends the run. A morning call is on Yahoo hours later: it reaches the evening
-     runs, not that morning's open. AVGO: Bullish 5 -> Strong bullish 6 with its call (its 40 hours had passed at go live,
-     so the live row has no call; the next heavyweight gets it by itself).
-  5. **Code grade** (radar/codegrade.py earnings_news): a call that reads strong lifts a gap-up C to B (not past a weak
-     guide), a call that reads weak lifts a gap-down C to B; never an A by the call alone.
-  6. **Event card losers** (the user: "mainly we focus on winner / if its gap down then losers with it"): a bearish read
-     names losers only when the stock itself is down 3%+ (EV_LOSE_GAP on the page); else "A bearish read, but SYM is not
-     gapping down: no losers named". COST Dec 10 (-1.6%, a -0.9% revenue miss) no longer names DLTR / DG / WMT.
-  Also: radar-tools.yml cmd `calltext SYM SYM` (a test read into radar-data probe_calls.json, never the live tab); the
-  rules workbook's E1 sheet was defined twice in make_rules.py and the second replaced the first (the reader's rows,
-  Guidance and Read points among them, never reached the workbook): now one sheet with both halves.
-  Checked: 4 probe runs on GitHub (18 calls, 0 refusals by Yahoo; from this session's own address Yahoo refused after ~5
-  loads); the first real run on main (8:17 PM ET): "calls: 5 wanted, 4 read, 0 errors" (CIEN strong 3 = record backlog;
-  RH and PL mixed; HUBG no call listed), the tab and the cards built, 0 page errors on a phone-size page.
-  **Seen in that run, fixed on the test branch only:** Birkenstock's "laser-focused ... on that scarcity principle" was
-  read as Optics & CPO in short supply (a small-cap row's tooltip only; no Event card).
-- **RH Dec 10 (the user: "today $rh says somewhat bearish, but it looks like earnings call was really bad", "so i would
-  have shorted it when i saw ... somewhat bearish i didnt do anything")**: the tab read Somewhat bearish -2 ("revenue miss
-  -2.6%, +0.0% after hours"); RH closed $83.29 Dec 10, opened $77.22 and closed $64.46 Dec 11 (-22.6%). Three causes, all
-  three **LIVE #3 (the user's "Go live", Dec 11 2026 ~8:32 PM ET; main d3d0a13)**: (1) RH's 8-K has a one-page cover note as its first exhibit; the lowered outlook is in the shareholder letter
-  (the next exhibit): a short first exhibit with no figures -> the longest other exhibit is read (GV 10); "lower our
-  expectations" = lowered, a capex sentence is not. RH -> "guidance lowered, guide -7.0% vs street" = Bearish -9 already
-  on the evening of Dec 10. This week's other 52 releases read the same. (2) The saved reaction move was replaced on the
-  evening of the reaction day by the after-hours drift from that day's close (31 of 34 after-close reports this week),
-  and after Sunday's rebuild last week's rows took the rebuild day as their reaction day: now the next session is the
-  reaction day whenever the row is built, from its close the day's own move is kept ("-22.6% on the day"; the Move column
-  shows "day of Dec 11"), a finished day without it is filled from the daily closes (react_of, react_for, Y.closes;
-  14 cases pass). radar/alerts.py reads react_day == today in 3 places: it now gets the true session. (3) Call wording:
-  the outlook lowered / missed, a shortfall, a sharp or sudden downturn count as weak statements; scarce / scarcity
-  needs a supply word. The EPS estimate 3x apart rule (RH, CBRL, NAVN, SIG this week) was left alone.
-  **After the go live (checked)**: earnings.yml run by hand on main (success, 0 errors, 54 rows): the live tab reads RH
-  **Bearish -9** ("revenue miss -2.6%, guidance lowered, guide -7.0% vs street, -22.6% on the day", from rh-ex99d2.htm);
-  53 of 54 reactions are now the day's close-to-close move (before: 39 after-hours drifts, 5 pre-market, 8 none); 23
-  read labels changed with it, as the dry run said (e.g. PLAB Mixed -> Somewhat bearish -22.9%, BLBD -> Bearish -24.2%,
-  CHWY Mixed -> Bullish +28.2%, PL Bullish -> Mixed -4.1%, AVGO Bullish 5 -> Strong bullish 6 +2.0%); the Earnings tab
-  at phone width: 0 page errors. GitHub probe of the new call wording: RH's call mixed (1 weak) -> weak (4 statements),
-  CIEN still strong, Birkenstock's hit gone. **LIVE #4 (the user's "Go" to "go live with the call re-read fix", Dec 11 2026 ~8:44 PM ET; main
-  095bc01)**: a stored call was never read again, so the calls read before the new wording kept the old reading. The
-  call rules now carry a version (CV 2 in radar/calltext.py; raise it with every wording change): a call read under an
-  older one is read again while its 40 hours last, after the reports with no call yet. (The first push of it, together
-  with LIVE #3, was denied by the permission check as not covered by that "Go live"; it waited for the user's go.)
-  Checked: earnings.yml on main (success, 0 errors, "calls: 5 wanted, 4 read"): RH's call weak (4 statements) = RH
-  **Bearish -10**; Birkenstock's Optics hit gone; CIEN strong and PL mixed as before; no other read changed.
-- **LIVE #5 (the user's "is it live?if not go live", Sat Dec 12 2026 ~7:50 AM ET; main 7347793)**, after "3#do for
-  AVGO/TSLA/SPCX/ANT/4#why i dont need on phone..5#fix":
-  1. **Four written maps** in radar/bellwethers.json next to NVDA, MSFT, GOOGL, AMZN, META: Broadcom (16 stocks: GOOGL,
-     META, ANT, TSM, ANET, EXTR, HPE, ASX, AMKR direct; NVDA, INTC, MRVL, CSCO, ALAB, CRDO, NTNX rival), Tesla (11: SPCX,
-     INTC, STM direct; UBER, LYFT, MBLY, LI, XPEV, FLNC, ENPH, SEDG rival), SpaceX (22: ECHO, GSAT, FLY, LUNR, VOYG,
-     TMUS, ANT, GOOGL, NVDA, INTC, TSLA, SEI, STM, RBC direct; RKLB, ASTS, VSAT, IRDM, CRWV, NBIS, IREN, BA rival),
-     Anthropic (13: AMZN, GOOGL, MSFT, HUT, AVGO, NVDA, AMD, TSM, SPCX, MU, CRM, ACN direct; SKHY one step). Every link
-     rests on a sentence of an SEC filing, found again in the filing by a separate check (62 sentences, 0 wrong); only
-     AVGO -> GOOGL / META have none (Broadcom's "Customer A"; the reason says so, as in the Google and Meta maps).
-     Left out for lack of proof: Anthropic CRWV / NBIS / IREN / ORCL and every power or data-center name; SpaceX VZ, T;
-     Tesla LCID; Broadcom IBM. **Anthropic has no results release yet**: its card starts with its first report, and its
-     topics (built from the Nov 19 2026 prospectus) need a look on that release.
-  2. **Proof in another company's filing**: an evidence entry may carry a fifth item = whose filing it is (radar/event.py
-     ev.of); the card then says "📄 SPCX's 424B4" / "AVGO's 10-K" / "ANT's 424B4" instead of "its 10-K" (Broadcom's
-     annual report on TSMC and its packagers; SpaceX's prospectus on Intel, NVIDIA, T-Mobile; Anthropic's on its clouds
-     and chip makers). Broadcom's "revenue guidance of approximately $38.7 billion" is now read as its guide (OUTLOOK).
-  3. **The gap-down read-through alert is labelled Pre-market** on the page's alert list (docs/index.html tabOfKey: rtdown
-     -> 'P'; it fell to the default Launches label). The gap-up read-through (newsgap) is untouched, as the user asked.
-  4. **"Why it is linked" on a phone**: the user does not need it; no change.
-  Checked: the five old maps' replayed cards identical before and after; replays AVGO Dec 9, TSLA Oct 21, SPCX Oct 20
-  build (16 / 11 / 22 level-1 rows) and show at phone width with 0 page errors; earnings.yml on main (run 48976310215,
-  success): events.json 363 bellwethers (361 before: SpaceX and Anthropic have a card of their own now), 0 errors, no
-  event open today. Not checked here: the moves on the new cards (Yahoo is blocked in the workspace). Seen on the
-  replays, existing rules, not the maps: Tesla's card lists Industrial Automation stocks at level 2 (its report speaks of
-  robots); some SpaceX sentences are cut short by the reader ("... 0.6 GW as of."). radar/probe_links.py knows Anthropic.
-  **First real-life checks**: the next Tesla / SpaceX report (late Jan 2027), Anthropic's first report, Broadcom in March.
-- **LIVE #6 (the user's "go live", Sat Dec 12 2026 ~2:13 PM ET; main 788be2e): ADR minimum 4%, a $100B+ company 3.5%**
-  (the user: "Wl#leta do 4%+ for all of them..only if stock over 100billion then we can do 3.5%+..launches same.. alerts
-  same"; it was 3.5% for all). scanner/settings.json standard + launch: min_adr 4, big_mcap_b 100, big_min_adr 3.5;
-  scanner/screens.py min_adr_of (every Watchlist list, on the day a stock comes on; BULL FLAG keeps 5% for all);
-  scanner/launch.py LIQ + is_big / adr_lim (Launches to come on, still on the highest 20-day ADR of the last 63
-  sessions; 3-SETUPS s3_min_adr_big and gap out of base gob_min_adr_big 3.5); radar/alerts.py adr_floor (group move, flat
-  top) and the page's group-move count; legends and column titles. **Kept as they were, explained to the user and
-  agreed**: the off line stays 3.2% for every stock (at 3.7% DOCU Nov 11 2026, ADR 3.65% at its flag line, and ANF Oct 7
-  - Nov 3, 3.36-3.68%, would have left the list); names already on the lists stay (the lists test ADR only the day a
-  stock comes on; Dec 11: 12 of 62 on 1-EP/GAP, 33 of 122 on 1-UPDAY, 68 of 214 on 2-POOL under 4%; no one-time
-  cleanup). **Left alone, the user: "left alone good"**: the Morning breakout boxes and DIP (4%), BULL FLAG (5%), shorts
-  (no ADR rule), Pre-market gappers box (3%), the code grade (3.5%, radar/codegrade.py), Earnings box (3%), Gainers box
-  (3.5%), Theme event line (3%), the group ranking's tradable test (3.5%, LIQ rank_min_adr). Checked before: the agreed
-  examples replay unchanged (tools/replay.py --regress); a dry run old vs new on the Dec 11 close (radar-tools
-  setupsdry, both branches): Launches 155 -> 149 (out DAL, AMRX, ROIV, BIIB, BMRN, DBX, VVV; in VIK, its Nov 18 launch,
-  3.71% now, 4%+ in the last 63 sessions), Start days 89 -> 79, 50 EMA undercut 20 -> 18, the live alerts' watch 841 ->
-  712, start watch 435 -> 372, gap out of base watch 399 -> 404 (in ASML, CAT, ETN, META, SCCO, UNH; out GPN); 10
-  companies of $100B+ sit at 3.5-4% (GOOGL, META, ASML, CSCO, UNH, IBM, CAT, ETN, SCCO, NEM). The Watchlist lists
-  apply it from the next evening scan. No 2-year check (a list threshold, not a pattern or buy point).
-  **After the go live (checked)**: picks.yml run by hand on main (run 49014820943, success, 2:15 PM ET Sat Dec 12): the
-  live Launches list (Dec 11 close) is exactly the dry run: 149 launches (out DAL, AMRX, ROIV, BIIB, BMRN, DBX, VVV; in
-  VIK), Start days 79, 50 EMA undercut 18, 3-SETUPS 97 unchanged, the alerts' watch 712; launch.json liquidity carries
-  min_adr 4 / big_min_adr 3.5; the public page shows "a launch day needs 4%+, a $100B+ company 3.5%+". picks.yml does not
-  rebuild gob_watch (kept from the Dec 11 evening scan, 399 rows): ASML, CAT, ETN, META, SCCO, UNH join it at the next
-  evening scan, Mon Dec 14 4:40 PM ET, which is also the first one to apply 4% to the Watchlist lists.
-- **Answered, no change**: "Whats my current requirement for adr for all wl+launches+alerts" (a table of every ADR
-  minimum, before the 4% change); "so anything below 3.5adr wont show in gainers tab?" = yes, the Gainers tab's own ADR
-  box is 3.5% (left alone); "Whats open" and "3#?4#? 5#?" (the offered items explained); "show me in table format two
-  things i didnt change.. and also left alone" and "still didnt undertsand 2 things you didn change" (the 3.2% off line
-  and the lists testing ADR only on the day a stock comes on, explained with DOCU Nov 11 and 2-POOL's 68 of 214).
-- **First things to check**: Mon Dec 14 4:40 PM evening scan: the Watchlist lists take no new name under 4% (3.5% for
-  $100B+) and gob_watch gains ASML / CAT / ETN / META / SCCO / UNH; Sun Dec 13 6 PM Earnings rebuild: last week's rows
-  keep their own reaction day ("day of ..."), not the rebuild day; the first gap-down read-through phone line (key
-  SYM:rtdown, labelled Pre-market on the page); the first heavyweight's call on the Event card and the call-based code
-  grade step (C -> B); the new written maps on their first real reports (Tesla / SpaceX late Jan 2027, Anthropic's first
-  report, Broadcom in March: their moves were not testable here, Yahoo blocked).
-- **Offered, not agreed (each needs the user's go)**: heavyweights reading through at a 3% gap up; the Event "why" on phone
-  alerts (bellwethers.json alert_reasons is still false); written maps for MRVL / CIEN / MU; the code grade's ADR 3.5%
-  and the Morning breakout boxes to the 4% rule (the user said "left alone good").
-
-## Status at the end of the session "Radar: industry groups with 1-3 stocks (Dec 11)" (Fri Dec 11 2026; session_01PkbDajN1znc6cEpFLsbAV9; in progress)
-
-- **ON MAIN (the user's "go live", Dec 11 2026 ~6 PM ET; main f4a954d, fast-forward of test/groups-small), THEN PAUSED: the user
-  asked "before going live analyze the proposal" right after; the push had already happened.** The user (a screenshot of the
-  Groups list sorted by Stocks): "why you have only 1-2 or 3 stocks inside industry groups its messed up".
-  1. **Profiles** (radar/profiles.py, radar/day.py): the Dec 5 weekly Yahoo download lost SLGN-SNPS (36 stocks in a row), so
-     each sat alone under its broad industry ("Banks" SMBK SMBC, "Oil, Gas & Fuels" SM SMC, "Machinery" SNA). Now a stock
-     Yahoo does not answer for keeps last week's profile, the failed ones are asked once more, and share classes go as Yahoo
-     writes them (LEN.B -> LEN-B; they never had a profile). `--fill` = only the missing ones. The repaired file was
-     published by hand as radar-data profiles.json (built Dec 11, so the next weekly refresh is Dec 18).
-  2. **Share classes** (radar/pipeline.py class_home): LEN.B, UHAL.B, GEF.B, MKC.V, CIG.C show in their main ticker's
-     business line (group_home; greyed, outside the rank).
-  3. **Portal**: tick box "Show small lines (under 3 stocks, unranked)" on the Groups list, off by default
-     (radar-grp-small): a row of 1-2 stocks with no rank is hidden.
-  radar-tools cmd `groupsfix` = the groups dry run with the profiles repaired first. Rules workbook row "Loose stocks".
-- **Checked (dry runs, Dec 11 close)**: Groups list 271 -> 247 rows; themes unchanged (0 stocks); 8 stocks join their ranked
-  group (SM, SMBK, SMBC, SNN, CNMD, SNDR, SLGN, SLSR); Launches the same 155 stocks, no ★ Top / Strong change, 52 of 329 rank
-  numbers move (mostly 1-2 places). `tools/replay.py --regress` reads the same before and after this change.
-- **Finished (the user's "A.", Dec 11 ~6:40 PM ET: keep it live, fix the two profile points on a test branch, then the
-  Launches rebuild)**: the radar-day `daily` run rebuilt stocks.json / groups.json (Groups list 247 rows; SM in Oil & Gas
-  E&P, SMBK in Banks: US Community, LEN.B in Residential Construction); picks.yml rebuilt Launches (209ed9d): the same 155
-  stocks, no tier change, 52 rank numbers moved (Medical Devices #55 -> #52, Oil & Gas E&P #195 -> #190). The portal
-  shows the tick box. META reads as a new launch of Dec 11 in the rebuild (was Sep 21): the launch code and META's group
-  were not touched by this change.
-- **LIVE (the user's "Ok" to "Shall I put that fix live?", Dec 11 2026 ~7 PM ET; main 59f7c47, test/profiles-cap)**:
-  radar/profiles.py: the second pass only when 150 or fewer stocks failed, one try each (RETRY_MAX); a blank industry
-  from Yahoo keeps last week's. Tested against a fake Yahoo: everything blocked = no second pass, all 3,001 keep last
-  week's; a 36-stock burst = all 36 recovered; a blank industry kept; LEN.B asked as LEN-B. Rules workbook row "Loose
-  stocks". No rebuild needed (the script only runs in the weekly refresh). FIRST CHECK: the Dec 18 weekly refresh
-  (radar-data profiles.json built_at Dec 18, ~3,225 stocks with an industry, no new 1-stock rows on the Groups list).
-- The user (Dec 11, after the analysis): "I don't want you to mess up anything we have on our themes or industry ...
-  there was a few industry group they had only 1 or 2 stocks. That's what I asked you to do": keep to that; nothing
-  else on the Groups list was changed.
-- **OPEN (each needs the user's go)**: (1) 3-stock unranked rows (Wall
-  Street Banks, Confectioners, eVTOL ...) and 9 ranked 1-stock "· other" rows still show: hide them too?; (2) not from this
-  change: `--regress` shows ~45 lines different from tools/expected_reads.txt on main already before it ("Tight at the base
-  top" wording, extra "Retest ... held + confluence" days): needs its own look.
 
 ## The user's ground rules
 
@@ -1109,8 +572,12 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- GOB (gap out of base) Watchlist list and the ADR 4% rule with 3.5% only for $1T+ companies (both live Dec 19): first
+  check the Mon Dec 21 evening scan; open: a low under the base high, the 1-EP/GAP names on GOB too, the wide Why text;
+  the BB / MU reads (live Dec 18): first check Mon Dec 21 pre-market ~8:45 ["Radar: event & news read-through flaws -
+  BB, MU (Dec 18)", above].
 - Earnings reader / call reader / Event read-through and written maps (live Dec 11-12) and the ADR 4% minimum ($100B+
-  3.5%, live Dec 12): first checks Sun Dec 13 6 PM (reaction days) and Mon Dec 14 evening scan (lists at 4%, gob_watch);
+  3.5%, live Dec 12; $1T+ only since Dec 19): first checks Sun Dec 13 6 PM (reaction days) and Mon Dec 14 evening scan (lists at 4%, gob_watch);
   offered, not agreed: heavyweights at a 3% gap up, Event "why" on phone alerts, maps for MRVL / CIEN / MU, the code
   grade and Morning breakout boxes to 4% ["Radar: AVGO / CIEN / MRVL read-through question (Dec 11)", above].
 - Retest BUY hold / BACK ON, the 80-chart retest cap, 1-EP/GAP buys in ⚡ (live Dec 11-12): first live check Mon Dec 14
@@ -1132,6 +599,16 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
   ["Radar: TradingView alerts question (Dec 5)", above].
 - FLAT TOP BREAKOUT (lone-wick case) + its retest band: LIVE Dec 7 2026; first live alert to check
   ["Radar: flat top breakout + retest band (Dec 6)", above].
+- Moved to the archive on Dec 19 (check there before raising one; the "above" in the AVGO / CIEN and ATEN items above now
+  means the archive):
+  - First check, not reported: the morning Event / read-through card's length on the phone (MRVL's was 37 rows) and a card
+    with a ★ Top / Strong theme ["Radar: alerts not reading out (Dec 16)"].
+  - First check, not reported: the 9:35 EP READY in the ⚡ Ready tab and its voice "E P ready" ["Radar: EP voice read-out
+    (Dec 14)"].
+  - Not done: KRMN, BKSY keep their themes; BA, EMBJ, TXT, AXON, the gun makers and parts names stay under "Aerospace &
+    Defense · other" ["Radar: space/aerospace sub-groups (Dec 14)"].
+  - Open: hide the 3-stock unranked group rows and the 9 ranked 1-stock "· other" rows too? ["Radar: industry groups with
+    1-3 stocks (Dec 11)"].
 - Moved to the archive on Dec 8 (check there before raising one; the "above" in the items above now means the archive):
   - LSCC Launch retest after the wick rule: first check, LSCC retest_away true in the Dec 7 evening scan, Tue Dec 8 retest
     alerts if it dips into $119.98-137.79 ["Radar: LSCC retest alerts question (Dec 7)"].
