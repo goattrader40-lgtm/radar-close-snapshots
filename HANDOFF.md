@@ -50,7 +50,7 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
-## Status at the end of the session "Radar: event & news read-through flaws - BB, MU (Dec 18)" (Fri Dec 18 2026; session_01PkbDajNktymAs8d1a86CvM; in progress)
+## Status at the end of the session "Radar: event & news read-through flaws - BB, MU (Dec 18)" (Fri Dec 18 - Sat Dec 19 2026; session_01PkbDajNktymAs8d1a86CvM; in progress)
 
 - **Asked (Fri Dec 18, ~5 PM ET)**: "Some isues flaws i see event and news read through..1#bb is no where,2#mu readung
   is wrong". After the explanation and 6 proposals: "Yes,agreed.. i wanted at least reading of bearish or bullish ...
@@ -113,6 +113,62 @@ alone.
   since the last close, no card" when a stock reported (premarket_live.json "reports"); the pre-market log line
   "read-through, the reports:" = an error in that part (the cards are kept). The first evening with a big report: the
   targets step's line in the Earnings job ("targets: N reports in their window").
+- **Asked (Sat Dec 19, ~7 AM ET), the second topic: Cisco's gap of Dec 3**: "Did we get csco alert for ep/power for
+  december 3rd or 4th gap day?" (no: it opened +4.90%, the EP needs 5%; pace about 2.1x, never 3x), "Do we have any
+  alert that could have been alerted that as a gap out of base?" (the GAP OUT OF BASE alert; on Dec 3 its ADR rule
+  was still a flat 4% and CSCO had 3.67%; with today's 3.5% for a $100B+ company it rings at 9:40), then "Do we have
+  any watchlist that compiles this kind of stocks,stocks that gapped out of base at least(20 day base)and closed
+  above it.." (no). After the proposal: "it would be 1st day of breaking 20 day base with gap", "1#no volume
+  requirement.2#no it doesnt leave,it only leaves when it closes below the prior days low,or 2 closes below 50 ema",
+  "higher wins meaning if name on ep it stays there ... price at keast 30%above 52w low...above 200 sma....". After
+  the test report with two questions (keep the 200 SMA rule? a new line on a second gap?): **"As its call it GOB..go
+  live"** (~8:10 AM ET).
+- **LIVE (the user's "go live", Sat Dec 19 ~8:15 AM ET; main bae7a64; tested first on test/gap-base): the Watchlist
+  list GOB (gap out of base)**, the first day a stock breaks its 20-day base, on a gap:
+  1. **Gets on** (scanner/screens.py Stock.gap_base; scanner/settings.json "GAP OUT OF BASE"): the base high = the
+     highest high of the last 20 sessions, set 5+ sessions ago (a stock that made that high in the last days already
+     broke out then: that is what makes the gap day the first day); the day before closed at or under it; the day
+     OPENS over it and over last night's 50 EMA, and CLOSES over it and above the 200 SMA; the standard list rules at
+     that close ($10+, $700M+, 700K+ shares and $20M+ a day, ADR 4%+ or 3.5%+ for a $100B+ company, over the 50 EMA,
+     30%+ over the 52-week low). **No volume rule, no gap size.** CSCO Dec 3: base high 105.08 (Nov 4), closed 101.44
+     on Dec 2, opened 106.41, closed 109.06.
+  2. **Leaves ONLY** on a close below the low of the day before the gap (CSCO: 100.63, the low of Dec 2), or 2 closes
+     in a row below the 50 EMA. No time limit; a close back under the base high does not take it off (ANRO, KOD on
+     Dec 18). A second gap out of a new base moves the stock to that day's section; **the line stays the first one**
+     (KOD: 31 from Sep 28, after its Dec 15 gap whose own line would be 116.98): asked, the user kept it ("As its").
+  3. **Higher wins**: a stock on 1-EP/GAP is shown there only (16 names on Dec 18) and shows on GOB when it leaves
+     1-EP/GAP while it still holds GOB's lines. It can be on 1-UPDAY and GOB at once (CSCO): told, left so.
+  4. **Its own key, on purpose** (scanner/run.py gap_base_step / gap_base_rows; GB = "GOB", not in LISTS):
+     scanner/state.json "gap_base", setups/latest.json "gap_base" + counts["GOB"], history files "gap_base",
+     setups/tradingview/GOB.txt. So 3-SETUPS, TREND, the alerts, the + Filters and "Scan: your lists" do not read it:
+     **Launches and every alert are as before.** scanner/launch.py write_watchlist only adds the Resistance column to
+     its rows. The page (docs/index.html): the button GOB between 1-EP/GAP and START DAYS, its rules box, the note;
+     `wlDay()` = the lists whose section is the day a stock came on (the "1-" lists and GOB). No ✕ and no Add on it.
+  5. **The first run** replayed the last 120 sessions (Jul 1 on; run.py gap_base_seed / gap_base_patch) into the files
+     of the Dec 18 close: scanner.yml by hand with the new input **`lists_only=1`** (the list step only: no Launches
+     rebuild, no parabolic list, no phone heads-ups, no 5-minute bars; run 50491850604, commit 07beebb). 13 names shown:
+     ANRO, AVGO (Dec 17), KOD (Dec 15), CSCO (Dec 3), LIND, BBIO, ATEN, MIR, SLN, TENB, ARX, CDNA, KNSA.
+  Rules workbook re-run (row "GOB = gap out of base" in W1 Watchlist lists). radar-tools has a new test command
+  `gapbasedry` (its own step -> radar-data gapbase_dry.json: the list as a first run would build it, with every add
+  and removal of the 120 sessions, the names on 1-EP/GAP marked on_ep).
+- **Checked**: `gapbasedry` on the test branch with current prices (run 50489435085): 29 names hold, 13 shown, 16 on
+  1-EP/GAP; Jul 1 -> Dec 18: 136 came on, 107 left (60 by the 50 EMA rule, 47 under the pre-gap low); 14 new names
+  since Nov 23. The first run rehearsed in a copy (the rest of latest.json unchanged, a second run does nothing, the
+  next day's normal run adds and removes). Playwright at 1300 and 390 px on the test data and, after the go live, on
+  the public page with the live data: "GOB (13)", the rules box, CSCO's row, 0 errors; 1-EP/GAP 68, 1-UPDAY 183,
+  3-SETUPS 109 as before; the four lists and changes_today in latest.json identical before and after the run.
+  `tools/replay.py --regress`: the same output on main and on the branch (**it already differs from
+  tools/expected_reads.txt on main itself: not from this work, not looked into**). No 2-year check (a list, not a
+  pattern or buy point).
+- **Told to the user**: the 200 SMA rule keeps the Dec 17 chip names off although they rang as gap out of base that
+  day (FN 387 vs a 200 SMA of 495, MTSI 272 vs 282, RMBS 97.5 vs 103.7, VIAV 36.2 vs 39.6, WOLF 30.3 vs 30.9); ANET
+  and FLEX (Dec 17) had made their 20-day high the day before, so the gap day was not the first day; the gap out of
+  base ALERT uses the Launches engine's base high, the list a plain 20-session high, so the two do not always agree.
+  Estimates on 3,740 stocks, 12 months to Oct 23 2026, before the 200 SMA rule: about 1.4 new names a day, the list
+  holds about 45, a median stay of 20 sessions.
+- **FIRST CHECK (Mon Dec 21, the evening scan ~4:30 PM ET)**: the first normal run with GOB: the scan's count line
+  and setups/latest.json counts carry "GOB", its adds and removals show in the Watchlist's changes table, and its rows
+  get the Resistance column (the first run's rows have none: launch.py was skipped on purpose).
 
 ## Status at the end of the session "Radar: MU earnings reaction missing on list (Dec 18)" (Fri Dec 18 2026; session_01PkbDamGdcNqRDB3MTBAgsg; in progress)
 
@@ -760,7 +816,7 @@ alone.
 | What | Where |
 |---|---|
 | Portal | https://goattrader40-lgtm.github.io/radar-close-snapshots/ (docs/index.html, GitHub Pages) |
-| Watchlist (nightly) | scanner/run.py → setups/latest.json (1-EP/GAP, 1-UPDAY, 2-POOL); 3-SETUPS right after by scanner/launch.py --watchlist (scanner.yml only; a Follow-button rebuild keeps the evening's setups3) |
+| Watchlist (nightly) | scanner/run.py → setups/latest.json (1-EP/GAP, 1-UPDAY, 2-POOL; GOB = gap out of base under its own key `gap_base`, Dec 19 2026: no other list or alert reads it); 3-SETUPS right after by scanner/launch.py --watchlist (scanner.yml only; a Follow-button rebuild keeps the evening's setups3) |
 | Launches (nightly + picks) | scanner/launch.py → setups/launch.json; the user's picks: setups/picks.json |
 | Live alerts (phone, ntfy) | radar/alerts.py (every 5 min, 1 min at the open/close via radar/fast.py), radar/eod_alerts.py (after the close; also the 3-SETUPS Ready list as one text file) |
 | Desktop alerts | the portal (docs/index.html) while it is open: launches, breakouts, and every 3-SETUPS trigger |
@@ -774,7 +830,10 @@ after a change goes live), `radar-day.yml` (live alerts), `premarket.yml`, `rada
 2-year check → radar-data probe_catalyst.json; cmd `setups3` = the 3-SETUPS check, incl. the Ready opening-range trades →
 radar-data probe_setups3.json; cmd `setupsdry` = tonight's 3-SETUPS without saving → radar-data setups_dry.json;
 cmd `launchdry SYM ...` = the Launches build with test picks; cmd `long SYM ...` = daily history → radar-data
-long_bars.json). The evening scan can be re-run by hand (scanner.yml, workflow_dispatch) to rebuild 3-SETUPS. A new
+long_bars.json; cmd `gapbasedry` = the GOB list as a first run would build it → radar-data gapbase_dry.json). The
+evening scan can be re-run by hand (scanner.yml, workflow_dispatch) to rebuild 3-SETUPS; with `lists_only=1` it does
+the list step only (no Launches rebuild, no parabolic list, no phone heads-ups: the after-close heads-ups have no
+sent-memory, a full re-run sends them again). A new
 dispatch cancels a pending one in the same group. The run logs are not readable from a session (403): errors go into
 the published JSON.
 
