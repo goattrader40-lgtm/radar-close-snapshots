@@ -1469,7 +1469,14 @@ def find_gob(live, doc, now=None):
         # only: from then on your rule holds it to 1x (under it = OUT, and the gap's line leaves the 🎯 box, as before)
         if rv < need and m >= 20:
             continue
-        out.append((f"{sym}:gapbase", f"{sym} GAP OUT OF BASE" + (f" · FLAT BASE, {r['gap_base_flat']['n']} touches" if flat_text(r) else ""), f"{base} · now ${price:.2f} ({chg:+.1f}%)" + tail
+        # the 1-month word by the opening price, as the early gap's, on every gap out of base, and its RS, its theme's rank and
+        # its place in it (the user, Dec 19 2026: the 9:31 voice reads "above 1 month high" first, then "above 1 month close";
+        # "i need to see rs, industry/theme ranking/and its rank inside the theme"); a name without the levels has neither
+        w_ = (doc.get("watch") or {}).get(sym) or (doc.get("ep_watch") or {}).get(sym)
+        m1t, m1d = m1_tag(doc, sym, op, w_)
+        rank = f" · theme {gtext(w_)}" if w_ and len(w_) > 16 and (w_[15] or w_[16] is not None) else ""
+        out.append((f"{sym}:gapbase", f"{sym} GAP OUT OF BASE" + (f" · FLAT BASE, {r['gap_base_flat']['n']} touches" if flat_text(r) else "") + m1t.replace(" · ", " · OPENED ", 1),
+                    f"{base} · now ${price:.2f} ({chg:+.1f}%)" + tail + rank + m1d
                     + (f" · volume under {need:g}x: the 3-minute entry alert waits for {need:g}x" if rv < need else "")
                     + f" · the entry: over the 3-minute opening range high, the stop its low; out at 9:50 if the volume pace isn't {need:g}x",
                     "default", tvs))
@@ -3367,6 +3374,10 @@ def ebd_run(live, launch_p, doc, state, now, sent, S_all, E_all, bars_of=None):
 PRIO_RANK = {"min": 0, "low": 1, "default": 2, "high": 3, "urgent": 4, "max": 4}
 
 
+M1_END = re.compile(r" · OPENED (ABOVE 1M HIGH|ABOVE 1M CLOSE|BELOW 1M)$")
+SAID_ONCE = re.compile(r"theme |1 month \(|#\d+ of \d+ in it$|RS \d+( ★)?$")
+
+
 def combine_same_stock(passed):
     """(the alerts to send, one a stock, the combined one in the place of its loudest; the others, logged as grouped)"""
     by = {}
@@ -3382,8 +3393,14 @@ def combine_same_stock(passed):
         lead = max(lst, key=lambda a: (is_trigger(a[0], a[1]), PRIO_RANK.get(a[3], 2), -lst.index(a)))
         others = [a for a in lst if a is not lead]
         strip = lambda t: t[len(sym) + 1:] if t.startswith(sym + " ") else t
-        title = lead[1] + "".join(" + " + strip(a[1]) for a in others)
-        msg = lead[2] + "".join(f"\n+ {strip(a[1])}: {a[2]}" for a in others)
+        # said once (Dec 19 2026: a gap out of base carries the 1-month word and the theme line of its EARLY gap too): the
+        # 1-month word the lead's title already ends with, and the theme / 1-month parts its text already has
+        tag = M1_END.search(lead[1])
+        t2 = lambda a: strip(a[1])[:-len(tag.group(0))] if tag and strip(a[1]).endswith(tag.group(0)) else strip(a[1])
+        have = set(lead[2].split(" · "))
+        m2 = lambda a: " · ".join(x for i, x in enumerate(a[2].split(" · ")) if i == 0 or not (x in have and SAID_ONCE.match(x)))
+        title = lead[1] + "".join(" + " + t2(a) for a in others)
+        msg = lead[2] + "".join(f"\n+ {t2(a)}: {m2(a)}" for a in others)
         prio = max((a[3] for a in lst), key=lambda p: PRIO_RANK.get(p, 2))
         lead_of[lead[0]] = (lead[0], title, msg, prio, lead[4])
         rest += others
