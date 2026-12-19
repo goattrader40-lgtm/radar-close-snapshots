@@ -118,13 +118,33 @@ def chart_open(res):
         return None
 
 
+GAP_CHECK = 4.0    # the gap (%, either way) from which the quote's open must be confirmed by today's 1-minute chart until 9:50
+GAP_LIMIT = 60     # ... and how many such opens a run asks the chart for, on top of the movers'
+
+
+def quote_gap(v):
+    """the gap the quote's own numbers show, in %: its open over the last close (price / (1 + change)); None without an open."""
+    try:
+        return (v[4] / (v[0] / (1 + (v[1] or 0) / 100)) - 1) * 100 if v[4] and v[0] else None
+    except Exception:
+        return None
+
+
 def fill_opens(y, got, now, limit=80, cache_p="/tmp/radar/out/opens.json"):
     """Yahoo's quote leaves an NYSE stock's open empty for its first ~10 minutes (Oct 28 2026: STNG and EAT met their
     alert rules at 9:35 / 9:37 and alerted at 9:45, while Nasdaq's ICLR and AXGN alerted at 9:35), and even with an open
     in it the alerts can wait (GKOS Oct 29: its 9:31 heads-up and 9:35 power day came at 9:46). So until 9:50 every stock
     moving 3%+ takes its open from Yahoo's 1-minute chart (the first bar from 9:30), once, kept for the day (cache_p);
     after that only those still without one. got: {yahoo sym: [price, chg, vol, time, open, earnings]}, filled in place.
-    Returns [(symbol, the quote's open, the chart's)] for the ones taken from the chart this time."""
+    Returns [(symbol, the quote's open, the chart's)] for the ones taken from the chart this time.
+
+    And in its first minutes the quote can still carry YESTERDAY's open next to today's price (the user, Dec 19 2026, on
+    Dec 11's 9:31 heads-ups: "3-4 items here doesnt match requirements": ELF "EP gap, gap +6.8%" was Dec 10's open
+    $121.53 over Dec 10's close $113.82, the real open $114.51 = +0.6%; KVYO "+9.7%" was -0.9%; 40 of the 122 early gap
+    heads-ups of Dec 4-18 were such). A stock that fell hard the day before then shows a big gap while it is flat, so the
+    3% rule above never looked at it. So until 9:50 an open that shows a gap of GAP_CHECK%+ either way counts only once
+    today's 1-minute chart gives it (up to GAP_LIMIT more chart calls a run, the biggest gaps first); until then the
+    stock has no open (None: no gap alert, the next minute's run asks again)."""
     if not ((now.hour, now.minute) >= (9, 30) and now.hour < 16):
         return []
     try:
@@ -137,6 +157,11 @@ def fill_opens(y, got, now, limit=80, cache_p="/tmp/radar/out/opens.json"):
             v[4] = cache[k]
     early = (now.hour, now.minute) < (9, 50)
     todo = [k for k, v in got.items() if k not in cache and abs(v[1] or 0) >= 3 and (v[4] is None or early)][:limit]
+    check = []                                                  # opens showing a big gap, not from the chart yet
+    if early:
+        check = sorted((k for k, v in got.items() if k not in cache and abs(quote_gap(v) or 0) >= GAP_CHECK),
+                       key=lambda k: -abs(quote_gap(got[k])))
+        todo += [k for k in check if k not in todo][:GAP_LIMIT]
 
     def first_open(ysym):
         try:
@@ -154,6 +179,9 @@ def fill_opens(y, got, now, limit=80, cache_p="/tmp/radar/out/opens.json"):
             if o:
                 done.append((k, got[k][4], o))
                 got[k][4] = cache[k] = o
+    for k in check:
+        if k not in cache:
+            got[k][4] = None                                    # a big gap the chart has not confirmed: no open yet
     if done:
         try:
             os.makedirs(os.path.dirname(cache_p), exist_ok=True)
