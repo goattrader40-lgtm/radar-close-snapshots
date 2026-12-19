@@ -186,7 +186,7 @@ alone.
   and setups/latest.json counts carry "GOB", its adds and removals show in the Watchlist's changes table, and its rows
   get the Resistance column (the first run's rows have none: launch.py was skipped on purpose).
 
-## Status at the end of the session "Radar: MU earnings reaction missing on list (Dec 18)" (Fri Dec 18 2026; session_01PkbDamGdcNqRDB3MTBAgsg; in progress)
+## Status at the end of the session "Radar: MU earnings reaction missing on list (Dec 18)" (Fri Dec 18 - Sat Dec 19 2026; session_01PkbDamGdcNqRDB3MTBAgsg; in progress)
 
 - **What happened (Fri Dec 18, 9:00-9:28 AM ET)**: the user: "wy mu doesnt show today earnings reactions it shows in card
   but not on list", then "premarket scanner shows yetserdays info .you gotta fix it now". Two causes:
@@ -244,6 +244,50 @@ alone.
   under 👀 Early gap, gap out of base at 9:31 without a volume number, a 9:21 "possible gap out of base" heads-up.
   tools/replay.py --regress prints differences from the agreed reads on main itself (same output on the test branch):
   not looked into.
+
+- **LIVE Sat Dec 19 2026 evening (the user: "accept do change and go live"; first session Mon Dec 21): four things in
+  one push.** No scanner change: no 2-year check, no Launches rebuild.
+  1. **A false early gap from yesterday's open (radar/live.py fill_opens, GAP_CHECK 4, GAP_LIMIT 60).** The user, on
+     Dec 11's 9:31 heads-ups: "3-4 items here doesnt match requirements" (ELF, ENOV, ETSY, KVYO, VIRT, WPM). Cause: in
+     its first minutes Yahoo's quote can still carry YESTERDAY's open next to today's price (ELF "gap +6.8%" = Dec 10's
+     open 121.53 over Dec 10's close 113.82; real open 114.51 = +0.6%), and the job only took the open from the
+     1-minute chart for stocks moving 3%+. Dec 4-18: 122 early heads-ups = 71 real, 40 from yesterday's open, 10
+     borderline (official open +3.7 to +4.6%, the first print Yahoo showed 5%+: left alone), 1 unexplained (UMAC
+     Dec 7). Fix: until 9:50 an open that shows a gap of 4%+ either way counts only once today's 1-minute chart gives
+     it; until then the stock has NO open (no gap alert), asked again each minute. The 5% rule itself is unchanged
+     (the 3% and 4% are only which opens get checked). Replay: the 40 gone, none of the 71 lost; 10 edge cases pass.
+     **Weak spot, told to the user, not built**: if Yahoo's chart never answers, a real gapper waits until 9:50.
+     Proposed backup (no answer yet): accept the quote's open when it is not above today's high. **To check Mon
+     Dec 21**: the 1-minute job's log line "open from the chart: SYM o (quote q)" shows each open it corrected.
+  2. **The 9:20 news gaps by the 1-month level (radar/newsgap.py batch / rank_rs; docs/index.html newsGapSay).** The
+     user: "i need only 1m high then 1m close to be read out 1st", "920# proposal agreed", "i need to see rs,
+     industry/theme ranking/and its rank inside the theme". The combined alert lists above the 1-month high first, then
+     above the 1-month close, then the rest, below last (biggest gap first inside). Voice: "News gaps. Above 1 month
+     high: X E N E, J B L, A L K S, F R V O, C R T O. Above 1 month close: F L E X. 6 below 1 month. 3 low priority"
+     (was every name with its own level words). Each stock's line and text: "· RS 42 · Biotechnology · other #25/213 ·
+     #35 of 88 in it". A single news gap is read as before.
+  3. **The 9:31-9:34 gaps out of base in one line (docs/index.html gobSay; radar/alerts.py find_gob,
+     combine_same_stock).** Every GAP OUT OF BASE title now ends "· OPENED ABOVE 1M HIGH / ABOVE 1M CLOSE / BELOW 1M"
+     (by the open; none without the levels) and its text has the theme rank, place in the theme, RS and the two
+     1-month levels (said once when the EARLY gap is in the same alert). Voice: "Gap out of base. Above 1 month high:
+     S T X 6.6 times, M T S I 7.2 times, S I T M 7.9 times, R M B S 7.3 times, V I A V 4.7 times. 5 more"; then "Above
+     1 month close: ...", "Others: ..." (no levels). At most 5 a group (GOB_READ); in a group the 5%+ gaps first
+     (biggest first), then by volume; one that opened below its 1-month closing high is not read. Was: the first 3
+     in the job's order with every word (Dec 17: CDNA, ANET, NTRA; the five 5%+ gaps in "and 7 more"). **Note told to
+     the user**: almost every gap out of base opens above its 1-month high (220 of 231 in a made-up test on Monday's
+     lists; all 10 on Dec 17), so in practice the order is the 5%+ gaps, then the volume; the example shown before
+     the go had the five plain ones under "Others" (their alerts had no 1-month word then). Early gap heads-ups stay
+     silent; the 3-minute entry alerts (from 9:33) keep their old words.
+  4. **The packed voice, version 2 (replaces the morning's first version above before any market session).** The
+     user's order: "3# earnings/news buy on 2x+ 4b) buys on 2x+/up5%+ 4c) buys on 1x+ up5%+ .. never read ready
+     ones"; "thats too much words", no "pattern breakout", no "confirmed". Packed = 9:35-9:40 and any later check with
+     more than 3 buys (NOT 9:30-9:34 any more); at most 5 stocks (PACK_READ; the user never confirmed 5 against 3 in
+     words); short words "N T S K, H V E, 3.2 times. B B, earnings, breakout, 6.8 times. F T N T, base top, 5 times.
+     22 more."; EP READY lines never read, at any time of day. Outside a packed check the Nov 30 order and full words.
+  Replays (0 page errors): Dec 16, 17, 18 mornings through the new page; Dec 17 again with the new-style titles.
+  **To check Mon Dec 21**: the 9:20 line, the 9:31 line, the first packed read-outs, the QQQ light, the corrected opens.
+  **Open**: the backup for the open (above); whether the short words should also apply outside packed checks;
+  reading more than 5 gaps out of base in a group.
 
 ## Status at the end of the session "Radar: alerts not reading out (Dec 16)" (Wed Dec 16 2026; session_01PkbDaiA5P4kMVJgB63UakU; in progress)
 
