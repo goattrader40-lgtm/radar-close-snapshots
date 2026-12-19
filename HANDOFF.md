@@ -148,6 +148,19 @@ alone.
      of the Dec 18 close: scanner.yml by hand with the new input **`lists_only=1`** (the list step only: no Launches
      rebuild, no parabolic list, no phone heads-ups, no 5-minute bars; run 50491850604, commit 07beebb). 13 names shown:
      ANRO, AVGO (Dec 17), KOD (Dec 15), CSCO (Dec 3), LIND, BBIO, ATEN, MIR, SLN, TENB, ARX, CDNA, KNSA.
+  6. **Only names that move** (the user, Sat Dec 19 ~3:15 PM ET, looking at the live list: "Btw i only need4%adr names
+     there for wl"; tested, then "is it live?" -> asked -> "yes", ~3:55 PM ET; main 7ba2293): GOB SHOWS a name only
+     while its 20-day ADR at the latest close is at the standard minimum (4%+, a $100B+ company 3.5%+, the Dec 12
+     rule; settings "GAP OUT OF BASE" show_min_adr; run.py gap_base_rows). **Hidden, not removed**: the name stays in
+     state.json "gap_base" and shows again when its ADR is back while it holds its two lines (the leaving rule stays
+     the user's two lines). At the Dec 18 close: 8 shown (ANRO 8.1%, KOD 6.9%, TENB 6.3%, ATEN 6.2%, CDNA 5.5%, AVGO
+     5.0%, MIR 4.5%, CSCO 4.1%), 5 hidden (LIND 1.6%, SLN 0.3%, ARX 0.2%: buyout gaps, flat since; BBIO 3.3%; KNSA a
+     hair under 4%, the page rounds it to 4.0%). Told: both choices (hidden not removed; 3.5% for $100B+, without
+     which CSCO at 3.67% would not have shown on Dec 3) can be changed on the user's word; no answer yet = kept.
+     **A run by hand on a scanned close now writes GOB's rows again from state.json** (run.py main, "nothing new to
+     process" -> gap_base_patch), so a change of what the list shows is on the page the same day: scanner.yml with
+     `lists_only=1` (run 50538464854, commit 7298d03). Only safe while Yahoo has no bar after state.json "asof" (a
+     weekend, or before the open): during a session a run by hand would scan the unfinished day.
   Rules workbook re-run (row "GOB = gap out of base" in W1 Watchlist lists). radar-tools has a new test command
   `gapbasedry` (its own step -> radar-data gapbase_dry.json: the list as a first run would build it, with every add
   and removal of the 120 sessions, the names on 1-EP/GAP marked on_ep).
@@ -155,11 +168,14 @@ alone.
   1-EP/GAP; Jul 1 -> Dec 18: 136 came on, 107 left (60 by the 50 EMA rule, 47 under the pre-gap low); 14 new names
   since Nov 23. The first run rehearsed in a copy (the rest of latest.json unchanged, a second run does nothing, the
   next day's normal run adds and removes). Playwright at 1300 and 390 px on the test data and, after the go live, on
-  the public page with the live data: "GOB (13)", the rules box, CSCO's row, 0 errors; 1-EP/GAP 68, 1-UPDAY 183,
+  the public page with the live data: "GOB (13)" (after the ADR rule "GOB (8)", `gapbasedry` run 50536130588 first:
+  8 shown, 5 hidden for their ADR, 16 on 1-EP/GAP), the rules box, CSCO's row, 0 errors; 1-EP/GAP 68, 1-UPDAY 183,
   3-SETUPS 109 as before; the four lists and changes_today in latest.json identical before and after the run.
   `tools/replay.py --regress`: the same output on main and on the branch (**it already differs from
   tools/expected_reads.txt on main itself: not from this work, not looked into**). No 2-year check (a list, not a
   pattern or buy point).
+- **Asked in between**: "This gob wl not only will scan our watchlisted we created plus the market wl ?" -> yes, the
+  whole market: every US stock over $700M of the evening scan (about 3,000), on no other list needed.
 - **Told to the user**: the 200 SMA rule keeps the Dec 17 chip names off although they rang as gap out of base that
   day (FN 387 vs a 200 SMA of 495, MTSI 272 vs 282, RMBS 97.5 vs 103.7, VIAV 36.2 vs 39.6, WOLF 30.3 vs 30.9); ANET
   and FLEX (Dec 17) had made their 20-day high the day before, so the gap day was not the first day; the gap out of
