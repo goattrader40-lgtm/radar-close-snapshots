@@ -33,7 +33,8 @@ REL_VOL_DAYS = 20      # scanner/settings.json screeners.rel_vol_days (run.py bu
 def min_adr_of(S, mcap):
     """the ADR minimum of a stock: S["min_adr"], or S["big_min_adr"] for a company of S["big_mcap_b"] $ billions or more
     (the user, Dec 12 2026: "lets do 4%+ for all of them..only if stock over 100billion then we can do 3.5%+"). Settings
-    without the big-company keys: one minimum for all"""
+    without the big-company keys: one minimum for all, and that is how they are since Dec 19 2026 ("to get any watchlist
+    it has to be 4% adr even big companies")"""
     big = S.get("big_mcap_b")
     return S.get("big_min_adr", S["min_adr"]) if big and (mcap or 0) >= big * 1e9 else S["min_adr"]
 
@@ -77,7 +78,7 @@ class Stock:
         return 100 * (self.c[i] / self.c[i - bars] - 1) if i - bars >= 0 else np.nan
 
     def standard(self, i, S, ema50_test=True):
-        # ADR: 4%+, a $100B+ company 3.5%+ (min_adr_of; the user, Dec 12 2026)
+        # ADR: 4%+ for every stock (min_adr_of; the user, Dec 19 2026: "even big companies"; Dec 12-19 a $100B+ company 3.5%+)
         c = self.c[i]
         return bool(c >= S["min_price"] and mcap_ok(S, self.sym, self.mcap)
                     and self.avgv20[i] >= S["min_avg_vol_20d"] and self.dv20[i] >= S["min_dollar_vol_20d_millions"]
@@ -107,8 +108,9 @@ class Stock:
           the gap         the day before closed at or under the base high; today OPENS over it, and over last night's 50 EMA
                           (the gap out of base alert's rule, Dec 1 2026)
           the close       over the base high, above the 200 SMA ("above 200 sma"; no 200 SMA yet = no), and the standard list
-                          rules at this close ($10+, market cap, 700K+ shares and $20M+ a day, ADR 4%+ or 3.5%+ for a $100B+
-                          company, over the 50 EMA, 30%+ over the 52-week low)
+                          rules at this close ($10+, market cap, 700K+ shares and $20M+ a day, ADR 4%+ for every stock
+                          (CSCO came on at 3.67% under the $100B+ exception of Dec 12-19 2026), over the 50 EMA, 30%+ over
+                          the 52-week low)
         No volume rule ("no volume requirement") and no gap size."""
         G = cfg["screeners"].get("GAP OUT OF BASE")
         if not G or i < G["base_days"] + 1:

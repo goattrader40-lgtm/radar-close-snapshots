@@ -7,9 +7,7 @@
     "min_dollar_vol_20d_millions": 20,
     "min_avg_vol_20d": 700000,
     "min_adr": 4,
-    "big_mcap_b": 100,
-    "big_min_adr": 3.5,
-    "_min_adr": "ADR 4%+ for every stock; a company of $100B+ (big_mcap_b, market cap in $ billions) needs only big_min_adr 3.5%+ (the user, Dec 12 2026: 'lets do 4%+ for all of them..only if stock over 100billion then we can do 3.5%+..launches same.. alerts same'; was 3.5% for all). To come on: tested on the highest 20-day ADR of the last 63 sessions (scanner/launch.py adr_look). Off the list under 3.2% as before (off_adr), for every stock. The group ranking keeps its own 3.5% (rank_min_adr)"
+    "_min_adr": "ADR 4%+ for EVERY stock, a $100B+ company too (the user, Dec 19 2026: 'to get any watchlist it has to be 4% adr even big companies... im talking about the wl we have and in launches as well', 'yes 4% adr..'). From Dec 12 to Dec 19 2026 a company of $100B+ needed only 3.5% (keys big_mcap_b 100 / big_min_adr 3.5, taken out; 'only if stock over 100billion then we can do 3.5%+'); before Dec 12 it was 3.5% for all. To come on: tested on the highest 20-day ADR of the last 63 sessions (scanner/launch.py adr_look). Off the list under 3.2% as before (off_adr), for every stock. The group ranking keeps its own 3.5% (rank_min_adr)"
   },
 
   "earnings": {
@@ -31,9 +29,7 @@
     "min_avg_vol_20d": 700000,
     "min_dollar_vol_20d_millions": 20,
     "min_adr": 4,
-    "big_mcap_b": 100,
-    "big_min_adr": 3.5,
-    "_min_adr": "every Watchlist list: ADR 4%+ on the day a stock comes on; a company of $100B+ (big_mcap_b) 3.5%+ (the user, Dec 12 2026; was 3.5% for all)",
+    "_min_adr": "every Watchlist list: ADR 4%+ on the day a stock comes on, a $100B+ company too (the user, Dec 19 2026: 'to get any watchlist it has to be 4% adr even big companies'; Dec 12-19 2026 a $100B+ company needed only 3.5%, keys big_mcap_b / big_min_adr, taken out; before Dec 12 it was 3.5% for all)",
     "above_ema50": true,
     "min_pct_above_52w_low": 30,
     "_min_pct_above_52w_low": "price at least 30% above the 52-week low (your 'true 30%'; in TradingView: 'Price above Low 52W by 30% or more')"
@@ -48,7 +44,7 @@
                           "_under_ema50_close_high_days": "an EP that closes UNDER its 50 EMA still goes on 1-EP/GAP when the gap day closes over the highest close of the previous this-many sessions (1 month; the user, Dec 2 2026, CBRS Dec 1: 'if it opens up and closes above 21day ... even its below 50 ema still goes to ep/gap'); it then stays on while it holds the pre-gap close, the 50 EMA rule applies again from its first close over the 50 EMA; 0 = off"},
     "HOTTEST STOCKS": {"chg_pct": 4, "rel_vol": 1},
     "GAP OUT OF BASE": {"base_days": 20, "min_sessions_since_high": 5, "open_above_ema50": true, "above_sma200": true, "show_min_adr": true},
-    "_GAP OUT OF BASE": "the list GOB (the user, Dec 19 2026, CSCO Dec 3 2026: 'it would be 1st day of breaking 20 day base with gap'): the day before closes at or under the highest high of the last base_days sessions, set min_sessions_since_high+ sessions ago; the day opens over it (and over last night's 50 EMA) and closes over it, above the 200 SMA. No volume and no gap-size rule ('no volume requirement'). It leaves on a close below the low of the day before the gap or 2 closes in a row below the 50 EMA, no time limit. A name on 1-EP/GAP shows there only ('higher wins'). show_min_adr: the list SHOWS a name only while its 20-day ADR at the latest close is at the standard minimum (4%+, a $100B+ company 3.5%+; the user, Dec 19 2026: 'i only need 4%adr names there for wl', seeing LIND 1.6%, SLN 0.3%, ARX 0.2% on it after their buyout gaps); under it the name keeps its place in state.json and shows again when its ADR is back while it holds its two lines",
+    "_GAP OUT OF BASE": "the list GOB (the user, Dec 19 2026, CSCO Dec 3 2026: 'it would be 1st day of breaking 20 day base with gap'): the day before closes at or under the highest high of the last base_days sessions, set min_sessions_since_high+ sessions ago; the day opens over it (and over last night's 50 EMA) and closes over it, above the 200 SMA. No volume and no gap-size rule ('no volume requirement'). It leaves on a close below the low of the day before the gap or 2 closes in a row below the 50 EMA, no time limit. A name on 1-EP/GAP shows there only ('higher wins'). show_min_adr: the list SHOWS a name only while its 20-day ADR at the latest close is at the standard minimum (4%+ for every stock; the user, Dec 19 2026: 'i only need 4%adr names there for wl', seeing LIND 1.6%, SLN 0.3%, ARX 0.2% on it after their buyout gaps); under it the name keeps its place in state.json and shows again when its ADR is back while it holds its two lines",
     "50 EMA FIRST CLOSE": {"closes_below_before": 2},
     "MOMENTUM-1W": {"perf_pct": 10, "bars": 5},
     "MOMENTUM-1M": {"perf_pct": 25, "bars": 21},

@@ -216,7 +216,7 @@ def kind_words(key, title=""):
     return KIND_WORDS.get(kind, kind)
 
 
-GROUP_MIN_ADR = 4.0           # a stock counts for a group move with an ADR of 4%+ (the user, Nov 18 2026: "lets do b with 4 adr"); a $100B+ company 3.5%+ (adr_floor, Dec 12 2026)
+GROUP_MIN_ADR = 4.0           # a stock counts for a group move with an ADR of 4%+ (the user, Nov 18 2026: "lets do b with 4 adr"); a $100B+ company too (Dec 19 2026; Dec 12-19 it needed only 3.5%)
 GROUP_FROM = "09:40"          # the GROUP MOVE alert is sent from this time (the user, Nov 18 2026: "we are only changing alert time")
 
 
@@ -1363,7 +1363,7 @@ def find_list_breakout(live, doc, now=None):
     return out
 
 
-FT_MIN_ADR = 4.0              # the FLAT TOP BREAKOUT is for 4%+ ADR stocks (the user, Dec 6 2026: "I only trade 4%+ ADR stocks"; the list breakouts' gap_base_ok); a $100B+ company 3.5%+ (adr_floor, Dec 12 2026)
+FT_MIN_ADR = 4.0              # the FLAT TOP BREAKOUT is for 4%+ ADR stocks (the user, Dec 6 2026: "I only trade 4%+ ADR stocks"; the list breakouts' gap_base_ok); a $100B+ company too (Dec 19 2026; Dec 12-19 it needed only 3.5%)
 
 
 def find_flat_top(live, doc, now=None):
@@ -1617,13 +1617,15 @@ _LOW52 = None
 _SMA200 = {}
 _ADR = {}                    # symbol -> its 20-day ADR % (stocks.json adr_20)
 _MCAP = {}                   # symbol -> its market cap in $ billions (stocks.json mcap_b)
-BIG_MCAP_B, BIG_MIN_ADR = 100.0, 3.5     # a company of $100B+ needs ADR 3.5%+ where the others need 4%+ (the user, Dec 12 2026:
-#                                          "only if stock over 100billion then we can do 3.5%+..launches same.. alerts same")
+BIG_MCAP_B, BIG_MIN_ADR = None, None     # no lower ADR minimum for a big company (the user, Dec 19 2026: "to get any watchlist it
+#                                          has to be 4% adr even big companies... the wl we have and in launches as well", "yes 4%
+#                                          adr.."). Dec 12-19 2026 it was 100.0, 3.5: a company of $100B+ needed only 3.5%
 
 
 def adr_floor(sym, floor):
-    """the ADR minimum of an alert for this stock: `floor` (4%), or BIG_MIN_ADR for a $100B+ company"""
-    return min(floor, BIG_MIN_ADR) if (_MCAP.get(sym) or 0) >= BIG_MCAP_B else floor
+    """the ADR minimum of an alert for this stock: `floor` (4%) for every stock (BIG_MIN_ADR for a company of BIG_MCAP_B
+    $ billions or more only while the two are set)"""
+    return min(floor, BIG_MIN_ADR) if BIG_MCAP_B and (_MCAP.get(sym) or 0) >= BIG_MCAP_B else floor
 _GROUPS = {}                 # symbol -> its themes and its tight industry group (stocks.json themes " | ", group)
 
 
