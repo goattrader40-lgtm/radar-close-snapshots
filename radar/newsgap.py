@@ -69,6 +69,20 @@ def code_grade(r):
     return f"code news {n}" if n else ""
 
 
+def rank_rs(w):
+    """' · RS 99 · Biotechnology #23/212 · #3 of 97 in it': the stock's RS, its theme's rank and its place in the theme
+    (watch fields 16 and 15), for its line in the 9:20 alert (the user, Dec 19 2026: "920# i need to see rs, industry/theme
+    ranking/and its rank inside the theme"); '' when the watch row has neither"""
+    try:
+        rs, th = w[16], w[15]
+    except Exception:
+        return ""
+    return (f" · RS {rs}" + (" ★" if rs >= 97 else "") if rs is not None else "") + (f" · {th}" if th else "")
+
+
+M1_ORDER = {"ABOVE 1M HIGH": 0, "ABOVE 1M CLOSE": 1, "": 2, "BELOW 1M": 3}      # the order of the combined alert
+
+
 def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None, mcap=None, pm845=None):
     """[(key, title, msg, prio, tv)] for the leaders not alerted yet; pm845 = {symbol: Claude's 8:45 grading row} of today"""
     avg_vol, pm845 = avg_vol or {}, pm845 or {}
@@ -131,6 +145,7 @@ def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None, mcap=None, p
                + (f" · {'over' if last > s200 else 'under'} its 200 SMA ${s200:.2f}" if s200 else "")
                + (f" · base high ${pivot:.2f} " + ("cleared" if last > pivot else "not cleared") if pivot else "")
                + "".join(" · " + s_ for s_ in symp) + (" · " + rt[sym] if nw and rt.get(sym) else "")
+               + (f" · theme {alerts.gtext(w)}" if rank_rs(w) else "")
                + " · before the open: its own alerts follow from 9:31")
         # its line in the combined alert (the user, Dec 1 2026: "i want it to show news ... and theme up would have tickers name
         # there"): the kind of news and the headline without its source, then its theme's tickers
@@ -145,7 +160,7 @@ def find_newsgap(pm_rows, doc, news, themes, sent=(), avg_vol=None, mcap=None, p
             head = (head[:max(20, BRIEF_NEWS - len(aw)) - 3].rstrip() + "...").replace("......", "...") if len(head) + len(aw) > BRIEF_NEWS else head.rstrip(".")
             head += aw
         kind = str(r_.get("catalyst") or "").strip() if r8 else label.replace(" (headline)", "")
-        _BRIEF[sym] = (f"{sym} {chg:+.1f}%" + (f" · {cgr}" if cgr else "") + ": "
+        _BRIEF[sym] = (f"{sym} {chg:+.1f}%" + rank_rs(w) + (f" · {cgr}" if cgr else "") + ": "
                        + ((kind + tag + (": " + head if head else "")) if nw
                           else ("SECTOR NEWS" + tag + ": " + kind + (": " + head if head else "")) if sect
                           else "NO NEWS" + (f" ({label})" if label else ""))
@@ -192,6 +207,9 @@ def batch(found, now):
     sym = lambda a: a[0].split(":")[0]
     tk = lambda a: sym(a) + (" " + _M1[sym(a)] if _M1.get(sym(a)) else "")
     top, low = [a for a in found if sym(a) not in _LOW], [a for a in found if sym(a) in _LOW]
+    # above the 1-month high first, then above the 1-month close, then the rest, the ones below last; the biggest gap first
+    # inside each (found comes by the gap; the user, Dec 19 2026: "i need only 1m high then 1m close to be read out 1st")
+    top = sorted(top, key=lambda a: M1_ORDER.get(_M1.get(sym(a)) or "", 2))
     line = lambda a: _BRIEF.get(sym(a)) or a[1]
     if not top:
         return (f"summary:newsgap{now:%H%M}", f"LOW-PRIORITY NEWS GAPS ({len(low)}): " + ", ".join(sym(a) for a in low),

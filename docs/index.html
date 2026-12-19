@@ -5634,7 +5634,20 @@ defCalc('industry_perf', {
   const newsGapSay = (b) => {
     /* several in one scan: one alert that names them all (the user: "all at once ... no need one by one") */
     const bm = /^NEWS GAPS \((\d+)\): (.+?)(?: \+ (\d+) low priority)?$/.exec(String(b.title || ''));
-    if (bm) return 'News gaps, ' + bm[1] + (bm[1] === '1' ? ' stock. ' : ' stocks. ') + bm[2].split(', ').map((x) => { const [tk, ...rest] = x.split(' '); const w1 = M1_SAY[rest.join(' ')]; return tk.split('').join(' ') + (w1 ? ' ' + w1 : ''); }).join(', ') + (bm[3] ? '. And ' + bm[3] + ' low priority' : '');
+    if (bm) {
+      /* by the 1-month level, each said once (the user, Dec 19 2026: "i need only 1m high then 1m close to be read out 1st";
+         "it could read out abc+adc+cdb ticker above 1m high"): "News gaps. Above 1 month high: X E N E, J B L. Above 1 month
+         close: F L E X. 6 below 1 month. 3 low priority". The names below the 1-month closing high are counted, not named */
+      const G = { 'ABOVE 1M HIGH': [], 'ABOVE 1M CLOSE': [], 'BELOW 1M': [], '': [] };
+      bm[2].split(', ').forEach((x) => { const [tk, ...rest] = x.split(' '); const lv = rest.join(' '); (G[lv] || G['']).push(tk.split('').join(' ')); });
+      const parts = [];
+      if (G['ABOVE 1M HIGH'].length) parts.push('Above 1 month high: ' + G['ABOVE 1M HIGH'].join(', '));
+      if (G['ABOVE 1M CLOSE'].length) parts.push('Above 1 month close: ' + G['ABOVE 1M CLOSE'].join(', '));
+      if (G[''].length) parts.push('Others: ' + G[''].join(', '));
+      if (G['BELOW 1M'].length) parts.push(G['BELOW 1M'].length + ' below 1 month');
+      if (bm[3]) parts.push(bm[3] + ' low priority');
+      return 'News gaps. ' + parts.join('. ');
+    }
     const none = /, NO NEWS$/.test(String(b.title || ''));
     const m = / GAP \+?([\d.]+)%/.exec(String(b.title || '')), t = /up 5%\+: ([^·]+)/.exec(String(b.body || ''));
     const n = t ? t[1].split(', ').filter((x) => /%/.test(x)).length + Number((/ and (\d+) more/.exec(t[1]) || [0, 0])[1]) : 0;
