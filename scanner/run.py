@@ -242,7 +242,7 @@ def gap_base_rows(state, today, d, P, cfg, hidden=False):
     shows here when it leaves 1-EP/GAP while it still holds this list's two lines (as 1-UPDAY does, Nov 21 2026).
     Only names that move (the user, Dec 19 2026, with LIND 1.6%, SLN 0.3% and ARX 0.2% on the list after their buyout
     gaps: "i only need 4%adr names there for wl"): a name is shown only while its 20-day ADR at this close is at the
-    standard minimum (4%+, a $100B+ company 3.5%+). Under it the name is hidden, not removed ("it only leaves when it
+    standard minimum (4%+, a $1T+ company 3.5%+). Under it the name is hidden, not removed ("it only leaves when it
     closes below the prior days low,or 2 closes below 50 ema"): it shows again when its ADR is back"""
     hide = set(state["lists"]["1-EP/GAP"])
     need = bool((cfg["screeners"].get("GAP OUT OF BASE") or {}).get("show_min_adr"))
@@ -284,7 +284,7 @@ def gap_base_patch(state, stocks, cfg, P):
     rows = gap_base_rows(state, {s: st for s, st in stocks.items() if d in st.pos}, d, P, cfg)
     doc["gap_base"] = rows
     doc.setdefault("counts", {})[GB] = len(rows)
-    doc.setdefault("settings", {})["screeners"] = cfg["screeners"]      # the list's rules, for the portal's rules box
+    doc.setdefault("settings", {}).update(standard=cfg["standard"], screeners=cfg["screeners"])   # the rules as they are now, for the portal's rules box
     with open(lp, "w") as f:
         json.dump(doc, f, indent=1)
     hp = os.path.join(OUT, "history", d + ".json")
