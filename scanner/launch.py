@@ -190,7 +190,7 @@ L = dict(off_200=2, bo_adr=0, bo_rv=1, leg_adr=1.25, flag_adr_min=1.25, flag_adr
          # the list ON / OFF read from the user's AMD 2026 charts (Nov 13 2026: "i can visually know when stock will go down"):
          # adr_look: the ADR minimum is tested on the highest 20-day ADR of the last 63 sessions, not on today's alone: the
          #   quiet weeks before a new trend are when the 20-day ADR is lowest (AMD Sep 8 2026: 3.5% after 6.3% in July: "amd
-         #   never was 3.4% adr stock.. its beta name"). The minimum itself: 4%, a $100B+ company 3.5% (Dec 12 2026; LIQ)
+         #   never was 3.4% adr stock.. its beta name"). The minimum itself: 4%, a $1T+ company 3.5% (Dec 19 2026; LIQ)
          # stall: the END OF CYCLE warning: a high less than stall_adr ADRs over (or under) the peak before it, with a pullback of
          #   stall_pull ADRs+ between the two ("higher highs very close each other.. 6th october doesnt really count bcs it
          #   stalled right away"), then within stall_look sessions a 1 ADR+ down day and a close back under that earlier peak and
@@ -224,22 +224,24 @@ L = dict(off_200=2, bo_adr=0, bo_rv=1, leg_adr=1.25, flag_adr_min=1.25, flag_adr
          adr_look=63, stall=1, stall_adr=1, stall_pull=1.5, stall_look=5, churn=1, churn_days=10, churn_n=2,
          reset=1, reset_look=60, reset_highs=3, reset_range=0.6, whip=1, whip_n=10, whip_look=60)
 STATUS = {2: "Leading", 1: "Turning up", 0: "Not trending"}
-# settings.json "launch". ADR (the user, Dec 12 2026: "lets do 4%+ for all of them..only if stock over 100billion then we
-# can do 3.5%+..launches same.. alerts same"; was 3.5% for all): min_adr 4%+, a company of big_mcap_b $ billions or more
-# big_min_adr 3.5%+ (AMD, "its beta name", stays as it was). To come on only: tested, as before, on the highest 20-day
+# settings.json "launch". ADR: min_adr 4%+; only a company of big_mcap_b $ billions or more ($1T+) big_min_adr 3.5%+ (the
+# user, Dec 19 2026: "to get any watchlist it has to be 4% adr even big companies... the wl we have and in launches as
+# well", then "you can only do exception for 1t+ companies for 3.5% adr"; Dec 12-19 2026 every $100B+ company: "only if
+# stock over 100billion then we can do 3.5%+..launches same.. alerts same"; before Dec 12 3.5% for all). AMD, "its beta
+# name", stays as it was. To come on only: tested, as before, on the highest 20-day
 # ADR of the last 63 sessions (L adr_look), and the off line stays L off_adr 3.2% for every stock: at 3.7% the user's own
 # charts would leave the list in their quiet weeks (DOCU Nov 11 2026 at its flag line, ADR 3.65%; ANF Oct 7 - Nov 3 2026,
 # 3.36-3.68%). rank_min_adr: the group ranking's tradable test keeps its 3.5% on today's ADR (not asked to change)
-LIQ = dict(min_price=10, min_dollar_vol_20d_millions=20, min_avg_vol_20d=700000, min_adr=4, big_mcap_b=100, big_min_adr=3.5, rank_min_adr=3.5)
+LIQ = dict(min_price=10, min_dollar_vol_20d_millions=20, min_avg_vol_20d=700000, min_adr=4, big_mcap_b=1000, big_min_adr=3.5, rank_min_adr=3.5)
 
 
 def is_big(st):
-    """a company of $100B+ (LIQ big_mcap_b): its ADR minimum to come on is the lower one (3.5%, not 4%)"""
+    """a company of $1T+ (LIQ big_mcap_b, Dec 19 2026; $100B+ Dec 12-19): its ADR minimum to come on is the lower one (3.5%, not 4%)"""
     return bool(LIQ.get("big_mcap_b")) and (getattr(st, "mcap", None) or 0) >= LIQ["big_mcap_b"] * 1e9
 
 
 def adr_lim(st, key):
-    """an ADR threshold of L for this stock: L[key + "_big"] for a $100B+ company, else L[key]"""
+    """an ADR threshold of L for this stock: L[key + "_big"] for a $1T+ company (is_big), else L[key]"""
     return L[key + "_big"] if is_big(st) and (key + "_big") in L else L[key]
 BASES = (120, 63, 21)  # the bases a launch can clear: 6, 3 and 1 month(s)
 CATALYST_DAYS = {}     # {(symbol, date): "earnings" / the news}: the days a catalyst launch can come on
@@ -317,7 +319,7 @@ class Arr:
                                    and dv20[i] >= LQ["min_dollar_vol_20d_millions"] for i in range(n)])
         self._sr = {}
         big = bool(LQ.get("big_mcap_b")) and (getattr(st, "mcap", None) or 0) >= LQ["big_mcap_b"] * 1e9
-        ma = LQ.get("big_min_adr", LQ["min_adr"]) if big else LQ["min_adr"]     # 4%+, a $100B+ company 3.5%+ (Dec 12 2026)
+        ma = LQ.get("big_min_adr", LQ["min_adr"]) if big else LQ["min_adr"]     # 4%+, a $1T+ company 3.5%+ (Dec 19 2026)
         self.liquid20 = self.liq_noadr & (st.adr >= LQ.get("rank_min_adr", LQ["min_adr"]))   # on today's 20-day ADR, 3.5%: the group ranking keeps this one
         adr_hi = np.array([np.nanmax(st.adr[max(0, i - L["adr_look"] + 1):i + 1]) if not np.isnan(st.adr[max(0, i - L["adr_look"] + 1):i + 1]).all() else np.nan for i in range(n)])
         self.liquid = self.liq_noadr & (adr_hi >= ma)                       # adr_look: the highest ADR of the last 63 sessions
@@ -4112,7 +4114,7 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
         if a.st.dates[last] != today or a.st.dates[i] <= (removed or {}).get(s, ""):    # removed by you (✕), with any older launch of it
             return None
         # off the list: 62 sessions from its highest point without a new high, or its ADR (20 days) now under 3.2% (a launch
-        # day needs 4%+, a $100B+ company 3.5%+; TECH Jun 25 2026, a buyout-like 19% gap, then 0.2%); and (the user, Nov 10 2026) after 2 closes in a
+        # day needs 4%+, a $1T+ company 3.5%+; TECH Jun 25 2026, a buyout-like 19% gap, then 0.2%); and (the user, Nov 10 2026) after 2 closes in a
         # row under the 50 EMA or while neither the 21 nor the 50 EMA rises, until it breaks out again (follow: off_now). The
         # day of the 2nd close under the 50 EMA it shows in the 50 EMA undercut tab (the reclaim the next session is the
         # 50 EMA undercut & reclaim entry and puts it back: AEHR Mar 31 2026)
