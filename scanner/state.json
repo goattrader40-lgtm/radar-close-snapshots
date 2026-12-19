@@ -41,16 +41,6 @@
    "section": "2026-11-11",
    "why": "gap +3.5%, opened +2.1% over its 20-day base high 28.17 (Oct 14); off under 26.57"
   },
-  "AVGO": {
-   "added": "2026-12-17",
-   "base_high": 369.26,
-   "base_high_date": "2026-11-19",
-   "first_day": "2026-12-17",
-   "gap_pct": 2.6,
-   "pre_low": 352.07,
-   "section": "2026-12-17",
-   "why": "gap +2.6%, opened +0.2% over its 20-day base high 369.26 (Nov 19); off under 352.07"
-  },
   "AXGN": {
    "added": "2026-10-28",
    "base_high": 43.09,
@@ -182,14 +172,14 @@
    "why": "gap +10.3%, opened +3.7% over its 20-day base high 67.53 (Jul 7); off under 62.79"
   },
   "KOD": {
-   "added": "2026-12-15",
-   "base_high": 123.0,
-   "base_high_date": "2026-12-04",
+   "added": "2026-09-28",
+   "base_high": 39.62,
+   "base_high_date": "2026-08-28",
    "first_day": "2026-09-28",
-   "gap_pct": 8.8,
+   "gap_pct": 90.8,
    "pre_low": 31.0,
-   "section": "2026-12-15",
-   "why": "gap +8.8%, opened +5.3% over its 20-day base high 123 (Dec 4); off under 31"
+   "section": "2026-09-28",
+   "why": "gap +90.8%, opened +55.8% over its 20-day base high 39.62 (Aug 28); off under 31"
   },
   "LIND": {
    "added": "2026-11-30",
@@ -200,16 +190,6 @@
    "pre_low": 31.36,
    "section": "2026-11-30",
    "why": "gap +24.1%, opened +3.8% over its 20-day base high 38.85 (Nov 2); off under 31.36"
-  },
-  "MIR": {
-   "added": "2026-10-29",
-   "base_high": 16.795,
-   "base_high_date": "2026-10-09",
-   "first_day": "2026-10-29",
-   "gap_pct": 1.0,
-   "pre_low": 15.27,
-   "section": "2026-10-29",
-   "why": "gap +1.0%, opened +0.7% over its 20-day base high 16.795 (Oct 9); off under 15.27"
   },
   "PRCH": {
    "added": "2026-10-29",
@@ -241,16 +221,6 @@
    "section": "2026-10-19",
    "why": "gap +125.6%, opened +56.7% over its 20-day base high 12.5 (Sep 22); off under 8.66"
   },
-  "TENB": {
-   "added": "2026-10-06",
-   "base_high": 38.89,
-   "base_high_date": "2026-09-15",
-   "first_day": "2026-10-06",
-   "gap_pct": 1.4,
-   "pre_low": 36.8,
-   "section": "2026-10-06",
-   "why": "gap +1.4%, opened +0.4% over its 20-day base high 38.89 (Sep 15); off under 36.8"
-  },
   "UPBD": {
    "added": "2026-10-29",
    "base_high": 17.45,
@@ -260,16 +230,6 @@
    "pre_low": 16.5,
    "section": "2026-10-29",
    "why": "gap +6.4%, opened +3.2% over its 20-day base high 17.45 (Oct 22); off under 16.5"
-  },
-  "VCEL": {
-   "added": "2026-11-24",
-   "base_high": 59.75,
-   "base_high_date": "2026-11-11",
-   "first_day": "2026-11-24",
-   "gap_pct": 1.8,
-   "pre_low": 58.02,
-   "section": "2026-11-24",
-   "why": "gap +1.8%, opened +0.6% over its 20-day base high 59.75 (Nov 11); off under 58.02"
   },
   "XERS": {
    "added": "2026-11-05",
@@ -291,6 +251,13 @@
    "section": "2026-10-26",
    "why": "gap +28.3%, opened +22.6% over its 20-day base high 26.35 (Sep 30); off under 24.42"
   }
+ },
+ "gap_base_rules": {
+  "above_sma200": true,
+  "base_days": 20,
+  "gap_holds": true,
+  "min_sessions_since_high": 5,
+  "open_above_ema50": true
  },
  "hand_done": {
   "CBRS|2026-12-16T20:15:09": {
