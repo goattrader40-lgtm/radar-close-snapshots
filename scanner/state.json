@@ -21,6 +21,16 @@
    "section": "2026-12-17",
    "why": "gap +2.5%, opened +0.3% over its 20-day base high 33.74 (Dec 4); off under 31.57"
   },
+  "APP": {
+   "added": "2026-11-05",
+   "base_high": 283.66,
+   "base_high_date": "2026-10-12",
+   "first_day": "2026-11-05",
+   "gap_pct": 28.7,
+   "pre_low": 249.845,
+   "section": "2026-11-05",
+   "why": "gap +28.7%, opened +23.3% over its 20-day base high 283.66 (Oct 12); off under 249.845"
+  },
   "ARX": {
    "added": "2026-08-13",
    "base_high": 15.17,
@@ -101,16 +111,6 @@
    "section": "2026-12-09",
    "why": "gap +20.1%, opened +5.7% over its 20-day base high 23.37 (Nov 12); off under 20.18"
   },
-  "CSCO": {
-   "added": "2026-12-03",
-   "base_high": 105.08,
-   "base_high_date": "2026-11-04",
-   "first_day": "2026-12-03",
-   "gap_pct": 4.9,
-   "pre_low": 100.63,
-   "section": "2026-12-03",
-   "why": "gap +4.9%, opened +1.3% over its 20-day base high 105.08 (Nov 4); off under 100.63"
-  },
   "DLTR": {
    "added": "2026-11-24",
    "base_high": 148.54,
@@ -141,6 +141,16 @@
    "section": "2026-11-17",
    "why": "gap +8.7%, opened +2.5% over its 20-day base high 25.83 (Nov 4); off under 23.74"
   },
+  "FN": {
+   "added": "2026-12-17",
+   "base_high": 374.04,
+   "base_high_date": "2026-12-03",
+   "first_day": "2026-12-17",
+   "gap_pct": 4.3,
+   "pre_low": 334.0,
+   "section": "2026-12-17",
+   "why": "gap +4.3%, opened +0.7% over its 20-day base high 374.04 (Dec 3); off under 334"
+  },
   "IRON": {
    "added": "2026-10-19",
    "base_high": 69.84,
@@ -150,6 +160,16 @@
    "pre_low": 55.0,
    "section": "2026-10-19",
    "why": "gap +27.9%, opened +4.1% over its 20-day base high 69.84 (Sep 21); off under 55"
+  },
+  "JBL": {
+   "added": "2026-12-16",
+   "base_high": 263.12,
+   "base_high_date": "2026-12-03",
+   "first_day": "2026-12-16",
+   "gap_pct": 20.8,
+   "pre_low": 233.74,
+   "section": "2026-12-16",
+   "why": "gap +20.8%, opened +9.1% over its 20-day base high 263.12 (Dec 3); off under 233.74"
   },
   "KMX": {
    "added": "2026-12-17",
@@ -191,6 +211,26 @@
    "section": "2026-11-30",
    "why": "gap +24.1%, opened +3.8% over its 20-day base high 38.85 (Nov 2); off under 31.36"
   },
+  "MTSI": {
+   "added": "2026-12-17",
+   "base_high": 252.04,
+   "base_high_date": "2026-12-03",
+   "first_day": "2026-12-17",
+   "gap_pct": 6.9,
+   "pre_low": 235.11,
+   "section": "2026-12-17",
+   "why": "gap +6.9%, opened +5.1% over its 20-day base high 252.04 (Dec 3); off under 235.11"
+  },
+  "NRG": {
+   "added": "2026-12-17",
+   "base_high": 105.91,
+   "base_high_date": "2026-12-03",
+   "first_day": "2026-12-17",
+   "gap_pct": 2.5,
+   "pre_low": 99.4,
+   "section": "2026-12-17",
+   "why": "gap +2.5%, opened +0.5% over its 20-day base high 105.91 (Dec 3); off under 99.4"
+  },
   "PRCH": {
    "added": "2026-10-29",
    "base_high": 18.75,
@@ -211,6 +251,46 @@
    "section": "2026-12-15",
    "why": "gap +9.8%, opened +3.4% over its 20-day base high 20.79 (Dec 4); off under 19.22"
   },
+  "RMBS": {
+   "added": "2026-12-17",
+   "base_high": 90.5,
+   "base_high_date": "2026-12-03",
+   "first_day": "2026-12-17",
+   "gap_pct": 5.1,
+   "pre_low": 83.78,
+   "section": "2026-12-17",
+   "why": "gap +5.1%, opened +2.1% over its 20-day base high 90.5 (Dec 3); off under 83.78"
+  },
+  "SANM": {
+   "added": "2026-12-16",
+   "base_high": 171.97,
+   "base_high_date": "2026-12-03",
+   "first_day": "2026-12-16",
+   "gap_pct": 7.4,
+   "pre_low": 153.62,
+   "section": "2026-12-16",
+   "why": "gap +7.4%, opened +0.3% over its 20-day base high 171.97 (Dec 3); off under 153.62"
+  },
+  "SHAZ": {
+   "added": "2026-12-17",
+   "base_high": 28.88,
+   "base_high_date": "2026-12-03",
+   "first_day": "2026-12-17",
+   "gap_pct": 7.5,
+   "pre_low": 23.84,
+   "section": "2026-12-17",
+   "why": "gap +7.5%, opened +4.1% over its 20-day base high 28.88 (Dec 3); off under 23.84"
+  },
+  "SITM": {
+   "added": "2026-12-17",
+   "base_high": 160.891,
+   "base_high_date": "2026-12-03",
+   "first_day": "2026-12-17",
+   "gap_pct": 5.8,
+   "pre_low": 144.84,
+   "section": "2026-12-17",
+   "why": "gap +5.8%, opened +2.1% over its 20-day base high 160.891 (Dec 3); off under 144.84"
+  },
   "SLN": {
    "added": "2026-10-19",
    "base_high": 12.5,
@@ -230,6 +310,26 @@
    "pre_low": 16.5,
    "section": "2026-10-29",
    "why": "gap +6.4%, opened +3.2% over its 20-day base high 17.45 (Oct 22); off under 16.5"
+  },
+  "VIAV": {
+   "added": "2026-12-17",
+   "base_high": 34.49,
+   "base_high_date": "2026-12-03",
+   "first_day": "2026-12-17",
+   "gap_pct": 4.8,
+   "pre_low": 31.65,
+   "section": "2026-12-17",
+   "why": "gap +4.8%, opened +1.1% over its 20-day base high 34.49 (Dec 3); off under 31.65"
+  },
+  "WOLF": {
+   "added": "2026-12-17",
+   "base_high": 24.79,
+   "base_high_date": "2026-11-19",
+   "first_day": "2026-12-17",
+   "gap_pct": 28.9,
+   "pre_low": 19.95,
+   "section": "2026-12-17",
+   "why": "gap +28.9%, opened +12.5% over its 20-day base high 24.79 (Nov 19); off under 19.95"
   },
   "XERS": {
    "added": "2026-11-05",
@@ -253,7 +353,7 @@
   }
  },
  "gap_base_rules": {
-  "above_sma200": true,
+  "above_sma200": false,
   "base_days": 20,
   "gap_holds": true,
   "min_sessions_since_high": 5,
