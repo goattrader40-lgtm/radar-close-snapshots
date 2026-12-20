@@ -50,6 +50,22 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status at the end of the session "Radar: SITM missing from GOB (Dec 20)" (Sat Dec 19 - Sun Dec 20 2026; session_01PkbDajZuczqBCtYsdRqqiD; in progress)
+
+- **Asked (Sat Dec 19, ~7:15 PM ET)**: "why i the world $sitm not in our gob list on 17th?" -> the 200 SMA rule only: SITM
+  Dec 17 closed 176.80 under its 200 SMA (~184.5); every other rule met (base high 160.89 of Dec 3, 10 sessions before;
+  Dec 16 closed 155.24; opened 164.27 over it and over the 50 EMA 155.11; low 164.02 over Dec 16's high 156.69; ADR 7.8%).
+  Then: **"drop the 200 sma rule for gob, go live"**.
+- **LIVE (the user's "go live", Sat Dec 19 ~7:30 PM ET; main 62273f4; tested first on test/gob-no-200sma, `gapbasedry`
+  run 50558351918)**: settings "GAP OUT OF BASE" above_sma200 false (screens.py gap_base keeps the switch). The rules
+  changed, so the scanner.yml lists_only run 50559276926 rebuilt GOB from the last 120 sessions: 35 hold; **on**: APP FN
+  JBL MTSI NRG RMBS SANM SHAZ SITM VIAV WOLF; **off: CSCO** (the rebuild uses today's ADR rule, $1T+ only at 3.5%; CSCO
+  had 3.67% on Dec 3): asked, the user: "Let CSCO drop". Shown 12: ANRO FN MTSI NRG RMBS SHAZ SITM VIAV (Dec 17), SANM
+  (Dec 16), ATEN, KOD, CDNA; APP JBL WOLF on 1-EP/GAP (higher wins). Workbook re-run (row "GOB = gap out of base");
+  the page's rules box reads the setting; "About these lists" wording fixed. Public page checked: GOB (12), SITM's row,
+  0 errors. No 2-year check (a list rule), no Launches rebuild, alerts unchanged (the GAP OUT OF BASE alert never had a
+  200 SMA rule).
+
 ## Status at the end of the session "Radar: event & news read-through flaws - BB, MU (Dec 18)" (Fri Dec 18 - Sat Dec 19 2026; session_01PkbDajNktymAs8d1a86CvM)
 
 - **Asked (Fri Dec 18, ~5 PM ET)**: "Some isues flaws i see event and news read through..1#bb is no where,2#mu readung
