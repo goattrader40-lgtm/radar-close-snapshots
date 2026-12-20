@@ -109,10 +109,11 @@ class Stock:
           a real gap      (gap_holds) the day's LOW stays over the high of the day before: the gap is not filled (the user,
                           Dec 19 2026: "low cant touch previous days high", AVGO Dec 17 2026: opened 369.91, low 368.00,
                           under Dec 16's high 368.52: not a real gap; CSCO Dec 3: low 104.93 over Dec 2's high 101.95)
-          the close       over the base high, above the 200 SMA ("above 200 sma"; no 200 SMA yet = no), and the standard list
+          the close       over the base high, and the standard list
                           rules at this close ($10+, market cap, 700K+ shares and $20M+ a day, ADR 4%+ or 3.5%+ for a $1T+
                           company (CSCO came on at 3.67% under the $100B+ rule of Dec 12-19 2026), over the 50 EMA, 30%+ over the 52-week low)
-        No volume rule ("no volume requirement") and no gap size."""
+        No volume rule ("no volume requirement") and no gap size. No 200 SMA rule (above_sma200 false; the user, Dec 20 2026:
+        "drop the 200 sma rule for gob", SITM Dec 17 2026: closed 176.80 under its 200 SMA 184.5, every other rule met)."""
         G = cfg["screeners"].get("GAP OUT OF BASE")
         if not G or i < G["base_days"] + 1:
             return None
