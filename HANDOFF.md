@@ -344,6 +344,23 @@ alone.
   **Open**: the backup for the open (above); whether the short words should also apply outside packed checks;
   reading more than 5 gaps out of base in a group.
 
+- **LIVE Sun Dec 20 2026 (the user: "ok build it test and go live"): the backup for the open check (radar/live.py
+  fill_opens, STALE_TOL 0.3).** Saturday's fix waited for the 1-minute chart, and at 9:31 it often has no bar yet:
+  Dec 4-18, 48 of 78 real early gaps and 10 of 15 gaps out of base (moving 3%+) had no first bar at 9:31 (their open
+  came from the quote; PD Dec 4, RBLX / SHOP / FFIV Dec 7, CHTR Dec 8). So Saturday's version moved real 9:31 alerts
+  to 9:32 or later (replay: 41 of 70 real early gaps and 9 of 26 gaps out of base waited). The user doubted it ("it
+  cant be real check it"): checked alert by alert from the logs. Now, for a 4%+ gap with no 1-minute bar yet: Yahoo's
+  daily chart (5 days); its bar of today, else the quote's open, is used at once unless it is within 0.3% of the last
+  session's official open (= yesterday's stale open: ELF 121.53). The first 1-minute bar's open is NOT used for that
+  check: a NYSE stock's first bar can differ from its official open (MOD Dec 7: 203.00 vs 207.76). Replay Dec 4-18
+  (the real code, a fake Yahoo from the cached bars): 41 false gaps blocked, 70 of 70 real early gaps and 26 of 26
+  gaps out of base at their minute; with no 1-minute bar for anyone, 69 of 70 (TTAN Dec 4 opened at Dec 3's open by
+  chance: waits a minute). 19 edge-case tests pass. The 10 borderline gaps (official open +3.7 to +4.6%, the quote's
+  first print 5%+) fire as before Saturday. Each decision is written to opens.json on radar-data, key "backup":
+  {SYM: [time, open, "kept" / "yesterday's" / "no daily chart"]}. **Not testable on a weekend**: Yahoo's live quote at
+  9:31 (this session cannot log in to Yahoo's quote). **To check Mon Dec 21**: opens.json "backup" entries; that the
+  9:31 early gaps and gaps out of base came at 9:31 and none on yesterday's open.
+
 ## The user's ground rules
 
 1. **No change without an explicit go.** Explain the reasoning first and get it agreed ("dont do anything without
