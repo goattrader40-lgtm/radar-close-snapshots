@@ -137,11 +137,23 @@ def yahoo_pm_quotes(syms):
     ymap, out, today = {yahoo_sym(s): s for s in syms}, {}, datetime.datetime.now(NY).date()
     keys = list(ymap)
     for i in range(0, len(keys), 150):
-        q = urllib.parse.urlencode({"symbols": ",".join(keys[i:i + 150]), "crumb": y.crumb, "fields": "preMarketPrice,preMarketTime"})
-        try:
-            res = json.loads(y.get("https://query2.finance.yahoo.com/v7/finance/quote?" + q))["quoteResponse"]["result"]
-        except Exception as e:
-            print(f"yahoo quote: {e}", file=sys.stderr)
+        res = None
+        for attempt in range(2):
+            q = urllib.parse.urlencode({"symbols": ",".join(keys[i:i + 150]), "crumb": y.crumb, "fields": "preMarketPrice,preMarketTime"})
+            try:
+                res = json.loads(y.get("https://query2.finance.yahoo.com/v7/finance/quote?" + q))["quoteResponse"]["result"]
+                break
+            except urllib.error.HTTPError as e:      # the day's saved login refused: one fresh login a run (radar/live.py Yahoo)
+                if e.code in (401, 403) and attempt == 0 and not y.relogged:
+                    y.relogged = True
+                    if y.fresh(force=True):
+                        continue
+                print(f"yahoo quote: {e} ({y.why})", file=sys.stderr)
+                break
+            except Exception as e:
+                print(f"yahoo quote: {e}", file=sys.stderr)
+                break
+        if res is None:
             continue
         for r in res:
             p, tm = r.get("preMarketPrice"), r.get("preMarketTime")

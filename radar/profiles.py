@@ -52,7 +52,7 @@ def main():
     retried = 0
     if failed and len(failed) <= RETRY_MAX:           # a burst of failures (rate limit, expired crumb): once more, slowly
         time.sleep(30)
-        y.login()
+        y.fresh()                                     # a new login, not the day's saved one (radar/live.py Yahoo)
         for s in failed:
             _, v = one(s, tries=1); retried += 1
             if v: rows[s] = v

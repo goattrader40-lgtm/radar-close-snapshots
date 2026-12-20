@@ -67,7 +67,7 @@ def main():
     ymap = {yahoo_sym(s): s for s in syms}
     y = Yahoo()
     if not y.login():
-        sys.exit("fast: no Yahoo crumb")
+        sys.exit(f"fast: no Yahoo crumb ({y.why})")
     rows = {}
     got = y.quotes(list(ymap))
     opened = fill_opens(y, got, now)                    # the movers' opens from the chart in the first 20 minutes (NYSE)

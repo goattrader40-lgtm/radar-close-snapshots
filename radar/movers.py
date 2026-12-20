@@ -84,7 +84,7 @@ def main():
         ymap = {yahoo_sym(s): s for s in syms}
         y = Yahoo()
         if not y.login():
-            sys.exit("movers: no Yahoo crumb")
+            sys.exit(f"movers: no Yahoo crumb ({y.why})")
         for k, v in y.quotes(list(ymap)).items():
             s = ymap.get(k)
             if not s:

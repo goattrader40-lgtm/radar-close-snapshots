@@ -29,32 +29,103 @@ def yahoo_sym(s):
     return s.replace("/", "-").replace(".", "-")
 
 
+# ONE YAHOO LOGIN A DAY (the user, Dec 20 2026: "Look into Yahoo login", then "Build all and go live"). Every run logged in
+# afresh (the cookie, then the crumb): the 1-minute checks and the movers' read every minute, the live update every 5,
+# about 150 logins by noon. Yahoo refused the login Dec 16 9:34-10:24 and Dec 17 9:38-11:54 (on and off; never on the 8
+# mornings Dec 4-15 nor Dec 18), the two busiest gap mornings: the 1-minute checks stopped ("fast: no Yahoo crumb"), the
+# live update fell back to the slower per-stock charts, and JBL's POWER DAY came at 9:45 instead of 9:35. Its charts kept
+# answering. So a login that works is kept for the day in SESSION_DIR (the cookie and the crumb; on the runner only,
+# never published) and every run reuses it; a fresh login only when there is none of today or Yahoo refuses the saved
+# crumb (401 / 403), and at most one every RELOGIN_GAP seconds after a failed one. A failure says Yahoo's answer (why).
+SESSION_DIR = "/tmp/radar/yahoo"
+RELOGIN_GAP = 120
+
+
 class Yahoo:
-    def __init__(self):
-        self.jar = http.cookiejar.CookieJar()
+    def __init__(self, session_dir=SESSION_DIR):
+        self.jar = http.cookiejar.LWPCookieJar()
         self.op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.jar))
         self.op.addheaders = [("User-Agent", UA), ("Accept", "*/*"), ("Accept-Language", "en-US,en;q=0.9")]
         self.crumb = None
+        self.dir = session_dir
+        self.why = ""                 # how this run got its login, or why it has none
+        self.relogged = False
 
     def get(self, url, timeout=25):
         with self.op.open(url, timeout=timeout) as r:
             return r.read()
 
+    def _paths(self):
+        return os.path.join(self.dir, "session.json"), os.path.join(self.dir, "cookies.lwp")
+
+    def _state(self):
+        try:
+            return json.load(open(self._paths()[0]))
+        except Exception:
+            return {}
+
+    def _write(self, st, cookies=False):
+        try:
+            os.makedirs(self.dir, exist_ok=True)
+            sp, cp = self._paths()
+            if cookies:
+                self.jar.save(cp + ".tmp", ignore_discard=True, ignore_expires=True)
+                os.replace(cp + ".tmp", cp)
+            json.dump(st, open(sp + ".tmp", "w"))
+            os.replace(sp + ".tmp", sp)
+        except Exception as e:
+            print(f"yahoo: the login was not saved: {e!r}", file=sys.stderr)
+
     def login(self):
+        """today's saved login if there is one, else a fresh one (fresh())"""
+        st, today = self._state(), datetime.datetime.now(NY).date().isoformat()
+        if st.get("date") == today and st.get("crumb"):
+            try:
+                self.jar.load(self._paths()[1], ignore_discard=True, ignore_expires=True)
+                self.crumb = st["crumb"]
+                self.why = f"reused (logged in at {st.get('saved_at', '?')})"
+                return True
+            except Exception:
+                pass
+        return self.fresh()
+
+    def fresh(self, force=False):
+        """a new login (the cookie, then the crumb), saved for the day's other runs; not when one failed less than
+        RELOGIN_GAP seconds ago (force: not when any was made that recently)"""
+        st, now = self._state(), datetime.datetime.now(NY)
+        last = st.get("tried_ts") or 0
+        if now.timestamp() - last < RELOGIN_GAP and (force or not st.get("ok")):
+            self.why = f"no new login: the last try was {now.timestamp() - last:.0f} s ago ({st.get('error') or 'ok'}); next after {RELOGIN_GAP} s"
+            return False
+        errs = []
+        self.jar.clear()
         for url in ("https://fc.yahoo.com/", "https://finance.yahoo.com/"):
             try:
                 self.get(url, 15)
             except urllib.error.HTTPError:
                 pass          # fc.yahoo.com answers 404 but still sets the cookie
-            except Exception:
+            except Exception as e:
+                errs.append(f"{url.split('/')[2]}: {str(e)[:80]}")
                 continue
             try:
                 c = self.get("https://query2.finance.yahoo.com/v1/test/getcrumb", 15).decode().strip()
                 if c and "<" not in c and len(c) < 40:
                     self.crumb = c
+                    self.why = f"fresh login at {now:%H:%M:%S}"
+                    self._write({"date": now.date().isoformat(), "saved_at": f"{now:%H:%M:%S}", "tried_ts": now.timestamp(),
+                                 "ok": True, "crumb": c, "error": ""}, cookies=True)
                     return True
-            except Exception:
-                pass
+                errs.append(f"crumb: an odd answer {c[:40]!r}")
+            except urllib.error.HTTPError as e:
+                try:
+                    body = e.read()[:120].decode(errors="replace")
+                except Exception:
+                    body = ""
+                errs.append(f"crumb: HTTP {e.code} {body}".strip())
+            except Exception as e:
+                errs.append(f"crumb: {str(e)[:80]}")
+        self.why = "login refused: " + "; ".join(errs)[:300]
+        self._write({"date": now.date().isoformat(), "tried_ts": now.timestamp(), "ok": False, "crumb": "", "error": self.why})
         return False
 
     def quotes(self, syms):
@@ -62,9 +133,9 @@ class Yahoo:
         out = {}
         for i in range(0, len(syms), BATCH):
             chunk = syms[i:i + BATCH]
-            q = urllib.parse.urlencode({"symbols": ",".join(chunk), "crumb": self.crumb,
-                                        "fields": "regularMarketPrice,regularMarketChangePercent,regularMarketVolume,regularMarketTime,regularMarketOpen,earningsTimestamp,regularMarketDayHigh"})
             for attempt in range(3):
+                q = urllib.parse.urlencode({"symbols": ",".join(chunk), "crumb": self.crumb,
+                                            "fields": "regularMarketPrice,regularMarketChangePercent,regularMarketVolume,regularMarketTime,regularMarketOpen,earningsTimestamp,regularMarketDayHigh"})
                 try:
                     res = json.loads(self.get("https://query2.finance.yahoo.com/v7/finance/quote?" + q))["quoteResponse"]["result"]
                     for r in res:
@@ -75,6 +146,15 @@ class Yahoo:
                                                 r.get("regularMarketVolume"), r.get("regularMarketTime"), round(op, 4) if op else None,
                                                 r.get("earningsTimestamp"), round(hi, 4) if hi else None]
                     break
+                except urllib.error.HTTPError as e:
+                    # the saved crumb refused (401 / 403): one fresh login a run, then the batch again
+                    if e.code in (401, 403) and not self.relogged:
+                        self.relogged = True
+                        if self.fresh(force=True):
+                            continue
+                    if attempt == 2:
+                        print(f"quote batch {i // BATCH} failed: {e} ({self.why})", file=sys.stderr)
+                    time.sleep(2 * (attempt + 1))
                 except Exception as e:
                     if attempt == 2:
                         print(f"quote batch {i // BATCH} failed: {e}", file=sys.stderr)
@@ -318,7 +398,7 @@ def main():
     json.dump({"saved_at": now.isoformat(timespec="seconds"), "date": now.date().isoformat(), "session": session,
                "n": len(rows), "source": source, "open_from_chart": sorted(ymap.get(k[0], k[0]) for k in opened), "rows": rows},
               open(out_p, "w"), separators=(",", ":"))
-    print(json.dumps({"saved_at": now.isoformat(timespec="seconds"), "session": session, "quotes": len(rows),
+    print(json.dumps({"saved_at": now.isoformat(timespec="seconds"), "session": session, "quotes": len(rows), "yahoo": y.why,
                       "with_rvol": sum(1 for v in rows.values() if v[4] is not None), "volume_corrected": fixed,
                       "of": len(ymap), "source": source}))
 
