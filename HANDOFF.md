@@ -361,6 +361,33 @@ alone.
   9:31 (this session cannot log in to Yahoo's quote). **To check Mon Dec 21**: opens.json "backup" entries; that the
   9:31 early gaps and gaps out of base came at 9:31 and none on yesterday's open.
 
+- **LIVE Sun Dec 20 2026 (the user: "ok go"): the voice words (docs/index.html gobSay, packSay, packedParts, hvePart /
+  hveSay, announce).** The user on the Dec 16 replay: "931: reading before is better come on, so i know automatically
+  its important one, gap out of base doesnt really shows importance"; "935: alks hve 30 times doesnt mean much, if its
+  power day or episodic pivot day ... right wording: power day flex, above 1month close then volume"; "overall 931 read
+  out and 935 before better than new one, but too much wording"; "bb was earnings one, it has to state that"; "when
+  something becoming hve, we need even separate alert read out for that ... it would say xene on pace for hve"; "then
+  when hve confirmed we need another alert as we have it"; "sometime on pace hve is around 935 or 940".
+  1. 9:31-9:34: "Power gap on news, W O L F, above 1 month high. E P gap, M T S I, above 1 month high. Gap out of base,
+     C D N A, above 1 month high. 5 more" (power gaps, EP gaps, plain gaps out of base; 1M high before 1M close; no
+     volume; at most 5; below 1M not read; early heads-ups alone stay silent; JBL Dec 16 was an early heads-up only).
+  2. Packed checks: kind first, on earnings / news (packCat, now for every line), ticker, 1M level for power day / EP,
+     volume: "Power day on news, X E N E, above 1 month high, 140 times", "Breakout on earnings, B B, 6.8 times".
+  3. HVE: a line of its own first, in its old words ("On pace for highest volume ever, A L K S"; "H V E confirmed, F R V
+     O, 6.3 times": volume only without another line), also when merged with another alert, at any time of day; not
+     counted in the 5. Before: merged with a power day = power day only (FRVO Dec 16); Dec 19-20 "A L K S, H V E, 30
+     times". (I first presented the HVE line as new; the user: "we already had hve like that": only the merged case was.)
+  Replay (0 page errors), Dec 16 9:35: "On pace for highest volume ever, F R V O. On pace for highest volume ever, A L K
+  S. Power day on news, X E N E, above 1 month high, 140 times. Power day on news, A L K S, ... 30 times. Power day on
+  news, F R V O, ... 8.4 times. Power day, F L E X, above 1 month close, 4.8 times. E P, S A N M, above 1 month high,
+  2.5 times. 10 more." Dec 16 9:45 "Power day on earnings, J B L, ..."; Dec 18 NTSK moved to a quiet 9:49 check: "On
+  pace for highest volume ever, N T S K. E P, pattern breakout, N T S K, Base top, 37.70, ...". Non-packed checks keep
+  their full words (open: the user said "too much wording" about them too).
+- **Found, not fixed (to propose): Yahoo refused the job's login (crumb)** Dec 16 9:34-10:24 and Dec 17 9:38-11:54 (on
+  and off; none Dec 18): the 1-minute checks (fast.py) stopped ("fast: no Yahoo crumb") and the 5-minute live job fell
+  back to per-stock charts ("source": "yahoo chart"). JBL Dec 16 (+21% gap on earnings, power-day early gap at 9:31) got
+  its POWER DAY only at 9:45, most likely because the fallback had no open for it at 9:35 / 9:40. Not in any earlier note.
+
 ## The user's ground rules
 
 1. **No change without an explicit go.** Explain the reasoning first and get it agreed ("dont do anything without
