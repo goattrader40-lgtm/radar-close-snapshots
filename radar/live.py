@@ -120,6 +120,7 @@ def chart_open(res):
 
 GAP_CHECK = 4.0    # the gap (%, either way) from which the quote's open must be confirmed by today's 1-minute chart until 9:50
 GAP_LIMIT = 60     # ... and how many such opens a run asks the chart for, on top of the movers'
+STALE_TOL = 0.3    # %: an open this close to the last session's official open is taken for that session's (the backup)
 
 
 def quote_gap(v):
@@ -143,15 +144,26 @@ def fill_opens(y, got, now, limit=80, cache_p="/tmp/radar/out/opens.json"):
     $121.53 over Dec 10's close $113.82, the real open $114.51 = +0.6%; KVYO "+9.7%" was -0.9%; 40 of the 122 early gap
     heads-ups of Dec 4-18 were such). A stock that fell hard the day before then shows a big gap while it is flat, so the
     3% rule above never looked at it. So until 9:50 an open that shows a gap of GAP_CHECK%+ either way counts only once
-    today's 1-minute chart gives it (up to GAP_LIMIT more chart calls a run, the biggest gaps first); until then the
-    stock has no open (None: no gap alert, the next minute's run asks again)."""
+    today's 1-minute chart gives it (up to GAP_LIMIT more chart calls a run, the biggest gaps first).
+
+    The backup when that chart has no bar of today yet (the user, Dec 20 2026: "ok build it test and go live"; Dec 4-18 the
+    1-minute chart had no first bar at 9:31 for 48 of 78 real early gaps and 10 of 15 gaps out of base moving 3%+, e.g.
+    CHTR Dec 8, so waiting for it moved a real 9:31 alert to 9:32 or later): Yahoo's daily chart of the stock (5 days).
+    Its bar of today, if there is one, else the quote's open, is taken unless it is within STALE_TOL% of the LAST
+    SESSION's official open, the daily chart's bar before today: then it is that session's open (ELF Dec 11: 121.53 =
+    Dec 10's open) and the stock has no open yet (None: no gap alert, the next minute's run asks again). An open taken
+    this way is not kept for the day: the 1-minute chart's replaces it once it answers. No daily chart, or no session
+    before today in it: no open yet. Dec 4-18: the 41 false early gaps still blocked, 69 of the 70 real ones on time
+    (TTAN Dec 4 opened at Dec 3's open, $76.54 / $76.55: it waits for the 1-minute chart). Each decision is written
+    to the opens file (cache_p, "backup": {symbol: [time, the open, "kept" / "yesterday's" / "no daily chart"]})."""
     if not ((now.hour, now.minute) >= (9, 30) and now.hour < 16):
         return []
     try:
-        cache = json.load(open(cache_p))
-        cache = cache["opens"] if cache.get("date") == now.date().isoformat() else {}
+        raw = json.load(open(cache_p))
+        raw = raw if raw.get("date") == now.date().isoformat() else {}
     except Exception:
-        cache = {}
+        raw = {}
+    cache, blog = dict(raw.get("opens") or {}), dict(raw.get("backup") or {})
     for k, v in got.items():
         if k in cache:
             v[4] = cache[k]
@@ -173,19 +185,43 @@ def fill_opens(y, got, now, limit=80, cache_p="/tmp/radar/out/opens.json"):
         except Exception:
             pass
         return None
+    def day_opens(ysym):
+        """(today's open, the last session's open) from Yahoo's daily chart; (None, None) when it does not answer"""
+        try:
+            r = json.loads(y.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ysym)}?range=5d&interval=1d", 15))["chart"]["result"][0]
+            rows = [(datetime.datetime.fromtimestamp(t, NY).date(), o) for t, o in zip(r.get("timestamp") or [], r["indicators"]["quote"][0].get("open") or []) if o]
+            prev = [o for d, o in rows if d < now.date()]
+            return next((o for d, o in rows if d == now.date()), None), (prev[-1] if prev else None)
+        except Exception:
+            return None, None
     done = []
     with cf.ThreadPoolExecutor(8) as pool:
         for k, o in zip(todo, pool.map(first_open, todo)):
             if o:
                 done.append((k, got[k][4], o))
                 got[k][4] = cache[k] = o
+    asked = set(todo)
+    back = [k for k in check if k not in cache and k in asked]             # a big gap the 1-minute chart has no bar for yet
+    hm = f"{now:%H:%M}"
+    with cf.ThreadPoolExecutor(8) as pool:
+        for k, (t_open, y_open) in zip(back, pool.map(day_opens, back)):
+            o = t_open or got[k][4]
+            if not o or not y_open:
+                got[k][4] = None
+                blog[k] = [hm, o, "no daily chart"]
+            elif abs(o / y_open - 1) * 100 <= STALE_TOL:
+                got[k][4] = None                                # the last session's open: no open yet
+                blog[k] = [hm, o, "yesterday's"]
+            else:
+                got[k][4] = round(o, 4)                         # today's: kept for this run only
+                blog[k] = [hm, o, "kept"]
     for k in check:
-        if k not in cache:
-            got[k][4] = None                                    # a big gap the chart has not confirmed: no open yet
-    if done:
+        if k not in cache and k not in back:
+            got[k][4] = None                                    # over the run's limit: no open yet, the next run asks again
+    if done or back:
         try:
             os.makedirs(os.path.dirname(cache_p), exist_ok=True)
-            json.dump({"date": now.date().isoformat(), "opens": cache}, open(cache_p, "w"))
+            json.dump({"date": now.date().isoformat(), "opens": cache, "backup": blog}, open(cache_p, "w"))
         except Exception:
             pass
     return done
