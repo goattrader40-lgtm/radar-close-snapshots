@@ -399,10 +399,32 @@ alone.
   2.5 times. 10 more." Dec 16 9:45 "Power day on earnings, J B L, ..."; Dec 18 NTSK moved to a quiet 9:49 check: "On
   pace for highest volume ever, N T S K. E P, pattern breakout, N T S K, Base top, 37.70, ...". Non-packed checks keep
   their full words (open: the user said "too much wording" about them too).
-- **Found, not fixed (to propose): Yahoo refused the job's login (crumb)** Dec 16 9:34-10:24 and Dec 17 9:38-11:54 (on
-  and off; none Dec 18): the 1-minute checks (fast.py) stopped ("fast: no Yahoo crumb") and the 5-minute live job fell
-  back to per-stock charts ("source": "yahoo chart"). JBL Dec 16 (+21% gap on earnings, power-day early gap at 9:31) got
-  its POWER DAY only at 9:45, most likely because the fallback had no open for it at 9:35 / 9:40. Not in any earlier note.
+- **LIVE Sun Dec 20 2026 (the user: "Build all and go live"): E P in every read-out, short words in quiet checks,
+  one Yahoo login a day.**
+  1. **E P (docs/index.html packSay):** the user: "ep important it has to be in read out!!!". A stock of the 1-EP/GAP
+     list says "E P" first in every read-out, packed or quiet: Dec 18 9:35 "E P, base top, F T N T, 5 times" (the
+     packed lines of Dec 19-20 had lost it); a line that already starts with E P (EP, E P pullback buy, E P retest)
+     does not say it twice.
+  2. **Quiet checks (docs/index.html quietSay, announce):** the user: "i dont need long words ... BASE TOP, GEO, VOLUME
+     4.1 TIMES. BASE 9 DAYS. in quite times is good". A buy in a check that is not packed: kind, on earnings / news,
+     ticker, "volume N times", "base N days" (and "flat base" for a gap out of base on one): Dec 18 9:41 "Base top, G E
+     O, volume 4.1 times, base 9 days" (was "Pattern breakout, G E O, Base top, 35.00, volume 4.1 times, base 9
+     days"); 9:42 "E P, bull flag, C H Y M, volume 5.4 times, base 6 days". Heads-ups, HVE lines, shorts, group lines
+     and lines without a volume keep their words; the order and "and N more" stay. Legend and rules workbook updated.
+  3. **Yahoo login (radar/live.py class Yahoo; fast.py, movers.py, pmlive.py, profiles.py).** Found in the Actions logs:
+     Yahoo refused the job's login (crumb) Dec 16 9:34-10:24 (68 times) and Dec 17 9:38-11:54 (136 times), none Dec
+     4-15 or Dec 18: fast.py stopped ("fast: no Yahoo crumb"), live.py fell back to per-stock charts ("source": "yahoo
+     chart"); JBL Dec 16 (+21% gap on earnings) got its POWER DAY only at 9:45, most likely because the fallback had
+     no open for it at 9:35 / 9:40. Cause (most likely): every run logged in fresh, about 150 logins by noon. Now the
+     first login of the day saves the crumb and cookies in /tmp/radar/yahoo (the job's temp folder, never published)
+     and every later run reuses them; a quote call refused with 401/403 gets one fresh login and a retry (also the
+     pre-market quotes); a failed login waits 2 minutes before the next try (RELOGIN_GAP 120); the failure keeps
+     Yahoo's answer (HTTP code and text). live.py's log line has "yahoo": "reused (logged in at ...)" / "fresh login
+     at ..." / "login refused: ..."; fast and movers print the reason when they stop. 10 tests against a simulated
+     Yahoo pass (reuse, 50 runs 0 logins, rotated crumb, 429, the 2-minute wait, new day, broken file). **Not testable
+     from this session** (it cannot reach Yahoo's login): **check Mon Dec 21** in live's log that "yahoo" says reused
+     and that no "no Yahoo crumb" appears. Still open: if Yahoo refuses anyway, the 1-minute checks still stop (no
+     chart fallback in fast.py).
 
 ## The user's ground rules
 
