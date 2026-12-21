@@ -1060,8 +1060,11 @@ def find_start(live, doc, now, sent=()):
         rc = w[9] if len(w) > 9 else None
         # up 1 ADR+, or up 4%+ with 0.8 ADR+ (the user, Nov 15 2026: ZETA Nov 9, TTEK Oct 15; the rules come with launch.json)
         move = chg >= R.get("start_adr", 1) * adr or ("start_pct" in R and chg >= max(R["start_pct"], R.get("start_pct_adr", 0.8) * adr))
-        # a reclaim start needs 1x+ volume (reclaim_rv, the user Dec 3 2026), a regular start 0.8x+
-        if not (price > e21 and move and rv >= (R.get("reclaim_rv", 1) if rc else R.get("start_rv", 1)) and price > (red or 0)):
+        # a reclaim start needs 1x+ volume (reclaim_rv, the user Dec 3 2026), a regular start 0.8x+. The volume is your START
+        # DAYS number (launch.json rules list_start_rv: the box over the START DAYS table, the user Dec 21 2026; 0.8 until
+        # changed), so the alert and the table agree; a reclaim start needs the higher of it and 1x, as in the scan
+        srv = R.get("list_start_rv", R.get("start_rv", 1))
+        if not (price > e21 and move and rv >= (max(R.get("reclaim_rv", 1), srv) if rc else srv) and price > (red or 0)):
             continue
         orh, low = opening_range_high(sym), chart_low_today(sym)
         if not orh or not low or not price > orh or (hi and price < (hi + low) / 2):
@@ -1664,12 +1667,12 @@ def low52_of(launch_p):
     return _LOW52
 
 
-def over_low52(sym, live, low):
-    """True when the stock trades 30%+ over its 52-week low (or there is no low to check: a new listing, a summary)"""
+def over_low52(sym, live, low, pct=MIN_OVER_LOW52):
+    """True when the stock trades 30%+ (pct) over its 52-week low (or there is no low to check: a new listing, a summary)"""
     lo, q = low.get(sym), (live.get("rows") or {}).get(sym)
     if not lo or not q or not q[0]:
         return True
-    return q[0] >= lo * (1 + MIN_OVER_LOW52 / 100)
+    return q[0] >= lo * (1 + pct / 100)
 
 
 def still_holds(key, title, found_keys, live, doc, memo):
@@ -3574,7 +3577,10 @@ def main():
         except Exception as e:                          # never at the cost of the other alerts
             print(f"blow-off short alerts: {e!r}", file=sys.stderr)
     # your rule for every alert (Nov 3 2026): the price at least 30% over the 52-week low, checked when it fires
-    found = [a for a in found if over_low52(a[0].split(":")[0], live, low52_of(launch_p))]
+    # (the START DAY alert: your START DAYS number, launch.json rules list_start_low52, 30 until you change it in the box over
+    # the START DAYS table; the user, Dec 21 2026. Every other alert keeps 30%)
+    start_low = (doc.get("rules") or {}).get("list_start_low52", MIN_OVER_LOW52)
+    found = [a for a in found if over_low52(a[0].split(":")[0], live, low52_of(launch_p), start_low if a[0].endswith(":start") else MIN_OVER_LOW52)]
     # 3-SETUPS triggers only over the 200 SMA (the user, Nov 3 2026: ECHO's base top 100.90 under its 200 SMA 106.63)
     low52_of(launch_p)
     # not for a START DAYS stock followed under its 200 SMA after its breakout over the 21 / 50 EMA and the 1-month high

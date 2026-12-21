@@ -224,6 +224,46 @@ L = dict(off_200=2, bo_adr=0, bo_rv=1, leg_adr=1.25, flag_adr_min=1.25, flag_adr
          adr_look=63, stall=1, stall_adr=1, stall_pull=1.5, stall_look=5, churn=1, churn_days=10, churn_n=2,
          reset=1, reset_look=60, reset_highs=3, reset_range=0.6, whip=1, whip_n=10, whip_look=60)
 STATUS = {2: "Leading", 1: "Turning up", 0: "Not trending"}
+# YOUR START DAYS NUMBERS (the user, Dec 21 2026: "add change for 52w low as well ... if i change it along with rvol moving
+# forward it would get those as well, either increase or decrease"): the START DAYS list's own minimum volume and minimum %
+# over the 52-week low, saved from the portal (setups/picks.json "start_rule" {rv, low52}; the boxes over the START DAYS table)
+# and read here by every scan. They start as the rule's numbers (start_rv 0.8, min_above_low52 30). ONLY the START DAYS list and
+# what reads it: the table, the START DAY alert (start_watch; radar/alerts.py reads both numbers from launch.json rules), the
+# names START DAYS gives 3-SETUPS and the other boxes' "my lists". NOT Launches: the "start <date>" under a launch, the new
+# trend start after a reset and every other list and alert keep 0.8x and the 30% rule. A reclaim start keeps reclaim_rv 1x (or
+# your volume when it is higher). AVGO Dec 11 2026 (+8.7% on 1.9x, 350.80 over its 21 EMA 327.13, 26.2% over its low 278.00):
+# no start day at 30%, a start day at 25%
+L.update(list_start_rv=L["start_rv"], list_start_low52=L["min_above_low52"])
+LIST_RULE = [False]         # True while the START DAYS list is read with numbers that differ from the rule's (list_rule)
+
+
+def list_rule(fn):
+    """the function reads the START DAYS list: the start-day tests inside it use your numbers (list_start_rv, list_start_low52).
+    With the rule's own numbers nothing changes (the same tests, the same cache)"""
+    def run_(*a, **k):
+        was = LIST_RULE[0]
+        LIST_RULE[0] = (L["list_start_rv"], L["list_start_low52"]) != (L["start_rv"], L["min_above_low52"])
+        try:
+            return fn(*a, **k)
+        finally:
+            LIST_RULE[0] = was
+    run_.__name__, run_.__doc__ = fn.__name__, fn.__doc__
+    return run_
+
+
+def start_rule_of(path):
+    """your START DAYS numbers (setups/picks.json "start_rule": {"rv": 0.8, "low52": 30}), or {} (none saved, unreadable, or a
+    number out of range: the rule's numbers then). rv 0.1 to 20 (x the 20-day average), low52 0 to 500 (% over the 52-week low)"""
+    try:
+        r = json.load(open(path)).get("start_rule") or {}
+        out = {}
+        if isinstance(r.get("rv"), (int, float)) and not isinstance(r.get("rv"), bool) and 0.1 <= r["rv"] <= 20:
+            out["list_start_rv"] = float(r["rv"])
+        if isinstance(r.get("low52"), (int, float)) and not isinstance(r.get("low52"), bool) and 0 <= r["low52"] <= 500:
+            out["list_start_low52"] = float(r["low52"])
+        return out
+    except Exception:
+        return {}
 # settings.json "launch". ADR: min_adr 4%+; only a company of big_mcap_b $ billions or more ($1T+) big_min_adr 3.5%+ (the
 # user, Dec 19 2026: "to get any watchlist it has to be 4% adr even big companies... the wl we have and in launches as
 # well", then "you can only do exception for 1t+ companies for 3.5% adr"; Dec 12-19 2026 every $100B+ company: "only if
@@ -317,7 +357,7 @@ class Arr:
         avgv20, dv20 = roll_mean(v, 20), roll_mean(c * v, 20) / 1e6
         self.liq_noadr = np.array([c[i] >= LQ["min_price"] and avgv20[i] >= LQ["min_avg_vol_20d"]
                                    and dv20[i] >= LQ["min_dollar_vol_20d_millions"] for i in range(n)])
-        self._sr = {}
+        self._sr, self._sr_l = {}, {}           # the start-day tests' memo: the rule's numbers, and your START DAYS numbers (list_rule)
         big = bool(LQ.get("big_mcap_b")) and (getattr(st, "mcap", None) or 0) >= LQ["big_mcap_b"] * 1e9
         ma = LQ.get("big_min_adr", LQ["min_adr"]) if big else LQ["min_adr"]     # 4%+, a $1T+ company 3.5%+ (Dec 19 2026)
         self.liquid20 = self.liq_noadr & (st.adr >= LQ.get("rank_min_adr", LQ["min_adr"]))   # on today's 20-day ADR, 3.5%: the group ranking keeps this one
@@ -447,10 +487,11 @@ class Arr:
     def start_raw(self, i):
         """the start day's own tests, without "the first one" (Nov 13 2026: the close over the 21 EMA, the 50 EMA not needed; after
         a downtrend; not inside a violent red candle). A later such day is the confirmation, or the reset start (AMD Sep 8 2026)"""
-        if i in self._sr:
-            return self._sr[i]
+        sr = self._sr_l if LIST_RULE[0] else self._sr
+        if i in sr:
+            return sr[i]
         ok = bool(self.start_down(i) and self.start_base(i))
-        self._sr[i] = ok
+        sr[i] = ok
         return ok
 
     def start_down(self, i):
@@ -463,18 +504,21 @@ class Arr:
         """the start day's own tests but "after a downtrend" (start_down): liquid, the volume, the day before under the 21 or the
         50 EMA, the close over the 21 EMA, no violent red candle in the way, 30% over the 52-week low, the move"""
         key = ("b", i)
-        if key in self._sr:
-            return self._sr[key]
+        sr = self._sr_l if LIST_RULE[0] else self._sr
+        if key in sr:
+            return sr[key]
         st = self.st
         c = st.c
         n = L["start_down_look"]
-        ok = bool(i >= max(self.start, n + 2) and self.liquid[i] and self.rv_start[i] >= L["start_rv"]
+        # the volume and the % over the 52-week low: the rule's (0.8x, 30%), or your START DAYS numbers while that list is read
+        rv_min, low_min = (L["list_start_rv"], L["list_start_low52"]) if LIST_RULE[0] else (L["start_rv"], L["min_above_low52"])
+        ok = bool(i >= max(self.start, n + 2) and self.liquid[i] and self.rv_start[i] >= rv_min
                   and (c[i - 1] < self.e21[i - 1] or c[i - 1] < self.e50[i - 1]) and c[i] > self.e21[i]
                   and not self.red_inside(i)
                   # your 30% rule holds for a start day too (the user, Nov 15 2026: "30% rule is the point, we are not interested
                   # in any stock close to their 52 week low; it can be below the day before but to get alerted and to get to
                   # the start table it has to pass"): the start day's CLOSE 30%+ over the 52-week low (NU Nov 13 2026: 17.9%)
-                  and c[i] >= st.low52[i] * (1 + L["min_above_low52"] / 100)
+                  and c[i] >= st.low52[i] * (1 + low_min / 100)
                   # the move: up 1 ADR+, OR up 4%+ with 0.8 ADR+ (the user, Nov 15 2026: ZETA Nov 9 2026, +4.5% on 2.2x with an
                   # ADR of 5.39% = 0.84 ADR, missed the 1 ADR alone; 4% and 0.8 ADR alone would have lost TTEK Oct 15 2026, +3.5%
                   # with a 2.8% ADR, the user's "start is 15th october after downtrend 1st day start"; "yes lets do that"). On 175
@@ -482,7 +526,7 @@ class Arr:
                   # 1 ADR rule stays; a stock moving 8% a day still needs +6.4%)
                   and ((self.start_move(i) and self.clpos[i] >= L["min_clpos"])
                        or (self.chg[i] >= L["gap_keep"] * self.gap[i] and self.gap[i] >= L["start_gap"] and st.o[i] > self.e21[i])))
-        self._sr[key] = ok
+        sr[key] = ok
         return ok
 
     def reclaim_start(self, i):
@@ -497,15 +541,16 @@ class Arr:
         Nov 23 (+14.9% on 0.76x) stays out on its volume. Only for the Start days table and the START DAY alert: Launches read
         start_day alone. A regular start day is never a reclaim start; "the first one" counts from the failure on"""
         key = ("r", i)
-        if key in self._sr:
-            return self._sr[key]
-        self._sr[key] = False           # while this day is read (failed_start looks at earlier days only)
+        sr = self._sr_l if LIST_RULE[0] else self._sr
+        if key in sr:
+            return sr[key]
+        sr[key] = False                 # while this day is read (failed_start looks at earlier days only)
         c = self.st.c
         ok = False
         if self.start_base(i) and self.rv_start[i] >= L["reclaim_rv"] and c[i - 1] < self.e21[i - 1] and not self.start_day(i):
             f = failed_start(self, i)
             ok = bool(f and not any(self.start_raw(k) and (c[k + 1:i] >= c[k - 1]).all() for k in range(f[1] + 1, i)))
-        self._sr[key] = ok
+        sr[key] = ok
         return ok
 
     def climax(self, i):
@@ -1773,6 +1818,7 @@ def reset_start(a, j):
     return rb if rb and c[j] > a.st.h[rb[4]] else None
 
 
+@list_rule
 def start_watch_of(a, i):
     """for the phone alert (radar/alerts.py find_start): what a start day TOMORROW needs from today's close (bar i), or None when
     tomorrow cannot be one: [21 EMA, 50 EMA, ADR %, the high a violent red candle of the last 5 sessions leaves to clear (0 = none),
@@ -2978,6 +3024,13 @@ def picks_of(path):
         return {}
 
 
+@list_rule
+def reclaim_of(a, k):
+    """for the START DAYS table: (the failed start's bar, the bar it failed on) when the list's start day k is a RECLAIM START, else None"""
+    return failed_start(a, k) if not a.start_day(k) and a.reclaim_start(k) else None
+
+
+@list_rule
 def newest_start(a, i):
     """the bar of the stock's NEWEST start day if it still holds at bar i (the Start days list's rule: start_listed), else
     None; an older start day does not come back when a newer one fails (the user, Nov 16 2026)"""
@@ -4341,9 +4394,11 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
                  adr_pct=fnum(st.adr[i], 1), group=gn_, group_status=STATUS.get(gs_, "No group"), launch_day=bool(a.candidate(k)),
                  on=("Launches" if s in on_l else "Launch laggards" if s in on_g else None))
         d.update(start_fields(a, k, "date"))
+        # the start day's close vs the 52-week low of that day, for the table's column and its box (the user, Dec 21 2026)
+        d["date_vs_low52_pct"] = fnum(100 * (st.c[k] / st.low52[k] - 1), 1) if st.low52[k] > 0 else None
         # a RECLAIM START (the user, Dec 3 2026: "makes sense we could have status for it showing its reclaim start to
         # differentiate it"): the failed start it follows, for the status on the page
-        f_ = failed_start(a, k) if not a.start_day(k) and a.reclaim_start(k) else None
+        f_ = reclaim_of(a, k)
         d.update(reclaim=bool(f_), reclaim_of=st.dates[f_[0]] if f_ else None, reclaim_failed=st.dates[f_[1]] if f_ else None)
         cf = next((m for m in range(k, i + 1) if st.c[m] > a.e50[m]), None)      # the confirmation: the first close over the 50 EMA
         d.update(confirmed=st.dates[cf] if cf is not None else None, over_50ema=bool(st.c[k] > a.e50[k]))
@@ -4482,6 +4537,10 @@ def main():
     a = ap.parse_args()
     global ENTRY
     ENTRY = a.entry
+    if a.picks:                                  # your START DAYS numbers (the boxes over the table), before anything reads the list
+        L.update(start_rule_of(a.picks))
+        print("START DAYS numbers: volume", L["list_start_rv"], "x,", L["list_start_low52"], "% over the 52-week low",
+              "" if (L["list_start_rv"], L["list_start_low52"]) != (L["start_rv"], L["min_above_low52"]) else "(the rule's)")
     A, groups, GS, cal, S = load(a.bars, a.stocks)
     RES_A.update(A)
     s3 = None

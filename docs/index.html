@@ -983,12 +983,15 @@
       <div class="tgr-cardhead">
         <h2>Start days</h2>
         <span class="tgr-lbl" id="ln-sd-time">—</span>
-        <button class="tgr-lite" id="ln-sd-dl" type="button" title="Saves the Start days rows on screen (the ticker search and the Vol box applied) as a file for TradingView, one section per start day: Watchlist menu → Import list">Download for TradingView</button>
+        <button class="tgr-lite" id="ln-sd-dl" type="button" title="Saves the Start days rows on screen (the ticker search and the two boxes applied) as a file for TradingView, one section per start day: Watchlist menu → Import list">Download for TradingView</button>
       </div>
       <div class="tgr-bar" id="ln-sd-set">
-        <label class="tgr-f" title="Shows only the start days whose own volume, that day, was at least this many times the 20-day average (the Vol column). A half day (a 1:00 PM close) counts at its full-day volume, as in the start-day rule: Vol × 1.86. Empty = off. Kept in this browser. Only this table and its download: no rule, alert or other list reads it">Start day Vol ≥ <input class="tgr-num" type="number" inputmode="decimal" step="0.1" min="0" id="ln-sd-rv" aria-label="Minimum volume of the start day, times its 20-day average"> ×</label>
+        <label class="tgr-f" title="The start day's own volume, that day, vs its 20-day average (the Vol column). Typing a number shows at once only the start days at or over it (a half day, a 1:00 PM close, counts at its full-day volume: Vol × 1.86). Empty = the list's rule, shown in grey. Save makes your number the list's rule">Start day Vol ≥ <input class="tgr-num" type="number" inputmode="decimal" step="0.1" min="0" id="ln-sd-rv" aria-label="Minimum volume of the start day, times its 20-day average"> ×</label>
+        <label class="tgr-f" title="How far the start day closed over the 52-week low of that day (the Over 52W low column). Typing a number shows at once only the start days at or over it. Empty = the list's rule, shown in grey. Save makes your number the list's rule: a lower number brings new names (AVGO Dec 11 2026 closed 26.2% over its low: on the list at 25%, not at 30%)">Over 52W low ≥ <input class="tgr-num" type="number" inputmode="decimal" step="1" min="0" id="ln-sd-low" aria-label="Minimum % of the start day's close over the 52-week low"> %</label>
+        <button class="tgr-lite" id="ln-sd-save" type="button" hidden title="Makes the numbers in the boxes the START DAYS rule on every device: the list is rebuilt with them in a few minutes, and every evening scan and the START DAY alert use them from then on. Only START DAYS (and what reads it: 3-SETUPS, Only my lists): Launches and every other list and alert keep 0.8× and 30%">Save as the list's rule</button>
         <span class="tgr-lbl" id="ln-sd-cnt"></span>
       </div>
+      <p class="tgr-note" id="ln-sd-rule"></p>
       <details class="tgr-legend tgr-more" data-key="startdays"><summary>What a start day is, and what takes it off the table</summary><p class="tgr-note" id="ln-sd-note"></p></details>
       <div class="tgr-scroll">
         <table class="tgr-table" id="ln-sd-table">
@@ -1003,6 +1006,7 @@
             <th class="num"><button class="tgr-th" data-sort="since" title="The price vs the start day's close">Since</button></th>
             <th class="num"><button class="tgr-th" data-sort="date_vs_hc21_pct" title="Did the start day close above the highest close of the 21 sessions before it? Yes / No, and by how much">Start day over 21D high</button></th>
             <th class="num"><button class="tgr-th" data-sort="date_vs_200_pct" title="Where the start day closed vs its 200-day SMA">vs 200 SMA</button></th>
+            <th class="num"><button class="tgr-th" data-sort="date_vs_low52_pct" title="How far the start day closed over the 52-week low of that day (the list's rule: the Over 52W low box above the table)">Over 52W low</button></th>
             <th class="num"><button class="tgr-th" data-sort="adr_pct">ADR</button></th>
             <th><button class="tgr-th" data-sort="on" title="Whether the stock is on Launches already">On</button></th>
             <th><button class="tgr-th" data-sort="group">Theme</button></th>
@@ -3939,9 +3943,10 @@ defCalc('industry_perf', {
       if (opt && opt.removeList) { doc.removed_lists = doc.removed_lists || {}; const rl = (doc.removed_lists[opt.removeList.list] = doc.removed_lists[opt.removeList.list] || {}); rl[sym] = { added: opt.removeList.added, at: nyIso() }; }
       if (opt && opt.addList) { doc.added_lists = doc.added_lists || {}; const al = (doc.added_lists[opt.addList.list] = doc.added_lists[opt.addList.list] || {}); al[sym] = { date: opt.addList.date, at: opt.addList.at }; }
       if (opt && opt.removeStart) { doc.removed_starts = doc.removed_starts || {}; doc.removed_starts[sym] = { date: opt.removeStart, at: nyIso() }; }
+      if (opt && opt.startRule) doc.start_rule = { rv: opt.startRule.rv, low52: opt.startRule.low52, at: nyIso() };     /* your START DAYS numbers (the boxes over that table) */
       if (opt && opt.removeHve) { doc.removed_hve = doc.removed_hve || {}; doc.removed_hve[sym] = { date: opt.removeHve, at: nyIso() }; }
       if (opt && opt.removeTrend !== undefined) { doc.removed_trend = doc.removed_trend || {}; doc.removed_trend[sym] = { added: opt.removeTrend, at: nyIso() }; }
-      const body = { message: (opt && opt.addList ? 'Add ' + sym + ' to ' + opt.addList.list + ' from ' + opt.addList.date : opt && opt.removeHve ? 'Remove ' + sym + ' from HVE' : opt && opt.removeStart ? 'Remove ' + sym + ' from Start days' : opt && opt.removeList ? 'Remove ' + sym + ' from ' + opt.removeList.list : opt && opt.removeTrend !== undefined ? 'Remove ' + sym + ' from TREND' : opt && opt.removeSetup ? 'Remove ' + sym + ' from 3-SETUPS' : opt && opt.remove ? 'Remove ' + sym + ' from Launches' : (on ? 'Follow ' : 'Stop following ') + sym) + ' (portal)', content: b64(JSON.stringify(doc, null, 1) + '\n'), branch: 'main' };
+      const body = { message: (opt && opt.startRule ? 'Start days rule: Vol ' + opt.startRule.rv + 'x, ' + opt.startRule.low52 + '% over the 52-week low' : opt && opt.addList ? 'Add ' + sym + ' to ' + opt.addList.list + ' from ' + opt.addList.date : opt && opt.removeHve ? 'Remove ' + sym + ' from HVE' : opt && opt.removeStart ? 'Remove ' + sym + ' from Start days' : opt && opt.removeList ? 'Remove ' + sym + ' from ' + opt.removeList.list : opt && opt.removeTrend !== undefined ? 'Remove ' + sym + ' from TREND' : opt && opt.removeSetup ? 'Remove ' + sym + ' from 3-SETUPS' : opt && opt.remove ? 'Remove ' + sym + ' from Launches' : (on ? 'Follow ' : 'Stop following ') + sym) + ' (portal)', content: b64(JSON.stringify(doc, null, 1) + '\n'), branch: 'main' };
       if (sha) body.sha = sha;
       const p = await fetch(url, { method: 'PUT', headers: hd, body: JSON.stringify(body) });
       if (p.ok) return true;
@@ -4194,13 +4199,30 @@ defCalc('industry_perf', {
   /* Start days (the user, Nov 12 2026: "as long as it did breakthrough 21/50 changed the tide that day with volume its the
      start day"): every liquid stock whose newest start day still holds, shown the day it happens; no age limit and no 50 EMA
      rule (Nov 16 2026: it stays until the start fails, like a launch); not a launch, the Launches list is unchanged */
-  /* Start day Vol ≥ (the user, Dec 21 2026: "can we do filter that i can filter start days wl by their rvol of that start
-     day"): a box over the table, kept in this browser (empty = off). It reads the start day's own volume (date_rel_vol);
-     a half day counts at its full-day volume like the rule does (scanner/launch.py half_day, HALF_DAY_X: COHR Nov 27 2026,
-     0.7 shown = 1.3), so a start day that passed 0.8x on a half day is not hidden at 1. A view only: the table, its count
-     and its TradingView download; the tab's count, the alerts, 3-SETUPS and "Only my lists" read the whole list */
-  const SDRVK = 'radar-sd-rv';
-  const sdRvMin = () => { try { const t = localStorage.getItem(SDRVK), v = t === null || t === '' ? null : Number(t); return v !== null && Number.isFinite(v) && v > 0 ? v : null; } catch (e) { return null; } };
+  /* YOUR START DAYS NUMBERS (the user, Dec 21 2026: "can we do filter that i can filter start days wl by their rvol of that
+     start day", then "add change for 52w low as well ... if i change it along with rvol moving forward it would get those as
+     well, either increase or decrease"): two boxes over the table, the start day's volume and its close's % over the 52-week low.
+     - Typing a number filters the rows at once (kept in this browser; empty = off). It reads the start day's own numbers
+       (date_rel_vol, date_vs_low52_pct); a half day counts at its full-day volume like the rule does (scanner/launch.py
+       half_day, HALF_DAY_X: COHR Nov 27 2026, 0.7 shown = 1.3). The table, its count and its TradingView download follow.
+     - "Save as the list's rule" stores the numbers on main (setups/picks.json start_rule {rv, low52}): picks.yml rebuilds the
+       list with them in a few minutes, and every scan reads them (scanner/launch.py start_rule_of, list_rule); the START DAY
+       alert reads them from launch.json rules (list_start_rv, list_start_low52). A lower number needs the Save: the scan only
+       lists what passes the rule. Only START DAYS and what reads it; Launches and every other list keep 0.8x and 30% */
+  const SDRVK = 'radar-sd-rv', SDLOWK = 'radar-sd-low', SDRULEK = 'radar-sd-rule', SD_RULE0 = { rv: 0.8, low52: 30 };
+  const sdBox = (k, zero) => { try { const t = localStorage.getItem(k), v = t === null || t === '' ? null : Number(t); return v !== null && Number.isFinite(v) && (zero ? v >= 0 : v > 0) ? v : null; } catch (e) { return null; } };
+  const sdRuleOk = (r) => !!r && typeof r.rv === 'number' && r.rv >= 0.1 && r.rv <= 20 && typeof r.low52 === 'number' && r.low52 >= 0 && r.low52 <= 500;
+  /* the rule the list on the page was built with (launch.json rules), and the rule saved on main (picks.json; a Save made
+     here in the last 20 minutes counts before the page has read the file again) */
+  const sdRuleBuilt = (doc) => { const R = (doc && doc.rules) || {}, a = num(R.list_start_rv), b = num(R.list_start_low52); return { rv: a === null ? SD_RULE0.rv : a, low52: b === null ? SD_RULE0.low52 : b }; };
+  const sdRuleSaved = () => {
+    try { const m = JSON.parse(localStorage.getItem(SDRULEK) || 'null'); if (m && sdRuleOk(m) && Date.now() - m.t < 20 * 60 * 1000) return { rv: m.rv, low52: m.low52 }; } catch (e) { /* private window */ }
+    const r = PICKS && PICKS.start_rule; return sdRuleOk(r) ? { rv: r.rv, low52: r.low52 } : Object.assign({}, SD_RULE0);
+  };
+  const sdRuleEq = (a, b) => a.rv === b.rv && a.low52 === b.low52;
+  const sdRuleTxt = (r) => 'Vol ≥ ' + r.rv + '× and ' + r.low52 + '%+ over the 52-week low';
+  /* what Save would store: a box's number, or the saved rule's where the box is empty */
+  const sdRuleWant = () => { const sv = sdRuleSaved(), a = sdBox(SDRVK, false), b = sdBox(SDLOWK, true); return { rv: a === null ? sv.rv : a, low52: b === null ? sv.low52 : b }; };
   const halfDay = (d) => {      /* the market's 1:00 PM closes: the day after Thanksgiving, Dec 24 on a weekday, Jul 3 when Jul 4 is Tuesday to Friday */
     const y = Number(String(d).slice(0, 4)), m = Number(String(d).slice(5, 7)), dd = Number(String(d).slice(8, 10)), wd = new Date(Date.UTC(y, m - 1, dd)).getUTCDay();
     if (m === 12 && dd === 24) return wd >= 1 && wd <= 5;
@@ -4212,19 +4234,30 @@ defCalc('industry_perf', {
   const drawStartDays = (symMap, lq) => {
     const doc = st('launch').status === 'ok' ? st('launch').data : null;
     const sdT = $('#ln-sd-table'), stb = sdT.querySelector('tbody'); stb.replaceChildren();
-    const sdG = sdGone(), rvMin = sdRvMin(), sdAll = doc ? (doc.start_days || []).filter((r) => sdKept(r, sdG)).filter((r) => !lq || r.symbol.includes(lq)) : [];
-    const ss = sdAll.filter((r) => rvMin === null || (sdVol(r) !== null && sdVol(r) >= rvMin)).map((r) => {
+    const sdG = sdGone(), rvMin = sdBox(SDRVK, false), lowMin = sdBox(SDLOWK, true), sdAll = doc ? (doc.start_days || []).filter((r) => sdKept(r, sdG)).filter((r) => !lq || r.symbol.includes(lq)) : [];
+    /* a row without the % over the low (a list built before this column) passes the low box */
+    const ss = sdAll.filter((r) => (rvMin === null || (sdVol(r) !== null && sdVol(r) >= rvMin)) && (lowMin === null || num(r.date_vs_low52_pct) === null || num(r.date_vs_low52_pct) >= lowMin)).map((r) => {
       const m = symMap.get(r.symbol);
       const px = m && num(m.price) !== null ? num(m.price) : r.price;
       return Object.assign({}, r, { px, since: px && r.date_close ? r2((px / r.date_close - 1) * 100) : r.since_pct, on: r.on || '' });
     });
-    const rvIn = $('#ln-sd-rv'); if (rvIn !== document.activeElement) rvIn.value = rvMin === null ? '' : String(rvMin);
-    $('#ln-sd-cnt').textContent = rvMin === null || !sdAll.length ? '' : '→ ' + ss.length + ' of ' + sdAll.length + ' shown';
+    const built = sdRuleBuilt(doc), saved = sdRuleSaved(), want = sdRuleWant(), boxOn = rvMin !== null || lowMin !== null;
+    const rvIn = $('#ln-sd-rv'), lowIn = $('#ln-sd-low');
+    if (rvIn !== document.activeElement) rvIn.value = rvMin === null ? '' : String(rvMin);
+    if (lowIn !== document.activeElement) lowIn.value = lowMin === null ? '' : String(lowMin);
+    rvIn.placeholder = String(saved.rv); lowIn.placeholder = String(saved.low52);
+    const lower = (rvMin !== null && rvMin < built.rv) || (lowMin !== null && lowMin < built.low52);
+    $('#ln-sd-cnt').textContent = !boxOn || !doc ? '' : '→ ' + ss.length + ' of ' + sdAll.length + ' shown' + (lower && !sdRuleEq(want, saved) ? ' · under the list\'s rule: Save to list those too' : '');
+    const svB = $('#ln-sd-save'); if (!svB.disabled) svB.hidden = !(sdRuleOk(want) && !sdRuleEq(want, saved));
+    $('#ln-sd-rule').textContent = !doc ? '' : 'The list\'s rule: ' + sdRuleTxt(built) + (sdRuleEq(built, SD_RULE0) ? '' : ' (the original: ' + SD_RULE0.rv + '× and ' + SD_RULE0.low52 + '%)') + '.'
+      + (sdRuleEq(saved, built) ? '' : ' Saved: ' + sdRuleTxt(saved) + '. The list is being rebuilt with it (a few minutes; the page updates by itself); until then the rows are the old rule\'s.')
+      + ' Type a number to filter the rows; Save makes it the rule for this list and the START DAY alert.';
     $('#ln-sd-time').textContent = doc ? 'After the ' + fDate(doc.date) + ' close' : '—';
-    $('#ln-sd-note').textContent = 'The day a stock turns up out of a downtrend: 6+ of the 10 closes before under a falling 21 EMA, the day before it closed under its 21 or 50 EMA, that day it closes over the 21 EMA (the 50 EMA is not needed: the first close over it is the confirmation), up 1 ADR or more, or up 4% or more that is also 0.8 ADR or more (ZETA Nov 9 2026: +4.5% with a 5.4% ADR), on 0.8× volume or more (from Dec 1 2026; was 1×; the volume of a half day counts for a full day: Rel vol × 1.86) in the top half of the day (or a 5%+ gap that opens over the 21 EMA and keeps half of it), over the high of any violent red candle of the 5 sessions before; only the first such day of a move. Reclaim start (from Dec 3 2026; LSCC Nov 30 2026): within 20 sessions after the stock\'s last start day failed (the rules below), the day before closed under the 21 EMA and that day closes back over it on 1x+ volume, with every test above but the downtrend. Over or under the 200 SMA; the same liquidity and ADR minimums as a launch, and its close 30%+ over the 52-week low (your 30% rule: the day before may be closer to the low). It stays on the table like a launch, with no age limit, until the start fails: a close under the low of the start day that is also under the 21 EMA, or a close 1 ADR or more under the start day\'s close (the start given back: QNT Nov 6 2026 at 37.57 with a 9.1% ADR, off Nov 16 at 31.75; closes under the 21 or 50 EMA alone do not count); or, once it has run 2 ADR or more over the start day\'s close, a close 1 ADR or more under the 21 EMA (a pullback touches the 21 EMA, a fade falls through it); or 43 sessions (about 2 months) from its highest point without a new high; or you remove it with the x. A newer start day of the same stock replaces it, and when that newer one fails the stock is off (the older one does not come back). Fresh start: no start day before Nov 1, 2026 is shown. Not a launch: the big day that follows (the 200 SMA cross, the earnings gap) still makes the Launches list, with this day shown under its date as "start".';
+    $('#ln-sd-note').textContent = 'The day a stock turns up out of a downtrend: 6+ of the 10 closes before under a falling 21 EMA, the day before it closed under its 21 or 50 EMA, that day it closes over the 21 EMA (the 50 EMA is not needed: the first close over it is the confirmation), up 1 ADR or more, or up 4% or more that is also 0.8 ADR or more (ZETA Nov 9 2026: +4.5% with a 5.4% ADR), on 0.8× volume or more (from Dec 1 2026; was 1×; the volume of a half day counts for a full day: Rel vol × 1.86) in the top half of the day (or a 5%+ gap that opens over the 21 EMA and keeps half of it), over the high of any violent red candle of the 5 sessions before; only the first such day of a move. Reclaim start (from Dec 3 2026; LSCC Nov 30 2026): within 20 sessions after the stock\'s last start day failed (the rules below), the day before closed under the 21 EMA and that day closes back over it on 1x+ volume, with every test above but the downtrend. Over or under the 200 SMA; the same liquidity and ADR minimums as a launch, and its close 30%+ over the 52-week low (your 30% rule: the day before may be closer to the low). It stays on the table like a launch, with no age limit, until the start fails: a close under the low of the start day that is also under the 21 EMA, or a close 1 ADR or more under the start day\'s close (the start given back: QNT Nov 6 2026 at 37.57 with a 9.1% ADR, off Nov 16 at 31.75; closes under the 21 or 50 EMA alone do not count); or, once it has run 2 ADR or more over the start day\'s close, a close 1 ADR or more under the 21 EMA (a pullback touches the 21 EMA, a fade falls through it); or 43 sessions (about 2 months) from its highest point without a new high; or you remove it with the x. A newer start day of the same stock replaces it, and when that newer one fails the stock is off (the older one does not come back). Fresh start: no start day before Nov 1, 2026 is shown. Not a launch: the big day that follows (the 200 SMA cross, the earnings gap) still makes the Launches list, with this day shown under its date as "start".'
+      + ' Your numbers (Dec 21 2026): the two boxes over the table change the volume (0.8×) and the % over the 52-week low (30%) for this list, the names it gives 3-SETUPS and the START DAY alert; now ' + sdRuleTxt(sdRuleBuilt(doc)) + '. Launches, the "start" under a launch date and every other list and alert keep 0.8× and 30%; a reclaim start needs 1× or your volume, whichever is higher.';
     sortRows(sdT, ss, null, ['symbol', 'date', 'group', 'on'], '');
     S.sdShown = ss;
-    if (doc && !ss.length) noRows(stb, 13, sdAll.length ? 'No ' + (lq ? '"' + lq + '" ' : 'start day ') + 'with Vol ≥ ' + rvMin + '× (' + sdAll.length + ' hidden by the Vol box above).' : lq ? 'No "' + lq + '" in this table.' : doc.start_days ? 'No start day holding now.' : 'Fills in after the next evening scan.');
+    if (doc && !ss.length) noRows(stb, 14, sdAll.length ? 'No ' + (lq ? '"' + lq + '" ' : 'start day ') + 'passes your boxes: ' + [rvMin === null ? '' : 'Vol ≥ ' + rvMin + '×', lowMin === null ? '' : 'over 52W low ≥ ' + lowMin + '%'].filter(Boolean).join(', ') + ' (' + sdAll.length + ' hidden).' : lq ? 'No "' + lq + '" in this table.' : doc.start_days ? 'No start day holding now.' : 'Fills in after the next evening scan.');
     ss.forEach((r) => {
       const tr = h('tr');
       const keyS = tkCell(r.symbol, r.tv);
@@ -4243,7 +4276,7 @@ defCalc('industry_perf', {
         h('td', 'num' + (r.date_gap_pct >= 2 ? ' tgr-up' : ''), p1(r.date_gap_pct, true)), volS,
         h('td', 'num', fPrice(r.date_close)), h('td', 'num', fPrice(r.px)), h('td', 'num ' + tone(r.since), p1(r.since, true)),
         hc21Cell(r),
-        h('td', 'num ' + tone(r.date_vs_200_pct), p1(r.date_vs_200_pct, true)), h('td', 'num' + (num(r.adr_pct) !== null && r.adr_pct < 3.5 ? ' tgr-dn' : ''), num(r.adr_pct) === null ? '—' : num(r.adr_pct).toFixed(1) + '%'),
+        h('td', 'num ' + tone(r.date_vs_200_pct), p1(r.date_vs_200_pct, true)), h('td', 'num', p1(r.date_vs_low52_pct, true)), h('td', 'num' + (num(r.adr_pct) !== null && r.adr_pct < 3.5 ? ' tgr-dn' : ''), num(r.adr_pct) === null ? '—' : num(r.adr_pct).toFixed(1) + '%'),
         h('td', 'nw', r.on || (r.launch_day ? 'launch day' : '—')), h('td', '', (r.group || '—') + ' · ' + (r.group_status || '')));
       stb.append(tr);
     });
@@ -4932,7 +4965,25 @@ defCalc('industry_perf', {
   });
   /* Start days as a TradingView import file (the user, Nov 14 2026: "i need download tradingview for this table as well"):
      the rows on screen, one ###section per start day (newest first), each day's rows in the table's order */
-  $('#ln-sd-rv').addEventListener('input', (e) => { const t = e.target.value.trim(), v = Number(t); try { if (t === '' || !Number.isFinite(v) || v <= 0) localStorage.removeItem(SDRVK); else localStorage.setItem(SDRVK, String(v)); } catch (er) { /* private window */ } draw(); });
+  [['#ln-sd-rv', SDRVK, false], ['#ln-sd-low', SDLOWK, true]].forEach(([q, k, zero]) => $(q).addEventListener('input', (e) => {
+    const t = e.target.value.trim(), v = Number(t);
+    try { if (t === '' || !Number.isFinite(v) || (zero ? v < 0 : v <= 0)) localStorage.removeItem(k); else localStorage.setItem(k, String(v)); } catch (er) { /* private window */ }
+    draw();
+  }));
+  /* Save as the list's rule: setups/picks.json start_rule on main (picks.yml then rebuilds the list with it) */
+  $('#ln-sd-save').addEventListener('click', async () => {
+    const btn = $('#ln-sd-save'), sv = sdRuleSaved(), w = sdRuleWant();
+    if (!sdRuleOk(w)) { toast('Not saved: the volume has to be 0.1 to 20, the % over the 52-week low 0 to 500.'); return; }
+    if (!confirm('Make this the START DAYS rule on every device?\n\nStart day Vol ≥ ' + w.rv + '× (now ' + sv.rv + '×)\nOver the 52-week low ≥ ' + w.low52 + '% (now ' + sv.low52 + '%)\n\nThe list is rebuilt with it in a few minutes; every evening scan and the START DAY alert use it from then on. Launches and every other list keep 0.8× and 30%.')) return;
+    btn.disabled = true; btn.textContent = 'Saving…';
+    try {
+      if (await savePick('', false, { keepPick: true, startRule: w })) {
+        try { localStorage.setItem(SDRULEK, JSON.stringify({ rv: w.rv, low52: w.low52, t: Date.now() })); } catch (er) { /* private window */ }
+        toast('Saved: START DAYS now lists ' + sdRuleTxt(w) + '. The list is rebuilt in a few minutes.');
+      }
+    } catch (er) { toast('Not saved: ' + er.message + '.'); }
+    btn.disabled = false; btn.textContent = 'Save as the list\'s rule'; draw();
+  });
   $('#ln-sd-dl').addEventListener('click', () => {
     const rows = (S.sdShown || []).filter((r) => !(XHID['ln-sd-table'] && XHID['ln-sd-table'].has(r.symbol)));
     if (!rows.length) { toast('No rows to save.'); return; }
