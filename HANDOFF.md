@@ -50,6 +50,32 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+
+## Status at the end of the session "Radar: start-day RVOL filter (Dec 21)" (Mon Dec 21 2026; session_01PkbDanFySo21h1uNJJTX1x; in progress)
+
+- **Asked (Mon Dec 21)**: "whats requirement for start days rvol? can we do filter that i can filter start days wl by
+  their rvol of that start day?" -> answered: 0.8x of the 20-day average (1x for a reclaim start; a half day counts as a
+  full day). The user's "Ok" to build it on a test branch, then "go live".
+- **LIVE (the user's "go live", Mon Dec 21 ~5:30 PM ET; main 80cc5bd; tested first on the session branch
+  claude/serene-turing-brkzcj with Playwright on the real data)**: the **"Start day Vol ≥" box** over the START DAYS
+  table (docs/index.html sdRvMin, sdVol, halfDay; #ln-sd-rv, #ln-sd-cnt). Only the start days whose own volume was at
+  least that many times the 20-day average show; empty = off; kept in the browser (localStorage radar-sd-rv). A half
+  day counts at its full-day volume as in the rule (Vol x 1.86: COHR Nov 27 2026 0.70 counts 1.30, AYA 1.40 counts
+  2.60) and its row carries a "½ day" mark (added by Claude, told to the user, no objection yet). A view only: the
+  table, "→ N of M shown" and the TradingView download follow it; the tab's count, the START DAY alert, 3-SETUPS and
+  "Only my lists" read the whole list. No scanner change, no rebuild, no 2-year check. Dec 21 close, 161 rows: 1x+ 137,
+  1.5x+ 57, 2x+ 27, 3x+ 17. Rules workbook: the row "Start days table: the Vol box". Checked on the live page after
+  the push (the box is there).
+- **Answered, no change: "why avgo isnt on start days?"** The 30% rule, three times: Nov 10 2026 (331.98 over the 21
+  EMA 329.90; 14.6% over the low 289.77), Dec 1 (341.86, +5.4% on 0.82x; 23.0% over the Nov 25 low 278.00) and Dec 11
+  (350.80, +8.7% on 1.9x over the 21 EMA 327.13 and the 50 EMA 334.87; 26.2% over 278.00, 361.40 needed). When it got
+  30% over the low (Dec 17 2026: 389.05, +7.9% on 1.3x, 39.9%) it had already closed over the 21 EMA for 4 sessions, so
+  that day is not a start day (the day before must close under the 21 or the 50 EMA). Not a launch either (1.3x, 1.5x
+  needed). Bars from Yahoo, run through scanner/launch.py start_base / start_day. Nothing proposed or changed.
+- **Answered, no change: "was our original requirement 2x vol?"** No: 1x from the first day (Nov 12 2026: "its high
+  volume all the time above 1 rvol for sure"), 0.8x from Dec 1 2026 ("ok move it"); 1.5x was only an option named on
+  Nov 12 in case there were too many, never taken. 2x is the 1-EP/GAP list's volume.
+
 ## Status at the end of the session "Radar: weekend portal changes + CBRS / GOB list (Dec 20)" (Sun Dec 20 2026; session_01PkbDakN9y2eLmtkhvERoCx; in progress)
 
 - **Asked (Sun Dec 20, ~7:15 PM ET)**: "analzye latest changes we have made to the portal this weekend" and "why cbrs not
