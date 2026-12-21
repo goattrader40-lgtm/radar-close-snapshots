@@ -50,6 +50,59 @@ fewer when they are screenshot- and replay-heavy). Wrap up early when Claude Cod
 Claude starts asking again about agreed things or gets them wrong. The 8:45 AM grading has its own session: leave it
 alone.
 
+## Status at the end of the session "Radar: weekend portal changes + CBRS / GOB list (Dec 20)" (Sun Dec 20 2026; session_01PkbDakN9y2eLmtkhvERoCx; in progress)
+
+- **Asked (Sun Dec 20, ~7:15 PM ET)**: "analzye latest changes we have made to the portal this weekend" and "why cbrs not
+  on gob list?". Then "1-2-3 do them" (the chart fallback, the examples check, 5 or 3 read-outs) and, for the fallback,
+  "go live" (~8:45 PM ET).
+- **Answered, no change**: CBRS never gapped out of its base (20-day base high 131.30 of Dec 3): Dec 16 opened 118.29
+  (gap +8.6% from 108.97) and closed 127.61 inside the base; Dec 17 opened 128.80 under it and broke it during the day,
+  low 127.08 under Dec 16's high 129.00; Dec 18 was no first day. It is on 1-EP/GAP by hand since Dec 16 (higher wins).
+  Its Dec 16 alerts (9:20 NEWS GAP, BELOW 1M; 9:31 EARLY power-day gap) would fire the same after the weekend's fixes:
+  the 1-month level, RS and the theme's rank are labels only; the 9:20 voice counts a below-1-month name, not names it.
+- **LIVE (the user's "go live", Sun Dec 20 ~8:45 PM ET; tested first on the session branch claude/sharp-ride-sduhxd):
+  the 1-minute check no longer stops when Yahoo refuses the login.**
+  1. **radar/fast.py**: when the login or the quotes are refused (under half the stocks came back), each stock's chart
+     instead (Yahoo.charts: no login needed; one try a stock, 8 seconds each, none started after 40 seconds), as the
+     5-minute update does. Was: "fast: no Yahoo crumb" and no 1-minute alerts (Dec 16 9:34-10:24, Dec 17 9:38-11:54).
+     The earnings time (the "on earnings" word) comes from the last 5-minute update's row when that one has it. The open
+     check (fill_opens) runs on the chart rows as on the quotes. live_fast.json "source": "yahoo chart (1-minute watch
+     list)"; the log: "fast: the charts instead of the quotes, N of M (why)".
+  2. **radar/live.py Yahoo.quotes**: when the saved login is refused (401 / 403) AND a new login too, it stops at once
+     (y.refused) with what came back. Was, since the Dec 20 one-login-a-day change: 3 tries and 12 seconds a batch,
+     i.e. the 1-minute check waited 72 seconds before stopping and the 5-minute update 288 seconds before its charts
+     (measured on a simulated Yahoo, 900 and 3,600 stocks; now 0). A new login that works: unchanged (0 seconds before
+     and after).
+  **Tested**: this session's own login to Yahoo is refused (the same failure), its charts answer: main's fast.py
+  stopped, the new one read 897 of 897 stocks in 9 seconds; against the Dec 18 official close: price equal for all
+  897, volume within 3% for 885, the day's change equal but 6 (Yahoo's own figure after a dividend, the same in its
+  quote: ALB, MWH, HAFN ...). The open check on chart rows at 9:31, simulated: a real gap kept, a late first bar kept
+  by the daily chart, yesterday's open blocked, a quiet stock untouched. The 40-second limit holds. Test scripts in
+  the session's scratchpad, not in the repo. No rule, threshold or alert changed: no workbook row, no 2-year check, no
+  Launches rebuild.
+  **Not covered**: radar/movers.py (the movers' re-read every minute: Gainers tab, opening ranges) still stops on a
+  refused login; if Yahoo refuses from the first minute there is no earnings time at all (as in the 5-minute update's
+  fallback). **To check Mon Dec 21**: the day job's log for "fast: the charts instead of the quotes" (only if Yahoo
+  refuses) and that no "fast: no Yahoo crumb" stops the check.
+- **Looked into, nothing changed: tools/replay.py --regress differs from tools/expected_reads.txt (43 lines).** Nothing
+  is broken and the data is not the cause: the scanner of Nov 30 (efd88e0) reproduces the agreed reads exactly on today's
+  bars. Each of the 73 scanner commits on main since then was replayed: three go-lives moved the reads and the file was
+  never rewritten (no "add it to the examples"); nothing after Dec 7 (the weekend's changes included) moves any.
+  1. Tight at the base top (Dec 2; 3cbf925, 06eec6a): the new wording on RPD Oct 21, SMCI Jul 27 2023, ARM Apr 16, LIFE
+     Oct 30, VEEV Oct 8; the tight days' high as the buy point on ATRC Sep 1 (49.25, was 49.88) and CAI Oct 23 / 26
+     (32.61, was 32.89); new tight days ACN Oct 14, SMCI Jul 5 2023, VEEV Aug 21, ARM Apr 15, DOCU Aug 24 and Oct 12.
+  2. The user's pennant definition (Dec 2; b76d2e9): DOCU Aug 26 buy point 65.25 base top (was 61.86 pennant); ALAB
+     Oct 5's pennant breakout attempt gone, Oct 6 reads "double breakout".
+  3. The retest's "away" to the highest wick (Dec 7; e2b672e): 12 more "Retest of the breakout level held" days: DOCU
+     Sep 8, 10, 17, 18, 21, 23, 24, Oct 2, Oct 8; GMAB Sep 24 (and its Sep 25 push); AEHR Feb 20; ALAB Oct 7. DOCU Sep 28
+     lost its "21 EMA retest in the base (entry)"; DOCU Oct 8's "Push out of the 21 EMA with a gap" reads as a retest.
+  (APPN Nov 5 of Dec 3 and the flat-top band of Dec 7 came and went: no difference left.) **Open**: chart-check the
+  doubtful ones (DOCU's retest days Sep 17-24, Sep 28, Oct 8; DOCU Aug 24 and VEEV Aug 21, asked on Dec 2 and never
+  answered), get the user's ruling, then `--regress --write`. tools/expected_reads.txt NOT rewritten.
+- **Open (each needs the user's go)**: the examples above; the same fallback for radar/movers.py; 5 or 3 read-outs in a
+  packed check (5 is live; the user said "do them" without choosing); the weekend's changes meet their first market
+  on Mon Dec 21 (the 9:40 AM check of the session before reports).
+
 ## Status at the end of the session "Radar: MU earnings reaction missing on list (Dec 18)" (Fri Dec 18 - Mon Dec 21 2026; session_01PkbDamGdcNqRDB3MTBAgsg)
 
 - **What happened (Fri Dec 18, 9:00-9:28 AM ET)**: the user: "wy mu doesnt show today earnings reactions it shows in card
