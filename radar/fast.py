@@ -66,10 +66,26 @@ def main():
     off = sipcal.saved(cal_p, now.date())
     ymap = {yahoo_sym(s): s for s in syms}
     y = Yahoo()
-    if not y.login():
-        sys.exit(f"fast: no Yahoo crumb ({y.why})")
+    got, source = (y.quotes(list(ymap)) if y.login() else {}), "yahoo quote (1-minute watch list)"
+    if len(got) < 0.5 * len(ymap):
+        # Yahoo refused the login, or the quotes with it (Dec 16 2026 9:34-10:24, Dec 17 9:38-11:54: this check stopped with
+        # "fast: no Yahoo crumb" and the alerts came with the 5-minute update only, JBL's POWER DAY at 9:45): each stock's
+        # chart instead, which needs no login and kept answering on both mornings, as the 5-minute update does (radar/live.py).
+        # A chart has no earnings time (the "on earnings" word of an alert): taken from the last 5-minute update when that
+        # one has it. The user, Dec 21 2026: "1-2-3 do them"
+        why = y.why
+        new = y.charts([k for k in ymap if k not in got])
+        try:
+            last = json.load(open(os.path.join(os.path.dirname(os.path.abspath(out_p)), "live.json")))["rows"]
+        except Exception:
+            last = {}
+        for k, v in new.items():
+            q = last.get(ymap[k]) or []
+            v[5] = q[6] if len(q) > 6 else None
+        got.update(new)
+        source = "yahoo chart (1-minute watch list)"
+        print(f"fast: the charts instead of the quotes, {len(got)} of {len(ymap)} ({why})", file=sys.stderr)
     rows = {}
-    got = y.quotes(list(ymap))
     opened = fill_opens(y, got, now)                    # the movers' opens from the chart in the first 20 minutes (NYSE)
     for k, v in got.items():
         s = ymap.get(k)
@@ -84,8 +100,8 @@ def main():
     times = sorted(v[3] for v in rows.values() if v[3])
     session = datetime.datetime.fromtimestamp(times[len(times) // 2], NY).date().isoformat() if times else now.date().isoformat()
     json.dump({"saved_at": now.isoformat(timespec="seconds"), "date": now.date().isoformat(), "session": session,
-               "n": len(rows), "source": "yahoo quote (1-minute watch list)", "rows": rows}, open(out_p, "w"), separators=(",", ":"))
-    print(f"fast: {len(rows)} quotes, {sum(1 for s in rows if s in off)} volume-corrected, open from the chart: {' '.join(f'{ymap.get(k, k)} {o}' + (f' (quote {q})' if q != o else '') for k, q, o in opened) or '-'}")
+               "n": len(rows), "source": source, "rows": rows}, open(out_p, "w"), separators=(",", ":"))
+    print(f"fast: {len(rows)} quotes{' (from the charts)' if 'chart' in source else ''}, {sum(1 for s in rows if s in off)} volume-corrected, open from the chart: {' '.join(f'{ymap.get(k, k)} {o}' + (f' (quote {q})' if q != o else '') for k, q, o in opened) or '-'}")
 
 
 if __name__ == "__main__":

@@ -50,6 +50,7 @@ class Yahoo:
         self.dir = session_dir
         self.why = ""                 # how this run got its login, or why it has none
         self.relogged = False
+        self.refused = False          # the saved login was refused and a new one too: quotes() stopped asking (see there)
 
     def get(self, url, timeout=25):
         with self.op.open(url, timeout=timeout) as r:
@@ -152,6 +153,12 @@ class Yahoo:
                         self.relogged = True
                         if self.fresh(force=True):
                             continue
+                        # ... and no new login either: every other batch would be refused the same way, and waiting on
+                        # each (3 tries, 12 seconds a batch: about 5 minutes for the full list, 1.5 for the 1-minute one)
+                        # only delays the charts the caller falls back to. Stop here with what came back (Dec 21 2026)
+                        self.refused = True
+                        print(f"quotes stopped at batch {i // BATCH}: {e} ({self.why})", file=sys.stderr)
+                        return out
                     if attempt == 2:
                         print(f"quote batch {i // BATCH} failed: {e} ({self.why})", file=sys.stderr)
                     time.sleep(2 * (attempt + 1))
@@ -161,12 +168,12 @@ class Yahoo:
                     time.sleep(2 * (attempt + 1))
         return out
 
-    def chart(self, ysym):
+    def chart(self, ysym, tries=3, timeout=25):
         """fallback: one chart call per symbol (no crumb needed)."""
         url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ysym)}?range=1d&interval=1d"
-        for attempt in range(3):
+        for attempt in range(tries):
             try:
-                res = json.loads(self.get(url))["chart"]["result"][0]
+                res = json.loads(self.get(url, timeout))["chart"]["result"][0]
                 m = res["meta"]
                 p, pc = m.get("regularMarketPrice"), m.get("chartPreviousClose") or m.get("previousClose")
                 if p and pc:
@@ -178,10 +185,21 @@ class Yahoo:
             except urllib.error.HTTPError as e:
                 if e.code == 404:
                     return None
-                time.sleep(2 * (attempt + 1))
+                if attempt + 1 < tries:
+                    time.sleep(2 * (attempt + 1))
             except Exception:
-                time.sleep(2 * (attempt + 1))
+                if attempt + 1 < tries:
+                    time.sleep(2 * (attempt + 1))
         return None
+
+    def charts(self, ysyms, seconds=40, threads=12):
+        """{yahoo symbol: its chart row} for a list, for the 1-minute check when Yahoo refuses the login (radar/fast.py): one
+        try a stock, 8 seconds at most each, and none started after `seconds` (a check that runs every minute must not hang
+        on a Yahoo that does not answer: what came back by then is what the check has). 933 stocks took 9 seconds (Dec 20 2026)."""
+        end = time.time() + seconds
+        one = lambda k: self.chart(k, tries=1, timeout=8) if time.time() < end else None
+        with cf.ThreadPoolExecutor(threads) as pool:
+            return {k: v for k, v in zip(ysyms, pool.map(one, ysyms)) if v}
 
 
 def chart_open(res):
