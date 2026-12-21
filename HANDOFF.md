@@ -84,6 +84,22 @@ alone.
   refused login; if Yahoo refuses from the first minute there is no earnings time at all (as in the 5-minute update's
   fallback). **To check Mon Dec 21**: the day job's log for "fast: the charts instead of the quotes" (only if Yahoo
   refuses) and that no "fast: no Yahoo crumb" stops the check.
+- **LIVE (the user's "go live", Sun Dec 20 ~10:30 PM ET; tested first on the session branch): the open check asks for
+  up to 400 big gaps a run (radar/live.py GAP_LIMIT 400, was 60; 12 calls at a time, was 8).** Asked: "did you see any
+  flaw that we have to adress (from changes we have doen this week and this weekend?", then "Do it". The flaw, in the
+  Dec 19 open check: a stock showing a 4%+ gap that is over the run's limit (80 movers + 60) has NO open, so no gap
+  alert, until its turn. Replay (the real fill_opens, a simulated Yahoo from the real daily opens of the 1-minute list's
+  932 stocks, 60% without a 1-minute bar at 9:31, a false gap for every flat stock that moved 5%+ the day before):
+  Nov 23 2026 (QQQ gapped +7.8%; 476 stocks gapped 4%+, 387 up 5%+): 271 real 5%+ gappers without an open at 9:31,
+  229 at 9:32, 126 at 9:33, 26 at 9:34 -> 8 at 9:31, 0 from 9:32; Dec 16: 7 at 9:31 -> 1; Dec 17 and Dec 4: 0 -> 0. No
+  false gap let through and no wrong open on any of them. The ones still waiting a minute are the known case of a real
+  open within 0.3% of the last session's open (SNDK Dec 16: 86.90 vs 86.75; TTAN Dec 4), unchanged. 480 real 1-minute
+  chart calls took 5.5 seconds. The 5% rule and the stale-open rule are unchanged: no workbook row, no 2-year check, no
+  Launches rebuild. **To check Mon Dec 21**: the 9:31 early gaps and gaps out of base came at 9:31; opens.json "backup".
+- **Flaws found in the week's and the weekend's changes, NOT fixed (each needs the user's go)**: (a) radar/movers.py
+  still stops when Yahoo refuses the login (above); (b) a morning GitHub's schedule starts nothing (Dec 18): the
+  Earnings tab's "Today's reactions" keeps the file's day (MU), and a late restart rebuilds the volume curves first
+  (5-12 minutes, past the open). The weekend's voice code was read line by line: no mistake found, replays only so far.
 - **Looked into, nothing changed: tools/replay.py --regress differs from tools/expected_reads.txt (43 lines).** Nothing
   is broken and the data is not the cause: the scanner of Nov 30 (efd88e0) reproduces the agreed reads exactly on today's
   bars. Each of the 73 scanner commits on main since then was replayed: three go-lives moved the reads and the file was
