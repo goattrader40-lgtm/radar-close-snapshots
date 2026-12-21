@@ -83,13 +83,23 @@ def main():
         off = sipcal.saved(cal_p, now.date())
         ymap = {yahoo_sym(s): s for s in syms}
         y = Yahoo()
-        if not y.login():
-            sys.exit(f"movers: no Yahoo crumb ({y.why})")
-        for k, v in y.quotes(list(ymap)).items():
+        raw, charts = (y.quotes(list(ymap)) if y.login() else {}), False
+        if len(raw) < 0.5 * len(ymap):
+            # Yahoo refused the login, or the quotes with it (Dec 16 and 17 2026: this read stopped with "movers: no Yahoo
+            # crumb", so the Gainers tab and the opening ranges moved every 5 minutes only): each stock's chart instead,
+            # which needs no login, as the 1-minute check does (radar/fast.py; the user, Dec 21 2026: "do it"). A chart has
+            # no earnings time: the full update's row keeps its own
+            why, charts = y.why, True
+            raw.update(y.charts([k for k in ymap if k not in raw]))
+            print(f"movers: the charts instead of the quotes, {len(raw)} of {len(ymap)} ({why})", file=sys.stderr)
+        full = live.get("rows") or {}
+        for k, v in raw.items():
             s = ymap.get(k)
             if not s:
                 continue
             price, chg, vol, qt, op, ern, hi = v
+            if charts and ern is None and len(full.get(s) or []) > 6:
+                ern = full[s][6]
             fv = sipcal.corrected(vol, qt, off.get(s))
             vol = vol if fv is None else fv
             got[s] = [price, chg, vol, qt, rvol_at(vol, qt, prof.get(s), avg20.get(s)), op, ern, hi]
