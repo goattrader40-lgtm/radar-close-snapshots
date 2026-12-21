@@ -408,7 +408,21 @@ def movers_once():
     sh(sys.executable, os.path.join(HERE, "publish.py"), "live movers " + now().strftime("%F %H:%M"), *files, check=False)
 
 
-def daily():
+# A MORNING CATCH-UP IS QUICK (the user, Dec 21 2026: "Yes do it"; Dec 18 2026: the evening's refresh had not run, the job
+# was started by hand at 8:47 and caught up until 9:03, and a second start at 9:19 had to be cancelled at 9:27 because the
+# volume curves, 5-12 minutes, would have run past the open: "premarket scanner shows yetserdays info .you gotta fix it
+# now"). From QUICK_FROM to the close a catch-up refresh leaves out what can wait for the after-close refresh of the same
+# day: the volume curves (20-session averages: yesterday's curves read today's volume almost the same) and the weekly
+# profiles. Before QUICK_FROM there is time for both before the 8:25 pre-market scan, as before
+QUICK_FROM = (8, 15)
+
+
+def quick_time(x):
+    """a job start or catch-up at this time (hour, minute) must not spend minutes on what can wait"""
+    return QUICK_FROM <= x < (16, 0)
+
+
+def daily(quick=False):
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(WORK, exist_ok=True)
     # each stock's Yahoo industry for the industry groups (radar/profiles.py), refreshed weekly (new listings)
@@ -430,7 +444,7 @@ def daily():
         age = (now() - datetime.datetime.fromisoformat(json.loads(pf)["built_at"])).days if pf else 99
     except Exception:
         age = 99
-    if age >= 7:                                       # next evening's groups use the refreshed profiles
+    if age >= 7 and not quick:                         # next evening's groups use the refreshed profiles (not in a morning catch-up)
         # last week's file: a stock Yahoo does not answer for keeps its profile (the user, Dec 11 2026: SLGN-SNPS lost Dec 5)
         r = sh(sys.executable, os.path.join(HERE, "profiles.py"), os.path.join(OUT, "stocks.json"), os.path.join(OUT, "profiles.json"),
                os.path.join(WORK, "profiles.json"), check=False)
@@ -463,7 +477,9 @@ def daily():
         r = sh(sys.executable, os.path.join(HERE, "publish.py"), "--branch", "radar-backup", "--keep-history",
                "gradelog backup " + now().strftime("%F"), dst, check=False)
         log("backup:", (r.stdout or r.stderr).strip()[-200:])
-    log("daily refresh published")
+    log("daily refresh published" + (" (a morning catch-up: the volume curves and the weekly profiles wait for the after-close refresh)" if quick else ""))
+    if quick:
+        return
     try:
         volprofile()
     except Exception as e:
@@ -530,11 +546,18 @@ def volprofile():
            os.path.join(OUT, "volprofile.json"))
 
 
+def volprofile_date():
+    """the last session in the published curves, or None when there are none"""
+    try:
+        return json.loads(data_file("volprofile.json"))["date"]
+    except Exception:
+        return None
+
+
 def volprofile_current():
     """True when the curves already include the last complete session"""
-    try:
-        d = json.loads(data_file("volprofile.json"))["date"]
-    except Exception:
+    d = volprofile_date()
+    if not d:
         return False
     prev = now().date() - datetime.timedelta(days=1)
     while not trading_day(prev):
@@ -575,14 +598,18 @@ def day():
     if asof < prev.isoformat() and hm(t) < (16, 0):
         log(f"data is as of {asof}, older than {prev}: refreshing first")
         try:
-            daily()
+            daily(quick=quick_time(hm(now())))
         except Exception as e:
             log("catch-up refresh failed:", e)
     if not volprofile_current() and hm(now()) < (16, 0):
-        try:
-            volprofile()
-        except Exception as e:
-            log("volume curves failed:", e)
+        vd = volprofile_date()
+        if vd and quick_time(hm(now())):       # no curves at all: built whatever the time (no relative volume without them)
+            log(f"volume curves are as of {vd}: not rebuilt now (5-12 minutes, too close to the open); the after-close refresh rebuilds them")
+        else:
+            try:
+                volprofile()
+            except Exception as e:
+                log("volume curves failed:", e)
     pm_started, snap_started, last_live, last_pm, cg_started = set(), None, None, None, set()
     news_started, er_started = set(), set()
     while True:

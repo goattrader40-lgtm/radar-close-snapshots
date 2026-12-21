@@ -7071,6 +7071,8 @@ defCalc('industry_perf', {
 
   /* ───────── draw ───────── */
   /* ───────── Earnings: the week grid and the two results tables (earnings.json from radar/earnings.py) ───────── */
+  /* the market holidays (radar/day.py HOLIDAYS), for the reaction days of an Earnings file from an earlier day */
+  const ER_HOLIDAYS = new Set('2026-11-26 2026-12-25 2027-01-01 2027-01-18 2027-02-15 2027-03-26 2027-05-31 2027-06-18 2027-07-05 2027-09-06 2027-11-25 2027-12-24'.split(' '));
   const ER_READ = { 'Strong bullish': 5, 'Bullish': 4, 'Mixed': 3, 'Somewhat bearish': 2, 'Bearish': 1 };
   const ER_WHEN = { bmo: 'before open', amc: 'after close', dmh: 'during the day', tns: 'time not set' };
   const erMoney = (v) => { const x = num(v); if (x === null) return '—'; const a = Math.abs(x); return (x < 0 ? '−' : '') + '$' + (a >= 1e9 ? (a / 1e9).toFixed(2) + 'B' : a >= 1e6 ? (a / 1e6).toFixed(1) + 'M' : (a / 1e3).toFixed(0) + 'K'); };
@@ -7390,7 +7392,25 @@ defCalc('industry_perf', {
     /* the tables: reported first (newest report first), then upcoming (soonest first) */
     const q = (S.erq || '').trim().toUpperCase();
     /* Today's reactions = this morning's before-open reports + the last session's after-close ones; Day 2 = the session before */
-    const RX = doc.react || {}, inWeek = new Set(doc.days);
+    /* the reaction days by the clock when the file is from an earlier day (the user, Dec 18 2026: "wy mu doesnt show today
+       earnings reactions it shows in card but not on list": GitHub started no Earnings run that morning, the file was
+       Thursday evening's, so "Today's reactions" still meant Thursday and MU, out Thursday after the close, was only
+       under All week). A file built today keeps its own days (the job knows the calendar). An older one: every weekday
+       after its t0 up to today (New York) that is not a market holiday is a session, and the five days move up by that
+       many. This morning's before-open reports are in such a file as not reported yet, until the job runs */
+    const RX = (() => {
+      const R0 = doc.react || {}, today = todayNY();
+      if (!R0.t0 || String(doc.today || '9') >= today) return R0;
+      const chain = [R0.p4, R0.p3, R0.p2, R0.p1, R0.t0], d = new Date(R0.t0 + 'T12:00:00Z');
+      for (let i = 0; i < 40; i++) {
+        d.setUTCDate(d.getUTCDate() + 1);
+        const iso = d.toISOString().slice(0, 10);
+        if (iso > today) break;
+        if (d.getUTCDay() % 6 !== 0 && !ER_HOLIDAYS.has(iso)) chain.push(iso);
+      }
+      const [p4, p3, p2, p1, t0] = chain.slice(-5);
+      return { t0, p1, p2, p3, p4 };
+    })(), inWeek = new Set(doc.days);
     const after = (r) => r.when !== 'bmo';
     /* Day 3 (the user, Nov 6 2026) = the session before Day 2's: p2 before the open + p3 after the close (a file from before
        Nov 6 has no p3: the day before p2 among the days it holds) */
