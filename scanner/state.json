@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-18",
+ "asof": "2026-12-21",
  "gap_base": {
   "AMTM": {
    "added": "2026-11-24",
@@ -378,6 +378,15 @@
     "section": "2026-11-05",
     "why": "gap +14.6%, rel vol 3.9"
    },
+   "AGLT": {
+    "added": "2026-12-21",
+    "low": 14.2101,
+    "pre_close": 13.49,
+    "promoted": true,
+    "section": "2026-12-21",
+    "under50": false,
+    "why": "gap +6.7%, rel vol 2.0"
+   },
    "ALKS": {
     "added": "2026-12-16",
     "low": 60.5,
@@ -410,6 +419,15 @@
     "promoted": true,
     "section": "2026-11-05",
     "why": "gap +28.7%, rel vol 4.4"
+   },
+   "ASTS": {
+    "added": "2026-12-21",
+    "low": 31.78,
+    "pre_close": 28.12,
+    "promoted": false,
+    "section": "2026-12-21",
+    "under50": true,
+    "why": "gap +15.5%, rel vol 3.5, under the 50 EMA, closed over its 1-month closing high"
    },
    "AVAV": {
     "added": "2026-12-09",
@@ -607,6 +625,15 @@
     "section": "2026-11-13",
     "why": "gap +13.5%, rel vol 3.8"
    },
+   "HSAI": {
+    "added": "2026-12-21",
+    "low": 17.0,
+    "pre_close": 15.99,
+    "promoted": false,
+    "section": "2026-12-21",
+    "under50": false,
+    "why": "gap +6.5%, rel vol 2.1"
+   },
    "ICLR": {
     "added": "2026-10-28",
     "low": 195.99,
@@ -730,7 +757,7 @@
     "added": "2026-12-15",
     "low": 313.37,
     "pre_close": 311.54,
-    "promoted": false,
+    "promoted": true,
     "section": "2026-12-15",
     "under50": false,
     "why": "gap +6.0%, rel vol 2.2"
@@ -914,6 +941,15 @@
     "under50": false,
     "why": "gap +28.9%, rel vol 5.6"
    },
+   "XE": {
+    "added": "2026-12-21",
+    "low": 9.99,
+    "pre_close": 9.51,
+    "promoted": false,
+    "section": "2026-12-21",
+    "under50": false,
+    "why": "gap +11.1%, rel vol 2.9"
+   },
    "XERS": {
     "added": "2026-11-05",
     "low": 12.32,
@@ -968,7 +1004,7 @@
     "added": "2026-12-18",
     "first_day": "2026-12-18",
     "low": 16.94,
-    "promoted": false,
+    "promoted": true,
     "section": "2026-12-18",
     "why": "+4.2%, rel vol 2.5"
    },
@@ -1000,7 +1036,7 @@
     "added": "2026-12-17",
     "first_day": "2026-12-17",
     "low": 218.48,
-    "promoted": false,
+    "promoted": true,
     "section": "2026-12-17",
     "why": "+14.7%, rel vol 1.1"
    },
@@ -1189,12 +1225,12 @@
     "why": "+4.5%, rel vol 2.3"
    },
    "BB": {
-    "added": "2026-12-18",
+    "added": "2026-12-21",
     "first_day": "2026-12-01",
     "low": 9.5,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+8.6%, rel vol 4.9"
+    "promoted": false,
+    "section": "2026-12-21",
+    "why": "+5.3%, rel vol 1.3"
    },
    "BBIO": {
     "added": "2026-11-25",
@@ -1211,14 +1247,6 @@
     "promoted": true,
     "section": "2026-12-15",
     "why": "+11.1%, rel vol 1.7"
-   },
-   "BHVN": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 13.39,
-    "promoted": false,
-    "section": "2026-12-17",
-    "why": "+5.6%, rel vol 1.5"
    },
    "BILL": {
     "added": "2026-11-17",
@@ -1356,6 +1384,14 @@
     "section": "2026-12-18",
     "why": "+6.2%, rel vol 1.5"
    },
+   "CHWY": {
+    "added": "2026-12-21",
+    "first_day": "2026-12-21",
+    "low": 26.16,
+    "promoted": true,
+    "section": "2026-12-21",
+    "why": "+6.8%, rel vol 1.1"
+   },
    "CHYM": {
     "added": "2026-11-04",
     "first_day": "2026-11-04",
@@ -1364,21 +1400,13 @@
     "section": "2026-11-04",
     "why": "+5.9%, rel vol 2.0"
    },
-   "CIEN": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 290.04,
-    "promoted": false,
-    "section": "2026-12-17",
-    "why": "+6.6%, rel vol 1.2"
-   },
    "CLF": {
-    "added": "2026-12-18",
+    "added": "2026-12-21",
     "first_day": "2026-12-18",
     "low": 10.86,
     "promoted": false,
-    "section": "2026-12-18",
-    "why": "+8.9%, rel vol 1.6"
+    "section": "2026-12-21",
+    "why": "+5.0%, rel vol 1.3"
    },
    "CMPS": {
     "added": "2026-12-17",
@@ -1388,13 +1416,13 @@
     "section": "2026-12-17",
     "why": "+16.6%, rel vol 1.8"
    },
-   "COCO": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-18",
-    "low": 60.36,
+   "CORT": {
+    "added": "2026-12-21",
+    "first_day": "2026-12-21",
+    "low": 78.367,
     "promoted": false,
-    "section": "2026-12-18",
-    "why": "+6.0%, rel vol 1.5"
+    "section": "2026-12-21",
+    "why": "+5.1%, rel vol 1.2"
    },
    "CRTO": {
     "added": "2026-12-11",
@@ -1612,12 +1640,12 @@
     "why": "+7.0%, rel vol 1.4"
    },
    "FLY": {
-    "added": "2026-12-18",
+    "added": "2026-12-21",
     "first_day": "2026-12-18",
     "low": 18.16,
     "promoted": false,
-    "section": "2026-12-18",
-    "why": "+12.2%, rel vol 1.5"
+    "section": "2026-12-21",
+    "why": "+4.0%, rel vol 1.2"
    },
    "FLYW": {
     "added": "2026-12-04",
@@ -1626,14 +1654,6 @@
     "promoted": false,
     "section": "2026-12-04",
     "why": "+4.1%, rel vol 1.6"
-   },
-   "FN": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 375.61,
-    "promoted": false,
-    "section": "2026-12-17",
-    "why": "+8.8%, rel vol 1.3"
    },
    "FROG": {
     "added": "2026-12-08",
@@ -1655,7 +1675,7 @@
     "added": "2026-12-18",
     "first_day": "2026-12-18",
     "low": 20.13,
-    "promoted": false,
+    "promoted": true,
     "section": "2026-12-18",
     "why": "+6.6%, rel vol 1.4"
    },
@@ -1732,12 +1752,12 @@
     "why": "+7.2%, rel vol 1.9"
    },
    "HAWK": {
-    "added": "2026-12-18",
+    "added": "2026-12-21",
     "first_day": "2026-12-18",
     "low": 19.07,
     "promoted": true,
-    "section": "2026-12-18",
-    "why": "+6.0%, rel vol 1.5"
+    "section": "2026-12-21",
+    "why": "+12.7%, rel vol 2.8"
    },
    "HLF": {
     "added": "2026-11-27",
@@ -1867,14 +1887,6 @@
     "section": "2026-12-18",
     "why": "+7.2%, rel vol 1.4"
    },
-   "KSS": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-18",
-    "low": 22.37,
-    "promoted": false,
-    "section": "2026-12-18",
-    "why": "+4.9%, rel vol 1.1"
-   },
    "LFST": {
     "added": "2026-12-03",
     "first_day": "2026-12-03",
@@ -1895,7 +1907,7 @@
     "added": "2026-12-17",
     "first_day": "2026-12-17",
     "low": 39.6901,
-    "promoted": false,
+    "promoted": true,
     "section": "2026-12-17",
     "why": "+7.0%, rel vol 1.3"
    },
@@ -1923,6 +1935,14 @@
     "section": "2026-12-17",
     "why": "+6.4%, rel vol 1.4"
    },
+   "MAIR": {
+    "added": "2026-12-21",
+    "first_day": "2026-12-21",
+    "low": 26.47,
+    "promoted": false,
+    "section": "2026-12-21",
+    "why": "+4.2%, rel vol 1.4"
+   },
    "MAZE": {
     "added": "2026-11-06",
     "first_day": "2026-10-19",
@@ -1943,7 +1963,7 @@
     "added": "2026-12-18",
     "first_day": "2026-12-18",
     "low": 30.18,
-    "promoted": false,
+    "promoted": true,
     "section": "2026-12-18",
     "why": "+4.8%, rel vol 1.6"
    },
@@ -1951,7 +1971,7 @@
     "added": "2026-12-18",
     "first_day": "2026-12-11",
     "low": 43.18,
-    "promoted": false,
+    "promoted": true,
     "section": "2026-12-18",
     "why": "+4.5%, rel vol 1.4"
    },
@@ -1983,7 +2003,7 @@
     "added": "2026-12-15",
     "first_day": "2026-12-15",
     "low": 203.985,
-    "promoted": false,
+    "promoted": true,
     "section": "2026-12-15",
     "why": "+4.5%, rel vol 1.5"
    },
@@ -2023,7 +2043,7 @@
     "added": "2026-12-17",
     "first_day": "2026-12-16",
     "low": 777.7,
-    "promoted": false,
+    "promoted": true,
     "section": "2026-12-17",
     "why": "+7.2%, rel vol 1.2"
    },
@@ -2156,12 +2176,12 @@
     "why": "+4.6%, rel vol 1.6"
    },
    "PBLS": {
-    "added": "2026-12-02",
+    "added": "2026-12-21",
     "first_day": "2026-11-24",
     "low": 29.565,
-    "promoted": true,
-    "section": "2026-12-02",
-    "why": "+11.8%, rel vol 1.6"
+    "promoted": false,
+    "section": "2026-12-21",
+    "why": "+9.4%, rel vol 1.0"
    },
    "PD": {
     "added": "2026-12-07",
@@ -2170,6 +2190,14 @@
     "promoted": true,
     "section": "2026-12-07",
     "why": "+8.6%, rel vol 1.7"
+   },
+   "PL": {
+    "added": "2026-12-21",
+    "first_day": "2026-12-21",
+    "low": 13.5059,
+    "promoted": false,
+    "section": "2026-12-21",
+    "why": "+6.9%, rel vol 1.5"
    },
    "PLTR": {
     "added": "2026-12-18",
@@ -2186,6 +2214,14 @@
     "promoted": false,
     "section": "2026-12-17",
     "why": "+6.5%, rel vol 1.2"
+   },
+   "PRAX": {
+    "added": "2026-12-21",
+    "first_day": "2026-12-21",
+    "low": 315.0,
+    "promoted": false,
+    "section": "2026-12-21",
+    "why": "+8.1%, rel vol 1.2"
    },
    "PRCH": {
     "added": "2026-12-09",
@@ -2231,7 +2267,7 @@
     "added": "2026-12-17",
     "first_day": "2026-12-17",
     "low": 144.33,
-    "promoted": false,
+    "promoted": true,
     "section": "2026-12-17",
     "why": "+6.0%, rel vol 1.3"
    },
@@ -2242,14 +2278,6 @@
     "promoted": true,
     "section": "2026-12-17",
     "why": "+4.9%, rel vol 1.3"
-   },
-   "PVH": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-18",
-    "low": 90.29,
-    "promoted": false,
-    "section": "2026-12-18",
-    "why": "+4.3%, rel vol 1.3"
    },
    "PWR": {
     "added": "2026-12-17",
@@ -2292,20 +2320,28 @@
     "why": "+6.3%, rel vol 1.8"
    },
    "RBLX": {
-    "added": "2026-12-08",
+    "added": "2026-12-21",
     "first_day": "2026-11-23",
     "low": 50.415,
     "promoted": true,
-    "section": "2026-12-08",
-    "why": "+6.1%, rel vol 1.8"
+    "section": "2026-12-21",
+    "why": "+8.7%, rel vol 1.7"
    },
    "RBRK": {
-    "added": "2026-12-18",
+    "added": "2026-12-21",
     "first_day": "2026-12-18",
     "low": 122.11,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+9.7%, rel vol 1.5"
+    "promoted": false,
+    "section": "2026-12-21",
+    "why": "+6.2%, rel vol 1.1"
+   },
+   "RDDT": {
+    "added": "2026-12-21",
+    "first_day": "2026-12-21",
+    "low": 110.1925,
+    "promoted": false,
+    "section": "2026-12-21",
+    "why": "+5.2%, rel vol 1.3"
    },
    "REAL": {
     "added": "2026-12-18",
@@ -2338,6 +2374,14 @@
     "promoted": false,
     "section": "2026-12-18",
     "why": "+17.4%, rel vol 1.5"
+   },
+   "RIVN": {
+    "added": "2026-12-21",
+    "first_day": "2026-12-21",
+    "low": 12.7,
+    "promoted": false,
+    "section": "2026-12-21",
+    "why": "+10.3%, rel vol 1.4"
    },
    "RKLB": {
     "added": "2026-12-18",
@@ -2391,7 +2435,7 @@
     "added": "2026-12-18",
     "first_day": "2026-11-23",
     "low": 9.82,
-    "promoted": false,
+    "promoted": true,
     "section": "2026-12-18",
     "why": "+4.2%, rel vol 1.1"
    },
@@ -2419,6 +2463,14 @@
     "section": "2026-12-11",
     "why": "+5.3%, rel vol 1.4"
    },
+   "SDGR": {
+    "added": "2026-12-21",
+    "first_day": "2026-12-21",
+    "low": 24.86,
+    "promoted": false,
+    "section": "2026-12-21",
+    "why": "+9.4%, rel vol 1.1"
+   },
    "SEI": {
     "added": "2026-12-17",
     "first_day": "2026-12-17",
@@ -2444,12 +2496,12 @@
     "why": "+11.9%, rel vol 1.5"
    },
    "SHOP": {
-    "added": "2026-12-11",
+    "added": "2026-12-21",
     "first_day": "2026-12-11",
     "low": 146.625,
     "promoted": true,
-    "section": "2026-12-11",
-    "why": "+10.3%, rel vol 11.4"
+    "section": "2026-12-21",
+    "why": "+4.8%, rel vol 1.4"
    },
    "SIBN": {
     "added": "2026-11-23",
@@ -2516,12 +2568,12 @@
     "why": "+9.7%, rel vol 1.1"
    },
    "SONO": {
-    "added": "2026-12-16",
+    "added": "2026-12-21",
     "first_day": "2026-12-16",
     "low": 17.95,
     "promoted": true,
-    "section": "2026-12-16",
-    "why": "+5.9%, rel vol 1.6"
+    "section": "2026-12-21",
+    "why": "+5.3%, rel vol 1.6"
    },
    "SPHR": {
     "added": "2026-12-11",
@@ -2636,12 +2688,12 @@
     "why": "+5.7%, rel vol 1.3"
    },
    "TWST": {
-    "added": "2026-12-18",
+    "added": "2026-12-21",
     "first_day": "2026-12-17",
     "low": 119.61,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+6.6%, rel vol 1.8"
+    "promoted": false,
+    "section": "2026-12-21",
+    "why": "+6.6%, rel vol 1.7"
    },
    "TXG": {
     "added": "2026-12-16",
@@ -2655,17 +2707,17 @@
     "added": "2026-12-17",
     "first_day": "2026-12-17",
     "low": 279.11,
-    "promoted": false,
+    "promoted": true,
     "section": "2026-12-17",
     "why": "+6.4%, rel vol 1.0"
    },
    "U": {
-    "added": "2026-12-18",
+    "added": "2026-12-21",
     "first_day": "2026-12-18",
     "low": 47.1531,
     "promoted": false,
-    "section": "2026-12-18",
-    "why": "+5.4%, rel vol 1.3"
+    "section": "2026-12-21",
+    "why": "+8.4%, rel vol 1.9"
    },
    "UPBD": {
     "added": "2026-12-17",
@@ -2691,6 +2743,14 @@
     "section": "2026-11-09",
     "why": "+6.9%, rel vol 1.7"
    },
+   "VCYT": {
+    "added": "2026-12-21",
+    "first_day": "2026-12-21",
+    "low": 34.06,
+    "promoted": false,
+    "section": "2026-12-21",
+    "why": "+6.8%, rel vol 1.0"
+   },
    "VIA": {
     "added": "2026-12-18",
     "first_day": "2026-12-18",
@@ -2714,14 +2774,6 @@
     "promoted": true,
     "section": "2026-11-18",
     "why": "+6.5%, rel vol 2.3"
-   },
-   "VKTX": {
-    "added": "2026-12-14",
-    "first_day": "2026-11-25",
-    "low": 28.46,
-    "promoted": false,
-    "section": "2026-12-14",
-    "why": "+4.0%, rel vol 1.7"
    },
    "VOR": {
     "added": "2026-12-17",
@@ -2855,8 +2907,14 @@
    },
    "ADEA": {
     "added": "2026-12-18",
+    "promoted": true,
     "section": "Momentum",
     "why": "momentum 1W"
+   },
+   "ADI": {
+    "added": "2026-12-21",
+    "section": "50 EMA reclaim",
+    "why": "first close back above the 50 EMA"
    },
    "ADMA": {
     "added": "2026-11-06",
@@ -2869,6 +2927,11 @@
     "promoted": true,
     "section": "Momentum",
     "why": "momentum 6M"
+   },
+   "AEHR": {
+    "added": "2026-12-21",
+    "section": "50 EMA reclaim",
+    "why": "first close back above the 50 EMA"
    },
    "AFRM": {
     "added": "2026-12-17",
@@ -2889,6 +2952,7 @@
    },
    "ALAB": {
     "added": "2026-12-18",
+    "promoted": true,
     "section": "Momentum",
     "why": "momentum 1W"
    },
@@ -2969,6 +3033,7 @@
    },
    "ARM": {
     "added": "2026-12-18",
+    "promoted": true,
     "section": "Momentum",
     "why": "momentum 1W"
    },
@@ -3084,11 +3149,6 @@
     "promoted": true,
     "section": "Momentum",
     "why": "momentum 1M"
-   },
-   "BHVN": {
-    "added": "2026-12-17",
-    "section": "50 EMA reclaim",
-    "why": "first close back above the 50 EMA"
    },
    "BIIB": {
     "added": "2026-12-04",
@@ -3254,6 +3314,7 @@
    },
    "COCO": {
     "added": "2026-12-18",
+    "promoted": true,
     "section": "Momentum",
     "why": "momentum 1W"
    },
@@ -3262,6 +3323,16 @@
     "promoted": true,
     "section": "Momentum",
     "why": "momentum 1W/1M"
+   },
+   "COMP": {
+    "added": "2026-12-21",
+    "section": "50 EMA reclaim",
+    "why": "first close back above the 50 EMA"
+   },
+   "CORT": {
+    "added": "2026-12-21",
+    "section": "50 EMA reclaim",
+    "why": "first close back above the 50 EMA"
    },
    "CPNG": {
     "added": "2026-12-18",
@@ -3302,6 +3373,7 @@
    },
    "CXW": {
     "added": "2026-12-17",
+    "promoted": true,
     "section": "50 EMA reclaim",
     "why": "first close back above the 50 EMA"
    },
@@ -3479,6 +3551,11 @@
     "section": "50 EMA reclaim",
     "why": "first close back above the 50 EMA"
    },
+   "FPS": {
+    "added": "2026-12-21",
+    "section": "50 EMA reclaim",
+    "why": "first close back above the 50 EMA"
+   },
    "FROG": {
     "added": "2026-11-06",
     "promoted": true,
@@ -3493,6 +3570,7 @@
    },
    "FSLY": {
     "added": "2026-12-18",
+    "promoted": true,
     "section": "Momentum",
     "why": "momentum 1W"
    },
@@ -3537,6 +3615,11 @@
     "section": "Momentum",
     "why": "momentum 3M/6M"
    },
+   "GLBE": {
+    "added": "2026-12-21",
+    "section": "50 EMA reclaim",
+    "why": "first close back above the 50 EMA"
+   },
    "GMAB": {
     "added": "2026-10-23",
     "promoted": true,
@@ -3545,6 +3628,7 @@
    },
    "GNRC": {
     "added": "2026-12-16",
+    "promoted": true,
     "section": "Momentum",
     "why": "momentum 1W"
    },
@@ -3572,6 +3656,11 @@
     "section": "Momentum",
     "why": "momentum 6M"
    },
+   "GTX": {
+    "added": "2026-12-21",
+    "section": "50 EMA reclaim",
+    "why": "first close back above the 50 EMA"
+   },
    "HLF": {
     "added": "2026-11-06",
     "promoted": true,
@@ -3583,6 +3672,16 @@
     "promoted": true,
     "section": "Momentum",
     "why": "momentum 1W/6M"
+   },
+   "HPQ": {
+    "added": "2026-12-21",
+    "section": "50 EMA reclaim",
+    "why": "first close back above the 50 EMA"
+   },
+   "HRB": {
+    "added": "2026-12-21",
+    "section": "50 EMA reclaim",
+    "why": "first close back above the 50 EMA"
    },
    "HSAI": {
     "added": "2026-12-18",
@@ -3629,6 +3728,7 @@
    },
    "INGM": {
     "added": "2026-12-17",
+    "promoted": true,
     "section": "Momentum",
     "why": "momentum 1W"
    },
@@ -3672,6 +3772,11 @@
     "section": "Momentum",
     "why": "momentum 6M"
    },
+   "KGS": {
+    "added": "2026-12-21",
+    "section": "50 EMA reclaim",
+    "why": "first close back above the 50 EMA"
+   },
    "KMX": {
     "added": "2026-12-17",
     "section": "Momentum",
@@ -3709,6 +3814,11 @@
     "section": "Momentum",
     "why": "momentum 1M/6M"
    },
+   "LB": {
+    "added": "2026-12-21",
+    "section": "50 EMA reclaim",
+    "why": "first close back above the 50 EMA"
+   },
    "LFST": {
     "added": "2026-11-06",
     "promoted": true,
@@ -3722,6 +3832,7 @@
    },
    "LGN": {
     "added": "2026-12-18",
+    "promoted": true,
     "section": "Momentum",
     "why": "momentum 1W"
    },
@@ -3759,6 +3870,11 @@
     "promoted": true,
     "section": "Momentum",
     "why": "momentum 1W/1M/3M"
+   },
+   "LUNR": {
+    "added": "2026-12-21",
+    "section": "50 EMA reclaim",
+    "why": "first close back above the 50 EMA"
    },
    "MBX": {
     "added": "2026-12-11",
@@ -3824,6 +3940,7 @@
    },
    "MU": {
     "added": "2026-12-16",
+    "promoted": true,
     "section": "50 EMA reclaim",
     "why": "first close back above the 50 EMA"
    },
@@ -3841,6 +3958,7 @@
    },
    "NET": {
     "added": "2026-12-15",
+    "promoted": true,
     "section": "Momentum",
     "why": "momentum 1W/6M"
    },
@@ -3851,6 +3969,7 @@
    },
    "NP": {
     "added": "2026-12-17",
+    "promoted": true,
     "section": "50 EMA reclaim",
     "why": "first close back above the 50 EMA"
    },
@@ -3942,6 +4061,16 @@
     "section": "Momentum",
     "why": "momentum 1W/1M"
    },
+   "PINS": {
+    "added": "2026-12-21",
+    "section": "50 EMA reclaim",
+    "why": "first close back above the 50 EMA"
+   },
+   "PL": {
+    "added": "2026-12-21",
+    "section": "50 EMA reclaim",
+    "why": "first close back above the 50 EMA"
+   },
    "PLTR": {
     "added": "2026-12-01",
     "promoted": true,
@@ -4031,6 +4160,11 @@
     "promoted": true,
     "section": "Momentum",
     "why": "momentum 1W/6M"
+   },
+   "RDDT": {
+    "added": "2026-12-21",
+    "section": "50 EMA reclaim",
+    "why": "first close back above the 50 EMA"
    },
    "REAL": {
     "added": "2026-11-27",
@@ -4309,6 +4443,11 @@
     "section": "Momentum",
     "why": "momentum 1W"
    },
+   "TOST": {
+    "added": "2026-12-21",
+    "section": "50 EMA reclaim",
+    "why": "first close back above the 50 EMA"
+   },
    "TRVI": {
     "added": "2026-12-15",
     "promoted": true,
@@ -4339,6 +4478,7 @@
    },
    "TXN": {
     "added": "2026-12-17",
+    "promoted": true,
     "section": "50 EMA reclaim",
     "why": "first close back above the 50 EMA"
    },
@@ -4402,6 +4542,11 @@
     "section": "Momentum",
     "why": "momentum 6M"
    },
+   "VOYG": {
+    "added": "2026-12-21",
+    "section": "50 EMA reclaim",
+    "why": "first close back above the 50 EMA"
+   },
    "VRDN": {
     "added": "2026-10-19",
     "promoted": true,
@@ -4432,6 +4577,11 @@
    },
    "WWW": {
     "added": "2026-12-17",
+    "section": "50 EMA reclaim",
+    "why": "first close back above the 50 EMA"
+   },
+   "XE": {
+    "added": "2026-12-21",
     "section": "50 EMA reclaim",
     "why": "first close back above the 50 EMA"
    },
@@ -4474,2085 +4624,6 @@
   "3-SETUPS": {}
  },
  "log": [
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "1-EP/GAP",
-   "sym": "PURR",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "ADPT",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "BLDR",
-   "why": "closed below the up-day low 65.55"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "EXPE",
-   "why": "closed below the up-day low 289.17"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "FIGS",
-   "why": "closed below the up-day low 21.04"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "INSW",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "LIFE",
-   "why": "closed below the up-day low 41.0"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "LIND",
-   "why": "closed below the up-day low 36.08"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "PAY",
-   "why": "closed below the up-day low 32.435"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "VG",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "ADPT",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "DK",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "ESTC",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "FROG",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "HRMY",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "HUBS",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "INSW",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "NEO",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "NTLA",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "OKTA",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "P",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "PCVX",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "PGY",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "PTGX",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "PURR",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "SAIL",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "TWST",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "VG",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "VLO",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "WTTR",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "ZETA",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "APH",
-   "why": "+5.4%, rel vol 1.0"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "APH",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "ARXS",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "AZTA",
-   "why": "+4.5%, rel vol 1.2"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "BAX",
-   "why": "+5.2%, rel vol 1.1"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "BAX",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "1-EP/GAP",
-   "sym": "BETA",
-   "why": "gap +10.2%, rel vol 2.6"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "BETA",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "CE",
-   "why": "+5.0%, rel vol 2.4"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "COCO",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "FWRG",
-   "why": "+5.3%, rel vol 1.7"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "GNRC",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "1-EP/GAP",
-   "sym": "GPK",
-   "why": "gap +14.4%, rel vol 2.6"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "GRAL",
-   "why": "+4.2%, rel vol 1.4"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "HLF",
-   "why": "+8.3%, rel vol 2.1"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "MPWR",
-   "why": "+6.8%, rel vol 1.3"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "MPWR",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "MWH",
-   "why": "+11.7%, rel vol 1.5"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "MWH",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "NEOG",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "OSCR",
-   "why": "+4.5%, rel vol 1.0"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "OSCR",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "PWR",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "RAL",
-   "why": "+7.5%, rel vol 2.7"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "RAL",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "RRX",
-   "why": "+11.8%, rel vol 3.0"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "RRX",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "RVMD",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "RVTY",
-   "why": "+7.8%, rel vol 1.8"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "SOLS",
-   "why": "+4.8%, rel vol 1.5"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "SOLS",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "STOK",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "WCC",
-   "why": "+4.8%, rel vol 1.0"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "WCC",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "1-UPDAY",
-   "sym": "XMTR",
-   "why": "+16.5%, rel vol 3.5"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-03",
-   "list": "2-POOL",
-   "sym": "XMTR",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "APH",
-   "why": "closed below the up-day low 81.24"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "ENTG",
-   "why": "closed below the up-day low 151.51"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "FTAI",
-   "why": "closed below the up-day low 190.48"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "HRI",
-   "why": "closed below the up-day low 160.9608"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "MPWR",
-   "why": "closed below the up-day low 1275.75"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "NRIX",
-   "why": "closed below the up-day low 24.71"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "RVTY",
-   "why": "closed below the up-day low 162.58"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "SOLS",
-   "why": "closed below the up-day low 59.535"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "VSAT",
-   "why": "closed below the up-day low 69.86"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "WCC",
-   "why": "closed below the up-day low 340.045"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "CVI",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "SHOP",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "AAL",
-   "why": "+6.3%, rel vol 1.1"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "AAP",
-   "why": "+6.7%, rel vol 1.7"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "ABSI",
-   "why": "+4.8%, rel vol 1.0"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "ACHC",
-   "why": "+8.9%, rel vol 2.8"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "ADPT",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "AFRM",
-   "why": "+5.0%, rel vol 2.2"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "ASAN",
-   "why": "+4.4%, rel vol 1.0"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "ASO",
-   "why": "+11.2%, rel vol 2.1"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "ATRC",
-   "why": "+8.5%, rel vol 1.6"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "BETA",
-   "why": "+7.1%, rel vol 1.8"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "BILL",
-   "why": "+4.1%, rel vol 1.7"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "BLDR",
-   "why": "+9.3%, rel vol 1.4"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "BOOT",
-   "why": "+9.0%, rel vol 1.1"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "BRBR",
-   "why": "+8.5%, rel vol 1.4"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-EP/GAP",
-   "sym": "BRKR",
-   "why": "gap +15.7%, rel vol 3.0"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "BRKR",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "BSP",
-   "why": "+6.5%, rel vol 1.6"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "CARG",
-   "why": "+8.1%, rel vol 2.0"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "CCI",
-   "why": "+6.5%, rel vol 1.2"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "CDW",
-   "why": "+12.7%, rel vol 2.2"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "CGAU",
-   "why": "+9.2%, rel vol 1.4"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "CGAU",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "CGON",
-   "why": "+5.7%, rel vol 1.6"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "CGON",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "CHWY",
-   "why": "+6.1%, rel vol 1.3"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "CHYM",
-   "why": "+5.9%, rel vol 2.0"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "CHYM",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "CNC",
-   "why": "+12.6%, rel vol 2.6"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "CNXC",
-   "why": "+6.7%, rel vol 1.0"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "COCO",
-   "why": "+9.7%, rel vol 1.2"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "COMP",
-   "why": "+7.7%, rel vol 1.2"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "COMP",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "DASH",
-   "why": "+8.3%, rel vol 1.3"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "DASH",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "DG",
-   "why": "+8.5%, rel vol 1.6"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "DLTR",
-   "why": "+9.6%, rel vol 1.9"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-EP/GAP",
-   "sym": "DNLI",
-   "why": "gap +9.2%, rel vol 3.5"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "DNLI",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-EP/GAP",
-   "sym": "DUOL",
-   "why": "gap +25.0%, rel vol 9.0"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "DUOL",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "DVA",
-   "why": "+5.8%, rel vol 1.1"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "EAT",
-   "why": "+6.3%, rel vol 1.0"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "EFOR",
-   "why": "+8.0%, rel vol 1.0"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "EL",
-   "why": "+6.3%, rel vol 1.0"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "ELVN",
-   "why": "+5.4%, rel vol 1.4"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "ELVN",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "ENOV",
-   "why": "+16.9%, rel vol 2.3"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "EQX",
-   "why": "+12.8%, rel vol 2.1"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "EQX",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "EXPE",
-   "why": "+10.5%, rel vol 3.0"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "FIGS",
-   "why": "+5.4%, rel vol 1.1"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-EP/GAP",
-   "sym": "FLYW",
-   "why": "gap +9.1%, rel vol 4.4"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "GLBE",
-   "why": "+8.1%, rel vol 1.5"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "GO",
-   "why": "+7.1%, rel vol 1.5"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "GWRE",
-   "why": "+5.9%, rel vol 1.2"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "GWRE",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "IMAX",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "IOT",
-   "why": "+4.1%, rel vol 1.0"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-EP/GAP",
-   "sym": "KD",
-   "why": "gap +15.2%, rel vol 3.8"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "KNF",
-   "why": "+6.3%, rel vol 1.3"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "KTB",
-   "why": "+6.6%, rel vol 1.9"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "LTH",
-   "why": "+6.3%, rel vol 1.2"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "LUV",
-   "why": "+6.8%, rel vol 1.2"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "LYFT",
-   "why": "+12.4%, rel vol 2.7"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "M",
-   "why": "+7.6%, rel vol 1.0"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "MMED",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "MMYT",
-   "why": "+11.5%, rel vol 1.5"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "MMYT",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "MOH",
-   "why": "+8.9%, rel vol 1.9"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "MSTR",
-   "why": "+5.1%, rel vol 1.1"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "MSTR",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "NCLH",
-   "why": "+6.8%, rel vol 1.2"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "NEO",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "NHP",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "NTLA",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "NVAX",
-   "why": "+10.0%, rel vol 1.1"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "NVAX",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-EP/GAP",
-   "sym": "NXT",
-   "why": "gap +8.6%, rel vol 3.4"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "OC",
-   "why": "+8.5%, rel vol 3.2"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "OLLI",
-   "why": "+5.8%, rel vol 1.2"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-EP/GAP",
-   "sym": "OSCR",
-   "why": "gap +9.9%, rel vol 3.3"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "PACS",
-   "why": "+7.7%, rel vol 2.1"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "PAY",
-   "why": "+8.0%, rel vol 1.6"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "PBLS",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-EP/GAP",
-   "sym": "PCOR",
-   "why": "gap +6.0%, rel vol 3.0"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "PCVX",
-   "why": "+8.0%, rel vol 1.0"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "PCVX",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "PGY",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "PII",
-   "why": "+7.6%, rel vol 1.1"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "PINS",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "PLNT",
-   "why": "+4.2%, rel vol 1.3"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "PPLI",
-   "why": "+9.1%, rel vol 2.9"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "PPLI",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "RBLX",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-EP/GAP",
-   "sym": "RELY",
-   "why": "gap +5.2%, rel vol 3.3"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "ROIV",
-   "why": "+6.1%, rel vol 1.3"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "RYTM",
-   "why": "+28.0%, rel vol 3.8"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "RYTM",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "SAIL",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "SDGR",
-   "why": "+4.9%, rel vol 1.2"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "SITE",
-   "why": "+5.8%, rel vol 1.4"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "SKY",
-   "why": "+11.3%, rel vol 2.5"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "SLG",
-   "why": "+8.9%, rel vol 1.2"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-EP/GAP",
-   "sym": "SMG",
-   "why": "gap +7.7%, rel vol 2.5"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "SMMT",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "SN",
-   "why": "+4.1%, rel vol 1.6"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "SONO",
-   "why": "+5.2%, rel vol 1.7"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "SONO",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "SPOT",
-   "why": "+4.6%, rel vol 1.3"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "SRRK",
-   "why": "+4.8%, rel vol 1.1"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "SRRK",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "THO",
-   "why": "+9.4%, rel vol 1.3"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "TRAX",
-   "why": "+5.8%, rel vol 1.4"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-EP/GAP",
-   "sym": "TREX",
-   "why": "gap +7.9%, rel vol 2.7"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "U",
-   "why": "+4.9%, rel vol 3.3"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "U",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "UAL",
-   "why": "+8.0%, rel vol 1.4"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "UHS",
-   "why": "+10.9%, rel vol 2.3"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "UPWK",
-   "why": "+4.0%, rel vol 1.3"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "VERA",
-   "why": "+4.1%, rel vol 1.2"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "VERA",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-EP/GAP",
-   "sym": "VRDN",
-   "why": "gap +12.4%, rel vol 5.1"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "W",
-   "why": "+11.0%, rel vol 2.4"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "WIX",
-   "why": "+7.8%, rel vol 1.1"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "WIX",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "WLTH",
-   "why": "+7.0%, rel vol 1.8"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-UPDAY",
-   "sym": "XNCR",
-   "why": "+14.3%, rel vol 1.1"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "1-EP/GAP",
-   "sym": "YOU",
-   "why": "gap +7.6%, rel vol 5.7"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-04",
-   "list": "2-POOL",
-   "sym": "ZETA",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "AAL",
-   "why": "closed below the up-day low 13.16"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "AAP",
-   "why": "closed below the up-day low 48.85"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "ABSI",
-   "why": "closed below the up-day low 9.78"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "AFRM",
-   "why": "closed below the up-day low 71.97"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "ARQT",
-   "why": "closed below the up-day low 31.87"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "ASAN",
-   "why": "closed below the up-day low 11.37"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "AZTA",
-   "why": "closed below the up-day low 37.685"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "BBWI",
-   "why": "closed below the up-day low 22.87"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "BLDR",
-   "why": "closed below the up-day low 66.145"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "BOOT",
-   "why": "closed below the up-day low 139.1101"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "CE",
-   "why": "closed below the up-day low 48.12"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "COMP",
-   "why": "closed below the up-day low 9.79"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "CRL",
-   "why": "closed below the up-day low 313.83"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "CRWD",
-   "why": "closed below the up-day low 234.788"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "CVNA",
-   "why": "closed below the up-day low 72.9"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "DASH",
-   "why": "closed below the up-day low 188.1625"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "ENR",
-   "why": "closed below the up-day low 24.57"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "EXPE",
-   "why": "closed below the up-day low 295.26"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "FIGS",
-   "why": "closed below the up-day low 21.41"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "FIVN",
-   "why": "closed below the up-day low 35.43"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "GRAL",
-   "why": "closed below the up-day low 136.66"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "GVA",
-   "why": "closed below the up-day low 125.275"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "IOT",
-   "why": "closed below the up-day low 41.71"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "KNF",
-   "why": "closed below the up-day low 59.065"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "M",
-   "why": "closed below the up-day low 24.76"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "MSTR",
-   "why": "closed below the up-day low 135.8"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "MWH",
-   "why": "closed below the up-day low 24.52"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "NTSK",
-   "why": "closed below the up-day low 21.83"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "NVAX",
-   "why": "closed below the up-day low 9.84"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "OMER",
-   "why": "closed below the up-day low 17.69"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "PCOR",
-   "why": "15 trading days with no setup"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "PII",
-   "why": "closed below the up-day low 64.68"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "PSN",
-   "why": "closed below the up-day low 50.74"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "QDEL",
-   "why": "closed below the up-day low 13.09"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "QLYS",
-   "why": "closed below the up-day low 206.49"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "RAL",
-   "why": "closed below the up-day low 67.9"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "REAL",
-   "why": "closed below the up-day low 13.01"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "RELY",
-   "why": "closed below the up-day low 24.15"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "RH",
-   "why": "closed below the up-day low 140.5"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "RRX",
-   "why": "closed below the up-day low 166.21"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "S",
-   "why": "closed below the up-day low 22.3"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "SITE",
-   "why": "closed below the up-day low 114.43"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "SONO",
-   "why": "closed below the up-day low 16.375"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "TENB",
-   "why": "closed below the up-day low 45.46"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "TGTX",
-   "why": "closed below the up-day low 58.0"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "TRAX",
-   "why": "closed below the up-day low 46.09"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "VCYT",
-   "why": "closed below the up-day low 49.2893"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "VERA",
-   "why": "closed below the up-day low 30.73"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "VFC",
-   "why": "closed below the up-day low 20.42"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "W",
-   "why": "closed below the up-day low 116.17"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "WLTH",
-   "why": "closed below the up-day low 10.615"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "APH",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "ARXS",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "DINO",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "ENTG",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "FRO",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "GNRC",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "KRMN",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "LIFE",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "MPC",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "MPWR",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "NRIX",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "PBF",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "PTEN",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "PWR",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "SEI",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "SOLS",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "TARS",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "TEAM",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "VSAT",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "removed",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "WCC",
-   "why": "2 closes in a row below the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-05",
-   "list": "1-EP/GAP",
-   "sym": "ADMA",
-   "why": "gap +14.6%, rel vol 3.9"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-05",
-   "list": "1-EP/GAP",
-   "sym": "APP",
-   "why": "gap +28.7%, rel vol 4.4"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "APP",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "CERT",
-   "why": "+9.8%, rel vol 1.7"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-05",
-   "list": "1-EP/GAP",
-   "sym": "CHYM",
-   "why": "gap +6.4%, rel vol 3.0"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-05",
-   "list": "1-EP/GAP",
-   "sym": "ENOV",
-   "why": "gap +16.4%, rel vol 2.8"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-05",
-   "list": "1-EP/GAP",
-   "sym": "EPAM",
-   "why": "gap +13.7%, rel vol 2.7"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-05",
-   "list": "1-EP/GAP",
-   "sym": "MGNI",
-   "why": "gap +13.0%, rel vol 4.1"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "MGNI",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-05",
-   "list": "1-EP/GAP",
-   "sym": "PGNY",
-   "why": "gap +10.2%, rel vol 3.3"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-05",
-   "list": "1-UPDAY",
-   "sym": "PRKS",
-   "why": "+10.7%, rel vol 1.8"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "PRKS",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-05",
-   "list": "1-EP/GAP",
-   "sym": "U",
-   "why": "gap +13.2%, rel vol 4.7"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-05",
-   "list": "1-EP/GAP",
-   "sym": "VCEL",
-   "why": "gap +11.1%, rel vol 3.7"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-05",
-   "list": "1-EP/GAP",
-   "sym": "VERX",
-   "why": "gap +14.4%, rel vol 3.4"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-05",
-   "list": "1-EP/GAP",
-   "sym": "WRBY",
-   "why": "gap +21.8%, rel vol 3.4"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-05",
-   "list": "2-POOL",
-   "sym": "WRBY",
-   "why": "first close back above the 50 EMA"
-  },
-  {
-   "action": "added",
-   "date": "2026-11-05",
-   "list": "1-EP/GAP",
-   "sym": "XERS",
-   "why": "gap +19.6%, rel vol 5.9"
-  },
   {
    "action": "removed",
    "date": "2026-11-06",
@@ -22834,6 +20905,279 @@
    "list": "1-UPDAY",
    "sym": "YOU",
    "why": "+5.1%, rel vol 1.9"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-21",
+   "list": "1-UPDAY",
+   "sym": "BHVN",
+   "why": "2 closes in a row below the 50 EMA"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-21",
+   "list": "1-UPDAY",
+   "sym": "CIEN",
+   "why": "2 closes in a row below the 50 EMA"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-21",
+   "list": "1-UPDAY",
+   "sym": "COCO",
+   "why": "closed below the up-day low 60.36"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-21",
+   "list": "1-UPDAY",
+   "sym": "FN",
+   "why": "closed below the up-day low 375.61"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-21",
+   "list": "1-UPDAY",
+   "sym": "KSS",
+   "why": "closed below the up-day low 22.37"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-21",
+   "list": "1-UPDAY",
+   "sym": "PVH",
+   "why": "closed below the up-day low 90.29"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-21",
+   "list": "1-UPDAY",
+   "sym": "VKTX",
+   "why": "closed below the up-day low 28.46"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-21",
+   "list": "2-POOL",
+   "sym": "BHVN",
+   "why": "2 closes in a row below the 50 EMA"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "2-POOL",
+   "sym": "ADI",
+   "why": "first close back above the 50 EMA"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "2-POOL",
+   "sym": "AEHR",
+   "why": "first close back above the 50 EMA"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "1-EP/GAP",
+   "sym": "AGLT",
+   "why": "gap +6.7%, rel vol 2.0"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "1-EP/GAP",
+   "sym": "ASTS",
+   "why": "gap +15.5%, rel vol 3.5, under the 50 EMA, closed over its 1-month closing high"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "1-UPDAY",
+   "sym": "CHWY",
+   "why": "+6.8%, rel vol 1.1"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "2-POOL",
+   "sym": "COMP",
+   "why": "first close back above the 50 EMA"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "1-UPDAY",
+   "sym": "CORT",
+   "why": "+5.1%, rel vol 1.2"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "2-POOL",
+   "sym": "CORT",
+   "why": "first close back above the 50 EMA"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "2-POOL",
+   "sym": "FPS",
+   "why": "first close back above the 50 EMA"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "2-POOL",
+   "sym": "GLBE",
+   "why": "first close back above the 50 EMA"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "2-POOL",
+   "sym": "GTX",
+   "why": "first close back above the 50 EMA"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "2-POOL",
+   "sym": "HPQ",
+   "why": "first close back above the 50 EMA"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "2-POOL",
+   "sym": "HRB",
+   "why": "first close back above the 50 EMA"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "1-EP/GAP",
+   "sym": "HSAI",
+   "why": "gap +6.5%, rel vol 2.1"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "2-POOL",
+   "sym": "KGS",
+   "why": "first close back above the 50 EMA"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "2-POOL",
+   "sym": "LB",
+   "why": "first close back above the 50 EMA"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "2-POOL",
+   "sym": "LUNR",
+   "why": "first close back above the 50 EMA"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "1-UPDAY",
+   "sym": "MAIR",
+   "why": "+4.2%, rel vol 1.4"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "2-POOL",
+   "sym": "PINS",
+   "why": "first close back above the 50 EMA"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "1-UPDAY",
+   "sym": "PL",
+   "why": "+6.9%, rel vol 1.5"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "2-POOL",
+   "sym": "PL",
+   "why": "first close back above the 50 EMA"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "1-UPDAY",
+   "sym": "PRAX",
+   "why": "+8.1%, rel vol 1.2"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "1-UPDAY",
+   "sym": "RDDT",
+   "why": "+5.2%, rel vol 1.3"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "2-POOL",
+   "sym": "RDDT",
+   "why": "first close back above the 50 EMA"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "1-UPDAY",
+   "sym": "RIVN",
+   "why": "+10.3%, rel vol 1.4"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "1-UPDAY",
+   "sym": "SDGR",
+   "why": "+9.4%, rel vol 1.1"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "2-POOL",
+   "sym": "TOST",
+   "why": "first close back above the 50 EMA"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "1-UPDAY",
+   "sym": "VCYT",
+   "why": "+6.8%, rel vol 1.0"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "2-POOL",
+   "sym": "VOYG",
+   "why": "first close back above the 50 EMA"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "1-EP/GAP",
+   "sym": "XE",
+   "why": "gap +11.1%, rel vol 2.9"
+  },
+  {
+   "action": "added",
+   "date": "2026-12-21",
+   "list": "2-POOL",
+   "sym": "XE",
+   "why": "first close back above the 50 EMA"
   }
  ],
  "pool_refresh": "2026-12-18"
