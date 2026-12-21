@@ -96,10 +96,29 @@ alone.
   open within 0.3% of the last session's open (SNDK Dec 16: 86.90 vs 86.75; TTAN Dec 4), unchanged. 480 real 1-minute
   chart calls took 5.5 seconds. The 5% rule and the stale-open rule are unchanged: no workbook row, no 2-year check, no
   Launches rebuild. **To check Mon Dec 21**: the 9:31 early gaps and gaps out of base came at 9:31; opens.json "backup".
-- **Flaws found in the week's and the weekend's changes, NOT fixed (each needs the user's go)**: (a) radar/movers.py
-  still stops when Yahoo refuses the login (above); (b) a morning GitHub's schedule starts nothing (Dec 18): the
-  Earnings tab's "Today's reactions" keeps the file's day (MU), and a late restart rebuilds the volume curves first
-  (5-12 minutes, past the open). The weekend's voice code was read line by line: no mistake found, replays only so far.
+- **LIVE (the user's "go live", Sun Dec 20 ~11:30 PM ET; tested first on the session branch): a morning when the jobs
+  start late (Dec 18).** The user: "Yes do it,whats that for?", "What would it do?go live".
+  1. **Earnings tab, the reaction days by the clock (docs/index.html, RX in the Earnings draw; ER_HOLIDAYS = radar/day.py
+     HOLIDAYS).** A file built today keeps its own react days. An older one (doc.today before today, New York): every
+     weekday after its t0 up to today that is not a market holiday is a session, and t0 / p1 / p2 / p3 / p4 move up by
+     that many. Replay (Playwright, the clock set, the file swapped; 0 page errors), Thursday evening's file on Fri Dec
+     18 8:45 AM: main "Wed Dec 16 after close + Thu Dec 17 before open" = KMX ACN GIS LEN (MU missing); now "Thu Dec 17
+     after close + Fri Dec 18 before open" = CCL MU BB NKE HUBG. Friday's file on Mon Dec 21 8:45: "Fri Dec 18 after
+     close + Mon Dec 21 before open"; a Saturday, a file built the same day and Dec 25 (holiday): unchanged; the Dec 24
+     file on Mon Dec 28: "Thu Dec 24 after close + Mon Dec 28 before open". This morning's before-open reports show as
+     not reported until the Earnings job runs; a Monday's are not in Friday's file at all (its `days` are that week's).
+  2. **A quick morning catch-up (radar/day.py QUICK_FROM (8, 15), quick_time, daily(quick=True), volprofile_date).**
+     From 8:15 AM to the close a catch-up refresh leaves out the volume curves (5-12 minutes) and the weekly profiles:
+     the after-close refresh of the same day does both. And stale curves are no longer rebuilt at a job start in that
+     window (on main a restart at 9:27 or 10:30 with the curves a day behind rebuilt them first: no alerts meanwhile);
+     the log says "volume curves are as of ...: not rebuilt now". No curves at all: built whatever the time. Before
+     8:15: as before. Simulated starts: 7:10 / 8:10 full refresh; 8:47 / 9:19 (Dec 18's two) quick; 9:27 / 10:30 with
+     only the curves behind: nothing; the steps of a quick refresh: pipeline, etfs, revenue, publish (a full one adds
+     profiles and volprofile). Not seen on a real late morning yet.
+  No rule, threshold or alert changed: no workbook row, no 2-year check, no Launches rebuild.
+- **Flaw found in the weekend's changes, NOT fixed (needs the user's go)**: radar/movers.py still stops when Yahoo
+  refuses the login (above). Still open from Dec 18: why GitHub's schedules did not start. The weekend's voice code was
+  read line by line: no mistake found, replays only so far.
 - **Looked into, nothing changed: tools/replay.py --regress differs from tools/expected_reads.txt (43 lines).** Nothing
   is broken and the data is not the cause: the scanner of Nov 30 (efd88e0) reproduces the agreed reads exactly on today's
   bars. Each of the 73 scanner commits on main since then was replayed: three go-lives moved the reads and the file was
