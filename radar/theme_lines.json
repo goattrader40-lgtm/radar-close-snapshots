@@ -1,5 +1,5 @@
 {
-  "_about": "A theme's business lines by hand (the user, Dec 2 2026), where one industry group holds the whole theme and the automatic split by industry group can't see the types. scanner/launch.py group_rank (GR_LINES): each line is read on its own (its top leader, leaders, followers, mid level, laggards), 2 stocks are enough, no 'Other lines'. A line left with 1 stock keeps its name (Dec 14 2026: Space's Earth imaging with PL, Aerospace & Defense's Defense electronics with LHX): its own section, no top leader, the stock keeps the tag it has in the whole theme; the sections need one line of 2+ stocks and a second line. A theme member not listed here goes to 'Other lines' until it is added. Only the split of these themes reads this file: industry ranks, tiers, RS, alerts and Launches don't. '_fallback': {theme: {industry list of radar/industry_groups.json 'hand': line}}: a member not listed takes its line from that list (the theme's own list first).",
+  "_about": "A theme's business lines by hand (the user, Dec 2 2026), where one industry group holds the whole theme and the automatic split by industry group can't see the types. scanner/launch.py group_rank (GR_LINES): each line is read on its own (its top leader, leaders, followers, mid level, laggards), 2 stocks are enough, no 'Other lines'. A line left with 1 stock keeps its name (Dec 14 2026: Space's Earth imaging with PL, Aerospace & Defense's Defense electronics with LHX): its own section, no top leader, the stock keeps the tag it has in the whole theme; the sections need one line of 2+ stocks and a second line. A theme member not listed here goes to 'Other lines' until it is added. Only the split of these themes reads this file: industry ranks, tiers, RS, alerts and Launches don't. '_fallback': {theme: {industry list of radar/industry_groups.json 'hand': line}}: a member not listed takes its line from that list (the theme's own list first). Dec 21 2026 (the user: 'Ok do it', proposal 6): Data Center Power & Cooling by what the company sells instead of the Yahoo labels (Building Products & Equipment / Specialty Industrial Machinery / Electrical Equipment & Parts); Card networks (V MA) in Fintech & Payments and Online Brokers (HOOD BULL) in Crypto & Digital Assets, which sat under 'Other lines'; Air taxi / Robotaxi in Future Mobility.",
   "Cybersecurity": {
     "Network & SASE": "PANW FTNT ZS NTSK NET",
     "Endpoint & Identity": "CRWD S OKTA SAIL",
@@ -46,7 +46,32 @@
     "Business process & CX": "G EXLS CNXC",
     "IT infrastructure": "KD DXC"
   },
+  "Data Center Power & Cooling": {
+    "On-site power & engines": "GEV INIO EROC CAT CMI GNRC",
+    "Electrical & power gear": "ETN HUBB NVT POWL VRT AEIS FPS ENS AMSC RRX WCC BDC",
+    "Cooling": "TT JCI MOD AAON SPXC"
+  },
+  "Fintech & Payments": {
+    "Card networks": "V MA",
+    "Payments": "DLX"
+  },
+  "Crypto & Digital Assets": {
+    "Online Brokers": "HOOD BULL"
+  },
+  "Future Mobility (Robotaxi & Air Taxi)": {
+    "Air taxi": "JOBY ACHR",
+    "Robotaxi": "WRD PONY"
+  },
   "_fallback": {
+    "Fintech & Payments": {
+      "Payments": "Payments",
+      "Financial Tech Processors": "Financial Tech Processors"
+    },
+    "Crypto & Digital Assets": {
+      "Crypto Platforms": "Crypto Platforms",
+      "Crypto Treasuries": "Crypto Treasuries",
+      "Online Brokers": "Online Brokers"
+    },
     "Small & Mid-cap Biotech": {
       "Biotech: Oncology": "Oncology",
       "Biotech: Immunology & Inflammation": "Immunology & infectious",

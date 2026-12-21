@@ -85,6 +85,12 @@ T = [
  # Dec 3 2026: industry-specific and financial-data software trading as one basket (not with CRM / NOW)
  ("Software", "Vertical & Financial Software", "IGV", "FDS MORN APPF QTWO BLKB VEEV PRGS AGYS PHR SSNC"),
  ("Internet", "Internet Platforms", "FDN", "UBER DASH ABNB BKNG EXPE LYFT"),
+ # Dec 21 2026 (the user, the Software: Marketing & Ad Tech list: "this hasnt been sub categorized"; "Ok do it"): the ad
+ # platforms by business line (each checked on Finviz), their own industry list too (industry_groups.json "Ad Tech"). A loose
+ # pack, told to the user: 0.25 average pair over the 120 sessions to Dec 18 (TTD 0.28 and CRTO 0.21 with the rest; APP LFTO
+ # PUBM MGNI U APPS 0.35, 0.49 over the last 60), under every other theme (Restaurants 0.41); no theme or tight group held
+ # them while their median 1-month move was +19% (LFTO +40%, APP +25%) next to marketing software's -11%
+ ("Internet", "Ad Tech", "FDN", "APP TTD LFTO MGNI PUBM CRTO U APPS DSP"),
  ("Internet", "China Internet", "KWEB", "BABA JD PDD TCOM BILI TME BEKE VIPS"),
  ("Internet", "Telecom", "IYZ", "T VZ TMUS"),
  ("Financials", "Crypto & Digital Assets", "IBIT BITQ", "COIN HOOD MSTR CRCL BMNR BLSH ASST BTGO XXI"),
@@ -162,6 +168,11 @@ T = [
  ("Financials", "Data & Ratings Providers", "IYF", "EFX TRU VRSK RELX TRI MCO SPGI MSCI"),
  ("Consumer", "Retail", "XRT", "WMT COST TGT DG DLTR BJ"),
  ("Consumer", "Restaurants", "XLY", "MCD SBUX CMG YUM DPZ QSR"),
+ # Dec 21 2026 (the user: "Ok do it", proposal 7): two packs among the tradable stocks with no theme (120 sessions to Dec 18,
+ # market removed): fast casual restaurants, each 0.55-0.73 with the rest (CMG 0.55 here, 0.40 in Restaurants, where it stays
+ # too); online betting, DKNG 0.72 FLUT 0.67 SGHC 0.60 SRAD 0.54 (sports-betting data; RSI 0.44 and GENI 0.46 left out)
+ ("Consumer", "Fast Casual Restaurants", "PEJ", "CAVA SHAK SG WING BROS CMG"),
+ ("Consumer", "Online Betting", "BETZ", "DKNG FLUT SGHC SRAD"),
  ("Consumer", "Tobacco", "XLP", "PM MO BTI"),
  ("Consumer", "China EV", "KARS", "NIO XPEV LI"),
  ("Transports", "Airlines", "JETS", "DAL UAL AAL LUV ALK JBLU SKYW ULCC"),
