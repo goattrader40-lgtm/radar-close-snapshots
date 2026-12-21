@@ -983,7 +983,11 @@
       <div class="tgr-cardhead">
         <h2>Start days</h2>
         <span class="tgr-lbl" id="ln-sd-time">—</span>
-        <button class="tgr-lite" id="ln-sd-dl" type="button" title="Saves the Start days rows on screen (the ticker search and your column filters applied) as a file for TradingView, one section per start day: Watchlist menu → Import list">Download for TradingView</button>
+        <button class="tgr-lite" id="ln-sd-dl" type="button" title="Saves the Start days rows on screen (the ticker search and the Vol box applied) as a file for TradingView, one section per start day: Watchlist menu → Import list">Download for TradingView</button>
+      </div>
+      <div class="tgr-bar" id="ln-sd-set">
+        <label class="tgr-f" title="Shows only the start days whose own volume, that day, was at least this many times the 20-day average (the Vol column). A half day (a 1:00 PM close) counts at its full-day volume, as in the start-day rule: Vol × 1.86. Empty = off. Kept in this browser. Only this table and its download: no rule, alert or other list reads it">Start day Vol ≥ <input class="tgr-num" type="number" inputmode="decimal" step="0.1" min="0" id="ln-sd-rv" aria-label="Minimum volume of the start day, times its 20-day average"> ×</label>
+        <span class="tgr-lbl" id="ln-sd-cnt"></span>
       </div>
       <details class="tgr-legend tgr-more" data-key="startdays"><summary>What a start day is, and what takes it off the table</summary><p class="tgr-note" id="ln-sd-note"></p></details>
       <div class="tgr-scroll">
@@ -4190,19 +4194,37 @@ defCalc('industry_perf', {
   /* Start days (the user, Nov 12 2026: "as long as it did breakthrough 21/50 changed the tide that day with volume its the
      start day"): every liquid stock whose newest start day still holds, shown the day it happens; no age limit and no 50 EMA
      rule (Nov 16 2026: it stays until the start fails, like a launch); not a launch, the Launches list is unchanged */
+  /* Start day Vol ≥ (the user, Dec 21 2026: "can we do filter that i can filter start days wl by their rvol of that start
+     day"): a box over the table, kept in this browser (empty = off). It reads the start day's own volume (date_rel_vol);
+     a half day counts at its full-day volume like the rule does (scanner/launch.py half_day, HALF_DAY_X: COHR Nov 27 2026,
+     0.7 shown = 1.3), so a start day that passed 0.8x on a half day is not hidden at 1. A view only: the table, its count
+     and its TradingView download; the tab's count, the alerts, 3-SETUPS and "Only my lists" read the whole list */
+  const SDRVK = 'radar-sd-rv';
+  const sdRvMin = () => { try { const t = localStorage.getItem(SDRVK), v = t === null || t === '' ? null : Number(t); return v !== null && Number.isFinite(v) && v > 0 ? v : null; } catch (e) { return null; } };
+  const halfDay = (d) => {      /* the market's 1:00 PM closes: the day after Thanksgiving, Dec 24 on a weekday, Jul 3 when Jul 4 is Tuesday to Friday */
+    const y = Number(String(d).slice(0, 4)), m = Number(String(d).slice(5, 7)), dd = Number(String(d).slice(8, 10)), wd = new Date(Date.UTC(y, m - 1, dd)).getUTCDay();
+    if (m === 12 && dd === 24) return wd >= 1 && wd <= 5;
+    if (m === 7 && dd === 3) return wd >= 1 && wd <= 4;
+    if (m === 11) return dd === 1 + ((4 - new Date(Date.UTC(y, 10, 1)).getUTCDay() + 7) % 7) + 21 + 1;
+    return false;
+  };
+  const sdVol = (r) => { const v = num(r.date_rel_vol); return v === null ? null : halfDay(r.date) ? Math.round(v * 650 / 3.5) / 100 : v; };
   const drawStartDays = (symMap, lq) => {
     const doc = st('launch').status === 'ok' ? st('launch').data : null;
     const sdT = $('#ln-sd-table'), stb = sdT.querySelector('tbody'); stb.replaceChildren();
-    const sdG = sdGone(), ss = doc ? (doc.start_days || []).filter((r) => sdKept(r, sdG)).filter((r) => !lq || r.symbol.includes(lq)).map((r) => {
+    const sdG = sdGone(), rvMin = sdRvMin(), sdAll = doc ? (doc.start_days || []).filter((r) => sdKept(r, sdG)).filter((r) => !lq || r.symbol.includes(lq)) : [];
+    const ss = sdAll.filter((r) => rvMin === null || (sdVol(r) !== null && sdVol(r) >= rvMin)).map((r) => {
       const m = symMap.get(r.symbol);
       const px = m && num(m.price) !== null ? num(m.price) : r.price;
       return Object.assign({}, r, { px, since: px && r.date_close ? r2((px / r.date_close - 1) * 100) : r.since_pct, on: r.on || '' });
-    }) : [];
+    });
+    const rvIn = $('#ln-sd-rv'); if (rvIn !== document.activeElement) rvIn.value = rvMin === null ? '' : String(rvMin);
+    $('#ln-sd-cnt').textContent = rvMin === null || !sdAll.length ? '' : '→ ' + ss.length + ' of ' + sdAll.length + ' shown';
     $('#ln-sd-time').textContent = doc ? 'After the ' + fDate(doc.date) + ' close' : '—';
     $('#ln-sd-note').textContent = 'The day a stock turns up out of a downtrend: 6+ of the 10 closes before under a falling 21 EMA, the day before it closed under its 21 or 50 EMA, that day it closes over the 21 EMA (the 50 EMA is not needed: the first close over it is the confirmation), up 1 ADR or more, or up 4% or more that is also 0.8 ADR or more (ZETA Nov 9 2026: +4.5% with a 5.4% ADR), on 0.8× volume or more (from Dec 1 2026; was 1×; the volume of a half day counts for a full day: Rel vol × 1.86) in the top half of the day (or a 5%+ gap that opens over the 21 EMA and keeps half of it), over the high of any violent red candle of the 5 sessions before; only the first such day of a move. Reclaim start (from Dec 3 2026; LSCC Nov 30 2026): within 20 sessions after the stock\'s last start day failed (the rules below), the day before closed under the 21 EMA and that day closes back over it on 1x+ volume, with every test above but the downtrend. Over or under the 200 SMA; the same liquidity and ADR minimums as a launch, and its close 30%+ over the 52-week low (your 30% rule: the day before may be closer to the low). It stays on the table like a launch, with no age limit, until the start fails: a close under the low of the start day that is also under the 21 EMA, or a close 1 ADR or more under the start day\'s close (the start given back: QNT Nov 6 2026 at 37.57 with a 9.1% ADR, off Nov 16 at 31.75; closes under the 21 or 50 EMA alone do not count); or, once it has run 2 ADR or more over the start day\'s close, a close 1 ADR or more under the 21 EMA (a pullback touches the 21 EMA, a fade falls through it); or 43 sessions (about 2 months) from its highest point without a new high; or you remove it with the x. A newer start day of the same stock replaces it, and when that newer one fails the stock is off (the older one does not come back). Fresh start: no start day before Nov 1, 2026 is shown. Not a launch: the big day that follows (the 200 SMA cross, the earnings gap) still makes the Launches list, with this day shown under its date as "start".';
     sortRows(sdT, ss, null, ['symbol', 'date', 'group', 'on'], '');
     S.sdShown = ss;
-    if (doc && !ss.length) noRows(stb, 13, lq ? 'No "' + lq + '" in this table.' : doc.start_days ? 'No start day holding now.' : 'Fills in after the next evening scan.');
+    if (doc && !ss.length) noRows(stb, 13, sdAll.length ? 'No ' + (lq ? '"' + lq + '" ' : 'start day ') + 'with Vol ≥ ' + rvMin + '× (' + sdAll.length + ' hidden by the Vol box above).' : lq ? 'No "' + lq + '" in this table.' : doc.start_days ? 'No start day holding now.' : 'Fills in after the next evening scan.');
     ss.forEach((r) => {
       const tr = h('tr');
       const keyS = tkCell(r.symbol, r.tv);
@@ -4215,8 +4237,10 @@ defCalc('industry_perf', {
          back over the 21 EMA within 20 sessions after the stock's last start day failed (launch.json reclaim / reclaim_of / reclaim_failed; LSCC Nov 30 2026) */
       const dS = h('td', 'nw', fDate(r.date).replace(/, \d{4}$/, ''));
       if (r.reclaim) { const rcT = h('span', 'tgr-gm', 'Reclaim start'); rcT.title = 'Back over the 21 EMA within 20 sessions after its start day of ' + fDate(r.reclaim_of) + ' failed (' + fDate(r.reclaim_failed) + '): no downtrend needed, every other start-day test passed'; dS.append(' ', rcT); }
+      const volS = h('td', 'num' + (r.date_rel_vol >= 1.5 ? ' tgr-up' : ''), fX(r.date_rel_vol));
+      if (halfDay(r.date) && sdVol(r) !== null) { const hdT = h('span', 'tgr-gm', '½ day'); hdT.title = 'A half day (1:00 PM close): counts as ' + fX(sdVol(r)) + ' of a full day, in the start-day rule and in the Vol box above'; volS.append(' ', hdT); }
       tr.append(keyS, dS, pctCell(r.date_chg_pct, 0),
-        h('td', 'num' + (r.date_gap_pct >= 2 ? ' tgr-up' : ''), p1(r.date_gap_pct, true)), h('td', 'num' + (r.date_rel_vol >= 1.5 ? ' tgr-up' : ''), fX(r.date_rel_vol)),
+        h('td', 'num' + (r.date_gap_pct >= 2 ? ' tgr-up' : ''), p1(r.date_gap_pct, true)), volS,
         h('td', 'num', fPrice(r.date_close)), h('td', 'num', fPrice(r.px)), h('td', 'num ' + tone(r.since), p1(r.since, true)),
         hc21Cell(r),
         h('td', 'num ' + tone(r.date_vs_200_pct), p1(r.date_vs_200_pct, true)), h('td', 'num' + (num(r.adr_pct) !== null && r.adr_pct < 3.5 ? ' tgr-dn' : ''), num(r.adr_pct) === null ? '—' : num(r.adr_pct).toFixed(1) + '%'),
@@ -4908,6 +4932,7 @@ defCalc('industry_perf', {
   });
   /* Start days as a TradingView import file (the user, Nov 14 2026: "i need download tradingview for this table as well"):
      the rows on screen, one ###section per start day (newest first), each day's rows in the table's order */
+  $('#ln-sd-rv').addEventListener('input', (e) => { const t = e.target.value.trim(), v = Number(t); try { if (t === '' || !Number.isFinite(v) || v <= 0) localStorage.removeItem(SDRVK); else localStorage.setItem(SDRVK, String(v)); } catch (er) { /* private window */ } draw(); });
   $('#ln-sd-dl').addEventListener('click', () => {
     const rows = (S.sdShown || []).filter((r) => !(XHID['ln-sd-table'] && XHID['ln-sd-table'].has(r.symbol)));
     if (!rows.length) { toast('No rows to save.'); return; }
