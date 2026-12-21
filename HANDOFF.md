@@ -66,6 +66,36 @@ alone.
   "Only my lists" read the whole list. No scanner change, no rebuild, no 2-year check. Dec 21 close, 161 rows: 1x+ 137,
   1.5x+ 57, 2x+ 27, 3x+ 17. Rules workbook: the row "Start days table: the Vol box". Checked on the live page after
   the push (the box is there).
+- **LIVE (the user's "go live", Mon Dec 21 ~6:25 PM ET; main b067cad; tested first on the session branch): YOUR TWO
+  START DAYS NUMBERS.** The user: "add change for 52w low as well ... if i change it along with rvol moving forward it
+  would get those as well, either increase or decrease"; "Yes" to building it. Two boxes over the START DAYS table,
+  "Start day Vol ≥" and "Over 52W low ≥ %" (the Vol box above, grown): typing filters the rows at once (this browser);
+  **"Save as the list's rule"** (shown when the boxes differ from the saved rule, with a confirm) stores them on main in
+  setups/picks.json `start_rule {rv, low52, at}`; picks.yml rebuilds the list (its gate lets a start_rule change
+  through) and every scan reads them (scanner/launch.py start_rule_of, the `list_rule` decorator, LIST_RULE, L
+  list_start_rv / list_start_low52, a second memo `_sr_l`). They start as 0.8 and 30 and nothing is saved yet.
+  **Only the START DAYS list and what reads it** (newest_start, start_watch_of, reclaim_of: the table, the names it
+  gives 3-SETUPS and "my lists", the START DAY alert); **Launches, the "start <date>" under a launch (trend_start), the
+  reset start and every other list and alert keep 0.8x and 30%.** radar/alerts.py: find_start's volume reads
+  rules.list_start_rv (a reclaim start the higher of it and 1x); the 30% check of a `:start` alert reads
+  rules.list_start_low52. New column "Over 52W low" (launch.json start_days date_vs_low52_pct). A line under the boxes
+  says the rule the list was built with, the original, and "being rebuilt" while a save waits. Rule range: volume 0.1-20,
+  low 0-500 (else no Save; the scan falls back to 0.8 / 30).
+  - **Claude's two choices, told to the user, not answered**: the START DAY alert follows the numbers; a saved number
+    re-reads every start day since Nov 1 2026 (older ones come and go too).
+  - **Tested** on the Dec 21 2026 close, whole market (bars fetched in the session, 2,657 stocks): with nothing saved
+    launch.json is the same as main's code gives (only group_rank's rs differs by 1 on a few names, which it also does
+    between two runs of main's code); low 25%: 161 -> 186 start days (25 new: AVGO Dec 11 26.2%, TSM, KLAC, VRT, CRDO Dec
+    17 ...; 8 stocks an earlier start day); Vol 1.5x: 161 -> 48 (3 stocks a later start day); every other part of
+    launch.json unchanged in both. tools/replay.py --regress: the same output as main's code. Portal with Playwright (the
+    save to GitHub intercepted): filter, Save, confirm, "being rebuilt", reload on the 25% list, no page errors.
+  - **Not checked yet**: a real Save from the user's browser (the first one writes start_rule and starts picks.yml), and
+    a live START DAY alert with changed numbers (needs a session).
+  - The filter and the rule differ a little: on the 25% list a "30" in the box shows 154 rows, the 30% rule 161 (the 8
+    stocks whose start day moved earlier). Told the user.
+- **Answered, no change**: "Requirement to become start day?" (the 9 tests + the reclaim start) and "what if it closed
+  over 21 ema but volume didnt made it there, would it turn on next day when it gets to 50 ema?" -> yes while day 1
+  closed under the 50 EMA (the day before must close under the 21 OR the 50 EMA); missed when day 1 closed over both.
 - **Answered, no change: "why avgo isnt on start days?"** The 30% rule, three times: Nov 10 2026 (331.98 over the 21
   EMA 329.90; 14.6% over the low 289.77), Dec 1 (341.86, +5.4% on 0.82x; 23.0% over the Nov 25 low 278.00) and Dec 11
   (350.80, +8.7% on 1.9x over the 21 EMA 327.13 and the 50 EMA 334.87; 26.2% over 278.00, 361.40 needed). When it got
