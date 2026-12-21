@@ -116,9 +116,18 @@ alone.
      only the curves behind: nothing; the steps of a quick refresh: pipeline, etfs, revenue, publish (a full one adds
      profiles and volprofile). Not seen on a real late morning yet.
   No rule, threshold or alert changed: no workbook row, no 2-year check, no Launches rebuild.
-- **Flaw found in the weekend's changes, NOT fixed (needs the user's go)**: radar/movers.py still stops when Yahoo
-  refuses the login (above). Still open from Dec 18: why GitHub's schedules did not start. The weekend's voice code was
-  read line by line: no mistake found, replays only so far.
+- **LIVE (the user's "go live", Mon Dec 21 ~12:15 AM ET; tested first on the session branch): the movers' re-read
+  keeps going when Yahoo refuses the login (radar/movers.py).** The user: "Whats that?", "do it.", "go live.". When
+  the login or the quotes are refused (under half came back): each mover's chart instead (Yahoo.charts, as
+  radar/fast.py), the earnings time from the full update's row. Was: "movers: no Yahoo crumb", so the Gainers tab and
+  the opening ranges (the "Above ORH" + Filters) moved every 5 minutes only (Dec 16-17). Tested: this session's own
+  login is refused, main's movers.py stopped, the new one read 868 of 868 movers in 9 seconds (the clock set to Fri
+  Dec 18 4:05 PM for the saved live.json): price equal to the official close on all 866 refreshed rows, volume within
+  3% but 16, the earnings time kept (794 = 794); a simulated Yahoo: a login that works = the quotes, no chart asked.
+  Nothing here feeds the alerts. No workbook row, no 2-year check, no Launches rebuild. The "Not covered" line of the
+  first fix above is done by this.
+- **Still open from Dec 18**: why GitHub's schedules did not start. The weekend's voice code was read line by line:
+  no mistake found, replays only so far.
 - **Looked into, nothing changed: tools/replay.py --regress differs from tools/expected_reads.txt (43 lines).** Nothing
   is broken and the data is not the cause: the scanner of Nov 30 (efd88e0) reproduces the agreed reads exactly on today's
   bars. Each of the 73 scanner commits on main since then was replayed: three go-lives moved the reads and the file was
