@@ -217,7 +217,11 @@ def chart_open(res):
 
 
 GAP_CHECK = 4.0    # the gap (%, either way) from which the quote's open must be confirmed by today's 1-minute chart until 9:50
-GAP_LIMIT = 60     # ... and how many such opens a run asks the chart for, on top of the movers'
+GAP_LIMIT = 400    # ... and how many such opens a run asks the chart for, on top of the movers'. 400 since Dec 21 2026 (the
+#                    user: "Do it"): with 60 a whole-market gap ran out of room, and a stock over the limit has no open, so
+#                    no gap alert, until its turn. Nov 23 2026 (QQQ gapped +7.8%; 476 of the 1-minute list's 932 stocks gapped
+#                    4%+): 271 of the 387 real 5%+ gappers had no open at 9:31 and 26 still none at 9:34; Dec 16 2026: 7 at
+#                    9:31. With 400: none on either day. A chart call takes about 0.1 second: 480 of them 4 seconds
 STALE_TOL = 0.3    # %: an open this close to the last session's official open is taken for that session's (the backup)
 
 
@@ -293,7 +297,7 @@ def fill_opens(y, got, now, limit=80, cache_p="/tmp/radar/out/opens.json"):
         except Exception:
             return None, None
     done = []
-    with cf.ThreadPoolExecutor(8) as pool:
+    with cf.ThreadPoolExecutor(12) as pool:
         for k, o in zip(todo, pool.map(first_open, todo)):
             if o:
                 done.append((k, got[k][4], o))
@@ -301,7 +305,7 @@ def fill_opens(y, got, now, limit=80, cache_p="/tmp/radar/out/opens.json"):
     asked = set(todo)
     back = [k for k in check if k not in cache and k in asked]             # a big gap the 1-minute chart has no bar for yet
     hm = f"{now:%H:%M}"
-    with cf.ThreadPoolExecutor(8) as pool:
+    with cf.ThreadPoolExecutor(12) as pool:
         for k, (t_open, y_open) in zip(back, pool.map(day_opens, back)):
             o = t_open or got[k][4]
             if not o or not y_open:
