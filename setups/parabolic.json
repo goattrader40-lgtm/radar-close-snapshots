@@ -1,6 +1,6 @@
 {
- "date": "2026-12-21",
- "made_at": "2026-12-21T16:40:11-05:00",
+ "date": "2026-12-22",
+ "made_at": "2026-12-22T16:38:07-05:00",
  "rules": {
   "up_days": 3,
   "gain3_pct": 50.0,
@@ -13,56 +13,7 @@
   "reentry": true,
   "max_gap_need_pct": 150.0
  },
- "rows": {
-  "AGLT": {
-   "tv": "NASDAQ:AGLT",
-   "name": "Agility Robotics, Inc. Common Stock",
-   "close": 16.17,
-   "gain3": 57.3,
-   "up_days": 3,
-   "dvol_m": 142.2,
-   "lo20": 5.39,
-   "run20": 200.0,
-   "need_open": 16.66,
-   "gap_need": 3.0
-  },
-  "CSBR": {
-   "tv": "NASDAQ:CSBR",
-   "name": "Champions Oncology, Inc. Common Stock",
-   "close": 13.1,
-   "gain3": 106.3,
-   "up_days": 7,
-   "dvol_m": 378.7,
-   "lo20": 4.5,
-   "run20": 191.1,
-   "need_open": 13.5,
-   "gap_need": 3.0
-  },
-  "CHPT": {
-   "tv": "NYSE:CHPT",
-   "name": "ChargePoint Holdings, Inc.",
-   "close": 12.88,
-   "gain3": 55.2,
-   "up_days": 3,
-   "dvol_m": 36.9,
-   "lo20": 7.45,
-   "run20": 72.9,
-   "need_open": 17.14,
-   "gap_need": 33.0
-  },
-  "YSS": {
-   "tv": "NYSE:YSS",
-   "name": "York Space Systems Inc.",
-   "close": 4.45,
-   "gain3": 50.3,
-   "up_days": 3,
-   "dvol_m": 21.4,
-   "lo20": 2.96,
-   "run20": 50.3,
-   "need_open": 6.81,
-   "gap_need": 53.0
-  }
- },
+ "rows": {},
  "shorts": [],
  "blowoff_rules": {
   "up_days": 3,
@@ -74,66 +25,16 @@
   "last_entry_min": 360
  },
  "blowoff": {
-  "CSBR": {
-   "tv": "NASDAQ:CSBR",
-   "name": "Champions Oncology, Inc. Common Stock",
-   "close": 13.1,
-   "high": 18.03,
-   "day_pct": 94.1,
-   "up_days": 7,
-   "dvol_m": 378.7,
-   "dvol_x": 7662.1
-  },
-  "CARS": {
-   "tv": "NYSE:CARS",
-   "name": "Cars.com Inc. Common Stock",
-   "close": 16.93,
-   "high": 17.12,
-   "day_pct": 32.0,
+  "MP": {
+   "tv": "NYSE:MP",
+   "name": "MP Materials Corp.",
+   "close": 40.83,
+   "high": 42.44,
+   "day_pct": 14.0,
    "up_days": 4,
-   "dvol_m": 194.4,
-   "dvol_x": 20.6
-  },
-  "ASTS": {
-   "tv": "NASDAQ:ASTS",
-   "name": "AST SpaceMobile, Inc. Class A Common Stock",
-   "close": 32.83,
-   "high": 35.4595,
-   "day_pct": 16.7,
-   "up_days": 4,
-   "dvol_m": 1783.1,
-   "dvol_x": 4.3
-  },
-  "LYNX": {
-   "tv": "NYSE:LYNX",
-   "name": "Lyntris Inc.",
-   "close": 17.49,
-   "high": 17.55,
-   "day_pct": 15.7,
-   "up_days": 3,
-   "dvol_m": 27.7,
-   "dvol_x": 3.6
-  },
-  "AMSF": {
-   "tv": "NASDAQ:AMSF",
-   "name": "AMERISAFE, Inc. Common Stock",
-   "close": 19.38,
-   "high": 19.96,
-   "day_pct": 13.9,
-   "up_days": 3,
-   "dvol_m": 37.3,
-   "dvol_x": 4.7
-  },
-  "HAWK": {
-   "tv": "NYSE:HAWK",
-   "name": "HawkEye 360, Inc.",
-   "close": 23,
-   "high": 23.29,
-   "day_pct": 12.7,
-   "up_days": 3,
-   "dvol_m": 104.8,
-   "dvol_x": 3.4
+   "dvol_m": 1384.5,
+   "dvol_x": 5.5
   }
  },
- "stocks": 5434
+ "stocks": 5347
 }
