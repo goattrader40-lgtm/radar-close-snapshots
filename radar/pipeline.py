@@ -340,6 +340,126 @@ if CLOSE_REPO:
             if r.get("high") and r.get("low"): hl[r["symbol"]].setdefault(sess, (float(r["high"]), float(r["low"])))
         if not snapf or sess > snapf["_sess"]:
             snapf = {r["symbol"]: r for r in mine}; snapf["_sess"] = sess
+
+# ---- the second source: Alpaca's daily bars (the user, Dec 22 2026: "make sure prices comes from 2nd soucres as usual") ----
+# Until Dec 16 2026 two outside repos gave every close a second time (the evening file, the morning file); both stopped
+# when Nasdaq's service stopped answering them, and every newer session came from the Yahoo close snapshot alone. Alpaca's
+# consolidated daily bars (the user's own account: ALPACA_KEY_ID / ALPACA_SECRET, the same feed as the parabolic list and
+# the pre-market volume) are now read for every session after the last evening file:
+#   a session with no saved close -> Alpaca's bars are that session ("Alpaca daily bars"): the chain does not stop there
+#   a saved close                 -> stays exactly as it is, and is compared: build.json "second_source" has, per session,
+#                                    how many closes were compared and the stocks over SECOND_TOL apart (a split day aside)
+# Without the keys, or if Alpaca fails, nothing changes (a warning in the log).
+# Test only: RADAR_TEST_NO_CLOSE=YYYY-MM-DD builds as if no close had been saved for that session.
+SECOND_TOL = 0.005
+second = {"source": "Alpaca daily bars", "ok": False, "sessions": {}}
+_drop = os.environ.get("RADAR_TEST_NO_CLOSE")
+if _drop:
+    _dd = datetime.date.fromisoformat(_drop)
+    extra.pop(_dd, None); snapc.pop(_dd, None); second["test_no_close"] = _drop
+    if snapf.get("_sess") == _dd: snapf = {}
+
+def alpaca_daily(syms, start, end, limit=180):
+    """{session: {symbol: (close, high, low, volume)}}: Alpaca's daily bars, adjusted for splits; gives up after `limit`
+    seconds in all (the build never waits on the second source)"""
+    import urllib.parse, urllib.request, urllib.error, time
+    t_end = time.time() + limit
+    key, sec = os.environ.get("ALPACA_KEY_ID"), os.environ.get("ALPACA_SECRET")
+    if not key or not sec: raise RuntimeError("no Alpaca keys in this job")
+    hdr = {"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": sec, "Accept": "application/json"}
+    back = {x.replace("/", "."): x for x in syms}
+    names, out = sorted(back), defaultdict(dict)
+    for k in range(0, len(names), 150):
+        token = None
+        while True:
+            q = {"symbols": ",".join(names[k:k + 150]), "timeframe": "1Day", "feed": "sip", "adjustment": "split", "limit": 10000,
+                 "start": start, "end": end}
+            if token: q["page_token"] = token
+            for attempt in range(5):
+                if time.time() > t_end: raise RuntimeError(f"Alpaca too slow (over {limit} seconds)")
+                try:
+                    with urllib.request.urlopen(urllib.request.Request(
+                            "https://data.alpaca.markets/v2/stocks/bars?" + urllib.parse.urlencode(q), headers=hdr), timeout=30) as r:
+                        res = json.load(r)
+                    break
+                except urllib.error.HTTPError as e:
+                    if e.code == 429 or e.code >= 500: time.sleep(4 * (attempt + 1)); continue
+                    raise RuntimeError(f"Alpaca refused ({e.code}): {e.read().decode(errors='replace')[:160]}")
+                except Exception:
+                    time.sleep(4 * (attempt + 1))
+            else:
+                raise RuntimeError("Alpaca kept failing")
+            for a_, bs in (res.get("bars") or {}).items():
+                for b_ in bs:
+                    if b_.get("c"): out[datetime.date.fromisoformat(b_["t"][:10])][back[a_]] = (b_["c"], b_.get("h"), b_.get("l"), b_.get("v"))
+            token = res.get("next_page_token")
+            time.sleep(0.35)
+            if not token: break
+    return out
+
+def second_source():
+    global snapf
+    now = datetime.datetime.now(NY)
+    # the last finished session: today only from 4:30 PM on (the day's bar is final; newer data needs a paid plan)
+    done = now.date() if trading(now.date()) and (now.hour, now.minute) >= (16, 30) else prev_trading(now.date())
+    want, d = [], done
+    while d > sessions[-1]: want.append(d); d = prev_trading(d)
+    want.reverse()
+    if not want: return
+    syms = [x for x, r in latest.items() if (num(r.get("marketCap")) or 0) >= 0.8 * MIN_MCAP and re.fullmatch(r"[A-Z]+([/.][A-Z]+)?", x)]
+    # a backup day (a session with no saved close) reads a year of bars: the averages the close snapshot would have saved
+    backup = any(x not in extra for x in want)
+    start = min(sessions[-1] - datetime.timedelta(days=7), done - datetime.timedelta(days=380 if backup else 0))
+    alp = alpaca_daily(syms, f"{start}T00:00:00Z",
+                       (now - datetime.timedelta(minutes=20)).astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                       limit=600 if backup else 180)
+    days = sorted(alp)
+    second["ok"] = True
+    avg = lambda xs: sum(xs) / len(xs)
+    for sess in want:
+        bars = alp.get(sess) or {}
+        i = days.index(sess) if sess in days else -1
+        before = alp[days[i - 1]] if i > 0 else {}
+        rec = {"alpaca": len(bars)}
+        second["sessions"][str(sess)] = rec
+        if len(bars) < 0.8 * len(syms):                            # a thin day: not a session to build on
+            rec["note"] = "too few bars: not used"; continue
+        if sess not in extra:
+            extra[sess] = ("Alpaca daily bars (no close was saved)",
+                           {x: (c, (before.get(x) or (None,))[0], v) for x, (c, h, l, v) in bars.items()})
+            for x, (c, h, l, v) in bars.items():
+                if h and l and h >= l > 0 and l * 0.999 <= c <= h * 1.001: hl[x].setdefault(sess, (h, l))
+            rec["used"] = "all of it"
+            if not snapf or sess > snapf["_sess"]:
+                # the same figures as the close snapshot's rows (.github/workflows/snapshot.yml), from Alpaca's year of bars
+                rows = {}
+                for x in bars:
+                    b = [alp[d_][x] for d_ in days[:i + 1] if x in alp[d_] and alp[d_][x][1] and alp[d_][x][2]]
+                    if len(b) < 2: continue
+                    closes = [y[0] for y in b]
+                    rng = [y[1] / y[2] - 1 for y in b[-20:] if y[2]]
+                    dv = [y[0] * y[3] for y in b if y[3]]
+                    rows[x] = {"symbol": x, "date": str(sess), "close": b[-1][0], "prev_close": b[-2][0], "volume": b[-1][3],
+                               "high": b[-1][1], "low": b[-1][2],
+                               "sma200": avg(closes[-200:]) if len(closes) >= 200 else None,
+                               "c200": closes[-200] if len(closes) >= 200 else None,
+                               "adr_20": avg(rng) * 100 if len(rng) >= 15 else None,
+                               "dvol_10": avg(dv[-10:]) if len(dv) >= 8 else None, "dvol_20": avg(dv[-20:]) if len(dv) >= 16 else None,
+                               "low_52w": min(y[2] for y in b[-252:]), "high_52w": max(y[1] for y in b[-252:])}
+                snapf = rows; snapf["_sess"] = sess; snapf["_from"] = "Alpaca daily bars"
+        else:
+            kind, saved = extra[sess]
+            both = [(x, saved[x][0], bars[x][0]) for x in saved if x in bars and saved[x][0]]
+            off = sorted(((abs(y / z - 1), x, y, z) for x, y, z in both if abs(y / z - 1) > SECOND_TOL and 1 / 1.4 < y / z < 1.4), reverse=True)
+            rec.update({"saved": kind, "compared": len(both), "apart": len(off), "only_alpaca": sum(x not in saved for x in bars),
+                        "names": " ".join(f"{x}:{y}/{z}" for _, x, y, z in off[:15])})
+
+try:
+    second_source()
+except Exception as e:
+    second["error"] = str(e)[:200]
+    print(f"warning: the second price source (Alpaca) was not read: {e}", file=sys.stderr)
+
 for sess in sorted(x for x in extra if x > sessions[-1]):
     kind, d = extra[sess]
     last = sessions[-1]
@@ -849,15 +969,18 @@ json.dump(themes, open(os.path.join(OUT, "themes.json"), "w"), separators=(",", 
 json.dump([{"group": g_, "strength": strength.get("group:" + g_), "n": len(k_), "members": " ".join(x for _, x in k_),
             "scores": " ".join(f"{x}:{sc}" for sc, x in k_)} for g_, k_ in sorted(igroups.items(), key=lambda kv: -(strength.get("group:" + kv[0]) or 0))],
           open(os.path.join(OUT, "groups.json"), "w"), separators=(",", ":"))
+_r = second["sessions"].get(str(asof)) or {}
+second_note = (f" · checked against Alpaca: {_r['compared'] - _r['apart']:,} of {_r['compared']:,} closes agree" if _r.get("compared")
+               else "" if _r.get("used") else " · second source (Alpaca) not read this time")
 json.dump([{"asof": str(asof), "sessions": len(sessions), "first_session": str(sessions[0]),
            "stocks": len(out), "gainers": sum(o["gainer"] for o in out),
-           "latest_source": kind_of[asof], "chain_breaks": " ".join(breaks),
+           "latest_source": kind_of[asof] + second_note, "chain_breaks": " ".join(breaks), "second_source": second,
            "groups_as_of": str(coh_anchor) if coh_anchor else "", "auto_added": sum(len(v) for v in ext.values()),
            "auto_groups": len(auto),
-           "adr_source": ("your close snapshot" if snapf and snapf.get("_sess") == asof else "Yahoo daily highs/lows (US-domiciled stocks)"),
+           "adr_source": ((snapf.get("_from") or "your close snapshot") if snapf and snapf.get("_sess") == asof else "Yahoo daily highs/lows (US-domiciled stocks)"),
            "built_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}],
           open(os.path.join(OUT, "build.json"), "w"))
-print(json.dumps({"asof": str(asof), "latest_source": kind_of[asof], "chain_breaks": breaks,
+print(json.dumps({"asof": str(asof), "latest_source": kind_of[asof] + second_note, "second_source": second, "chain_breaks": breaks,
                   "sessions": len(sessions), "stocks": len(out),
                   "gainers": sum(o["gainer"] for o in out),
                   "theme_missing": {t["theme"]: t["missing"] for t in themes if t["missing"]}}))

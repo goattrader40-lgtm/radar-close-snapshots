@@ -113,6 +113,33 @@ alone.
     cancelled and started again: 2 real group moves re-sent at 10:43 (Semis: AI Connectivity; Small & Mid-cap Biotech).
     Left as they are: codegrade.json (the code's news, built on the false gapper list), the phone's own copy of the false
     alerts, and "SPACE MOVE: also ... newsgap" words inside real alerts sent before 10:42.
+- **Then "are we going to have issues again?" -> "well make sure prices comes from 2nd soucres as usual"; "yes makes
+  sense do it" (the test), "Go live" (Dec 22, about 5:05 PM ET). LIVE: radar/pipeline.py second_source, Alpaca's daily
+  bars (the user's own keys, feed sip, split-adjusted) as the second source of every close after the last evening file.**
+  The two outside repos are other people's and have not saved since Dec 17: nothing was removed on our side, they are
+  read again by themselves if they come back.
+  - A session WITH a saved close: unchanged, and compared. build.json "second_source" has per session the closes
+    compared and the stocks over 0.5% apart; the page's source line reads "your close snapshot (Yahoo) · checked against
+    Alpaca: 3,644 of 3,645 closes agree" (Dec 21, the morning after; SID $0.55 the one apart). The same evening (4:37 PM)
+    about 50 thin / under-$5 names are a cent or two apart: neither side is final yet.
+  - A session with NO saved close (Dec 17's case): Alpaca's bars are that session ("Alpaca daily bars (no close was
+    saved)"), and a year of its bars gives the close snapshot's figures (200-day SMA, c200, ADR, $ volume, 52-week
+    high / low; the snapshot.yml formulas). Today's session only from 4:30 PM ET (a free plan: no data of the last 15
+    minutes). A day with under 80% of the bars is not used. Without the keys, or if Alpaca fails or takes over 3 minutes
+    (10 on a backup day), nothing changes: a warning, and "second source (Alpaca) not read this time" on the page.
+  - Tested from the session branch as a GitHub job (radar-tools `seconddry`, on the branch only; RADAR_TEST_NO_CLOSE=
+    DATE builds as if that close was never saved): the normal build = the live stocks.json, all 3,238 rows identical;
+    with Dec 21's close hidden: no price over 0.5% apart, the Gainers list and every Trend the same, ADR the same but
+    for 1-2 thin names; 34 stocks read differently against the 200-day SMA (a spin-off within the year: HON, FDX, SPGI:
+    Alpaca adjusts for splits only). A backup build takes about 2 minutes longer.
+  - No rule, threshold, alert or Launches change: no workbook row, no 2-year check, no Launches rebuild.
+- **Nasdaq (the user's "come on fix them", Dec 22 11 AM)**: not down. A probe from a GitHub job (tools/nasdaq_probe.py,
+  radar-tools `nasdaqprobe`, branch only): curl with a browser's full headers gets the calendar and the stock list in
+  0.1 s; a plain request is reset; Python's own request hangs (what every job does since Dec 16-17). A change routing
+  the Nasdaq calls through such a request was WRITTEN, NOT pushed (the session's permission check stopped the push; it
+  goes around a filter Nasdaq put up on purpose): the user's decision, not taken yet. In the session's git stash only.
+- **Tomorrow's check**: a one-time message to this session at 6:47 AM ET Wed Dec 23 (trig_01UhY8aKWPTeaHwLHY3r7qcn):
+  the day job is running (start it if not), the data is as of Dec 22, the first real read-through cards.
 - **Not fixed / open**:
   - tools/dayfix.py and its radar-tools step are NOT on main (a one-off); to propose: keep it as a tool.
   - Earnings calendar while Nasdaq is down: a fuller Yahoo calendar by day (so last week's reporters stay for Day 2-4)
