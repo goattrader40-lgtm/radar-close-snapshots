@@ -104,6 +104,11 @@ jobs:
           python3 -I radar/pipeline.py /tmp/work /tmp/out "$GITHUB_REPOSITORY" | tail -c 600
           cp /tmp/out/stocks.json /tmp/stocks_dry.json && cp /tmp/out/groups.json /tmp/groups_dry.json
           python3 radar/publish.py "groups dry run, profiles repaired" /tmp/stocks_dry.json /tmp/groups_dry.json /tmp/profiles_dry.json
+      - name: Can a job still read Nasdaq? (tools/nasdaq_probe.py; "nasdaqprobe" -> radar-data probe_nasdaq.json)
+        if: inputs.cmd == 'nasdaqprobe'
+        run: |
+          git config user.name "radar-bot"; git config user.email "radar-bot@users.noreply.github.com"
+          python3 tools/nasdaq_probe.py /tmp/probe_nasdaq.json; python3 radar/publish.py "nasdaq probe" /tmp/probe_nasdaq.json
       - name: Repair a morning scanned on a stale close (tools/dayfix.py; "dayfix pm" / "dayfix alerts"; Dec 22 2026)
         if: startsWith(inputs.cmd, 'dayfix ')
         env:
