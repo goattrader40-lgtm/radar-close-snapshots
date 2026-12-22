@@ -89,8 +89,27 @@ alone.
     notification "Radar PROBLEM: ..." only when the data is behind, the close is missing or the job did not start. It
     changes no code. Dry run in that session Dec 22 10:14: all commands work. The 8:45 grading still starts the day job
     as a second line. **To check Wed Dec 23**: that session's one-line reply; live pre-market from 7:00.
+- **Then "ASTS alerted its ready but it never triggered later buy"**: answered, no change. READY 9:35 (1 month zone
+  $30.39-31.36); no 5-minute close over $31.36 until 10:20 ($31.48); **RETEST BUY (15-min) $31.80 fired at 10:30** (stop
+  $30.11). The 5-minute EP pullback - gap retest buy had not fired by 10:30 by the Dec 7 SAIL rule (the 10:15 / 10:20 /
+  10:25 lows $30.98 / $31.24 / $31.46 are inside the touch band up to $31.67).
+- **Then "come on fix those": the morning's wrong data repaired (tools/dayfix.py, on the session branch
+  claude/busy-einstein-n9d81y only, run through radar-tools.yml `dayfix pm` / `dayfix alerts` from that branch).**
+  - **Pre-market tab (10:41)**: premarket_live.json re-measured from the Dec 21 closes (prices and volumes of the 9:25
+    scan untouched; "rebased" in the file says so), its theme events and read-through rebuilt: 674 false "up 5%+" ->
+    15 up, 71 down; the false "up, 249 names" event -> "down, 47" (Optics, Semi Test, Memory); NVDA +9.2% -> -4.8%, ASTS
+    +40.4% -> -1.6%; 36 read-through cards -> 0.
+  - **The graded list**: it still showed Dec 21's names because the 8:45 grading refused the broken data ("No
+    pre-market grades today", its phone notification). The grading task was fired again at 10:42 with a note (late run).
+  - **Alerts (10:42-10:43, the day job stopped about 1 minute)**: of the 277 alerts of the morning, 176 were 9:20 / 9:25
+    news gaps from the stale close (8 had a real 5%+ gap, mostly DOWN: AEHR -7.6%, WOLF -6.0%, ARM -5.9%, STX -5.1%; MP
+    +6.3%) and 34 were GROUP MOVE alerts counted from them (10:03-10:07). All 212 taken out of alerts.json (items, log,
+    their keys in "sent"); newsgap.py re-run on the repaired scan, not sent: 0 real news gaps on the lists. The day job
+    cancelled and started again: 2 real group moves re-sent at 10:43 (Semis: AI Connectivity; Small & Mid-cap Biotech).
+    Left as they are: codegrade.json (the code's news, built on the false gapper list), the phone's own copy of the false
+    alerts, and "SPACE MOVE: also ... newsgap" words inside real alerts sent before 10:42.
 - **Not fixed / open**:
-  - Today's pre-market tab and read-through cards stay as scanned before the open (from the Dec 16 base).
+  - tools/dayfix.py and its radar-tools step are NOT on main (a one-off); to propose: keep it as a tool.
   - Earnings calendar while Nasdaq is down: a fuller Yahoo calendar by day (so last week's reporters stay for Day 2-4)
     is not built; it needs a test job, this session cannot log in to Yahoo. To propose.
   - The user's point 2 (the read-through lists every name of a theme): expected to shrink with the right base; to
