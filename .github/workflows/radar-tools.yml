@@ -116,6 +116,8 @@ jobs:
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
         run: |
           git config user.name "radar-bot"; git config user.email "radar-bot@users.noreply.github.com"
+          git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data
+          mkdir -p /tmp/pwork && git show origin/radar-data:profiles.json > /tmp/pwork/profiles.json   # as the day job does
           python3 -I radar/pipeline.py /tmp/pwork /tmp/pout "$GITHUB_REPOSITORY" | tail -c 3000
           cp /tmp/pout/stocks.json /tmp/stocks_dry.json && cp /tmp/pout/build.json /tmp/build_dry.json
           python3 radar/publish.py "second source dry run" /tmp/stocks_dry.json /tmp/build_dry.json
