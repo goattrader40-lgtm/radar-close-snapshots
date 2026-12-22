@@ -100,7 +100,12 @@ alone.
     15 up, 71 down; the false "up, 249 names" event -> "down, 47" (Optics, Semi Test, Memory); NVDA +9.2% -> -4.8%, ASTS
     +40.4% -> -1.6%; 36 read-through cards -> 0.
   - **The graded list**: it still showed Dec 21's names because the 8:45 grading refused the broken data ("No
-    pre-market grades today", its phone notification). The grading task was fired again at 10:42 with a note (late run).
+    pre-market grades today", its phone notification). The grading task fired by hand at 10:42 ran in a NEW session
+    without write access (a hand-fired run does not use the task's own session: don't do that again; message the task's
+    session instead) and could not save; its result: 0 gap-ups and 45 gap-downs pass the rules, SNDK / AMD / MRVL / COHR
+    graded C (chip-wide selloff, no company news). Published at 10:55 through `dayfix grades` (premarket_build.py
+    prepare + finish with tools/dayfix_grades.json, gradelog add): premarket.json = 45 rows of Dec 22, 4 graded C with
+    a plain "no company release found; gapped down with the chip group" reason and no sources.
   - **Alerts (10:42-10:43, the day job stopped about 1 minute)**: of the 277 alerts of the morning, 176 were 9:20 / 9:25
     news gaps from the stale close (8 had a real 5%+ gap, mostly DOWN: AEHR -7.6%, WOLF -6.0%, ARM -5.9%, STX -5.1%; MP
     +6.3%) and 34 were GROUP MOVE alerts counted from them (10:03-10:07). All 212 taken out of alerts.json (items, log,
