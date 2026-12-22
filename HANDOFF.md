@@ -69,10 +69,30 @@ alone.
   the fix asof Dec 21 "your close snapshot (Yahoo)" (NVDA 141.44, AMD 504.94, MU 800.00), 41 seconds. The running day
   job was cancelled and a new one started at 9:59: build.json asof Dec 21 at 10:02, live prices back at 10:02:57,
   levels 10:03. No rule, threshold, alert or Launches change: no workbook row, no 2-year check, no Launches rebuild.
+- **Then the user: "fix the earnings tab and the morning start. fix asap everything that failed"; "it was running
+  totally fine. last 3-4 days been the problem"** (right: Dec 17, 18, 21, 22).
+  - **Earnings tab: it was EMPTY for the same reason, fixed by a re-run (no code change).** The 9:06 AM build took ADR
+    from the stale base (adr None on 9 of 10 rows), so the tab's own "ADR >= 3%" rule hid every row ("1 of 9 reports pass
+    your rules", every table "None"). earnings.yml started by hand at 10:09 on the Dec 21 base, done 10:21: every row has
+    its ADR, the tab shows KBH (Tue after close) and last week's reactions; page checked with Playwright, 0 errors.
+    Still true: Nasdaq's calendar times out for every day, so the calendar is the Yahoo backup (Nov 11): it only knows a
+    stock while Yahoo's earnings date is on that day, so last week's reporters whose date already moved to next quarter
+    (ACN, HUBG) are missing from Day 2-4. The week really is thin (Christmas: KBH only).
+  - **Morning start: a second scheduled task (LIVE, first run Wed Dec 23 6:35 AM ET).** Found in the run list: GitHub's
+    schedule starts this repo's jobs 5-9 hours late. Nov 23 - Dec 16 the day job's morning was covered on most days by a
+    late run that happened to start after midnight ET (00:04-07:42); on Mondays and on Dec 17, 18, 21, 22 the late runs
+    came before midnight (they stop at once: "today's close is already processed"), so the day began only when the 8:45
+    grading task started the day job at 8:47: no pre-market scanner 7:00-8:47, no 7:05 / 7:35 / 8:35 Earnings runs.
+    Now: trig_015CezHiujA1e8KQeJEvGNn8 "Radar: morning start (6:35 AM ET)", every weekday, in its own session
+    (session_01PkbDaiPX26T2mQ7qvhP62L, tag project:radar): skips a market holiday; saves yesterday's close if it is missing
+    (snapshot.yml); starts the day job if none is running; waits for build.json asof = the last session; a push
+    notification "Radar PROBLEM: ..." only when the data is behind, the close is missing or the job did not start. It
+    changes no code. Dry run in that session Dec 22 10:14: all commands work. The 8:45 grading still starts the day job
+    as a second line. **To check Wed Dec 23**: that session's one-line reply; live pre-market from 7:00.
 - **Not fixed / open**:
   - Today's pre-market tab and read-through cards stay as scanned before the open (from the Dec 16 base).
-  - **Earnings tab**: Nasdaq's earnings calendar times out for every day (earnings.json errors, Dec 16-25), so the tab
-    runs on the Yahoo backup: 10 names, no estimates or EPS (nasdaq_* empty). Nothing proposed yet.
+  - Earnings calendar while Nasdaq is down: a fuller Yahoo calendar by day (so last week's reporters stay for Day 2-4)
+    is not built; it needs a test job, this session cannot log in to Yahoo. To propose.
   - The user's point 2 (the read-through lists every name of a theme): expected to shrink with the right base; to
     check on Wed Dec 23's pre-market before proposing anything.
   - While the two outside sources stay stopped, every new session depends on our own close job alone; the evening
@@ -485,8 +505,9 @@ dispatch cancels a pending one in the same group. The run logs are not readable 
 the published JSON.
 
 The 8:45 AM pre-market grading is a scheduled task (trig_01EhkhyMeC5yC4H4sFxsqUVQ) that runs in its own session
-(session_01PkbDanMRsWYc9PUezGyf1N);
-nothing else uses Claude.
+(session_01PkbDanMRsWYc9PUezGyf1N). Since Dec 22 2026 a second one, the 6:35 AM morning start
+(trig_015CezHiujA1e8KQeJEvGNn8, session_01PkbDaiPX26T2mQ7qvhP62L), starts the day job and checks the data's date:
+GitHub's own schedule runs hours late. Nothing else uses Claude.
 
 ## Checking a change
 

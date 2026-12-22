@@ -6,9 +6,10 @@ is deliberately not imported here (keep this file short). The user doesn't code:
 
 ## Scheduled runs: skip the routine
 
-If the session's first message comes from a scheduled task (the 8:45 AM pre-market grading, the code-grade check-ins,
+If the session's first message comes from a scheduled task (the 6:35 AM morning start, the 8:45 AM pre-market grading, the code-grade check-ins,
 any message that lists its own steps or says nobody is watching), do only what that message says: no start routine,
-no new tag or title, no waiting for a task. The 8:45 AM grading has its own session: leave it alone.
+no new tag or title, no waiting for a task. The 6:35 AM morning start and the 8:45 AM grading have their own sessions:
+leave them alone.
 
 ## Start of every session (the user types /start; any first message counts)
 
