@@ -262,7 +262,7 @@ jobs:
           if [ "${{ inputs.cmd }}" = "pipedry" ]; then
             # the nightly build on this branch, NOT published as stocks.json: radar-data stocks_dry.json (the Trend check)
             python3 -I radar/pipeline.py /tmp/pwork /tmp/pout "$GITHUB_REPOSITORY" | tail -5
-            cp /tmp/pout/stocks.json /tmp/stocks_dry.json && python3 radar/publish.py "pipeline dry run" /tmp/stocks_dry.json
+            cp /tmp/pout/stocks.json /tmp/stocks_dry.json && cp /tmp/pout/build.json /tmp/build_dry.json && python3 radar/publish.py "pipeline dry run" /tmp/stocks_dry.json /tmp/build_dry.json
           fi
           if [ "${{ inputs.cmd }}" = "earnings" ]; then
             git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data
