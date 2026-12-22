@@ -126,6 +126,13 @@ jobs:
           RADAR_TEST_NO_CLOSE=$P python3 -I radar/pipeline.py /tmp/pwork /tmp/pout2 "$GITHUB_REPOSITORY" | tail -c 3000
           cp /tmp/pout2/stocks.json /tmp/stocks_dry2.json && cp /tmp/pout2/build.json /tmp/build_dry2.json
           python3 radar/publish.py "second source dry run" /tmp/stocks_dry.json /tmp/build_dry.json /tmp/stocks_dry2.json /tmp/build_dry2.json
+      - name: Yahoo's earnings calendar by day (tools/yahoocal_probe.py; "yahoocal DAY ..." -> radar-data probe_yahoocal.json; test only)
+        if: startsWith(inputs.cmd, 'yahoocal ')
+        env:
+          CMD: ${{ inputs.cmd }}
+        run: |
+          git config user.name "radar-bot"; git config user.email "radar-bot@users.noreply.github.com"
+          python3 tools/yahoocal_probe.py /tmp/probe_yahoocal.json ${CMD#yahoocal } | head -c 1500; python3 radar/publish.py "yahoo calendar probe" /tmp/probe_yahoocal.json
       - name: Repair a morning scanned on a stale close (tools/dayfix.py; "dayfix pm" / "dayfix alerts"; Dec 22 2026)
         if: startsWith(inputs.cmd, 'dayfix ')
         env:
