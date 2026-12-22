@@ -395,6 +395,7 @@ def alpaca_daily(syms, start, end):
     return out
 
 def second_source():
+    global snapf
     now = datetime.datetime.now(NY)
     # the last finished session: today only from 4:30 PM on (the day's bar is final; newer data needs a paid plan)
     done = now.date() if trading(now.date()) and (now.hour, now.minute) >= (16, 30) else prev_trading(now.date())
@@ -403,10 +404,14 @@ def second_source():
     want.reverse()
     if not want: return
     syms = [x for x, r in latest.items() if (num(r.get("marketCap")) or 0) >= 0.8 * MIN_MCAP and re.fullmatch(r"[A-Z]+(/[A-Z]+)?", x)]
-    alp = alpaca_daily(syms, f"{sessions[-1] - datetime.timedelta(days=7)}T00:00:00Z",
+    # a backup day (a session with no saved close) reads a year of bars: the averages the close snapshot would have saved
+    backup = any(x not in extra for x in want)
+    start = min(sessions[-1] - datetime.timedelta(days=7), done - datetime.timedelta(days=380 if backup else 0))
+    alp = alpaca_daily(syms, f"{start}T00:00:00Z",
                        (now - datetime.timedelta(minutes=20)).astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     days = sorted(alp)
     second["ok"] = True
+    avg = lambda xs: sum(xs) / len(xs)
     for sess in want:
         bars = alp.get(sess) or {}
         i = days.index(sess) if sess in days else -1
@@ -421,6 +426,23 @@ def second_source():
             for x, (c, h, l, v) in bars.items():
                 if h and l and h >= l > 0 and l * 0.999 <= c <= h * 1.001: hl[x].setdefault(sess, (h, l))
             rec["used"] = "all of it"
+            if not snapf or sess > snapf["_sess"]:
+                # the same figures as the close snapshot's rows (.github/workflows/snapshot.yml), from Alpaca's year of bars
+                rows = {}
+                for x in bars:
+                    b = [alp[d_][x] for d_ in days[:i + 1] if x in alp[d_] and alp[d_][x][1] and alp[d_][x][2]]
+                    if len(b) < 2: continue
+                    closes = [y[0] for y in b]
+                    rng = [y[1] / y[2] - 1 for y in b[-20:] if y[2]]
+                    dv = [y[0] * y[3] for y in b if y[3]]
+                    rows[x] = {"symbol": x, "date": str(sess), "close": b[-1][0], "prev_close": b[-2][0], "volume": b[-1][3],
+                               "high": b[-1][1], "low": b[-1][2],
+                               "sma200": avg(closes[-200:]) if len(closes) >= 200 else None,
+                               "c200": closes[-200] if len(closes) >= 200 else None,
+                               "adr_20": avg(rng) * 100 if len(rng) >= 15 else None,
+                               "dvol_10": avg(dv[-10:]) if len(dv) >= 8 else None, "dvol_20": avg(dv[-20:]) if len(dv) >= 16 else None,
+                               "low_52w": min(y[2] for y in b[-252:]), "high_52w": max(y[1] for y in b[-252:])}
+                snapf = rows; snapf["_sess"] = sess; snapf["_from"] = "Alpaca daily bars"
         else:
             kind, saved = extra[sess]
             both = [(x, saved[x][0], bars[x][0]) for x in saved if x in bars and saved[x][0]]
@@ -951,7 +973,7 @@ json.dump([{"asof": str(asof), "sessions": len(sessions), "first_session": str(s
            "latest_source": kind_of[asof] + second_note, "chain_breaks": " ".join(breaks), "second_source": second,
            "groups_as_of": str(coh_anchor) if coh_anchor else "", "auto_added": sum(len(v) for v in ext.values()),
            "auto_groups": len(auto),
-           "adr_source": ("your close snapshot" if snapf and snapf.get("_sess") == asof else "Yahoo daily highs/lows (US-domiciled stocks)"),
+           "adr_source": ((snapf.get("_from") or "your close snapshot") if snapf and snapf.get("_sess") == asof else "Yahoo daily highs/lows (US-domiciled stocks)"),
            "built_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}],
           open(os.path.join(OUT, "build.json"), "w"))
 print(json.dumps({"asof": str(asof), "latest_source": kind_of[asof] + second_note, "second_source": second, "chain_breaks": breaks,
