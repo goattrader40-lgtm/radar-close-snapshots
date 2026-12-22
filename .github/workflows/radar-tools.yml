@@ -116,6 +116,12 @@ jobs:
           case "$CMD" in
             "dayfix pm") python3 tools/dayfix.py pm /tmp/rd && python3 radar/publish.py "pre-market re-measured from the last close" /tmp/rd/premarket_live.json;;
             "dayfix alerts") python3 tools/dayfix.py alerts /tmp/rd && python3 radar/publish.py "alerts: the false news gaps out" /tmp/rd/alerts.json;;
+            "dayfix grades")   # today's graded list from the repaired scan, with the grades in tools/dayfix_grades.json
+              git show FETCH_HEAD:premarket/latest.json > /tmp/rd/pm_scan.json && git show origin/radar-data:gradelog.json > /tmp/rd/gradelog.json
+              python3 -I radar/premarket_build.py prepare /tmp/rd/pm_scan.json /tmp/rd/stocks.json /tmp/pmout 8 4 --live=/tmp/rd/premarket_live.json
+              python3 -I radar/premarket_build.py finish /tmp/pmout tools/dayfix_grades.json
+              python3 -I radar/gradelog.py add /tmp/pmout/premarket.json /tmp/rd/gradelog.json
+              python3 radar/publish.py "pre-market grades $(TZ=America/New_York date +%F) (late)" /tmp/pmout/premarket.json /tmp/rd/gradelog.json;;
           esac
       - name: Run
         env:
