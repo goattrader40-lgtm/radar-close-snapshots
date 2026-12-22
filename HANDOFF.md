@@ -133,6 +133,16 @@ alone.
     for 1-2 thin names; 34 stocks read differently against the 200-day SMA (a spin-off within the year: HON, FDX, SPGI:
     Alpaca adjusts for splits only). A backup build takes about 2 minutes longer.
   - No rule, threshold, alert or Launches change: no workbook row, no 2-year check, no Launches rebuild.
+- **Then "Fix whatever needs to be fixed" (Dec 22, about 5:10 PM ET): the Earnings calendar by the route recommended to
+  the user twice (Yahoo, nothing that goes around Nasdaq's filter). LIVE: radar/earnings.py yahoo_calendar.** When
+  Nasdaq's calendar does not answer for a day, Yahoo's earnings calendar of that New York day is read first (the same
+  Yahoo login as the quotes; its "sp_earnings" query, region us: ticker, time, BMO / AMC), then the Nov 11 per-stock
+  dates as before. Only the date and before / after the open are taken from it (no EPS: those keep their sources).
+  And Nasdaq is no longer waited for after two days in a row without an answer (it was 75 seconds a day, 11 minutes
+  of every Earnings run). Test from the branch (radar-tools `earntest` -> earnings_test.json): 28 reports on Yahoo's
+  calendar for the 8 days, 11 pass the rules = the 10 live rows unchanged + **ACN** (Thu Dec 17 before the open, EPS
+  4.06 vs 3.93), the run 3.5 minutes instead of 12. Workbook: the Earnings "Sources" row. HUBG is not on Yahoo's
+  calendar for Dec 15-18: not back.
 - **Nasdaq (the user's "come on fix them", Dec 22 11 AM)**: not down. A probe from a GitHub job (tools/nasdaq_probe.py,
   radar-tools `nasdaqprobe`, branch only): curl with a browser's full headers gets the calendar and the stock list in
   0.1 s; a plain request is reset; Python's own request hangs (what every job does since Dec 16-17). A change routing

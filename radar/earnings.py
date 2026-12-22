@@ -178,6 +178,45 @@ def nasdaq(day):
     return ((j.get("data") or {}).get("rows")) or []
 
 
+def yahoo_calendar(y, day):
+    """Yahoo's earnings calendar for one New York day: {Yahoo ticker: "time-pre-market" | "time-after-hours" | None}.
+    The stand-in for Nasdaq's calendar (Dec 22 2026: Nasdaq closed to the jobs since Dec 16-17; Yahoo's per-stock earnings
+    date, the Nov 11 backup, moves to the next quarter days after a report, so last week's reporters dropped out of the
+    Day 2-4 views: ACN, out Dec 17). Checked from a job Dec 22 2026: Dec 17 = KMX ACN GIS CTAS MU NKE BB ... with times."""
+    d0 = datetime.date.fromisoformat(day)
+    out, off = {}, 0
+    while off < 1500:
+        body = {"sortType": "ASC", "entityIdType": "sp_earnings", "sortField": "startdatetime",
+                "includeFields": ["ticker", "startdatetime", "startdatetimetype"],
+                "query": {"operator": "and", "operands": [{"operator": "eq", "operands": ["region", "us"]},
+                                                           {"operator": "gte", "operands": ["startdatetime", day]},
+                                                           {"operator": "lt", "operands": ["startdatetime", (d0 + datetime.timedelta(days=2)).isoformat()]}]},
+                "offset": off, "size": 100}
+        rq = urllib.request.Request("https://query1.finance.yahoo.com/v1/finance/visualization?lang=en-US&region=US&crumb="
+                                    + urllib.parse.quote(y.y.crumb), data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+        def once():
+            with y.y.op.open(rq, timeout=25) as r:
+                return json.load(r)
+        doc = ((retry(once)["finance"]["result"][0].get("documents")) or [{}])[0]
+        cols = [c.get("id") for c in doc.get("columns") or []]
+        got = doc.get("rows") or []
+        for row in got:
+            x = dict(zip(cols, row))
+            try:
+                t = datetime.datetime.fromisoformat((x.get("startdatetime") or "").replace("Z", "+00:00")).astimezone(NY)
+            except ValueError:
+                continue
+            if t.date() != d0 or not x.get("ticker"):
+                continue
+            kind = (x.get("startdatetimetype") or "").upper()
+            out[x["ticker"].upper()] = ("time-pre-market" if kind == "BMO" else "time-after-hours" if kind == "AMC" else None if kind == "TNS"
+                                        else "time-pre-market" if t.hour < 12 else "time-after-hours" if t.hour >= 16 else None)
+        off += 100
+        if len(got) < 100:
+            break
+    return out
+
+
 def q_end(fq):
     """Nasdaq's 'Sep/2026' -> (2026, 9)"""
     m = re.match(r"([A-Za-z]{3})/(\d{4})", fq or "")
@@ -1034,15 +1073,19 @@ def main():
     errors = []
 
     # 1. the week's calendar, your rules
-    cal = {}
+    cal, miss = {}, 0
     for d in extra + days:
+        if miss >= 2:                                # two days in a row without an answer: Nasdaq is closed to this job, the
+            errors.append(f"nasdaq {d}: not asked (no answer for the two days before)")   # other days are not waited for
+            continue                                 # (Dec 2026: 75 seconds a day, 11 minutes of every run)
         try:
             for x in nasdaq(d):
                 sym = (x.get("symbol") or "").upper()
                 if sym:
                     cal[sym] = (d, x)
+            miss = 0
         except Exception as e:
-            errors.append(f"nasdaq {d}: {e!r}"[:200])
+            errors.append(f"nasdaq {d}: {e!r}"[:200]); miss += 1
         time.sleep(0.4)
     # Nasdaq refused (Nov 9-11 2026: HTTP 403 for every day, the week's tables went blank after Monday): Yahoo's
     # earnings date of every stock that passes your rules stands in for the days Nasdaq didn't give (the user, Nov 11
@@ -1053,6 +1096,19 @@ def main():
     if failed:
         try:
             y = Y()
+            ysym = {k.replace(".", "-").replace("/", "-"): k for k in S}
+            n_c = 0
+            for d in failed:                         # Yahoo's calendar of that day first (Dec 22 2026)
+                try:
+                    for tk, when in yahoo_calendar(y, d).items():
+                        sym = ysym.get(tk)
+                        if sym and sym not in cal:
+                            cal[sym] = (d, {"name": S[sym].get("name"), "yahoo": True, "ytime": when}); n_c += 1
+                except Exception as e:
+                    errors.append(f"yahoo calendar {d}: {e!r}"[:200])
+                time.sleep(0.3)
+            print(f"Nasdaq's calendar failed for {len(failed)} day(s): {n_c} reports from Yahoo's calendar")
+            errors.append(f"calendar from Yahoo's calendar for {len(failed)} day(s): {n_c} reports")
             want = [k for k, s in S.items() if passes(s) or k in prev]
             YQ = y.quotes([k.replace(".", "-") for k in want])
             n_y = 0
@@ -1079,7 +1135,8 @@ def main():
             continue
         r = dict(prev.get(sym) or {})
         if x.get("yahoo") or x.get("kept"):          # no Nasdaq row: what the file already had stays (quarter, Nasdaq's time and EPS)
-            x = dict(x, fiscalQuarterEnding=x.get("fiscalQuarterEnding") or r.get("fq"), time={"bmo": "time-pre-market", "amc": "time-after-hours"}.get(r.get("nasdaq_when")),
+            x = dict(x, fiscalQuarterEnding=x.get("fiscalQuarterEnding") or r.get("fq"),
+                     time={"bmo": "time-pre-market", "amc": "time-after-hours"}.get(r.get("nasdaq_when")) or x.get("ytime"),
                      epsForecast=r.get("nasdaq_eps_est"), eps=r.get("nasdaq_eps"))
         r.update(sym=sym, name=s.get("name") or x.get("name"), date=d, fq=x.get("fiscalQuarterEnding"),
                  nasdaq_when={"time-pre-market": "bmo", "time-after-hours": "amc"}.get(x.get("time")),
