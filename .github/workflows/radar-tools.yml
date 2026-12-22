@@ -104,6 +104,19 @@ jobs:
           python3 -I radar/pipeline.py /tmp/work /tmp/out "$GITHUB_REPOSITORY" | tail -c 600
           cp /tmp/out/stocks.json /tmp/stocks_dry.json && cp /tmp/out/groups.json /tmp/groups_dry.json
           python3 radar/publish.py "groups dry run, profiles repaired" /tmp/stocks_dry.json /tmp/groups_dry.json /tmp/profiles_dry.json
+      - name: Repair a morning scanned on a stale close (tools/dayfix.py; "dayfix pm" / "dayfix alerts"; Dec 22 2026)
+        if: startsWith(inputs.cmd, 'dayfix ')
+        env:
+          CMD: ${{ inputs.cmd }}
+        run: |
+          git config user.name "radar-bot"; git config user.email "radar-bot@users.noreply.github.com"
+          git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data
+          mkdir -p /tmp/rd && for f in stocks premarket_live themes codegrade earnings events alerts premarket; do git show origin/radar-data:$f.json > /tmp/rd/$f.json; done
+          git fetch -q --depth 1 origin main && git show FETCH_HEAD:setups/launch.json > /tmp/rd/launch.json
+          case "$CMD" in
+            "dayfix pm") python3 tools/dayfix.py pm /tmp/rd && python3 radar/publish.py "pre-market re-measured from the last close" /tmp/rd/premarket_live.json;;
+            "dayfix alerts") python3 tools/dayfix.py alerts /tmp/rd && python3 radar/publish.py "alerts: the false news gaps out" /tmp/rd/alerts.json;;
+          esac
       - name: Run
         env:
           GH_TOKEN: ${{ github.token }}
