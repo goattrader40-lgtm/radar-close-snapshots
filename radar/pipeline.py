@@ -359,9 +359,11 @@ if _drop:
     extra.pop(_dd, None); snapc.pop(_dd, None); second["test_no_close"] = _drop
     if snapf.get("_sess") == _dd: snapf = {}
 
-def alpaca_daily(syms, start, end):
-    """{session: {symbol: (close, high, low, volume)}}: Alpaca's daily bars, adjusted for splits"""
+def alpaca_daily(syms, start, end, limit=180):
+    """{session: {symbol: (close, high, low, volume)}}: Alpaca's daily bars, adjusted for splits; gives up after `limit`
+    seconds in all (the build never waits on the second source)"""
     import urllib.parse, urllib.request, urllib.error, time
+    t_end = time.time() + limit
     key, sec = os.environ.get("ALPACA_KEY_ID"), os.environ.get("ALPACA_SECRET")
     if not key or not sec: raise RuntimeError("no Alpaca keys in this job")
     hdr = {"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": sec, "Accept": "application/json"}
@@ -374,9 +376,10 @@ def alpaca_daily(syms, start, end):
                  "start": start, "end": end}
             if token: q["page_token"] = token
             for attempt in range(5):
+                if time.time() > t_end: raise RuntimeError(f"Alpaca too slow (over {limit} seconds)")
                 try:
                     with urllib.request.urlopen(urllib.request.Request(
-                            "https://data.alpaca.markets/v2/stocks/bars?" + urllib.parse.urlencode(q), headers=hdr), timeout=60) as r:
+                            "https://data.alpaca.markets/v2/stocks/bars?" + urllib.parse.urlencode(q), headers=hdr), timeout=30) as r:
                         res = json.load(r)
                     break
                 except urllib.error.HTTPError as e:
@@ -408,7 +411,8 @@ def second_source():
     backup = any(x not in extra for x in want)
     start = min(sessions[-1] - datetime.timedelta(days=7), done - datetime.timedelta(days=380 if backup else 0))
     alp = alpaca_daily(syms, f"{start}T00:00:00Z",
-                       (now - datetime.timedelta(minutes=20)).astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+                       (now - datetime.timedelta(minutes=20)).astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                       limit=600 if backup else 180)
     days = sorted(alp)
     second["ok"] = True
     avg = lambda xs: sum(xs) / len(xs)
