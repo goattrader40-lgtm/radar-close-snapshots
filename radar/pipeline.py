@@ -14,7 +14,7 @@ Sources (all public GitHub, end-of-day):
   - datasets/s-and-p-500-companies : current S&P 500 members.
 Writes <out_dir>/stocks.json, <out_dir>/themes.json, <out_dir>/build.json
 """
-import csv, datetime, io, json, os, re, subprocess, sys, zoneinfo
+import csv, datetime, io, json, os, re, shutil, subprocess, sys, zoneinfo
 from collections import Counter, defaultdict
 
 WORK, OUT = sys.argv[1], sys.argv[2]
@@ -216,8 +216,21 @@ HAVE_OZK = clone_or_update("https://github.com/ozkanpakdil/top-us-stock-tickers.
 # Optional: the user's own repo; its GitHub Action saves Yahoo closes + volume at ~4:10 PM ET (close/latest.json).
 CLOSE_REPO = sys.argv[3] if len(sys.argv) > 3 else ""
 close_dir = os.path.join(WORK, "close")
-if CLOSE_REPO and not clone_or_update(f"https://github.com/{CLOSE_REPO}.git", close_dir, 40):
-    CLOSE_REPO = ""
+
+def clone_closes(url, dest, since):
+    """The user's own repo, read by DATE (every commit since `since`), not by a number of commits: it gets many commits
+    a day. Dec 22 2026: the last 40 commits were less than a day after a weekend of changes, and both outside sources had
+    stopped on Dec 17, so the saved closes of Dec 17 and 18 were out of reach, the data stayed as of Dec 16 and the
+    pre-market gaps were measured from that close. Commits and folders only: each saved close is downloaded when read."""
+    for flt in (["--filter=blob:none"], []):
+        try:
+            shutil.rmtree(dest, ignore_errors=True)
+            run("git", "clone", "-q", *flt, "--no-checkout", "--single-branch", f"--shallow-since={since}", url, dest)
+            return True
+        except subprocess.CalledProcessError:
+            pass
+    print(f"warning: could not read {url}", file=sys.stderr)
+    return False
 
 # ---------------- 2. one snapshot per trading session ----------------
 HOLIDAYS = {datetime.date.fromisoformat(d) for d in (   # NYSE full-day closures; extend each year
@@ -234,8 +247,9 @@ def prev_trading(d):
 # NVDA $217.09 = Mon Oct 19 close, saved the evening of Tue Oct 20; SPCX $160.95 IPO close (Jun 12) saved Jun 12.
 LAG_START = datetime.date(2026, 9, 24)
 
-def commits(repo):
-    w = subprocess.run(["git", "log", "--format=%H %cI"], cwd=repo, capture_output=True, text=True, check=True).stdout.split()
+def commits(repo, path=None):   # newest first; with a path, only the commits that changed it
+    w = subprocess.run(["git", "log", "--format=%H %cI"] + (["--", path] if path else []), cwd=repo,
+                       capture_output=True, text=True, check=True).stdout.split()
     return [(w[i], datetime.datetime.fromisoformat(w[i + 1]).astimezone(NY)) for i in range(0, len(w), 2)]
 
 snap = {}   # session date -> (repo dir, commit, kind)
@@ -302,8 +316,12 @@ if HAVE_OZK:
             d[r["symbol"]] = (c, None, None)
             if hi and lo and hi >= lo > 0 and lo * 0.999 <= c <= hi * 1.001: hl[r["symbol"]][sess] = (hi, lo)
         extra[sess] = ("Yahoo close, saved next morning (no volume yet)", d)
+# every saved close from 10 days before the last evening file on: all the days the outside sources may be missing
+if CLOSE_REPO and not clone_closes(f"https://github.com/{CLOSE_REPO}.git", close_dir,
+                                   str(sessions[-1] - datetime.timedelta(days=10))):
+    CLOSE_REPO = ""
 if CLOSE_REPO:
-    for sha, t in commits(close_dir):
+    for sha, t in commits(close_dir, "close/latest.json"):
         txt = git_show(close_dir, sha, "close/latest.json")
         if not txt: continue
         rows = json.loads(txt).get("rows", [])
