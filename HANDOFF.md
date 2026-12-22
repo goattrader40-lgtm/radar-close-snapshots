@@ -51,6 +51,34 @@ Claude starts asking again about agreed things or gets them wrong. The 8:45 AM g
 alone.
 
 
+## Status at the end of the session "Radar: premarket showing yesterday (Dec 22)" (Tue Dec 22 2026; session_01PkbDamEgnP9RDCirMcdSqZ; in progress)
+
+- **Asked (Tue Dec 22, 9:15 AM ET)**: "something wrong again premarket showing yesterdays again", then "that was main
+  issue", "news read through is wrong, listing all names in same theme", "nothing functional ... earnings tab", "hurry up".
+- **Cause**: build.json was as of Dec 16 (stocks.json NVDA 123.28 for Monday's close 141.44), so the pre-market gaps
+  (NVDA "+9.3%" for a real -4.7%, AMD "+5.5%" for -5.1%) and the read-through ("its theme up 3%+" = every name) were
+  measured from last week. Both outside sources of radar/pipeline.py stopped on Dec 17 (rreichel3/US-Stock-Symbols last
+  commit Dec 17 00:19 UTC, ozkanpakdil/top-us-stock-tickers Dec 17 08:47 UTC: the Nasdaq outage), so only our own
+  close/latest.json commits carry the sessions forward, and the pipeline cloned this repo with `--depth 40`: after the
+  weekend's and Monday's pushes the Dec 18 close was 70 commits back and Dec 17's 85. Monday's close itself was saved
+  (3,645 stocks). The morning job was again started by hand at 8:47 (no scheduled radar-day run since Monday evening).
+- **LIVE (the user's "hurry up" + their approval of the push, Dec 22 9:59 AM ET; main 4e4a0dc; tested first on the
+  session branch claude/busy-einstein-n9d81y)**: radar/pipeline.py clone_closes: our saved closes are read by date
+  (every commit that changed close/latest.json since 10 days before the last evening file; a blob-less clone, each close
+  downloaded when read), not the last 40 commits. Test in the session on the day's real data: main's code asof Dec 16,
+  the fix asof Dec 21 "your close snapshot (Yahoo)" (NVDA 141.44, AMD 504.94, MU 800.00), 41 seconds. The running day
+  job was cancelled and a new one started at 9:59: build.json asof Dec 21 at 10:02, live prices back at 10:02:57,
+  levels 10:03. No rule, threshold, alert or Launches change: no workbook row, no 2-year check, no Launches rebuild.
+- **Not fixed / open**:
+  - Today's pre-market tab and read-through cards stay as scanned before the open (from the Dec 16 base).
+  - **Earnings tab**: Nasdaq's earnings calendar times out for every day (earnings.json errors, Dec 16-25), so the tab
+    runs on the Yahoo backup: 10 names, no estimates or EPS (nasdaq_* empty). Nothing proposed yet.
+  - The user's point 2 (the read-through lists every name of a theme): expected to shrink with the right base; to
+    check on Wed Dec 23's pre-market before proposing anything.
+  - While the two outside sources stay stopped, every new session depends on our own close job alone; the evening
+    builds of Dec 21 were most likely as of Dec 16 too (themes, groups, 1W / 1M on the portal), not checked.
+  - Why GitHub's schedule started no morning job (as on Dec 18).
+
 ## Status at the end of the session "Radar: start-day RVOL filter (Dec 21)" (Mon Dec 21 2026; session_01PkbDanFySo21h1uNJJTX1x; in progress)
 
 - **Asked (Mon Dec 21)**: "whats requirement for start days rvol? can we do filter that i can filter start days wl by
