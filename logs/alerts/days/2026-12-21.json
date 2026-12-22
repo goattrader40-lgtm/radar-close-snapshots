@@ -2293,6 +2293,147 @@
     "Power Generation (AI Power)",
     "Utilities - Independent Power Producers"
    ]
+  },
+  {
+   "key": "DPC:breakout",
+   "time": "14:50",
+   "title": "DPC breakout: Base top",
+   "msg": "$37.95 over the base top $37.88 \u00b7 +5.1% \u00b7 vol 1.1x for the time of day \u00b7 over the 5-min opening range high $37.15 \u00b7 on 1-UPDAY, Start days",
+   "tv": "NYSE:DPC",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "KOD:retestback1455",
+   "time": "14:55",
+   "title": "KOD RETEST BUY BACK ON +0.0%",
+   "msg": "back over its breakout level $121.11 (first alert 11:30) \u00b7 $121.13 \u00b7 +0.0% \u00b7 vol 1.3x for the time of day \u00b7 quiet: its BACK ON today was at 11:38",
+   "tv": "NASDAQ:KOD",
+   "kind": "trigger",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "PACS:breakout",
+   "time": "15:00",
+   "title": "PACS breakout: Base top",
+   "msg": "$51.70 over the base top $51.68 \u00b7 +2.8% \u00b7 vol 1.2x for the time of day \u00b7 over the 5-min opening range high $50.76 \u00b7 on 1-UPDAY, Start days",
+   "tv": "NYSE:PACS",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "SHOP:breakout",
+   "time": "15:03",
+   "title": "SHOP B breakout: Inner base (last 20 days)",
+   "msg": "$172.11 over the buy point $172.05 \u00b7 1st breakout since the launch, group not top 10% Software \u00b7 other #5/212, volume building \u00b7 also pushed out of the 10 & 21 EMA with a gap (opened over yesterday's candle) \u00b7 +3.9% \u00b7 vol 0.9x for the time of day (light) \u00b7 base 4 days \u00b7 would be leg 2 \u00b7 launched 2026-12-11 (A)",
+   "tv": "NASDAQ:SHOP",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "SHOP:touch",
+   "time": "15:05",
+   "title": "SHOP touched its buy point, back under",
+   "msg": "traded up to $172.17 today, over the buy point $172.05, now $171.91 (-0.1%) \u00b7 not a breakout yet: that alert comes when it trades over $172.05 at a check \u00b7 +3.7% \u00b7 vol 0.9x \u00b7 launched 2026-12-11 (A)",
+   "tv": "NASDAQ:SHOP",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "W:start",
+   "time": "15:32",
+   "title": "W START DAY: over its 21 EMA after a downtrend",
+   "msg": "+4.5% (0.9 ADR) \u00b7 vol 0.8x for the time of day (light volume, under 1x) \u00b7 $101.74 over the 21 EMA $97.10 (the last close's), over the 50 EMA $101.00 too \u00b7 over the 5-min opening range high $98.86 \u00b7 stop: today's low $97.64 (0.8 ADR)",
+   "tv": "NYSE:W",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "PRCT:breakout",
+   "time": "15:43",
+   "title": "PRCT C breakout: Qullamaggie breakout",
+   "msg": "$30.30 over the buy point $30.25 \u00b7 2nd breakout since the launch, group not top 10% unranked \u00b7 also pushed out of the 10 & 21 EMA with a gap (opened over yesterday's candle) \u00b7 +3.6% \u00b7 vol 0.7x for the time of day (light) \u00b7 would be leg 2 \u00b7 3-SETUPS Ready (from 1-UPDAY 2026-12-14)",
+   "tv": "NASDAQ:PRCT",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "MBX:retest",
+   "time": "15:45",
+   "title": "MBX RETEST HOLDING into the close + 21 EMA \u00b7 UNDER VWAP (weaker)",
+   "msg": "came back to its breakout level $70.70-$72.64 (bodies-wicks) (broken 2026-12-09) and trades $71.09 over it \u00b7 over the 21 EMA ($69.60 at the last close) \u00b7 the buy: at the close, if it holds over $70.70 \u00b7 -9.9% \u00b7 vol 1.9x \u00b7 leg 1 \u00b7 launched 2026-12-09 (A) \u00b7 today's low $69.27 \u00b7 UNDER VWAP $72.22: weaker (of 7 retests held under VWAP at 3:45 PM, 5 were lower the next day)",
+   "tv": "NASDAQ:MBX",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "STOK:ema21bl",
+   "time": "15:45",
+   "title": "STOK 21 EMA RETEST + BREAKOUT LEVEL $33.18 holding into the close",
+   "msg": "back over the 21 EMA $33.60 (the last close's) at $33.85 \u00b7 the buy: at the close, if it holds over it \u00b7 +1.6% \u00b7 vol 0.5x \u00b7 leg 1 \u00b7 launched 2026-11-24 (B) \u00b7 today's low $33.19 under it \u00b7 also holding over its breakout level $33.18 (broken 2026-11-25): 2 confluences \u00b7 SMALL & MID-CAP BIOTECH MOVE: also ELVN breakout 09:35, IMVT at the 21 EMA 09:35",
+   "tv": "NASDAQ:STOK",
+   "kind": "trigger",
+   "groups": [
+    "Small & Mid-cap Biotech"
+   ]
+  },
+  {
+   "key": "PRCT:touch",
+   "time": "15:45",
+   "title": "PRCT touched its buy point, back under",
+   "msg": "traded up to $30.34 today, over the buy point $30.25, now $30.25 (+0.0%) \u00b7 not a breakout yet: that alert comes when it trades over $30.25 at a check \u00b7 +3.4% \u00b7 vol 0.7x \u00b7 3-SETUPS Ready (from 1-UPDAY 2026-12-14)",
+   "tv": "NASDAQ:PRCT",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "OSCR:start",
+   "time": "15:48",
+   "title": "OSCR START DAY: over its 21 EMA after a downtrend",
+   "msg": "+4.6% (0.8 ADR) \u00b7 vol 0.9x for the time of day (light volume, under 1x) \u00b7 $26.25 over the 21 EMA $25.72 (the last close's), still under the 50 EMA $27.81: the close over it is the confirmation \u00b7 over the 5-min opening range high $25.41 \u00b7 stop: today's low $24.76 (1.0 ADR) \u00b7 MANAGED CARE MOVE: also MOH gap out of base 09:46",
+   "tv": "NYSE:OSCR",
+   "kind": "heads-up",
+   "groups": [
+    "Managed Care",
+    "Healthcare Plans"
+   ]
+  },
+  {
+   "key": "grp:Managed Care",
+   "time": "15:48",
+   "title": "GROUP MOVE: Managed Care (#31/116, 8 stocks): MOH, OSCR",
+   "msg": "MOH gap out of base 09:46 \u00b7 OSCR start 15:48 \u00b7 2 stocks of Managed Care alerting today \u00b7 Managed Care +2.7% on average; moving the other way: Semi Subsystems -5.2%, Neoclouds & AI Hosting -4.6%, Wafer Fab Equipment -4.3%",
+   "tv": "",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "CELH:retest",
+   "time": "15:55",
+   "title": "CELH RETEST HOLDING into the close + 21 EMA & 50 EMA",
+   "msg": "came back to its breakout level $33.84-$34.46 (bodies-wicks) (broken 2026-12-07) and trades $33.90 over it \u00b7 over the 21 EMA ($33.52 at the last close) & 50 EMA ($31.88 at the last close) \u00b7 the buy: at the close, if it holds over $33.84 \u00b7 -5.3% \u00b7 vol 1.2x \u00b7 leg 1 \u00b7 3-SETUPS Triggered today (from 1-UPDAY 2026-12-07) \u00b7 today's low $33.04 \u00b7 over VWAP $33.64",
+   "tv": "NASDAQ:CELH",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "FLYW:reclaimbo2",
+   "time": "15:58",
+   "title": "FLYW BREAKOUT UNDERCUT & RECLAIM holding into the close",
+   "msg": "$22.36 back over the breakout level $22.35 after closing under it, holding over the 50 EMA \u00b7 the buy: at the close, if it holds \u00b7 +1.5% \u00b7 vol 0.5x \u00b7 leg 2 \u00b7 launched 2026-11-04 (A) \u00b7 over VWAP $22.30",
+   "tv": "NASDAQ:FLYW",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "FLYW:reclaimbo2back1600",
+   "time": "16:00",
+   "title": "FLYW UNDERCUT & RECLAIM BUY BACK ON +1.5%",
+   "msg": "back over its breakout level $22.35 (first alert 15:58) \u00b7 $22.36 \u00b7 +1.5% \u00b7 vol 0.5x for the time of day",
+   "tv": "NASDAQ:FLYW",
+   "kind": "trigger",
+   "groups": []
   }
  ],
  "log": [
@@ -2512,7 +2653,22 @@
   "13:50 MOS B breakout: Base top: $22.32 over the base top $22.31 (set 2026-12-04; nothing traded above it for 25 sessions; decisive with a close more than 0.5% over it, $22.42: within 0.5% a breakout with caution) \u00b7 1st breakout since the launch, group not top 10% Chemicals \u00b7 other #162/212, volume building \u00b7 +4.3% \u00b7 vol 1.2x for the time of day \u00b7 base 11 days \u00b7 would be leg 2 \u00b7 launched 2026-11-04 (B)",
   "13:55 PS breakout: Inner base (last 20 days): $37.84 over the buy point $37.75 \u00b7 +9.0% \u00b7 vol 1.1x for the time of day \u00b7 over the 5-min opening range high $37.49 \u00b7 a start day today \u00b7 still under its 50 EMA $39.05",
   "13:55 MOS touched its buy point, back under: traded up to $22.39 today, over the buy point $22.31, now $22.30 (-0.0%) \u00b7 not a breakout yet: that alert comes when it trades over $22.31 at a check \u00b7 +4.2% \u00b7 vol 1.2x \u00b7 launched 2026-11-04 (B)",
-  "14:30 VST EPISODIC PIVOT BACK ON +6.0% \u00b7 ABOVE 1M HIGH: meets its rules again (first alert 09:35) \u00b7 $148.19 \u00b7 +6.0% \u00b7 vol 2.3x for the time of day"
+  "14:30 VST EPISODIC PIVOT BACK ON +6.0% \u00b7 ABOVE 1M HIGH: meets its rules again (first alert 09:35) \u00b7 $148.19 \u00b7 +6.0% \u00b7 vol 2.3x for the time of day",
+  "14:50 DPC breakout: Base top: $37.95 over the base top $37.88 \u00b7 +5.1% \u00b7 vol 1.1x for the time of day \u00b7 over the 5-min opening range high $37.15 \u00b7 on 1-UPDAY, Start days",
+  "14:55 KOD RETEST BUY BACK ON +0.0%: back over its breakout level $121.11 (first alert 11:30) \u00b7 $121.13 \u00b7 +0.0% \u00b7 vol 1.3x for the time of day \u00b7 quiet: its BACK ON today was at 11:38",
+  "15:00 PACS breakout: Base top: $51.70 over the base top $51.68 \u00b7 +2.8% \u00b7 vol 1.2x for the time of day \u00b7 over the 5-min opening range high $50.76 \u00b7 on 1-UPDAY, Start days",
+  "15:03 SHOP B breakout: Inner base (last 20 days): $172.11 over the buy point $172.05 \u00b7 1st breakout since the launch, group not top 10% Software \u00b7 other #5/212, volume building \u00b7 also pushed out of the 10 & 21 EMA with a gap (opened over yesterday's candle) \u00b7 +3.9% \u00b7 vol 0.9x for the time of day (light) \u00b7 base 4 days \u00b7 would be leg 2 \u00b7 launched 2026-12-11 (A)",
+  "15:05 SHOP touched its buy point, back under: traded up to $172.17 today, over the buy point $172.05, now $171.91 (-0.1%) \u00b7 not a breakout yet: that alert comes when it trades over $172.05 at a check \u00b7 +3.7% \u00b7 vol 0.9x \u00b7 launched 2026-12-11 (A)",
+  "15:32 W START DAY: over its 21 EMA after a downtrend: +4.5% (0.9 ADR) \u00b7 vol 0.8x for the time of day (light volume, under 1x) \u00b7 $101.74 over the 21 EMA $97.10 (the last close's), over the 50 EMA $101.00 too \u00b7 over the 5-min opening range high $98.86 \u00b7 stop: today's low $97.64 (0.8 ADR)",
+  "15:43 PRCT C breakout: Qullamaggie breakout: $30.30 over the buy point $30.25 \u00b7 2nd breakout since the launch, group not top 10% unranked \u00b7 also pushed out of the 10 & 21 EMA with a gap (opened over yesterday's candle) \u00b7 +3.6% \u00b7 vol 0.7x for the time of day (light) \u00b7 would be leg 2 \u00b7 3-SETUPS Ready (from 1-UPDAY 2026-12-14)",
+  "15:45 MBX RETEST HOLDING into the close + 21 EMA \u00b7 UNDER VWAP (weaker): came back to its breakout level $70.70-$72.64 (bodies-wicks) (broken 2026-12-09) and trades $71.09 over it \u00b7 over the 21 EMA ($69.60 at the last close) \u00b7 the buy: at the close, if it holds over $70.70 \u00b7 -9.9% \u00b7 vol 1.9x \u00b7 leg 1 \u00b7 launched 2026-12-09 (A) \u00b7 today's low $69.27 \u00b7 UNDER VWAP $72.22: weaker (of 7 retests held under VWAP at 3:45 PM, 5 were lower the next day)",
+  "15:45 STOK 21 EMA RETEST + BREAKOUT LEVEL $33.18 holding into the close: back over the 21 EMA $33.60 (the last close's) at $33.85 \u00b7 the buy: at the close, if it holds over it \u00b7 +1.6% \u00b7 vol 0.5x \u00b7 leg 1 \u00b7 launched 2026-11-24 (B) \u00b7 today's low $33.19 under it \u00b7 also holding over its breakout level $33.18 (broken 2026-11-25): 2 confluences \u00b7 SMALL & MID-CAP BIOTECH MOVE: also ELVN breakout 09:35, IMVT at the 21 EMA 09:35",
+  "15:45 PRCT touched its buy point, back under: traded up to $30.34 today, over the buy point $30.25, now $30.25 (+0.0%) \u00b7 not a breakout yet: that alert comes when it trades over $30.25 at a check \u00b7 +3.4% \u00b7 vol 0.7x \u00b7 3-SETUPS Ready (from 1-UPDAY 2026-12-14)",
+  "15:48 OSCR START DAY: over its 21 EMA after a downtrend: +4.6% (0.8 ADR) \u00b7 vol 0.9x for the time of day (light volume, under 1x) \u00b7 $26.25 over the 21 EMA $25.72 (the last close's), still under the 50 EMA $27.81: the close over it is the confirmation \u00b7 over the 5-min opening range high $25.41 \u00b7 stop: today's low $24.76 (1.0 ADR) \u00b7 MANAGED CARE MOVE: also MOH gap out of base 09:46",
+  "15:48 GROUP MOVE: Managed Care (#31/116, 8 stocks): MOH, OSCR: MOH gap out of base 09:46 \u00b7 OSCR start 15:48 \u00b7 2 stocks of Managed Care alerting today \u00b7 Managed Care +2.7% on average; moving the other way: Semi Subsystems -5.2%, Neoclouds & AI Hosting -4.6%, Wafer Fab Equipment -4.3%",
+  "15:55 CELH RETEST HOLDING into the close + 21 EMA & 50 EMA: came back to its breakout level $33.84-$34.46 (bodies-wicks) (broken 2026-12-07) and trades $33.90 over it \u00b7 over the 21 EMA ($33.52 at the last close) & 50 EMA ($31.88 at the last close) \u00b7 the buy: at the close, if it holds over $33.84 \u00b7 -5.3% \u00b7 vol 1.2x \u00b7 leg 1 \u00b7 3-SETUPS Triggered today (from 1-UPDAY 2026-12-07) \u00b7 today's low $33.04 \u00b7 over VWAP $33.64",
+  "15:58 FLYW BREAKOUT UNDERCUT & RECLAIM holding into the close: $22.36 back over the breakout level $22.35 after closing under it, holding over the 50 EMA \u00b7 the buy: at the close, if it holds \u00b7 +1.5% \u00b7 vol 0.5x \u00b7 leg 2 \u00b7 launched 2026-11-04 (A) \u00b7 over VWAP $22.30",
+  "16:00 FLYW UNDERCUT & RECLAIM BUY BACK ON +1.5%: back over its breakout level $22.35 (first alert 15:58) \u00b7 $22.36 \u00b7 +1.5% \u00b7 vol 0.5x for the time of day"
  ],
  "lost": {
   "CRWV:gapbase": {
@@ -2671,10 +2827,6 @@
    "at": "11:08",
    "price": 13.04
   },
-  "RKLB:gapbase": {
-   "at": "11:29",
-   "price": 61.34
-  },
   "ELVN:breakout": {
    "at": "11:35",
    "price": 51.87
@@ -2683,17 +2835,75 @@
    "at": "11:39",
    "price": 16.82
   },
-  "ICLR:breakout": {
-   "at": "13:20",
-   "price": 215.0
+  "FPS:gapbase": {
+   "at": "14:50",
+   "price": 25.5
   },
-  "PS:breakout": {
-   "at": "14:00",
-   "price": 37.73
+  "FPS:gob3": {
+   "at": "14:50",
+   "price": 25.5
+  },
+  "VST:ep": {
+   "at": "14:50",
+   "price": 148.97
+  },
+  "MOS:breakout": {
+   "at": "14:55",
+   "price": 22.24
   },
   "KOD:retest": {
-   "at": "14:05",
-   "price": 121.08
+   "at": "15:05",
+   "price": 120.68
+  },
+  "CCL:breakout": {
+   "at": "15:14",
+   "price": 31.55
+  },
+  "MBX:retest": {
+   "at": "15:51",
+   "price": 70.67
+  },
+  "RKLB:gapbase": {
+   "at": "15:54",
+   "price": 61.35
+  },
+  "PRCT:breakout": {
+   "at": "15:55",
+   "price": 30.2
+  },
+  "HSAI:ep": {
+   "at": "15:56",
+   "price": 17.43
+  },
+  "TWST:ep": {
+   "at": "15:56",
+   "price": 138.91
+  },
+  "DPC:breakout": {
+   "at": "15:56",
+   "price": 37.56
+  },
+  "PS:breakout": {
+   "at": "15:58",
+   "price": 37.63
+  },
+  "IMVT:ema21zone": {
+   "at": "16:00",
+   "price": 35.1,
+   "why": "close21",
+   "ema21": 35.27
+  },
+  "AGLT:ep": {
+   "at": "16:05",
+   "price": 16.17
+  },
+  "ICLR:breakout": {
+   "at": "16:05",
+   "price": 214.85
+  },
+  "FLYW:reclaimbo2": {
+   "at": "16:05",
+   "price": 22.35
   }
  },
  "back": {
@@ -2758,16 +2968,16 @@
    "price": 25.45
   },
   "RKLB:gapbase": {
-   "at": "10:37",
-   "price": 61.57
+   "at": "15:53",
+   "price": 61.52
   },
   "AGLT:gob3": {
    "at": "10:11",
    "price": 14.46
   },
   "ICLR:breakout": {
-   "at": "13:15",
-   "price": 215.37
+   "at": "16:00",
+   "price": 215.04
   },
   "FTRE:breakout": {
    "at": "10:23",
@@ -2802,8 +3012,8 @@
    "price": 52.04
   },
   "CHKP:breakout": {
-   "at": "12:25",
-   "price": 178.19
+   "at": "15:54",
+   "price": 177.3
   },
   "PD:breakout": {
    "at": "13:20",
@@ -2814,12 +3024,12 @@
    "price": 13.07
   },
   "CCL:breakout": {
-   "at": "14:40",
-   "price": 31.61
+   "at": "15:13",
+   "price": 31.59
   },
   "KOD:retest": {
-   "at": "13:40",
-   "price": 121.36
+   "at": "15:03",
+   "price": 121.14
   },
   "VGNT:breakout": {
    "at": "13:30",
@@ -2836,19 +3046,37 @@
   "MRCY:breakout": {
    "at": "14:40",
    "price": 92.11
+  },
+  "PS:breakout": {
+   "at": "15:55",
+   "price": 37.8
+  },
+  "PACS:breakout": {
+   "at": "15:35",
+   "price": 51.73
+  },
+  "SHOP:breakout": {
+   "at": "15:50",
+   "price": 172.63
+  },
+  "DPC:breakout": {
+   "at": "15:51",
+   "price": 37.93
+  },
+  "PRCT:breakout": {
+   "at": "15:50",
+   "price": 30.33
+  },
+  "FLYW:reclaimbo2": {
+   "at": "16:00",
+   "price": 22.36
   }
  },
  "hold": {
-  "at": "14:40",
+  "at": "16:10",
   "keys": [
    "AGLT:gapbase",
    "CDNA:gapbase",
-   "FPS:gapbase",
-   "FPS:gob3",
-   "HSAI:ep",
-   "VST:ep",
-   "AGLT:ep",
-   "TWST:ep",
    "SHOP:push",
    "SAIL:breakout",
    "PAY:breakout",
@@ -2870,48 +3098,70 @@
    "STOK:retest",
    "CDNA:gob3",
    "VGNT:breakout",
-   "CCL:breakout",
    "MRNA:epb21",
    "BIP:retest",
    "MBX:epb21",
    "MRCY:breakout",
-   "MOS:breakout"
+   "PACS:breakout",
+   "SHOP:breakout",
+   "STOK:ema21bl",
+   "CELH:retest"
   ],
   "now": [
-   "AGLT:ep",
    "AGLT:gapbase",
    "AGLT:gob3",
-   "CCL:breakout",
+   "AMPL:retest",
+   "ANF:retest",
+   "APP:retest",
+   "AVAH:retest",
+   "BIP:retest",
+   "CBRS:retest",
+   "CCL:retest",
    "CDNA:gapbase",
    "CDNA:gob3",
+   "CELH:retest",
    "CHKP:breakout",
-   "FPS:gapbase",
-   "FPS:gob3",
+   "DUOL:retest",
+   "EXTR:retest",
+   "FLEX:retest",
    "FTRE:breakout",
+   "FWRG:retest",
+   "GCT:retest",
+   "GEO:retest",
    "HAWK:breakout",
-   "HSAI:ep",
    "IQV:breakout",
+   "MANE:retest",
    "MBX:epb21",
    "MDA:breakout",
    "MFP:breakout",
-   "MOS:breakout",
+   "MGNI:retest",
    "MRCY:breakout",
    "MRNA:epb21",
+   "MRVL:retest",
+   "NAMS:retest",
+   "NAVN:retest",
    "NET:breakout",
+   "ORKA:retest",
+   "PACS:breakout",
    "PAY:breakout",
    "PD:breakout",
    "PRIM:flattop",
+   "PTRN:retest",
    "RBLX:gapbase",
    "RBLX:gob3",
+   "REPL:retest",
    "SAIL:breakout",
+   "SHAZ:retest",
+   "SHOP:breakout",
    "SHOP:push",
+   "SITM:retest",
    "SONO:breakout",
+   "STOK:retest",
    "TNGX:breakout",
-   "TWST:ep",
    "TWST:gdb",
    "VGNT:breakout",
-   "VST:basebreak",
-   "VST:ep"
+   "VIAV:retest",
+   "XE:ep"
   ]
  },
  "ebd_stopped": {},
