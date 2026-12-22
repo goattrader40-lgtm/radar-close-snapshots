@@ -346,13 +346,19 @@ if CLOSE_REPO:
 # when Nasdaq's service stopped answering them, and every newer session came from the Yahoo close snapshot alone. Alpaca's
 # consolidated daily bars (the user's own account: ALPACA_KEY_ID / ALPACA_SECRET, the same feed as the parabolic list and
 # the pre-market volume) are now read for every session after the last evening file:
-#   a session with no saved close      -> Alpaca's bars are that session ("Alpaca daily bars"): the chain does not stop
-#   a stock missing from a saved close -> Alpaca's bar fills it
-#   a saved close                      -> stays as it is, and is compared: build.json "second_source" has, per session, how
-#                                         many stocks were compared and the ones over SECOND_TOL apart (a split day aside)
+#   a session with no saved close -> Alpaca's bars are that session ("Alpaca daily bars"): the chain does not stop there
+#   a saved close                 -> stays exactly as it is, and is compared: build.json "second_source" has, per session,
+#                                    how many closes were compared and the stocks over SECOND_TOL apart (a split day aside)
 # Without the keys, or if Alpaca fails, nothing changes (a warning in the log).
+# Test only: RADAR_TEST_NO_CLOSE=YYYY-MM-DD builds as if no close had been saved for that session.
 SECOND_TOL = 0.005
 second = {"source": "Alpaca daily bars", "ok": False, "sessions": {}}
+_drop = os.environ.get("RADAR_TEST_NO_CLOSE")
+if _drop:
+    _dd = datetime.date.fromisoformat(_drop)
+    extra.pop(_dd, None); snapc.pop(_dd, None); second["test_no_close"] = _drop
+    if snapf.get("_sess") == _dd: snapf = {}
+
 def alpaca_daily(syms, start, end):
     """{session: {symbol: (close, high, low, volume)}}: Alpaca's daily bars, adjusted for splits"""
     import urllib.parse, urllib.request, urllib.error, time
@@ -388,40 +394,42 @@ def alpaca_daily(syms, start, end):
             if not token: break
     return out
 
-try:
-    now_ = datetime.datetime.now(NY)
+def second_source():
+    now = datetime.datetime.now(NY)
     # the last finished session: today only from 4:30 PM on (the day's bar is final; newer data needs a paid plan)
-    done = now_.date() if trading(now_.date()) and (now_.hour, now_.minute) >= (16, 30) else prev_trading(now_.date())
-    want, d_ = [], done
-    while d_ > sessions[-1]: want.append(d_); d_ = prev_trading(d_)
+    done = now.date() if trading(now.date()) and (now.hour, now.minute) >= (16, 30) else prev_trading(now.date())
+    want, d = [], done
+    while d > sessions[-1]: want.append(d); d = prev_trading(d)
     want.reverse()
-    if want:
-        univ2 = [x for x, r in latest.items() if (num(r.get("marketCap")) or 0) >= 0.8 * MIN_MCAP and re.fullmatch(r"[A-Z]+(/[A-Z]+)?", x)]
-        alp = alpaca_daily(univ2, f"{sessions[-1] - datetime.timedelta(days=7)}T00:00:00Z",
-                           (now_ - datetime.timedelta(minutes=20)).astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
-        days2 = sorted(alp)
-        second["ok"] = True
-        for sess in want:
-            bars_ = alp.get(sess) or {}
-            i_ = days2.index(sess) if sess in days2 else -1
-            before_ = alp[days2[i_ - 1]] if i_ > 0 else {}
-            rec = {"alpaca": len(bars_)}
-            if len(bars_) < 0.8 * len(univ2):                      # a thin day: not a session to build on
-                rec["note"] = "too few bars: not used"; second["sessions"][str(sess)] = rec; continue
-            mine2 = {x: (c, (before_.get(x) or (None,))[0], v) for x, (c, h, l, v) in bars_.items()}
-            if sess not in extra:
-                extra[sess] = ("Alpaca daily bars (no close was saved)", mine2); rec["used"] = "all of it"
-            else:
-                kind2, d2 = extra[sess]
-                cmp_ = [(x, d2[x][0], mine2[x][0]) for x in d2 if x in mine2 and d2[x][0]]
-                off = sorted(((abs(y / z - 1), x, y, z) for x, y, z in cmp_ if abs(y / z - 1) > SECOND_TOL and 1 / 1.4 < y / z < 1.4), reverse=True)
-                add = [x for x in mine2 if x not in d2]
-                for x in add: d2[x] = mine2[x]
-                rec.update({"saved": kind2, "compared": len(cmp_), "apart": len(off), "filled": len(add),
-                            "names": " ".join(f"{x}:{y}/{z}" for _, x, y, z in off[:15])})
-            for x, (c, h, l, v) in bars_.items():
+    if not want: return
+    syms = [x for x, r in latest.items() if (num(r.get("marketCap")) or 0) >= 0.8 * MIN_MCAP and re.fullmatch(r"[A-Z]+(/[A-Z]+)?", x)]
+    alp = alpaca_daily(syms, f"{sessions[-1] - datetime.timedelta(days=7)}T00:00:00Z",
+                       (now - datetime.timedelta(minutes=20)).astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    days = sorted(alp)
+    second["ok"] = True
+    for sess in want:
+        bars = alp.get(sess) or {}
+        i = days.index(sess) if sess in days else -1
+        before = alp[days[i - 1]] if i > 0 else {}
+        rec = {"alpaca": len(bars)}
+        second["sessions"][str(sess)] = rec
+        if len(bars) < 0.8 * len(syms):                            # a thin day: not a session to build on
+            rec["note"] = "too few bars: not used"; continue
+        if sess not in extra:
+            extra[sess] = ("Alpaca daily bars (no close was saved)",
+                           {x: (c, (before.get(x) or (None,))[0], v) for x, (c, h, l, v) in bars.items()})
+            for x, (c, h, l, v) in bars.items():
                 if h and l and h >= l > 0 and l * 0.999 <= c <= h * 1.001: hl[x].setdefault(sess, (h, l))
-            second["sessions"][str(sess)] = rec
+            rec["used"] = "all of it"
+        else:
+            kind, saved = extra[sess]
+            both = [(x, saved[x][0], bars[x][0]) for x in saved if x in bars and saved[x][0]]
+            off = sorted(((abs(y / z - 1), x, y, z) for x, y, z in both if abs(y / z - 1) > SECOND_TOL and 1 / 1.4 < y / z < 1.4), reverse=True)
+            rec.update({"saved": kind, "compared": len(both), "apart": len(off), "only_alpaca": sum(x not in saved for x in bars),
+                        "names": " ".join(f"{x}:{y}/{z}" for _, x, y, z in off[:15])})
+
+try:
+    second_source()
 except Exception as e:
     second["error"] = str(e)[:200]
     print(f"warning: the second price source (Alpaca) was not read: {e}", file=sys.stderr)
