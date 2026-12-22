@@ -403,7 +403,7 @@ def second_source():
     while d > sessions[-1]: want.append(d); d = prev_trading(d)
     want.reverse()
     if not want: return
-    syms = [x for x, r in latest.items() if (num(r.get("marketCap")) or 0) >= 0.8 * MIN_MCAP and re.fullmatch(r"[A-Z]+(/[A-Z]+)?", x)]
+    syms = [x for x, r in latest.items() if (num(r.get("marketCap")) or 0) >= 0.8 * MIN_MCAP and re.fullmatch(r"[A-Z]+([/.][A-Z]+)?", x)]
     # a backup day (a session with no saved close) reads a year of bars: the averages the close snapshot would have saved
     backup = any(x not in extra for x in want)
     start = min(sessions[-1] - datetime.timedelta(days=7), done - datetime.timedelta(days=380 if backup else 0))
