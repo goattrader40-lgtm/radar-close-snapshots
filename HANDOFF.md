@@ -68,7 +68,24 @@ alone.
      (Cybersecurity 6); no page errors. Alerts not replayed (NB can now count for Rare Earths alerts).
   - The buttons still count only what passes the filter boxes: the defaults (up to +5%, $5+, $700M+) hide these names;
      told the user. Workbook: the Group gaps row. No 2-year check, no Launches rebuild (NB comes in with the evening build).
-  - **To check after the Dec 23 evening build**: NB's theme reads Rare Earths in stocks.json.
+- **LIVE (the user's "go live", Wed Dec 23 ~12:30 PM ET; tested first on the session branch): the theme Rare Earths becomes
+  "Rare Earths & Critical Minerals" with two lines.** The user: "so many supposed to be in rare earth but missing example
+  alm", "you can make sub theme there as well for critical minerals and rare earth alm,usar,mp,crml and the one you
+  mentioned", "ok. 3 names" (UUUU, UAMY, ALM).
+  - radar/pipeline.py T: MP USAR CRML NB UUUU ALM UAMY TMC (UUUU stays in Nuclear & Uranium too); THEME_SMALL_OK NB, UAMY.
+    radar/theme_lines.json: Rare earths (MP USAR CRML NB UUUU), Critical minerals (ALM UAMY TMC). radar/theme_words.json:
+    the two "Rare Earths" keys renamed. Workbook: the business-lines row.
+  - **Tested** (groupsdry on the branch against groupsdry on main, both as of Dec 21): fits MP 0.79 NB 0.77 USAR 0.75 UUUU
+    0.74 CRML 0.62 UAMY 0.62 TMC 0.52 ALM 0.43 (the user's pick, not held to 0.6); strength 0.55 -> 0.49; the theme's rank
+    112 -> 104 of 116, still thin (1 tradable stock), no tier. 31 of 328 group ranks move 1-2 places; no Top / Strong
+    change, no launch added, removed or regraded. The leftover "Mining & Metals" group loses "Turning up" without ALM (it was
+    at exactly 50% over the 21 EMA): ALM, BVN, PPTA, SBSW read group not trending. Playwright: Pre-market button (8) with
+    the boxes cleared; Groups tab: both lines, 5 of 8 stocks shown (TMC, NB, UAMY not; CRML, NB, UAMY get no leader tag:
+    no bars in the scanner). tools/replay.py --regress: no scanner file changed; it prints differences from
+    expected_reads.txt that are on main too (not looked into). Alerts not replayed. No 2-year check.
+  - **To check after the Dec 23 evening build**: stocks.json / themes.json carry the new theme and NB; the day job running
+    at the close must have started from a commit with these changes, else run radar-day.yml `daily` and then scanner.yml
+    by hand (a check-in is set for 4:45 PM ET).
 
 ## Status at the end of the session "Radar: premarket showing yesterday (Dec 22)" (Tue Dec 22 - Wed Dec 23 2026; session_01PkbDamEgnP9RDCirMcdSqZ)
 
