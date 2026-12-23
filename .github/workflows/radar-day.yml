@@ -22,6 +22,18 @@ on:
     - cron: "0 17 * * 1-5"     # noon EST
     - cron: "15 20 * * 1-5"    # 4:15 PM EDT
     - cron: "15 21 * * 1-5"    # 4:15 PM EST
+    # Night starts (the user, Dec 23 2026: "847 is late"). GitHub starts this repo's schedules 4 to 9 hours late (Dec 22: the
+    # 6:20 AM one ran at 1:01 PM, the 4:15 PM one at 8:20 PM): until Dec 16 a late evening one landed after midnight and
+    # carried the morning (Dec 8-16: 00:04-02:46); from Dec 17 they landed before midnight and stop at once ("today's
+    # close is already processed"), so the day began at 8:47 with the grading task. One start every 2 hours through the
+    # night, so that for any delay from 0 to 10 hours one lands between midnight and 6:30 AM ET; a start before
+    # midnight stops at once, one while the day job runs waits and then stops. Sunday to Thursday evenings (EST times).
+    - cron: "0 23 * * 0-4"     # 6:00 PM
+    - cron: "0 1 * * 1-5"      # 8:00 PM
+    - cron: "0 3 * * 1-5"      # 10:00 PM
+    - cron: "0 5 * * 1-5"      # midnight
+    - cron: "0 7 * * 1-5"      # 2:00 AM
+    - cron: "0 9 * * 1-5"      # 4:00 AM
   workflow_dispatch:
     inputs:
       mode:
