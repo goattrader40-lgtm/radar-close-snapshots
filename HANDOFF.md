@@ -150,6 +150,20 @@ alone.
   goes around a filter Nasdaq put up on purpose): the user's decision, not taken yet. In the session's git stash only.
 - **Tomorrow's check**: a one-time message to this session at 6:47 AM ET Wed Dec 23 (trig_01UhY8aKWPTeaHwLHY3r7qcn):
   the day job is running (start it if not), the data is as of Dec 22, the first real read-through cards.
+- **Wed Dec 23 morning (the 6:47 check)**: the 6:35 task started the day job at 6:45 (10 minutes late: it ran the
+  close job first), data as of Dec 22, live pre-market from 7:05 with gaps from Tuesday's close (NVDA +0.16% from
+  134.93). **New fault found: main's close/latest.json held Dec 21's closes.** From the evening of Dec 22 Yahoo's Dec 22
+  daily bar has no close (open / high / low / volume there, close null; meta.regularMarketPrice is the close): the
+  close job drops a bar without a close, so the late scheduled run of 8:14 PM and the 6:36 AM run (started by the 6:35
+  task, which saw "Dec 21") saved Dec 21's rows over the good file. stocks.json was not touched (built 5:03 PM from the
+  4:11 PM save); premarket.yml (8:25 / 8:40) measures its gaps from this file, premarket_build.py prepare then takes
+  the live scan's gap for every stock in it. **Data restore, LIVE 7:50 AM (the user allowed that one command; main
+  2496be5)**: close/latest.json = the 7:17 PM save of Dec 22 again (3,627 rows of Dec 22). No code change on main.
+  **On the test branch only (claude/busy-einstein-n9d81y 515872e), tested, waiting for the user's "go live"**:
+  snapshot.yml takes Yahoo's last regular trade when the newest bar has no close (of that bar's day, the session
+  over), and never saves an older day over a newer one. Tested in the session against Yahoo in that state: the fixed
+  job saves Dec 22 (3,627 closes within 0.5% of the good file), main's job saves Dec 21 (3,633 rows); with a newer
+  file in place "nothing saved". Also proposed, not done: the 6:35 task starts the day job first, then the close file.
 - **Not fixed / open**:
   - tools/dayfix.py and its radar-tools step are NOT on main (a one-off); to propose: keep it as a tool.
   - Earnings calendar while Nasdaq is down: a fuller Yahoo calendar by day (so last week's reporters stay for Day 2-4)
