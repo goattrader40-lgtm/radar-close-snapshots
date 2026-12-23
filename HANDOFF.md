@@ -83,9 +83,14 @@ alone.
     the boxes cleared; Groups tab: both lines, 5 of 8 stocks shown (TMC, NB, UAMY not; CRML, NB, UAMY get no leader tag:
     no bars in the scanner). tools/replay.py --regress: no scanner file changed; it prints differences from
     expected_reads.txt that are on main too (not looked into). Alerts not replayed. No 2-year check.
-  - **To check after the Dec 23 evening build**: stocks.json / themes.json carry the new theme and NB; the day job running
-    at the close must have started from a commit with these changes, else run radar-day.yml `daily` and then scanner.yml
-    by hand (a check-in is set for 4:45 PM ET).
+  - **Checked after the Dec 23 evening build (4:50 PM ET)**: the day job handed over at 12:30 PM from the commit with the
+    change (a1ff37e), so the build carried it by itself: build.json asof Dec 23; themes.json has the theme with its 8 stocks
+    (no "Rare Earths" left); stocks.json: NB, ALM, UAMY and the others read the theme, UUUU both themes; launch.json (Dec 23):
+    rank 93 of 116, thin, no tier, lines Critical minerals (ALM, TMC) and Rare earths (MP, UUUU, USAR). Page with
+    Playwright on the live files: Pre-market button (8) on the morning's scan, Groups tab both lines (4 stocks shown), no
+    errors. Seen, not this session's: build.json "second source (Alpaca) not read this time".
+  - **Open**: the first real pre-market with the new theme (Thu Dec 24); CRML, NB, UAMY have no leader tag (no bars in the
+    scanner); the alerts were not replayed.
 
 ## Status at the end of the session "Radar: premarket showing yesterday (Dec 22)" (Tue Dec 22 - Wed Dec 23 2026; session_01PkbDamEgnP9RDCirMcdSqZ)
 
