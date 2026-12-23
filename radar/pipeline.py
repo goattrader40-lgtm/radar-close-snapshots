@@ -130,7 +130,9 @@ T = [
  # each 0.66-0.73 with the rest; AA 0.53 with copper, so AA moves here
  ("Metals & Mining", "Aluminum", "XME", "AA CENX CSTM KALU"),
  ("Metals & Mining", "Steel", "SLX", "NUE STLD CLF CMC"),
- ("Metals & Mining", "Rare Earths", "REMX", "MP USAR CRML TMC"),
+ # Dec 23 2026 (the user: "why rare earth doesnt show under their theme"): NB (NioCorp) in; it tracks the theme at about 0.8
+ # and is under the $500M floor, so THEME_SMALL_OK lets it be scored
+ ("Metals & Mining", "Rare Earths", "REMX", "MP USAR CRML TMC NB"),
  ("Materials", "Agribusiness & Fertilizer", "MOO", "ADM BG CF NTR DAR"),
  ("Healthcare", "Biotech", "XBI IBB", "VRTX REGN AMGN GILD BIIB INCY RPRX"),
  ("Healthcare", "Pharma & GLP-1", "XPH PPH", "LLY NVO MRK PFE ABBV JNJ BMY AZN NVS GSK SNY"),
@@ -530,6 +532,7 @@ for s, r in latest.items():
 # outliers clipped, over the 120 sessions ending at the most recent Friday. A stock joins when it tracks a group
 # at >= 0.6, that group is its best fit, it shares a sector with the group and the business line of one of its core
 # stocks (Nov 20, 2026), and it passes the liquidity floors.
+THEME_SMALL_OK = {"NB"}      # names of a theme's own list scored although their market cap is under $500M (Dec 23 2026)
 COH_WINDOW, COH_FLOOR = 120, 0.6
 AUTO_ANCHORS = [   # names for the groups the test finds; a group takes the first label with 2+ of these tickers
     ("Refiners", "VLO MPC PSX PBF DINO"), ("Pipelines & Midstream", "KMI WMB OKE ENB EPD TRP ET MPLX"),
@@ -586,7 +589,7 @@ try:
     win = [d for d in sessions if d <= fri][-COH_WINDOW:]
     coh_anchor = win[-1] if win else None
     if len(win) < 60: raise RuntimeError(f"only {len(win)} sessions of history")
-    univ = [s for s, r in latest.items() if is_common(s, r["name"]) and (num(r["marketCap"]) or 0) >= 5e8]
+    univ = [s for s, r in latest.items() if is_common(s, r["name"]) and ((num(r["marketCap"]) or 0) >= 5e8 or s in THEME_SMALL_OK)]
     R = np.array([[hist[s][d][1] if d in hist[s] and hist[s][d][1] is not None else np.nan for s in univ] for d in win])
     # a stock the user named (a theme's own list or radar/theme_adds.json) needs 60 sessions of the window, every other 90%
     # (the user, Dec 3 2026, SKHY: listed Jul 10 2026, ~100 sessions, was left out of Memory & Storage); scored on the days it has
