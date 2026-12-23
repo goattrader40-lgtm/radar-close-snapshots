@@ -320,7 +320,7 @@
    "hot-rolled",
    "scrap (prices?|costs?)"
   ],
-  "Rare Earths": [
+  "Rare Earths & Critical Minerals": [
    "rare earths?",
    "ndpr",
    "magnets?",
@@ -686,7 +686,7 @@
    "enrichment",
    "nuclear fuel"
   ],
-  "Rare Earths": [
+  "Rare Earths & Critical Minerals": [
    "rare earths?",
    "\\bmagnets?\\b"
   ],

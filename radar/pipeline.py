@@ -131,8 +131,11 @@ T = [
  ("Metals & Mining", "Aluminum", "XME", "AA CENX CSTM KALU"),
  ("Metals & Mining", "Steel", "SLX", "NUE STLD CLF CMC"),
  # Dec 23 2026 (the user: "why rare earth doesnt show under their theme"): NB (NioCorp) in; it tracks the theme at about 0.8
- # and is under the $500M floor, so THEME_SMALL_OK lets it be scored
- ("Metals & Mining", "Rare Earths", "REMX", "MP USAR CRML TMC NB"),
+ # and is under the $500M floor, so THEME_SMALL_OK lets it be scored. The same day ("so many supposed to be in rare earth
+ # but missing example alm", "you can make sub theme there as well for critical minerals and rare earth"): the theme is
+ # Rare Earths & Critical Minerals (was Rare Earths) with ALM (tungsten), UAMY (antimony; under $500M too) and UUUU (rare
+ # earth processing at White Mesa; it stays in Nuclear & Uranium as well); its two lines are in theme_lines.json
+ ("Metals & Mining", "Rare Earths & Critical Minerals", "REMX", "MP USAR CRML NB UUUU ALM UAMY TMC"),
  ("Materials", "Agribusiness & Fertilizer", "MOO", "ADM BG CF NTR DAR"),
  ("Healthcare", "Biotech", "XBI IBB", "VRTX REGN AMGN GILD BIIB INCY RPRX"),
  ("Healthcare", "Pharma & GLP-1", "XPH PPH", "LLY NVO MRK PFE ABBV JNJ BMY AZN NVS GSK SNY"),
@@ -532,7 +535,7 @@ for s, r in latest.items():
 # outliers clipped, over the 120 sessions ending at the most recent Friday. A stock joins when it tracks a group
 # at >= 0.6, that group is its best fit, it shares a sector with the group and the business line of one of its core
 # stocks (Nov 20, 2026), and it passes the liquidity floors.
-THEME_SMALL_OK = {"NB"}      # names of a theme's own list scored although their market cap is under $500M (Dec 23 2026)
+THEME_SMALL_OK = {"NB", "UAMY"}      # names of a theme's own list scored although their market cap is under $500M (Dec 23 2026)
 COH_WINDOW, COH_FLOOR = 120, 0.6
 AUTO_ANCHORS = [   # names for the groups the test finds; a group takes the first label with 2+ of these tickers
     ("Refiners", "VLO MPC PSX PBF DINO"), ("Pipelines & Midstream", "KMI WMB OKE ENB EPD TRP ET MPLX"),

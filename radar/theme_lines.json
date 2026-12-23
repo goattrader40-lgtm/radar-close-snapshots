@@ -91,5 +91,9 @@
   "Aerospace Supply Chain": {
     "Engines, parts & aftermarket": "GE HWM HEI WWD SARO VSEC TDG LOAR AIR",
     "Aerospace materials": "ATI CRS HXL"
+  },
+  "Rare Earths & Critical Minerals": {
+    "Rare earths": "MP USAR CRML NB UUUU",
+    "Critical minerals": "ALM UAMY TMC"
   }
 }
