@@ -159,11 +159,16 @@ alone.
   4:11 PM save); premarket.yml (8:25 / 8:40) measures its gaps from this file, premarket_build.py prepare then takes
   the live scan's gap for every stock in it. **Data restore, LIVE 7:50 AM (the user allowed that one command; main
   2496be5)**: close/latest.json = the 7:17 PM save of Dec 22 again (3,627 rows of Dec 22). No code change on main.
-  **On the test branch only (claude/busy-einstein-n9d81y 515872e), tested, waiting for the user's "go live"**:
+  **LIVE (the user's "go live", Wed Dec 23 about 8:00 AM ET; tested first on claude/busy-einstein-n9d81y 515872e)**:
   snapshot.yml takes Yahoo's last regular trade when the newest bar has no close (of that bar's day, the session
   over), and never saves an older day over a newer one. Tested in the session against Yahoo in that state: the fixed
   job saves Dec 22 (3,627 closes within 0.5% of the good file), main's job saves Dec 21 (3,633 rows); with a newer
-  file in place "nothing saved". Also proposed, not done: the 6:35 task starts the day job first, then the close file.
+  file in place "nothing saved". Not run by hand on main after the push (see the next point): first live run = the
+  4:06 PM save of Dec 23. **Also live: the 6:35 task (trig_015CezHiujA1e8KQeJEvGNn8) starts the day job first, then
+  looks at the close file** (the rebuild no longer needs the file: it reads every saved close, and Alpaca for a missing
+  one). **Found, NOT fixed, to propose**: radar/day.py close_saved_today() looks at the file's save time, not at its
+  rows' day: a save made in the morning (the 6:35 task's snapshot run) makes the 4:06 PM step skip the day's close
+  save and run the refresh at 4:10 without it. Dec 23 is safe (the restored file's save time is Dec 22).
 - **Not fixed / open**:
   - tools/dayfix.py and its radar-tools step are NOT on main (a one-off); to propose: keep it as a tool.
   - Earnings calendar while Nasdaq is down: a fuller Yahoo calendar by day (so last week's reporters stay for Day 2-4)

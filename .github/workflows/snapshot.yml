@@ -25,7 +25,7 @@ jobs:
       - name: Save today's closes
         run: |
           python3 - <<'PY'
-          import concurrent.futures as cf, datetime, json, os, sys, time, urllib.error, urllib.request, zoneinfo
+          import collections, concurrent.futures as cf, datetime, json, os, sys, time, urllib.error, urllib.request, zoneinfo
           NY = zoneinfo.ZoneInfo("America/New_York")
           now = datetime.datetime.now(NY)
           manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
@@ -81,8 +81,17 @@ jobs:
                   try:
                       res = get(url)["chart"]["result"][0]
                       q = res["indicators"]["quote"][0]
-                      b = [(t, h, l, c, v) for t, h, l, c, v in zip(res.get("timestamp") or [], q.get("high") or [], q.get("low") or [],
-                                                                     q.get("close") or [], q.get("volume") or [])
+                      ts, cl = res.get("timestamp") or [], list(q.get("close") or [])
+                      # Yahoo's newest daily bar can come without its close (Dec 22-23 2026: from the evening of Dec 22 to the
+                      # next morning every stock's Dec 22 bar had open, high, low and volume but no close; the bar was dropped and
+                      # Dec 21's closes were saved over the day's good file). The day's last regular trade is that close, when
+                      # it is of that bar's day and the session is over
+                      m = res.get("meta") or {}
+                      if ts and cl and cl[-1] is None and m.get("regularMarketPrice") and m.get("regularMarketTime"):
+                          rt = datetime.datetime.fromtimestamp(m["regularMarketTime"], NY)
+                          if rt.date() == datetime.datetime.fromtimestamp(ts[-1], NY).date() and (rt.date() < now.date() or now.hour >= 16):
+                              cl[-1] = m["regularMarketPrice"]
+                      b = [(t, h, l, c, v) for t, h, l, c, v in zip(ts, q.get("high") or [], q.get("low") or [], cl, q.get("volume") or [])
                            if c is not None and h is not None and l is not None]
                       if len(b) < 2:
                           return None
@@ -112,6 +121,17 @@ jobs:
           print(f"{len(out)} stocks saved")
           if len(out) < 0.8 * len(syms):
               sys.exit(f"only {len(out)} of {len(syms)} stocks came back, not saving")
+          # never an older day over a newer one (Dec 22-23 2026: two late runs saved Dec 21's closes over Dec 22's file,
+          # which the 8:25 AM pre-market scanner measures its gaps from)
+          top = lambda rows: collections.Counter(r.get("date") for r in rows).most_common(1)[0][0] if rows else ""
+          try:
+              old_day = top(json.load(open("close/latest.json"))["rows"])
+          except Exception:
+              old_day = ""
+          new_day = top(out)
+          if new_day < old_day:
+              print(f"Yahoo's newest day is {new_day}, the saved close is {old_day}: nothing saved")
+              sys.exit(0)
           os.makedirs("close", exist_ok=True)
           with open("close/latest.json", "w") as f:
               json.dump({"saved_at": now.isoformat(timespec="seconds"), "rows": out}, f, separators=(",", ":"))
