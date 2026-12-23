@@ -164,9 +164,10 @@ alone.
   over), and never saves an older day over a newer one. Tested in the session against Yahoo in that state: the fixed
   job saves Dec 22 (3,627 closes within 0.5% of the good file), main's job saves Dec 21 (3,633 rows); with a newer
   file in place "nothing saved". Not run by hand on main after the push (see the next point): first live run = the
-  4:06 PM save of Dec 23. **Also live: the 6:35 task (trig_015CezHiujA1e8KQeJEvGNn8) starts the day job first, then
-  looks at the close file** (the rebuild no longer needs the file: it reads every saved close, and Alpaca for a missing
-  one). **Found, NOT fixed, to propose**: radar/day.py close_saved_today() looks at the file's save time, not at its
+  4:06 PM save of Dec 23. **NOT done: the 6:35 task (trig_015CezHiujA1e8KQeJEvGNn8) starting the day job first, then
+  the close file**: its prompt cannot be changed from this session ("can't be changed from this conversation"); the
+  user can edit it in the Claude app under Scheduled, or ask for the task to be deleted and made again. Until then it
+  keeps the old order (the close file first: up to 10 minutes later on a morning the file is old). **Found, NOT fixed, to propose**: radar/day.py close_saved_today() looks at the file's save time, not at its
   rows' day: a save made in the morning (the 6:35 task's snapshot run) makes the 4:06 PM step skip the day's close
   save and run the refresh at 4:10 without it. Dec 23 is safe (the restored file's save time is Dec 22).
 - **Not fixed / open**:
