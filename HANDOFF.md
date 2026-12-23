@@ -164,12 +164,16 @@ alone.
   over), and never saves an older day over a newer one. Tested in the session against Yahoo in that state: the fixed
   job saves Dec 22 (3,627 closes within 0.5% of the good file), main's job saves Dec 21 (3,633 rows); with a newer
   file in place "nothing saved". Not run by hand on main after the push (see the next point): first live run = the
-  4:06 PM save of Dec 23. **NOT done: the 6:35 task (trig_015CezHiujA1e8KQeJEvGNn8) starting the day job first, then
-  the close file**: its prompt cannot be changed from this session ("can't be changed from this conversation"); the
-  user can edit it in the Claude app under Scheduled, or ask for the task to be deleted and made again. Until then it
-  keeps the old order (the close file first: up to 10 minutes later on a morning the file is old). **Found, NOT fixed, to propose**: radar/day.py close_saved_today() looks at the file's save time, not at its
+  4:06 PM save of Dec 23. **The 6:35 task is DELETED (the user, Dec 23 about 8:10 AM: "No need 635 task",
+  "Maybe we started having issues agter that"; also the one-time 6:47 check, "i never asked for it")**: not made
+  again. What it means: the morning's day job starts when one of GitHub's late scheduled runs happens to start after
+  midnight ET, or at 8:47 when the 8:45 grading starts it (as before Dec 23): on such a morning no live pre-market
+  7:00-8:47 and no 7:05 / 7:35 / 8:35 Earnings runs. The task did not cause the Dec 17-22 faults (made Dec 22 10:19
+  AM); on Dec 23 its close-job run saved Monday's rows a second time with a save time of today (undone by the restore).
+  **Found; the fix is on the test branch only (a515703), tested, waiting for the user's "go live"**: radar/day.py close_saved_today() looks at the file's save time, not at its
   rows' day: a save made in the morning (the 6:35 task's snapshot run) makes the 4:06 PM step skip the day's close
-  save and run the refresh at 4:10 without it. Dec 23 is safe (the restored file's save time is Dec 22).
+  save and run the refresh at 4:10 without it. Dec 23 is safe (the restored file's save time is Dec 22). The fix:
+  "saved today" = most rows dated today AND saved today at 4:00 PM or later; 6 cases on the week's real files pass.
 - **Not fixed / open**:
   - tools/dayfix.py and its radar-tools step are NOT on main (a one-off); to propose: keep it as a tool.
   - Earnings calendar while Nasdaq is down: a fuller Yahoo calendar by day (so last week's reporters stay for Day 2-4)
@@ -586,9 +590,8 @@ dispatch cancels a pending one in the same group. The run logs are not readable 
 the published JSON.
 
 The 8:45 AM pre-market grading is a scheduled task (trig_01EhkhyMeC5yC4H4sFxsqUVQ) that runs in its own session
-(session_01PkbDanMRsWYc9PUezGyf1N). Since Dec 22 2026 a second one, the 6:35 AM morning start
-(trig_015CezHiujA1e8KQeJEvGNn8, session_01PkbDaiPX26T2mQ7qvhP62L), starts the day job and checks the data's date:
-GitHub's own schedule runs hours late. Nothing else uses Claude.
+(session_01PkbDanMRsWYc9PUezGyf1N). A second one, the 6:35 AM morning start, ran once (Dec 23 2026) and was deleted
+that morning at the user's word ("No need 635 task"): do not make it again unasked. Nothing else uses Claude.
 
 ## Checking a change
 
