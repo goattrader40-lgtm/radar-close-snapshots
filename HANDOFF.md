@@ -51,6 +51,25 @@ Claude starts asking again about agreed things or gets them wrong. The 8:45 AM g
 alone.
 
 
+## Status at the end of the session "Radar: portal health check (Dec 23)" (Wed Dec 23 2026; session_01PkbDai7GiJqxRnKdajEvUM; in progress)
+
+- **Asked (Wed Dec 23, 7:50 AM ET)**: "is radar portal healthy now and info accurate premarket": yes at 7:51 (1,125 live
+  pre-market gaps measured from the Dec 22 close, 10 of 10 big names equal to Yahoo). No change.
+- **LIVE (the user's "go live", Wed Dec 23 ~8:30 AM ET; tested first on the session branch claude/bold-mayer-8ld4pq)**.
+  The user: "why rare earth doesnt show under their theme, example crml, nb".
+  1. **radar/pipeline.py**: NB (NioCorp) in the Rare Earths theme (MP USAR CRML TMC NB). Its market cap ($370M) is under
+     the $500M floor of the co-movement test: THEME_SMALL_OK = {"NB"} lets it be scored. Not moved: UUUU (fits Nuclear &
+     Uranium better), ALM (tungsten, fit about 0.52).
+  2. **docs/index.html gapKeys**: the "Group gaps" buttons over the Pre-market scanner count every stock of a theme's own
+     list whatever its fit; an automatic add still needs 0.7+. Was 0.7+ for all: CRML 0.60 and TMC 0.44 never counted, so
+     Rare Earths could never reach the 3 needed.
+  - **Tested**: groupsdry: Rare Earths strength 0.52 -> 0.55, NB fit 0.75, the only stock whose theme changed. Playwright on
+     the 8:15 AM scan: filters cleared, 8 -> 13 buttons, Rare Earths (5) = USAR CRML MP NB TMC; default filters unchanged
+     (Cybersecurity 6); no page errors. Alerts not replayed (NB can now count for Rare Earths alerts).
+  - The buttons still count only what passes the filter boxes: the defaults (up to +5%, $5+, $700M+) hide these names;
+     told the user. Workbook: the Group gaps row. No 2-year check, no Launches rebuild (NB comes in with the evening build).
+  - **To check after the Dec 23 evening build**: NB's theme reads Rare Earths in stocks.json.
+
 ## Status at the end of the session "Radar: premarket showing yesterday (Dec 22)" (Tue Dec 22 2026; session_01PkbDamEgnP9RDCirMcdSqZ; in progress)
 
 - **Asked (Tue Dec 22, 9:15 AM ET)**: "something wrong again premarket showing yesterdays again", then "that was main
