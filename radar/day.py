@@ -87,9 +87,18 @@ def premarket_saved_today():
 
 
 def close_saved_today():
+    """main's close/latest.json holds TODAY's closes, saved after the 4 PM close. Until Dec 23 2026 only the file's save
+    time was looked at: a save made in the morning (Dec 18 2026 9:13 AM, Thursday's closes saved late; Dec 23 6:36 AM,
+    with Monday's rows) read as "today's close is saved", so the 4:06 PM step did not start the close job and the
+    refresh ran without the day's close. Now: most of its rows are dated today and it was saved today at 4:00 PM or later."""
     txt = main_file("close/latest.json")
     try:
-        return json.loads(txt)["saved_at"][:10] == now().date().isoformat()
+        d = json.loads(txt)
+        today = now().date().isoformat()
+        days = {}
+        for r in d["rows"]:
+            days[r.get("date")] = days.get(r.get("date"), 0) + 1
+        return max(days, key=days.get) == today and d["saved_at"][:10] == today and d["saved_at"][11:16] >= "16:00"
     except Exception:
         return False
 

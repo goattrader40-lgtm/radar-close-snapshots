@@ -170,10 +170,19 @@ alone.
   midnight ET, or at 8:47 when the 8:45 grading starts it (as before Dec 23): on such a morning no live pre-market
   7:00-8:47 and no 7:05 / 7:35 / 8:35 Earnings runs. The task did not cause the Dec 17-22 faults (made Dec 22 10:19
   AM); on Dec 23 its close-job run saved Monday's rows a second time with a save time of today (undone by the restore).
-  **Found; the fix is on the test branch only (a515703), tested, waiting for the user's "go live"**: radar/day.py close_saved_today() looks at the file's save time, not at its
+  **Found and fixed, LIVE (the user's "go live both", Wed Dec 23 about 8:25 AM ET; tested first on the test branch,
+  a515703)**: radar/day.py close_saved_today() looks at the file's save time, not at its
   rows' day: a save made in the morning (the 6:35 task's snapshot run) makes the 4:06 PM step skip the day's close
   save and run the refresh at 4:10 without it. Dec 23 is safe (the restored file's save time is Dec 22). The fix:
   "saved today" = most rows dated today AND saved today at 4:00 PM or later; 6 cases on the week's real files pass.
+  **Also LIVE with it: six night start times in radar-day.yml (the user: "847 is late"; "go live both").** GitHub
+  starts this repo's schedules 4 to 9 hours late (Dec 22: the 6:20 AM one at 1:01 PM, the 4:15 PM one at 8:20 PM).
+  Until Dec 16 a late evening one landed after midnight and carried the morning (Dec 8-11, 15, 16: 00:04-02:46; Dec 4
+  5:38); from Dec 17 they land before midnight and stop at once, so the day began at 8:47 (the grading task) on Dec
+  17, 18, 21, 22. Added: 6 PM, 8 PM, 10 PM, midnight, 2 AM, 4 AM EST (Sunday to Thursday evenings): for any delay
+  from 0 to 10 hours one lands between midnight and 6:30 AM; a start before midnight stops at once. Checked on paper
+  only (a schedule runs from main alone). **First proof: Thu Dec 24 morning** (a half day): the first radar-day run
+  that lasts, and its start time. If none lands, 8:47 is still there.
 - **Not fixed / open**:
   - tools/dayfix.py and its radar-tools step are NOT on main (a one-off); to propose: keep it as a tool.
   - Earnings calendar while Nasdaq is down: a fuller Yahoo calendar by day (so last week's reporters stay for Day 2-4)
