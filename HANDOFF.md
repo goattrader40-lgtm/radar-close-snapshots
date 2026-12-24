@@ -51,6 +51,53 @@ Claude starts asking again about agreed things or gets them wrong. The 8:45 AM g
 alone.
 
 
+## Status at the end of the session "Radar: XE alert accuracy check (Dec 24)" (Thu Dec 24 2026; session_01PkbDamLdDzVGfH3b661Quu; in progress)
+
+- **Asked (Thu Dec 24, 10:30 AM ET, a screenshot of 3 XE alerts)**: "see you think these are accurate alerts?", then "fix it now!!!!!
+  dont mess antyhing up".
+- **Found: the Dec 23 evening scan read EVERY stock's daily bars without Dec 22.** Yahoo served the Dec 22 bar without its
+  close from the evening of Dec 22 (the Dec 23 section's open point) and scanner/fetch.py drops a bar without a close. Proof:
+  the Launches code on XE's bars without Dec 22 gives the alerts' numbers exactly (base top 10.46 set Nov 23, "22 sessions",
+  falling line 11.07 from the Aug 17 high 22.28, EMAs 9.10 / 10.36, ADR 8.65); with Dec 22: buy point **11.32** (inner base,
+  the Dec 21 launch day's high), falling line **14.80** (from the Aug 18 high 20.59 through Sep 8's 19.69), EMAs 9.17 / 10.34.
+  Every launch was one session short (the Dec 21 launches "1 session"). So XE's 9:47 breakout, 9:48 touch and 10:28
+  falling-range breakout had true prices and wrong levels: none should have fired.
+- **Repaired on main (data only, no code)**:
+  1. **Launches rebuilt on complete bars** (picks.yml by hand, 11:09-11:15 AM ET, main 757bf4e; Yahoo has Dec 22's close
+     again): the session counts are right, 49 of 173 launches got another buy point (XE 10.46 -> 11.32, CHYM 34.04 -> 36.94,
+     OLLI 99.92 -> 101.10, GNRC 237.99 -> 238.92, ILMN 309.35 -> 241.14, TEM 89.09 -> 73.21 ...), 8 launches went off, 6 came
+     on (AMD, APH, BAND, ELMT, HRI, RGTI), 60 of 64 falling lines moved (most by cents; XE 11.07 -> 14.80).
+  2. **scanner/state.json put back to the Dec 22 evening version (b7c0d51; main 146637f)**, so the Dec 24 evening scan
+     processes Dec 23 AND Dec 24 on complete bars. Tested in the session first: with only that file put back, the replay
+     of Dec 23 equals a clean replay on complete bars (1-EP/GAP 71, 1-UPDAY 158, 2-POOL 276 shown) and a two-day run works.
+     What the missing day did to the Dec 23 Watchlist: 1-UPDAY 6 wrongly on (ADEA CORT ENTG FLY RKLB ZLAB), 3 missed (FTAI
+     IMVT POWI); 2-POOL 25 wrongly on, 5 missed (EWTX GDDY INGM RIOT TNDM); 1-EP/GAP XE wrongly kept. Only scanner.yml's
+     gate and scanner/run.py read that file: nothing on the page changes until the evening scan.
+  - **Not repaired, right again by themselves with the Dec 24 evening builds**: the Watchlist lists and 3-SETUPS on the page
+    (setups/latest.json, launch.json setups3), resistance.json, dip.json, bullflag.json, hve.json, ep_pullback.json,
+    ep_days.json (all written by the evening scan only; a mid-day run of scanner.yml would take today's unfinished bar as a
+    new day: don't), and the ADR in stocks.json / the close snapshot (XE 8.65 for 8.38).
+  - **Left as they are**: this morning's alerts sent on wrong levels (in alerts.json and on the phone). Their keys are used
+    for the day: a real breakout of XE over 11.32, OLLI 101.10, CHYM 36.94, GNRC 238.92 or GKOS 279.67 on Dec 24 sends no
+    breakout alert. Clearing them (the day job stopped about a minute, as on Dec 22) was offered, not done.
+- **On the session branch claude/confident-fermi-7t9kin only (61acf46; NOT live, waiting for the user's "go live")**:
+  scanner/fetch.py keeps a bar that has its open, high and low but no close, fills the close from Alpaca's daily bars
+  (fill_holes; only a close inside Yahoo's own low-high of the day is taken) and STOPS when a finished session stays without
+  a close for more than 5% of the stocks (no list is built on a chart with a day missing; the early-morning safety run
+  tries again). scanner.yml's "Download bars" step and picks.yml get the Alpaca keys. Tests: 7 cases in the session on the
+  day's real bars (a normal day = main's download for 2,681 of 2,681 stocks; Dec 22 taken away and filled = the full bars;
+  no second source = stops; 3 stocks only = left out as before; today's unfinished bar = no stop; a wrong close from the
+  source = not used); radar-tools `holetest 2026-12-22` from the branch with the real keys: 2,681 of 2,681 closes filled,
+  1 over 0.5% apart (SID $0.53 for $0.5255). No rule, threshold or alert changes: no workbook row, no 2-year check.
+- **Seen, not changed**: a "touched its buy point, back under ... not a breakout yet" alert can go out a minute after the
+  breakout alert of the same stock (XE 9:47 / 9:48; nothing stops a touch after a breakout the same day). The falling-range
+  rule's 8-ADR depth cap lets a 69% drop through when the ADR is 10% (XE 22.28 -> 6.91), and its 200-day test is skipped for
+  a stock with under 200 sessions (XE listed Apr 24 2026). The pipeline's and snapshot.yml's own readers of Yahoo's daily
+  bars (ADR, 200-day SMA) have the same hole and no guard yet.
+- **First things to check**: the Dec 24 evening scan (a half day; about 4:25-4:40 PM ET): scanner/state.json asof Dec 24,
+  setups/latest.json with 1-UPDAY / 2-POOL without the wrongly-on names above, launch.json: the Dec 21 launches "3
+  sessions", XE's buy point from complete bars.
+
 ## Status at the end of the session "Radar: premarket scanner acting up (Dec 24)" (Thu Dec 24 2026; session_01PkbDai1GoQooQ9EtiJfgTA; in progress)
 
 - **Asked (Thu Dec 24, 9:27 AM ET, a half day)**: "premarket scanner acting up again".
