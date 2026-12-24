@@ -29,12 +29,25 @@ With earnings.json and events.json after it ("-" = none), a card of a stock that
 ("er": Bullish / Mixed / Bearish from the report's facts, no price) and what its call names as weak ("soft"), and the
 reports with no card are listed ("reports"; the user, Dec 18 2026: "it has to be premarket").
   python3 radar/pmlive.py <stocks.json> <out.json> [themes.json [news.json [launch.json|- [earnings.json|- [events.json|-]]]]]
+A morning without Yahoo's bars (Dec 24 2026, a half day: Yahoo's chart ended at the evening before until the 9:30 open,
+"only 0 of 2619 had pre-market data, not saving" from 7:00 to 9:25, the tab kept the day before): the scan no longer
+stops there. A stock without Yahoo bars is built from Alpaca's bars (first trade, high, low, volume, the price 15 minutes
+behind) and Yahoo's quote (the live price); nothing is saved only when all three together cover under 20% of the stocks.
+"yahoo_bars" in the file says how many stocks had Yahoo's bars.
+Test only (radar-tools `pmdry`): RADAR_TEST_ASOF=YYYY-MM-DDTHH:MM replays that morning as of that time (no quotes: they
+cannot be replayed), RADAR_TEST_NO_YAHOO_BARS=1 leaves Yahoo's bars out.
 """
 import os
 import concurrent.futures as cf, datetime, json, sys, time, urllib.error, urllib.parse, urllib.request, zoneinfo
 
 NY = zoneinfo.ZoneInfo("America/New_York")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+ASOF = os.environ.get("RADAR_TEST_ASOF")                       # test only: a past morning as of this time
+NO_YAHOO_BARS = bool(os.environ.get("RADAR_TEST_NO_YAHOO_BARS"))   # test only: as if Yahoo's chart had no bars of today
+
+
+def clock():
+    return datetime.datetime.fromisoformat(ASOF).replace(tzinfo=NY) if ASOF else datetime.datetime.now(NY)
 
 
 def get(url):
@@ -53,6 +66,9 @@ def get(url):
 
 
 def scan(sym, today, prev):
+    if NO_YAHOO_BARS:
+        return None
+    cut = min((9, 30), (clock().hour, clock().minute)) if ASOF else (9, 30)
     ys = urllib.parse.quote(sym.replace("/", "-").replace(".", "-"))
     r = get(f"https://query1.finance.yahoo.com/v8/finance/chart/{ys}?range=1d&interval=5m&includePrePost=true")
     if not r:
@@ -62,7 +78,7 @@ def scan(sym, today, prev):
     for t, o, h, l, c, v in zip(r.get("timestamp") or [], q.get("open") or [], q.get("high") or [], q.get("low") or [],
                                 q.get("close") or [], q.get("volume") or []):
         ts = datetime.datetime.fromtimestamp(t, NY)
-        if ts.date() == today and (ts.hour, ts.minute) < (9, 30) and c is not None:
+        if ts.date() == today and (ts.hour, ts.minute) < cut and c is not None:
             bars.append((ts, o or c, h or c, l or c, c, v or 0))
     if not bars or not prev:
         return None
@@ -74,14 +90,14 @@ def scan(sym, today, prev):
 
 
 def alpaca_pm_volume(syms, today):
-    """{sym: (volume, $ volume, last close, its bar time "HH:MM", first open)} from 4:00 AM to min(now - 16 min, 9:30)
-    on the consolidated tape, plus that cut-off."""
+    """{sym: (volume, $ volume, last close, its bar time "HH:MM", first open, high, low)} from 4:00 AM to
+    min(now - 16 min, 9:30) on the consolidated tape, plus that cut-off."""
     key, sec = os.environ.get("ALPACA_KEY_ID"), os.environ.get("ALPACA_SECRET")
     if not key or not sec:
         return {}, None
     hdr = {"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": sec, "Accept": "application/json", "User-Agent": UA}
     t0 = datetime.datetime(today.year, today.month, today.day, 4, 0, tzinfo=NY)
-    t1 = min(datetime.datetime.now(NY) - datetime.timedelta(minutes=16),
+    t1 = min(clock() - datetime.timedelta(minutes=16),
              datetime.datetime(today.year, today.month, today.day, 9, 29, 59, tzinfo=NY))
     if t1 <= t0:
         return {}, None
@@ -111,9 +127,12 @@ def alpaca_pm_volume(syms, today):
                 v = sum(b.get("v") or 0 for b in rows)
                 dv = sum((b.get("vw") or b.get("c") or 0) * (b.get("v") or 0) for b in rows)
                 s = back.get(a, a)
-                pv, pd, _, _, fo = out.get(s, (0, 0, None, None, rows[0].get("o")))
+                pv, pd, _, _, fo, hi, lo = out.get(s, (0, 0, None, None, rows[0].get("o"), None, None))
+                hs = [b["h"] for b in rows if b.get("h")] + ([hi] if hi else [])
+                ls = [b["l"] for b in rows if b.get("l")] + ([lo] if lo else [])
                 lt = datetime.datetime.fromisoformat(rows[-1]["t"].replace("Z", "+00:00")).astimezone(NY)
-                out[s] = (pv + v, pd + dv, rows[-1].get("c"), (lt + datetime.timedelta(minutes=5)).strftime("%H:%M"), fo)
+                out[s] = (pv + v, pd + dv, rows[-1].get("c"), (lt + datetime.timedelta(minutes=5)).strftime("%H:%M"), fo,
+                          max(hs) if hs else None, min(ls) if ls else None)
             if not res.get("next_page_token"):
                 break
             q["page_token"] = res["next_page_token"]
@@ -166,17 +185,18 @@ def yahoo_pm_quotes(syms):
 
 def main():
     stocks_p, out_p = sys.argv[1], sys.argv[2]
-    now = datetime.datetime.now(NY)
+    now = clock()
     stocks = json.load(open(stocks_p))
     syms = [r["symbol"] for r in stocks if (r.get("mcap_b") or 0) >= 0.3 and (r.get("avg_vol_30d") or 0) >= 300_000]
     close = {r["symbol"]: r.get("price") for r in stocks}          # the last close: what the pre-market change is from
     t0 = time.time()
     with cf.ThreadPoolExecutor(12) as pool:
         got = {s: v for s, v in zip(syms, pool.map(lambda x: scan(x, now.date(), close.get(x)), syms)) if v}
-    if len(syms) and len(got) < 0.2 * len(syms):
-        sys.exit(f"only {len(got)} of {len(syms)} had pre-market data, not saving")
+    yahoo_bars = len(got)
+    # Yahoo's bars missing (Dec 24 2026: none of today's until the open) no longer stops the scan here: the two other
+    # sources below carry it, and the "not saving" check comes after them
     vols, vol_asof = alpaca_pm_volume(syms, now.date())
-    quotes = yahoo_pm_quotes(syms)
+    quotes = {} if ASOF else yahoo_pm_quotes(syms)
     for s in syms:
         prev = close.get(s)
         if not prev:
@@ -188,13 +208,16 @@ def main():
         if not cands:
             continue
         tm, px = max(cands)
-        if row is None:                                           # no Yahoo bars: the first trade from Alpaca's bars
-            fo = vols[s][4] if s in vols else None
-            row = got[s] = [px, 0, round((fo / prev - 1) * 100, 2) if fo else None, 0, 0, px, px, tm]
+        if row is None:                                           # no Yahoo bars: the first trade, high and low from Alpaca's bars
+            fo, hi, lo = vols[s][4:7] if s in vols else (None, None, None)
+            row = got[s] = [px, 0, round((fo / prev - 1) * 100, 2) if fo else None, 0, 0, hi or px, lo or px, tm]
         row[0], row[1], row[7] = round(px, 4), round((px / prev - 1) * 100, 2), tm
         row[5], row[6] = round(max(row[5], px), 4), round(min(row[6], px), 4)
         if s in vols:
             row[3], row[4] = int(vols[s][0]), round(vols[s][1])
+    if len(syms) and len(got) < 0.2 * len(syms):
+        sys.exit(f"only {len(got)} of {len(syms)} had pre-market data (Yahoo bars {yahoo_bars}, Alpaca bars {len(vols)}, "
+                 f"Yahoo quotes {len(quotes)}), not saving")
     events = []
     if len(sys.argv) > 3:                                         # the theme events of this scan (never stops the scan)
         try:
@@ -222,9 +245,9 @@ def main():
             print(f"read-through: {e}", file=sys.stderr)
     json.dump({"saved_at": now.isoformat(timespec="seconds"), "date": now.date().isoformat(), "scanned": len(syms),
                "events": events, "readthrough": read, "reports": reports, "vol_asof": vol_asof.strftime("%H:%M") if vol_asof else None, "vol_source": "alpaca sip" if vols else "none", "quotes": len(quotes),
-               "rows": got}, open(out_p, "w"), separators=(",", ":"))
+               "yahoo_bars": yahoo_bars, "rows": got}, open(out_p, "w"), separators=(",", ":"))
     print(json.dumps({"saved_at": now.isoformat(timespec="seconds"), "scanned": len(syms), "with_premarket": len(got),
-                      "with_volume": sum(1 for r in got.values() if r[3]), "yahoo_quotes": len(quotes), "vol_asof": vol_asof.strftime("%H:%M") if vol_asof else None,
+                      "yahoo_bars": yahoo_bars, "with_volume": sum(1 for r in got.values() if r[3]), "yahoo_quotes": len(quotes), "vol_asof": vol_asof.strftime("%H:%M") if vol_asof else None,
                       "seconds": round(time.time() - t0)}))
 
 

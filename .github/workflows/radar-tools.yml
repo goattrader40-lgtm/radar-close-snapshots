@@ -271,6 +271,11 @@ jobs:
             python3 radar/publish.py "pre-market news test" /tmp/pmnews_test.json;;
           esac
           case "$CMD" in newsraw*) bash tools/newsraw.sh ${CMD#newsraw };; esac
+          case "$CMD" in pmdry\ *)   # the pre-market scans replayed with and without Yahoo's bars ("pmdry 2026-12-24 07:00 08:25"; the same day) -> probe_pmdry.json
+            git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data
+            mkdir -p /tmp/rd && for f in stocks themes; do git show origin/radar-data:$f.json > /tmp/rd/$f.json; done
+            python3 tools/pmdry.py /tmp/probe_pmdry.json ${CMD#pmdry } && python3 radar/publish.py "pre-market backup replay" /tmp/probe_pmdry.json;;
+          esac
           case "$CMD" in newsgrade*) bash tools/newsgrade.sh;; esac
           case "$CMD" in opencheck*) bash tools/opencheck.sh ${CMD#opencheck };; esac
           case "$CMD" in seentest*) A=${CMD#seentest}; bash tools/seentest.sh ${A# };; esac
