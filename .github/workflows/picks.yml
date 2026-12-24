@@ -53,6 +53,8 @@ jobs:
         if: steps.gate.outputs.go == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}      # a daily bar Yahoo serves without its close is filled from Alpaca (scanner/fetch.py fill_holes)
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
         run: |
           git config user.name "radar-bot"; git config user.email "radar-bot@users.noreply.github.com"
           # the evening scan rebuilds the list too: let it finish, then build on top of it with the latest picks
