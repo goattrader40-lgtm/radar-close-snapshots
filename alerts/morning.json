@@ -1,6 +1,6 @@
 {
  "on": true,
- "start": "09:35",
+ "start": "09:32",
  "end": "10:15",
  "min_chg": null,
  "min_rv": 1,
@@ -27,6 +27,6 @@
  "res_bs": false,
  "lists_only": false,
  "x": [],
- "saved_at": "2026-12-24T09:25:52",
+ "saved_at": "2026-12-24T09:26:03",
  "by": "portal"
 }
