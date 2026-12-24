@@ -753,6 +753,311 @@
    "tv": "NASDAQ:PTGX",
    "kind": "heads-up",
    "groups": []
+  },
+  {
+   "key": "MOH:touch",
+   "time": "12:40",
+   "title": "MOH touched its buy point, back under",
+   "msg": "traded up to $226.18 today, over the buy point $224.59, now $224.49 (-0.0%) \u00b7 not a breakout yet: that alert comes when it trades over $224.59 at a check \u00b7 +2.7% \u00b7 vol 1.5x \u00b7 launched 2026-11-16 (C)",
+   "tv": "NYSE:MOH",
+   "kind": "heads-up",
+   "groups": [
+    "Managed Care",
+    "Healthcare Plans"
+   ]
+  },
+  {
+   "key": "CCL:retest",
+   "time": "12:45",
+   "title": "CCL RETEST BUY (15-min) $30.49",
+   "msg": "the 12:30-12:45 15-minute candle closed $30.49 over the previous candle's high $30.48, the last touch candle's close $30.36, the breakout level $30.34-$30.52 and VWAP $30.47 \u00b7 touched at 11:18 (low $30.22, zone $28.86-$30.59) \u00b7 stop $30.22, the low since the touch: risk 0.9% = 0.3 ADR \u00b7 broken 2026-12-18 \u00b7 leg 2 \u00b7 launched 2026-09-29 (A+) \u00b7 today's low $30.21",
+   "tv": "NYSE:CCL",
+   "kind": "trigger",
+   "groups": [
+    "Cruise Lines",
+    "Travel Services"
+   ]
+  },
+  {
+   "key": "ABVX:start",
+   "time": "13:00",
+   "title": "ABVX START DAY: over its 21 EMA after a downtrend",
+   "msg": "+7.4% (1.4 ADR) \u00b7 vol 0.9x for the time of day (light volume, under 1x) \u00b7 $81.57 over the 21 EMA $77.86 (the last close's), still under the 50 EMA $83.70: the close over it is the confirmation \u00b7 over the 5-min opening range high $77.50 \u00b7 stop: today's low $76.51 (1.2 ADR)",
+   "tv": "NASDAQ:ABVX",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "AMPL:zone",
+   "time": "13:05",
+   "title": "AMPL pulling back to its breakout level + 10 EMA & 21 EMA",
+   "msg": "$18.85 in the retest zone $17.03-$18.85 \u00b7 level $18.52-$18.85 (bodies-wicks) (broken 2026-12-01) \u00b7 at the 10 EMA ($19.03 at the last close) & 21 EMA ($18.63 at the last close) \u00b7 a heads-up: the buy is the close holding over $18.52 \u00b7 -2.9% \u00b7 vol 0.5x \u00b7 leg 1 \u00b7 launched 2026-12-01 (B) \u00b7 ENTERPRISE SAAS MOVE: also DOCU in the retest zone 09:35",
+   "tv": "NASDAQ:AMPL",
+   "kind": "heads-up",
+   "groups": [
+    "Enterprise SaaS",
+    "Software: Marketing & Ad Tech"
+   ]
+  },
+  {
+   "key": "grp:Enterprise SaaS",
+   "time": "13:05",
+   "title": "GROUP MOVE: Enterprise SaaS (#65/116, 37 stocks): DOCU, AMPL",
+   "msg": "DOCU in the retest zone 09:35 \u00b7 AMPL in the retest zone 13:05 \u00b7 2 stocks of Enterprise SaaS alerting today \u00b7 Enterprise SaaS -1.4% on average; moving the other way: Nuclear & Uranium +3.0%, Neoclouds & AI Hosting +2.6%, Silver Miners +2.1%",
+   "tv": "",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "CBIO:retest",
+   "time": "13:30",
+   "title": "CBIO RETEST BUY (15-min) $22.65",
+   "msg": "the 13:15-13:30 15-minute candle closed $22.65 over the previous candle's high $22.54, the last touch candle's close $22.39, the breakout level $20.88-$22.33, the 21 EMA $20.96 and VWAP $22.58 \u00b7 touched at 10:02 (low $21.65, zone $17.55-$22.33) \u00b7 stop $21.65, the low since the touch: risk 4.6% = 0.4 ADR \u00b7 broken 2026-12-02 \u00b7 leg 1 \u00b7 3-SETUPS Triggered today (from 2-POOL 2026-12-18) \u00b7 today's low $21.65",
+   "tv": "NASDAQ:CBIO",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "WWD:breakout",
+   "time": "13:35",
+   "title": "WWD C breakout: Base top",
+   "msg": "$374.19 over the base top $373.69 (set 2026-12-03; nothing traded above it for 96 sessions; decisive with a close more than 0.5% over it, $375.56: within 0.5% a breakout with caution) \u00b7 1st breakout since the launch, group not top 10% Aerospace Supply Chain #23/116 \u00b7 +1.1% \u00b7 vol 0.3x for the time of day (light) \u00b7 base 14 days \u00b7 would be leg 2 \u00b7 launched 2026-11-23 (C)",
+   "tv": "NASDAQ:WWD",
+   "kind": "trigger",
+   "groups": [
+    "Aerospace Supply Chain",
+    "Aerospace Components"
+   ]
+  },
+  {
+   "key": "IMVT:start",
+   "time": "13:35",
+   "title": "IMVT START DAY: over its 21 EMA after a downtrend",
+   "msg": "+4.0% (0.9 ADR) \u00b7 vol 1.0x for the time of day \u00b7 $36.27 over the 21 EMA $35.21 (the last close's), over the 50 EMA $34.56 too \u00b7 over the 5-min opening range high $35.30 \u00b7 stop: today's low $34.60 (1.1 ADR) \u00b7 SMALL & MID-CAP BIOTECH MOVE: also STOK in the retest zone 09:35, SYRE at the 21 EMA 09:35, TRVI at the 21 EMA 09:38",
+   "tv": "NASDAQ:IMVT",
+   "kind": "heads-up",
+   "groups": [
+    "Small & Mid-cap Biotech"
+   ]
+  },
+  {
+   "key": "WING:start",
+   "time": "13:50",
+   "title": "WING START DAY: over its 21 EMA after a downtrend",
+   "msg": "+4.6% (0.8 ADR) \u00b7 vol 1.1x for the time of day \u00b7 $157.67 over the 21 EMA $153.99 (the last close's), over the 50 EMA $148.20 too \u00b7 over the 5-min opening range high $155.28 \u00b7 stop: today's low $150.28 (0.9 ADR)",
+   "tv": "NASDAQ:WING",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "WING:ema21strong",
+   "time": "14:15",
+   "title": "WING entry: back over its 21 EMA on a strong day",
+   "msg": "closed under the 21 EMA $153.99 (over the 50 EMA $148.20), now $160.52 back over it \u00b7 +6.5% (1.1 ADR) \u00b7 vol 1.1x for the time of day \u00b7 the 21 EMA undercut & reclaim on a strong day, a short swing entry; the close confirms it \u00b7 launched 2026-11-02 (C)",
+   "tv": "NASDAQ:WING",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "ELMT:rangebo",
+   "time": "14:15",
+   "title": "ELMT BREAKOUT of its falling range",
+   "msg": "$24.65 over the falling line $24.04 (from the 2026-10-29 high $25.46) and over the 21 & 50 EMA $20.11 / $19.76 \u00b7 +8.5% (1.1 ADR) \u00b7 vol 1.5x for the time of day \u00b7 over the 5-min opening range high $23.22 \u00b7 stop: today's low $22.60 (1.2 ADR) \u00b7 the close over the line confirms it",
+   "tv": "NASDAQ:ELMT",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "MGNI:retestback1420",
+   "time": "14:20",
+   "title": "MGNI RETEST BUY BACK ON -1.9%",
+   "msg": "back over its breakout level $31.44 (first alert 10:45) \u00b7 $31.45 \u00b7 -1.9% \u00b7 vol 0.8x for the time of day",
+   "tv": "NASDAQ:MGNI",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "CCL:retestback1425",
+   "time": "14:25",
+   "title": "CCL RETEST BUY BACK ON -0.6%",
+   "msg": "back over its breakout level $30.34 (first alert 12:45) \u00b7 $30.34 \u00b7 -0.6% \u00b7 vol 0.7x for the time of day",
+   "tv": "NYSE:CCL",
+   "kind": "trigger",
+   "groups": [
+    "Cruise Lines",
+    "Travel Services"
+   ]
+  },
+  {
+   "key": "STOK:retest",
+   "time": "14:30",
+   "title": "STOK RETEST BUY (15-min) $33.58",
+   "msg": "the 14:15-14:30 15-minute candle closed $33.58 over the previous candle's high $33.45, the last touch candle's close $33.01, the breakout level $33.18, the 21 EMA $33.57 and VWAP $32.94 \u00b7 touched at 11:17 (low $32.75, zone $30.39-$33.64) \u00b7 stop $32.65, the low since the touch: risk 2.8% = 0.5 ADR \u00b7 broken 2026-11-25 \u00b7 leg 1 \u00b7 launched 2026-11-24 (B) \u00b7 today's low $32.65 \u00b7 SMALL & MID-CAP BIOTECH MOVE: also SYRE at the 21 EMA 09:35, IMVT at the 21 EMA 09:35, TRVI at the 21 EMA 09:38",
+   "tv": "NASDAQ:STOK",
+   "kind": "trigger",
+   "groups": [
+    "Small & Mid-cap Biotech"
+   ]
+  },
+  {
+   "key": "MGNI:retestback1440",
+   "time": "14:40",
+   "title": "MGNI RETEST BUY BACK ON -1.8%",
+   "msg": "back over its breakout level $31.44 (first alert 10:45) \u00b7 $31.48 \u00b7 -1.8% \u00b7 vol 0.8x for the time of day \u00b7 quiet: its BACK ON today was at 14:20",
+   "tv": "NASDAQ:MGNI",
+   "kind": "trigger",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "GCT:zone",
+   "time": "15:02",
+   "title": "GCT pulling back to its breakout level + 10 EMA & 21 EMA & 50 EMA",
+   "msg": "$66.89 in the retest zone $61.02-$67.56 \u00b7 level $66.63-$67.40 (bodies-wicks) (broken 2026-12-01) \u00b7 at the 10 EMA ($68.43 at the last close) & 21 EMA ($67.49 at the last close) & 50 EMA ($63.72 at the last close) \u00b7 a heads-up: the buy is the close holding over $66.63 \u00b7 -3.3% \u00b7 vol 0.4x \u00b7 leg 4 \u00b7 launched 2026-08-06 (A)",
+   "tv": "NASDAQ:GCT",
+   "kind": "heads-up",
+   "groups": []
+  },
+  {
+   "key": "MGNI:retestback1510",
+   "time": "15:10",
+   "title": "MGNI RETEST BUY BACK ON -1.8%",
+   "msg": "back over its breakout level $31.44 (first alert 10:45) \u00b7 $31.47 \u00b7 -1.8% \u00b7 vol 0.8x for the time of day \u00b7 quiet: its BACK ON today was at 14:20",
+   "tv": "NASDAQ:MGNI",
+   "kind": "trigger",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "MGNI:retestback1525",
+   "time": "15:25",
+   "title": "MGNI RETEST BUY BACK ON -1.8%",
+   "msg": "back over its breakout level $31.44 (first alert 10:45) \u00b7 $31.47 \u00b7 -1.8% \u00b7 vol 0.8x for the time of day \u00b7 quiet: its BACK ON today was at 14:20",
+   "tv": "NASDAQ:MGNI",
+   "kind": "trigger",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "CBRS:reclaimbo2",
+   "time": "15:45",
+   "title": "CBRS BREAKOUT UNDERCUT & RECLAIM holding into the close \u00b7 UNDER VWAP (weaker)",
+   "msg": "$130.60 back over the breakout level $128.03 after closing under it, holding over the 50 EMA \u00b7 the buy: at the close, if it holds \u00b7 +2.1% \u00b7 vol 0.4x \u00b7 leg 1 \u00b7 launched 2026-12-16 (B) \u00b7 UNDER VWAP $130.61: weaker (of 7 retests held under VWAP at 3:45 PM, 5 were lower the next day)",
+   "tv": "NASDAQ:CBRS",
+   "kind": "trigger",
+   "groups": []
+  },
+  {
+   "key": "AMPL:retest",
+   "time": "15:45",
+   "title": "AMPL RETEST HOLDING into the close + 21 EMA \u00b7 UNDER VWAP (weaker)",
+   "msg": "came back to its breakout level $18.52-$18.85 (bodies-wicks) (broken 2026-12-01) and trades $18.86 over it \u00b7 over the 21 EMA ($18.63 at the last close) \u00b7 the buy: at the close, if it holds over $18.52 \u00b7 -2.8% \u00b7 vol 0.5x \u00b7 leg 1 \u00b7 launched 2026-12-01 (B) \u00b7 today's low $18.83 \u00b7 UNDER VWAP $19.04: weaker (of 7 retests held under VWAP at 3:45 PM, 5 were lower the next day) \u00b7 ENTERPRISE SAAS MOVE: also DOCU in the retest zone 09:35",
+   "tv": "NASDAQ:AMPL",
+   "kind": "trigger",
+   "groups": [
+    "Enterprise SaaS",
+    "Software: Marketing & Ad Tech"
+   ]
+  },
+  {
+   "key": "IMVT:ema21",
+   "time": "15:45",
+   "title": "IMVT 21 EMA UNDERCUT & RECLAIM holding into the close",
+   "msg": "back over the 21 EMA $35.21 (the last close's) at $35.97 \u00b7 the buy: at the close, if it holds over it \u00b7 +3.2% \u00b7 vol 0.9x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-12-14) \u00b7 today's low $34.60 under it \u00b7 SMALL & MID-CAP BIOTECH MOVE: also STOK in the retest zone 09:35, SYRE at the 21 EMA 09:35, TRVI at the 21 EMA 09:38",
+   "tv": "NASDAQ:IMVT",
+   "kind": "trigger",
+   "groups": [
+    "Small & Mid-cap Biotech"
+   ]
+  },
+  {
+   "key": "ADPT:ema21",
+   "time": "15:45",
+   "title": "ADPT 21 EMA RETEST holding into the close",
+   "msg": "back over the 21 EMA $30.76 (the last close's) at $31.61 \u00b7 the buy: at the close, if it holds over it \u00b7 -0.7% \u00b7 vol 0.5x \u00b7 leg 2 \u00b7 launched 2026-11-30 (C) \u00b7 today's low $30.70 under it \u00b7 GENOMICS & DIAGNOSTICS MOVE: also TWST in the retest zone 09:35, TEM in the retest zone 10:10",
+   "tv": "NASDAQ:ADPT",
+   "kind": "heads-up",
+   "groups": [
+    "Genomics & Diagnostics"
+   ]
+  },
+  {
+   "key": "SYRE:ema21",
+   "time": "15:45",
+   "title": "SYRE 21 EMA RETEST holding into the close",
+   "msg": "back over the 21 EMA $103.23 (the last close's) at $103.66 \u00b7 the buy: at the close, if it holds over it \u00b7 -0.1% \u00b7 vol 0.7x \u00b7 leg 0 \u00b7 launched 2026-11-24 (C) \u00b7 today's low $101.38 under it \u00b7 SMALL & MID-CAP BIOTECH MOVE: also STOK in the retest zone 09:35, IMVT at the 21 EMA 09:35, TRVI at the 21 EMA 09:38",
+   "tv": "NASDAQ:SYRE",
+   "kind": "heads-up",
+   "groups": [
+    "Small & Mid-cap Biotech"
+   ]
+  },
+  {
+   "key": "DHT:touch",
+   "time": "15:45",
+   "title": "DHT touched its buy point, back under",
+   "msg": "traded up to $23.52 today, over the buy point $23.52, now $23.51 (-0.0%) \u00b7 not a breakout yet: that alert comes when it trades over $23.52 at a check \u00b7 +0.1% \u00b7 vol 0.5x \u00b7 launched 2026-10-12 (B)",
+   "tv": "NYSE:DHT",
+   "kind": "heads-up",
+   "groups": [
+    "Crude & Product Tankers",
+    "Oil & Gas Midstream"
+   ]
+  },
+  {
+   "key": "TRVI:ema21",
+   "time": "15:45",
+   "title": "TRVI 21 EMA RETEST holding into the close",
+   "msg": "back over the 21 EMA $14.80 (the last close's) at $15.36 \u00b7 the buy: at the close, if it holds over it \u00b7 +2.8% \u00b7 vol 0.8x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-12-16) \u00b7 today's low $14.72 under it \u00b7 SMALL & MID-CAP BIOTECH MOVE: also STOK in the retest zone 09:35, SYRE at the 21 EMA 09:35, IMVT at the 21 EMA 09:35",
+   "tv": "NASDAQ:TRVI",
+   "kind": "heads-up",
+   "groups": [
+    "Small & Mid-cap Biotech"
+   ]
+  },
+  {
+   "key": "DHT:breakout",
+   "time": "15:48",
+   "title": "DHT C breakout: Base top",
+   "msg": "$23.52 over the base top $23.52 (set 2026-12-09; nothing traded above it for 33 sessions; decisive with a close more than 0.5% over it, $23.64: within 0.5% a breakout with caution) \u00b7 late (3rd+ breakout or 50+ sessions on), group not top 10% Crude & Product Tankers #18/116 \u00b7 +0.2% \u00b7 vol 0.5x for the time of day (light) \u00b7 base 10 days \u00b7 would be leg 2 \u00b7 launched 2026-10-12 (B)",
+   "tv": "NYSE:DHT",
+   "kind": "trigger",
+   "groups": [
+    "Crude & Product Tankers",
+    "Oil & Gas Midstream"
+   ]
+  },
+  {
+   "key": "MGNI:retestback1548",
+   "time": "15:48",
+   "title": "MGNI RETEST BUY BACK ON -1.8%",
+   "msg": "back over its breakout level $31.44 (first alert 10:45) \u00b7 $31.48 \u00b7 -1.8% \u00b7 vol 0.8x for the time of day \u00b7 quiet: its BACK ON today was at 14:20",
+   "tv": "NASDAQ:MGNI",
+   "kind": "trigger",
+   "groups": [],
+   "grouped": true
+  },
+  {
+   "key": "TEM:retest",
+   "time": "15:57",
+   "title": "TEM RETEST HOLDING into the close + 10 EMA & 21 EMA & 50 EMA",
+   "msg": "came back to its breakout level $67.00 (broken 2026-12-18) and trades $67.01 over it \u00b7 over the 10 EMA ($63.82 at the last close) & 21 EMA ($63.04 at the last close) & 50 EMA ($64.74 at the last close) \u00b7 the buy: at the close, if it holds over $67.00 \u00b7 -1.8% \u00b7 vol 0.6x \u00b7 leg 1 \u00b7 launched 2026-12-17 (B) \u00b7 today's low $64.61 \u00b7 over VWAP $66.18 \u00b7 GENOMICS & DIAGNOSTICS MOVE: also TWST in the retest zone 09:35, ADPT at the 21 EMA 10:05",
+   "tv": "NASDAQ:TEM",
+   "kind": "trigger",
+   "groups": [
+    "Genomics & Diagnostics"
+   ]
+  },
+  {
+   "key": "IMVT:ema21strong",
+   "time": "15:58",
+   "title": "IMVT entry: back over its 21 EMA on a strong day",
+   "msg": "closed under the 21 EMA $35.21 (over the 50 EMA $34.56), now $36.39 back over it \u00b7 +4.4% (1.0 ADR) \u00b7 vol 1.0x for the time of day \u00b7 the 21 EMA undercut & reclaim on a strong day, a short swing entry; the close confirms it \u00b7 3-SETUPS Setting up (from 2-POOL 2026-12-14) \u00b7 SMALL & MID-CAP BIOTECH MOVE: also STOK in the retest zone 09:35, SYRE at the 21 EMA 09:35, TRVI at the 21 EMA 09:38",
+   "tv": "NASDAQ:IMVT",
+   "kind": "heads-up",
+   "groups": [
+    "Small & Mid-cap Biotech"
+   ]
   }
  ],
  "log": [
@@ -829,16 +1134,41 @@
   "10:49 GKOS touched its buy point, back under: traded up to $276.42 today, over the buy point $276.33, now $276.19 (-0.0%) \u00b7 not a breakout yet: that alert comes when it trades over $276.33 at a check \u00b7 +0.4% \u00b7 vol 0.6x \u00b7 launched 2026-10-29 (A)",
   "10:53 MOH C breakout: Inner base (last 20 days): $224.68 over the buy point $224.59 \u00b7 1st breakout since the launch, group not top 10% Managed Care #62/116 \u00b7 +2.8% \u00b7 vol 1.6x for the time of day \u00b7 base 4 days \u00b7 would be leg 2 \u00b7 launched 2026-11-16 (C)",
   "11:15 CBRS RETEST BUY (15-min) $131.00: the 11:00-11:15 15-minute candle closed $131.00 over the previous candle's high $130.20, the last touch candle's close $130.76, the breakout level $128.03-$131.30 and VWAP $129.12 \u00b7 touched at 09:30 (low $124.64, zone $110.89-$131.30) \u00b7 stop $124.64, the low since the touch: risk 5.1% = 0.6 ADR \u00b7 broken 2026-12-17 \u00b7 leg 1 \u00b7 launched 2026-12-16 (B) \u00b7 today's low $124.64",
-  "11:20 PTGX at its 21 EMA in the base: $144.66 at the 21 EMA $143.02 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -2.0% \u00b7 vol 1.4x \u00b7 leg 1 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-12-17)"
+  "11:20 PTGX at its 21 EMA in the base: $144.66 at the 21 EMA $143.02 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -2.0% \u00b7 vol 1.4x \u00b7 leg 1 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-12-17)",
+  "12:40 MOH touched its buy point, back under: traded up to $226.18 today, over the buy point $224.59, now $224.49 (-0.0%) \u00b7 not a breakout yet: that alert comes when it trades over $224.59 at a check \u00b7 +2.7% \u00b7 vol 1.5x \u00b7 launched 2026-11-16 (C)",
+  "12:45 CCL RETEST BUY (15-min) $30.49: the 12:30-12:45 15-minute candle closed $30.49 over the previous candle's high $30.48, the last touch candle's close $30.36, the breakout level $30.34-$30.52 and VWAP $30.47 \u00b7 touched at 11:18 (low $30.22, zone $28.86-$30.59) \u00b7 stop $30.22, the low since the touch: risk 0.9% = 0.3 ADR \u00b7 broken 2026-12-18 \u00b7 leg 2 \u00b7 launched 2026-09-29 (A+) \u00b7 today's low $30.21",
+  "13:00 ABVX START DAY: over its 21 EMA after a downtrend: +7.4% (1.4 ADR) \u00b7 vol 0.9x for the time of day (light volume, under 1x) \u00b7 $81.57 over the 21 EMA $77.86 (the last close's), still under the 50 EMA $83.70: the close over it is the confirmation \u00b7 over the 5-min opening range high $77.50 \u00b7 stop: today's low $76.51 (1.2 ADR)",
+  "13:05 AMPL pulling back to its breakout level + 10 EMA & 21 EMA: $18.85 in the retest zone $17.03-$18.85 \u00b7 level $18.52-$18.85 (bodies-wicks) (broken 2026-12-01) \u00b7 at the 10 EMA ($19.03 at the last close) & 21 EMA ($18.63 at the last close) \u00b7 a heads-up: the buy is the close holding over $18.52 \u00b7 -2.9% \u00b7 vol 0.5x \u00b7 leg 1 \u00b7 launched 2026-12-01 (B) \u00b7 ENTERPRISE SAAS MOVE: also DOCU in the retest zone 09:35",
+  "13:05 GROUP MOVE: Enterprise SaaS (#65/116, 37 stocks): DOCU, AMPL: DOCU in the retest zone 09:35 \u00b7 AMPL in the retest zone 13:05 \u00b7 2 stocks of Enterprise SaaS alerting today \u00b7 Enterprise SaaS -1.4% on average; moving the other way: Nuclear & Uranium +3.0%, Neoclouds & AI Hosting +2.6%, Silver Miners +2.1%",
+  "13:30 CBIO RETEST BUY (15-min) $22.65: the 13:15-13:30 15-minute candle closed $22.65 over the previous candle's high $22.54, the last touch candle's close $22.39, the breakout level $20.88-$22.33, the 21 EMA $20.96 and VWAP $22.58 \u00b7 touched at 10:02 (low $21.65, zone $17.55-$22.33) \u00b7 stop $21.65, the low since the touch: risk 4.6% = 0.4 ADR \u00b7 broken 2026-12-02 \u00b7 leg 1 \u00b7 3-SETUPS Triggered today (from 2-POOL 2026-12-18) \u00b7 today's low $21.65",
+  "13:35 WWD C breakout: Base top: $374.19 over the base top $373.69 (set 2026-12-03; nothing traded above it for 96 sessions; decisive with a close more than 0.5% over it, $375.56: within 0.5% a breakout with caution) \u00b7 1st breakout since the launch, group not top 10% Aerospace Supply Chain #23/116 \u00b7 +1.1% \u00b7 vol 0.3x for the time of day (light) \u00b7 base 14 days \u00b7 would be leg 2 \u00b7 launched 2026-11-23 (C)",
+  "13:35 IMVT START DAY: over its 21 EMA after a downtrend: +4.0% (0.9 ADR) \u00b7 vol 1.0x for the time of day \u00b7 $36.27 over the 21 EMA $35.21 (the last close's), over the 50 EMA $34.56 too \u00b7 over the 5-min opening range high $35.30 \u00b7 stop: today's low $34.60 (1.1 ADR) \u00b7 SMALL & MID-CAP BIOTECH MOVE: also STOK in the retest zone 09:35, SYRE at the 21 EMA 09:35, TRVI at the 21 EMA 09:38",
+  "13:50 WING START DAY: over its 21 EMA after a downtrend: +4.6% (0.8 ADR) \u00b7 vol 1.1x for the time of day \u00b7 $157.67 over the 21 EMA $153.99 (the last close's), over the 50 EMA $148.20 too \u00b7 over the 5-min opening range high $155.28 \u00b7 stop: today's low $150.28 (0.9 ADR)",
+  "14:15 WING entry: back over its 21 EMA on a strong day: closed under the 21 EMA $153.99 (over the 50 EMA $148.20), now $160.52 back over it \u00b7 +6.5% (1.1 ADR) \u00b7 vol 1.1x for the time of day \u00b7 the 21 EMA undercut & reclaim on a strong day, a short swing entry; the close confirms it \u00b7 launched 2026-11-02 (C)",
+  "14:15 ELMT BREAKOUT of its falling range: $24.65 over the falling line $24.04 (from the 2026-10-29 high $25.46) and over the 21 & 50 EMA $20.11 / $19.76 \u00b7 +8.5% (1.1 ADR) \u00b7 vol 1.5x for the time of day \u00b7 over the 5-min opening range high $23.22 \u00b7 stop: today's low $22.60 (1.2 ADR) \u00b7 the close over the line confirms it",
+  "14:20 MGNI RETEST BUY BACK ON -1.9%: back over its breakout level $31.44 (first alert 10:45) \u00b7 $31.45 \u00b7 -1.9% \u00b7 vol 0.8x for the time of day",
+  "14:25 CCL RETEST BUY BACK ON -0.6%: back over its breakout level $30.34 (first alert 12:45) \u00b7 $30.34 \u00b7 -0.6% \u00b7 vol 0.7x for the time of day",
+  "14:30 STOK RETEST BUY (15-min) $33.58: the 14:15-14:30 15-minute candle closed $33.58 over the previous candle's high $33.45, the last touch candle's close $33.01, the breakout level $33.18, the 21 EMA $33.57 and VWAP $32.94 \u00b7 touched at 11:17 (low $32.75, zone $30.39-$33.64) \u00b7 stop $32.65, the low since the touch: risk 2.8% = 0.5 ADR \u00b7 broken 2026-11-25 \u00b7 leg 1 \u00b7 launched 2026-11-24 (B) \u00b7 today's low $32.65 \u00b7 SMALL & MID-CAP BIOTECH MOVE: also SYRE at the 21 EMA 09:35, IMVT at the 21 EMA 09:35, TRVI at the 21 EMA 09:38",
+  "14:40 MGNI RETEST BUY BACK ON -1.8%: back over its breakout level $31.44 (first alert 10:45) \u00b7 $31.48 \u00b7 -1.8% \u00b7 vol 0.8x for the time of day \u00b7 quiet: its BACK ON today was at 14:20",
+  "15:02 GCT pulling back to its breakout level + 10 EMA & 21 EMA & 50 EMA: $66.89 in the retest zone $61.02-$67.56 \u00b7 level $66.63-$67.40 (bodies-wicks) (broken 2026-12-01) \u00b7 at the 10 EMA ($68.43 at the last close) & 21 EMA ($67.49 at the last close) & 50 EMA ($63.72 at the last close) \u00b7 a heads-up: the buy is the close holding over $66.63 \u00b7 -3.3% \u00b7 vol 0.4x \u00b7 leg 4 \u00b7 launched 2026-08-06 (A)",
+  "15:10 MGNI RETEST BUY BACK ON -1.8%: back over its breakout level $31.44 (first alert 10:45) \u00b7 $31.47 \u00b7 -1.8% \u00b7 vol 0.8x for the time of day \u00b7 quiet: its BACK ON today was at 14:20",
+  "15:25 MGNI RETEST BUY BACK ON -1.8%: back over its breakout level $31.44 (first alert 10:45) \u00b7 $31.47 \u00b7 -1.8% \u00b7 vol 0.8x for the time of day \u00b7 quiet: its BACK ON today was at 14:20",
+  "15:45 CBRS BREAKOUT UNDERCUT & RECLAIM holding into the close \u00b7 UNDER VWAP (weaker): $130.60 back over the breakout level $128.03 after closing under it, holding over the 50 EMA \u00b7 the buy: at the close, if it holds \u00b7 +2.1% \u00b7 vol 0.4x \u00b7 leg 1 \u00b7 launched 2026-12-16 (B) \u00b7 UNDER VWAP $130.61: weaker (of 7 retests held under VWAP at 3:45 PM, 5 were lower the next day)",
+  "15:45 AMPL RETEST HOLDING into the close + 21 EMA \u00b7 UNDER VWAP (weaker): came back to its breakout level $18.52-$18.85 (bodies-wicks) (broken 2026-12-01) and trades $18.86 over it \u00b7 over the 21 EMA ($18.63 at the last close) \u00b7 the buy: at the close, if it holds over $18.52 \u00b7 -2.8% \u00b7 vol 0.5x \u00b7 leg 1 \u00b7 launched 2026-12-01 (B) \u00b7 today's low $18.83 \u00b7 UNDER VWAP $19.04: weaker (of 7 retests held under VWAP at 3:45 PM, 5 were lower the next day) \u00b7 ENTERPRISE SAAS MOVE: also DOCU in the retest zone 09:35",
+  "15:45 IMVT 21 EMA UNDERCUT & RECLAIM holding into the close: back over the 21 EMA $35.21 (the last close's) at $35.97 \u00b7 the buy: at the close, if it holds over it \u00b7 +3.2% \u00b7 vol 0.9x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-12-14) \u00b7 today's low $34.60 under it \u00b7 SMALL & MID-CAP BIOTECH MOVE: also STOK in the retest zone 09:35, SYRE at the 21 EMA 09:35, TRVI at the 21 EMA 09:38",
+  "15:45 ADPT 21 EMA RETEST holding into the close: back over the 21 EMA $30.76 (the last close's) at $31.61 \u00b7 the buy: at the close, if it holds over it \u00b7 -0.7% \u00b7 vol 0.5x \u00b7 leg 2 \u00b7 launched 2026-11-30 (C) \u00b7 today's low $30.70 under it \u00b7 GENOMICS & DIAGNOSTICS MOVE: also TWST in the retest zone 09:35, TEM in the retest zone 10:10",
+  "15:45 SYRE 21 EMA RETEST holding into the close: back over the 21 EMA $103.23 (the last close's) at $103.66 \u00b7 the buy: at the close, if it holds over it \u00b7 -0.1% \u00b7 vol 0.7x \u00b7 leg 0 \u00b7 launched 2026-11-24 (C) \u00b7 today's low $101.38 under it \u00b7 SMALL & MID-CAP BIOTECH MOVE: also STOK in the retest zone 09:35, IMVT at the 21 EMA 09:35, TRVI at the 21 EMA 09:38",
+  "15:45 DHT touched its buy point, back under: traded up to $23.52 today, over the buy point $23.52, now $23.51 (-0.0%) \u00b7 not a breakout yet: that alert comes when it trades over $23.52 at a check \u00b7 +0.1% \u00b7 vol 0.5x \u00b7 launched 2026-10-12 (B)",
+  "15:45 TRVI 21 EMA RETEST holding into the close: back over the 21 EMA $14.80 (the last close's) at $15.36 \u00b7 the buy: at the close, if it holds over it \u00b7 +2.8% \u00b7 vol 0.8x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 1-UPDAY 2026-12-16) \u00b7 today's low $14.72 under it \u00b7 SMALL & MID-CAP BIOTECH MOVE: also STOK in the retest zone 09:35, SYRE at the 21 EMA 09:35, IMVT at the 21 EMA 09:35",
+  "15:48 DHT C breakout: Base top: $23.52 over the base top $23.52 (set 2026-12-09; nothing traded above it for 33 sessions; decisive with a close more than 0.5% over it, $23.64: within 0.5% a breakout with caution) \u00b7 late (3rd+ breakout or 50+ sessions on), group not top 10% Crude & Product Tankers #18/116 \u00b7 +0.2% \u00b7 vol 0.5x for the time of day (light) \u00b7 base 10 days \u00b7 would be leg 2 \u00b7 launched 2026-10-12 (B)",
+  "15:48 MGNI RETEST BUY BACK ON -1.8%: back over its breakout level $31.44 (first alert 10:45) \u00b7 $31.48 \u00b7 -1.8% \u00b7 vol 0.8x for the time of day \u00b7 quiet: its BACK ON today was at 14:20",
+  "15:57 TEM RETEST HOLDING into the close + 10 EMA & 21 EMA & 50 EMA: came back to its breakout level $67.00 (broken 2026-12-18) and trades $67.01 over it \u00b7 over the 10 EMA ($63.82 at the last close) & 21 EMA ($63.04 at the last close) & 50 EMA ($64.74 at the last close) \u00b7 the buy: at the close, if it holds over $67.00 \u00b7 -1.8% \u00b7 vol 0.6x \u00b7 leg 1 \u00b7 launched 2026-12-17 (B) \u00b7 today's low $64.61 \u00b7 over VWAP $66.18 \u00b7 GENOMICS & DIAGNOSTICS MOVE: also TWST in the retest zone 09:35, ADPT at the 21 EMA 10:05",
+  "15:58 IMVT entry: back over its 21 EMA on a strong day: closed under the 21 EMA $35.21 (over the 50 EMA $34.56), now $36.39 back over it \u00b7 +4.4% (1.0 ADR) \u00b7 vol 1.0x for the time of day \u00b7 the 21 EMA undercut & reclaim on a strong day, a short swing entry; the close confirms it \u00b7 3-SETUPS Setting up (from 2-POOL 2026-12-14) \u00b7 SMALL & MID-CAP BIOTECH MOVE: also STOK in the retest zone 09:35, SYRE at the 21 EMA 09:35, TRVI at the 21 EMA 09:38"
  ],
  "lost": {
   "ICLR:breakout": {
    "at": "09:36",
    "price": 216.92
-  },
-  "DMRA:breakout": {
-   "at": "09:39",
-   "price": 34.06
   },
   "DUOL:breakout": {
    "at": "09:42",
@@ -852,10 +1182,6 @@
    "at": "09:46",
    "price": 74.85
   },
-  "VGNT:breakout": {
-   "at": "09:59",
-   "price": 47.44
-  },
   "PGNY:breakout": {
    "at": "10:11",
    "price": 38.38
@@ -864,13 +1190,57 @@
    "at": "10:35",
    "price": 65.16
   },
-  "CSQR:breakout": {
-   "at": "11:29",
-   "price": 17.0
-  },
   "FIGS:breakout": {
    "at": "11:46",
    "price": 23.13
+  },
+  "MOH:breakout": {
+   "at": "15:07",
+   "price": 224.5
+  },
+  "MP:gapbase": {
+   "at": "15:52",
+   "price": 40.65
+  },
+  "MP:ep": {
+   "at": "15:52",
+   "price": 40.65
+  },
+  "MP:gdb": {
+   "at": "15:52",
+   "price": 40.65
+  },
+  "MP:gob3": {
+   "at": "15:52",
+   "price": 40.65
+  },
+  "AGLT:confirm": {
+   "at": "16:00",
+   "price": 14.54
+  },
+  "DXC:ema21zone": {
+   "at": "16:00",
+   "price": 14.11,
+   "why": "close21",
+   "ema21": 14.63
+  },
+  "CERT:ema21zone": {
+   "at": "16:00",
+   "price": 10.59,
+   "why": "close21",
+   "ema21": 10.82
+  },
+  "SPHR:ema21zone": {
+   "at": "16:00",
+   "price": 134.19,
+   "why": "close21",
+   "ema21": 136.43
+  },
+  "BLMN:ema21zone": {
+   "at": "16:00",
+   "price": 10.38,
+   "why": "close21",
+   "ema21": 10.48
   }
  },
  "back": {
@@ -879,12 +1249,12 @@
    "price": 16.84
   },
   "S:breakout": {
-   "at": "10:27",
-   "price": 34.23
+   "at": "15:55",
+   "price": 34.22
   },
   "CSQR:breakout": {
-   "at": "11:28",
-   "price": 17.02
+   "at": "12:25",
+   "price": 17.03
   },
   "PGNY:breakout": {
    "at": "10:04",
@@ -895,43 +1265,109 @@
    "price": 23.14
   },
   "GKOS:breakout": {
-   "at": "12:00",
-   "price": 276.44
+   "at": "13:20",
+   "price": 276.43
+  },
+  "MOH:breakout": {
+   "at": "15:03",
+   "price": 224.77
+  },
+  "VGNT:breakout": {
+   "at": "13:50",
+   "price": 47.91
+  },
+  "MGNI:retest": {
+   "at": "15:55",
+   "price": 31.55
+  },
+  "CCL:retest": {
+   "at": "14:25",
+   "price": 30.34
+  },
+  "DMRA:breakout": {
+   "at": "15:07",
+   "price": 34.4
+  },
+  "DHT:breakout": {
+   "at": "15:51",
+   "price": 23.52
   }
  },
  "hold": {
-  "at": "12:00",
+  "at": "16:10",
   "keys": [
-   "MP:gapbase",
-   "MP:ep",
-   "AGLT:confirm",
+   "DMRA:breakout",
    "S:breakout",
    "ADMA:breakout",
    "DT:breakout",
    "MOS:breakout",
    "FTNT:breakout",
    "GEO:push",
-   "MP:gdb",
-   "MP:gob3",
+   "CSQR:breakout",
+   "VGNT:breakout",
    "MGNI:retest",
    "GKOS:breakout",
-   "MOH:breakout",
-   "CBRS:retest"
+   "CBRS:retest",
+   "CCL:retest",
+   "CBIO:retest",
+   "WWD:breakout",
+   "STOK:retest",
+   "CBRS:reclaimbo2",
+   "AMPL:retest",
+   "IMVT:ema21",
+   "DHT:breakout",
+   "TEM:retest"
   ],
   "now": [
    "ADMA:breakout",
-   "AGLT:confirm",
+   "AGLT:retest",
+   "AKAM:retest",
+   "AMPL:retest",
+   "APP:retest",
+   "AVAH:retest",
+   "AVAV:retest",
+   "BAND:retest",
+   "CBIO:retest",
+   "CBRS:reclaimbo2",
+   "CBRS:retest",
+   "CCL:retest",
+   "CELH:retest",
+   "CHTR:retest",
+   "CSQR:breakout",
+   "DHT:breakout",
+   "DLTR:retest",
+   "DMRA:breakout",
    "DT:breakout",
+   "DUOL:retest",
+   "FLEX:retest",
    "FTNT:breakout",
    "GEO:push",
+   "GEO:retest",
    "GKOS:breakout",
-   "MOH:breakout",
+   "GRND:retest",
+   "HAWK:retest",
+   "ILMN:retest",
+   "IMVT:ema21",
+   "MGNI:retest",
+   "MIR:retest",
    "MOS:breakout",
-   "MP:ep",
-   "MP:gapbase",
-   "MP:gdb",
-   "MP:gob3",
-   "S:breakout"
+   "NAMS:retest",
+   "NAVN:retest",
+   "NEO:retest",
+   "ORKA:retest",
+   "PRCH:retest",
+   "PTRN:retest",
+   "QNT:retest",
+   "RDDT:retest",
+   "RELY:retest",
+   "S:breakout",
+   "SHAZ:retest",
+   "SONO:retest",
+   "TEM:retest",
+   "TXG:retest",
+   "VGNT:breakout",
+   "VST:retest",
+   "WWD:breakout"
   ]
  },
  "ebd_stopped": {},
