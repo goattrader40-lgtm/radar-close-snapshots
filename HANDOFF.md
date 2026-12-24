@@ -80,7 +80,8 @@ alone.
   - **Left as they are**: this morning's alerts sent on wrong levels (in alerts.json and on the phone). Their keys are used
     for the day: a real breakout of XE over 11.32, OLLI 101.10, CHYM 36.94, GNRC 238.92 or GKOS 279.67 on Dec 24 sends no
     breakout alert. Clearing them (the day job stopped about a minute, as on Dec 22) was offered, not done.
-- **On the session branch claude/confident-fermi-7t9kin only (61acf46; NOT live, waiting for the user's "go live")**:
+- **LIVE (the user's "Go live", Thu Dec 24 11:44 AM ET; main ddd858f; tested first on the session branch
+  claude/confident-fermi-7t9kin, 61acf46)**:
   scanner/fetch.py keeps a bar that has its open, high and low but no close, fills the close from Alpaca's daily bars
   (fill_holes; only a close inside Yahoo's own low-high of the day is taken) and STOPS when a finished session stays without
   a close for more than 5% of the stocks (no list is built on a chart with a day missing; the early-morning safety run
@@ -89,12 +90,16 @@ alone.
   no second source = stops; 3 stocks only = left out as before; today's unfinished bar = no stop; a wrong close from the
   source = not used); radar-tools `holetest 2026-12-22` from the branch with the real keys: 2,681 of 2,681 closes filled,
   1 over 0.5% apart (SID $0.53 for $0.5255). No rule, threshold or alert changes: no workbook row, no 2-year check.
+  After the go live: picks.yml run by hand through the new reader (11:44-11:50 AM, main 3bcaa8d): 179 launches, no row
+  and no falling line different from the 11:15 build (no bar without a close today, so the guard changed nothing).
+  radar-tools `holetest DATE` stays as a tool (-> radar-data hole_test.json, nothing reads it). The radar-tools steps that
+  download bars without the Alpaca keys stop on a missing session instead of running on it.
 - **Seen, not changed**: a "touched its buy point, back under ... not a breakout yet" alert can go out a minute after the
   breakout alert of the same stock (XE 9:47 / 9:48; nothing stops a touch after a breakout the same day). The falling-range
   rule's 8-ADR depth cap lets a 69% drop through when the ADR is 10% (XE 22.28 -> 6.91), and its 200-day test is skipped for
   a stock with under 200 sessions (XE listed Apr 24 2026). The pipeline's and snapshot.yml's own readers of Yahoo's daily
   bars (ADR, 200-day SMA) have the same hole and no guard yet.
-- **First things to check**: the Dec 24 evening scan (a half day; about 4:25-4:40 PM ET): scanner/state.json asof Dec 24,
+- **First things to check**: the first evening scan through the new reader, the Dec 24 evening scan (a half day; about 4:25-4:40 PM ET): scanner/state.json asof Dec 24,
   setups/latest.json with 1-UPDAY / 2-POOL without the wrongly-on names above, launch.json: the Dec 21 launches "3
   sessions", XE's buy point from complete bars.
 
