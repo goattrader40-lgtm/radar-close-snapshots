@@ -1,12 +1,12 @@
 {
- "on": false,
+ "on": true,
  "start": "09:35",
  "end": "10:15",
  "min_chg": null,
  "min_rv": 1,
  "over_pdh": false,
  "over_orh": true,
- "orh_min": 5,
+ "orh_min": 2,
  "price": 5,
  "mcap_b": 0.7,
  "avgvol_k": 700,
@@ -27,6 +27,6 @@
  "res_bs": false,
  "lists_only": false,
  "x": [],
- "saved_at": "2026-12-03T00:24:05",
+ "saved_at": "2026-12-24T09:25:52",
  "by": "portal"
 }
