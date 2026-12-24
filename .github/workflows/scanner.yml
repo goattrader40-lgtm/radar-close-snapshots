@@ -80,6 +80,9 @@ jobs:
 
       - name: Download bars
         if: steps.gate.outputs.go == 'yes'
+        env:      # a daily bar Yahoo serves without its close is filled from Alpaca (scanner/fetch.py fill_holes, Dec 24 2026)
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
         run: python3 scanner/fetch.py /tmp/bars.json.gz
 
       - name: Scan
