@@ -51,6 +51,43 @@ Claude starts asking again about agreed things or gets them wrong. The 8:45 AM g
 alone.
 
 
+## Status at the end of the session "Radar: premarket scanner acting up (Dec 24)" (Thu Dec 24 2026; session_01PkbDai1GoQooQ9EtiJfgTA; in progress)
+
+- **Asked (Thu Dec 24, 9:27 AM ET, a half day)**: "premarket scanner acting up again".
+- **Cause**: Yahoo's 5-minute chart had no bars of Dec 24 until the 9:30 open (at 9:29 it still ended Dec 23 7:55 PM;
+  at 9:32 the day's bars from 4:00 AM were there). Both scans stop when Yahoo's bars are empty: the live scanner logged
+  "only 0 of 2619 had pre-market data, not saving" at every run from 7:00, premarket.yml ended "only 0 of 2239 came
+  back, not saving" at 8:25, 8:40 and 8:47. premarket_live.json stayed the Dec 23 9:25 scan and the graded list Dec 23's
+  names (NUAI, MP, KOS). The jobs were on time (the night start worked: the day job began 1:58 AM ET), the closes right
+  (Dec 23); live prices 9:30, movers 9:31. Not checked: whether Yahoo's quote had pre-market prices (its login is refused
+  from a session), what the 8:45 grading session reported.
+- **LIVE (the user's "do it" = the test, then "Go live", Thu Dec 24 about 11:10 AM ET; tested first on the session branch
+  claude/peaceful-dirac-2o6824)**: the pre-market scans run without Yahoo's bars.
+  - radar/pmlive.py: the "not saving" check comes after all three sources (Yahoo's bars, Alpaca's bars, Yahoo's quote),
+    not after Yahoo's bars alone; a stock without Yahoo bars takes its first trade, high, low and volume from Alpaca's bars
+    (alpaca_pm_volume returns high and low too). "yahoo_bars" in premarket_live.json = the stocks with Yahoo's bars.
+  - radar/pmscan.py (new): the 8:25 / 8:40 scan, moved out of premarket.yml unchanged, plus: under 30% back from Yahoo ->
+    the other stocks from Alpaca's bars; "source" in premarket/latest.json says which. premarket.yml calls it and gets
+    the Alpaca keys.
+  - Test tools: tools/pmdry.py and radar-tools `pmdry DAY HH:MM ...` (its own step: the Run step is at GitHub's 21,000
+    character limit, nothing more fits in it) -> radar-data probe_pmdry.json; RADAR_TEST_ASOF / RADAR_TEST_NO_YAHOO_BARS
+    in both scripts. Run it the same day (Yahoo's 1-day chart only holds today).
+  - **Tested** (`pmdry 2026-12-24 07:00 08:25 09:25`, Yahoo's bars left out, no live quote in a replay = the worst case):
+    stocks saved, normal / backup: 745 / 693 at 7:00, 1,144 / 1,077 at 8:25, 1,322 / 1,278 at 9:25 (the save line is 524).
+    Same minutes, both sources: the change % identical for 9 of 10, 99% within 0.75 points. 5%+ gappers normal / backup
+    / both: 14 / 15 / 14, 14 / 11 / 11, 15 / 14 / 12: Alpaca's price is 15 minutes behind (9:25: NB -4.49% for -5.78%,
+    UUUU -4.90% for -5.04%, ASST +4.89% for +5.12%) and thin prints differ (TRVI -8.9% on one trade for Yahoo's +0.4%;
+    Yahoo's own BSY +7.6% at 8:20, opened +1.3%). The 8:25 file: 921 stocks for Yahoo's 924, 25 of the 3%+ movers on
+    both lists (30 / 27). premarket.yml run by hand from the branch at 11:07: success, source "yahoo", 28 rows (saved on
+    the branch only; main's premarket/latest.json is still Dec 23's).
+  - No rule, threshold, alert or Launches change: no 2-year check, no Launches rebuild, the agreed examples not
+    replayed (no scanner or alert file changed). Workbook: the P1 "Prices" row.
+- **Not covered / open**:
+  - Yahoo refusing every request (errors, not an answer without bars): each stock is retried for 20 seconds, the scan
+    would be too slow to help. To propose: stop asking Yahoo after the first failures.
+  - The portal does not say that the Pre-market tab shows another day's scan: to propose.
+  - First real use: Mon Dec 28 from 7:00 AM (the first scan saved, its "yahoo_bars"; the 8:25 file's "source").
+
 ## Status at the end of the session "Radar: portal health check (Dec 23)" (Wed Dec 23 2026; session_01PkbDai7GiJqxRnKdajEvUM; in progress)
 
 - **Asked (Wed Dec 23, 7:50 AM ET)**: "is radar portal healthy now and info accurate premarket": yes at 7:51 (1,125 live
