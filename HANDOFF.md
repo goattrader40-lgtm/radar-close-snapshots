@@ -344,6 +344,16 @@ alone.
     five; the bar only on 1-UPDAY; no page errors. tools/replay.py --regress: the same on the branch as on main.
   - Not done: a 2-year check (the user's own dial; offered). Not tested: a real evening scan with a saved rule (first one:
     the evening after the user's first Save).
+- **LIVE (the user: "add that to start days as well", then "come on do 6# as well"; Fri Dec 25 about 11:10 AM ET; tested
+  first on the session branch): a saved day-change number for START DAYS.** "Start day % ≥" in the top row, saved with
+  the other four (picks.json start_rule chg; 0 = off): scanner/launch.py list_start_chg in start_base (on top of the start
+  day's own move test; a reclaim start too), radar/alerts.py find_start (the live change at or over it), docs/index.html
+  (the view-only box of the morning moved up; the view row keeps Gap, Over 21D high, Over the 200 SMA).
+  - **Tested** (radar-tools `startrule`, the list after the under-$10 rule: 105 rows, the saved rule 1.2x / 20%): no number
+    = the live file (start days, launches, laggards, the alert's watch list, 3-SETUPS all the same); 6% saved 87 rows (18
+    leave; typing shows 88), 8% saved 59 (46 leave; typing 63); Launches the same. The alert with a made-up row: 8% saved,
+    silent at +6.7%, fires at +8.7%. Playwright: 6 / 8 / 10% show 88 / 63 / 38 of 105; the Save dialog names it.
+    tools/replay.py --regress: the same on the branch as on main. No 2-year check (the user's own dial, off until saved).
 - **Not covered / open**:
   - Yahoo refusing every request (errors, not an answer without bars): each stock is retried for 20 seconds, the scan
     would be too slow to help. To propose: stop asking Yahoo after the first failures.

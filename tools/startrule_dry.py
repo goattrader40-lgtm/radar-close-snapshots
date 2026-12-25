@@ -12,7 +12,7 @@ and its highest-close level, and whether Launches, the laggards and 3-SETUPS are
 """
 import copy, json, subprocess, sys
 
-CASES = [("base", {}), ("hc10", {"hc": 10}), ("hc21", {"hc": 21}), ("adr5", {"adr": 5}), ("adr3", {"adr": 3})]
+CASES = [("base", {}), ("chg6", {"chg": 6}), ("chg8", {"chg": 8}), ("hc10", {"hc": 10}), ("hc21", {"hc": 21}), ("adr5", {"adr": 5}), ("adr3", {"adr": 3})]
 
 
 def build(name, extra, picks0, code="scanner"):
