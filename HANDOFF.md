@@ -51,6 +51,118 @@ Claude starts asking again about agreed things or gets them wrong. The 8:45 AM g
 alone.
 
 
+## Status at the end of the session "Radar: portal health check (Dec 23)" (Wed Dec 23 - Fri Dec 25 2026; session_01PkbDai7GiJqxRnKdajEvUM)
+
+- **Asked (Wed Dec 23, 7:50 AM ET)**: "is radar portal healthy now and info accurate premarket": yes at 7:51 (1,125 live
+  pre-market gaps measured from the Dec 22 close, 10 of 10 big names equal to Yahoo). No change.
+- **LIVE (the user's "go live", Wed Dec 23 ~8:30 AM ET; tested first on the session branch claude/bold-mayer-8ld4pq)**.
+  The user: "why rare earth doesnt show under their theme, example crml, nb".
+  1. **radar/pipeline.py**: NB (NioCorp) in the Rare Earths theme (MP USAR CRML TMC NB). Its market cap ($370M) is under
+     the $500M floor of the co-movement test: THEME_SMALL_OK = {"NB"} lets it be scored. Not moved: UUUU (fits Nuclear &
+     Uranium better), ALM (tungsten, fit about 0.52).
+  2. **docs/index.html gapKeys**: the "Group gaps" buttons over the Pre-market scanner count every stock of a theme's own
+     list whatever its fit; an automatic add still needs 0.7+. Was 0.7+ for all: CRML 0.60 and TMC 0.44 never counted, so
+     Rare Earths could never reach the 3 needed.
+  - **Tested**: groupsdry: Rare Earths strength 0.52 -> 0.55, NB fit 0.75, the only stock whose theme changed. Playwright on
+     the 8:15 AM scan: filters cleared, 8 -> 13 buttons, Rare Earths (5) = USAR CRML MP NB TMC; default filters unchanged
+     (Cybersecurity 6); no page errors. Alerts not replayed (NB can now count for Rare Earths alerts).
+  - The buttons still count only what passes the filter boxes: the defaults (up to +5%, $5+, $700M+) hide these names;
+     told the user. Workbook: the Group gaps row. No 2-year check, no Launches rebuild (NB comes in with the evening build).
+- **LIVE (the user's "go live", Wed Dec 23 ~12:30 PM ET; tested first on the session branch): the theme Rare Earths becomes
+  "Rare Earths & Critical Minerals" with two lines.** The user: "so many supposed to be in rare earth but missing example
+  alm", "you can make sub theme there as well for critical minerals and rare earth alm,usar,mp,crml and the one you
+  mentioned", "ok. 3 names" (UUUU, UAMY, ALM).
+  - radar/pipeline.py T: MP USAR CRML NB UUUU ALM UAMY TMC (UUUU stays in Nuclear & Uranium too); THEME_SMALL_OK NB, UAMY.
+    radar/theme_lines.json: Rare earths (MP USAR CRML NB UUUU), Critical minerals (ALM UAMY TMC). radar/theme_words.json:
+    the two "Rare Earths" keys renamed. Workbook: the business-lines row.
+  - **Tested** (groupsdry on the branch against groupsdry on main, both as of Dec 21): fits MP 0.79 NB 0.77 USAR 0.75 UUUU
+    0.74 CRML 0.62 UAMY 0.62 TMC 0.52 ALM 0.43 (the user's pick, not held to 0.6); strength 0.55 -> 0.49; the theme's rank
+    112 -> 104 of 116, still thin (1 tradable stock), no tier. 31 of 328 group ranks move 1-2 places; no Top / Strong
+    change, no launch added, removed or regraded. The leftover "Mining & Metals" group loses "Turning up" without ALM (it was
+    at exactly 50% over the 21 EMA): ALM, BVN, PPTA, SBSW read group not trending. Playwright: Pre-market button (8) with
+    the boxes cleared; Groups tab: both lines, 5 of 8 stocks shown (TMC, NB, UAMY not; CRML, NB, UAMY get no leader tag:
+    no bars in the scanner). tools/replay.py --regress: no scanner file changed; it prints differences from
+    expected_reads.txt that are on main too (not looked into). Alerts not replayed. No 2-year check.
+  - **Checked after the Dec 23 evening build (4:50 PM ET)**: the day job handed over at 12:30 PM from the commit with the
+    change (a1ff37e), so the build carried it by itself: build.json asof Dec 23; themes.json has the theme with its 8 stocks
+    (no "Rare Earths" left); stocks.json: NB, ALM, UAMY and the others read the theme, UUUU both themes; launch.json (Dec 23):
+    rank 93 of 116, thin, no tier, lines Critical minerals (ALM, TMC) and Rare earths (MP, UUUU, USAR). Page with
+    Playwright on the live files: Pre-market button (8) on the morning's scan, Groups tab both lines (4 stocks shown), no
+    errors. Seen, not this session's: build.json "second source (Alpaca) not read this time".
+  - **Open**: the first real pre-market with the new theme (Thu Dec 24); CRML, NB, UAMY have no leader tag (no bars in the
+    scanner); the alerts were not replayed.
+
+- **Answered Fri Dec 25, no change**: XE's start day Dec 21 not Dec 18 (Dec 18 closed 9.51, under the $10 minimum; a $7
+  start-day minimum was looked at on a copy: START DAYS 142 -> 153, 151 more start days May 2025 - Dec 2026, no worse than
+  the rest; NOT built: replaced the same day by the under-$10 rule below); CALX Dec 18 (+2.7%, 13.1% over its low: the move and the 52-week-low
+  tests); RDDT (no alert Dec 18: the rule was 30% then, 109.97 needed, high 109.10; the table shows Dec 18 since the user's
+  20% of Dec 23); KMX was on EP Dec 17 (alert 9:50, list that evening).
+- **LIVE (the user's "go live", Fri Dec 25 ~9:55 AM ET; tested first on the session branch): 1-EP/GAP, an EP OUT OF A
+  CORRECTION is not taken off by the 50 EMA rule in its first 5 sessions.** The user, XE (EP Dec 21 closed 10.39, 2 cents
+  over its 50 EMA; Dec 22 / 23 closed 9.84 / 10.01 under it, over the pre-gap close 9.51; off Dec 23; Dec 24 +7.4%):
+  "stocks coming out of correction could act like that", "isnt making zone it broke out of is better criteria", "not more
+  than 3 closes under 50 ema even that period", "we are only interested in moves happened right after ep.. after that
+  period everything goes by rule".
+  - scanner/run.py ep_correction / ep_protected / ep_exit; settings.json lists ep_correction_sessions 5,
+    ep_correction_max_closes_below_ema50 3. Out of a correction = the day before the gap closed under its 50 EMA, the gap
+    day closes over it. In the 5 sessions after the gap day "2 closes in a row below the 50 EMA" does not take it off while
+    every close since the gap day holds the bottom of the zone it broke out of (radar/epp.py base_zone: the 1-month base or
+    the gap-down area; none: nothing more to hold) and it has at most 3 closes under the 50 EMA. Nothing leaves sooner than
+    before; from session 6 the usual rules. New row fields corr / zone_low / zone_top / zone (latest.json:
+    out_of_correction, zone_*), read once for the rows already on the list. The under-50 EP (Dec 2) is unchanged.
+  - **A first build went further and was corrected before the go live** (the zone as a lasting exit, the 50 EMA rule
+    waiting for 3 closes over it, no time limit: 30 stays ended sooner): the user, "what did you do?".
+  - **Tested**: the real step() replayed Jan 13 - Dec 24 2026 (240 sessions, 2,666 stocks), main's code against the
+    branch: 577 stays on the list, 29 longer (XE still on; ICLR, FTAI 10 more sessions; the other 26 off 1-5 sessions later,
+    about 2% lower, SMCI -14%), 0 sooner; 71.0 -> 71.3 names a day. The evening scan of Dec 24 run on a copy from Dec 23's
+    state: the live list + XE, no other difference. tools/replay.py --regress not affected (no launch.py change). No 2-year
+    check (a list rule). Workbook: the 1-EP/GAP row.
+  - **From the next evening scan (Mon Dec 28)**. XE is off the live list since Dec 23 and does not come back by itself:
+    told the user to add it with "Add to 1-EP/GAP", EP date Dec 21. **To check Mon Dec 28 evening**: the scan runs, the
+    1-EP/GAP rows carry corr, no row leaves that main's rule would have kept.
+
+- **LIVE (the user's "go live", Fri Dec 25 ~10:20 AM ET; tested first on the session branch): a stock UNDER $10 ON $100M+ A
+  DAY counts for 1-EP/GAP, START DAYS and the EP / START DAY alerts.** The user (ONDS Dec 21 2026: the same EP day as XE at
+  $5.15; XE Dec 18 at $9.51): "for stocks below $10 maybe we put requirement of $70m daily or $100m daily", "all of them"
+  (the list, the table, the alerts), "100 m".
+  - scanner/screens.py standard(low_price=True) for the two EP screens only (settings.json standard
+    low_price_min_dollar_vol_20d_millions 100); scanner/launch.py heavy_noadr / heavy_low, read by list_liquid (start_base,
+    start_watch_of) and ep_watch (at any price; launch.json ep_low_price = its names); radar/alerts.py ep_min_price: the EP /
+    POWER DAY, EARLY and gap-day retest alerts skip their live $10 test for those names. Launches, the watch list, 3-SETUPS,
+    1-UPDAY, 2-POOL, GOB, EP pullbacks and the pre-market NEWS GAP keep $10. No lower price limit (PLUG 2.23, AMC 2.46 came
+    on in the replay): told the user.
+  - **XE's Dec 18 start day is still out**: XE trades about $82M a day; told the user, who chose $100M over $70M.
+  - **Tested**: step() replayed Jan 13 - Dec 24 2026 against main: 13 more 1-EP/GAP adds (10 stocks, all under $10), nothing
+    else. launch.py on the Dec 24 close against main: START DAYS 101 -> 105 (ONDS Dec 18, RIG Dec 18, SKYD Dec 14, BTG Nov
+    27), start watch 328 -> 338, ep_watch 116 -> 128, launches the same 174 rows (trend_start: BB, RGTI gain one, COMP loses
+    Nov 6), latest.json / ep_pullback.json / ep_days.json identical. alerts.find / find_early on a made-up ONDS row (gap
+    +10.5%, 3x): POWER DAY + EARLY with the flag, nothing without it or on main; a $12 stock the same on both.
+    tools/replay.py --regress: identical to main's. No 2-year check (a liquidity number). Workbook: two rows.
+  - **Checked after the picks.yml rebuild (Dec 25 10:28 AM ET)**: launch.json (Dec 24 close) = the tested build: START DAYS
+    105 (ONDS Dec 18 4.68, RIG Dec 18 4.87, SKYD Dec 14 7.74, BTG Nov 27 4.85), start watch 338, ep_watch 128, ep_low_price 18
+    names, launches the same 174.
+  - **To check Mon Dec 28**: the day's EP / START DAY alerts on the under-$10 names; the evening scan (1-EP/GAP).
+- **Also answered Fri Dec 25, no change**: XE on EP (POWER DAY alert Dec 21 9:35 at $10.96, on 1-EP/GAP Dec 21-23, off by
+  the 2-closes rule; on EP pullbacks, 2-POOL and 3-SETUPS at the Dec 24 close); ONDS (in a test table as its May 14 2026
+  EP at $11.21; on no list now at about $5; Dec 21: gap +10.5%, close 5.15 +10.0% on 1.8x: under $10 and under the 2x
+  volume rule, so no EP either way).
+- **Live / test only**: everything above is on main; nothing is only on the session branch (claude/bold-mayer-8ld4pq =
+  main at the wrap-up). No new agreed reads: tools/examples.txt and tools/expected_reads.txt unchanged.
+- **Open**:
+  - XE comes back on 1-EP/GAP only by the user's "Add to 1-EP/GAP" with EP date Dec 21 (told twice; not done by Claude).
+  - XE's Dec 18 start day stays out at $100M (XE trades about $82M a day; $70M would take it; the user chose $100M).
+  - The under-$10 rule has no lower price limit; a 1-EP/GAP name under $10 is read by EP pullbacks like any list name
+    (no such name on the list at the Dec 24 close: not seen on a real case).
+  - The first-5-sessions rule is not given to the under-50 EP (Dec 2 rule): not asked.
+  - The zone of XE's Dec 21 EP: the portal has none (it counts the Nov 24 gap-down area as filled by the Dec 3 high 9.90);
+    the user's TradingView chart still draws it ($9.58-9.89). Not looked into.
+  - COMP's launch loses its Nov 6 "start" label (an earlier under-$10 start day that failed makes Nov 6 a reclaim start).
+  - Rare Earths & Critical Minerals: the first real pre-market with the theme was not checked; CRML, NB, UAMY have no
+    leader tag; the alerts were not replayed.
+- **First things to check (Mon Dec 28)**: two check-ins are set in this session, 4:55 PM ET (trig_012DB3xr1C8BLnMhTLPJoTJZ:
+  the evening scan, the 1-EP/GAP rows' corr, XE) and 4:58 PM ET (trig_01KXYABvSKTUp8jun13f1Ce3: the day's alerts on the
+  under-$10 names, the 1-EP/GAP adds "under $10 on $NNNM a day", START DAYS rows under $10).
+
 ## Status at the end of the session "Radar: XE alert accuracy check (Dec 24)" (Thu Dec 24 2026; session_01PkbDamLdDzVGfH3b661Quu; in progress)
 
 - **Asked (Thu Dec 24, 10:30 AM ET, a screenshot of 3 XE alerts)**: "see you think these are accurate alerts?", then "fix it now!!!!!
@@ -196,98 +308,6 @@ alone.
     would be too slow to help. To propose: stop asking Yahoo after the first failures.
   - The portal does not say that the Pre-market tab shows another day's scan: to propose.
   - First real use: Mon Dec 28 from 7:00 AM (the first scan saved, its "yahoo_bars"; the 8:25 file's "source").
-
-## Status at the end of the session "Radar: portal health check (Dec 23)" (Wed Dec 23 2026; session_01PkbDai7GiJqxRnKdajEvUM; in progress)
-
-- **Asked (Wed Dec 23, 7:50 AM ET)**: "is radar portal healthy now and info accurate premarket": yes at 7:51 (1,125 live
-  pre-market gaps measured from the Dec 22 close, 10 of 10 big names equal to Yahoo). No change.
-- **LIVE (the user's "go live", Wed Dec 23 ~8:30 AM ET; tested first on the session branch claude/bold-mayer-8ld4pq)**.
-  The user: "why rare earth doesnt show under their theme, example crml, nb".
-  1. **radar/pipeline.py**: NB (NioCorp) in the Rare Earths theme (MP USAR CRML TMC NB). Its market cap ($370M) is under
-     the $500M floor of the co-movement test: THEME_SMALL_OK = {"NB"} lets it be scored. Not moved: UUUU (fits Nuclear &
-     Uranium better), ALM (tungsten, fit about 0.52).
-  2. **docs/index.html gapKeys**: the "Group gaps" buttons over the Pre-market scanner count every stock of a theme's own
-     list whatever its fit; an automatic add still needs 0.7+. Was 0.7+ for all: CRML 0.60 and TMC 0.44 never counted, so
-     Rare Earths could never reach the 3 needed.
-  - **Tested**: groupsdry: Rare Earths strength 0.52 -> 0.55, NB fit 0.75, the only stock whose theme changed. Playwright on
-     the 8:15 AM scan: filters cleared, 8 -> 13 buttons, Rare Earths (5) = USAR CRML MP NB TMC; default filters unchanged
-     (Cybersecurity 6); no page errors. Alerts not replayed (NB can now count for Rare Earths alerts).
-  - The buttons still count only what passes the filter boxes: the defaults (up to +5%, $5+, $700M+) hide these names;
-     told the user. Workbook: the Group gaps row. No 2-year check, no Launches rebuild (NB comes in with the evening build).
-- **LIVE (the user's "go live", Wed Dec 23 ~12:30 PM ET; tested first on the session branch): the theme Rare Earths becomes
-  "Rare Earths & Critical Minerals" with two lines.** The user: "so many supposed to be in rare earth but missing example
-  alm", "you can make sub theme there as well for critical minerals and rare earth alm,usar,mp,crml and the one you
-  mentioned", "ok. 3 names" (UUUU, UAMY, ALM).
-  - radar/pipeline.py T: MP USAR CRML NB UUUU ALM UAMY TMC (UUUU stays in Nuclear & Uranium too); THEME_SMALL_OK NB, UAMY.
-    radar/theme_lines.json: Rare earths (MP USAR CRML NB UUUU), Critical minerals (ALM UAMY TMC). radar/theme_words.json:
-    the two "Rare Earths" keys renamed. Workbook: the business-lines row.
-  - **Tested** (groupsdry on the branch against groupsdry on main, both as of Dec 21): fits MP 0.79 NB 0.77 USAR 0.75 UUUU
-    0.74 CRML 0.62 UAMY 0.62 TMC 0.52 ALM 0.43 (the user's pick, not held to 0.6); strength 0.55 -> 0.49; the theme's rank
-    112 -> 104 of 116, still thin (1 tradable stock), no tier. 31 of 328 group ranks move 1-2 places; no Top / Strong
-    change, no launch added, removed or regraded. The leftover "Mining & Metals" group loses "Turning up" without ALM (it was
-    at exactly 50% over the 21 EMA): ALM, BVN, PPTA, SBSW read group not trending. Playwright: Pre-market button (8) with
-    the boxes cleared; Groups tab: both lines, 5 of 8 stocks shown (TMC, NB, UAMY not; CRML, NB, UAMY get no leader tag:
-    no bars in the scanner). tools/replay.py --regress: no scanner file changed; it prints differences from
-    expected_reads.txt that are on main too (not looked into). Alerts not replayed. No 2-year check.
-  - **Checked after the Dec 23 evening build (4:50 PM ET)**: the day job handed over at 12:30 PM from the commit with the
-    change (a1ff37e), so the build carried it by itself: build.json asof Dec 23; themes.json has the theme with its 8 stocks
-    (no "Rare Earths" left); stocks.json: NB, ALM, UAMY and the others read the theme, UUUU both themes; launch.json (Dec 23):
-    rank 93 of 116, thin, no tier, lines Critical minerals (ALM, TMC) and Rare earths (MP, UUUU, USAR). Page with
-    Playwright on the live files: Pre-market button (8) on the morning's scan, Groups tab both lines (4 stocks shown), no
-    errors. Seen, not this session's: build.json "second source (Alpaca) not read this time".
-  - **Open**: the first real pre-market with the new theme (Thu Dec 24); CRML, NB, UAMY have no leader tag (no bars in the
-    scanner); the alerts were not replayed.
-
-- **Answered Fri Dec 25, no change**: XE's start day Dec 21 not Dec 18 (Dec 18 closed 9.51, under the $10 minimum; a $7
-  start-day minimum was looked at on a copy: START DAYS 142 -> 153, 151 more start days May 2025 - Dec 2026, no worse than
-  the rest; NOT built, the user did not answer); CALX Dec 18 (+2.7%, 13.1% over its low: the move and the 52-week-low
-  tests); RDDT (no alert Dec 18: the rule was 30% then, 109.97 needed, high 109.10; the table shows Dec 18 since the user's
-  20% of Dec 23); KMX was on EP Dec 17 (alert 9:50, list that evening).
-- **LIVE (the user's "go live", Fri Dec 25 ~10:15 AM ET; tested first on the session branch): 1-EP/GAP, an EP OUT OF A
-  CORRECTION is not taken off by the 50 EMA rule in its first 5 sessions.** The user, XE (EP Dec 21 closed 10.39, 2 cents
-  over its 50 EMA; Dec 22 / 23 closed 9.84 / 10.01 under it, over the pre-gap close 9.51; off Dec 23; Dec 24 +7.4%):
-  "stocks coming out of correction could act like that", "isnt making zone it broke out of is better criteria", "not more
-  than 3 closes under 50 ema even that period", "we are only interested in moves happened right after ep.. after that
-  period everything goes by rule".
-  - scanner/run.py ep_correction / ep_protected / ep_exit; settings.json lists ep_correction_sessions 5,
-    ep_correction_max_closes_below_ema50 3. Out of a correction = the day before the gap closed under its 50 EMA, the gap
-    day closes over it. In the 5 sessions after the gap day "2 closes in a row below the 50 EMA" does not take it off while
-    every close since the gap day holds the bottom of the zone it broke out of (radar/epp.py base_zone: the 1-month base or
-    the gap-down area; none: nothing more to hold) and it has at most 3 closes under the 50 EMA. Nothing leaves sooner than
-    before; from session 6 the usual rules. New row fields corr / zone_low / zone_top / zone (latest.json:
-    out_of_correction, zone_*), read once for the rows already on the list. The under-50 EP (Dec 2) is unchanged.
-  - **A first build went further and was corrected before the go live** (the zone as a lasting exit, the 50 EMA rule
-    waiting for 3 closes over it, no time limit: 30 stays ended sooner): the user, "what did you do?".
-  - **Tested**: the real step() replayed Jan 13 - Dec 24 2026 (240 sessions, 2,666 stocks), main's code against the
-    branch: 577 stays on the list, 29 longer (XE still on; ICLR, FTAI 10 more sessions; the other 26 off 1-5 sessions later,
-    about 2% lower, SMCI -14%), 0 sooner; 71.0 -> 71.3 names a day. The evening scan of Dec 24 run on a copy from Dec 23's
-    state: the live list + XE, no other difference. tools/replay.py --regress not affected (no launch.py change). No 2-year
-    check (a list rule). Workbook: the 1-EP/GAP row.
-  - **From the next evening scan (Mon Dec 28)**. XE is off the live list since Dec 23 and does not come back by itself:
-    told the user to add it with "Add to 1-EP/GAP", EP date Dec 21. **To check Mon Dec 28 evening**: the scan runs, the
-    1-EP/GAP rows carry corr, no row leaves that main's rule would have kept.
-
-- **LIVE (the user's "go live", Fri Dec 25 ~1 PM ET; tested first on the session branch): a stock UNDER $10 ON $100M+ A
-  DAY counts for 1-EP/GAP, START DAYS and the EP / START DAY alerts.** The user (ONDS Dec 21 2026: the same EP day as XE at
-  $5.15; XE Dec 18 at $9.51): "for stocks below $10 maybe we put requirement of $70m daily or $100m daily", "all of them"
-  (the list, the table, the alerts), "100 m".
-  - scanner/screens.py standard(low_price=True) for the two EP screens only (settings.json standard
-    low_price_min_dollar_vol_20d_millions 100); scanner/launch.py heavy_noadr / heavy_low, read by list_liquid (start_base,
-    start_watch_of) and ep_watch (at any price; launch.json ep_low_price = its names); radar/alerts.py ep_min_price: the EP /
-    POWER DAY, EARLY and gap-day retest alerts skip their live $10 test for those names. Launches, the watch list, 3-SETUPS,
-    1-UPDAY, 2-POOL, GOB, EP pullbacks and the pre-market NEWS GAP keep $10. No lower price limit (PLUG 2.23, AMC 2.46 came
-    on in the replay): told the user.
-  - **XE's Dec 18 start day is still out**: XE trades about $82M a day; told the user, who chose $100M over $70M.
-  - **Tested**: step() replayed Jan 13 - Dec 24 2026 against main: 13 more 1-EP/GAP adds (10 stocks, all under $10), nothing
-    else. launch.py on the Dec 24 close against main: START DAYS 101 -> 105 (ONDS Dec 18, RIG Dec 18, SKYD Dec 14, BTG Nov
-    27), start watch 328 -> 338, ep_watch 116 -> 128, launches the same 174 rows (trend_start: BB, RGTI gain one, COMP loses
-    Nov 6), latest.json / ep_pullback.json / ep_days.json identical. alerts.find / find_early on a made-up ONDS row (gap
-    +10.5%, 3x): POWER DAY + EARLY with the flag, nothing without it or on main; a $12 stock the same on both.
-    tools/replay.py --regress: identical to main's. No 2-year check (a liquidity number). Workbook: two rows.
-  - **Checked after the picks.yml rebuild (Dec 25 10:28 AM ET)**: launch.json (Dec 24 close) = the tested build: START DAYS
-    105 (ONDS Dec 18 4.68, RIG Dec 18 4.87, SKYD Dec 14 7.74, BTG Nov 27 4.85), start watch 338, ep_watch 128, ep_low_price 18
-    names, launches the same 174.
-  - **To check Mon Dec 28**: the day's EP / START DAY alerts on the under-$10 names; the evening scan (1-EP/GAP).
 
 ## Status at the end of the session "Radar: premarket showing yesterday (Dec 22)" (Tue Dec 22 - Wed Dec 23 2026; session_01PkbDamEgnP9RDCirMcdSqZ)
 
@@ -693,6 +713,11 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- 1-EP/GAP's first 5 sessions for an EP out of a correction, and under $10 on $100M+ a day for 1-EP/GAP, START DAYS and
+  the EP / START DAY alerts (both live Dec 25); the Rare Earths & Critical Minerals theme (live Dec 23): first checks Mon
+  Dec 28 after the close (two check-ins set); open: XE back on the list by the user's hand add, XE's Dec 18 start day at
+  $70M, no lower price limit, the under-50 EP, XE's zone against the user's chart ["Radar: portal health check (Dec 23)",
+  above].
 - The second price source (Alpaca), Yahoo's earnings calendar by day, the close job's two guards, close_saved_today,
   the six night start times (live Dec 22-23): first checks Wed Dec 23 4:06 PM (the close save) and Thu Dec 24 morning
   (a night start between midnight and 6:30 AM, else 8:47); open: the read-through (the user's "listing all names in
