@@ -10,7 +10,7 @@ probe_upday.json + latest_dry.json (a test: nothing on main changes; the job's o
 """
 import copy, json, os, subprocess, sys
 
-CASES = [("hc10", {"hc": 10}), ("hc21", {"hc": 21}), ("adr5", {"adr": 5}), ("vol1.5", {"rv": 1.5}),
+CASES = [("chg6", {"chg": 6}), ("hc10", {"hc": 10}), ("hc21", {"hc": 21}), ("adr5", {"adr": 5}), ("vol1.5", {"rv": 1.5}),
          ("yours", {"rv": 1.2, "low52": 20, "hc": 9, "adr": 5})]          # "yours": the numbers on the user's START DAYS screenshot
 J = lambda x: json.dumps(x, sort_keys=True)
 
@@ -28,7 +28,7 @@ def run(root, rule, *extra):
     d = json.load(open(p))
     d.pop("upday_rule", None)
     if rule:
-        d["upday_rule"] = dict({"rv": 1, "low52": 30, "hc": 0, "adr": 4}, **rule)
+        d["upday_rule"] = dict({"chg": 4, "rv": 1, "low52": 30, "hc": 0, "adr": 4}, **rule)
     json.dump(d, open(p, "w"))
     r = sh(sys.executable, os.path.join(root, "scanner", "run.py"), "--bars", "/tmp/bars.json.gz", *extra)
     out = (r.stdout.strip().splitlines() or [""])
@@ -71,7 +71,7 @@ def main():
                  rows_same_but_up_day=J([{k: v for k, v in r.items() if k != "up_day"} for r in rows]) == J(live["lists"]["1-UPDAY"]),
                  other_keys_differ=[k for k in live if k not in ("lists", "upday_rule", "made_at") and J(live[k]) != J(doc.get(k))],
                  counts={k: {str(n): sum(1 for r in rows if (r["up_day"].get(k) or 0) >= n) for n in ns}
-                         for k, ns in (("rel_vol", (1.2, 1.5, 2, 3)), ("vs_low52_pct", (30, 50, 100)), ("hc_days", (5, 9, 10, 21, 42)), ("adr_pct", (4, 5, 6, 8)))},
+                         for k, ns in (("chg_pct", (4, 5, 6, 8, 10)), ("rel_vol", (1.2, 1.5, 2, 3)), ("vs_low52_pct", (30, 50, 100)), ("hc_days", (5, 9, 10, 21, 42)), ("adr_pct", (4, 5, 6, 8)))},
                  sample=[dict(symbol=r["symbol"], section=r.get("section"), why=r.get("why"), up_day=r.get("up_day")) for r in rows[:6]])
         subprocess.run(["cp", "setups/latest.json", "/tmp/latest_dry.json"], check=True)
     json.dump(res, open(out_p, "w"), indent=1)
@@ -85,8 +85,8 @@ def main():
             continue
         st, doc = lists_of(".")
         rows = {r["symbol"]: r for r in doc["lists"]["1-UPDAY"]}
-        R = dict({"rv": 1, "low52": 30, "hc": 0, "adr": 4}, **rule)
-        ok = lambda u: (u["rel_vol"] or 0) >= R["rv"] and (u["vs_low52_pct"] or 0) >= R["low52"] and (u["hc_days"] or 0) >= R["hc"]
+        R = dict({"chg": 4, "rv": 1, "low52": 30, "hc": 0, "adr": 4}, **rule)
+        ok = lambda u: (u["chg_pct"] or 0) >= R["chg"] - 0.05 and (u["rel_vol"] or 0) >= R["rv"] - 0.005 and (u["vs_low52_pct"] or 0) >= R["low52"] and (u["hc_days"] or 0) >= R["hc"]
         e.update(rows=len(rows), upday_rule=doc.get("upday_rule"), state_rule=st.get("upday_rule"),
                  left=sorted(s for s in base_rows if s not in rows), came=sorted(s for s in rows if s not in base_rows),
                  moved={s: [base_rows[s]["section"], rows[s]["section"], rows[s].get("why")] for s in sorted(rows) if s in base_rows and rows[s]["section"] != base_rows[s]["section"]},
@@ -104,7 +104,7 @@ def main():
     if rc == 0:
         st, doc = lists_of(".")
         rows = doc["lists"]["1-UPDAY"]
-        R = dict({"rv": 1, "low52": 30, "hc": 0, "adr": 4}, **rule)
+        R = dict({"chg": 4, "rv": 1, "low52": 30, "hc": 0, "adr": 4}, **rule)
         e.update(rows=len(rows), rows_without_numbers=res["same"].get("counts", {}).get("1-UPDAY"),
                  rows_not_meeting_rule=[[r["symbol"], r["up_day"]] for r in rows if not ((r["up_day"]["rel_vol"] or 0) >= R["rv"] and (r["up_day"]["vs_low52_pct"] or 0) >= R["low52"]
                                                                                        and (r["up_day"]["hc_days"] or 0) >= R["hc"] and ((r["up_day"]["adr_pct"] or 0) >= R["adr"]))][:15])
