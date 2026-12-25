@@ -284,8 +284,10 @@ alone.
     Nov 6), latest.json / ep_pullback.json / ep_days.json identical. alerts.find / find_early on a made-up ONDS row (gap
     +10.5%, 3x): POWER DAY + EARLY with the flag, nothing without it or on main; a $12 stock the same on both.
     tools/replay.py --regress: identical to main's. No 2-year check (a liquidity number). Workbook: two rows.
-  - **To check Mon Dec 28**: launch.json carries ep_low_price after the picks.yml rebuild; the day's alerts on those names;
-    the evening scan.
+  - **Checked after the picks.yml rebuild (Dec 25 10:28 AM ET)**: launch.json (Dec 24 close) = the tested build: START DAYS
+    105 (ONDS Dec 18 4.68, RIG Dec 18 4.87, SKYD Dec 14 7.74, BTG Nov 27 4.85), start watch 338, ep_watch 128, ep_low_price 18
+    names, launches the same 174.
+  - **To check Mon Dec 28**: the day's EP / START DAY alerts on the under-$10 names; the evening scan (1-EP/GAP).
 
 ## Status at the end of the session "Radar: premarket showing yesterday (Dec 22)" (Tue Dec 22 - Wed Dec 23 2026; session_01PkbDamEgnP9RDCirMcdSqZ)
 
