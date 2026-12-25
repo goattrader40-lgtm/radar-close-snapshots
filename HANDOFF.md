@@ -89,14 +89,37 @@ alone.
     identical; state.json 54 held; the TradingView file has CHTR. Page with Playwright on the live files: "GOB (22)",
     CHTR's row, 12 rows "the day after it broke it", the rules box sentence, no page errors.
   - No 2-year check (a list rule), no Launches rebuild.
+- **The user after that go live: "tem not a gob at all", "same ftai.not enouhg close above..come on you know rules of
+  GOB... SHOW ME GOB RULES", "YOU LOOK LIKE CHANGED SETTINGS WITHOUT MY APPROVAL", "YOU MISSING A LOT,YOU CHANGED IT..GOB
+  DAY HAS OT HAVE ENOUGH VOLUME + GAP +PLUST PERCENTAGE CLOSE".** Answered with the rules as a table: GOB never had a
+  volume, gap-size or close-% number (Dec 19: "1#no volume requirement", any close over the base high); the day-after
+  case let more names reach those loose rules (TEM Dec 21: gap +3.3%, closed +5.2% on 0.93x, back at 66.57 under its base
+  high 67; FTAI Dec 21: gap +1.1%, +1.8% on 0.76x). A "shelf under the high" test was offered for TEM (not the user's
+  reason, not built). The user sees a GOB day as a smaller EP.
+- **LIVE (the user: "if you do 5% change would that help?", "and do volume over 1x", "ok tell me wha tyou doing before
+  anything" -> the plan -> "what test?do the change"; Fri Dec 25 1:14 PM ET; main 81fcbbc; built on the session branch,
+  rehearsed on a copy, then pushed): a GOB day closes UP 5%+ on VOLUME OVER 1x.** scanner/settings.json "GAP OUT OF BASE"
+  close_chg_pct 5, rel_vol_over 1; scanner/screens.py gap_base: the gap day's close vs the day before at or over 5%, its
+  volume over 1x the 20-day average (relvol, the 1-EP/GAP measure; a half day is not scaled). Both GOB cases (the first
+  day, the day after the breakout). No gap size. Rows carry day_chg_pct / day_rel_vol and Why reads "gap +4.6%, closed
+  +11.5% on 1.8x, opened ..." (scanner/run.py). docs/index.html: the tooltip, the rules box (from the settings), the list
+  note. Workbook: the GOB row.
+  - **Checked** (the rehearsal of the list run on a copy, then the real run: scanner.yml lists_only=1, run 51827562040,
+    main b144c51, 1:20 PM ET): GOB 22 -> 14 shown (CHTR, CDNA, KOD, SHAZ, SITM, VIAV, RMBS, WDC, FLEX, MTSI, ANET, ANRO,
+    AXON, RBRK), 54 -> 43 held. Off for the close: FTAI +1.8%, PRIM +2.6%, ILMN +2.9%, ATEN +3.4%, OLLI +3.5%, P +4.8%;
+    for the volume: TEM 0.93x, SANM 0.86x; held and hidden names off: CDW, MIR, NRG. The four lists identical row for
+    row (71 / 159 / 279 / 121), state.json's other keys the same. CSCO Dec 3 (+7.5% on 1.45x) passes both numbers.
+  - Small gaps stay with a strong close: AXON +1.7% (+6.3% on 2.2x), RBRK +2.1%, ANRO +2.5%: no gap size (a 3% gap
+    minimum was offered with 1.2x and 4%: the user chose 5% and over 1x, no gap number).
+  - No 2-year check (a list rule), no Launches rebuild, tools/replay.py --regress not run again (no launch.py change).
 - **Not covered / open**:
   - No GOB row has its Resistance until the next evening scan (Mon Dec 28): a run by hand does not add it (the 10 old
     rows had already lost it in the morning's runs by hand of the other sessions).
-  - Small gaps come on (AXON +1.7%, FTAI and PRIM +1.1%): GOB has no gap size (the user's rule); told the user.
+  - GOB has no gap size: AXON +1.7%, RBRK +2.1%, ANRO +2.5% are on with a 5%+ close on volume over 1x; told the user.
   - Only the day right after the breakout counts (a gap 2+ days after it does not); a base high 1-4 sessions old with
     no breakout day before it stays out (QLYS Dec 3, RPD Dec 3, TENB Dec 3 in the "no 5-session test" run).
   - The rule behind the GOB tag on the user's TradingView chart was not found.
-- **First thing to check (Mon Dec 28 evening)**: the scan keeps the 54 held names by the rules (GOB count, CHTR's row,
+- **First thing to check (Mon Dec 28 evening)**: the scan keeps the 43 held names by the rules (GOB count, CHTR's row,
   Resistance on the new rows), and the day's new GOB rows read right ("the day after it broke it" where it applies).
 
 ## Status at the end of the session "Radar: premarket scanner acting up (Dec 24)" (Thu Dec 24 - Fri Dec 25 2026; session_01PkbDai1GoQooQ9EtiJfgTA)
@@ -666,8 +689,8 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
-- GOB takes the gap of the day after the breakout (live Dec 25, CHTR Dec 8): first evening scan Mon Dec 28 (the 54 held
-  names, CHTR's row, Resistance back on the GOB rows); small gaps of 1-2% come on (no gap size: the user's rule).
+- GOB (live Dec 25): the gap of the day after the breakout counts (CHTR Dec 8), and a GOB day closes up 5%+ on volume
+  over 1x: first evening scan Mon Dec 28 (the 43 held names, CHTR's row, Resistance back on the GOB rows); no gap size.
 - The pre-market scans' Alpaca backup (live Dec 24): first real use Mon Dec 28 7:00 AM; the START DAYS numbers (highest
   close of N days, ADR, day change) and 1-UPDAY's five numbers (live Dec 25): the first Save of each to check; open:
   reclaim starts under the highest-close number, Yahoo refusing every request, the stale-day line on the Pre-market tab
