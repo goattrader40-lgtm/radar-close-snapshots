@@ -234,7 +234,24 @@ STATUS = {2: "Leading", 1: "Turning up", 0: "Not trending"}
 # your volume when it is higher). AVGO Dec 11 2026 (+8.7% on 1.9x, 350.80 over its 21 EMA 327.13, 26.2% over its low 278.00):
 # no start day at 30%, a start day at 25%
 L.update(list_start_rv=L["start_rv"], list_start_low52=L["min_above_low52"])
+# TWO MORE NUMBERS OF YOURS (the user, Dec 25 2026: "add box where i can choose over how many days highest closing.(if i
+# choose 10 day,means it has to close or be at that time above 10 day highest closing) ... it has to be true that time for
+# liver alert,and endf day tog et to wl"; "and add tee adr% above as well so i can decide myself"), saved with the two above
+# (picks.json start_rule {rv, low52, hc, adr}) and read the same way, for the same things only:
+#   list_start_hc  N sessions (0 = off, the start): the start day closes OVER the highest close of the N sessions before
+#                  it; the START DAY alert needs the live price over the highest close of the last N sessions (start_watch
+#                  [10]). A reclaim start too (it is read through the same tests).
+#   list_start_adr your ADR minimum in place of the 4% (None = the launch minimum, LIQ min_adr), on the same number as every
+#                  list: the highest 20-day ADR of the last 63 sessions (adr_look). A $1T+ company keeps its 3.5% unless
+#                  your number is lower.
+L.update(list_start_hc=0, list_start_adr=None)
 LIST_RULE = [False]         # True while the START DAYS list is read with numbers that differ from the rule's (list_rule)
+
+
+def list_rule_differs():
+    """your START DAYS numbers are not the rule's own (0.8x, 30%, no highest-close test, the launch ADR minimum)"""
+    return bool((L["list_start_rv"], L["list_start_low52"]) != (L["start_rv"], L["min_above_low52"]) or L.get("list_start_hc")
+                or (L.get("list_start_adr") is not None and L["list_start_adr"] != LIQ["min_adr"]))
 
 
 def list_rule(fn):
@@ -242,7 +259,7 @@ def list_rule(fn):
     With the rule's own numbers nothing changes (the same tests, the same cache)"""
     def run_(*a, **k):
         was = LIST_RULE[0]
-        LIST_RULE[0] = (L["list_start_rv"], L["list_start_low52"]) != (L["start_rv"], L["min_above_low52"])
+        LIST_RULE[0] = list_rule_differs()
         try:
             return fn(*a, **k)
         finally:
@@ -252,8 +269,9 @@ def list_rule(fn):
 
 
 def start_rule_of(path):
-    """your START DAYS numbers (setups/picks.json "start_rule": {"rv": 0.8, "low52": 30}), or {} (none saved, unreadable, or a
-    number out of range: the rule's numbers then). rv 0.1 to 20 (x the 20-day average), low52 0 to 500 (% over the 52-week low)"""
+    """your START DAYS numbers (setups/picks.json "start_rule": {"rv": 0.8, "low52": 30, "hc": 10, "adr": 4}), or {} (none
+    saved, unreadable, or a number out of range: the rule's numbers then). rv 0.1 to 20 (x the 20-day average), low52 0 to 500
+    (% over the 52-week low), hc 0 to 252 (sessions of the highest close to close over; 0 = off), adr 1 to 30 (ADR %)"""
     try:
         r = json.load(open(path)).get("start_rule") or {}
         out = {}
@@ -261,6 +279,10 @@ def start_rule_of(path):
             out["list_start_rv"] = float(r["rv"])
         if isinstance(r.get("low52"), (int, float)) and not isinstance(r.get("low52"), bool) and 0 <= r["low52"] <= 500:
             out["list_start_low52"] = float(r["low52"])
+        if isinstance(r.get("hc"), (int, float)) and not isinstance(r.get("hc"), bool) and 0 <= r["hc"] <= 252:
+            out["list_start_hc"] = int(round(r["hc"]))
+        if isinstance(r.get("adr"), (int, float)) and not isinstance(r.get("adr"), bool) and 1 <= r["adr"] <= 30:
+            out["list_start_adr"] = float(r["adr"])
         return out
     except Exception:
         return {}
@@ -363,6 +385,7 @@ class Arr:
         self.liquid20 = self.liq_noadr & (st.adr >= LQ.get("rank_min_adr", LQ["min_adr"]))   # on today's 20-day ADR, 3.5%: the group ranking keeps this one
         adr_hi = np.array([np.nanmax(st.adr[max(0, i - L["adr_look"] + 1):i + 1]) if not np.isnan(st.adr[max(0, i - L["adr_look"] + 1):i + 1]).all() else np.nan for i in range(n)])
         self.liquid = self.liq_noadr & (adr_hi >= ma)                       # adr_look: the highest ADR of the last 63 sessions
+        self.adr_hi, self.adr_min, self.big = adr_hi, ma, big               # for your START DAYS ADR number (list_liquid)
         # liquid but for its price: the EP / power-day alert also watches a stock just under the price minimum, its $10 is
         # checked on the live price (the user, Nov 21 2026: POET closed 8.59 on Apr 20 2026, 10.25 on its EP day)
         self.liq_nopx = np.array([avgv20[i] >= LQ["min_avg_vol_20d"] and dv20[i] >= LQ["min_dollar_vol_20d_millions"] for i in range(n)]) & (adr_hi >= ma)
@@ -500,6 +523,15 @@ class Arr:
         c, n = self.st.c, L["start_down_look"]
         return bool(i >= n + 2 and sum(1 for k in range(i - n, i) if c[k] < self.e21[k]) >= L["start_down"] and self.e21[i - 1] < self.e21[i - 1 - n])
 
+    def list_liquid(self, i):
+        """liquid, for the START DAYS list: with your ADR number (list_start_adr; the user, Dec 25 2026) in place of the 4%
+        while that list is read, on the same highest 20-day ADR of the last 63 sessions; a $1T+ company keeps its 3.5% unless
+        your number is lower. No number saved, or the list not being read: the plain launch test"""
+        x = L.get("list_start_adr")
+        if not LIST_RULE[0] or x is None:
+            return bool(self.liquid[i])
+        return bool(self.liq_noadr[i] and self.adr_hi[i] >= (min(x, self.adr_min) if self.big else x))
+
     def start_base(self, i):
         """the start day's own tests but "after a downtrend" (start_down): liquid, the volume, the day before under the 21 or the
         50 EMA, the close over the 21 EMA, no violent red candle in the way, 30% over the 52-week low, the move"""
@@ -512,8 +544,11 @@ class Arr:
         n = L["start_down_look"]
         # the volume and the % over the 52-week low: the rule's (0.8x, 30%), or your START DAYS numbers while that list is read
         rv_min, low_min = (L["list_start_rv"], L["list_start_low52"]) if LIST_RULE[0] else (L["start_rv"], L["min_above_low52"])
-        ok = bool(i >= max(self.start, n + 2) and self.liquid[i] and self.rv_start[i] >= rv_min
+        # your highest-close number (list_start_hc; the user, Dec 25 2026): over the highest close of the hc sessions before
+        hc = int(L.get("list_start_hc") or 0) if LIST_RULE[0] else 0
+        ok = bool(i >= max(self.start, n + 2) and self.list_liquid(i) and self.rv_start[i] >= rv_min
                   and (c[i - 1] < self.e21[i - 1] or c[i - 1] < self.e50[i - 1]) and c[i] > self.e21[i]
+                  and (not hc or (i >= hc and c[i] > c[i - hc:i].max()))
                   and not self.red_inside(i)
                   # your 30% rule holds for a start day too (the user, Nov 15 2026: "30% rule is the point, we are not interested
                   # in any stock close to their 52 week low; it can be below the day before but to get alerted and to get to
@@ -1823,12 +1858,14 @@ def start_watch_of(a, i):
     """for the phone alert (radar/alerts.py find_start): what a start day TOMORROW needs from today's close (bar i), or None when
     tomorrow cannot be one: [21 EMA, 50 EMA, ADR %, the high a violent red candle of the last 5 sessions leaves to clear (0 = none),
     under the 200 SMA, lower highs of a reset (0 = none), the last lower high, the first start (False: only the reset start alerts),
-    the RECLAIM START's failed start "2026-11-09, failed 2026-11-20" (None: a start after a downtrend)]"""
+    the RECLAIM START's failed start "2026-11-09, failed 2026-11-20" (None: a start after a downtrend), the highest close of
+    the last list_start_hc sessions, today's included (None: no such number saved; the user, Dec 25 2026)]"""
     st = a.st
     c = st.c
     n = L["start_down_look"]
-    if i < max(a.start, n + 2) or not a.liquid[i] or not (c[i] < a.e21[i] or c[i] < a.e50[i]):
+    if i < max(a.start, n + 2) or not a.list_liquid(i) or not (c[i] < a.e21[i] or c[i] < a.e50[i]):
         return None
+    hc = int(L.get("list_start_hc") or 0) if LIST_RULE[0] else 0
     rc = None
     if sum(1 for k in range(i - n + 1, i + 1) if c[k] < a.e21[k]) < L["start_down"] or not a.e21[i] < a.e21[i - n]:
         # no downtrend: a RECLAIM START tomorrow (the user, Dec 3 2026, option A): today closed under the 21 EMA within
@@ -1843,7 +1880,8 @@ def start_watch_of(a, i):
     if not first and not rb:            # after an earlier start only the reset start still alerts (AMD Sep 4 -> Sep 8 2026)
         return None
     red = max([st.h[d] for d in range(max(1, i + 1 - L["red_look"]), i + 1) if a.chg[d] <= -L["red_adr"] * _adr(st, d)], default=0)
-    return [fnum(a.e21[i]), fnum(a.e50[i]), fnum(_adr(st, i), 1), fnum(red), bool(c[i] <= a.s200[i]), rb[1] if rb else 0, fnum(st.h[rb[4]]) if rb else None, first, rc]
+    return [fnum(a.e21[i]), fnum(a.e50[i]), fnum(_adr(st, i), 1), fnum(red), bool(c[i] <= a.s200[i]), rb[1] if rb else 0, fnum(st.h[rb[4]]) if rb else None, first, rc,
+            fnum(c[max(0, i - hc + 1):i + 1].max()) if hc else None]
 
 
 def whiplash(a, i):
@@ -4396,6 +4434,14 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
         d.update(start_fields(a, k, "date"))
         # the start day's close vs the 52-week low of that day, for the table's column and its box (the user, Dec 21 2026)
         d["date_vs_low52_pct"] = fnum(100 * (st.c[k] / st.low52[k] - 1), 1) if st.low52[k] > 0 else None
+        # for the two boxes of Dec 25 2026: how many sessions back the start day's close is the highest close (it closed over
+        # the highest close of that many sessions before it; counted to 252), and the ADR the rule tests on the start day
+        # (the highest 20-day ADR of the last 63 sessions; the ADR column is today's)
+        hb = 0
+        while hb < 252 and k - hb - 1 >= 0 and st.c[k - hb - 1] < st.c[k]:
+            hb += 1
+        d["date_hc_days"] = hb
+        d["date_adr_pct"] = fnum(a.adr_hi[k], 1) if a.adr_hi[k] == a.adr_hi[k] else None
         # a RECLAIM START (the user, Dec 3 2026: "makes sense we could have status for it showing its reclaim start to
         # differentiate it"): the failed start it follows, for the status on the page
         f_ = reclaim_of(a, k)
@@ -4413,7 +4459,7 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
             continue
         w_ = start_watch_of(a, i)
         if w_:
-            start_watch[s] = w_[:8] + [run.tv_symbol(s, a.st.exchange)] + w_[8:]    # [9] = the reclaim start's failed start (radar/alerts.py find_start)
+            start_watch[s] = w_[:8] + [run.tv_symbol(s, a.st.exchange)] + w_[8:]    # [9] = the reclaim start's failed start, [10] = your highest-close level (radar/alerts.py find_start)
     # the falling ranges a list stock (on the list or off it, waiting) could break tomorrow, for the phone alert
     range_watch = {}
     for s in {r["symbol"] for r in rows} | {x[0] for x in off_watch}:
@@ -4539,8 +4585,9 @@ def main():
     ENTRY = a.entry
     if a.picks:                                  # your START DAYS numbers (the boxes over the table), before anything reads the list
         L.update(start_rule_of(a.picks))
-        print("START DAYS numbers: volume", L["list_start_rv"], "x,", L["list_start_low52"], "% over the 52-week low",
-              "" if (L["list_start_rv"], L["list_start_low52"]) != (L["start_rv"], L["min_above_low52"]) else "(the rule's)")
+        print("START DAYS numbers: volume", L["list_start_rv"], "x,", L["list_start_low52"], "% over the 52-week low,",
+              "over the highest close of", L["list_start_hc"], "sessions (0 = off), ADR", L["list_start_adr"] if L["list_start_adr"] is not None else "the launch minimum",
+              "" if list_rule_differs() else "(the rule's)")
     A, groups, GS, cal, S = load(a.bars, a.stocks)
     RES_A.update(A)
     s3 = None
