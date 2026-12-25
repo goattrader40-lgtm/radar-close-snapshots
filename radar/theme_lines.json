@@ -9,8 +9,12 @@
   "Space": {
     "Launch": "RKLB FLY SPCX",
     "Spacecraft & lunar": "MDA LUNR RDW VOYG",
-    "Satellite communications": "VSAT IRDM ASTS ECHO",
+    "Satellite communications": "VSAT IRDM ASTS ECHO GSAT",
     "Earth imaging": "PL BKSY"
+  },
+  "Telecom": {
+    "Carriers": "T VZ TMUS BCE RCI TU",
+    "Cable & broadband": "CMCSA CHTR"
   },
   "Aerospace & Defense": {
     "Defense primes": "LMT NOC GD HII RTX",
