@@ -1,6 +1,6 @@
 {
- "date": "2026-12-23",
- "made_at": "2026-12-23T16:36:50-05:00",
+ "date": "2026-12-24",
+ "made_at": "2026-12-24T16:36:41-05:00",
  "rules": {
   "up_days": 3,
   "gain3_pct": 50.0,
@@ -13,7 +13,56 @@
   "reentry": true,
   "max_gap_need_pct": 150.0
  },
- "rows": {},
+ "rows": {
+  "JUNS": {
+   "tv": "NASDAQ:JUNS",
+   "name": "Jupiter Neurosciences, Inc. Common Stock",
+   "close": 3.91,
+   "gain3": 81.9,
+   "up_days": 3,
+   "dvol_m": 114.7,
+   "lo20": 0.572,
+   "run20": 583.6,
+   "need_open": 5.0,
+   "gap_need": 27.9
+  },
+  "SGLY": {
+   "tv": "NASDAQ:SGLY",
+   "name": "Compower Ltd. Common Stock",
+   "close": 4.24,
+   "gain3": 165.0,
+   "up_days": 3,
+   "dvol_m": 141.4,
+   "lo20": 1.6,
+   "run20": 165.0,
+   "need_open": 5.0,
+   "gap_need": 17.9
+  },
+  "EHGO": {
+   "tv": "NASDAQ:EHGO",
+   "name": "Eshallgo International Inc Class A Ordinary Shares",
+   "close": 3.44,
+   "gain3": 149.3,
+   "up_days": 3,
+   "dvol_m": 66.6,
+   "lo20": 1.38,
+   "run20": 149.3,
+   "need_open": 5.0,
+   "gap_need": 45.3
+  },
+  "NUCL": {
+   "tv": "NASDAQ:NUCL",
+   "name": "Eagle Nuclear Energy Corp. Common stock",
+   "close": 3.54,
+   "gain3": 72.7,
+   "up_days": 4,
+   "dvol_m": 28.6,
+   "lo20": 1.91,
+   "run20": 85.3,
+   "need_open": 5.0,
+   "gap_need": 41.2
+  }
+ },
  "shorts": [],
  "blowoff_rules": {
   "up_days": 3,
@@ -24,17 +73,6 @@
   "max_rows": 15,
   "last_entry_min": 360
  },
- "blowoff": {
-  "ALM": {
-   "tv": "NASDAQ:ALM",
-   "name": "Almonty Industries Inc. Common Shares",
-   "close": 9.21,
-   "high": 9.72,
-   "day_pct": 10.3,
-   "up_days": 3,
-   "dvol_m": 173.7,
-   "dvol_x": 3.4
-  }
- },
- "stocks": 5320
+ "blowoff": {},
+ "stocks": 5260
 }
