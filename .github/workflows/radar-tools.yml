@@ -52,6 +52,23 @@ jobs:
           RADAR_TEST_HOLE="${CMD#holetest }" python3 scanner/fetch.py /tmp/bars.json.gz
           python3 -c "import gzip, json; d = json.load(gzip.open('/tmp/bars.json.gz', 'rt')); json.dump({'saved_at': d['saved_at'], 'stocks': len(d['bars']), 'holes': d['holes']}, open('/tmp/hole_test.json', 'w'), indent=1)"
           python3 radar/publish.py "missing-close guard test" /tmp/hole_test.json
+      - name: The START DAYS list with your numbers changed, dry (tools/startrule_dry.py; test only; "startrule" -> radar-data probe_startrule.json)
+        if: startsWith(inputs.cmd, 'startrule')
+        env:
+          CMD: ${{ inputs.cmd }}
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        run: |
+          git config user.name "radar-bot"; git config user.email "radar-bot@users.noreply.github.com"
+          pip install --quiet numba numpy pandas
+          python3 scanner/fetch.py /tmp/bars.json.gz
+          git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data
+          mkdir -p /tmp/rd && for f in stocks gradelog live; do git show origin/radar-data:$f.json > /tmp/rd/$f.json; done
+          if [ "$CMD" = "startrule same" ]; then   # main's code next to this branch's, on the same bars -> probe_startrule_same.json
+            git fetch -q --depth 1 origin +refs/heads/main:refs/remotes/origin/main && mkdir -p /tmp/mainsrc && git archive origin/main scanner radar setups | tar -x -C /tmp/mainsrc
+            python3 tools/startrule_dry.py /tmp/probe_startrule_same.json same && python3 radar/publish.py "start days rule: same as main" /tmp/probe_startrule_same.json; exit 0
+          fi
+          python3 tools/startrule_dry.py /tmp/probe_startrule.json && cp /tmp/launch_base.json /tmp/launch_dry.json && python3 radar/publish.py "start days rule dry run" /tmp/probe_startrule.json /tmp/launch_dry.json
       - name: The earnings call reader (radar/calltext.py; test only; "calltext SYM ..." -> radar-data probe_calls.json)
         if: startsWith(inputs.cmd, 'calltext ')
         env:
