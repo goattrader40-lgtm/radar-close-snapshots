@@ -230,8 +230,12 @@ Triggered today / Ready (the trigger within 0.7 ADR) / Setting up, from the Laun
 
 ## GOB
 
-- **2026-12-17**: ANRO, MTSI, RMBS, SHAZ, SITM, VIAV
+- **2026-12-21**: FTAI, PRIM, RBRK, TEM
+- **2026-12-18**: AXON
+- **2026-12-17**: ANET, ANRO, FLEX, ILMN, MTSI, P, RMBS, SHAZ, SITM, VIAV, WDC
 - **2026-12-16**: SANM
+- **2026-12-08**: CHTR
 - **2026-11-11**: ATEN
 - **2026-09-28**: KOD
+- **2026-09-22**: OLLI
 - **2026-07-31**: CDNA
