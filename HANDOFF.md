@@ -111,7 +111,7 @@ alone.
   Sep 8): the 90-session window moved one day, Aug 18 fell out and the top became Aug 26. A "BREAKOUT of its falling
   range" alert for XE over 10.87 can fire on Dec 28 by the code as it is.
 
-## Status at the end of the session "Radar: premarket scanner acting up (Dec 24)" (Thu Dec 24 2026; session_01PkbDai1GoQooQ9EtiJfgTA; in progress)
+## Status at the end of the session "Radar: premarket scanner acting up (Dec 24)" (Thu Dec 24 - Fri Dec 25 2026; session_01PkbDai1GoQooQ9EtiJfgTA; in progress)
 
 - **Asked (Thu Dec 24, 9:27 AM ET, a half day)**: "premarket scanner acting up again".
 - **Cause**: Yahoo's 5-minute chart had no bars of Dec 24 until the 9:30 open (at 9:29 it still ended Dec 23 7:55 PM;
@@ -142,6 +142,27 @@ alone.
     the branch only; main's premarket/latest.json is still Dec 23's).
   - No rule, threshold, alert or Launches change: no 2-year check, no Launches rebuild, the agreed examples not
     replayed (no scanner or alert file changed). Workbook: the P1 "Prices" row.
+- **Asked (Dec 24 11:45 AM, "and?")**: the two proposals under "Not covered / open" (stop asking Yahoo after the first
+  failures; a stale-day line on the Pre-market tab) were offered again: no answer, not built.
+- **Asked (Fri Dec 25): "why asts/xe/onds didnt qualify for ep recently". Answered, no change.** ASTS and XE did come on
+  1-EP/GAP on Mon Dec 21. ASTS: gap +15.5%, 3.5x, closed 32.83 under its 50 EMA 34.20 by the under-50 rule (over its
+  1-month closing high 30.39); off Dec 24 on a close of 27.83 under the pre-gap close 28.12 (the gap given back). XE: gap
+  +11.1%, 2.9x, closed 10.39; off Dec 23 on 2 closes under the 50 EMA (9.84, 10.01 for 10.35); back on 2-POOL and
+  3-SETUPS Ready Dec 24 (10.75; inner base 11.32). ONDS Dec 21: gap +10.5%, closed 5.15: under $10 and 1.8x for 2x.
+  Offered: say which exit was too early; no answer.
+- **LIVE (the user's "ok" = the test, then "go live", Fri Dec 25; tested first on the session branch): view-only filters
+  on the Start days table.** The user: "i want to be able to filter start day wl. by their rvol that start day, their
+  advancement percentage that dya and etc". docs/index.html: a second row "View only" under the two numbers of Dec 21:
+  Start day % >= (date_chg_pct), Gap >= %, ADR >= %, tick boxes Over 21D high (date_vs_hc21_pct > 0) and Over the 200 SMA
+  (date_vs_200_pct > 0), Clear; kept in the browser (radar-sd-flt); the count and the TradingView download follow. No
+  Save, no rule: the list, 3-SETUPS and the START DAY alert are unchanged.
+  - **Tested** (Playwright on the Dec 24 list, 142 rows; each count = the count from launch.json): % >= 8 80, % >= 10 50,
+    gap >= 5 44, ADR >= 8 11, over 21D high 32, over the 200 SMA 57, with % >= 6 43, with Vol >= 1.5x 23 (the download
+    23 tickers); Clear back to 142; a reload keeps the numbers; boxes empty = main's table (142 rows, the same order); a
+    390 px screen; 1-EP/GAP still draws; no page errors. Workbook: the Start days view filters row. No scan, alert or
+    Launches change: no 2-year check, no Launches rebuild.
+  - Not asked: making one of them the list's saved rule (as Vol and the 52-week low are) would touch 3-SETUPS and the
+    START DAY alert: explain first.
 - **Not covered / open**:
   - Yahoo refusing every request (errors, not an answer without bars): each stock is retried for 20 seconds, the scan
     would be too slow to help. To propose: stop asking Yahoo after the first failures.
