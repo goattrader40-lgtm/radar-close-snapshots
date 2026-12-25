@@ -913,6 +913,15 @@
         <button class="tgr-lite" id="wl-add-go" type="button">Add</button>
       </div>
       <p class="tgr-note" id="wl-add-note" hidden></p>
+      <div class="tgr-bar" id="wl-up-bar" hidden>
+        <label class="tgr-f" title="The up day's own volume vs its 20-day average. Typing a number shows at once only the up days at or over it. Empty = the list's rule, shown in grey. Save makes your number the list's rule">Up day Vol ≥ <input class="tgr-num" type="number" inputmode="decimal" step="0.1" min="0" id="wl-up-rv" aria-label="Minimum volume of the up day, times its 20-day average"> ×</label>
+        <label class="tgr-f" title="How far the up day closed over the 52-week low of that day. Typing a number shows at once only the up days at or over it. Empty = the list's rule, shown in grey">Over 52W low ≥ <input class="tgr-num" type="number" inputmode="decimal" step="1" min="0" id="wl-up-low" aria-label="Minimum % of the up day's close over the 52-week low"> %</label>
+        <label class="tgr-f" title="The up day has to close over the highest close of this many sessions before it (10 = over its 10-day highest close, 21 = 1 month). Typing a number shows at once only the up days that did. Empty = the list's rule, shown in grey; 0 = no such test">Over highest close of <input class="tgr-num" type="number" inputmode="numeric" step="1" min="0" max="252" id="wl-up-hc" aria-label="Sessions of the highest close the up day has to close over"> days</label>
+        <label class="tgr-f" title="The ADR minimum of this list (4% until you change it), on the stock's 20-day ADR on the up day. Typing a number shows at once only the up days at or over it. A $1T+ company keeps its 3.5% unless your number is lower">ADR ≥ <input class="tgr-num" type="number" inputmode="decimal" step="0.5" min="0" id="wl-up-adr" aria-label="Minimum ADR % of the list"> %</label>
+        <button class="tgr-lite" id="wl-up-save" type="button" hidden title="Makes the numbers in the boxes the 1-UPDAY rule on every device. It applies at the next evening scan: new up days are listed with it, and the rows already on the list are read again with it (the ones that do not meet it leave). Only 1-UPDAY and what reads it (3-SETUPS, TREND): 1-EP/GAP, 2-POOL, START DAYS and Launches keep their own rules">Save as the list's rule</button>
+        <span class="tgr-lbl" id="wl-up-cnt"></span>
+      </div>
+      <p class="tgr-note" id="wl-up-rule" hidden></p>
       <p class="tgr-note" id="wl-note"></p>
       <details class="tgr-legend" id="wl-rules-box" open>
         <summary id="wl-rules-sum">The rules of this list</summary>
@@ -3956,9 +3965,10 @@ defCalc('industry_perf', {
       if (opt && opt.addList) { doc.added_lists = doc.added_lists || {}; const al = (doc.added_lists[opt.addList.list] = doc.added_lists[opt.addList.list] || {}); al[sym] = { date: opt.addList.date, at: opt.addList.at }; }
       if (opt && opt.removeStart) { doc.removed_starts = doc.removed_starts || {}; doc.removed_starts[sym] = { date: opt.removeStart, at: nyIso() }; }
       if (opt && opt.startRule) doc.start_rule = { rv: opt.startRule.rv, low52: opt.startRule.low52, hc: opt.startRule.hc, adr: opt.startRule.adr, at: nyIso() };     /* your START DAYS numbers (the boxes over that table) */
+      if (opt && opt.upRule) doc.upday_rule = { rv: opt.upRule.rv, low52: opt.upRule.low52, hc: opt.upRule.hc, adr: opt.upRule.adr, at: nyIso() };     /* your 1-UPDAY numbers (the boxes over that table; the evening scan reads them) */
       if (opt && opt.removeHve) { doc.removed_hve = doc.removed_hve || {}; doc.removed_hve[sym] = { date: opt.removeHve, at: nyIso() }; }
       if (opt && opt.removeTrend !== undefined) { doc.removed_trend = doc.removed_trend || {}; doc.removed_trend[sym] = { added: opt.removeTrend, at: nyIso() }; }
-      const body = { message: (opt && opt.startRule ? 'Start days rule: Vol ' + opt.startRule.rv + 'x, ' + opt.startRule.low52 + '% over the 52-week low, highest close ' + (opt.startRule.hc ? opt.startRule.hc + ' days' : 'off') + ', ADR ' + opt.startRule.adr + '%' : opt && opt.addList ? 'Add ' + sym + ' to ' + opt.addList.list + ' from ' + opt.addList.date : opt && opt.removeHve ? 'Remove ' + sym + ' from HVE' : opt && opt.removeStart ? 'Remove ' + sym + ' from Start days' : opt && opt.removeList ? 'Remove ' + sym + ' from ' + opt.removeList.list : opt && opt.removeTrend !== undefined ? 'Remove ' + sym + ' from TREND' : opt && opt.removeSetup ? 'Remove ' + sym + ' from 3-SETUPS' : opt && opt.remove ? 'Remove ' + sym + ' from Launches' : (on ? 'Follow ' : 'Stop following ') + sym) + ' (portal)', content: b64(JSON.stringify(doc, null, 1) + '\n'), branch: 'main' };
+      const body = { message: (opt && opt.upRule ? 'Up days rule: Vol ' + opt.upRule.rv + 'x, ' + opt.upRule.low52 + '% over the 52-week low, highest close ' + (opt.upRule.hc ? opt.upRule.hc + ' days' : 'off') + ', ADR ' + opt.upRule.adr + '%' : opt && opt.startRule ? 'Start days rule: Vol ' + opt.startRule.rv + 'x, ' + opt.startRule.low52 + '% over the 52-week low, highest close ' + (opt.startRule.hc ? opt.startRule.hc + ' days' : 'off') + ', ADR ' + opt.startRule.adr + '%' : opt && opt.addList ? 'Add ' + sym + ' to ' + opt.addList.list + ' from ' + opt.addList.date : opt && opt.removeHve ? 'Remove ' + sym + ' from HVE' : opt && opt.removeStart ? 'Remove ' + sym + ' from Start days' : opt && opt.removeList ? 'Remove ' + sym + ' from ' + opt.removeList.list : opt && opt.removeTrend !== undefined ? 'Remove ' + sym + ' from TREND' : opt && opt.removeSetup ? 'Remove ' + sym + ' from 3-SETUPS' : opt && opt.remove ? 'Remove ' + sym + ' from Launches' : (on ? 'Follow ' : 'Stop following ') + sym) + ' (portal)', content: b64(JSON.stringify(doc, null, 1) + '\n'), branch: 'main' };
       if (sha) body.sha = sha;
       const p = await fetch(url, { method: 'PUT', headers: hd, body: JSON.stringify(body) });
       if (p.ok) return true;
@@ -4028,6 +4038,43 @@ defCalc('industry_perf', {
     const out = Object.assign({}, ((PICKS && PICKS.added_lists) || {})['1-EP/GAP'] || {});
     try { Object.entries(JSON.parse(localStorage.getItem(WLADD) || '{}') || {}).forEach(([s, v]) => { if (v && (!out[s] || (out[s].at || '') < (v.at || ''))) out[s] = v; }); } catch (e) { /* private window */ }
     return out;
+  };
+  /* YOUR 1-UPDAY NUMBERS (the user, Dec 25 2026, a screenshot of the four boxes over the START DAYS table: "you see these in
+     start days,i want you do same for up days wl"; the read-back's option A: "a"): the same four boxes over the 1-UPDAY
+     table. Typing filters the rows at once on the up day's own numbers (latest.json rows' up_day {rel_vol, vs_low52_pct,
+     hc_days, adr_pct}; a row from before these numbers passes). "Save as the list's rule" stores them on main
+     (setups/picks.json upday_rule {rv, low52, hc, adr}); the EVENING SCAN reads them (scanner/run.py upday_rule_of,
+     screens.Stock.upday): new up days are listed with them and the rows already on the list are read again (option A).
+     No Launches rebuild (picks.yml gate) and no live alert of its own: 1-UPDAY's names come at the evening scan. The
+     rule the list was built with: latest.json upday_rule. The original: 1x, 30%, no highest-close test, ADR 4% */
+  const UPK = { rv: 'radar-up-rv', low52: 'radar-up-low', hc: 'radar-up-hc', adr: 'radar-up-adr' }, UPRULEK = 'radar-up-rule', UP_RULE0 = { rv: 1, low52: 30, hc: 0, adr: 4 };
+  const upRuleOk = (r) => !!r && typeof r.rv === 'number' && r.rv >= 0.1 && r.rv <= 20 && typeof r.low52 === 'number' && r.low52 >= 0 && r.low52 <= 500
+    && Number.isInteger(r.hc) && r.hc >= 0 && r.hc <= 252 && typeof r.adr === 'number' && r.adr >= 1 && r.adr <= 30;
+  const upRuleBuilt = (doc) => { const r = (doc && doc.upday_rule) || {}, o = Object.assign({}, UP_RULE0); Object.keys(o).forEach((k) => { if (num(r[k]) !== null) o[k] = num(r[k]); }); return o; };
+  const upRuleSaved = () => {
+    try { const m = JSON.parse(localStorage.getItem(UPRULEK) || 'null'); if (m && upRuleOk(m) && Date.now() - m.t < 20 * 60 * 1000) return { rv: m.rv, low52: m.low52, hc: m.hc, adr: m.adr }; } catch (e) { /* private window */ }
+    const r = Object.assign({}, UP_RULE0, (PICKS && PICKS.upday_rule) || {}), o = { rv: r.rv, low52: r.low52, hc: r.hc, adr: r.adr }; return upRuleOk(o) ? o : Object.assign({}, UP_RULE0);
+  };
+  const upRuleEq = (a, b) => a.rv === b.rv && a.low52 === b.low52 && a.hc === b.hc && a.adr === b.adr;
+  const upRuleTxt = (r) => 'Vol ≥ ' + r.rv + '×, ' + r.low52 + '%+ over the 52-week low, ' + (r.hc ? 'a close over the highest close of ' + r.hc + ' days' : 'no highest-close test') + ', ADR ' + r.adr + '%+';
+  const upBoxes = () => { const hc = sdBox(UPK.hc, true); return { rv: sdBox(UPK.rv, false), low52: sdBox(UPK.low52, true), hc: hc === null ? null : Math.round(hc), adr: sdBox(UPK.adr, false) }; };
+  const upRuleWant = () => { const sv = upRuleSaved(), b = upBoxes(); return { rv: b.rv === null ? sv.rv : b.rv, low52: b.low52 === null ? sv.low52 : b.low52, hc: b.hc === null ? sv.hc : b.hc, adr: b.adr === null ? sv.adr : b.adr }; };
+  const upRowOk = (r, b) => { const u = r.up_day; if (!u) return true; const ge = (x, m) => m === null || num(x) === null || num(x) >= m; return ge(u.rel_vol, b.rv) && ge(u.vs_low52_pct, b.low52) && (!b.hc || num(u.hc_days) === null || num(u.hc_days) >= b.hc) && ge(u.adr_pct, b.adr); };
+  const drawUpBar = (doc, shown, total) => {
+    const on = S.wl === '1-UPDAY', bar = $('#wl-up-bar'), note = $('#wl-up-rule');
+    bar.hidden = !on; note.hidden = !on;
+    if (!on) return;
+    const b = upBoxes(), built = upRuleBuilt(doc), saved = upRuleSaved(), want = upRuleWant(), boxOn = Object.values(b).some((v) => v !== null);
+    [['#wl-up-rv', 'rv'], ['#wl-up-low', 'low52'], ['#wl-up-hc', 'hc'], ['#wl-up-adr', 'adr']].forEach(([q, k]) => {
+      const el = $(q); if (el !== document.activeElement) el.value = b[k] === null ? '' : String(b[k]);
+      el.placeholder = k === 'hc' && !saved.hc ? 'off' : String(saved[k]);
+    });
+    const lower = (b.rv !== null && b.rv < built.rv) || (b.low52 !== null && b.low52 < built.low52) || (b.hc !== null && b.hc < built.hc) || (b.adr !== null && b.adr < built.adr);
+    $('#wl-up-cnt').textContent = !boxOn || !doc ? '' : '→ ' + shown + ' of ' + total + ' shown' + (lower && !upRuleEq(want, saved) ? ' · under the list\'s rule: Save to list those from the next scan' : '');
+    const sv = $('#wl-up-save'); if (!sv.disabled) sv.hidden = !(upRuleOk(want) && !upRuleEq(want, saved));
+    note.textContent = !doc ? '' : 'The list\'s rule: up ' + ((((doc.settings || {}).screeners || {})['HOTTEST STOCKS'] || {}).chg_pct || 4) + '%+ on the day, ' + upRuleTxt(built) + (upRuleEq(built, UP_RULE0) ? '' : ' (the original: ' + upRuleTxt(UP_RULE0) + ')') + '.'
+      + (upRuleEq(saved, built) ? '' : ' Saved: ' + upRuleTxt(saved) + '. It applies at the next evening scan (about 4:40 PM ET): new up days are listed with it and the rows already here are read again; until then the rows are the old rule\'s.')
+      + ' Type a number to filter the rows; Save makes it the rule for this list. A lower number counts from the next scan on (past up days do not come back).';
   };
   const drawWlAdd = (doc) => {
     const on = S.wl === '1-EP/GAP', note = $('#wl-add-note');
@@ -4813,12 +4860,14 @@ defCalc('industry_perf', {
     if (BFV) drawBf(S.wlq.toUpperCase());
     const doc = st('setups').status === 'ok' ? st('setups').data : null;
     WLD = doc ? doc.date : null;
-    const all = wlRows(symMap);
+    const all0 = wlRows(symMap), upB = S.wl === '1-UPDAY' ? upBoxes() : null;
+    const all = upB ? all0.filter((r) => upRowOk(r, upB)) : all0;      /* 1-UPDAY: your boxes over the table (Dec 25 2026) */
     /* today's triggers on a read from an earlier close: a 3-SETUPS row holding one moves to the triggered part */
     const LT = WLD && WLD < todayNY() ? liveTrigs() : new Map();
     all.forEach((r) => { const ts = LT.get(r.symbol); r.lt = ts || null; if (S.wl === '3-SETUPS' && ts && ts.some((t) => !t.lost)) r.section = 'Triggered today'; });
     document.querySelectorAll('.tgr-seg[data-k="wl"] button').forEach((b) => { const n = b.dataset.v === 'DIP' ? (DIP && S.wl === 'DIP' ? (S.dipShown || []).length : null) : b.dataset.v === 'EP PULLBACKS' ? (EPPD && S.wl === 'EP PULLBACKS' ? (S.eppShown || []).length : null) : b.dataset.v === 'PARABOLIC' ? (PARAD ? Object.keys(PARAD.rows || {}).length : null) : b.dataset.v === 'BULL FLAG' ? (BFD ? Object.values(BFD.rows || {}).filter((r) => r.s !== 'forming').length : null) : b.dataset.v === 'HVE' ? (HVED ? hveAll().length : null) : b.dataset.v === 'START DAYS' ? sdCount() : b.dataset.v === 'TREND' ? (doc ? (S.wl === 'TREND' ? all.length : trendSrc(doc).length) : null) : doc && doc.counts ? doc.counts[b.dataset.v] : null; b.textContent = b.dataset.v + (n === null || n === undefined ? '' : ' (' + n + ')'); });
     drawWlAdd(doc);
+    drawUpBar(doc, all.length, all0.length);
     $('#wl-time').textContent = doc ? 'Scan of the ' + fDate(doc.date) + ' close' : st('setups').status === 'error' ? 'Could not load the lists' : '—';
     const rules = wlRules(S.wl, doc && doc.settings), rbox = $('#wl-rules');
     $('#wl-rules-sum').textContent = 'The rules of ' + S.wl;
@@ -5020,6 +5069,26 @@ defCalc('industry_perf', {
     try { if (t === '' || !Number.isFinite(v) || (zero ? v < 0 : v <= 0)) localStorage.removeItem(k); else localStorage.setItem(k, String(v)); } catch (er) { /* private window */ }
     draw();
   }));
+  /* the 1-UPDAY boxes (Dec 25 2026): a number filters the rows at once; Save stores the rule for the evening scan */
+  [['#wl-up-rv', UPK.rv, false], ['#wl-up-low', UPK.low52, true], ['#wl-up-hc', UPK.hc, true], ['#wl-up-adr', UPK.adr, false]].forEach(([q, k, zero]) => $(q).addEventListener('input', (e) => {
+    const t = e.target.value.trim(), v = Number(t);
+    try { if (t === '' || !Number.isFinite(v) || (zero ? v < 0 : v <= 0)) localStorage.removeItem(k); else localStorage.setItem(k, String(v)); } catch (er) { /* private window */ }
+    draw();
+  }));
+  $('#wl-up-save').addEventListener('click', async () => {
+    const btn = $('#wl-up-save'), sv = upRuleSaved(), w = upRuleWant();
+    if (!upRuleOk(w)) { toast('Not saved: the volume has to be 0.1 to 20, the % over the 52-week low 0 to 500, the highest-close days a whole number 0 to 252, the ADR 1 to 30.'); return; }
+    const hcT = (n) => (n ? n + ' days' : 'off');
+    if (!confirm('Make this the 1-UPDAY rule on every device?\n\nUp day Vol ≥ ' + w.rv + '× (now ' + sv.rv + '×)\nOver the 52-week low ≥ ' + w.low52 + '% (now ' + sv.low52 + '%)\nClose over the highest close of: ' + hcT(w.hc) + ' (now ' + hcT(sv.hc) + ')\nADR ≥ ' + w.adr + '% (now ' + sv.adr + '%)\n\nIt applies at the next evening scan: new up days are listed with it, and the rows already on the list are read again with it (the ones that do not meet it leave). 3-SETUPS and TREND follow the list. 1-EP/GAP, 2-POOL, START DAYS and Launches keep their own rules.')) return;
+    btn.disabled = true; btn.textContent = 'Saving…';
+    try {
+      if (await savePick('', false, { keepPick: true, upRule: w })) {
+        try { localStorage.setItem(UPRULEK, JSON.stringify({ rv: w.rv, low52: w.low52, hc: w.hc, adr: w.adr, t: Date.now() })); } catch (er) { /* private window */ }
+        toast('Saved: 1-UPDAY will list ' + upRuleTxt(w) + ' from the next evening scan.');
+      }
+    } catch (er) { toast('Not saved: ' + er.message + '.'); }
+    btn.disabled = false; btn.textContent = 'Save as the list\'s rule'; draw();
+  });
   /* the view filters of the Start days table (Dec 25 2026): kept in this browser, nothing is saved on main */
   document.querySelectorAll('#ln-sd-flt [data-sdf]').forEach((el) => el.addEventListener('input', () => {
     const f = sdFlt(), k = el.dataset.sdf;

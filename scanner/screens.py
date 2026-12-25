@@ -76,13 +76,42 @@ class Stock:
     def perf(self, i, bars):
         return 100 * (self.c[i] / self.c[i - bars] - 1) if i - bars >= 0 else np.nan
 
-    def standard(self, i, S, ema50_test=True):
+    def standard(self, i, S, ema50_test=True, adr=None, low52=None):
         # ADR: 4%+, a $1T+ company 3.5%+ (min_adr_of; the user, Dec 19 2026; every $100B+ company Dec 12-19)
+        # adr / low52: the 1-UPDAY list's own numbers in their place (upday; the user, Dec 25 2026); a $1T+ company keeps
+        # its lower ADR minimum unless that number is lower still
         c = self.c[i]
+        ma = min_adr_of(S, self.mcap)
+        if adr is not None:
+            ma = min(adr, ma) if ma != S["min_adr"] else adr
         return bool(c >= S["min_price"] and mcap_ok(S, self.sym, self.mcap)
                     and self.avgv20[i] >= S["min_avg_vol_20d"] and self.dv20[i] >= S["min_dollar_vol_20d_millions"]
-                    and self.adr[i] >= min_adr_of(S, self.mcap) and (not (ema50_test and S["above_ema50"]) or self.ema50[i] < c)
-                    and c >= self.low52[i] * (1 + S["min_pct_above_52w_low"] / 100))
+                    and self.adr[i] >= ma and (not (ema50_test and S["above_ema50"]) or self.ema50[i] < c)
+                    and c >= self.low52[i] * (1 + (S["min_pct_above_52w_low"] if low52 is None else low52) / 100))
+
+    def hc_days(self, i, cap=252):
+        """how many sessions back the close of day i is the highest close: it closed over every close of that many sessions
+        before it (counted to `cap`)"""
+        n = 0
+        while n < cap and i - n - 1 >= 0 and self.c[i - n - 1] < self.c[i]:
+            n += 1
+        return n
+
+    def upday(self, i, cfg):
+        """the 1-UPDAY test of day i (the screener HOTTEST STOCKS): up chg_pct%+ on rel_vol x+ with the standard rules. YOUR
+        1-UPDAY NUMBERS (the user, Dec 25 2026, on the four boxes of the START DAYS table: "i want you do same for up days
+        wl"), saved from the portal (setups/picks.json "upday_rule" {rv, low52, hc, adr}; run.py puts them in
+        cfg["upday_rule"]), take the place of the 1x volume, the 30% over the 52-week low and the ADR 4%, and add "closes over
+        the highest close of the hc sessions before it" (0 = no such test). None saved: the rule as it always was. Only
+        1-UPDAY: 1-EP/GAP, 2-POOL and every other screen keep the standard numbers"""
+        if i < 2:
+            return False
+        S, X, U = cfg["standard"], cfg["screeners"]["HOTTEST STOCKS"], cfg.get("upday_rule") or {}
+        c = self.c[i]
+        hc = int(U.get("hc") or 0)
+        return bool(self.standard(i, S, adr=U.get("adr"), low52=U.get("low52"))
+                    and 100 * (c / self.c[i - 1] - 1) >= X["chg_pct"] and self.relvol[i] >= U.get("rv", X["rel_vol"])
+                    and (not hc or (i >= hc and c > self.c[i - hc:i].max())))
 
     def tight_day(self, k, t):
         """a quiet day: volume at least X% under the 30-day average and a narrow range (DAILY TIGHTNESS settings)"""
@@ -161,7 +190,7 @@ class Stock:
                 and gap >= E.get("under_ema50_gap_pct", E["gap_pct"]) and self.relvol[i] >= E["rel_vol"] and chg >= E.get("close_chg_pct", 0) \
                 and c > self.c[i - nd:i].max():
             hits.append("EP-UNDER-50")
-        if std and chg >= X["HOTTEST STOCKS"]["chg_pct"] and self.relvol[i] >= X["HOTTEST STOCKS"]["rel_vol"]:
+        if self.upday(i, cfg):                    # with your 1-UPDAY numbers when you saved some (upday)
             hits.append("HOTTEST STOCKS")
         nb = X["50 EMA FIRST CLOSE"]["closes_below_before"]
         if std and c > self.ema50[i] and self.below50(i - 1, nb):

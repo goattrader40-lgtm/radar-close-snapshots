@@ -69,6 +69,18 @@ jobs:
             python3 tools/startrule_dry.py /tmp/probe_startrule_same.json same && python3 radar/publish.py "start days rule: same as main" /tmp/probe_startrule_same.json; exit 0
           fi
           python3 tools/startrule_dry.py /tmp/probe_startrule.json && cp /tmp/launch_base.json /tmp/launch_dry.json && python3 radar/publish.py "start days rule dry run" /tmp/probe_startrule.json /tmp/launch_dry.json
+      - name: The 1-UPDAY list with your numbers, dry (tools/upday_dry.py; test only; "updaydry" -> radar-data probe_upday.json, latest_dry.json)
+        if: inputs.cmd == 'updaydry'
+        env:
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        run: |
+          git config user.name "radar-bot"; git config user.email "radar-bot@users.noreply.github.com"
+          pip install --quiet numba numpy pandas
+          python3 scanner/fetch.py /tmp/bars.json.gz
+          git fetch -q --depth 1 origin +refs/heads/main:refs/remotes/origin/main && mkdir -p /tmp/mainsrc && git archive origin/main scanner radar setups | tar -x -C /tmp/mainsrc
+          python3 tools/upday_dry.py /tmp/probe_upday.json; git checkout -- scanner/state.json setups
+          python3 radar/publish.py "1-UPDAY numbers dry run" /tmp/probe_upday.json /tmp/latest_dry.json
       - name: The earnings call reader (radar/calltext.py; test only; "calltext SYM ..." -> radar-data probe_calls.json)
         if: startsWith(inputs.cmd, 'calltext ')
         env:

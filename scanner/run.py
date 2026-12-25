@@ -313,6 +313,107 @@ def gap_base_files(rows):
         f.write("\n".join(lines) + "\n")
 
 
+# YOUR 1-UPDAY NUMBERS (the user, Dec 25 2026, on the four boxes over the START DAYS table: "you see these in start days,i want
+# you do same for up days wl"; the read-back's option A: "a"): setups/picks.json "upday_rule" {rv, low52, hc, adr}, saved by
+# the boxes over the 1-UPDAY table. rv = the up day's volume x its 20-day average (1 until changed), low52 = its close's %
+# over the 52-week low (30), hc = it closes over the highest close of that many sessions before it (0 = no test), adr = the
+# ADR minimum (4; a $1T+ company keeps 3.5 unless yours is lower). screens.Stock.upday reads them from cfg["upday_rule"].
+# There is no live up-day alert: the numbers decide who comes on at the evening scan; 3-SETUPS, TREND and the list-stock
+# alerts read the list as before. Nothing saved = the rule as it was.
+UPDAY_RULE0 = dict(rv=1, low52=30, hc=0, adr=4)
+
+
+def upday_rule_of(path):
+    """your 1-UPDAY numbers from picks.json, each only when it is a number in range (rv 0.1-20, low52 0-500, hc 0-252, adr
+    1-30) and not the rule's own; {} = the rule as it was"""
+    try:
+        r = json.load(open(path)).get("upday_rule") or {}
+    except Exception:
+        return {}
+    out = {}
+    for k, lo, hi in (("rv", 0.1, 20), ("low52", 0, 500), ("hc", 0, 252), ("adr", 1, 30)):
+        v = r.get(k)
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and lo <= v <= hi:
+            v = int(round(v)) if k == "hc" else float(v)
+            if v != UPDAY_RULE0[k]:
+                out[k] = v
+    return out
+
+
+def upday_rule_txt(U):
+    R = dict(UPDAY_RULE0, **U)
+    return (f"Vol {R['rv']:g}x+, {R['low52']:g}%+ over the 52-week low, "
+            + (f"a close over the highest close of {R['hc']} days" if R["hc"] else "no highest-close test") + f", ADR {R['adr']:g}%+")
+
+
+def up_day_of(st, k):
+    """the up day's own numbers, for the boxes over the 1-UPDAY table: its move, its volume, its close's % over the 52-week
+    low, how many sessions back that close is the highest close, the 20-day ADR that day"""
+    return dict(date=st.dates[k], chg_pct=fnum(100 * (st.c[k] / st.c[k - 1] - 1), 1) if k >= 1 else None, rel_vol=fnum(st.relvol[k], 2),
+                vs_low52_pct=fnum(100 * (st.c[k] / st.low52[k] - 1), 1) if st.low52[k] > 0 else None,
+                hc_days=st.hc_days(k), adr_pct=fnum(st.adr[k], 1))
+
+
+def upday_recheck(state, stocks, cfg, d, log):
+    """your 1-UPDAY numbers changed (option A; the user, Dec 25 2026): every row already on the list is read again with
+    them. Its up day becomes the newest day, from the day it came on to the last scanned close d, that passes the rule as
+    it is now; with no such day it leaves ("under your 1-UPDAY numbers"). A row whose stock has no bars here stays. A lower
+    number brings no past up day back: it counts from the next scan on"""
+    U = cfg.get("upday_rule") or {}
+    rows, gone, moved = state["lists"]["1-UPDAY"], 0, 0
+    for sym in sorted(rows):
+        e, st = rows[sym], stocks.get(sym)
+        k0 = st.pos.get(e.get("first_day") or e.get("added")) if st else None
+        k1 = st.pos.get(d) if st else None
+        if k0 is None or k1 is None:
+            continue
+        k = next((m for m in range(k1, k0 - 1, -1) if st.upday(m, cfg)), None)
+        if k is None:
+            del rows[sym]
+            gone += 1
+            log.append(dict(date=d, list="1-UPDAY", sym=sym, action="removed", why="under your 1-UPDAY numbers (" + upday_rule_txt(U) + ")"))
+        elif st.dates[k] != e.get("added"):
+            e.update(section=st.dates[k], added=st.dates[k], why=f"+{round(100 * (st.c[k] / st.c[k - 1] - 1), 1)}%, rel vol {st.relvol[k]:.1f}")
+            moved += 1
+    state["upday_rule"] = U
+    print("1-UPDAY read again with your numbers (" + upday_rule_txt(U) + "):", gone, "left,", moved, "moved to another up day,", len(rows), "stay")
+    return gone, moved
+
+
+def upday_patch(state, stocks, cfg, P):
+    """a run by hand on a close that was already scanned: the 1-UPDAY rows of latest.json are written again from state.json
+    (after upday_recheck, or to give the rows their up day's numbers the first time), with the rule they were built with;
+    nothing else in the file changes (3-SETUPS keeps its rows until the evening scan)"""
+    d = state["asof"]
+    lp = os.path.join(OUT, "latest.json")
+    doc = json.load(open(lp))
+    if doc.get("date") != d:
+        print("1-UPDAY not written: latest.json is of", doc.get("date"), "and the lists of", d)
+        return
+    old = {r["symbol"]: r for r in doc["lists"].get("1-UPDAY", [])}
+    hide = set(state["lists"]["1-EP/GAP"])
+    rows = []
+    for sym, e in state["lists"]["1-UPDAY"].items():
+        st = stocks.get(sym)
+        if sym in hide or st is None or d not in st.pos:
+            continue
+        # what scanner/launch.py --watchlist added to the row in the evening (its resistance levels) stays
+        rows.append(dict(old.get(sym, {}), **details(sym, st, d, e, P, "1-UPDAY")))
+    rows.sort(key=lambda r: r["symbol"])
+    rows.sort(key=lambda r: r.get("section", ""), reverse=True)
+    doc["lists"]["1-UPDAY"] = rows
+    doc.setdefault("counts", {})["1-UPDAY"] = len(rows)
+    doc["upday_rule"] = dict(UPDAY_RULE0, **(cfg.get("upday_rule") or {}))
+    seen = {(x["list"], x["sym"], x["action"]) for x in doc.get("changes_today") or []}
+    doc["changes_today"] = (doc.get("changes_today") or []) + [x for x in state.get("log", []) if x["date"] == d and x["list"] == "1-UPDAY"
+                                                                and (x["list"], x["sym"], x["action"]) not in seen]
+    with open(lp, "w") as f:
+        json.dump(doc, f, indent=1)
+    with open(os.path.join(OUT, "README.md"), "w") as f:
+        f.write(summary_md(doc))
+    print("1-UPDAY written:", len(rows), "rows")
+
+
 def gap_base_patch(state, stocks, cfg, P):
     """the list's first run on a close that was already scanned (a run by hand after the go live): GOB goes into
     the files as they stand (latest.json gap_base + its count, the day's history file, its TradingView file, the README);
@@ -596,6 +697,9 @@ def details(sym, st, d, entry, P, name=None):
     k0 = st.pos.get(entry.get("added")) if name == "1-EP/GAP" else None
     if k0 is not None and k0 >= 1:
         out.update(ep_day=ep_day(st.o, st.h, st.l, st.c, k0))
+    ku = st.pos.get(entry.get("added")) if name == "1-UPDAY" else None       # for the boxes over the 1-UPDAY table (Dec 25 2026)
+    if ku is not None and ku >= 1:
+        out.update(up_day=up_day_of(st, ku))
     if "low" in entry:
         out["support_low"] = entry["low"]
     if entry.get("pre_close"):
@@ -636,6 +740,8 @@ def write_outputs(state, stocks, cfg, P, log, d):
                counts=dict({n: len(full[n]) for n in LISTS}, **{GB: len(gbr)}), changes_today=changes, lists=full, gap_base=gbr,
                # your Adds on 1-EP/GAP the scan has read (symbol|at -> added / not added and why), for the portal
                hand_adds=state.get("hand_done", {}),
+               # your 1-UPDAY numbers the list was built with (the boxes over that table; the rule's own when none is saved)
+               upday_rule=dict(UPDAY_RULE0, **(cfg.get("upday_rule") or {})),
                # the rules behind each list, for the portal's "what puts a stock on this list" box
                settings=dict(standard=cfg["standard"], screeners=cfg["screeners"], lists=cfg["lists"],
                              higher_high_low=cfg["lists"]["setups_higher_high_low"], msf="v29.4" + (" + " + ", ".join(f"{k}={v}" for k, v in cfg["msf"].items() if not k.startswith("_")) if any(not k.startswith("_") for k in cfg["msf"]) else "")))
@@ -711,6 +817,9 @@ def main():
     ap.add_argument("--gap-base-dry", help="test only: write GOB as its first run would build it to this file; nothing else is written")
     a = ap.parse_args()
     cfg = json.load(open(os.path.join(HERE, "settings.json")))
+    cfg["upday_rule"] = upday_rule_of(os.path.join(OUT, "picks.json"))     # your 1-UPDAY numbers ({} = the rule as it was)
+    if cfg["upday_rule"]:
+        print("1-UPDAY numbers:", upday_rule_txt(cfg["upday_rule"]))
     D = load_bars(a.bars)
     cal = [b[0] for b in D["bars"]["SPY"]]
     stocks, P = build(D, cfg)
@@ -753,6 +862,12 @@ def main():
         state["_removed_lists"] = json.load(open(os.path.join(OUT, "picks.json"))).get("removed_lists") or {}
     except Exception:
         state["_removed_lists"] = {}
+    # your 1-UPDAY numbers changed since the last scan: the rows already on the list are read again with them (option A),
+    # on the closes scanned so far, before the new days are added
+    up_changed = bool(state.get("asof")) and (state.get("upday_rule") or {}) != cfg["upday_rule"]
+    if up_changed:
+        upday_recheck(state, stocks, cfg, state["asof"], log)
+    state["upday_rule"] = cfg["upday_rule"]
     for d in days:
         step(state, d, stocks, cfg, cal, log)
         print(d, {n_: len(state["lists"][n_]) for n_ in LISTS})
@@ -760,7 +875,18 @@ def main():
         print("nothing new to process (last processed", state["asof"], ")")
         if state.get("asof") and cfg["screeners"].get("GAP OUT OF BASE"):   # a run by hand on a scanned close: GOB's rows are
             gap_base_patch(state, stocks, cfg, P)                           # written again from state.json (a change of what
-        return                                                              # it shows is on the page the same day)
+        if state.get("asof"):                                               # it shows is on the page the same day)
+            try:                                                            # and 1-UPDAY's: after a change of your numbers, or
+                doc_ = json.load(open(os.path.join(OUT, "latest.json")))    # the first time, for the rows' up-day numbers
+            except Exception:
+                doc_ = {}
+            if up_changed or "upday_rule" not in doc_:
+                upday_patch(state, stocks, cfg, P)
+                state.pop("_prev3", None)
+                state.pop("_removed_lists", None)
+                with open(STATE, "w") as f:
+                    json.dump(state, f, indent=1, sort_keys=True)
+        return
     try:                                                # your Add on 1-EP/GAP (the portal saves it in picks.json)
         added = json.load(open(os.path.join(OUT, "picks.json"))).get("added_lists") or {}
     except Exception:
