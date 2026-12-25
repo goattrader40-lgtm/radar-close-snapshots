@@ -51,6 +51,54 @@ Claude starts asking again about agreed things or gets them wrong. The 8:45 AM g
 alone.
 
 
+## Status at the end of the session "Radar: CHTR missing from EP list (Dec 25)" (Fri Dec 25 2026; session_01PkbDaiB1wXfRv6MSD64jHn; in progress)
+
+- **Asked (Fri Dec 25, about 12:10 PM ET)**: "why chtr not in ep list?", then "why its not on gob either?". Answered:
+  CHTR's closest day, Tue Dec 8 2026, gapped +4.6% (open 167.39 on a close of 160.02; the EP needs over 5%) on 1.77x (2x
+  needed), closed +11.5% at 178.39. Its other big days were no gaps (Nov 10 +10.6%, Nov 25 +8.4%, Dec 18 +6.2%). It is on
+  1-UPDAY (Dec 18) and 2-POOL (Dec 11). GOB: every test passed but "the base high set 5+ sessions ago": the 20-day high on
+  Dec 8 was Dec 7's own high 161.67 (Dec 7 opened 150.61 and traded through the Nov 27 high 156.56).
+- **The user's read**: "you got the logic wrong.gob is same as ep its requirement is less than that.. so it was supposed
+  to be", "it is clear gob", "gob is simply smaller ep stocks that they dont fit ep but fits gob", a TradingView screenshot
+  with a GOB tag on the Dec 8 bar (that tag's rule is not in the script version on branch ccr-c2794d3f-0uvpif: not
+  found, the portal was matched to CHTR, not to the script). The session asked "A or B?" several times and the user did
+  not follow the wording ("what fix wha tyou talking", "you didnt tell me wha tyou fixing.show in table"): say the fix in
+  one before / after table with the stock's dates and prices, first.
+- **LIVE (the user's "come on gob is something doesnt fit ep very simple" = the test, then "go live", Fri Dec 25 12:46 PM
+  ET; main e34ca4d; tested first on the session branch claude/keen-hypatia-jac8uu): GOB also takes the gap of THE DAY
+  AFTER THE BREAKOUT.** scanner/settings.json "GAP OUT OF BASE" day_after_breakout true; scanner/screens.py gap_base:
+  when the 20-day high is the day before's own high (1 session old), the gap day still counts if the day before is the
+  day that traded through a base high set 5+ sessions before IT, from an open at or under it (a gap that day was that
+  day's GOB), and the day before that closed at or under it. The gap day still opens and closes over the day before's
+  high and its low stays over it (the real-gap rule, unchanged: the user asked "what if decmeber 8th was withing range of
+  decmeber 7th" -> no GOB, now or before). The row's base high is the base's (CHTR: 156.56 of Nov 27), Why ends "the day
+  after it broke it" (scanner/run.py), the line to hold stays the low of the day before the gap (146.96). No gap size, no
+  volume rule, the exits and every other list, Launches and the alerts unchanged. docs/index.html: the button tooltip,
+  the rules box and the list note. Workbook: the GOB row.
+  - **Tested** (the session's own download of the bars, 2,679 stocks, the Dec 24 close; gap_base_dry three ways): the
+    switch off = the live list (the same 10 shown, 33 held, the same text). On: 22 shown (+ CHTR Dec 8, ANET FLEX ILMN P
+    WDC Dec 17, AXON Dec 18, FTAI PRIM RBRK TEM Dec 21, OLLI Sep 22), 54 held, none leaves, no row of the 33 changed; 182
+    adds in 120 sessions for 125 (57 more, all "the day after"); 5 more hidden on 1-EP/GAP (FRVO LSCC QNT RBLX VCEL).
+    Charts drawn and read (the 12 + 12 older ones): clean gaps over a base CHTR, ANET, ILMN, P, WDC, RBRK, OLLI, LSCC,
+    MANH, ZS; weak AXON, FTAI, PRIM (gaps of 1-2%), TEM (closed 66.57, back under its base high 67); failed since PENG,
+    COIN, VOYG. Without the 5-session test at all (not built): 35 shown, 399 adds. tools/replay.py --regress: the same
+    output as main's. A rehearsal of the list run on a copy: only GOB's files change.
+  - **Checked after the rebuild** (scanner.yml lists_only=1 by hand, run 51824119987, main 5b0b78f, 12:51 PM ET):
+    latest.json GOB 22 with CHTR ("gap +4.6%, opened +6.9% over its 20-day base high 156.56 (Nov 27), the day after it
+    broke it; off under 146.96"), the 10 old rows unchanged, 1-EP/GAP 71, 1-UPDAY 159, 2-POOL 279, 3-SETUPS 121
+    identical; state.json 54 held; the TradingView file has CHTR. Page with Playwright on the live files: "GOB (22)",
+    CHTR's row, 12 rows "the day after it broke it", the rules box sentence, no page errors.
+  - No 2-year check (a list rule), no Launches rebuild.
+- **Not covered / open**:
+  - No GOB row has its Resistance until the next evening scan (Mon Dec 28): a run by hand does not add it (the 10 old
+    rows had already lost it in the morning's runs by hand of the other sessions).
+  - Small gaps come on (AXON +1.7%, FTAI and PRIM +1.1%): GOB has no gap size (the user's rule); told the user.
+  - Only the day right after the breakout counts (a gap 2+ days after it does not); a base high 1-4 sessions old with
+    no breakout day before it stays out (QLYS Dec 3, RPD Dec 3, TENB Dec 3 in the "no 5-session test" run).
+  - The rule behind the GOB tag on the user's TradingView chart was not found.
+- **First thing to check (Mon Dec 28 evening)**: the scan keeps the 54 held names by the rules (GOB count, CHTR's row,
+  Resistance on the new rows), and the day's new GOB rows read right ("the day after it broke it" where it applies).
+
 ## Status at the end of the session "Radar: premarket scanner acting up (Dec 24)" (Thu Dec 24 - Fri Dec 25 2026; session_01PkbDai1GoQooQ9EtiJfgTA)
 
 - **Asked (Thu Dec 24, 9:27 AM ET, a half day)**: "premarket scanner acting up again".
@@ -618,6 +666,8 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- GOB takes the gap of the day after the breakout (live Dec 25, CHTR Dec 8): first evening scan Mon Dec 28 (the 54 held
+  names, CHTR's row, Resistance back on the GOB rows); small gaps of 1-2% come on (no gap size: the user's rule).
 - The pre-market scans' Alpaca backup (live Dec 24): first real use Mon Dec 28 7:00 AM; the START DAYS numbers (highest
   close of N days, ADR, day change) and 1-UPDAY's five numbers (live Dec 25): the first Save of each to check; open:
   reclaim starts under the highest-close number, Yahoo refusing every request, the stale-day line on the Pre-market tab
