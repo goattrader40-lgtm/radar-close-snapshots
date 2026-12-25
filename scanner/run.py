@@ -255,7 +255,8 @@ def gap_base_step(state, d, today, cfg, log):
         hd = datetime.date.fromisoformat(g["base_high_date"])
         e = gb.get(sym)
         line = e["pre_low"] if e else g["pre_low"]
-        why = f"gap +{g['gap_pct']}%, opened {g['open_over_base_pct']:+.1f}% over its 20-day base high {g['base_high']:g} ({hd:%b} {hd.day}); off under {line:g}"
+        why = (f"gap +{g['gap_pct']}%, opened {g['open_over_base_pct']:+.1f}% over its 20-day base high {g['base_high']:g} ({hd:%b} {hd.day})"
+               + (", the day after it broke it" if g.get("broke_day") else "") + f"; off under {line:g}")
         if e is None:
             e = gb[sym] = dict(first_day=d, pre_low=g["pre_low"])
             log.append(dict(date=d, list=GB, sym=sym, action="added", why=why))

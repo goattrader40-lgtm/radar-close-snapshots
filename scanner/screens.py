@@ -143,6 +143,8 @@ class Stock:
           a real gap      (gap_holds) the day's LOW stays over the high of the day before: the gap is not filled (the user,
                           Dec 19 2026: "low cant touch previous days high", AVGO Dec 17 2026: opened 369.91, low 368.00,
                           under Dec 16's high 368.52: not a real gap; CSCO Dec 3: low 104.93 over Dec 2's high 101.95)
+          the day after   (day_after_breakout; the user, Dec 25 2026, CHTR Dec 8 2026) the gap also counts on the day after
+                          the stock traded through the base high without a gap: see the code below
           the close       over the base high, and the standard list
                           rules at this close ($10+, market cap, 700K+ shares and $20M+ a day, ADR 4%+ or 3.5%+ for a $1T+
                           company (CSCO came on at 3.67% under the $100B+ rule of Dec 12-19 2026), over the 50 EMA, 30%+ over the 52-week low)
@@ -155,8 +157,21 @@ class Stock:
         w = self.h[i - n:i]
         bh = float(w.max())
         since = 1 + int(np.argmax(w[::-1]))             # sessions from the base high (the latest bar at that price) to today
+        base, base_since, day2 = bh, since, False
         if since < G.get("min_sessions_since_high", 1):
-            return None
+            # the gap comes the day AFTER the breakout (day_after_breakout; the user, Dec 25 2026, CHTR Dec 8 2026: "it is
+            # clear gob"): Dec 7 traded through the base high 156.56 of Nov 27 without a gap (opened 150.61, high 161.67),
+            # Dec 8 opened 167.39 over all of it and closed 178.39. The 20-day high was then Dec 7's own high, 1 session
+            # old, so the test above read it as "already broke out". Taken when the day before is the day that broke a base
+            # high set min_sessions_since_high+ sessions before IT, and broke it without a gap (it opened at or under it:
+            # a gap that day was that day's GOB). Today still has to open and close over the day before's high.
+            if not (G.get("day_after_breakout") and since == 1 and i - 1 >= n):
+                return None
+            w2 = self.h[i - 1 - n:i - 1]
+            base, base_since = float(w2.max()), 1 + int(np.argmax(w2[::-1]))
+            if base_since < G.get("min_sessions_since_high", 1) or not (self.c[i - 2] <= base and self.o[i - 1] <= base < self.h[i - 1]):
+                return None
+            day2 = True
         if not (self.c[i - 1] <= bh < self.o[i] and self.c[i] > bh):
             return None
         if G.get("gap_holds") and not self.l[i] > self.h[i - 1]:      # the low touched the day before's high: no real gap
@@ -167,9 +182,10 @@ class Stock:
             return None
         if not self.standard(i, cfg["standard"]):
             return None
-        return dict(base_high=round(bh, 4), base_high_date=self.dates[i - since], sessions_since_high=since,
-                    gap_pct=round(100 * (self.o[i] / self.c[i - 1] - 1), 1), open_over_base_pct=round(100 * (self.o[i] / bh - 1), 1),
-                    pre_low=round(float(self.l[i - 1]), 4))
+        k = i - 1 - base_since if day2 else i - since          # the bar of the base high
+        return dict(base_high=round(base, 4), base_high_date=self.dates[k], sessions_since_high=i - k,
+                    gap_pct=round(100 * (self.o[i] / self.c[i - 1] - 1), 1), open_over_base_pct=round(100 * (self.o[i] / base - 1), 1),
+                    pre_low=round(float(self.l[i - 1]), 4), **(dict(broke_day=self.dates[i - 1]) if day2 else {}))
 
     def screens(self, i, cfg):
         """names of the screeners this stock passes today (standard filters included)"""
