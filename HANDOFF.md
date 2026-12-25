@@ -238,6 +238,35 @@ alone.
   - **Open**: the first real pre-market with the new theme (Thu Dec 24); CRML, NB, UAMY have no leader tag (no bars in the
     scanner); the alerts were not replayed.
 
+- **Answered Fri Dec 25, no change**: XE's start day Dec 21 not Dec 18 (Dec 18 closed 9.51, under the $10 minimum; a $7
+  start-day minimum was looked at on a copy: START DAYS 142 -> 153, 151 more start days May 2025 - Dec 2026, no worse than
+  the rest; NOT built, the user did not answer); CALX Dec 18 (+2.7%, 13.1% over its low: the move and the 52-week-low
+  tests); RDDT (no alert Dec 18: the rule was 30% then, 109.97 needed, high 109.10; the table shows Dec 18 since the user's
+  20% of Dec 23); KMX was on EP Dec 17 (alert 9:50, list that evening).
+- **LIVE (the user's "go live", Fri Dec 25 ~10:15 AM ET; tested first on the session branch): 1-EP/GAP, an EP OUT OF A
+  CORRECTION is not taken off by the 50 EMA rule in its first 5 sessions.** The user, XE (EP Dec 21 closed 10.39, 2 cents
+  over its 50 EMA; Dec 22 / 23 closed 9.84 / 10.01 under it, over the pre-gap close 9.51; off Dec 23; Dec 24 +7.4%):
+  "stocks coming out of correction could act like that", "isnt making zone it broke out of is better criteria", "not more
+  than 3 closes under 50 ema even that period", "we are only interested in moves happened right after ep.. after that
+  period everything goes by rule".
+  - scanner/run.py ep_correction / ep_protected / ep_exit; settings.json lists ep_correction_sessions 5,
+    ep_correction_max_closes_below_ema50 3. Out of a correction = the day before the gap closed under its 50 EMA, the gap
+    day closes over it. In the 5 sessions after the gap day "2 closes in a row below the 50 EMA" does not take it off while
+    every close since the gap day holds the bottom of the zone it broke out of (radar/epp.py base_zone: the 1-month base or
+    the gap-down area; none: nothing more to hold) and it has at most 3 closes under the 50 EMA. Nothing leaves sooner than
+    before; from session 6 the usual rules. New row fields corr / zone_low / zone_top / zone (latest.json:
+    out_of_correction, zone_*), read once for the rows already on the list. The under-50 EP (Dec 2) is unchanged.
+  - **A first build went further and was corrected before the go live** (the zone as a lasting exit, the 50 EMA rule
+    waiting for 3 closes over it, no time limit: 30 stays ended sooner): the user, "what did you do?".
+  - **Tested**: the real step() replayed Jan 13 - Dec 24 2026 (240 sessions, 2,666 stocks), main's code against the
+    branch: 577 stays on the list, 29 longer (XE still on; ICLR, FTAI 10 more sessions; the other 26 off 1-5 sessions later,
+    about 2% lower, SMCI -14%), 0 sooner; 71.0 -> 71.3 names a day. The evening scan of Dec 24 run on a copy from Dec 23's
+    state: the live list + XE, no other difference. tools/replay.py --regress not affected (no launch.py change). No 2-year
+    check (a list rule). Workbook: the 1-EP/GAP row.
+  - **From the next evening scan (Mon Dec 28)**. XE is off the live list since Dec 23 and does not come back by itself:
+    told the user to add it with "Add to 1-EP/GAP", EP date Dec 21. **To check Mon Dec 28 evening**: the scan runs, the
+    1-EP/GAP rows carry corr, no row leaves that main's rule would have kept.
+
 ## Status at the end of the session "Radar: premarket showing yesterday (Dec 22)" (Tue Dec 22 - Wed Dec 23 2026; session_01PkbDamEgnP9RDCirMcdSqZ)
 
 - **Asked (Tue Dec 22, 9:15 AM ET)**: "something wrong again premarket showing yesterdays again", then "that was main
