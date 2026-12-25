@@ -1080,6 +1080,10 @@ def find_start(live, doc, now, sent=()):
         hcl = w[10] if len(w) > 10 else None
         if hcl and not price > hcl:
             continue
+        # your day-change number of the START DAYS list (rules list_start_chg; "add that to start days as well", Dec 25
+        # 2026): the live change at or over it; 0 or none saved = no test
+        if R.get("list_start_chg") and chg < R["list_start_chg"]:
+            continue
         orh, low = opening_range_high(sym), chart_low_today(sym)
         if not orh or not low or not price > orh or (hi and price < (hi + low) / 2):
             continue

@@ -244,13 +244,16 @@ L.update(list_start_rv=L["start_rv"], list_start_low52=L["min_above_low52"])
 #   list_start_adr your ADR minimum in place of the 4% (None = the launch minimum, LIQ min_adr), on the same number as every
 #                  list: the highest 20-day ADR of the last 63 sessions (adr_look). A $1T+ company keeps its 3.5% unless
 #                  your number is lower.
-L.update(list_start_hc=0, list_start_adr=None)
+#   list_start_chg your minimum % change of the start day (0 = off, the start; "add that to start days as well", the same
+#                  day, after the day-change box of 1-UPDAY): on top of the start day's own move test (1 ADR, or 4% with
+#                  0.8 ADR, or the gap); the START DAY alert needs the live change at or over it.
+L.update(list_start_hc=0, list_start_adr=None, list_start_chg=0)
 LIST_RULE = [False]         # True while the START DAYS list is read with numbers that differ from the rule's (list_rule)
 
 
 def list_rule_differs():
     """your START DAYS numbers are not the rule's own (0.8x, 30%, no highest-close test, the launch ADR minimum)"""
-    return bool((L["list_start_rv"], L["list_start_low52"]) != (L["start_rv"], L["min_above_low52"]) or L.get("list_start_hc")
+    return bool((L["list_start_rv"], L["list_start_low52"]) != (L["start_rv"], L["min_above_low52"]) or L.get("list_start_hc") or L.get("list_start_chg")
                 or (L.get("list_start_adr") is not None and L["list_start_adr"] != LIQ["min_adr"]))
 
 
@@ -283,6 +286,8 @@ def start_rule_of(path):
             out["list_start_hc"] = int(round(r["hc"]))
         if isinstance(r.get("adr"), (int, float)) and not isinstance(r.get("adr"), bool) and 1 <= r["adr"] <= 30:
             out["list_start_adr"] = float(r["adr"])
+        if isinstance(r.get("chg"), (int, float)) and not isinstance(r.get("chg"), bool) and 0 <= r["chg"] <= 100:
+            out["list_start_chg"] = float(r["chg"])
         return out
     except Exception:
         return {}
@@ -554,7 +559,8 @@ class Arr:
         rv_min, low_min = (L["list_start_rv"], L["list_start_low52"]) if LIST_RULE[0] else (L["start_rv"], L["min_above_low52"])
         # your highest-close number (list_start_hc; the user, Dec 25 2026): over the highest close of the hc sessions before
         hc = int(L.get("list_start_hc") or 0) if LIST_RULE[0] else 0
-        ok = bool(i >= max(self.start, n + 2) and self.list_liquid(i) and self.rv_start[i] >= rv_min
+        chg_min = float(L.get("list_start_chg") or 0) if LIST_RULE[0] else 0      # your day-change number (Dec 25 2026)
+        ok = bool((not chg_min or self.chg[i] >= chg_min) and i >= max(self.start, n + 2) and self.list_liquid(i) and self.rv_start[i] >= rv_min
                   and (c[i - 1] < self.e21[i - 1] or c[i - 1] < self.e50[i - 1]) and c[i] > self.e21[i]
                   and (not hc or (i >= hc and c[i] > c[i - hc:i].max()))
                   and not self.red_inside(i)
@@ -4599,6 +4605,7 @@ def main():
         L.update(start_rule_of(a.picks))
         print("START DAYS numbers: volume", L["list_start_rv"], "x,", L["list_start_low52"], "% over the 52-week low,",
               "over the highest close of", L["list_start_hc"], "sessions (0 = off), ADR", L["list_start_adr"] if L["list_start_adr"] is not None else "the launch minimum",
+              ", start day up", L["list_start_chg"], "%+ (0 = off)",
               "" if list_rule_differs() else "(the rule's)")
     A, groups, GS, cal, S = load(a.bars, a.stocks)
     RES_A.update(A)
