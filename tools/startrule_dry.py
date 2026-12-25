@@ -54,6 +54,16 @@ def main():
             e["identical"] = json.dumps(sm, sort_keys=True) == json.dumps(sb, sort_keys=True)
             e["keys_that_differ"] = [k for k in sorted(set(sm) | set(sb)) if json.dumps(sm.get(k), sort_keys=True) != json.dumps(sb.get(k), sort_keys=True)]
             e["counts"] = {k: len(b.get(k) or []) for k in ("launches", "laggards", "ema50_undercut", "start_days", "start_watch", "watch")}
+            # group_rank is built from sets (their order changes from run to run): the same code twice, and what differs in it
+            b2, _ = build("base2", {}, picks0)
+            J = lambda x: json.dumps(x, sort_keys=True)
+            gr = lambda d: d.get("group_rank") or {}
+            sub = lambda x, y: [k for k in sorted(set(gr(x)) | set(gr(y))) if J(gr(x).get(k)) != J(gr(y).get(k))]
+            rows_set = lambda d: sorted(J(r) for r in gr(d).get("rows") or [])
+            e["group_rank"] = {"main_vs_branch_differs_in": sub(m, b), "branch_vs_branch_again_differs_in": sub(b, b2) if b2 else None,
+                               "main_vs_branch_rows_same_set": rows_set(m) == rows_set(b),
+                               "rows_that_differ": [[J(x)[:400], J(y)[:400]] for x, y in zip(gr(m).get("rows") or [], gr(b).get("rows") or []) if J(x) != J(y)][:3],
+                               "branch_twice_identical_but_group_rank": b2 is not None and [k for k in sorted(set(strip(b)) | set(strip(b2))) if J(strip(b).get(k)) != J(strip(b2).get(k))]}
         json.dump(res, open(out_p, "w"), indent=1)
         print(json.dumps(res["same_bars"], indent=1))
         return
