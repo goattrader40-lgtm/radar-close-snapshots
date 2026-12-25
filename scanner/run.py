@@ -562,7 +562,8 @@ def step(state, d, stocks, cfg, cal, log):
             u50 = "EP-UNDER-50" in h
             # pre_close: the close before the gap, the line an EP has to hold (the first gap's while it is on the list)
             add("1-EP/GAP", sym, dict(section=d, low=round(float(st.l[i]), 4),
-                                      why=f"gap +{gap}%, rel vol {st.relvol[i]:.1f}" + (", under the 50 EMA, closed over its 1-month closing high" if u50 else ""),
+                                      why=f"gap +{gap}%, rel vol {st.relvol[i]:.1f}" + (", under the 50 EMA, closed over its 1-month closing high" if u50 else "")
+                                      + (f", under ${cfg['standard']['min_price']} on ${st.dv20[i]:.0f}M a day" if st.c[i] < cfg["standard"]["min_price"] else ""),
                                       **({} if lists["1-EP/GAP"].get(sym, {}).get("pre_close") else dict(pre_close=round(float(st.c[i - 1]), 4)))))
             # a repeat gap moves it to today's section; out of a correction (ep_correction) is read on the newest gap day
             lists["1-EP/GAP"][sym].update(added=d, promoted=False, under50=u50, **ep_correction(st, i))

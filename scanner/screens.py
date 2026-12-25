@@ -76,15 +76,19 @@ class Stock:
     def perf(self, i, bars):
         return 100 * (self.c[i] / self.c[i - bars] - 1) if i - bars >= 0 else np.nan
 
-    def standard(self, i, S, ema50_test=True, adr=None, low52=None):
+    def standard(self, i, S, ema50_test=True, low_price=False, adr=None, low52=None):
         # ADR: 4%+, a $1T+ company 3.5%+ (min_adr_of; the user, Dec 19 2026; every $100B+ company Dec 12-19)
+        # low_price (1-EP/GAP only; the user, Dec 25 2026, ONDS Dec 21 2026 at $5: "for stocks below $10 maybe we put
+        # requirement of $70m daily or $100m daily"): a stock under the price minimum passes it when it trades
+        # low_price_min_dollar_vol_20d_millions ($100M) a day or more (20-day average); every other test as for any stock
         # adr / low52: the 1-UPDAY list's own numbers in their place (upday; the user, Dec 25 2026); a $1T+ company keeps
         # its lower ADR minimum unless that number is lower still
         c = self.c[i]
+        lp = S.get("low_price_min_dollar_vol_20d_millions") if low_price else None
         ma = min_adr_of(S, self.mcap)
         if adr is not None:
             ma = min(adr, ma) if ma != S["min_adr"] else adr
-        return bool(c >= S["min_price"] and mcap_ok(S, self.sym, self.mcap)
+        return bool((c >= S["min_price"] or (lp and self.dv20[i] >= lp)) and mcap_ok(S, self.sym, self.mcap)
                     and self.avgv20[i] >= S["min_avg_vol_20d"] and self.dv20[i] >= S["min_dollar_vol_20d_millions"]
                     and self.adr[i] >= ma and (not (ema50_test and S["above_ema50"]) or self.ema50[i] < c)
                     and c >= self.low52[i] * (1 + (S["min_pct_above_52w_low"] if low52 is None else low52) / 100))
@@ -179,7 +183,8 @@ class Stock:
         chg = 100 * (c / self.c[i - 1] - 1)
         # the gap day also has to CLOSE up 5%+ (the user, Nov 14 2026: a gap that fades is no EP; an up day of 4%+ still
         # goes on 1-UPDAY)
-        if std and gap > X["EP-GAPUP-BREAKOUT"]["gap_pct"] and self.relvol[i] >= X["EP-GAPUP-BREAKOUT"]["rel_vol"] \
+        std_ep = std or self.standard(i, S, low_price=True)      # 1-EP/GAP: also a stock under $10 on $100M+ a day
+        if std_ep and gap > X["EP-GAPUP-BREAKOUT"]["gap_pct"] and self.relvol[i] >= X["EP-GAPUP-BREAKOUT"]["rel_vol"] \
                 and chg >= X["EP-GAPUP-BREAKOUT"].get("close_chg_pct", 0):
             hits.append("EP-GAPUP-BREAKOUT")
         # an EP under its 50 EMA that closes over its 1-month closing high (the user, Dec 2 2026, CBRS Dec 1: gap +16%,
@@ -187,7 +192,7 @@ class Stock:
         # 1-EP/GAP takes it and the EP PULLBACKS (launch.py, which reads EP-GAPUP-BREAKOUT) stay as they were
         E = X["EP-GAPUP-BREAKOUT"]
         nd = E.get("under_ema50_close_high_days") or 0
-        if not std and nd and i - nd >= 0 and not np.isnan(self.ema50[i]) and c <= self.ema50[i] and self.standard(i, S, ema50_test=False) \
+        if not std_ep and nd and i - nd >= 0 and not np.isnan(self.ema50[i]) and c <= self.ema50[i] and self.standard(i, S, ema50_test=False, low_price=True) \
                 and gap >= E.get("under_ema50_gap_pct", E["gap_pct"]) and self.relvol[i] >= E["rel_vol"] and chg >= E.get("close_chg_pct", 0) \
                 and c > self.c[i - nd:i].max():
             hits.append("EP-UNDER-50")

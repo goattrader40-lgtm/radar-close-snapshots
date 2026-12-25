@@ -4,6 +4,8 @@
   "launch": {
     "_about": "Who can be on the Launches list and trigger alerts (not the other screens). Change a number here; it applies from the next evening scan.",
     "min_price": 10,
+    "low_price_min_dollar_vol_20d_millions": 100,
+    "_low_price_min_dollar_vol_20d_millions": "a stock UNDER min_price still counts as liquid for START DAYS (the table, its start watch and the START DAY alert) and for the EP / power day alerts when it trades this many $ millions a day or more (20-day average; the user, Dec 25 2026, XE Dec 18 2026 at $9.51 and ONDS Dec 21 2026 at $5.15: 'for stocks below $10 maybe we put requirement of $70m daily or $100m daily', 'all of them'); every other minimum as for any stock. Launches, the launch watch list and every other alert keep min_price. 0 or absent = off",
     "min_dollar_vol_20d_millions": 20,
     "min_avg_vol_20d": 700000,
     "min_adr": 4,
@@ -24,6 +26,8 @@
 
   "standard": {
     "min_price": 10,
+    "low_price_min_dollar_vol_20d_millions": 100,
+    "_low_price_min_dollar_vol_20d_millions": "1-EP/GAP only: a stock under min_price can come on the list when it trades this many $ millions a day or more (20-day average; the user, Dec 25 2026, ONDS Dec 21 2026); every other filter and the EP rules (gap over 5%, 2x volume, close up 5%+) as for any stock. The other lists keep min_price. 0 or absent = off",
     "min_mcap": 700e6,
     "max_mcap": 2e12,
     "max_mcap_keep": ["SPCX"],
