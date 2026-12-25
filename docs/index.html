@@ -991,6 +991,15 @@
         <button class="tgr-lite" id="ln-sd-save" type="button" hidden title="Makes the numbers in the boxes the START DAYS rule on every device: the list is rebuilt with them in a few minutes, and every evening scan and the START DAY alert use them from then on. Only START DAYS (and what reads it: 3-SETUPS, Only my lists): Launches and every other list and alert keep 0.8× and 30%">Save as the list's rule</button>
         <span class="tgr-lbl" id="ln-sd-cnt"></span>
       </div>
+      <div class="tgr-bar" id="ln-sd-flt">
+        <span class="tgr-lbl" title="These only filter the rows you see (kept in this browser). They change no rule: 3-SETUPS and the START DAY alert still take every start day of the list">View only:</span>
+        <label class="tgr-f" title="How much the stock closed up on its start day (the Day column). Shows only the start days at or over your number. Empty = off">Start day % ≥ <input class="tgr-num" type="number" inputmode="decimal" step="0.5" min="0" data-sdf="chg" aria-label="Minimum % change of the start day"> %</label>
+        <label class="tgr-f" title="The start day's gap at the open vs the close before (the Gap column). Shows only the start days at or over your number. Empty = off">Gap ≥ <input class="tgr-num" type="number" inputmode="decimal" step="0.5" min="0" data-sdf="gap" aria-label="Minimum gap % of the start day"> %</label>
+        <label class="tgr-f" title="The stock's 20-day ADR (the ADR column). Shows only the rows at or over your number. Empty = off">ADR ≥ <input class="tgr-num" type="number" inputmode="decimal" step="0.5" min="0" data-sdf="adr" aria-label="Minimum ADR %"> %</label>
+        <label class="tgr-f" title="Only the start days that closed over the highest close of the 21 sessions before (Yes in the Start day over 21D high column)"><input type="checkbox" data-sdf="hc21"> Over 21D high</label>
+        <label class="tgr-f" title="Only the start days that closed over the 200-day SMA (a plus in the vs 200 SMA column)"><input type="checkbox" data-sdf="s200"> Over the 200 SMA</label>
+        <button class="tgr-lite" id="ln-sd-fclr" type="button" hidden title="Empties the five view filters of this row (the two boxes above are not touched)">Clear</button>
+      </div>
       <p class="tgr-note" id="ln-sd-rule"></p>
       <details class="tgr-legend tgr-more" data-key="startdays"><summary>What a start day is, and what takes it off the table</summary><p class="tgr-note" id="ln-sd-note"></p></details>
       <div class="tgr-scroll">
@@ -4212,6 +4221,20 @@ defCalc('industry_perf', {
        alert reads them from launch.json rules (list_start_rv, list_start_low52). A lower number needs the Save: the scan only
        lists what passes the rule. Only START DAYS and what reads it; Launches and every other list keep 0.8x and 30% */
   const SDRVK = 'radar-sd-rv', SDLOWK = 'radar-sd-low', SDRULEK = 'radar-sd-rule', SD_RULE0 = { rv: 0.8, low52: 30 };
+  /* THE VIEW FILTERS (the user, Dec 25 2026: "i want to be able to filter start day wl. by their rvol that start day, their
+     advancement percentage that dya and etc"): a second row of boxes, on what each row already carries: the start day's %
+     change (date_chg_pct), its gap (date_gap_pct), the ADR (adr_pct), "over 21D high" (date_vs_hc21_pct > 0, the column's
+     Yes) and "over the 200 SMA" (date_vs_200_pct > 0). View only: kept in this browser ({chg, gap, adr, hc21, s200}), no
+     Save, no rule: the list, 3-SETUPS and the START DAY alert are unchanged. A row without the number does not pass its
+     box. The table, its count and its TradingView download follow, as with the two boxes above */
+  const SDFK = 'radar-sd-flt';
+  const sdFlt = () => { try { const o = JSON.parse(localStorage.getItem(SDFK) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } };
+  const sdFltN = (f, k) => { const v = f[k]; return typeof v === 'number' && Number.isFinite(v) && (k === 'gap' ? v >= 0 : v > 0) ? v : null; };
+  const sdFltOk = (r, f) => {
+    const ge = (x, m) => m === null || (num(x) !== null && num(x) >= m), over = (x) => num(x) !== null && num(x) > 0;
+    return ge(r.date_chg_pct, sdFltN(f, 'chg')) && ge(r.date_gap_pct, sdFltN(f, 'gap')) && ge(r.adr_pct, sdFltN(f, 'adr')) && (!f.hc21 || over(r.date_vs_hc21_pct)) && (!f.s200 || over(r.date_vs_200_pct));
+  };
+  const sdFltTxt = (f) => [sdFltN(f, 'chg') === null ? '' : 'start day ≥ ' + sdFltN(f, 'chg') + '%', sdFltN(f, 'gap') === null ? '' : 'gap ≥ ' + sdFltN(f, 'gap') + '%', sdFltN(f, 'adr') === null ? '' : 'ADR ≥ ' + sdFltN(f, 'adr') + '%', f.hc21 ? 'over 21D high' : '', f.s200 ? 'over the 200 SMA' : ''].filter(Boolean);
   const sdBox = (k, zero) => { try { const t = localStorage.getItem(k), v = t === null || t === '' ? null : Number(t); return v !== null && Number.isFinite(v) && (zero ? v >= 0 : v > 0) ? v : null; } catch (e) { return null; } };
   const sdRuleOk = (r) => !!r && typeof r.rv === 'number' && r.rv >= 0.1 && r.rv <= 20 && typeof r.low52 === 'number' && r.low52 >= 0 && r.low52 <= 500;
   /* the rule the list on the page was built with (launch.json rules), and the rule saved on main (picks.json; a Save made
@@ -4238,12 +4261,17 @@ defCalc('industry_perf', {
     const sdT = $('#ln-sd-table'), stb = sdT.querySelector('tbody'); stb.replaceChildren();
     const sdG = sdGone(), rvMin = sdBox(SDRVK, false), lowMin = sdBox(SDLOWK, true), sdAll = doc ? (doc.start_days || []).filter((r) => sdKept(r, sdG)).filter((r) => !lq || r.symbol.includes(lq)) : [];
     /* a row without the % over the low (a list built before this column) passes the low box */
-    const ss = sdAll.filter((r) => (rvMin === null || (sdVol(r) !== null && sdVol(r) >= rvMin)) && (lowMin === null || num(r.date_vs_low52_pct) === null || num(r.date_vs_low52_pct) >= lowMin)).map((r) => {
+    const flt = sdFlt(), fltTx = sdFltTxt(flt);
+    const ss = sdAll.filter((r) => (rvMin === null || (sdVol(r) !== null && sdVol(r) >= rvMin)) && (lowMin === null || num(r.date_vs_low52_pct) === null || num(r.date_vs_low52_pct) >= lowMin) && sdFltOk(r, flt)).map((r) => {
       const m = symMap.get(r.symbol);
       const px = m && num(m.price) !== null ? num(m.price) : r.price;
       return Object.assign({}, r, { px, since: px && r.date_close ? r2((px / r.date_close - 1) * 100) : r.since_pct, on: r.on || '' });
     });
-    const built = sdRuleBuilt(doc), saved = sdRuleSaved(), want = sdRuleWant(), boxOn = rvMin !== null || lowMin !== null;
+    const built = sdRuleBuilt(doc), saved = sdRuleSaved(), want = sdRuleWant(), boxOn = rvMin !== null || lowMin !== null || fltTx.length > 0;
+    document.querySelectorAll('#ln-sd-flt [data-sdf]').forEach((el) => {      /* the view filters' boxes show what is kept */
+      if (el.type === 'checkbox') el.checked = !!flt[el.dataset.sdf]; else if (el !== document.activeElement) { const v = sdFltN(flt, el.dataset.sdf); el.value = v === null ? '' : String(v); }
+    });
+    $('#ln-sd-fclr').hidden = !fltTx.length;
     const rvIn = $('#ln-sd-rv'), lowIn = $('#ln-sd-low');
     if (rvIn !== document.activeElement) rvIn.value = rvMin === null ? '' : String(rvMin);
     if (lowIn !== document.activeElement) lowIn.value = lowMin === null ? '' : String(lowMin);
@@ -4253,13 +4281,13 @@ defCalc('industry_perf', {
     const svB = $('#ln-sd-save'); if (!svB.disabled) svB.hidden = !(sdRuleOk(want) && !sdRuleEq(want, saved));
     $('#ln-sd-rule').textContent = !doc ? '' : 'The list\'s rule: ' + sdRuleTxt(built) + (sdRuleEq(built, SD_RULE0) ? '' : ' (the original: ' + SD_RULE0.rv + '× and ' + SD_RULE0.low52 + '%)') + '.'
       + (sdRuleEq(saved, built) ? '' : ' Saved: ' + sdRuleTxt(saved) + '. The list is being rebuilt with it (a few minutes; the page updates by itself); until then the rows are the old rule\'s.')
-      + ' Type a number to filter the rows; Save makes it the rule for this list and the START DAY alert.';
+      + ' Type a number to filter the rows; Save makes it the rule for this list and the START DAY alert. The "View only" row under them (start day %, gap, ADR, over 21D high, over the 200 SMA) only filters what you see: no rule changes.';
     $('#ln-sd-time').textContent = doc ? 'After the ' + fDate(doc.date) + ' close' : '—';
     $('#ln-sd-note').textContent = 'The day a stock turns up out of a downtrend: 6+ of the 10 closes before under a falling 21 EMA, the day before it closed under its 21 or 50 EMA, that day it closes over the 21 EMA (the 50 EMA is not needed: the first close over it is the confirmation), up 1 ADR or more, or up 4% or more that is also 0.8 ADR or more (ZETA Nov 9 2026: +4.5% with a 5.4% ADR), on 0.8× volume or more (from Dec 1 2026; was 1×; the volume of a half day counts for a full day: Rel vol × 1.86) in the top half of the day (or a 5%+ gap that opens over the 21 EMA and keeps half of it), over the high of any violent red candle of the 5 sessions before; only the first such day of a move. Reclaim start (from Dec 3 2026; LSCC Nov 30 2026): within 20 sessions after the stock\'s last start day failed (the rules below), the day before closed under the 21 EMA and that day closes back over it on 1x+ volume, with every test above but the downtrend. Over or under the 200 SMA; the same liquidity and ADR minimums as a launch, and its close 30%+ over the 52-week low (your 30% rule: the day before may be closer to the low). It stays on the table like a launch, with no age limit, until the start fails: a close under the low of the start day that is also under the 21 EMA, or a close 1 ADR or more under the start day\'s close (the start given back: QNT Nov 6 2026 at 37.57 with a 9.1% ADR, off Nov 16 at 31.75; closes under the 21 or 50 EMA alone do not count); or, once it has run 2 ADR or more over the start day\'s close, a close 1 ADR or more under the 21 EMA (a pullback touches the 21 EMA, a fade falls through it); or 43 sessions (about 2 months) from its highest point without a new high; or you remove it with the x. A newer start day of the same stock replaces it, and when that newer one fails the stock is off (the older one does not come back). Fresh start: no start day before Nov 1, 2026 is shown. Not a launch: the big day that follows (the 200 SMA cross, the earnings gap) still makes the Launches list, with this day shown under its date as "start".'
       + ' Your numbers (Dec 21 2026): the two boxes over the table change the volume (0.8×) and the % over the 52-week low (30%) for this list, the names it gives 3-SETUPS and the START DAY alert; now ' + sdRuleTxt(sdRuleBuilt(doc)) + '. Launches, the "start" under a launch date and every other list and alert keep 0.8× and 30%; a reclaim start needs 1× or your volume, whichever is higher.';
     sortRows(sdT, ss, null, ['symbol', 'date', 'group', 'on'], '');
     S.sdShown = ss;
-    if (doc && !ss.length) noRows(stb, 14, sdAll.length ? 'No ' + (lq ? '"' + lq + '" ' : 'start day ') + 'passes your boxes: ' + [rvMin === null ? '' : 'Vol ≥ ' + rvMin + '×', lowMin === null ? '' : 'over 52W low ≥ ' + lowMin + '%'].filter(Boolean).join(', ') + ' (' + sdAll.length + ' hidden).' : lq ? 'No "' + lq + '" in this table.' : doc.start_days ? 'No start day holding now.' : 'Fills in after the next evening scan.');
+    if (doc && !ss.length) noRows(stb, 14, sdAll.length ? 'No ' + (lq ? '"' + lq + '" ' : 'start day ') + 'passes your boxes: ' + [rvMin === null ? '' : 'Vol ≥ ' + rvMin + '×', lowMin === null ? '' : 'over 52W low ≥ ' + lowMin + '%'].concat(fltTx).filter(Boolean).join(', ') + ' (' + sdAll.length + ' hidden).' : lq ? 'No "' + lq + '" in this table.' : doc.start_days ? 'No start day holding now.' : 'Fills in after the next evening scan.');
     ss.forEach((r) => {
       const tr = h('tr');
       const keyS = tkCell(r.symbol, r.tv);
@@ -4972,6 +5000,19 @@ defCalc('industry_perf', {
     try { if (t === '' || !Number.isFinite(v) || (zero ? v < 0 : v <= 0)) localStorage.removeItem(k); else localStorage.setItem(k, String(v)); } catch (er) { /* private window */ }
     draw();
   }));
+  /* the view filters of the Start days table (Dec 25 2026): kept in this browser, nothing is saved on main */
+  document.querySelectorAll('#ln-sd-flt [data-sdf]').forEach((el) => el.addEventListener('input', () => {
+    const f = sdFlt(), k = el.dataset.sdf;
+    if (el.type === 'checkbox') { if (el.checked) f[k] = true; else delete f[k]; }
+    else { const t = el.value.trim(), v = Number(t); if (t === '' || !Number.isFinite(v) || (k === 'gap' ? v < 0 : v <= 0)) delete f[k]; else f[k] = v; }
+    try { localStorage.setItem(SDFK, JSON.stringify(f)); } catch (er) { /* private window */ }
+    draw();
+  }));
+  $('#ln-sd-fclr').addEventListener('click', () => {
+    try { localStorage.removeItem(SDFK); } catch (er) { /* private window */ }
+    document.querySelectorAll('#ln-sd-flt input[data-sdf]').forEach((el) => { if (el.type !== 'checkbox') el.value = ''; });
+    draw();
+  });
   /* Save as the list's rule: setups/picks.json start_rule on main (picks.yml then rebuilds the list with it) */
   $('#ln-sd-save').addEventListener('click', async () => {
     const btn = $('#ln-sd-save'), sv = sdRuleSaved(), w = sdRuleWant();
