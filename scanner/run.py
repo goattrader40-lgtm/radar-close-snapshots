@@ -27,6 +27,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import msf  # noqa: E402
 import screens  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "radar"))
+import epp  # noqa: E402   radar/epp.py base_zone / gap_windows: the zone an EP gapped over
 
 ROOT = os.path.dirname(HERE)
 STATE = os.path.join(HERE, "state.json")
@@ -118,16 +120,56 @@ def tdays_between(dates, a, b):
         return 0
 
 
+def ep_correction(st, k):
+    """an EP OUT OF A CORRECTION (the user, Dec 25 2026, XE: EP Dec 21 2026 closed 10.39, 2 cents over its 50 EMA 10.37; Dec 22
+    and 23 closed 9.84 and 10.01, just under the 50 EMA 10.35 / 10.34 and over the pre-gap close 9.51; the 2-closes rule took
+    it off Dec 23, Dec 24 was +7.4% to 10.75: "stocks coming out of correction could act like that", "isnt making zone it
+    broke out of is better criteria"): the day before the gap closed under its 50 EMA and the gap day (bar k) closes over it.
+    Its fields for the list row: corr, and the zone the gap cleared (radar/epp.py base_zone, the EP pullbacks' gap-retest
+    zone: the 1-month base = highest close - highest high of the 21 sessions before when the open cleared its high, else the
+    highest unfilled gap-down area of those sessions under the open, else none): zone_low (its bottom, the line), zone_top, zone"""
+    out = dict(corr=False, zone_low=None, zone_top=None, zone=None)
+    if k is None or k < 1 or np.isnan(st.ema50[k]) or np.isnan(st.ema50[k - 1]) or not (st.c[k - 1] < st.ema50[k - 1] and st.c[k] > st.ema50[k]):
+        return out
+    out["corr"] = True
+    adr = float(st.adr[k]) if not np.isnan(st.adr[k]) else 0.0
+    z = epp.base_zone(float(st.o[k]), float(st.h[max(0, k - 21):k].max()), float(st.c[max(0, k - 21):k].max()),
+                      epp.gap_windows(st.o, st.h, st.l, st.c, st.dates, k - 1) if k >= 22 else [], adr)
+    if z:
+        out.update(zone_low=round(float(z[0][1]), 4), zone_top=round(float(z[0][0]), 4), zone=z[0][2])
+    return out
+
+
+def ep_protected(e, st, i, L):
+    """an EP out of a correction (ep_correction) is still in its first sessions and holds: bar i is one of the
+    ep_correction_sessions (5) sessions after the gap day, no close since the gap day under the bottom of the zone it broke
+    out of (no zone: nothing to hold here, the pre-gap close takes it off anyway), and at most
+    ep_correction_max_closes_below_ema50 (3) closes under the 50 EMA since the gap day"""
+    n = L.get("ep_correction_sessions") or 0
+    k = st.pos.get(e.get("added")) if e.get("corr") and n else None
+    if k is None or not k < i <= k + n:
+        return False
+    if e.get("zone_low") and bool((st.c[k + 1:i + 1] < e["zone_low"]).any()):
+        return False
+    mx = L.get("ep_correction_max_closes_below_ema50")
+    return mx is None or int((st.c[k + 1:i + 1] < st.ema50[k + 1:i + 1]).sum()) <= mx
+
+
 def ep_exit(e, st, i, L, nb):
     """why a 1-EP/GAP row comes off at bar i (None: it stays). The same rules for a scan's EP and one you added by hand.
     An EP that came on under its 50 EMA (EP-UNDER-50, Dec 2 2026): the 50 EMA rule is off until its first close over the
-    50 EMA (this clears under50); the pre-gap close (the whole gap given back) still takes it off"""
+    50 EMA (this clears under50); the pre-gap close (the whole gap given back) still takes it off.
+    An EP out of a correction (ep_correction; the user, Dec 25 2026, XE): only in the first 5 sessions after the gap day ("we
+    are only interested in moves happened right after ep.. after that period everything goes by rule") the "2 closes in a row
+    below the 50 EMA" rule does not take it off while it holds the zone it broke out of and has at most 3 closes under the 50
+    EMA ("not more than 3 closes under 50 ema even that period"): ep_protected. It never takes a row off sooner than the
+    rules below; from the 6th session on, and once it lost the zone or had a 4th close under, those rules alone"""
     pre = L.get("delete_below_pre_gap_close") and e.get("pre_close") and st.c[i] < e["pre_close"]
     if e.get("under50"):
         if st.c[i] > st.ema50[i]:
             e["under50"] = False
         return f"closed below the pre-gap close {e['pre_close']} (the gap is given back)" if pre else None
-    if st.below50(i, nb):
+    if st.below50(i, nb) and not ep_protected(e, st, i, L):
         return f"{nb} closes in a row below the 50 EMA"
     if pre:
         return f"closed below the pre-gap close {e['pre_close']} (the gap is given back)"
@@ -171,7 +213,7 @@ def hand_adds(state, stocks, cfg, cal, log, last, added):
         k0 = st.pos[d0]
         gap = round(100 * (st.o[k0] / st.c[k0 - 1] - 1), 1)
         e = dict(section=d0, low=round(float(st.l[k0]), 4), pre_close=round(float(st.c[k0 - 1]), 4), added=d0, promoted=False,
-                 under50=bool(st.c[k0] <= st.ema50[k0]), hand=True, hand_at=at,
+                 under50=bool(st.c[k0] <= st.ema50[k0]), hand=True, hand_at=at, **ep_correction(st, k0),
                  why=f"added by you: gap {gap:+.1f}%, rel vol {st.relvol[k0]:.1f}")
         out = None
         for i in range(k0 + 1, st.pos[last] + 1):
@@ -349,6 +391,9 @@ def step(state, d, stocks, cfg, cal, log):
         if "pre_close" not in e and st is not None:
             k = st.pos.get(e.get("added"))
             e["pre_close"] = round(float(st.c[k - 1]), 4) if k else None
+        # rows from before the out-of-correction rule (Dec 25 2026): once, read their gap day by it
+        if "corr" not in e and st is not None:
+            e.update(ep_correction(st, st.pos.get(e.get("added"))))
 
     # your x on 1-EP/GAP and 1-UPDAY (the user, Nov 14 2026: "add x button next to tickers for ep/gap and upday so if i see
     # some wrong i can delete it myself"): setups/picks.json "removed_lists" {list: {symbol: {added}}}: the row you saw
@@ -411,7 +456,8 @@ def step(state, d, stocks, cfg, cal, log):
             add("1-EP/GAP", sym, dict(section=d, low=round(float(st.l[i]), 4),
                                       why=f"gap +{gap}%, rel vol {st.relvol[i]:.1f}" + (", under the 50 EMA, closed over its 1-month closing high" if u50 else ""),
                                       **({} if lists["1-EP/GAP"].get(sym, {}).get("pre_close") else dict(pre_close=round(float(st.c[i - 1]), 4)))))
-            lists["1-EP/GAP"][sym].update(added=d, promoted=False, under50=u50)   # a repeat gap moves it to today's section
+            # a repeat gap moves it to today's section; out of a correction (ep_correction) is read on the newest gap day
+            lists["1-EP/GAP"][sym].update(added=d, promoted=False, under50=u50, **ep_correction(st, i))
         elif "HOTTEST STOCKS" in h:
             chg = round(100 * (st.c[i] / st.c[i - 1] - 1), 1)
             # the line it must hold = the low of the FIRST day it came on the list: a later up day moves it to today's
@@ -554,6 +600,8 @@ def details(sym, st, d, entry, P, name=None):
         out["support_low"] = entry["low"]
     if entry.get("pre_close"):
         out["pre_gap_close"] = entry["pre_close"]
+    if entry.get("corr"):                    # an EP out of a correction (ep_correction): the zone it has to hold, if it has one
+        out.update(out_of_correction=True, **({"zone_low": entry["zone_low"], "zone_top": entry["zone_top"], "zone": entry["zone"]} if entry.get("zone_low") else {}))
     return out
 
 
