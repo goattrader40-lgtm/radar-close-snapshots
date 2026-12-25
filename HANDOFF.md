@@ -163,6 +163,34 @@ alone.
     Launches change: no 2-year check, no Launches rebuild.
   - Not asked: making one of them the list's saved rule (as Vol and the 52-week low are) would touch 3-SETUPS and the
     START DAY alert: explain first.
+- **LIVE (the user's "do you follow it?" -> explained -> "and add tee adr% above as well so i can decide myself" = the
+  test, then "go live", Fri Dec 25 about 9:45 AM ET; tested first on the session branch): two more numbers of the START
+  DAYS list, saved with Vol and the 52-week low (picks.json start_rule {rv, low52, hc, adr}).** The user: "add box where i
+  can choose over how many days highest closing.(if i choose 10 day,means it has to close or be at that time above 10 day
+  highest closing),if i choose 21 day highest closing then it has to be true that time for liver alert,and endf day tog et
+  to wl".
+  - scanner/launch.py: list_start_hc (0 = off): the start day closes over the highest close of the N sessions before it
+    (start_base, so a reclaim start too); list_start_adr (None = the launch 4%): your ADR number in place of the 4%, on
+    the same highest 20-day ADR of the last 63 sessions (list_liquid; a $1T+ company keeps 3.5% unless your number is
+    lower). Only while the START DAYS list is read (list_rule), as the two numbers of Dec 21. Rows: date_hc_days (how many
+    sessions back the start day's close is the highest close), date_adr_pct (the ADR the rule tests). start_watch [10] =
+    the highest close of the last N sessions. radar/alerts.py find_start: the live price over that level, "over its
+    10-day highest close $x" in the text. docs/index.html: the two boxes in the top row; the view-only ADR box of the
+    morning is gone (moved up); the ADR cell's tooltip shows the tested number.
+  - **Tested** (radar-tools `startrule` from the branch, the Dec 24 list, the saved rule then 1x / 20%): as it is 142 rows
+    (20 reclaim starts); highest close 10 days 78 (5 reclaim; 64 leave: TSLA, MU, CRWD, COHR, PANW, TREX; 7 stay with a
+    later start day: ARM, STX, ALGM, STM, LGN Dec 16 -> Dec 17, WOLF Dec 15 -> Dec 17, ADEA Dec 11 -> Dec 17); 21 days 40
+    (0 reclaim); ADR 5% 126 (CALX, CHWY, KMX, IBKR, TREX leave; TSLA stays, $1T+); ADR 3% 159 (17 come: CSCO, IBM, TMO,
+    NUE). Typing 10 shows 73 at once (saving: 78, the later days). `startrule same`: main's code and the branch's on the
+    same bars = the same launch.json but for the new fields; group_rank's rs / rs_week differ between two runs of the SAME
+    code too (run-to-run, not this change; not looked into). tools/replay.py --regress: the same output on the branch as
+    on main. The alert with a made-up row: silent at 20.80 under a 21.00 level, fires at 21.10. Playwright on the dry
+    list: 131 / 73 / 33 rows for 5 / 10 / 21 days, 127 / 93 for ADR 5 / 6, the Save dialog names all four numbers.
+  - Not tested: 3-SETUPS in the dry run (a Follow-picks build keeps the evening's): a name that leaves START DAYS leaves
+    3-SETUPS at the next evening scan when it came from it (Dec 24: EYE at 21 days, CALX at ADR 5%). No 2-year check (the
+    user's own dial, off until saved; offered, not asked for).
+  - Open: reclaim starts follow the highest-close number (at 21 days all 20 go): the user was asked twice whether to
+    leave them out, no answer. The user saved Vol 1.2x from the portal at 9:39 AM (20% kept), before this went live.
 - **Not covered / open**:
   - Yahoo refusing every request (errors, not an answer without bars): each stock is retried for 20 seconds, the scan
     would be too slow to help. To propose: stop asking Yahoo after the first failures.
