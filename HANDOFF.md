@@ -303,6 +303,33 @@ alone.
     user's own dial, off until saved; offered, not asked for).
   - Open: reclaim starts follow the highest-close number (at 21 days all 20 go): the user was asked twice whether to
     leave them out, no answer. The user saved Vol 1.2x from the portal at 9:39 AM (20% kept), before this went live.
+- **LIVE (the user's screenshot of the START DAYS boxes: "you see these in start days,i want you do same for up days wl",
+  "read back before doing anything" -> the read-back -> "a.. ... after doing it show me in table format start days vs
+  updays" = the test, "go live as soon as one fix done", "add day change as well... day change %"; Fri Dec 25 about
+  10:50 AM ET; tested first on the session branch): your five numbers for 1-UPDAY.** picks.json upday_rule {chg, rv,
+  low52, hc, adr}: the up day's % change (4), its volume (1x), its close's % over the 52-week low (30), a close over the
+  highest close of N sessions (0 = none), the ADR minimum (4, on the up day's 20-day ADR; a $1T+ company keeps 3.5 unless
+  the number is lower).
+  - scanner/screens.py upday (the HOTTEST STOCKS test with the numbers; standard() takes adr / low52 next to main's
+    low_price of the same day); scanner/run.py: upday_rule_of reads them at each scan; when they changed, upday_recheck
+    reads the rows already on the list again (option A): a row's up day becomes its newest day since it came on that meets
+    the numbers (an EP gap day does not count, as in the scan), with none it leaves ("under your 1-UPDAY numbers");
+    history is read with today's rule, so a few rows move to a slightly later day (ACHC Nov 6 -> Nov 9). Rows carry up_day
+    {date, chg_pct, rel_vol, vs_low52_pct, hc_days, adr_pct}; latest.json upday_rule; state.json upday_rule. A run by hand
+    on a scanned close writes the 1-UPDAY rows again (upday_patch). docs/index.html: the five boxes over the 1-UPDAY
+    table (wl-up-bar), typing filters at once, Save stores the rule. picks.yml: an upday_rule alone rebuilds no Launches.
+  - **It applies at the next evening scan, not in minutes** (no live up-day alert; the list is kept day by day). A lower
+    number brings no past up day back. 3-SETUPS follows at that scan.
+  - **Tested** (radar-tools `updaydry` from the branch, after the merge with main's under-$10 rule; the Dec 24 list, 159
+    rows): no number = main's code on a 15-session rebuild (the four lists identical). Saved, rows left / of them moved
+    to an earlier up day: day change 6% 102 / 20; highest close 10 days 114 / 10; 21 days 107 / 11; ADR 5% 107 / 10; Vol
+    1.5x 78 / 20; "1.2x, 20%, 9 days, ADR 5%" (the numbers on the user's START DAYS screenshot) 77 / 14; no row under its
+    numbers but TSLA ($1T+: ADR 4.3% for 5%). Typing shows fewer than saving (68 for 77): saving keeps a row on an
+    earlier up day that passes. 3-SETUPS names that came from 1-UPDAY and would leave it: 17 / 19 / 21 / 12 / 36 / 29.
+    Playwright on the dry list: 5% 120, 6% 95, 8% 40; Vol 1.5x 70; 10 days 121; ADR 5% 104; the Save dialog names all
+    five; the bar only on 1-UPDAY; no page errors. tools/replay.py --regress: the same on the branch as on main.
+  - Not done: a 2-year check (the user's own dial; offered). Not tested: a real evening scan with a saved rule (first one:
+    the evening after the user's first Save).
 - **Not covered / open**:
   - Yahoo refusing every request (errors, not an answer without bars): each stock is retried for 20 seconds, the scan
     would be too slow to help. To propose: stop asking Yahoo after the first failures.
