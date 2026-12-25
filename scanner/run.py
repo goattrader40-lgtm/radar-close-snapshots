@@ -140,48 +140,37 @@ def ep_correction(st, k):
     return out
 
 
-def ep_settled(st, k, j, n):
-    """the stock has settled over its 50 EMA: n closes in a row over it somewhere from the gap day (bar k) to bar j"""
-    run_ = 0
-    for q in range(k, j + 1):
-        run_ = run_ + 1 if st.c[q] > st.ema50[q] else 0
-        if run_ >= n:
-            return True
-    return False
+def ep_protected(e, st, i, L):
+    """an EP out of a correction (ep_correction) is still in its first sessions and holds: bar i is one of the
+    ep_correction_sessions (5) sessions after the gap day, no close since the gap day under the bottom of the zone it broke
+    out of (no zone: nothing to hold here, the pre-gap close takes it off anyway), and at most
+    ep_correction_max_closes_below_ema50 (3) closes under the 50 EMA since the gap day"""
+    n = L.get("ep_correction_sessions") or 0
+    k = st.pos.get(e.get("added")) if e.get("corr") and n else None
+    if k is None or not k < i <= k + n:
+        return False
+    if e.get("zone_low") and bool((st.c[k + 1:i + 1] < e["zone_low"]).any()):
+        return False
+    mx = L.get("ep_correction_max_closes_below_ema50")
+    return mx is None or int((st.c[k + 1:i + 1] < st.ema50[k + 1:i + 1]).sum()) <= mx
 
 
 def ep_exit(e, st, i, L, nb):
     """why a 1-EP/GAP row comes off at bar i (None: it stays). The same rules for a scan's EP and one you added by hand.
     An EP that came on under its 50 EMA (EP-UNDER-50, Dec 2 2026): the 50 EMA rule is off until its first close over the
     50 EMA (this clears under50); the pre-gap close (the whole gap given back) still takes it off.
-    An EP out of a correction (ep_correction; the user, Dec 25 2026, XE): it stays while it closes over the zone it broke out
-    of (off on a close under the zone's bottom; with no zone the pre-gap close alone, which holds for every EP anyway); the
-    "2 closes in a row below the 50 EMA" rule starts only once it has settled over the 50 EMA (ep_correction_closes_over_ema50,
-    3 closes in a row over it, the gap day counts); and until then at most ep_correction_max_closes_below_ema50 (3) closes
-    under the 50 EMA since the gap day (the user: "not more than 3 closes under 50 ema even that period"): the 4th takes it
-    off. The zone's bottom stays its line after it has settled"""
+    An EP out of a correction (ep_correction; the user, Dec 25 2026, XE): only in the first 5 sessions after the gap day ("we
+    are only interested in moves happened right after ep.. after that period everything goes by rule") the "2 closes in a row
+    below the 50 EMA" rule does not take it off while it holds the zone it broke out of and has at most 3 closes under the 50
+    EMA ("not more than 3 closes under 50 ema even that period"): ep_protected. It never takes a row off sooner than the
+    rules below; from the 6th session on, and once it lost the zone or had a 4th close under, those rules alone"""
     pre = L.get("delete_below_pre_gap_close") and e.get("pre_close") and st.c[i] < e["pre_close"]
     if e.get("under50"):
         if st.c[i] > st.ema50[i]:
             e["under50"] = False
         return f"closed below the pre-gap close {e['pre_close']} (the gap is given back)" if pre else None
-    n3 = L.get("ep_correction_closes_over_ema50") or 0
-    k = st.pos.get(e.get("added")) if e.get("corr") and n3 else None
-    zone = k is not None and e.get("zone_low") and st.c[i] < e["zone_low"]
-    zone_why = f"closed below the zone it broke out of ({e.get('zone')} {e.get('zone_low')}-{e.get('zone_top')})"
-    if k is not None and k < i and not ep_settled(st, k, i - 1, n3):
-        if zone:
-            return zone_why
-        if pre:
-            return f"closed below the pre-gap close {e['pre_close']} (the gap is given back)"
-        mx = L.get("ep_correction_max_closes_below_ema50")
-        if mx is not None and int((st.c[k + 1:i + 1] < st.ema50[k + 1:i + 1]).sum()) > mx:
-            return f"{mx + 1} closes below the 50 EMA since the gap day, before {n3} closes in a row over it"
-        return None
-    if st.below50(i, nb):
+    if st.below50(i, nb) and not ep_protected(e, st, i, L):
         return f"{nb} closes in a row below the 50 EMA"
-    if zone:
-        return zone_why
     if pre:
         return f"closed below the pre-gap close {e['pre_close']} (the gap is given back)"
     if L["delete_below_gap_low"] and st.c[i] < e["low"]:
