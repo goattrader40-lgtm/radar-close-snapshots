@@ -267,6 +267,26 @@ alone.
     told the user to add it with "Add to 1-EP/GAP", EP date Dec 21. **To check Mon Dec 28 evening**: the scan runs, the
     1-EP/GAP rows carry corr, no row leaves that main's rule would have kept.
 
+- **LIVE (the user's "go live", Fri Dec 25 ~1 PM ET; tested first on the session branch): a stock UNDER $10 ON $100M+ A
+  DAY counts for 1-EP/GAP, START DAYS and the EP / START DAY alerts.** The user (ONDS Dec 21 2026: the same EP day as XE at
+  $5.15; XE Dec 18 at $9.51): "for stocks below $10 maybe we put requirement of $70m daily or $100m daily", "all of them"
+  (the list, the table, the alerts), "100 m".
+  - scanner/screens.py standard(low_price=True) for the two EP screens only (settings.json standard
+    low_price_min_dollar_vol_20d_millions 100); scanner/launch.py heavy_noadr / heavy_low, read by list_liquid (start_base,
+    start_watch_of) and ep_watch (at any price; launch.json ep_low_price = its names); radar/alerts.py ep_min_price: the EP /
+    POWER DAY, EARLY and gap-day retest alerts skip their live $10 test for those names. Launches, the watch list, 3-SETUPS,
+    1-UPDAY, 2-POOL, GOB, EP pullbacks and the pre-market NEWS GAP keep $10. No lower price limit (PLUG 2.23, AMC 2.46 came
+    on in the replay): told the user.
+  - **XE's Dec 18 start day is still out**: XE trades about $82M a day; told the user, who chose $100M over $70M.
+  - **Tested**: step() replayed Jan 13 - Dec 24 2026 against main: 13 more 1-EP/GAP adds (10 stocks, all under $10), nothing
+    else. launch.py on the Dec 24 close against main: START DAYS 101 -> 105 (ONDS Dec 18, RIG Dec 18, SKYD Dec 14, BTG Nov
+    27), start watch 328 -> 338, ep_watch 116 -> 128, launches the same 174 rows (trend_start: BB, RGTI gain one, COMP loses
+    Nov 6), latest.json / ep_pullback.json / ep_days.json identical. alerts.find / find_early on a made-up ONDS row (gap
+    +10.5%, 3x): POWER DAY + EARLY with the flag, nothing without it or on main; a $12 stock the same on both.
+    tools/replay.py --regress: identical to main's. No 2-year check (a liquidity number). Workbook: two rows.
+  - **To check Mon Dec 28**: launch.json carries ep_low_price after the picks.yml rebuild; the day's alerts on those names;
+    the evening scan.
+
 ## Status at the end of the session "Radar: premarket showing yesterday (Dec 22)" (Tue Dec 22 - Wed Dec 23 2026; session_01PkbDamEgnP9RDCirMcdSqZ)
 
 - **Asked (Tue Dec 22, 9:15 AM ET)**: "something wrong again premarket showing yesterdays again", then "that was main
