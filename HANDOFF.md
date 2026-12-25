@@ -99,9 +99,17 @@ alone.
   rule's 8-ADR depth cap lets a 69% drop through when the ADR is 10% (XE 22.28 -> 6.91), and its 200-day test is skipped for
   a stock with under 200 sessions (XE listed Apr 24 2026). The pipeline's and snapshot.yml's own readers of Yahoo's daily
   bars (ADR, 200-day SMA) have the same hole and no guard yet.
-- **First things to check**: the first evening scan through the new reader, the Dec 24 evening scan (a half day; about 4:25-4:40 PM ET): scanner/state.json asof Dec 24,
-  setups/latest.json with 1-UPDAY / 2-POOL without the wrongly-on names above, launch.json: the Dec 21 launches "3
-  sessions", XE's buy point from complete bars.
+- **Checked Fri Dec 25, 8:25 AM ET (the user: "Check tonight's scan"): the Dec 24 evening scan is right.** scanner.yml
+  started by the day job 4:30 PM ET through the new reader, saved 4:36 PM (main 668f6a7); scanner/state.json asof Dec 24
+  with both days in its log (Dec 23: 44 entries, Dec 24: 17). 1-UPDAY: the 6 wrongly-on names are off, FTAI IMVT POWI on;
+  2-POOL: 23 of the 25 off, EWTX GDDY INGM RIOT TNDM on; XE and BRKR were taken off on Dec 23 ("2 closes in a row below
+  the 50 EMA") and came back on Dec 24 by the rule ("first close back above the 50 EMA"). Launches: the Dec 21 launches
+  "3 sessions"; XE closed 10.75, buy point 11.32 (inner base), 3-SETUPS Ready at 11.32; resistance.json dated Dec 24.
+  Yahoo's XE bars: no bar without a close.
+- **Seen in that check, told the user, not changed**: XE's falling line for Mon Dec 28 is 10.87 (from the Aug 26 high 20.37
+  through the Dec 21 high 11.32; no close over it since), after 14.80 the day before (from the Aug 18 high 20.59 through
+  Sep 8): the 90-session window moved one day, Aug 18 fell out and the top became Aug 26. A "BREAKOUT of its falling
+  range" alert for XE over 10.87 can fire on Dec 28 by the code as it is.
 
 ## Status at the end of the session "Radar: premarket scanner acting up (Dec 24)" (Thu Dec 24 2026; session_01PkbDai1GoQooQ9EtiJfgTA; in progress)
 
