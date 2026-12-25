@@ -51,6 +51,52 @@ Claude starts asking again about agreed things or gets them wrong. The 8:45 AM g
 alone.
 
 
+## Status at the end of the session "Radar: why the Telecom list mixes groups (Dec 25)" (Fri Dec 25 2026; session_01PkbDakpdv5NotFDv7gQCfY; in progress)
+
+- **Asked (two screenshots of the Groups list "Telecom Services · 41 stocks", sorted by 1M)**: "why they ar emixed up all?why
+  they are not incely in different industry and themes?", then "they shows telecom #4.then others shows something
+  else....then all in one", then "do it in a right way..... tehy should be in right theme and sub theme if ther eis any..and
+  correct indsutry group".
+- **Cause**: "Telecom Services" is Yahoo's one industry for cable, the carriers of every country, satellite and spectrum.
+  10 of the 41 moved together (the group ranked #4/211: CMCSA BCE VZ CHTR LILAK LILA T LBTYK LBTYA RCI); the other 31 were
+  listed there greyed ("not moving with it") while their Group rank cell named the leftover bucket they are ranked in
+  ("Fixed & Integrated Telecom · other" #62, "Entertainment · other", "Networking & Communications Equipment · other").
+- **LIVE (the user's "do it in a right way" = the test, then "Go live", Fri Dec 25 about 1:20 PM ET; tested first on the
+  session branch claude/keen-thompson-kj1ypz; main a20f761)**:
+  1. **radar/industry_groups.json** (each of the 41 checked on Finviz): Telecom: US & Canada Carriers (VZ T TMUS BCE RCI
+     TU), Telecom: Cable & Broadband (CHTR CMCSA LBTYA LBTYK LBTYB LILA LILAK GLIBA GLIBK), Telecom: Latin America (AMX VIV
+     TIMB TEO TIGO TV), Telecom: Europe, Asia & Emerging Markets (VOD CHT SKM KT TLK PHI TKC VEON KYIV SIFY), Telecom: US
+     Regional & Fiber (LUMN TDS AD SHEN ATNI IDT ATEX); ECHO GSAT GOGO to Satellite Communications. Claude's own calls,
+     told to the user: the Liberty companies with cable (0.66-0.73 with CHTR / CMCSA), GOGO with satellite, LUMN with the
+     regional names.
+  2. **Themes**: radar/theme_lines.json Telecom = Carriers (T VZ TMUS BCE RCI TU) / Cable & broadband (CMCSA CHTR); Space's
+     Satellite communications also lists GSAT. radar/theme_adds.json: Telecom RCI BCE TU CMCSA CHTR (CMCSA was an automatic
+     add while cable and the carriers shared one industry group: the business-line rule would have dropped it), Space GSAT:
+     each joins the weeks it tracks the theme at 0.6+.
+  3. **docs/index.html, a group's own list (every group)**: the stocks outside its rank come last under their own line
+     ("Not moving with the group lately · N stocks"), in every order (a column, an added column, Biggest move); their Group
+     rank / Heating up cells (the columns the user added) read "not ranked" + the list's name and "—", not the "· other"
+     bucket (a stock with a ranked theme keeps the theme's: ECHO, ASTS Space); a business line with no ranked group is not
+     greyed row by row, one line says "Not ranked". Every other table keeps the "· other" rank (stockRow _off, offTd,
+     DR_ALLOFF, applyLay).
+  - **Tested** (radar-tools `groupsdry` from the branch against the live files, both the Dec 24 close): exactly the 41
+    stocks changed, no other group's members, no theme's members. Cable & Broadband #3/212 (LILAK 0.73 LBTYA 0.72 LILA 0.71
+    LBTYK 0.70 CHTR 0.66 CMCSA 0.61; top leader CHTR; LBTYB, GLIBA, GLIBK outside), US & Canada Carriers #39/212 (VZ 0.78
+    T 0.77 BCE 0.70 TMUS 0.68 RCI 0.67; top leader RCI; TU outside); the other four lines no rank (under 3 stocks at 0.6+:
+    country and single-stock stories). Grey rows 31 -> 4. Telecom theme: the same members (T VZ TMUS + CMCSA), #20/115, now
+    with the sub-themes Carriers (VZ T TMUS, leader VZ) and Cable & broadband (CMCSA); BCE, RCI, TU, CHTR, GSAT under 0.6
+    with their theme, waiting. 170 other groups move 1-2 places (one group became two), no other tier changed. Launches:
+    the same 174 names; one tier: CHTR's Dec 8 launch "Strong #8/212 Telecom: Cable & Broadband" for "#27/211 Telecom
+    Services"; start days, 3-SETUPS, the 50 EMA undercut rows identical. The score rebuilt in the session on Yahoo's
+    prices gave the same members before the dry run. Playwright on the live data and on the page merged with main's GOB
+    change: the old Telecom list 10 ranked + the line + 31; Satellite Communications "Not ranked · 4 stocks"; Space keeps
+    its 4 sections; the other tabs draw; no page errors. tools/replay.py --regress: the same output on the branch as on
+    main (main's own output differs from expected_reads.txt in 43 lines: not this change, not looked into). No pattern,
+    buy point or alert rule: no 2-year check. Workbook: the Industry groups, Loose stocks and Business lines rows.
+  - **Not done / open**: LBTYA + LBTYK, LILA + LILAK and GLIBA + GLIBK are two share classes of one company each and count
+    as two stocks in the co-movement test (they hold each other up: 6 ranked cable stocks are 4 companies); TSAT (0.66
+    with Space, 213K shares a day) not offered to the Space theme; the user has not yet seen the lists on their portal.
+
 ## Status at the end of the session "Radar: CHTR missing from EP list (Dec 25)" (Fri Dec 25 2026; session_01PkbDaiB1wXfRv6MSD64jHn; in progress)
 
 - **Asked (Fri Dec 25, about 12:10 PM ET)**: "why chtr not in ep list?", then "why its not on gob either?". Answered:
