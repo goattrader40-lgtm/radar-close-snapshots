@@ -93,6 +93,12 @@ alone.
     its 4 sections; the other tabs draw; no page errors. tools/replay.py --regress: the same output on the branch as on
     main (main's own output differs from expected_reads.txt in 43 lines: not this change, not looked into). No pattern,
     buy point or alert rule: no 2-year check. Workbook: the Industry groups, Loose stocks and Business lines rows.
+  - **Checked live (about 1:35 PM ET)**: radar-day `daily` (stocks.json built 18:21 UTC: the six lines, 6 + 5 ranked) and
+    picks.yml (launch.json 18:30 UTC, 174 launches) both succeeded; the numbers are the dry run's. Playwright on the real
+    portal (github.io): Cable & Broadband 6 ranked + the line + 3, US & Canada Carriers 5 + TU, Latin America / Europe, Asia
+    & Emerging Markets / US Regional & Fiber / Satellite Communications each "Not ranked · N stocks", no "Telecom Services"
+    row, no page errors. In the Carriers list the Group rank of VZ, T, TMUS reads "#20/115 Telecom" (their theme, their
+    best group: 83.3 vs the group's 82.0), RCI and BCE read the group: the column's own "best group" rule, told to the user.
   - **Not done / open**: LBTYA + LBTYK, LILA + LILAK and GLIBA + GLIBK are two share classes of one company each and count
     as two stocks in the co-movement test (they hold each other up: 6 ranked cable stocks are 4 companies); TSAT (0.66
     with Space, 213K shares a day) not offered to the Space theme; the user has not yet seen the lists on their portal.
