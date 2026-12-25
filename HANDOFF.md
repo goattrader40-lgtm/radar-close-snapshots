@@ -51,6 +51,159 @@ Claude starts asking again about agreed things or gets them wrong. The 8:45 AM g
 alone.
 
 
+## Status at the end of the session "Radar: premarket scanner acting up (Dec 24)" (Thu Dec 24 - Fri Dec 25 2026; session_01PkbDai1GoQooQ9EtiJfgTA)
+
+- **Asked (Thu Dec 24, 9:27 AM ET, a half day)**: "premarket scanner acting up again".
+- **Cause**: Yahoo's 5-minute chart had no bars of Dec 24 until the 9:30 open (at 9:29 it still ended Dec 23 7:55 PM;
+  at 9:32 the day's bars from 4:00 AM were there). Both scans stop when Yahoo's bars are empty: the live scanner logged
+  "only 0 of 2619 had pre-market data, not saving" at every run from 7:00, premarket.yml ended "only 0 of 2239 came
+  back, not saving" at 8:25, 8:40 and 8:47. premarket_live.json stayed the Dec 23 9:25 scan and the graded list Dec 23's
+  names (NUAI, MP, KOS). The jobs were on time (the night start worked: the day job began 1:58 AM ET), the closes right
+  (Dec 23); live prices 9:30, movers 9:31. Not checked: whether Yahoo's quote had pre-market prices (its login is refused
+  from a session), what the 8:45 grading session reported.
+- **LIVE (the user's "do it" = the test, then "Go live", Thu Dec 24 about 11:10 AM ET; tested first on the session branch
+  claude/peaceful-dirac-2o6824)**: the pre-market scans run without Yahoo's bars.
+  - radar/pmlive.py: the "not saving" check comes after all three sources (Yahoo's bars, Alpaca's bars, Yahoo's quote),
+    not after Yahoo's bars alone; a stock without Yahoo bars takes its first trade, high, low and volume from Alpaca's bars
+    (alpaca_pm_volume returns high and low too). "yahoo_bars" in premarket_live.json = the stocks with Yahoo's bars.
+  - radar/pmscan.py (new): the 8:25 / 8:40 scan, moved out of premarket.yml unchanged, plus: under 30% back from Yahoo ->
+    the other stocks from Alpaca's bars; "source" in premarket/latest.json says which. premarket.yml calls it and gets
+    the Alpaca keys.
+  - Test tools: tools/pmdry.py and radar-tools `pmdry DAY HH:MM ...` (its own step: the Run step is at GitHub's 21,000
+    character limit, nothing more fits in it) -> radar-data probe_pmdry.json; RADAR_TEST_ASOF / RADAR_TEST_NO_YAHOO_BARS
+    in both scripts. Run it the same day (Yahoo's 1-day chart only holds today).
+  - **Tested** (`pmdry 2026-12-24 07:00 08:25 09:25`, Yahoo's bars left out, no live quote in a replay = the worst case):
+    stocks saved, normal / backup: 745 / 693 at 7:00, 1,144 / 1,077 at 8:25, 1,322 / 1,278 at 9:25 (the save line is 524).
+    Same minutes, both sources: the change % identical for 9 of 10, 99% within 0.75 points. 5%+ gappers normal / backup
+    / both: 14 / 15 / 14, 14 / 11 / 11, 15 / 14 / 12: Alpaca's price is 15 minutes behind (9:25: NB -4.49% for -5.78%,
+    UUUU -4.90% for -5.04%, ASST +4.89% for +5.12%) and thin prints differ (TRVI -8.9% on one trade for Yahoo's +0.4%;
+    Yahoo's own BSY +7.6% at 8:20, opened +1.3%). The 8:25 file: 921 stocks for Yahoo's 924, 25 of the 3%+ movers on
+    both lists (30 / 27). premarket.yml run by hand from the branch at 11:07: success, source "yahoo", 28 rows (saved on
+    the branch only; main's premarket/latest.json is still Dec 23's).
+  - No rule, threshold, alert or Launches change: no 2-year check, no Launches rebuild, the agreed examples not
+    replayed (no scanner or alert file changed). Workbook: the P1 "Prices" row.
+- **Asked (Dec 24 11:45 AM, "and?")**: the two proposals under "Not covered / open" (stop asking Yahoo after the first
+  failures; a stale-day line on the Pre-market tab) were offered again: no answer, not built.
+- **Asked (Fri Dec 25): "why asts/xe/onds didnt qualify for ep recently". Answered, no change.** ASTS and XE did come on
+  1-EP/GAP on Mon Dec 21. ASTS: gap +15.5%, 3.5x, closed 32.83 under its 50 EMA 34.20 by the under-50 rule (over its
+  1-month closing high 30.39); off Dec 24 on a close of 27.83 under the pre-gap close 28.12 (the gap given back). XE: gap
+  +11.1%, 2.9x, closed 10.39; off Dec 23 on 2 closes under the 50 EMA (9.84, 10.01 for 10.35); back on 2-POOL and
+  3-SETUPS Ready Dec 24 (10.75; inner base 11.32). ONDS Dec 21: gap +10.5%, closed 5.15: under $10 and 1.8x for 2x.
+  Offered: say which exit was too early; no answer.
+- **LIVE (the user's "ok" = the test, then "go live", Fri Dec 25; tested first on the session branch): view-only filters
+  on the Start days table.** The user: "i want to be able to filter start day wl. by their rvol that start day, their
+  advancement percentage that dya and etc". docs/index.html: a second row "View only" under the two numbers of Dec 21:
+  Start day % >= (date_chg_pct), Gap >= %, ADR >= %, tick boxes Over 21D high (date_vs_hc21_pct > 0) and Over the 200 SMA
+  (date_vs_200_pct > 0), Clear; kept in the browser (radar-sd-flt); the count and the TradingView download follow. No
+  Save, no rule: the list, 3-SETUPS and the START DAY alert are unchanged.
+  - **Tested** (Playwright on the Dec 24 list, 142 rows; each count = the count from launch.json): % >= 8 80, % >= 10 50,
+    gap >= 5 44, ADR >= 8 11, over 21D high 32, over the 200 SMA 57, with % >= 6 43, with Vol >= 1.5x 23 (the download
+    23 tickers); Clear back to 142; a reload keeps the numbers; boxes empty = main's table (142 rows, the same order); a
+    390 px screen; 1-EP/GAP still draws; no page errors. Workbook: the Start days view filters row. No scan, alert or
+    Launches change: no 2-year check, no Launches rebuild.
+  - Not asked: making one of them the list's saved rule (as Vol and the 52-week low are) would touch 3-SETUPS and the
+    START DAY alert: explain first.
+- **LIVE (the user's "do you follow it?" -> explained -> "and add tee adr% above as well so i can decide myself" = the
+  test, then "go live", Fri Dec 25 about 9:45 AM ET; tested first on the session branch): two more numbers of the START
+  DAYS list, saved with Vol and the 52-week low (picks.json start_rule {rv, low52, hc, adr}).** The user: "add box where i
+  can choose over how many days highest closing.(if i choose 10 day,means it has to close or be at that time above 10 day
+  highest closing),if i choose 21 day highest closing then it has to be true that time for liver alert,and endf day tog et
+  to wl".
+  - scanner/launch.py: list_start_hc (0 = off): the start day closes over the highest close of the N sessions before it
+    (start_base, so a reclaim start too); list_start_adr (None = the launch 4%): your ADR number in place of the 4%, on
+    the same highest 20-day ADR of the last 63 sessions (list_liquid; a $1T+ company keeps 3.5% unless your number is
+    lower). Only while the START DAYS list is read (list_rule), as the two numbers of Dec 21. Rows: date_hc_days (how many
+    sessions back the start day's close is the highest close), date_adr_pct (the ADR the rule tests). start_watch [10] =
+    the highest close of the last N sessions. radar/alerts.py find_start: the live price over that level, "over its
+    10-day highest close $x" in the text. docs/index.html: the two boxes in the top row; the view-only ADR box of the
+    morning is gone (moved up); the ADR cell's tooltip shows the tested number.
+  - **Tested** (radar-tools `startrule` from the branch, the Dec 24 list, the saved rule then 1x / 20%): as it is 142 rows
+    (20 reclaim starts); highest close 10 days 78 (5 reclaim; 64 leave: TSLA, MU, CRWD, COHR, PANW, TREX; 7 stay with a
+    later start day: ARM, STX, ALGM, STM, LGN Dec 16 -> Dec 17, WOLF Dec 15 -> Dec 17, ADEA Dec 11 -> Dec 17); 21 days 40
+    (0 reclaim); ADR 5% 126 (CALX, CHWY, KMX, IBKR, TREX leave; TSLA stays, $1T+); ADR 3% 159 (17 come: CSCO, IBM, TMO,
+    NUE). Typing 10 shows 73 at once (saving: 78, the later days). `startrule same`: main's code and the branch's on the
+    same bars = the same launch.json but for the new fields; group_rank's rs / rs_week differ between two runs of the SAME
+    code too (run-to-run, not this change; not looked into). tools/replay.py --regress: the same output on the branch as
+    on main. The alert with a made-up row: silent at 20.80 under a 21.00 level, fires at 21.10. Playwright on the dry
+    list: 131 / 73 / 33 rows for 5 / 10 / 21 days, 127 / 93 for ADR 5 / 6, the Save dialog names all four numbers.
+  - Not tested: 3-SETUPS in the dry run (a Follow-picks build keeps the evening's): a name that leaves START DAYS leaves
+    3-SETUPS at the next evening scan when it came from it (Dec 24: EYE at 21 days, CALX at ADR 5%). No 2-year check (the
+    user's own dial, off until saved; offered, not asked for).
+  - Open: reclaim starts follow the highest-close number (at 21 days all 20 go): the user was asked twice whether to
+    leave them out, no answer. The user saved Vol 1.2x from the portal at 9:39 AM (20% kept), before this went live.
+- **LIVE (the user's screenshot of the START DAYS boxes: "you see these in start days,i want you do same for up days wl",
+  "read back before doing anything" -> the read-back -> "a.. ... after doing it show me in table format start days vs
+  updays" = the test, "go live as soon as one fix done", "add day change as well... day change %"; Fri Dec 25 about
+  10:50 AM ET; tested first on the session branch): your five numbers for 1-UPDAY.** picks.json upday_rule {chg, rv,
+  low52, hc, adr}: the up day's % change (4), its volume (1x), its close's % over the 52-week low (30), a close over the
+  highest close of N sessions (0 = none), the ADR minimum (4, on the up day's 20-day ADR; a $1T+ company keeps 3.5 unless
+  the number is lower).
+  - scanner/screens.py upday (the HOTTEST STOCKS test with the numbers; standard() takes adr / low52 next to main's
+    low_price of the same day); scanner/run.py: upday_rule_of reads them at each scan; when they changed, upday_recheck
+    reads the rows already on the list again (option A): a row's up day becomes its newest day since it came on that meets
+    the numbers (an EP gap day does not count, as in the scan), with none it leaves ("under your 1-UPDAY numbers");
+    history is read with today's rule, so a few rows move to a slightly later day (ACHC Nov 6 -> Nov 9). Rows carry up_day
+    {date, chg_pct, rel_vol, vs_low52_pct, hc_days, adr_pct}; latest.json upday_rule; state.json upday_rule. A run by hand
+    on a scanned close writes the 1-UPDAY rows again (upday_patch). docs/index.html: the five boxes over the 1-UPDAY
+    table (wl-up-bar), typing filters at once, Save stores the rule. picks.yml: an upday_rule alone rebuilds no Launches.
+  - **It applies at the next evening scan, not in minutes** (no live up-day alert; the list is kept day by day). A lower
+    number brings no past up day back. 3-SETUPS follows at that scan.
+  - **Tested** (radar-tools `updaydry` from the branch, after the merge with main's under-$10 rule; the Dec 24 list, 159
+    rows): no number = main's code on a 15-session rebuild (the four lists identical). Saved, rows left / of them moved
+    to an earlier up day: day change 6% 102 / 20; highest close 10 days 114 / 10; 21 days 107 / 11; ADR 5% 107 / 10; Vol
+    1.5x 78 / 20; "1.2x, 20%, 9 days, ADR 5%" (the numbers on the user's START DAYS screenshot) 77 / 14; no row under its
+    numbers but TSLA ($1T+: ADR 4.3% for 5%). Typing shows fewer than saving (68 for 77): saving keeps a row on an
+    earlier up day that passes. 3-SETUPS names that came from 1-UPDAY and would leave it: 17 / 19 / 21 / 12 / 36 / 29.
+    Playwright on the dry list: 5% 120, 6% 95, 8% 40; Vol 1.5x 70; 10 days 121; ADR 5% 104; the Save dialog names all
+    five; the bar only on 1-UPDAY; no page errors. tools/replay.py --regress: the same on the branch as on main.
+  - Not done: a 2-year check (the user's own dial; offered). Not tested: a real evening scan with a saved rule (first one:
+    the evening after the user's first Save).
+- **LIVE (the user: "add that to start days as well", then "come on do 6# as well"; Fri Dec 25 about 11:10 AM ET; tested
+  first on the session branch): a saved day-change number for START DAYS.** "Start day % ≥" in the top row, saved with
+  the other four (picks.json start_rule chg; 0 = off): scanner/launch.py list_start_chg in start_base (on top of the start
+  day's own move test; a reclaim start too), radar/alerts.py find_start (the live change at or over it), docs/index.html
+  (the view-only box of the morning moved up; the view row keeps Gap, Over 21D high, Over the 200 SMA).
+  - **Tested** (radar-tools `startrule`, the list after the under-$10 rule: 105 rows, the saved rule 1.2x / 20%): no number
+    = the live file (start days, launches, laggards, the alert's watch list, 3-SETUPS all the same); 6% saved 87 rows (18
+    leave; typing shows 88), 8% saved 59 (46 leave; typing 63); Launches the same. The alert with a made-up row: 8% saved,
+    silent at +6.7%, fires at +8.7%. Playwright: 6 / 8 / 10% show 88 / 63 / 38 of 105; the Save dialog names it.
+    tools/replay.py --regress: the same on the branch as on main. No 2-year check (the user's own dial, off until saved).
+- **Asked (Dec 25): "whats requirement to be considered as start day show in table", then "told you show in table
+  format". Answered, no change**: the start-day requirements as a table (the tables in the session; rules/SCANNER_RULES.md
+  has them). The user wants such answers as tables.
+- **State at the wrap-up (Fri Dec 25 about 11:15 AM ET, the market closed)**: main d6bb85d. START DAYS: 105 rows, the
+  saved rule Vol 1.2x and 20% over the 52-week low (the user's Save of 9:39 AM); nothing saved in its three new boxes
+  (highest close, ADR, day change). 1-UPDAY: 159 rows, each with its up_day numbers; no upday_rule saved (4%, 1x, 30%,
+  no highest-close test, ADR 4%). Checked on the live page with Playwright: START DAYS 6% shows 88 of 105; 1-UPDAY 6%
+  shows 95 of 159, 10 days 121 of 159; no page errors. The session's own scan by hand (scanner.yml lists_only=1,
+  10:48 AM) ran next to the other session's Watchlist replay of Dec 23-24; the rows on main carry the numbers.
+- **On the session branch claude/peaceful-dirac-2o6824 only (NOT on main)**: premarket/latest.json of the 11:07 AM test
+  run of Dec 24 (a data file; main's is the scan's own). Every code file is on main.
+- **Test tools now on main** (radar-tools, each its own step; they publish to radar-data, the portal reads none):
+  `pmdry DAY HH:MM ...` (tools/pmdry.py), `startrule` and `startrule same` (tools/startrule_dry.py -> probe_startrule.json,
+  launch_dry.json, probe_startrule_same.json), `updaydry` (tools/upday_dry.py -> probe_upday.json, latest_dry.json).
+- **Seen, not this session's**: the RS numbers inside launch.json group_rank (rs, rs_week) differ between two builds of the
+  same code on the same bars (sets); a run of scanner.yml by hand on a scanned close writes GOB's rows without the
+  "resistance" the evening's launch.py adds (gap_base_patch), until the next evening scan.
+- **First things to check**:
+  - **Mon Dec 28 from 7:00 AM**: the first pre-market with the Alpaca backup in place (premarket_live.json saved, its
+    "yahoo_bars"; premarket/latest.json "source" after 8:25).
+  - **The evening after the user's first Save of a 1-UPDAY rule**: the scan's line "1-UPDAY read again with your
+    numbers: N left, M moved", latest.json upday_rule, the rows against the numbers, what left 3-SETUPS with them.
+  - **The first Save of a START DAYS highest-close / ADR / day-change number**: the Follow picks rebuild (launch.json
+    rules list_start_hc / list_start_adr / list_start_chg), the rows against it, the first START DAY alert's text
+    ("over its N-day highest close $x").
+- **Not covered / open**:
+  - Reclaim starts follow the START DAYS highest-close number (at 21 days all of them go): asked twice whether to leave
+    them out, no answer.
+  - A saved 1-UPDAY rule applies at the next evening scan, not in minutes (told the user); a run of the list step after
+    a Save from the portal is not built.
+  - The 2-year check of the new START DAYS / 1-UPDAY numbers: offered twice, not asked for.
+  - Yahoo refusing every request (errors, not an answer without bars): each stock is retried for 20 seconds, the scan
+    would be too slow to help. To propose: stop asking Yahoo after the first failures.
+  - The portal does not say that the Pre-market tab shows another day's scan: to propose.
+  - First real use: Mon Dec 28 from 7:00 AM (the first scan saved, its "yahoo_bars"; the 8:25 file's "source").
+
 ## Status at the end of the session "Radar: portal health check (Dec 23)" (Wed Dec 23 - Fri Dec 25 2026; session_01PkbDai7GiJqxRnKdajEvUM)
 
 - **Asked (Wed Dec 23, 7:50 AM ET)**: "is radar portal healthy now and info accurate premarket": yes at 7:51 (1,125 live
@@ -236,129 +389,6 @@ alone.
   through the Dec 21 high 11.32; no close over it since), after 14.80 the day before (from the Aug 18 high 20.59 through
   Sep 8): the 90-session window moved one day, Aug 18 fell out and the top became Aug 26. A "BREAKOUT of its falling
   range" alert for XE over 10.87 can fire on Dec 28 by the code as it is.
-
-## Status at the end of the session "Radar: premarket scanner acting up (Dec 24)" (Thu Dec 24 - Fri Dec 25 2026; session_01PkbDai1GoQooQ9EtiJfgTA; in progress)
-
-- **Asked (Thu Dec 24, 9:27 AM ET, a half day)**: "premarket scanner acting up again".
-- **Cause**: Yahoo's 5-minute chart had no bars of Dec 24 until the 9:30 open (at 9:29 it still ended Dec 23 7:55 PM;
-  at 9:32 the day's bars from 4:00 AM were there). Both scans stop when Yahoo's bars are empty: the live scanner logged
-  "only 0 of 2619 had pre-market data, not saving" at every run from 7:00, premarket.yml ended "only 0 of 2239 came
-  back, not saving" at 8:25, 8:40 and 8:47. premarket_live.json stayed the Dec 23 9:25 scan and the graded list Dec 23's
-  names (NUAI, MP, KOS). The jobs were on time (the night start worked: the day job began 1:58 AM ET), the closes right
-  (Dec 23); live prices 9:30, movers 9:31. Not checked: whether Yahoo's quote had pre-market prices (its login is refused
-  from a session), what the 8:45 grading session reported.
-- **LIVE (the user's "do it" = the test, then "Go live", Thu Dec 24 about 11:10 AM ET; tested first on the session branch
-  claude/peaceful-dirac-2o6824)**: the pre-market scans run without Yahoo's bars.
-  - radar/pmlive.py: the "not saving" check comes after all three sources (Yahoo's bars, Alpaca's bars, Yahoo's quote),
-    not after Yahoo's bars alone; a stock without Yahoo bars takes its first trade, high, low and volume from Alpaca's bars
-    (alpaca_pm_volume returns high and low too). "yahoo_bars" in premarket_live.json = the stocks with Yahoo's bars.
-  - radar/pmscan.py (new): the 8:25 / 8:40 scan, moved out of premarket.yml unchanged, plus: under 30% back from Yahoo ->
-    the other stocks from Alpaca's bars; "source" in premarket/latest.json says which. premarket.yml calls it and gets
-    the Alpaca keys.
-  - Test tools: tools/pmdry.py and radar-tools `pmdry DAY HH:MM ...` (its own step: the Run step is at GitHub's 21,000
-    character limit, nothing more fits in it) -> radar-data probe_pmdry.json; RADAR_TEST_ASOF / RADAR_TEST_NO_YAHOO_BARS
-    in both scripts. Run it the same day (Yahoo's 1-day chart only holds today).
-  - **Tested** (`pmdry 2026-12-24 07:00 08:25 09:25`, Yahoo's bars left out, no live quote in a replay = the worst case):
-    stocks saved, normal / backup: 745 / 693 at 7:00, 1,144 / 1,077 at 8:25, 1,322 / 1,278 at 9:25 (the save line is 524).
-    Same minutes, both sources: the change % identical for 9 of 10, 99% within 0.75 points. 5%+ gappers normal / backup
-    / both: 14 / 15 / 14, 14 / 11 / 11, 15 / 14 / 12: Alpaca's price is 15 minutes behind (9:25: NB -4.49% for -5.78%,
-    UUUU -4.90% for -5.04%, ASST +4.89% for +5.12%) and thin prints differ (TRVI -8.9% on one trade for Yahoo's +0.4%;
-    Yahoo's own BSY +7.6% at 8:20, opened +1.3%). The 8:25 file: 921 stocks for Yahoo's 924, 25 of the 3%+ movers on
-    both lists (30 / 27). premarket.yml run by hand from the branch at 11:07: success, source "yahoo", 28 rows (saved on
-    the branch only; main's premarket/latest.json is still Dec 23's).
-  - No rule, threshold, alert or Launches change: no 2-year check, no Launches rebuild, the agreed examples not
-    replayed (no scanner or alert file changed). Workbook: the P1 "Prices" row.
-- **Asked (Dec 24 11:45 AM, "and?")**: the two proposals under "Not covered / open" (stop asking Yahoo after the first
-  failures; a stale-day line on the Pre-market tab) were offered again: no answer, not built.
-- **Asked (Fri Dec 25): "why asts/xe/onds didnt qualify for ep recently". Answered, no change.** ASTS and XE did come on
-  1-EP/GAP on Mon Dec 21. ASTS: gap +15.5%, 3.5x, closed 32.83 under its 50 EMA 34.20 by the under-50 rule (over its
-  1-month closing high 30.39); off Dec 24 on a close of 27.83 under the pre-gap close 28.12 (the gap given back). XE: gap
-  +11.1%, 2.9x, closed 10.39; off Dec 23 on 2 closes under the 50 EMA (9.84, 10.01 for 10.35); back on 2-POOL and
-  3-SETUPS Ready Dec 24 (10.75; inner base 11.32). ONDS Dec 21: gap +10.5%, closed 5.15: under $10 and 1.8x for 2x.
-  Offered: say which exit was too early; no answer.
-- **LIVE (the user's "ok" = the test, then "go live", Fri Dec 25; tested first on the session branch): view-only filters
-  on the Start days table.** The user: "i want to be able to filter start day wl. by their rvol that start day, their
-  advancement percentage that dya and etc". docs/index.html: a second row "View only" under the two numbers of Dec 21:
-  Start day % >= (date_chg_pct), Gap >= %, ADR >= %, tick boxes Over 21D high (date_vs_hc21_pct > 0) and Over the 200 SMA
-  (date_vs_200_pct > 0), Clear; kept in the browser (radar-sd-flt); the count and the TradingView download follow. No
-  Save, no rule: the list, 3-SETUPS and the START DAY alert are unchanged.
-  - **Tested** (Playwright on the Dec 24 list, 142 rows; each count = the count from launch.json): % >= 8 80, % >= 10 50,
-    gap >= 5 44, ADR >= 8 11, over 21D high 32, over the 200 SMA 57, with % >= 6 43, with Vol >= 1.5x 23 (the download
-    23 tickers); Clear back to 142; a reload keeps the numbers; boxes empty = main's table (142 rows, the same order); a
-    390 px screen; 1-EP/GAP still draws; no page errors. Workbook: the Start days view filters row. No scan, alert or
-    Launches change: no 2-year check, no Launches rebuild.
-  - Not asked: making one of them the list's saved rule (as Vol and the 52-week low are) would touch 3-SETUPS and the
-    START DAY alert: explain first.
-- **LIVE (the user's "do you follow it?" -> explained -> "and add tee adr% above as well so i can decide myself" = the
-  test, then "go live", Fri Dec 25 about 9:45 AM ET; tested first on the session branch): two more numbers of the START
-  DAYS list, saved with Vol and the 52-week low (picks.json start_rule {rv, low52, hc, adr}).** The user: "add box where i
-  can choose over how many days highest closing.(if i choose 10 day,means it has to close or be at that time above 10 day
-  highest closing),if i choose 21 day highest closing then it has to be true that time for liver alert,and endf day tog et
-  to wl".
-  - scanner/launch.py: list_start_hc (0 = off): the start day closes over the highest close of the N sessions before it
-    (start_base, so a reclaim start too); list_start_adr (None = the launch 4%): your ADR number in place of the 4%, on
-    the same highest 20-day ADR of the last 63 sessions (list_liquid; a $1T+ company keeps 3.5% unless your number is
-    lower). Only while the START DAYS list is read (list_rule), as the two numbers of Dec 21. Rows: date_hc_days (how many
-    sessions back the start day's close is the highest close), date_adr_pct (the ADR the rule tests). start_watch [10] =
-    the highest close of the last N sessions. radar/alerts.py find_start: the live price over that level, "over its
-    10-day highest close $x" in the text. docs/index.html: the two boxes in the top row; the view-only ADR box of the
-    morning is gone (moved up); the ADR cell's tooltip shows the tested number.
-  - **Tested** (radar-tools `startrule` from the branch, the Dec 24 list, the saved rule then 1x / 20%): as it is 142 rows
-    (20 reclaim starts); highest close 10 days 78 (5 reclaim; 64 leave: TSLA, MU, CRWD, COHR, PANW, TREX; 7 stay with a
-    later start day: ARM, STX, ALGM, STM, LGN Dec 16 -> Dec 17, WOLF Dec 15 -> Dec 17, ADEA Dec 11 -> Dec 17); 21 days 40
-    (0 reclaim); ADR 5% 126 (CALX, CHWY, KMX, IBKR, TREX leave; TSLA stays, $1T+); ADR 3% 159 (17 come: CSCO, IBM, TMO,
-    NUE). Typing 10 shows 73 at once (saving: 78, the later days). `startrule same`: main's code and the branch's on the
-    same bars = the same launch.json but for the new fields; group_rank's rs / rs_week differ between two runs of the SAME
-    code too (run-to-run, not this change; not looked into). tools/replay.py --regress: the same output on the branch as
-    on main. The alert with a made-up row: silent at 20.80 under a 21.00 level, fires at 21.10. Playwright on the dry
-    list: 131 / 73 / 33 rows for 5 / 10 / 21 days, 127 / 93 for ADR 5 / 6, the Save dialog names all four numbers.
-  - Not tested: 3-SETUPS in the dry run (a Follow-picks build keeps the evening's): a name that leaves START DAYS leaves
-    3-SETUPS at the next evening scan when it came from it (Dec 24: EYE at 21 days, CALX at ADR 5%). No 2-year check (the
-    user's own dial, off until saved; offered, not asked for).
-  - Open: reclaim starts follow the highest-close number (at 21 days all 20 go): the user was asked twice whether to
-    leave them out, no answer. The user saved Vol 1.2x from the portal at 9:39 AM (20% kept), before this went live.
-- **LIVE (the user's screenshot of the START DAYS boxes: "you see these in start days,i want you do same for up days wl",
-  "read back before doing anything" -> the read-back -> "a.. ... after doing it show me in table format start days vs
-  updays" = the test, "go live as soon as one fix done", "add day change as well... day change %"; Fri Dec 25 about
-  10:50 AM ET; tested first on the session branch): your five numbers for 1-UPDAY.** picks.json upday_rule {chg, rv,
-  low52, hc, adr}: the up day's % change (4), its volume (1x), its close's % over the 52-week low (30), a close over the
-  highest close of N sessions (0 = none), the ADR minimum (4, on the up day's 20-day ADR; a $1T+ company keeps 3.5 unless
-  the number is lower).
-  - scanner/screens.py upday (the HOTTEST STOCKS test with the numbers; standard() takes adr / low52 next to main's
-    low_price of the same day); scanner/run.py: upday_rule_of reads them at each scan; when they changed, upday_recheck
-    reads the rows already on the list again (option A): a row's up day becomes its newest day since it came on that meets
-    the numbers (an EP gap day does not count, as in the scan), with none it leaves ("under your 1-UPDAY numbers");
-    history is read with today's rule, so a few rows move to a slightly later day (ACHC Nov 6 -> Nov 9). Rows carry up_day
-    {date, chg_pct, rel_vol, vs_low52_pct, hc_days, adr_pct}; latest.json upday_rule; state.json upday_rule. A run by hand
-    on a scanned close writes the 1-UPDAY rows again (upday_patch). docs/index.html: the five boxes over the 1-UPDAY
-    table (wl-up-bar), typing filters at once, Save stores the rule. picks.yml: an upday_rule alone rebuilds no Launches.
-  - **It applies at the next evening scan, not in minutes** (no live up-day alert; the list is kept day by day). A lower
-    number brings no past up day back. 3-SETUPS follows at that scan.
-  - **Tested** (radar-tools `updaydry` from the branch, after the merge with main's under-$10 rule; the Dec 24 list, 159
-    rows): no number = main's code on a 15-session rebuild (the four lists identical). Saved, rows left / of them moved
-    to an earlier up day: day change 6% 102 / 20; highest close 10 days 114 / 10; 21 days 107 / 11; ADR 5% 107 / 10; Vol
-    1.5x 78 / 20; "1.2x, 20%, 9 days, ADR 5%" (the numbers on the user's START DAYS screenshot) 77 / 14; no row under its
-    numbers but TSLA ($1T+: ADR 4.3% for 5%). Typing shows fewer than saving (68 for 77): saving keeps a row on an
-    earlier up day that passes. 3-SETUPS names that came from 1-UPDAY and would leave it: 17 / 19 / 21 / 12 / 36 / 29.
-    Playwright on the dry list: 5% 120, 6% 95, 8% 40; Vol 1.5x 70; 10 days 121; ADR 5% 104; the Save dialog names all
-    five; the bar only on 1-UPDAY; no page errors. tools/replay.py --regress: the same on the branch as on main.
-  - Not done: a 2-year check (the user's own dial; offered). Not tested: a real evening scan with a saved rule (first one:
-    the evening after the user's first Save).
-- **LIVE (the user: "add that to start days as well", then "come on do 6# as well"; Fri Dec 25 about 11:10 AM ET; tested
-  first on the session branch): a saved day-change number for START DAYS.** "Start day % ≥" in the top row, saved with
-  the other four (picks.json start_rule chg; 0 = off): scanner/launch.py list_start_chg in start_base (on top of the start
-  day's own move test; a reclaim start too), radar/alerts.py find_start (the live change at or over it), docs/index.html
-  (the view-only box of the morning moved up; the view row keeps Gap, Over 21D high, Over the 200 SMA).
-  - **Tested** (radar-tools `startrule`, the list after the under-$10 rule: 105 rows, the saved rule 1.2x / 20%): no number
-    = the live file (start days, launches, laggards, the alert's watch list, 3-SETUPS all the same); 6% saved 87 rows (18
-    leave; typing shows 88), 8% saved 59 (46 leave; typing 63); Launches the same. The alert with a made-up row: 8% saved,
-    silent at +6.7%, fires at +8.7%. Playwright: 6 / 8 / 10% show 88 / 63 / 38 of 105; the Save dialog names it.
-    tools/replay.py --regress: the same on the branch as on main. No 2-year check (the user's own dial, off until saved).
-- **Not covered / open**:
-  - Yahoo refusing every request (errors, not an answer without bars): each stock is retried for 20 seconds, the scan
-    would be too slow to help. To propose: stop asking Yahoo after the first failures.
-  - The portal does not say that the Pre-market tab shows another day's scan: to propose.
-  - First real use: Mon Dec 28 from 7:00 AM (the first scan saved, its "yahoo_bars"; the 8:25 file's "source").
 
 ## The user's ground rules
 
@@ -588,6 +618,10 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- The pre-market scans' Alpaca backup (live Dec 24): first real use Mon Dec 28 7:00 AM; the START DAYS numbers (highest
+  close of N days, ADR, day change) and 1-UPDAY's five numbers (live Dec 25): the first Save of each to check; open:
+  reclaim starts under the highest-close number, Yahoo refusing every request, the stale-day line on the Pre-market tab
+  ["Radar: premarket scanner acting up (Dec 24)", above].
 - 1-EP/GAP's first 5 sessions for an EP out of a correction, and under $10 on $100M+ a day for 1-EP/GAP, START DAYS and
   the EP / START DAY alerts (both live Dec 25); the Rare Earths & Critical Minerals theme (live Dec 23): first checks Mon
   Dec 28 after the close (two check-ins set); open: XE back on the list by the user's hand add, XE's Dec 18 start day at
