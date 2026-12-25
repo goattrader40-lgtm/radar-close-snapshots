@@ -159,6 +159,20 @@ alone.
   - COMP's launch loses its Nov 6 "start" label (an earlier under-$10 start day that failed makes Nov 6 a reclaim start).
   - Rare Earths & Critical Minerals: the first real pre-market with the theme was not checked; CRML, NB, UAMY have no
     leader tag; the alerts were not replayed.
+- **After the wrap-up (Fri Dec 25 ~10:50 AM ET; the user: "with new fix it was supposed to be on ep both xe and onds that was
+  whole point", "do it come on")**: the two rules went live after the Dec 24 evening scan, so the lists did not show them.
+  The user had added XE and ONDS with "Add to 1-EP/GAP" (EP date Dec 21, picks.json 10:46 AM). **Data only, no code**:
+  scanner/state.json put back to the Dec 22 evening version (b7c0d51; main 7f14160) and scanner.yml started by hand, so it
+  replays Dec 23 and Dec 24 with the live rules and reads the two adds. Dry run on a copy first (run.py with that state):
+  1-EP/GAP 69 -> 71 (XE kept from Dec 21 by the first-5-sessions rule; ONDS by the user's add, zone_low 4.68), 1-UPDAY 214,
+  2-POOL 281 and GOB 33 unchanged. eod_alerts.py sends nothing (the scan is not today's close).
+  **Result (scanner.yml 51809825533, main 9ba45ec, 11:00 AM ET)**: latest.json 1-EP/GAP 71 with XE (from Dec 21, pre-gap
+  close 9.51) and ONDS (added by you, zone_low 4.68), both in the TradingView file; 1-UPDAY 159, 2-POOL 279, GOB 10 shown as
+  before; launches 174, START DAYS 105, ep_watch 128 as before. **3-SETUPS 128 -> 121**, not from the EP rules: AXON, FSLY,
+  KRMN, RMBS, SMCI and UTI were fed by start days that the user's own "Vol 1.2x" save of 9:39 AM took off START DAYS (142
+  -> 105; 3-SETUPS had not been rebuilt since); XE is read from its EP day again (Dec 21, no setup yet) in place of its
+  2-POOL day (it stays on Launches with its buy point 11.32). Another session's scanner run by hand (1-UPDAY numbers,
+  15:48 UTC) ran just before; both finished, the lists above are the final files.
 - **First things to check (Mon Dec 28)**: two check-ins are set in this session, 4:55 PM ET (trig_012DB3xr1C8BLnMhTLPJoTJZ:
   the evening scan, the 1-EP/GAP rows' corr, XE) and 4:58 PM ET (trig_01KXYABvSKTUp8jun13f1Ce3: the day's alerts on the
   under-$10 names, the 1-EP/GAP adds "under $10 on $NNNM a day", START DAYS rows under $10).
@@ -330,6 +344,16 @@ alone.
     five; the bar only on 1-UPDAY; no page errors. tools/replay.py --regress: the same on the branch as on main.
   - Not done: a 2-year check (the user's own dial; offered). Not tested: a real evening scan with a saved rule (first one:
     the evening after the user's first Save).
+- **LIVE (the user: "add that to start days as well", then "come on do 6# as well"; Fri Dec 25 about 11:10 AM ET; tested
+  first on the session branch): a saved day-change number for START DAYS.** "Start day % ≥" in the top row, saved with
+  the other four (picks.json start_rule chg; 0 = off): scanner/launch.py list_start_chg in start_base (on top of the start
+  day's own move test; a reclaim start too), radar/alerts.py find_start (the live change at or over it), docs/index.html
+  (the view-only box of the morning moved up; the view row keeps Gap, Over 21D high, Over the 200 SMA).
+  - **Tested** (radar-tools `startrule`, the list after the under-$10 rule: 105 rows, the saved rule 1.2x / 20%): no number
+    = the live file (start days, launches, laggards, the alert's watch list, 3-SETUPS all the same); 6% saved 87 rows (18
+    leave; typing shows 88), 8% saved 59 (46 leave; typing 63); Launches the same. The alert with a made-up row: 8% saved,
+    silent at +6.7%, fires at +8.7%. Playwright: 6 / 8 / 10% show 88 / 63 / 38 of 105; the Save dialog names it.
+    tools/replay.py --regress: the same on the branch as on main. No 2-year check (the user's own dial, off until saved).
 - **Not covered / open**:
   - Yahoo refusing every request (errors, not an answer without bars): each stock is retried for 20 seconds, the scan
     would be too slow to help. To propose: stop asking Yahoo after the first failures.
