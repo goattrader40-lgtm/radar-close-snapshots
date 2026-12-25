@@ -294,7 +294,7 @@ def start_rule_of(path):
 # ADR of the last 63 sessions (L adr_look), and the off line stays L off_adr 3.2% for every stock: at 3.7% the user's own
 # charts would leave the list in their quiet weeks (DOCU Nov 11 2026 at its flag line, ADR 3.65%; ANF Oct 7 - Nov 3 2026,
 # 3.36-3.68%). rank_min_adr: the group ranking's tradable test keeps its 3.5% on today's ADR (not asked to change)
-LIQ = dict(min_price=10, min_dollar_vol_20d_millions=20, min_avg_vol_20d=700000, min_adr=4, big_mcap_b=1000, big_min_adr=3.5, rank_min_adr=3.5)
+LIQ = dict(min_price=10, low_price_min_dollar_vol_20d_millions=100, min_dollar_vol_20d_millions=20, min_avg_vol_20d=700000, min_adr=4, big_mcap_b=1000, big_min_adr=3.5, rank_min_adr=3.5)
 
 
 def is_big(st):
@@ -390,6 +390,13 @@ class Arr:
         # checked on the live price (the user, Nov 21 2026: POET closed 8.59 on Apr 20 2026, 10.25 on its EP day)
         self.liq_nopx = np.array([avgv20[i] >= LQ["min_avg_vol_20d"] and dv20[i] >= LQ["min_dollar_vol_20d_millions"] for i in range(n)]) & (adr_hi >= ma)
         self.min_price = LQ["min_price"]
+        # under the price minimum on $100M+ a day (low_price_min_dollar_vol_20d_millions; the user, Dec 25 2026, XE Dec 18 2026
+        # closed 9.51, ONDS Dec 21 2026 5.15 on $161M a day: "for stocks below $10 maybe we put requirement of $70m daily or
+        # $100m daily", "all of them"): liquid for the START DAYS tests (list_liquid: start_base, start_watch_of) and for the
+        # EP watch (ep_watch) only; Launches, the watch list and every other test keep self.liquid
+        lp_ = LQ.get("low_price_min_dollar_vol_20d_millions") or 0
+        self.heavy_noadr = np.array([bool(lp_) and c[i] < LQ["min_price"] and avgv20[i] >= LQ["min_avg_vol_20d"] and dv20[i] >= lp_ for i in range(n)])
+        self.heavy_low = self.heavy_noadr & (adr_hi >= ma)
         self.ret21 = np.full(n, np.nan)
         self.ret21[21:] = 100 * (c[21:] / c[:-21] - 1)
         self.ret5 = np.full(n, np.nan)
@@ -528,9 +535,10 @@ class Arr:
         while that list is read, on the same highest 20-day ADR of the last 63 sessions; a $1T+ company keeps its 3.5% unless
         your number is lower. No number saved, or the list not being read: the plain launch test"""
         x = L.get("list_start_adr")
+        # a stock under $10 on $100M+ a day counts too (heavy_low, Dec 25 2026), with the same ADR test
         if not LIST_RULE[0] or x is None:
-            return bool(self.liquid[i])
-        return bool(self.liq_noadr[i] and self.adr_hi[i] >= (min(x, self.adr_min) if self.big else x))
+            return bool(self.liquid[i] or self.heavy_low[i])
+        return bool((self.liq_noadr[i] or self.heavy_noadr[i]) and self.adr_hi[i] >= (min(x, self.adr_min) if self.big else x))
 
     def start_base(self, i):
         """the start day's own tests but "after a downtrend" (start_down): liquid, the volume, the day before under the 21 or the
@@ -4330,6 +4338,7 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
     # live price). The same row as a watch row; no 200 SMA range (the EP alert has no 200 SMA rule). No other alert, list
     # or table reads it.
     watch, watch_hc21, ep_watch, watch_hi21, watch_hc10, watch_hi10, watch_gd = {}, {}, {}, {}, {}, {}, {}
+    ep_low = []
     if os.path.join(os.path.dirname(HERE), "radar") not in sys.path:
         sys.path.insert(0, os.path.join(os.path.dirname(HERE), "radar"))
     import epp                                            # radar/epp.py gap_windows (the gap-day retest's gap-down areas)
@@ -4340,7 +4349,10 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
             continue
         only_ep = False
         if s in launched or not a.liquid[i]:
-            only_ep = bool((s in launched and a.liquid[i]) or (s not in launched and a.liq_nopx[i] and L["ep_watch_min_price"] <= st.c[i] < a.min_price))
+            only_ep = bool((s in launched and a.liquid[i]) or (s not in launched and a.liq_nopx[i] and L["ep_watch_min_price"] <= st.c[i] < a.min_price)
+                           or (s not in launched and a.heavy_low[i]))      # under $10 on $100M+ a day, at any price (Dec 25 2026)
+            if only_ep and a.heavy_low[i]:
+                ep_low.append(s)                # the EP / power day alerts skip their live $10 test for these (radar/alerts.py)
             if not only_ep:
                 continue
         ext = 100 * (st.c[i] / a.s200[i] - 1)
@@ -4478,7 +4490,7 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
                # to carry them): the Resistance column you can add there (the user, Nov 21 2026)
                watch_resistance={s_: resistance(A[s_], len(A[s_].st.dates) - 1) for s_ in watch if s_ in A},
                # off the list by the 50 EMA / rising-EMA rule, still inside 62 sessions of their high: back on at a breakout
-               off_watch=sorted({x[0]: x for x in sorted(off_watch, key=lambda x: x[1])}.values()), watch=watch, ep_watch=ep_watch, watch_close_high_21d=watch_hc21, watch_high_21d=watch_hi21, watch_close_high_10d=watch_hc10, watch_high_10d=watch_hi10, watch_gapdowns=watch_gd, groups=[g for g in G if g["status"] != "Not trending"],
+               off_watch=sorted({x[0]: x for x in sorted(off_watch, key=lambda x: x[1])}.values()), watch=watch, ep_watch=ep_watch, ep_low_price=sorted(ep_low), watch_close_high_21d=watch_hc21, watch_high_21d=watch_hi21, watch_close_high_10d=watch_hc10, watch_high_10d=watch_hi10, watch_gapdowns=watch_gd, groups=[g for g in G if g["status"] != "Not trending"],
                catalyst_days=sorted([s, d, w] for (s, d), w in CATALYST_DAYS.items()),
                news_days=sorted([s, d, w] for (s, d), w in NEWS_DAYS.items()),
                # 3-SETUPS for the live alerts (desktop: every trigger; phone: Ready only); kept from the evening scan when

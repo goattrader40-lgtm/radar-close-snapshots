@@ -472,6 +472,13 @@ def grade_breakout(r):
 EP_GAP, EP_RV, EP_MIN_PRICE, EP_ORH_MIN = 5.0, 2.2, 10.0, 3
 
 
+def ep_min_price(doc, sym):
+    """the EP / power day alerts' price minimum for a stock: $10, or none for a stock that closed under $10 on $100M+ a day
+    (launch.json ep_low_price, scanner/launch.py heavy_low; the user, Dec 25 2026, ONDS Dec 21 2026 at $5.15 on $161M a day:
+    "for stocks below $10 maybe we put requirement of $70m daily or $100m daily", "all of them")"""
+    return 0.0 if sym in (doc.get("ep_low_price") or ()) else EP_MIN_PRICE
+
+
 # ───────── the 1-month levels in the NEWS GAP, EARLY and POWER DAY / EP alerts (the user, Dec 5 2026) ─────────
 # "being above month highest point, what if its only above 1m highest closing.. how would words says"; "priority is at 920 or
 # 931 to know if stocks opening above 1 month high". Both levels over the same 21 sessions (the user: "yes 1 month high!!!",
@@ -633,7 +640,7 @@ def find_early(live, doc, now=None):
             continue
         # the EP / power-day gap follows the EP alert's rules (the user, Nov 21 2026): over the 50 EMA, $10+ now, no 200 SMA rule
         hc21 = hc.get(sym)
-        epgap = (not s50 or price > s50) and price >= EP_MIN_PRICE
+        epgap = (not s50 or price > s50) and price >= ep_min_price(doc, sym)
         over200 = bool(s200 and price > s200)
         power = epgap and gap >= R.get("power_gap", 8)
         under = [n for n, m in (("50 EMA", s50), ("200 SMA", s200)) if m and close0 < m]
@@ -645,7 +652,7 @@ def find_early(live, doc, now=None):
         # with company news of its own today (the code's news file, --codenews): from 5% ("You can do 5%+ gaps with news"; HUT
         # gapped 7.6% on its $7.2 billion lease)
         nw = own_news((doc.get("_code_news") or {}).get(sym))
-        under50 = (not (epgap or catalyst or launch) and bool(s50) and price <= s50 and price >= EP_MIN_PRICE
+        under50 = (not (epgap or catalyst or launch) and bool(s50) and price <= s50 and price >= ep_min_price(doc, sym)
                    and gap >= (EARLY_UNDER50_NEWS_GAP if nw else EARLY_UNDER50_GAP))
         if not (epgap or catalyst or launch or under50):
             continue
@@ -757,7 +764,7 @@ def find(live, doc, now=None):
         # the episodic pivot and the power day (the rules above find_early; the user, Nov 21 2026): over the 50 EMA, $10+
         # now, over the highest close of the last 21 sessions (no number = not checked), no 200 SMA and no 1-month-high rule
         hc21 = (doc.get("watch_close_high_21d") or {}).get(sym)
-        ep_base = (gap is not None and (not s50 or price > s50) and price >= EP_MIN_PRICE and (not hc21 or price > hc21))
+        ep_base = (gap is not None and (not s50 or price > s50) and price >= ep_min_price(doc, sym) and (not hc21 or price > hc21))
         power = ep_base and rv >= R.get("power_rv", 4) and gap >= R.get("power_gap", 8) and chg >= R.get("power_chg", 10)
         ep = ep_base and rv >= EP_RV and gap >= EP_GAP
         opened_under = bool(hc21 and op and op <= hc21)
@@ -2818,7 +2825,7 @@ def find_gapday(live, doc, now, sent, state, bars_of=None, fast=False):
             continue
         prev = price / (1 + chg / 100)
         gap, s50 = (op / prev - 1) * 100, w[4]
-        if gap < EP_GAP or rv < EP_RV or op < EP_MIN_PRICE or (s50 and op <= s50):
+        if gap < EP_GAP or rv < EP_RV or op < ep_min_price(doc, sym) or (s50 and op <= s50):
             continue
         adr = _ADR.get(sym) or 0
         zones = epp.base_zone(op, h21.get(sym), c21.get(sym), gaps.get(sym), adr)
