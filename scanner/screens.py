@@ -148,7 +148,8 @@ class Stock:
           the close       over the base high, and the standard list
                           rules at this close ($10+, market cap, 700K+ shares and $20M+ a day, ADR 4%+ or 3.5%+ for a $1T+
                           company (CSCO came on at 3.67% under the $100B+ rule of Dec 12-19 2026), over the 50 EMA, 30%+ over the 52-week low)
-        No volume rule ("no volume requirement") and no gap size. No 200 SMA rule (above_sma200 false; the user, Dec 20 2026:
+        The gap day closes up 5%+ on volume over 1x (close_chg_pct, rel_vol_over; the user, Dec 25 2026; until then "no volume
+        requirement" and any close over the base high). No gap size. No 200 SMA rule (above_sma200 false; the user, Dec 20 2026:
         "drop the 200 sma rule for gob", SITM Dec 17 2026: closed 176.80 under its 200 SMA 184.5, every other rule met)."""
         G = cfg["screeners"].get("GAP OUT OF BASE")
         if not G or i < G["base_days"] + 1:
@@ -176,6 +177,16 @@ class Stock:
             return None
         if G.get("gap_holds") and not self.l[i] > self.h[i - 1]:      # the low touched the day before's high: no real gap
             return None
+        # a GOB day is a smaller EP (the user, Dec 25 2026: "GOB DAY HAS OT HAVE ENOUGH VOLUME + GAP +PLUST PERCENTAGE CLOSE",
+        # "if you do 5% change", "and do volume over 1x"; TEM Dec 21 2026 closed +5.2% on 0.93x, FTAI Dec 21 +1.8% on 0.76x:
+        # "not a gob at all", "not enouhg close above"; CHTR Dec 8 +11.5% on 1.77x and CSCO Dec 3 +7.5% on 1.45x stay): the
+        # gap day closes up close_chg_pct%+ on the day before, on volume OVER rel_vol_over x its 20-day average (relvol,
+        # the 1-EP/GAP measure). No gap size. Absent = no such test
+        chg = 100 * (self.c[i] / self.c[i - 1] - 1)
+        if G.get("close_chg_pct") and not chg >= G["close_chg_pct"]:
+            return None
+        if G.get("rel_vol_over") and not self.relvol[i] > G["rel_vol_over"]:
+            return None
         if G.get("open_above_ema50") and not self.o[i] > self.ema50[i - 1]:
             return None
         if G.get("above_sma200") and not self.c[i] > self.sma200[i]:
@@ -185,7 +196,8 @@ class Stock:
         k = i - 1 - base_since if day2 else i - since          # the bar of the base high
         return dict(base_high=round(base, 4), base_high_date=self.dates[k], sessions_since_high=i - k,
                     gap_pct=round(100 * (self.o[i] / self.c[i - 1] - 1), 1), open_over_base_pct=round(100 * (self.o[i] / base - 1), 1),
-                    pre_low=round(float(self.l[i - 1]), 4), **(dict(broke_day=self.dates[i - 1]) if day2 else {}))
+                    pre_low=round(float(self.l[i - 1]), 4), day_chg_pct=round(chg, 1), day_rel_vol=round(float(self.relvol[i]), 2),
+                    **(dict(broke_day=self.dates[i - 1]) if day2 else {}))
 
     def screens(self, i, cfg):
         """names of the screeners this stock passes today (standard filters included)"""
