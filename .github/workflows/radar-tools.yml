@@ -65,7 +65,7 @@ jobs:
           git fetch -q --depth 1 origin +refs/heads/radar-data:refs/remotes/origin/radar-data
           mkdir -p /tmp/rd && for f in stocks gradelog live; do git show origin/radar-data:$f.json > /tmp/rd/$f.json; done
           if [ "$CMD" = "startrule same" ]; then   # main's code next to this branch's, on the same bars -> probe_startrule_same.json
-            git fetch -q --depth 1 origin +refs/heads/main:refs/remotes/origin/main && mkdir -p /tmp/mainsrc && git archive origin/main scanner | tar -x -C /tmp/mainsrc
+            git fetch -q --depth 1 origin +refs/heads/main:refs/remotes/origin/main && mkdir -p /tmp/mainsrc && git archive origin/main scanner radar setups | tar -x -C /tmp/mainsrc
             python3 tools/startrule_dry.py /tmp/probe_startrule_same.json same && python3 radar/publish.py "start days rule: same as main" /tmp/probe_startrule_same.json; exit 0
           fi
           python3 tools/startrule_dry.py /tmp/probe_startrule.json && cp /tmp/launch_base.json /tmp/launch_dry.json && python3 radar/publish.py "start days rule dry run" /tmp/probe_startrule.json /tmp/launch_dry.json
