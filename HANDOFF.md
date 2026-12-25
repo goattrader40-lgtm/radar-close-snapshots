@@ -166,6 +166,13 @@ alone.
   replays Dec 23 and Dec 24 with the live rules and reads the two adds. Dry run on a copy first (run.py with that state):
   1-EP/GAP 69 -> 71 (XE kept from Dec 21 by the first-5-sessions rule; ONDS by the user's add, zone_low 4.68), 1-UPDAY 214,
   2-POOL 281 and GOB 33 unchanged. eod_alerts.py sends nothing (the scan is not today's close).
+  **Result (scanner.yml 51809825533, main 9ba45ec, 11:00 AM ET)**: latest.json 1-EP/GAP 71 with XE (from Dec 21, pre-gap
+  close 9.51) and ONDS (added by you, zone_low 4.68), both in the TradingView file; 1-UPDAY 159, 2-POOL 279, GOB 10 shown as
+  before; launches 174, START DAYS 105, ep_watch 128 as before. **3-SETUPS 128 -> 121**, not from the EP rules: AXON, FSLY,
+  KRMN, RMBS, SMCI and UTI were fed by start days that the user's own "Vol 1.2x" save of 9:39 AM took off START DAYS (142
+  -> 105; 3-SETUPS had not been rebuilt since); XE is read from its EP day again (Dec 21, no setup yet) in place of its
+  2-POOL day (it stays on Launches with its buy point 11.32). Another session's scanner run by hand (1-UPDAY numbers,
+  15:48 UTC) ran just before; both finished, the lists above are the final files.
 - **First things to check (Mon Dec 28)**: two check-ins are set in this session, 4:55 PM ET (trig_012DB3xr1C8BLnMhTLPJoTJZ:
   the evening scan, the 1-EP/GAP rows' corr, XE) and 4:58 PM ET (trig_01KXYABvSKTUp8jun13f1Ce3: the day's alerts on the
   under-$10 names, the 1-EP/GAP adds "under $10 on $NNNM a day", START DAYS rows under $10).
