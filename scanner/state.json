@@ -19880,5 +19880,6 @@
    "why": "first close back above the 50 EMA"
   }
  ],
- "pool_refresh": "2026-12-18"
+ "pool_refresh": "2026-12-18",
+ "upday_rule": {}
 }
