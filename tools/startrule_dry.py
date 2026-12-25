@@ -15,13 +15,13 @@ import copy, json, subprocess, sys
 CASES = [("base", {}), ("hc10", {"hc": 10}), ("hc21", {"hc": 21}), ("adr5", {"adr": 5}), ("adr3", {"adr": 3})]
 
 
-def build(name, extra, picks0):
+def build(name, extra, picks0, code="scanner"):
     p = copy.deepcopy(picks0)
     if extra:
         p["start_rule"] = dict(p.get("start_rule") or {"rv": 0.8, "low52": 30}, **extra)
     json.dump(p, open(f"/tmp/picks_{name}.json", "w"))
     subprocess.run(["cp", "setups/launch.json", f"/tmp/launch_{name}.json"], check=True)     # as picks.yml: the evening's file is there
-    r = subprocess.run([sys.executable, "scanner/launch.py", "--bars", "/tmp/bars.json.gz", "--stocks", "/tmp/rd/stocks.json", "--out", f"/tmp/launch_{name}.json",
+    r = subprocess.run([sys.executable, code + "/launch.py", "--bars", "/tmp/bars.json.gz", "--stocks", "/tmp/rd/stocks.json", "--out", f"/tmp/launch_{name}.json",
                         "--gradelog", "/tmp/rd/gradelog.json", "--live", "/tmp/rd/live.json", "--picks", f"/tmp/picks_{name}.json"], capture_output=True, text=True)
     line = next((x for x in r.stdout.splitlines() if x.startswith("START DAYS numbers")), "")
     if r.returncode:
@@ -39,6 +39,24 @@ def main():
     live = json.load(open("setups/launch.json"))
     res = {"saved_rule": picks0.get("start_rule"), "live_file_date": live.get("date"), "cases": {}}
     docs = {}
+    if len(sys.argv) > 2 and sys.argv[2] == "same":
+        # "startrule same": main's code and this branch's on the same bars and the same picks: the whole launch.json must be
+        # the same but for what this change adds (made_at, the rows' date_hc_days / date_adr_pct, start_watch [10], 2 rules)
+        m, lm = build("main", {}, picks0, code="/tmp/mainsrc/scanner")
+        b, lb = build("base", {}, picks0)
+        e = res["same_bars"] = {"main_run": lm, "branch_run": lb}
+        if m and b:
+            strip = lambda d: dict({k: v for k, v in d.items() if k not in ("made_at", "start_days", "start_watch", "rules")},
+                                   start_days=[{k: v for k, v in r.items() if k not in ("date_hc_days", "date_adr_pct")} for r in d["start_days"]],
+                                   start_watch={s_: w[:10] for s_, w in d["start_watch"].items()},
+                                   rules={k: v for k, v in d["rules"].items() if k not in ("list_start_hc", "list_start_adr")})
+            sm, sb = strip(m), strip(b)
+            e["identical"] = json.dumps(sm, sort_keys=True) == json.dumps(sb, sort_keys=True)
+            e["keys_that_differ"] = [k for k in sorted(set(sm) | set(sb)) if json.dumps(sm.get(k), sort_keys=True) != json.dumps(sb.get(k), sort_keys=True)]
+            e["counts"] = {k: len(b.get(k) or []) for k in ("launches", "laggards", "ema50_undercut", "start_days", "start_watch", "watch")}
+        json.dump(res, open(out_p, "w"), indent=1)
+        print(json.dumps(res["same_bars"], indent=1))
+        return
     for name, extra in CASES:
         d, line = build(name, extra, picks0)
         docs[name] = d
