@@ -159,6 +159,13 @@ alone.
   - COMP's launch loses its Nov 6 "start" label (an earlier under-$10 start day that failed makes Nov 6 a reclaim start).
   - Rare Earths & Critical Minerals: the first real pre-market with the theme was not checked; CRML, NB, UAMY have no
     leader tag; the alerts were not replayed.
+- **After the wrap-up (Fri Dec 25 ~10:50 AM ET; the user: "with new fix it was supposed to be on ep both xe and onds that was
+  whole point", "do it come on")**: the two rules went live after the Dec 24 evening scan, so the lists did not show them.
+  The user had added XE and ONDS with "Add to 1-EP/GAP" (EP date Dec 21, picks.json 10:46 AM). **Data only, no code**:
+  scanner/state.json put back to the Dec 22 evening version (b7c0d51; main 7f14160) and scanner.yml started by hand, so it
+  replays Dec 23 and Dec 24 with the live rules and reads the two adds. Dry run on a copy first (run.py with that state):
+  1-EP/GAP 69 -> 71 (XE kept from Dec 21 by the first-5-sessions rule; ONDS by the user's add, zone_low 4.68), 1-UPDAY 214,
+  2-POOL 281 and GOB 33 unchanged. eod_alerts.py sends nothing (the scan is not today's close).
 - **First things to check (Mon Dec 28)**: two check-ins are set in this session, 4:55 PM ET (trig_012DB3xr1C8BLnMhTLPJoTJZ:
   the evening scan, the 1-EP/GAP rows' corr, XE) and 4:58 PM ET (trig_01KXYABvSKTUp8jun13f1Ce3: the day's alerts on the
   under-$10 names, the 1-EP/GAP adds "under $10 on $NNNM a day", START DAYS rows under $10).
