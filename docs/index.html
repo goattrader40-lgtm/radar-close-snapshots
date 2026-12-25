@@ -292,6 +292,7 @@
   .tr-pill { display: inline-block; padding: 0 7px; border-radius: 999px; font-size: .72rem; font-weight: var(--cds-font-weight-medium); line-height: 1.6; white-space: nowrap; border: 1px solid var(--color-border-line); }
   .tr-pill.t-up { background: var(--color-ok); border-color: var(--color-ok); color: var(--color-bg); }
   .tr-pill.t-turn { border-color: var(--color-ok); color: var(--color-ok); }
+  .tr-pill.t-early { border: 1px dotted var(--color-ok); color: var(--color-ok); }
   .tr-pill.t-reclaim { border: 1px dashed var(--color-ok); color: var(--color-ok); }
   .tr-pill.t-rest { color: var(--color-fg-muted); }
   .tr-pill.t-neg { border-color: var(--color-bad); color: var(--color-bad); }
@@ -900,7 +901,7 @@
         <span class="tgr-lbl" id="wl-time">—</span>
       </div>
       <div class="tgr-bar">
-        <span class="tgr-seg" data-k="wl" aria-label="List"><button data-v="3-SETUPS" aria-pressed="true">3-SETUPS</button><button data-v="2-POOL" aria-pressed="false">2-POOL</button><button data-v="1-UPDAY" aria-pressed="false">1-UPDAY</button><button data-v="1-EP/GAP" aria-pressed="false">1-EP/GAP</button><button data-v="GOB" aria-pressed="false" title="Gap out of base: the first day a stock breaks its 20-day base, on a gap, or the gap of the day after it broke it. It opens over the highest high of the last 20 sessions (set 5+ sessions ago), its low stays over the high of the day before (a real gap) and it closes over the base high and above its 50 EMA, up 5%+ on the day on volume over 1x (a smaller EP); no gap size, no 200 SMA rule. Shown only while its ADR is 4%+ (a $1T+ company 3.5%+). A stock on 1-EP/GAP is shown there only">GOB</button><button data-v="START DAYS" aria-pressed="false" title="The day a stock turns up out of a downtrend (its own rules; it may still be under the 50 EMA). Moved here from the Launches tab on Nov 17 2026">START DAYS</button><button data-v="HVE" aria-pressed="false" title="Record volume days: an up day on the highest volume ever (HVE), the highest since the first day of a stock listed under a year (HVIPO), or the highest of a year (HV1). No gap needed; the same liquidity as your other lists">HVE</button><button data-v="TREND" aria-pressed="false" title="Every name on the four lists and on Launches in a trend now: Up, Turn up, Reclaim or Resting (live in the session)">TREND</button><button data-v="DIP" aria-pressed="false" title="Dip to the 7-day low: 10 EMA over the 21 over the 50, a new 20-day high a few days ago, and now a close that is the lowest of the last 7 days but still above the 21 EMA. The whole market or only your lists; your own numbers">DIP</button><button data-v="EP PULLBACKS" aria-pressed="false" title="EP pullbacks: the first touch of the rising 10 / 21 EMA, or of the gap top (gap retest), after an EP day, bought on the 15-minute reclaim. Tonight's plan, and during the day only what matters now: BUY, READY, NEAR (with ⚡ alerts)">EP PULLBACKS</button><button data-v="PARABOLIC" aria-pressed="false" title="Parabolic shorts: stocks up 3+ sessions in a row that added 50%+ in 3. Tomorrow's short only if it gaps up 3%+ at 130%+ over its 20-session low close, $5+: the break of the opening 5-minute low, stop the day's high, cover at the next close (with 🔻 alerts)">PARABOLIC</button><button data-v="BULL FLAG" aria-pressed="false" title="Bull flags forming: an advance, then 3+ candles drifting down on quiet volume, in a trend (21 EMA over 50 EMA over 200 SMA), ADR 5%+. Buy point = the Ready day's high; the trigger day = the next close over it (a 🎯 alert when it trades over it)">BULL FLAG</button></span>
+        <span class="tgr-seg" data-k="wl" aria-label="List"><button data-v="3-SETUPS" aria-pressed="true">3-SETUPS</button><button data-v="2-POOL" aria-pressed="false">2-POOL</button><button data-v="1-UPDAY" aria-pressed="false">1-UPDAY</button><button data-v="1-EP/GAP" aria-pressed="false">1-EP/GAP</button><button data-v="GOB" aria-pressed="false" title="Gap out of base: the first day a stock breaks its 20-day base, on a gap, or the gap of the day after it broke it. It opens over the highest high of the last 20 sessions (set 5+ sessions ago), its low stays over the high of the day before (a real gap) and it closes over the base high and above its 50 EMA, up 5%+ on the day on volume over 1x (a smaller EP); no gap size, no 200 SMA rule. Shown only while its ADR is 4%+ (a $1T+ company 3.5%+). A stock on 1-EP/GAP is shown there only">GOB</button><button data-v="START DAYS" aria-pressed="false" title="The day a stock turns up out of a downtrend (its own rules; it may still be under the 50 EMA). Moved here from the Launches tab on Nov 17 2026">START DAYS</button><button data-v="HVE" aria-pressed="false" title="Record volume days: an up day on the highest volume ever (HVE), the highest since the first day of a stock listed under a year (HVIPO), or the highest of a year (HV1). No gap needed; the same liquidity as your other lists">HVE</button><button data-v="TREND" aria-pressed="false" title="Every name on the Watchlist lists, GOB, Start days and Launches in a trend now (live in the session). Two boxes: 10 / 21 / 50 stacked (Up, Turn up, Reclaim or Resting) and Early trend (5 over 10 over 21, rising, the 21 not over the 50 yet)">TREND</button><button data-v="DIP" aria-pressed="false" title="Dip to the 7-day low: 10 EMA over the 21 over the 50, a new 20-day high a few days ago, and now a close that is the lowest of the last 7 days but still above the 21 EMA. The whole market or only your lists; your own numbers">DIP</button><button data-v="EP PULLBACKS" aria-pressed="false" title="EP pullbacks: the first touch of the rising 10 / 21 EMA, or of the gap top (gap retest), after an EP day, bought on the 15-minute reclaim. Tonight's plan, and during the day only what matters now: BUY, READY, NEAR (with ⚡ alerts)">EP PULLBACKS</button><button data-v="PARABOLIC" aria-pressed="false" title="Parabolic shorts: stocks up 3+ sessions in a row that added 50%+ in 3. Tomorrow's short only if it gaps up 3%+ at 130%+ over its 20-session low close, $5+: the break of the opening 5-minute low, stop the day's high, cover at the next close (with 🔻 alerts)">PARABOLIC</button><button data-v="BULL FLAG" aria-pressed="false" title="Bull flags forming: an advance, then 3+ candles drifting down on quiet volume, in a trend (21 EMA over 50 EMA over 200 SMA), ADR 5%+. Buy point = the Ready day's high; the trigger day = the next close over it (a 🎯 alert when it trades over it)">BULL FLAG</button></span>
         <label class="tgr-f"><span class="tgr-lbl" id="wl-sec-lbl">Section</span> <select class="tgr-search" id="wl-sec" aria-label="Section"></select></label>
         <input class="tgr-search" id="wl-search" type="search" placeholder="Filter by ticker" aria-label="Filter tickers">
         <span class="tgr-flt" data-f="wl"></span>
@@ -913,6 +914,12 @@
         <button class="tgr-lite" id="wl-add-go" type="button">Add</button>
       </div>
       <p class="tgr-note" id="wl-add-note" hidden></p>
+      <div class="tgr-bar" id="wl-tr-bar" hidden>
+        <span class="tgr-lbl">Show</span>
+        <label class="tgr-f" title="The stacked trends, the TREND list as it always was: 10 EMA over the 21 EMA over the 50 EMA with the 50 EMA rising (Up, Resting, Turn up, Reclaim)"><input type="checkbox" id="wl-tr-full"> 10 / 21 / 50 stacked <span class="tgr-lbl" id="wl-tr-full-n"></span></label>
+        <label class="tgr-f" title="Early trend: 5 EMA over the 10 EMA over the 21 EMA, the 10 and the 21 EMA rising, the 50 EMA rising, and the 21 EMA not over the 50 EMA yet: the only thing missing for the stack"><input type="checkbox" id="wl-tr-early"> Early trend <span class="tgr-lbl" id="wl-tr-early-n"></span></label>
+        <span class="tgr-lbl">Tick one to see only those, both to see all.</span>
+      </div>
       <div class="tgr-bar" id="wl-up-bar" hidden>
         <label class="tgr-f" title="How much the stock closed up on its up day (4% until you change it). Typing a number shows at once only the up days at or over it. Empty = the list's rule, shown in grey. Save makes your number the list's rule">Up day % ≥ <input class="tgr-num" type="number" inputmode="decimal" step="0.5" min="0" id="wl-up-chg" aria-label="Minimum % change of the up day"> %</label>
         <label class="tgr-f" title="The up day's own volume vs its 20-day average. Typing a number shows at once only the up days at or over it. Empty = the list's rule, shown in grey. Save makes your number the list's rule">Up day Vol ≥ <input class="tgr-num" type="number" inputmode="decimal" step="0.1" min="0" id="wl-up-rv" aria-label="Minimum volume of the up day, times its 20-day average"> ×</label>
@@ -2102,16 +2109,30 @@ defCalc('industry_perf', {
       : stack && p > E50 && E10 > e10 && E21 > e21 ? 'Up' : stack ? 'Resting' : '';
     return { st, d: st === st0.trend ? st0.trend_days + 1 : 1, live: true, t: [E5, E10, E21, E50, e50, c], p };   /* t[4] = the 50 EMA the day before */
   };
-  const trendN = (sym) => { const x = trendOf(sym); return x ? TR_N[x.st] * 1000 + Math.min(x.d || 0, 999) : null; };
-  const trendCell = (sym) => {
+  /* Early trend (the user, Dec 25 2026: "5 ema over 10 10 ema over 21 and 10ema and 21 ema rising, and 50 ema rising as
+     well.it shows stock that not 10/21/50 stacked up ,only thing missing is 50 ema not stacked up alignment yet...it would
+     basically shows early trend ones"; CHTR Nov 10-16 2026: 10 EMA 119.52 over the 21 EMA 116.05, the 50 EMA 120.29 rising,
+     the 21 under it until Nov 17). An EMA is rising exactly when the price is over it (today's EMA = yesterday's + k x
+     (price - yesterday's)), so the last close's averages are enough: no day-before 10 / 21 EMA is needed */
+  const earlyOf = (sym) => {
+    const x = trendOf(sym);
+    if (!x || TREND_ON.has(x.st) || !x.t || x.p === null || x.p === undefined || x.t.slice(0, 5).some((v) => v === null || v === undefined)) return false;
+    const [a5, a10, a21, a50, p50] = x.t, p = x.p;
+    return a5 > a10 && a10 > a21 && p > a10 && p > a21 && a50 > p50 && !(a21 > a50);
+  };
+  /* showEarly: only the Watchlist's TREND list names the early trend (every other table reads as before) */
+  const trendN = (sym, showEarly) => { const x = trendOf(sym); return x ? (showEarly && !x.st && earlyOf(sym) ? 1500 : TR_N[x.st] * 1000 + Math.min(x.d || 0, 999)) : null; };
+  const trendCell = (sym, showEarly) => {
     const td = h('td', 'nw'), x = trendOf(sym);
     if (!x) { td.textContent = '—'; td.title = 'No trend yet: not enough history'; return td; }
-    if (!x.st) { td.append(h('span', 'tgr-lbl', '—')); }
+    const early = !!showEarly && !x.st && earlyOf(sym);
+    if (early) td.append(h('span', 'tr-pill t-early', 'Early'));
+    else if (!x.st) { td.append(h('span', 'tgr-lbl', '—')); }
     else td.append(h('span', 'tr-pill ' + TR_CLS[x.st], x.st + ' ' + x.d + 'd'));
     const f = (v) => (v === null || v === undefined ? '—' : Number(v).toFixed(2));
-    if (x.t) td.title = (x.st || 'No trend') + (x.st ? ' for ' + x.d + ' session' + (x.d > 1 ? 's' : '') : '') + (x.live ? ' (live)' : ' (last close)') + '\nPrice ' + f(x.p) +
+    if (x.t) td.title = (x.st || (early ? 'Early trend' : 'No trend')) + (x.st ? ' for ' + x.d + ' session' + (x.d > 1 ? 's' : '') : '') + (x.live ? ' (live)' : ' (last close)') + '\nPrice ' + f(x.p) +
       ' · 5 EMA ' + f(x.t[0]) + ' · 10 EMA ' + f(x.t[1]) + ' · 21 EMA ' + f(x.t[2]) + ' · 50 EMA ' + f(x.t[3]) + ' (the day before ' + f(x.t[4]) + ')' +
-      '\nNegative: under the 21 EMA · Reclaim: back over it after a close under · Turn up: 5 EMA crossed over the 10 · Up: 10 > 21 > 50, 10 & 21 rising · Resting: 10 > 21 > 50, 10 or 21 flat · the positive ones need 10 > 21 > 50 and the 50 higher than the day before';
+      '\nNegative: under the 21 EMA · Reclaim: back over it after a close under · Turn up: 5 EMA crossed over the 10 · Up: 10 > 21 > 50, 10 & 21 rising · Resting: 10 > 21 > 50, 10 or 21 flat · the positive ones need 10 > 21 > 50 and the 50 higher than the day before' + (showEarly ? ' · Early: 5 > 10 > 21, the 10, 21 and 50 rising, the 21 not over the 50 yet' : '');
     return td;
   };
   /* conviction stars (your request, Nov 4 2026; the combination test on branch test/combo: every launch alert and every
@@ -3893,12 +3914,20 @@ defCalc('industry_perf', {
   /* watchlist: the setup scanner's lists, with today's live price on top */
   const WL_LISTS = ['3-SETUPS', '2-POOL', '1-UPDAY', '1-EP/GAP', 'GOB'];
   const wlDay = (l) => l.startsWith('1-') || l === 'GOB';   /* the lists whose section is the day a stock came on (GOB = gap out of base; the user, Dec 19 2026: "call it GOB") */
-  const WL_ORDER = { '3-SETUPS': ['Triggered today', 'Ready', 'Setting up'], '2-POOL': ['Momentum', '50 EMA reclaim', 'Growth'], TREND: ['Launches', '3-SETUPS', '2-POOL', '1-UPDAY', '1-EP/GAP'] };
+  const WL_ORDER = { '3-SETUPS': ['Triggered today', 'Ready', 'Setting up'], '2-POOL': ['Momentum', '50 EMA reclaim', 'Growth'], TREND: ['Launches', '3-SETUPS', '2-POOL', '1-UPDAY', '1-EP/GAP', 'GOB', 'START DAYS'] };
   /* TREND (your list, Nov 3 2026): every name on 3-SETUPS, 2-POOL, 1-UPDAY, 1-EP/GAP and Launches whose Trend is Up, Turn up,
      Reclaim or Resting now (live in the session); it leaves when it turns Negative or loses its label and is still on the
-     list it came from (its Section = where it came from: Launches first, then 3-SETUPS, 2-POOL, 1-UPDAY, 1-EP/GAP) */
+     list it came from (its Section = where it came from: Launches first, then 3-SETUPS, 2-POOL, 1-UPDAY, 1-EP/GAP).
+     Dec 25 2026 (the user: "add start day there as well,gob as well"): GOB and the Start days table feed it too (a name
+     on an earlier list keeps that section). And two boxes over the table ("2 types when i clikc early trend it shows those,
+     when i clikc other (10.21.50)shows those... if i clikc both it shows both of them"): `view` = the boxes (true) or
+     {full, early}; without it the list is the stacked one, as every other reader of the list expects (the alert tabs, the
+     list filters). The TREND triggers have their own feeders and are unchanged: an early name and a Start days name are
+     for viewing only */
   const TREND_ON = new Set(['Up', 'Turn up', 'Reclaim', 'Resting']);
-  const trendSrc = (doc) => {
+  const TRVK = 'radar-trend-view';
+  const trView = () => { let v = null; try { v = JSON.parse(localStorage.getItem(TRVK) || 'null'); } catch (e) { /* private window */ } return v && (v.full || v.early) ? { full: !!v.full, early: !!v.early } : { full: true, early: false }; };
+  const trendSrc = (doc, view) => {
     const ldoc = st('launch').status === 'ok' ? st('launch').data : null, seen = new Map();
     ((ldoc && ldoc.launches) || []).forEach((r) => {
       if (seen.has(r.symbol)) return;
@@ -3910,8 +3939,21 @@ defCalc('industry_perf', {
       if (seen.has(r.symbol)) return;
       seen.set(r.symbol, Object.assign({}, r, { section: n, why: (n === '3-SETUPS' && r.section ? r.section + ': ' : '') + (r.why || '') }));
     }));
-    const gone = trendGone();
-    return [...seen.values()].filter((r) => { const t = trendOf(r.symbol); return t && TREND_ON.has(t.st) && !(gone[r.symbol] !== undefined && (r.added || '') <= gone[r.symbol]); });
+    ((doc && doc.gap_base) || []).forEach((r) => { if (!seen.has(r.symbol)) seen.set(r.symbol, Object.assign({}, r, { section: 'GOB' })); });
+    const sdg = sdGone();
+    ((ldoc && ldoc.start_days) || []).forEach((r) => {
+      if (seen.has(r.symbol) || !sdKept(r, sdg)) return;
+      const c = num(r.date_chg_pct), v = num(r.date_rel_vol);
+      seen.set(r.symbol, { symbol: r.symbol, tv: r.tv, close: r.price, adr_pct: r.adr_pct, resistance: r.resistance, added: r.date, section: 'START DAYS',
+        why: (r.reclaim ? 'Reclaim start ' : 'Start day ') + fDate(r.date).replace(/, \d{4}$/, '') + (c === null ? '' : ': ' + (c > 0 ? '+' : '') + c.toFixed(1) + '%') + (v === null ? '' : ' on ' + v.toFixed(1) + '×') });
+    });
+    const gone = trendGone(), vw = view === true ? trView() : view || { full: true, early: false };
+    return [...seen.values()].filter((r) => {
+      if (gone[r.symbol] !== undefined && (r.added || '') <= gone[r.symbol]) return false;
+      const t = trendOf(r.symbol); if (!t) return false;
+      const full = TREND_ON.has(t.st);
+      return (vw.full && full) || (vw.early && !full && earlyOf(r.symbol));
+    });
   };
   /* ✕ on the TREND list (the user, Nov 7 2026: "anything I see off on the Watchlist tab I can delete from the TREND tab or the
      setups tab"): saved to setups/picks.json "removed_trend" {symbol: {added, at}}, read by every device; the stock is off
@@ -4095,6 +4137,15 @@ defCalc('industry_perf', {
       + (upRuleEq(saved, built) ? '' : ' Saved: ' + upRuleTxt(saved) + '. It applies at the next evening scan (about 4:40 PM ET): new up days are listed with it and the rows already here are read again; until then the rows are the old rule\'s.')
       + ' Type a number to filter the rows; Save makes it the rule for this list. A lower number counts from the next scan on (past up days do not come back).';
   };
+  /* the TREND list's two boxes (Dec 25 2026): each with its count; one is always ticked */
+  const drawTrBar = (doc) => {
+    const on = S.wl === 'TREND', bar = $('#wl-tr-bar');
+    bar.hidden = !on; if (!on) return;
+    const v = trView();
+    $('#wl-tr-full').checked = v.full; $('#wl-tr-early').checked = v.early;
+    $('#wl-tr-full-n').textContent = doc ? '(' + trendSrc(doc, { full: true, early: false }).length + ')' : '';
+    $('#wl-tr-early-n').textContent = doc ? '(' + trendSrc(doc, { full: false, early: true }).length + ')' : '';
+  };
   const drawWlAdd = (doc) => {
     const on = S.wl === '1-EP/GAP', note = $('#wl-add-note');
     $('#wl-add-bar').hidden = !on;
@@ -4214,7 +4265,7 @@ defCalc('industry_perf', {
     const doc = st('setups').status === 'ok' ? st('setups').data : null;
     if (!doc || !doc.lists) return [];
     const gone3 = S.wl === '3-SETUPS' ? s3Gone() : {}, goneL = S.wl.startsWith('1-') ? wlGone(S.wl) : {};
-    return (S.wl === 'TREND' ? trendSrc(doc) : S.wl === 'GOB' ? (doc.gap_base || []) : (doc.lists[S.wl] || [])).filter((r) => !(gone3[r.symbol] && (r.added || '') <= gone3[r.symbol]) && !(goneL[r.symbol] !== undefined && (r.added || '') <= goneL[r.symbol])).map((r, i) => {
+    return (S.wl === 'TREND' ? trendSrc(doc, true) : S.wl === 'GOB' ? (doc.gap_base || []) : (doc.lists[S.wl] || [])).filter((r) => !(gone3[r.symbol] && (r.added || '') <= gone3[r.symbol]) && !(goneL[r.symbol] !== undefined && (r.added || '') <= goneL[r.symbol])).map((r, i) => {
       const m = symMap.get(r.symbol);
       const price = m && num(m.price) !== null ? num(m.price) : num(r.close);
       const ent = r.entries || {};
@@ -4254,8 +4305,8 @@ defCalc('industry_perf', {
         'Triggered today = a base breakout, bull flag or bull pennant breakout, breakout undercut & reclaim, pop, 21 EMA retest or undercut & reclaim, retest held or push today. Ready = its trigger within 0.7 ADR over the close, in a base of 5+ days or tight 2+ days under it: tomorrow\'s buys (LIFE Oct 30, 2026: 44.81, 0.5 ADR away, tight 4 days). ' +
         'Setting up = a flag forming (its line further away), a pullback set up for the 21 EMA, or a pullback near the retest zone of its last breakout; also "After the breakout": a START DAYS stock under its 200-day SMA that closed over its 21 EMA, 50 EMA and 1-month high stays here between its buy points, until 2 closes in a row under the 50 EMA or its start day no longer holds (Dec 3, 2026; COHR after Dec 1). Liquid with an ADR of 4%+ (a $1T+ company 3.5%+) and a close over the 200-day SMA to come on (a new listing without one is not held back); under the 200-day SMA only a START DAYS stock that closed over its 21 EMA, 50 EMA and 1-month high since its start day, followed while that start day holds (Dec 3, 2026; COHR Dec 1, 2026: closed 265.86 over 245.73, 10% under its 200 SMA). Alerts: desktop notifications for every trigger during the day; the phone gets the Ready list once after the close, as a text file.',
         '2 closes in a row under the 50 EMA, 2 closes in a row under the 200-day SMA (your rule, Nov 3 2026), 62 sessions from its highest point without a new high, its ADR under 3.2%, or your ✕ (it comes back only when it comes on a feeder list again).'],
-      TREND: ['any name on 3-SETUPS, 2-POOL, 1-UPDAY, 1-EP/GAP or Launches whose Trend is Up, Turn up, Reclaim or Resting now (live in the session): the base 10 EMA > 21 EMA > 50 EMA with the 50 EMA higher than the day before; ' +
-        'Up = over the 21 and 50 EMA with the 10 and 21 rising, Resting = the 10 or 21 flat, Turn up = the 5 EMA crossed over the 10 today, Reclaim = back over the 21 after a close under it. Section = the list it came from (Launches first). Sorted by the Trend, the most days first.',
+      TREND: ['any name on 3-SETUPS, 2-POOL, 1-UPDAY, 1-EP/GAP, GOB, Start days or Launches in one of the two boxes you tick. "10 / 21 / 50 stacked": its Trend is Up, Turn up, Reclaim or Resting now (live in the session): the base 10 EMA > 21 EMA > 50 EMA with the 50 EMA higher than the day before; ' +
+        'Up = over the 21 and 50 EMA with the 10 and 21 rising, Resting = the 10 or 21 flat, Turn up = the 5 EMA crossed over the 10 today, Reclaim = back over the 21 after a close under it. "Early trend": 5 EMA > 10 EMA > 21 EMA, the 10, the 21 and the 50 EMA rising, the 21 EMA not over the 50 EMA yet (the only thing missing for the stack); its Trend reads Early. Section = the list it came from (Launches first). Sorted by the Trend, the most days first.',
         'when it closes or trades under the 21 EMA (Negative) or the stack breaks; it stays on the list it came from and shows here again when its Trend turns positive.'],
     }[list];
     if (!R) return null;
@@ -4889,9 +4940,10 @@ defCalc('industry_perf', {
     /* today's triggers on a read from an earlier close: a 3-SETUPS row holding one moves to the triggered part */
     const LT = WLD && WLD < todayNY() ? liveTrigs() : new Map();
     all.forEach((r) => { const ts = LT.get(r.symbol); r.lt = ts || null; if (S.wl === '3-SETUPS' && ts && ts.some((t) => !t.lost)) r.section = 'Triggered today'; });
-    document.querySelectorAll('.tgr-seg[data-k="wl"] button').forEach((b) => { const n = b.dataset.v === 'DIP' ? (DIP && S.wl === 'DIP' ? (S.dipShown || []).length : null) : b.dataset.v === 'EP PULLBACKS' ? (EPPD && S.wl === 'EP PULLBACKS' ? (S.eppShown || []).length : null) : b.dataset.v === 'PARABOLIC' ? (PARAD ? Object.keys(PARAD.rows || {}).length : null) : b.dataset.v === 'BULL FLAG' ? (BFD ? Object.values(BFD.rows || {}).filter((r) => r.s !== 'forming').length : null) : b.dataset.v === 'HVE' ? (HVED ? hveAll().length : null) : b.dataset.v === 'START DAYS' ? sdCount() : b.dataset.v === 'TREND' ? (doc ? (S.wl === 'TREND' ? all.length : trendSrc(doc).length) : null) : doc && doc.counts ? doc.counts[b.dataset.v] : null; b.textContent = b.dataset.v + (n === null || n === undefined ? '' : ' (' + n + ')'); });
+    document.querySelectorAll('.tgr-seg[data-k="wl"] button').forEach((b) => { const n = b.dataset.v === 'DIP' ? (DIP && S.wl === 'DIP' ? (S.dipShown || []).length : null) : b.dataset.v === 'EP PULLBACKS' ? (EPPD && S.wl === 'EP PULLBACKS' ? (S.eppShown || []).length : null) : b.dataset.v === 'PARABOLIC' ? (PARAD ? Object.keys(PARAD.rows || {}).length : null) : b.dataset.v === 'BULL FLAG' ? (BFD ? Object.values(BFD.rows || {}).filter((r) => r.s !== 'forming').length : null) : b.dataset.v === 'HVE' ? (HVED ? hveAll().length : null) : b.dataset.v === 'START DAYS' ? sdCount() : b.dataset.v === 'TREND' ? (doc ? (S.wl === 'TREND' ? all.length : trendSrc(doc, true).length) : null) : doc && doc.counts ? doc.counts[b.dataset.v] : null; b.textContent = b.dataset.v + (n === null || n === undefined ? '' : ' (' + n + ')'); });
     drawWlAdd(doc);
     drawUpBar(doc, all.length, all0.length);
+    drawTrBar(doc);
     $('#wl-time').textContent = doc ? 'Scan of the ' + fDate(doc.date) + ' close' : st('setups').status === 'error' ? 'Could not load the lists' : '—';
     const rules = wlRules(S.wl, doc && doc.settings), rbox = $('#wl-rules');
     $('#wl-rules-sum').textContent = 'The rules of ' + S.wl;
@@ -4935,7 +4987,7 @@ defCalc('industry_perf', {
       r.gr = grBest(r.symbol); r.grank = r.gr ? r.gr.pct : null; r.rs = rsAll[r.symbol] ?? null;
       const px = num(r.price), ma = maOf(r.symbol), e21 = (ma && ma.e21) ?? num(r.ema21), e50 = (ma && ma.e50) ?? num(r.ema50);   /* today's EMAs during the session */
       r.vs21e = px && e21 ? r2((px / e21 - 1) * 100) : null; r.vs50e = px && e50 ? r2((px / e50 - 1) * 100) : null;
-      r.trend_n = trendN(r.symbol);
+      r.trend_n = trendN(r.symbol, S.wl === 'TREND');
     });
     const spec = S.sort['wl-table'] || (S.wl === 'TREND' ? { key: 'trend_n', dir: -1 } : null);
     if (spec) {
@@ -4990,7 +5042,7 @@ defCalc('industry_perf', {
       const lt0 = (r.lt || []).find((t) => !t.lost) || (r.lt || [])[0];
       const sec = lt0 ? (lt0.lost ? '↓ Triggered ' + hm12x(lt0.time) + ', back under' : '🔔 Triggered ' + hm12x(lt0.time))
         : (r.setups && r.setups.length ? r.setups.join(' + ') : secName(S.wl, r.section || '')) + (r.last_hit ? ' (' + fDate(r.last_hit).replace(/, \d{4}$/, '') + ')' : '');
-      tr.append(key, h('td', 'nw' + (lt0 ? (lt0.lost ? ' tgr-dn' : ' tgr-up') : ''), sec), gd, grStockCell(r.gr, r.symbol, false), h('td', 'num', num(r.rs) === null ? '—' : String(r.rs)), trendCell(r.symbol), whyTd, h('td', 'c2', r.pattern || ''), h('td', 'num', num(r.buy_point) === null ? '—' : fPrice(r.buy_point)),
+      tr.append(key, h('td', 'nw' + (lt0 ? (lt0.lost ? ' tgr-dn' : ' tgr-up') : ''), sec), gd, grStockCell(r.gr, r.symbol, false), h('td', 'num', num(r.rs) === null ? '—' : String(r.rs)), trendCell(r.symbol, S.wl === 'TREND'), whyTd, h('td', 'c2', r.pattern || ''), h('td', 'num', num(r.buy_point) === null ? '—' : fPrice(r.buy_point)),
         h('td', 'num', p1(r.away, true)), resCell(r, num(r.price)), h('td', 'num', fPrice(r.price)), pctCell(r.chg_1d, 0), h('td', 'num c2', fX(r.rel_vol)),
         h('td', 'num ' + tone(r.vs21e), p1(r.vs21e, true)), h('td', 'num ' + tone(r.vs50e), p1(r.vs50e, true)),
         h('td', '', r.other), h('td', 'num c3', p1(r.adr_pct)), h('td', 'num c3 ' + tone(r.perf_1m_pct), p1(r.perf_1m_pct, true)),
@@ -5091,6 +5143,12 @@ defCalc('industry_perf', {
   [['#ln-sd-rv', SDRVK, false], ['#ln-sd-low', SDLOWK, true], ['#ln-sd-hc', SDHCK, true], ['#ln-sd-adr', SDADRK, false], ['#ln-sd-chg', SDCHGK, true]].forEach(([q, k, zero]) => $(q).addEventListener('input', (e) => {
     const t = e.target.value.trim(), v = Number(t);
     try { if (t === '' || !Number.isFinite(v) || (zero ? v < 0 : v <= 0)) localStorage.removeItem(k); else localStorage.setItem(k, String(v)); } catch (er) { /* private window */ }
+    draw();
+  }));
+  /* the TREND boxes (Dec 25 2026): kept in this browser; unticking the last one ticks the other, so the list is never empty by mistake */
+  [['#wl-tr-full', 'full', 'early'], ['#wl-tr-early', 'early', 'full']].forEach(([q, k, other]) => $(q).addEventListener('change', (e) => {
+    const v = trView(); v[k] = e.target.checked; if (!v.full && !v.early) v[other] = true;
+    try { localStorage.setItem(TRVK, JSON.stringify(v)); } catch (er) { /* private window */ }
     draw();
   }));
   /* the 1-UPDAY boxes (Dec 25 2026): a number filters the rows at once; Save stores the rule for the evening scan */
