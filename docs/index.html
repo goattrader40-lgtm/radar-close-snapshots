@@ -2576,6 +2576,7 @@ defCalc('industry_perf', {
     return ro ? roleSpan(ro) : null;
   };
   const addRole = (cell, sym) => { const x = roleTag(sym); if (x) cell.append(x); return cell; };
+  let DR_ALLOFF = false;   /* the list being drawn is a business line with no ranked group: nothing to grey against */
   const stockRow = (r, cols, symMap, extSet, fits, roles) => {
     const tr = h('tr'); tr.dataset.key = r.symbol;
     const fit = fits ? (fits.has(r.symbol) ? fits.get(r.symbol) : null) : undefined;
@@ -2585,9 +2586,9 @@ defCalc('industry_perf', {
     /* in its business-line group's list but not moving with the group lately (Dec 2 2026): greyed, tagged, not in the group's
        Strength, Rank or levels */
     const offPack = S.level === 'grp' && S.sel && S.sel.kind === 'industry' && !r.group && !!r.group_home && S.sel.name === r.group_home;
-    if (offPack) tr.classList.add('tgr-loose');
+    if (offPack) { if (!DR_ALLOFF) tr.classList.add('tgr-loose'); tr._off = S.sel.name; }
     cols.forEach((c) => {
-      if (c === 'symbol') { const sc = symbolCell(r, extSet && extSet.has(r.symbol), fit, role); if (offPack) { const tg = h('span', 'tgr-etag', 'not moving with it'); tg.title = 'Its business line, but its price has not moved with this group lately (score under 0.6 over 120 sessions), so it does not count in the group\'s Strength, Rank or levels'; sc.append(tg); } tr.append(sc); }
+      if (c === 'symbol') { const sc = symbolCell(r, extSet && extSet.has(r.symbol), fit, role); if (offPack && !DR_ALLOFF) { const tg = h('span', 'tgr-etag', 'not moving with it'); tg.title = 'Its business line, but its price has not moved with this group lately (score under 0.6 over 120 sessions), so it does not count in the group\'s Strength, Rank or levels'; sc.append(tg); } tr.append(sc); }
       else if (c === 'name') tr.append(h('td', 'name c2', r.name));
       else if (c === 'trend') tr.append(trendCell(r.symbol));
       else if (c.startsWith('chg_')) { const td = pctCell(r[c], 0); if (c !== 'chg_1d' && cols.includes('index')) td.classList.add('c2'); tr.append(td); }
@@ -2713,8 +2714,23 @@ defCalc('industry_perf', {
       const sv = (r) => { const ro = roles.get(r.symbol); return ro ? ro.sub : 1e6; };
       rows.sort((a, b) => sv(a) - sv(b));   /* a stable sort: the order inside a section is kept */
     }
+    /* the stocks that do not move with their group, last and under their own line, in every order (the user, Dec 25 2026,
+       Telecom Services sorted by 1M: 10 ranked stocks and 31 grey ones in one run, "why they are mixed up all") */
+    const offRow = (r) => S.level === 'grp' && S.sel.kind === 'industry' && !r.group && !!r.group_home && S.sel.name === r.group_home;
+    const nOff = rows.filter(offRow).length;
+    if (nOff) rows.sort((a, b) => (offRow(a) ? 1 : 0) - (offRow(b) ? 1 : 0));   /* a stable sort: the chosen order is kept on each side */
+    let offHead = false;
+    DR_ALLOFF = nOff > 0 && nOff === rows.length;
     let lastSub = null;
     rows.forEach((r) => {
+      if (nOff && !offHead && offRow(r)) {
+        offHead = true;
+        const tr = h('tr', 'tgr-subhead'); tr._offHead = true;
+        const td = h('td', '', nOff === rows.length
+          ? 'Not ranked · ' + nOff + (nOff === 1 ? ' stock' : ' stocks') + ' · this business line\'s stocks have not moved together lately (a rank needs 3 that do)'
+          : 'Not moving with the group lately · ' + nOff + (nOff === 1 ? ' stock' : ' stocks') + ' · same business line, outside the group\'s rank, strength and leader tags');
+        td.colSpan = 14; tr.append(td); tb.append(tr);
+      }
       if (secOn) {
         const ro = roles.get(r.symbol), su = ro ? ro.sub : -2;
         if (su !== lastSub) {
@@ -2726,6 +2742,7 @@ defCalc('industry_perf', {
       }
       tb.append(stockRow(r, ['symbol', 'name', 'chg_1d', 'chg_1w', 'chg_1m', 'chg_3m', 'mcap_b', 'avg_vol_30d', 'rel_vol', 'q_rev_m', 'rev_growth', 'next_q_growth', 'ind', 'themes'], symMap, extSet, fits, roles));
     });
+    DR_ALLOFF = false;
     S.drShown = { name: S.sel.name, rows };   /* for Download for TradingView */
   };
 
@@ -8115,6 +8132,20 @@ defCalc('industry_perf', {
     try { r = sym ? c[5](sym) : [null, h('td', '', '—')]; } catch (e) { r = [null, h('td', '', '—')]; }
     const td = r[1]; td._ck = k; td._v = r[0]; return td;
   };
+  /* Group rank / Heating up of a stock listed in its business line but not moving with it (the user, Dec 25 2026: "they
+     shows telecom #4, then others shows something else, then all in one"): in that group's own list the cell says it has no
+     rank here, not the leftover "<industry> · other" bucket it is ranked in (every other table keeps that bucket's rank) */
+  const offTd = (k, tr) => {
+    /* a stock with a ranked theme keeps the theme's rank and heat (ASTS in Satellite Communications: Space) */
+    const g = grBestEr(tr._sym);
+    if (g && !g.loose) { const t2 = k === 'x:gheat' ? grHeatCell(g) : grStockCell(g, tr._sym, false); t2._ck = k; t2._v = k === 'x:gheat' ? (g.heat || null) : g.pct; return t2; }
+    const td = h('td', 'nw'); td._ck = k; td._v = null;
+    if (k === 'x:gheat') { td.className = 'num'; td.textContent = '—'; td.title = 'No heat here: the stock is outside this group\'s rank'; return td; }
+    const sub = h('div', 'tgr-lbl gr-sub'); sub.append(h('span', 'gr-nm', tr._off));
+    td.append(h('div', 'tgr-lbl', 'not ranked'), sub);
+    td.title = tr._sym + '\'s business line is ' + tr._off + ', but its price has not moved with the group lately (score under 0.6 over 120 sessions), so it has no place in its rank.' + (g ? ' On the other tabs its Group rank reads ' + g.group + ' #' + g.rank + '/' + g.of + '.' : '');
+    return td;
+  };
   const sameKids = (el, list) => el.children.length === list.length && list.every((x, i) => el.children[i] === x);
   const applyLay = (t) => {
     const thr = t.querySelector('thead tr'); if (!thr || !thr.firstElementChild) return;
@@ -8142,7 +8173,7 @@ defCalc('industry_perf', {
       }
       const m = new Map(kids.map((td) => [td._ck, td]));
       m.forEach((td, k) => { if (!want.includes(k)) td.remove(); });
-      const out = want.map((k) => m.get(k) || catTd(k, tr._sym));
+      const out = want.map((k) => m.get(k) || (tr._off && t.id === 'drill-table' && (k === 'x:grank' || k === 'x:gheat') ? offTd(k, tr) : catTd(k, tr._sym)));
       out.forEach((td) => { td.classList.toggle('col-off', off.has(td._ck)); wSet(td, L.w[td._ck] || 0); });
       if (!sameKids(tr, out)) tr.append(...out);
     });
@@ -8151,8 +8182,12 @@ defCalc('industry_perf', {
     if (spec && String(spec.key).startsWith('x:') && want.includes(spec.key)) {
       const rows = [...tb.children].filter((tr) => tr._sym);
       const val = (tr) => { const td = [...tr.children].find((x) => x._ck === spec.key); return td ? td._v : null; };
-      const sorted = rows.slice().sort((a, b) => (spec.dir > 0 ? cmp(val(a), val(b)) : cmp(val(b), val(a))));
-      if (sorted.some((r, i) => r !== rows[i])) tb.append(...sorted);
+      const sorted = rows.slice().sort((a, b) => (a._off ? 1 : 0) - (b._off ? 1 : 0) || (spec.dir > 0 ? cmp(val(a), val(b)) : cmp(val(b), val(a))));
+      if (sorted.some((r, i) => r !== rows[i])) {
+        tb.append(...sorted);
+        const oh = [...tb.children].find((x) => x._offHead), fo = sorted.find((x) => x._off);
+        if (oh && fo) tb.insertBefore(oh, fo);
+      }
       markSort(t, spec);
     }
     try { xcApply(t); } catch (e) { /* the filters are set up further down: the first draw applies them */ }
