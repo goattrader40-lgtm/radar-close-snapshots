@@ -320,18 +320,19 @@ def gap_base_files(rows):
 # ADR minimum (4; a $1T+ company keeps 3.5 unless yours is lower). screens.Stock.upday reads them from cfg["upday_rule"].
 # There is no live up-day alert: the numbers decide who comes on at the evening scan; 3-SETUPS, TREND and the list-stock
 # alerts read the list as before. Nothing saved = the rule as it was.
-UPDAY_RULE0 = dict(rv=1, low52=30, hc=0, adr=4)
+# chg ("add day change as well ... day change %", the same day) = the up day's % change (4 until changed).
+UPDAY_RULE0 = dict(chg=4, rv=1, low52=30, hc=0, adr=4)
 
 
 def upday_rule_of(path):
-    """your 1-UPDAY numbers from picks.json, each only when it is a number in range (rv 0.1-20, low52 0-500, hc 0-252, adr
-    1-30) and not the rule's own; {} = the rule as it was"""
+    """your 1-UPDAY numbers from picks.json, each only when it is a number in range (chg 0.5-100, rv 0.1-20, low52 0-500, hc
+    0-252, adr 1-30) and not the rule's own; {} = the rule as it was"""
     try:
         r = json.load(open(path)).get("upday_rule") or {}
     except Exception:
         return {}
     out = {}
-    for k, lo, hi in (("rv", 0.1, 20), ("low52", 0, 500), ("hc", 0, 252), ("adr", 1, 30)):
+    for k, lo, hi in (("chg", 0.5, 100), ("rv", 0.1, 20), ("low52", 0, 500), ("hc", 0, 252), ("adr", 1, 30)):
         v = r.get(k)
         if isinstance(v, (int, float)) and not isinstance(v, bool) and lo <= v <= hi:
             v = int(round(v)) if k == "hc" else float(v)
@@ -342,7 +343,7 @@ def upday_rule_of(path):
 
 def upday_rule_txt(U):
     R = dict(UPDAY_RULE0, **U)
-    return (f"Vol {R['rv']:g}x+, {R['low52']:g}%+ over the 52-week low, "
+    return (f"up {R['chg']:g}%+, Vol {R['rv']:g}x+, {R['low52']:g}%+ over the 52-week low, "
             + (f"a close over the highest close of {R['hc']} days" if R["hc"] else "no highest-close test") + f", ADR {R['adr']:g}%+")
 
 

@@ -102,7 +102,8 @@ class Stock:
         1-UPDAY NUMBERS (the user, Dec 25 2026, on the four boxes of the START DAYS table: "i want you do same for up days
         wl"), saved from the portal (setups/picks.json "upday_rule" {rv, low52, hc, adr}; run.py puts them in
         cfg["upday_rule"]), take the place of the 1x volume, the 30% over the 52-week low and the ADR 4%, and add "closes over
-        the highest close of the hc sessions before it" (0 = no such test). None saved: the rule as it always was. Only
+        the highest close of the hc sessions before it" (0 = no such test). chg ("add day change as well ... day change %",
+        the same day) takes the place of the day's 4%. None saved: the rule as it always was. Only
         1-UPDAY: 1-EP/GAP, 2-POOL and every other screen keep the standard numbers"""
         if i < 2:
             return False
@@ -110,7 +111,7 @@ class Stock:
         c = self.c[i]
         hc = int(U.get("hc") or 0)
         return bool(self.standard(i, S, adr=U.get("adr"), low52=U.get("low52"))
-                    and 100 * (c / self.c[i - 1] - 1) >= X["chg_pct"] and self.relvol[i] >= U.get("rv", X["rel_vol"])
+                    and 100 * (c / self.c[i - 1] - 1) >= U.get("chg", X["chg_pct"]) and self.relvol[i] >= U.get("rv", X["rel_vol"])
                     and (not hc or (i >= hc and c > self.c[i - hc:i].max())))
 
     def tight_day(self, k, t):
