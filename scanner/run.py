@@ -357,7 +357,8 @@ def up_day_of(st, k):
 def upday_recheck(state, stocks, cfg, d, log):
     """your 1-UPDAY numbers changed (option A; the user, Dec 25 2026): every row already on the list is read again with
     them. Its up day becomes the newest day, from the day it came on to the last scanned close d, that passes the rule as
-    it is now; with no such day it leaves ("under your 1-UPDAY numbers"). A row whose stock has no bars here stays. A lower
+    it is now (so the list reads as if the numbers had always been on: GEO, up day Dec 17 2026 under a 10-day highest close,
+    stays with its Dec 2 up day); with no such day it leaves ("under your 1-UPDAY numbers"). A row whose stock has no bars here stays. A lower
     number brings no past up day back: it counts from the next scan on"""
     U = cfg.get("upday_rule") or {}
     rows, gone, moved = state["lists"]["1-UPDAY"], 0, 0
@@ -367,7 +368,12 @@ def upday_recheck(state, stocks, cfg, d, log):
         k1 = st.pos.get(d) if st else None
         if k0 is None or k1 is None:
             continue
-        k = next((m for m in range(k1, k0 - 1, -1) if st.upday(m, cfg)), None)
+        # an up day as the scan itself counts one: not a day that was an EP gap (that day goes to 1-EP/GAP and does not
+        # move the 1-UPDAY row: BRZE Oct 20 2026, +51.7% on 32.7x)
+        def up(m):
+            h = st.screens(m, cfg)
+            return "HOTTEST STOCKS" in h and "EP-GAPUP-BREAKOUT" not in h and "EP-UNDER-50" not in h
+        k = next((m for m in range(k1, k0 - 1, -1) if up(m)), None)
         if k is None:
             del rows[sym]
             gone += 1
