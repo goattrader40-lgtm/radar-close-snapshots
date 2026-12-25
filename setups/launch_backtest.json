@@ -1,5 +1,5 @@
 {
- "made_at": "2026-12-24T21:36:15+00:00",
+ "made_at": "2026-12-25T15:59:40+00:00",
  "first": "2025-10-15",
  "last": "2026-12-24",
  "rules": {
@@ -174,8 +174,10 @@
   "whip": 1,
   "whip_n": 10,
   "whip_look": 60,
-  "list_start_rv": 1.0,
-  "list_start_low52": 20.0
+  "list_start_rv": 1.2,
+  "list_start_low52": 20.0,
+  "list_start_hc": 0,
+  "list_start_adr": null
  },
  "entry": "open",
  "all": {
