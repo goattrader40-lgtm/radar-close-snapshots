@@ -27,6 +27,16 @@ jobs:
       PORTAL_PROJECT: ${{ secrets.PORTAL_PROJECT }}
     steps:
       - uses: actions/checkout@v4
+      # each step's result is the only thing a session can read of a run, so the checks are steps of their own
+      - name: "Missing secret: CLOUDFLARE_ACCOUNT_ID"
+        if: env.CLOUDFLARE_ACCOUNT_ID == ''
+        run: echo "::notice::not saved yet"
+      - name: "Missing secret: CLOUDFLARE_API_TOKEN"
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "::notice::not saved yet"
+      - name: "Missing secret: PORTAL_PROJECT"
+        if: env.PORTAL_PROJECT == ''
+        run: echo "::notice::not saved yet"
       - name: Are the three secrets there?
         id: setup
         run: |
@@ -35,6 +45,18 @@ jobs:
           else
             echo "ready=0" >> "$GITHUB_OUTPUT"; echo "::notice::Not set up yet: nothing uploaded."
           fi
+      - name: The name is lowercase letters, numbers and dashes
+        if: steps.setup.outputs.ready == '1'
+        run: echo "$PORTAL_PROJECT" | grep -q -E '^[a-z0-9][a-z0-9-]{0,56}[a-z0-9]$'
+      - name: The account ID is 32 letters and numbers
+        if: steps.setup.outputs.ready == '1'
+        run: echo "$CLOUDFLARE_ACCOUNT_ID" | grep -q -E '^[0-9a-f]{32}$'
+      - name: The key works with this account (Cloudflare Pages)
+        if: steps.setup.outputs.ready == '1'
+        run: |
+          curl -sS -o /tmp/cf.json -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects" || true
+          python3 -c "import json,sys; sys.exit(0 if json.load(open('/tmp/cf.json')).get('success') else 1)"
       - name: Make the project (first run only)
         if: steps.setup.outputs.ready == '1'
         run: npx --yes wrangler@4 pages project create "$PORTAL_PROJECT" --production-branch main > /dev/null 2>&1 || true
@@ -48,3 +70,10 @@ jobs:
             grep -i -E "error|denied|not found|invalid|auth" /tmp/up.log | sed -E "s/$PORTAL_PROJECT/<project>/g; s#https?://[^ ]+#<address>#g" | head -20
             exit 1
           fi
+      - name: The address is exactly the name (no extra letters added)
+        if: steps.setup.outputs.ready == '1'
+        continue-on-error: true
+        run: |
+          curl -sS -o /tmp/pj.json -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PORTAL_PROJECT"
+          python3 -c "import json,os,sys; d=json.load(open('/tmp/pj.json')).get('result') or {}; sys.exit(0 if d.get('subdomain')==os.environ['PORTAL_PROJECT']+'.pages.dev' else 1)"
