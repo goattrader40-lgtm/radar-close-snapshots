@@ -290,6 +290,12 @@ alone.
     **Tested and NOT taken** (the user's own wording: "when all emas stacked up ... stock not even 2 days below 21 ema
     or below 50 ema"): "the 10 > 21 > 50 EMA stacked = no warning" removes 81 of the 83 warned days of the agreed
     examples (AMD Oct 8-9, Jul 1; ALAB Oct 8): at a top the EMAs are still stacked. Told to the user.
+  - **LEADERS list: "Max per theme"** (the user, Dec 26, a screenshot of the list's boxes: "cybcersceurtt has sub themes
+    then it shows 10 stocks. i want to be able cap each main theme as well", "yes", "go live"): a number box next to "Per
+    theme / sub-theme" (docs/index.html leadRows, LEADV.tmax; empty = no cap): at most that many stocks from one whole
+    theme, its sub-themes together, its leaders first, then the highest RS; a stock the cap leaves out can still show
+    under another of its themes. Best 30 / 2 per sub-theme / RS 90 either / ADR 5: 29 stocks, Cybersecurity 9; cap 4:
+    24 stocks (NTSK, S, RBRK, TENB); cap 2: 20; emptied: the same 29. View only, kept in the browser; rules workbook row.
 - **Checked**: tools/replay.py --regress: #2 / #4 / #5 and the headlines the same as main; the warning's end changes AMD
   Jun 22-29 2026 only (above); no 2-year check (no pattern or buy point; alert and list rules).
 - **Examples**: LFTO 2026-11-13 to 2026-12-24 added to tools/examples.txt with its reads in tools/expected_reads.txt
