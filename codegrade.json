@@ -1,0 +1,599 @@
+{
+"built_at": "2026-12-24T09:21:27-05:00",
+"day": "2026-12-23",
+"window": [
+"2026-12-22T16:00:00-05:00",
+"2026-12-24T09:21:17.891889-05:00"
+],
+"rows": {
+"MP": {
+"news": "C",
+"catalyst": "Sector move: Rare Earths & Critical Minerals",
+"reason": "6 Rare Earths & Critical Minerals stocks gapping up 5%+ (ALM, USAR, UUUU, CRML, NB); headline: MP Materials Stock Jumps 14% Amid U.S.-China Tussle Over AI Chip Exports. Is MP Stock a Buy Now? (Barchart Dec 23 10:22 AM ET); no news since the last close, only routine filings (4)",
+"flags": "",
+"sources": [
+"https://finance.yahoo.com/markets/stocks/articles/mp-materials-stock-jumps-14-152248694.html",
+"https://www.sec.gov/Archives/edgar/data/1801368/000135022026000013/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"stage": 4,
+"chart": "downtrend",
+"event": "laggard",
+"eligible": true,
+"not_eligible": "",
+"grade": "\u2014",
+"group": 0,
+"under_hi21": false,
+"new_issue": false,
+"star": "",
+"trend": "Negative",
+"group_tier": null,
+"levels": {
+"e21": 36.49,
+"e50": 38.67,
+"s200": 50.73,
+"hi21": 41.82,
+"e21_rising": false,
+"e50_rising": false,
+"ext200": -19.5,
+"sma50": 37.5,
+"atr_mult": 2.4
+},
+"claude": "C",
+"pm_last": 43.75,
+"over_low52": 38.3,
+"evidence": "none",
+"headline": {
+"kind": "In the news",
+"title": "MP Materials Stock Jumps 14% Amid U.S.-China Tussle Over AI Chip Exports. Is MP Stock a Buy Now?",
+"source": "Barchart",
+"url": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-stock-jumps-14-152248694.html",
+"at": "Dec 23 10:22 AM ET",
+"ts": "2026-12-23T10:22-05:00"
+}
+},
+"NUAI": {
+"news": "A",
+"catalyst": "Contract / agreement",
+"reason": "New Era Energy & Digital Signs 15-Year Triple-Net Powered Land Lease with a Leading AI Company 180 MW of critical IT capacity leased for Phase 1 of the TCDC cam ... ($5,200M = 650% of the market cap)",
+"flags": "its group isn't trending: A, not A+",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/2028336/000119312526507404/nuai-ex99_1.htm"
+],
+"inflection": "New business",
+"inflection_score": 7,
+"direction": "up",
+"stage": 1,
+"chart": "basing",
+"event": "turnup",
+"eligible": true,
+"not_eligible": "",
+"grade": "A",
+"group": 0,
+"under_hi21": false,
+"new_issue": false,
+"star": "",
+"trend": "Negative",
+"group_tier": null,
+"levels": {
+"e21": 4.72,
+"e50": 4.45,
+"s200": 4.76,
+"hi21": 5.73,
+"e21_rising": true,
+"e50_rising": true,
+"ext200": 7.4,
+"sma50": 3.78,
+"atr_mult": 5.0
+},
+"claude": "A",
+"pm_last": 6.23,
+"over_low52": 296.8,
+"evidence": "filing",
+"headline": {
+"kind": "Deal / contract",
+"title": "New Era Energy & Digital Signs $5.2 Billion Powered Land Lease for Texas Data Center Campus",
+"source": "MT Newswires",
+"url": "https://finance.yahoo.com/energy/articles/era-energy-digital-signs-5-133356523.html",
+"at": "Dec 23 8:33 AM ET",
+"ts": "2026-12-23T08:33-05:00"
+}
+},
+"KOS": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"stage": 4,
+"chart": "downtrend",
+"event": null,
+"eligible": true,
+"not_eligible": "",
+"grade": "C",
+"group": 0,
+"under_hi21": false,
+"new_issue": false,
+"star": "",
+"trend": "Negative",
+"group_tier": "",
+"levels": {
+"e21": 1.63,
+"e50": 1.93,
+"s200": 2.52,
+"hi21": 1.73,
+"e21_rising": false,
+"e50_rising": false,
+"ext200": -32.2,
+"sma50": 2.06,
+"atr_mult": -2.8
+},
+"claude": "C",
+"pm_last": 1.64,
+"over_low52": 95.2,
+"evidence": "none"
+}
+},
+"news": {
+"CRML": {
+"news": "C",
+"catalyst": "Earlier news (Mon Dec 21): Earnings",
+"reason": "earnings release (numbers not read) (SEC Dec 21 9:01 AM ET); today: Sector move: Rare Earths & Critical Minerals: 6 Rare Earths & Critical Minerals stocks gapping up 5%+ (MP, ALM, USAR, UUUU, NB); headline: MP Materials, USA Rare Earth and Critical Metals compared: quality,",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1951089/000121390026131140/ea031595401ex99-1.htm",
+"https://finance.yahoo.com/markets/stocks/articles/mp-materials-usa-rare-earth-123707485.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 13.49,
+"pm_last": 2.86,
+"dropped": "market cap under $0.7B",
+"evidence": "none",
+"headline": {
+"kind": "In the news",
+"title": "MP Materials, USA Rare Earth and Critical Metals compared: quality, optionality and risk",
+"source": "Investing.com",
+"url": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-usa-rare-earth-123707485.html",
+"at": "7:37 AM ET",
+"ts": "2026-12-24T07:37-05:00"
+},
+"earlier": {
+"label": "Mon Dec 21",
+"date": "2026-12-21",
+"kind": "Earnings",
+"text": "earnings release (numbers not read)",
+"source": "SEC",
+"url": "https://www.sec.gov/Archives/edgar/data/1951089/000121390026131140/ea031595401ex99-1.htm",
+"at": "Dec 21 9:01 AM ET"
+}
+},
+"HUBG": {
+"news": "B",
+"catalyst": "Offering / dilution",
+"reason": "Filed since the close: 8-K 4.01,8.01,9.01. 8-K false 0000940942 0000940942 2026-12-17 2026-12-17 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 8-K CURRE",
+"flags": "going concern",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/940942/000119312526506924/d191954d8k.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -13.34,
+"pm_last": 17.8,
+"dropped": "under 20% over the 52-week low",
+"evidence": "filing"
+},
+"NB": {
+"news": "C",
+"catalyst": "Sector move: Rare Earths & Critical Minerals",
+"reason": "6 Rare Earths & Critical Minerals stocks gapping up 5%+ (MP, ALM, USAR, UUUU, CRML); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 10.24,
+"pm_last": 2.8,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"MDXG": {
+"news": "C",
+"catalyst": "Buying a company",
+"reason": "MIMEDX and Sanara MedTech Announce Termination of FTC Waiting Period in Connection with MIMEDX\u2019s Proposed Acquisition of Sanara MedTech (GlobeNewswire Dec 22 6:00 PM ET, the company's release)",
+"flags": "the company's release on a newswire: no SEC filing on it yet",
+"sources": [
+"https://finance.yahoo.com/healthcare/articles/mimedx-sanara-medtech-announce-termination-230000857.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 9.93,
+"pm_last": 3.21,
+"dropped": "market cap under $0.7B",
+"evidence": "release",
+"headline": {
+"kind": "In the news",
+"title": "MIMEDX and Sanara MedTech Announce Termination of FTC Waiting Period in Connection with MIMEDX\u2019s Proposed Acquisition of Sanara MedTech",
+"source": "GlobeNewswire",
+"url": "https://finance.yahoo.com/healthcare/articles/mimedx-sanara-medtech-announce-termination-230000857.html",
+"at": "Dec 22 6:00 PM ET",
+"ts": "2026-12-22T18:00-05:00"
+}
+},
+"ROCK": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -8.65,
+"pm_last": 22.6,
+"dropped": "20-day average volume under 700K",
+"evidence": "none"
+},
+"EVGO": {
+"news": "C",
+"catalyst": "Filing, not classified",
+"reason": "Filed since the close: SCHEDULE 13D. ",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1821159/000090266426004953/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 8.06,
+"pm_last": 1.34,
+"dropped": "market cap under $0.7B",
+"evidence": "none",
+"headline": {
+"kind": "In the news",
+"title": "EVgo Shares Rise After Soros Fund Management Reports Stake",
+"source": "MT Newswires",
+"url": "https://finance.yahoo.com/markets/stocks/articles/evgo-shares-rise-soros-fund-165029095.html",
+"at": "Dec 23 11:50 AM ET",
+"ts": "2026-12-23T11:50-05:00"
+}
+},
+"DDL": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.92,
+"pm_last": 2.18,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"USAR": {
+"news": "C",
+"catalyst": "Sector move: Rare Earths & Critical Minerals",
+"reason": "6 Rare Earths & Critical Minerals stocks gapping up 5%+ (MP, ALM, UUUU, CRML, NB); headline: MP Materials, USA Rare Earth and Critical Metals compared: quality, optionality and risk (Investing.com 7:37 AM ET); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://finance.yahoo.com/markets/stocks/articles/mp-materials-usa-rare-earth-123707485.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.53,
+"pm_last": 6.0,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none",
+"headline": {
+"kind": "In the news",
+"title": "MP Materials, USA Rare Earth and Critical Metals compared: quality, optionality and risk",
+"source": "Investing.com",
+"url": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-usa-rare-earth-123707485.html",
+"at": "7:37 AM ET",
+"ts": "2026-12-24T07:37-05:00"
+}
+},
+"SF": {
+"news": "C",
+"catalyst": "Earlier news (Mon Dec 21): Earnings",
+"reason": "Stifel Financial Corp. Reports November 2026 Operating Results and Q4 Outlook (Fiscal.ai Dec 21 6:02 PM ET); today: In the news (headline): Stifel Nicolaus Canada Inc. Provides Fairness Opinion for Mako Mining Corp. Transaction (Fiscal.ai Dec 23 9:31 AM ET); no SEC filing or company release since th",
+"flags": "",
+"sources": [
+"https://www.globenewswire.com/news-release/2026/12/21/3425659/0/en/stifel-reports-november-2026-operating-data.html",
+"https://www.quantisnow.com/insight/mako-mining-enters-gold-purchase-agreement-and-subscription-for-shares-6839181"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -7.51,
+"pm_last": 59.5834,
+"dropped": "ADR under 3%",
+"evidence": "none",
+"headline": {
+"kind": "In the news",
+"title": "Stifel Nicolaus Canada Inc. Provides Fairness Opinion for Mako Mining Corp. Transaction",
+"source": "Fiscal.ai",
+"url": "https://www.quantisnow.com/insight/mako-mining-enters-gold-purchase-agreement-and-subscription-for-shares-6839181",
+"at": "Dec 23 9:31 AM ET",
+"ts": "2026-12-23T09:31-05:00"
+},
+"earlier": {
+"label": "Mon Dec 21",
+"date": "2026-12-21",
+"kind": "Earnings",
+"text": "Stifel Financial Corp. Reports November 2026 Operating Results and Q4 Outlook",
+"source": "Fiscal.ai",
+"url": "https://www.globenewswire.com/news-release/2026/12/21/3425659/0/en/stifel-reports-november-2026-operating-data.html",
+"at": "Dec 21 6:02 PM ET"
+}
+},
+"CODI": {
+"news": "C",
+"catalyst": "Filing, not classified",
+"reason": "Filed since the close: 8-K 8.01,9.01, DEFA14A, DFAN14A. Compass Diversified Confirms Receipt of Director Nominations from ADW Capital CODI Sought Resolution to Avoid Proxy Contest; ADW Declined an",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1345126/000134512626000081/exhibit991codipressrelease.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.1,
+"pm_last": 14.64,
+"dropped": "20-day average $ volume under $20M",
+"evidence": "none"
+},
+"BGIN": {
+"news": "C",
+"catalyst": "Earlier news (Fri Dec 18): Dilution / warning",
+"reason": "F by rule: dilution: F-3 (SEC Dec 18 4:51 PM ET); today: No company news: No SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1945565/000121390026130958/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -6.52,
+"pm_last": 6.02,
+"dropped": "20-day average volume under 700K",
+"evidence": "none",
+"earlier": {
+"label": "Fri Dec 18",
+"date": "2026-12-18",
+"kind": "Dilution / warning",
+"text": "F by rule: dilution: F-3",
+"source": "SEC",
+"url": "https://www.sec.gov/Archives/edgar/data/1945565/000121390026130958/",
+"at": "Dec 18 4:51 PM ET"
+}
+},
+"VISN": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -6.0,
+"pm_last": 4.3709,
+"dropped": "under 20% over the 52-week low",
+"evidence": "none"
+},
+"WH": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.96,
+"pm_last": 79.99,
+"dropped": "ADR under 3%",
+"evidence": "none"
+},
+"UUUU": {
+"news": "C",
+"catalyst": "Earlier news (Mon Dec 21): Deal / contract",
+"reason": "Energy Fuels Secures Additional Australian Monazite Supply (Fiscal.ai Dec 21 9:02 AM ET); today: Sector move: Rare Earths & Critical Minerals: 6 Rare Earths & Critical Minerals stocks gapping up 5%+ (MP, ALM, USAR, CRML, NB); headline: Energy Fuels Stock Volatility Driven by Rare Earth Export Policy De",
+"flags": "",
+"sources": [
+"https://www.nasdaq.com/articles/energy-fuels-secures-australian-monazite-supply-rare-earth-magnet-production",
+"https://www.moomoo.com/news/post/1008451680/us-rare-earth-stocks-give-up-rally-on-trade-truce"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.75,
+"pm_last": 6.4404,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none",
+"headline": {
+"kind": "In the news",
+"title": "Energy Fuels Stock Volatility Driven by Rare Earth Export Policy Developments",
+"source": "Fiscal.ai",
+"url": "https://www.moomoo.com/news/post/1008451680/us-rare-earth-stocks-give-up-rally-on-trade-truce",
+"at": "9:01 AM ET",
+"ts": "2026-12-24T09:01-05:00"
+},
+"earlier": {
+"label": "Mon Dec 21",
+"date": "2026-12-21",
+"kind": "Deal / contract",
+"text": "Energy Fuels Secures Additional Australian Monazite Supply",
+"source": "Fiscal.ai",
+"url": "https://www.nasdaq.com/articles/energy-fuels-secures-australian-monazite-supply-rare-earth-magnet-production",
+"at": "Dec 21 9:02 AM ET"
+}
+},
+"METC": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.67,
+"pm_last": 7.08,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"HEPS": {
+"news": "C",
+"catalyst": "Earlier news (Fri Dec 18): Earnings",
+"reason": "earnings release (numbers not read) (SEC Dec 18 4:30 PM ET); today: No company news: No SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1850235/000110465926139155/tm2632091d1_ex99-1.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.52,
+"pm_last": 1.71,
+"dropped": "20-day average volume under 700K",
+"evidence": "none",
+"earlier": {
+"label": "Fri Dec 18",
+"date": "2026-12-18",
+"kind": "Earnings",
+"text": "earnings release (numbers not read)",
+"source": "SEC",
+"url": "https://www.sec.gov/Archives/edgar/data/1850235/000110465926139155/tm2632091d1_ex99-1.htm",
+"at": "Dec 18 4:30 PM ET"
+}
+},
+"CTMX": {
+"news": "C",
+"catalyst": "Earlier news (Sun Dec 20): FDA / trial",
+"reason": "CytomX Therapeutics Expands Partnership with Regeneron and Reports Positive Lynozyfic Trial Results (Fiscal.ai Dec 20 9:03 PM ET); today: No company news: No SEC filing or company release since the last close",
+"flags": "",
+"sources": [
+"https://ajaib.co.id/saham-amerika/aset/REGN/news?page=53"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.44,
+"pm_last": 2.1405,
+"dropped": "market cap under $0.7B",
+"evidence": "none",
+"earlier": {
+"label": "Sun Dec 20",
+"date": "2026-12-20",
+"kind": "FDA / trial",
+"text": "CytomX Therapeutics Expands Partnership with Regeneron and Reports Positive Lynozyfic Trial Results",
+"source": "Fiscal.ai",
+"url": "https://ajaib.co.id/saham-amerika/aset/REGN/news?page=53",
+"at": "Dec 20 9:03 PM ET"
+}
+},
+"SA": {
+"news": "C",
+"catalyst": "Earnings",
+"reason": "earnings release (numbers not read)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1231346/000106299326006675/exhibit99-1.htm"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.34,
+"pm_last": 22.67,
+"dropped": "20-day average $ volume under $20M",
+"evidence": "filing",
+"headline": {
+"kind": "In the news",
+"title": "Seabridge Gold jumps 12% as British Columbia restores key mining approval",
+"source": "Proactive",
+"url": "https://finance.yahoo.com/markets/commodities/articles/seabridge-gold-jumps-12-british-170500078.html",
+"at": "Dec 23 12:05 PM ET",
+"ts": "2026-12-23T12:05-05:00"
+}
+},
+"DHC": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.16,
+"pm_last": 7.9,
+"dropped": "20-day average $ volume under $20M",
+"evidence": "none"
+},
+"FEIM": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No news since the last close, only routine filings (4)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/39020/000118518526006195/",
+"https://www.sec.gov/Archives/edgar/data/39020/000118518526006196/",
+"https://www.sec.gov/Archives/edgar/data/39020/000118518526006197/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.13,
+"pm_last": 105.0,
+"dropped": "20-day average volume under 700K",
+"evidence": "none"
+},
+"ALM": {
+"news": "C",
+"catalyst": "Earlier news (Mon Dec 21): Earnings",
+"reason": "earnings release (numbers not read) (SEC Dec 21 6:35 AM ET); today: Sector move: Rare Earths & Critical Minerals: 6 Rare Earths & Critical Minerals stocks gapping up 5%+ (MP, USAR, UUUU, CRML, NB); headline: Almonty Industries Stock Jumps as Sangdong Tungsten Plant Reaches ",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1670061/000149315226057558/ex99-1.htm",
+"https://finance.yahoo.com/markets/stocks/articles/almonty-industries-stock-jumps-sangdong-000318468.html"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.03,
+"pm_last": 8.77,
+"dropped": "gap-up under the 50 EMA",
+"evidence": "none",
+"headline": {
+"kind": "In the news",
+"title": "Almonty Industries Stock Jumps as Sangdong Tungsten Plant Reaches Steady State",
+"source": "InvestorsHub",
+"url": "https://finance.yahoo.com/markets/stocks/articles/almonty-industries-stock-jumps-sangdong-000318468.html",
+"at": "Dec 23 7:03 PM ET",
+"ts": "2026-12-23T19:03-05:00"
+},
+"earlier": {
+"label": "Mon Dec 21",
+"date": "2026-12-21",
+"kind": "Earnings",
+"text": "earnings release (numbers not read)",
+"source": "SEC",
+"url": "https://www.sec.gov/Archives/edgar/data/1670061/000149315226057558/ex99-1.htm",
+"at": "Dec 21 6:35 AM ET"
+}
+}
+}
+}

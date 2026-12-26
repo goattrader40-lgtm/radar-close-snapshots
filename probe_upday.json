@@ -1,0 +1,1439 @@
+{
+ "same": {
+  "main_run": "'1-UPDAY': 74, '2-POOL': 146, '3-SETUPS': 0} | 2026-12-17 {'1-EP/GAP': 23, '1-UPDAY': 127, '2-POOL': 198, '3-SETUPS': 0} | 2026-12-18 {'1-EP/GAP': 23, '1-UPDAY': 168, '2-POOL': 233, '3-SETUPS': 0} | 2026-12-21 {'1-EP/GAP': 26, '1-UPDAY': 171, '2-POOL': 250, '3-SETUPS': 0} | 2026-12-22 {'1-EP/GAP': 26, '1-UPDAY': 148, '2-POOL': 239, '3-SETUPS': 0} | 2026-12-23 {'1-EP/GAP': 26, '1-UPDAY': 142, '2-POOL': 221, '3-SETUPS': 0} | 2026-12-24 {'1-EP/GAP': 25, '1-UPDAY': 144, '2-POOL': 224, '3-SETUPS': 0}",
+  "branch_run": "'1-UPDAY': 74, '2-POOL': 146, '3-SETUPS': 0} | 2026-12-17 {'1-EP/GAP': 23, '1-UPDAY': 127, '2-POOL': 198, '3-SETUPS': 0} | 2026-12-18 {'1-EP/GAP': 23, '1-UPDAY': 168, '2-POOL': 233, '3-SETUPS': 0} | 2026-12-21 {'1-EP/GAP': 26, '1-UPDAY': 171, '2-POOL': 250, '3-SETUPS': 0} | 2026-12-22 {'1-EP/GAP': 26, '1-UPDAY': 148, '2-POOL': 239, '3-SETUPS': 0} | 2026-12-23 {'1-EP/GAP': 26, '1-UPDAY': 142, '2-POOL': 221, '3-SETUPS': 0} | 2026-12-24 {'1-EP/GAP': 25, '1-UPDAY': 144, '2-POOL': 224, '3-SETUPS': 0}",
+  "state_lists_same": true,
+  "latest_lists_same": {
+   "1-EP/GAP": true,
+   "1-UPDAY": true,
+   "2-POOL": true,
+   "3-SETUPS": true
+  },
+  "counts": {
+   "1-EP/GAP": 26,
+   "1-UPDAY": 126,
+   "2-POOL": 224,
+   "3-SETUPS": 0,
+   "GOB": 15
+  }
+ },
+ "base": {
+  "run": "nothing new to process (last processed 2026-12-24 ) | 1-UPDAY written: 159 rows",
+  "date": "2026-12-24",
+  "rows": 159,
+  "with_up_day": 159,
+  "upday_rule": {
+   "chg": 4,
+   "rv": 1,
+   "low52": 30,
+   "hc": 0,
+   "adr": 4
+  },
+  "state_lists_same": true,
+  "other_lists_same": {
+   "1-EP/GAP": true,
+   "2-POOL": true,
+   "3-SETUPS": true
+  },
+  "rows_same_but_up_day": false,
+  "other_keys_differ": [
+   "gap_base",
+   "settings"
+  ],
+  "counts": {
+   "chg_pct": {
+    "4": 159,
+    "5": 120,
+    "6": 95,
+    "8": 40,
+    "10": 19
+   },
+   "rel_vol": {
+    "1.2": 128,
+    "1.5": 70,
+    "2": 34,
+    "3": 12
+   },
+   "vs_low52_pct": {
+    "30": 159,
+    "50": 123,
+    "100": 63
+   },
+   "hc_days": {
+    "5": 145,
+    "9": 127,
+    "10": 121,
+    "21": 113,
+    "42": 81
+   },
+   "adr_pct": {
+    "4": 148,
+    "5": 104,
+    "6": 60,
+    "8": 11
+   }
+  },
+  "sample": [
+   {
+    "symbol": "GNRC",
+    "section": "2026-12-24",
+    "why": "+6.4%, rel vol 1.4",
+    "up_day": {
+     "date": "2026-12-24",
+     "chg_pct": 6.4,
+     "rel_vol": 1.36,
+     "vs_low52_pct": 75.8,
+     "hc_days": 120,
+     "adr_pct": 4.2
+    }
+   },
+   {
+    "symbol": "FTAI",
+    "section": "2026-12-23",
+    "why": "+5.2%, rel vol 1.2",
+    "up_day": {
+     "date": "2026-12-23",
+     "chg_pct": 5.2,
+     "rel_vol": 1.24,
+     "vs_low52_pct": 36.3,
+     "hc_days": 34,
+     "adr_pct": 5.0
+    }
+   },
+   {
+    "symbol": "IMVT",
+    "section": "2026-12-23",
+    "why": "+4.3%, rel vol 1.0",
+    "up_day": {
+     "date": "2026-12-23",
+     "chg_pct": 4.3,
+     "rel_vol": 1.04,
+     "vs_low52_pct": 59.6,
+     "hc_days": 10,
+     "adr_pct": 4.3
+    }
+   },
+   {
+    "symbol": "POWI",
+    "section": "2026-12-23",
+    "why": "+6.9%, rel vol 1.2",
+    "up_day": {
+     "date": "2026-12-23",
+     "chg_pct": 6.9,
+     "rel_vol": 1.23,
+     "vs_low52_pct": 31.3,
+     "hc_days": 28,
+     "adr_pct": 5.2
+    }
+   },
+   {
+    "symbol": "AVEX",
+    "section": "2026-12-22",
+    "why": "+9.2%, rel vol 1.5",
+    "up_day": {
+     "date": "2026-12-22",
+     "chg_pct": 9.2,
+     "rel_vol": 1.46,
+     "vs_low52_pct": 135.8,
+     "hc_days": 89,
+     "adr_pct": 7.9
+    }
+   },
+   {
+    "symbol": "BB",
+    "section": "2026-12-21",
+    "why": "+5.3%, rel vol 1.3",
+    "up_day": {
+     "date": "2026-12-21",
+     "chg_pct": 5.3,
+     "rel_vol": 1.3,
+     "vs_low52_pct": 329.2,
+     "hc_days": 252,
+     "adr_pct": 6.5
+    }
+   }
+  ]
+ },
+ "chg6": {
+  "rule": {
+   "chg": 6
+  },
+  "run": "1-UPDAY numbers: up 6%+, Vol 1x+, 30%+ over the 52-week low, no highest-close test, ADR 4%+ | 1-UPDAY read again with your numbers (up 6%+, Vol 1x+, 30%+ over the 52-week low, no highest-close test, ADR 4%+): 70 left, 28 moved to another up day, 144 stay | nothing new to process (last processed 2026-12-24 ) | 1-UPDAY written: 102 rows",
+  "rows": 102,
+  "upday_rule": {
+   "chg": 6.0,
+   "rv": 1,
+   "low52": 30,
+   "hc": 0,
+   "adr": 4
+  },
+  "state_rule": {
+   "chg": 6.0
+  },
+  "left": [
+   "ALH",
+   "ANRO",
+   "APPN",
+   "ARDT",
+   "ARXS",
+   "ATRC",
+   "AVPT",
+   "BAH",
+   "BIP",
+   "BMRN",
+   "CDW",
+   "CHKP",
+   "CRWD",
+   "CSCO",
+   "CVNA",
+   "DPC",
+   "DUOL",
+   "ELAN",
+   "EVER",
+   "FTAI",
+   "GDYN",
+   "GEO",
+   "GH",
+   "IMVT",
+   "JAN",
+   "KNTK",
+   "MAIR",
+   "MBGL",
+   "MDA",
+   "MFP",
+   "MIR",
+   "MOH",
+   "NHP",
+   "OKTA",
+   "P",
+   "PACS",
+   "PRGO",
+   "PRIM",
+   "PTGX",
+   "PTRN",
+   "RDDT",
+   "RELY",
+   "ROIV",
+   "SIBN",
+   "SKY",
+   "SLDE",
+   "SMPL",
+   "SONO",
+   "SPHR",
+   "TLN",
+   "TNGX",
+   "TRVI",
+   "TSLA",
+   "TTD",
+   "VRNS",
+   "VVV",
+   "WWW"
+  ],
+  "came": [],
+  "moved": {
+   "AMLX": [
+    "2026-12-15",
+    "2026-11-24",
+    "+6.9%, rel vol 1.3"
+   ],
+   "AMPL": [
+    "2026-12-08",
+    "2026-12-01",
+    "+10.9%, rel vol 2.2"
+   ],
+   "BB": [
+    "2026-12-21",
+    "2026-12-18",
+    "+8.6%, rel vol 5.0"
+   ],
+   "BBIO": [
+    "2026-11-25",
+    "2026-11-24",
+    "+8.5%, rel vol 1.8"
+   ],
+   "CELH": [
+    "2026-12-07",
+    "2026-12-03",
+    "+8.6%, rel vol 1.3"
+   ],
+   "CLF": [
+    "2026-12-21",
+    "2026-12-18",
+    "+8.9%, rel vol 1.6"
+   ],
+   "DNLI": [
+    "2026-11-24",
+    "2026-12-03",
+    "+6.3%, rel vol 1.0"
+   ],
+   "DYN": [
+    "2026-12-17",
+    "2026-12-09",
+    "+6.7%, rel vol 1.3"
+   ],
+   "INSM": [
+    "2026-11-23",
+    "2026-11-19",
+    "+20.6%, rel vol 3.9"
+   ],
+   "MAZE": [
+    "2026-11-06",
+    "2026-10-20",
+    "+9.3%, rel vol 1.6"
+   ],
+   "OC": [
+    "2026-12-09",
+    "2026-12-08",
+    "+9.5%, rel vol 4.0"
+   ],
+   "PLTR": [
+    "2026-12-18",
+    "2026-12-17",
+    "+6.5%, rel vol 1.0"
+   ],
+   "PRCT": [
+    "2026-12-14",
+    "2026-12-11",
+    "+9.4%, rel vol 1.1"
+   ],
+   "PRG": [
+    "2026-11-02",
+    "2026-11-04",
+    "+9.2%, rel vol 1.2"
+   ],
+   "REPL": [
+    "2026-12-01",
+    "2026-11-30",
+    "+8.1%, rel vol 1.4"
+   ],
+   "RSKD": [
+    "2026-12-18",
+    "2026-11-23",
+    "+6.8%, rel vol 1.1"
+   ],
+   "SHOP": [
+    "2026-12-21",
+    "2026-12-11",
+    "+10.3%, rel vol 11.4"
+   ],
+   "SYRE": [
+    "2026-12-17",
+    "2026-11-24",
+    "+8.1%, rel vol 1.9"
+   ],
+   "UTI": [
+    "2026-12-18",
+    "2026-12-14",
+    "+13.3%, rel vol 1.5"
+   ],
+   "VIK": [
+    "2026-11-18",
+    "2026-11-23",
+    "+6.9%, rel vol 1.0"
+   ]
+  },
+  "rows_not_meeting_rule": [],
+  "typing_would_show": 88,
+  "other_lists_same": {
+   "1-EP/GAP": true,
+   "2-POOL": true,
+   "3-SETUPS": true
+  },
+  "on_3setups_from_upday": [
+   "ANRO",
+   "ARXS",
+   "CDW",
+   "CRWD",
+   "DPC",
+   "DUOL",
+   "GH",
+   "MDA",
+   "OKTA",
+   "PRGO",
+   "PTGX",
+   "PTRN",
+   "RDDT",
+   "RELY",
+   "SMPL",
+   "SPHR",
+   "TSLA"
+  ],
+  "changes_today": [
+   {
+    "date": "2026-12-24",
+    "list": "1-UPDAY",
+    "sym": "ALH",
+    "action": "removed",
+    "why": "under your 1-UPDAY numbers (up 6%+, Vol 1x+, 30%+ over the 52-week low, no highest-close test, ADR 4%+)"
+   },
+   {
+    "date": "2026-12-24",
+    "list": "1-UPDAY",
+    "sym": "ANF",
+    "action": "removed",
+    "why": "under your 1-UPDAY numbers (up 6%+, Vol 1x+, 30%+ over the 52-week low, no highest-close test, ADR 4%+)"
+   },
+   {
+    "date": "2026-12-24",
+    "list": "1-UPDAY",
+    "sym": "ANRO",
+    "action": "removed",
+    "why": "under your 1-UPDAY numbers (up 6%+, Vol 1x+, 30%+ over the 52-week low, no highest-close test, ADR 4%+)"
+   }
+  ]
+ },
+ "hc10": {
+  "rule": {
+   "hc": 10
+  },
+  "run": "1-UPDAY numbers: up 4%+, Vol 1x+, 30%+ over the 52-week low, a close over the highest close of 10 days, ADR 4%+ | 1-UPDAY read again with your numbers (up 4%+, Vol 1x+, 30%+ over the 52-week low, a close over the highest close of 10 days, ADR 4%+): 53 left, 18 moved to another up day, 161 stay | nothing new to process (last processed 2026-12-24 ) | 1-UPDAY written: 114 rows",
+  "rows": 114,
+  "upday_rule": {
+   "chg": 4,
+   "rv": 1,
+   "low52": 30,
+   "hc": 10,
+   "adr": 4
+  },
+  "state_rule": {
+   "hc": 10
+  },
+  "left": [
+   "ALH",
+   "APPN",
+   "ARDT",
+   "ARXS",
+   "ATRC",
+   "AVPT",
+   "BAH",
+   "BLMN",
+   "BMRN",
+   "CDW",
+   "CERT",
+   "CHKP",
+   "CRWD",
+   "DFTX",
+   "DXC",
+   "ELAN",
+   "ERAS",
+   "FTRE",
+   "JAN",
+   "KNTK",
+   "LFST",
+   "MBGL",
+   "MOH",
+   "MTZ",
+   "OKTA",
+   "OLLI",
+   "ON",
+   "PACS",
+   "PRAX",
+   "PRGO",
+   "PTRN",
+   "PWR",
+   "SEI",
+   "SIBN",
+   "SKY",
+   "SMPL",
+   "TRVI",
+   "TSLA",
+   "TTD",
+   "TXN",
+   "U",
+   "VIA",
+   "VRNS",
+   "VVV",
+   "WWW"
+  ],
+  "came": [],
+  "moved": {
+   "ACHC": [
+    "2026-11-06",
+    "2026-11-09",
+    "+4.4%, rel vol 1.2"
+   ],
+   "DNLI": [
+    "2026-11-24",
+    "2026-12-03",
+    "+6.3%, rel vol 1.0"
+   ],
+   "GEO": [
+    "2026-12-17",
+    "2026-12-02",
+    "+4.2%, rel vol 1.8"
+   ],
+   "MAZE": [
+    "2026-11-06",
+    "2026-10-20",
+    "+9.3%, rel vol 1.6"
+   ],
+   "PRG": [
+    "2026-11-02",
+    "2026-11-04",
+    "+9.2%, rel vol 1.2"
+   ],
+   "QLYS": [
+    "2026-12-18",
+    "2026-12-08",
+    "+8.2%, rel vol 1.1"
+   ],
+   "ROIV": [
+    "2026-11-24",
+    "2026-11-09",
+    "+4.6%, rel vol 1.6"
+   ],
+   "RSKD": [
+    "2026-12-18",
+    "2026-12-08",
+    "+5.3%, rel vol 1.0"
+   ],
+   "TENB": [
+    "2026-12-18",
+    "2026-12-08",
+    "+6.2%, rel vol 1.1"
+   ],
+   "VIK": [
+    "2026-11-18",
+    "2026-11-23",
+    "+6.9%, rel vol 1.0"
+   ]
+  },
+  "rows_not_meeting_rule": [],
+  "typing_would_show": 110,
+  "other_lists_same": {
+   "1-EP/GAP": true,
+   "2-POOL": true,
+   "3-SETUPS": true
+  },
+  "on_3setups_from_upday": [
+   "ARXS",
+   "BLMN",
+   "CDW",
+   "CERT",
+   "CRWD",
+   "DFTX",
+   "ERAS",
+   "FTRE",
+   "LFST",
+   "OKTA",
+   "OLLI",
+   "PRGO",
+   "PTRN",
+   "SEI",
+   "SMPL",
+   "TSLA",
+   "TXN",
+   "U",
+   "VIA"
+  ],
+  "changes_today": [
+   {
+    "date": "2026-12-24",
+    "list": "1-UPDAY",
+    "sym": "ALH",
+    "action": "removed",
+    "why": "under your 1-UPDAY numbers (up 4%+, Vol 1x+, 30%+ over the 52-week low, a close over the highest close of 10 days, ADR 4%+)"
+   },
+   {
+    "date": "2026-12-24",
+    "list": "1-UPDAY",
+    "sym": "APPN",
+    "action": "removed",
+    "why": "under your 1-UPDAY numbers (up 4%+, Vol 1x+, 30%+ over the 52-week low, a close over the highest close of 10 days, ADR 4%+)"
+   },
+   {
+    "date": "2026-12-24",
+    "list": "1-UPDAY",
+    "sym": "ARDT",
+    "action": "removed",
+    "why": "under your 1-UPDAY numbers (up 4%+, Vol 1x+, 30%+ over the 52-week low, a close over the highest close of 10 days, ADR 4%+)"
+   }
+  ]
+ },
+ "hc21": {
+  "rule": {
+   "hc": 21
+  },
+  "run": "1-UPDAY numbers: up 4%+, Vol 1x+, 30%+ over the 52-week low, a close over the highest close of 21 days, ADR 4%+ | 1-UPDAY read again with your numbers (up 4%+, Vol 1x+, 30%+ over the 52-week low, a close over the highest close of 21 days, ADR 4%+): 60 left, 20 moved to another up day, 154 stay | nothing new to process (last processed 2026-12-24 ) | 1-UPDAY written: 107 rows",
+  "rows": 107,
+  "upday_rule": {
+   "chg": 4,
+   "rv": 1,
+   "low52": 30,
+   "hc": 21,
+   "adr": 4
+  },
+  "state_rule": {
+   "hc": 21
+  },
+  "left": [
+   "ALH",
+   "APPN",
+   "ARDT",
+   "ARXS",
+   "ATRC",
+   "AVPT",
+   "BAH",
+   "BLMN",
+   "BMRN",
+   "CDW",
+   "CERT",
+   "CHKP",
+   "CLF",
+   "CRWD",
+   "DFTX",
+   "DPC",
+   "DXC",
+   "DYN",
+   "ELAN",
+   "ERAS",
+   "EVER",
+   "FTRE",
+   "IMVT",
+   "JAN",
+   "KNTK",
+   "LFST",
+   "MBGL",
+   "MOH",
+   "MTZ",
+   "OKTA",
+   "OLLI",
+   "ON",
+   "PACS",
+   "PRAX",
+   "PRGO",
+   "PTRN",
+   "PWR",
+   "SEI",
+   "SIBN",
+   "SKY",
+   "SLDE",
+   "SMPL",
+   "SOLS",
+   "TRVI",
+   "TSLA",
+   "TTD",
+   "TXN",
+   "U",
+   "VIA",
+   "VRNS",
+   "VVV",
+   "WWW"
+  ],
+  "came": [],
+  "moved": {
+   "ACHC": [
+    "2026-11-06",
+    "2026-11-09",
+    "+4.4%, rel vol 1.2"
+   ],
+   "DNLI": [
+    "2026-11-24",
+    "2026-12-03",
+    "+6.3%, rel vol 1.0"
+   ],
+   "GEO": [
+    "2026-12-17",
+    "2026-12-02",
+    "+4.2%, rel vol 1.8"
+   ],
+   "MAZE": [
+    "2026-11-06",
+    "2026-10-20",
+    "+9.3%, rel vol 1.6"
+   ],
+   "PBLS": [
+    "2026-12-21",
+    "2026-12-02",
+    "+11.8%, rel vol 1.6"
+   ],
+   "PRG": [
+    "2026-11-02",
+    "2026-11-04",
+    "+9.2%, rel vol 1.2"
+   ],
+   "QLYS": [
+    "2026-12-18",
+    "2026-12-08",
+    "+8.2%, rel vol 1.1"
+   ],
+   "ROIV": [
+    "2026-11-24",
+    "2026-11-09",
+    "+4.6%, rel vol 1.6"
+   ],
+   "RSKD": [
+    "2026-12-18",
+    "2026-12-08",
+    "+5.3%, rel vol 1.0"
+   ],
+   "TENB": [
+    "2026-12-18",
+    "2026-12-08",
+    "+6.2%, rel vol 1.1"
+   ],
+   "VIK": [
+    "2026-11-18",
+    "2026-11-23",
+    "+6.9%, rel vol 1.0"
+   ]
+  },
+  "rows_not_meeting_rule": [],
+  "typing_would_show": 102,
+  "other_lists_same": {
+   "1-EP/GAP": true,
+   "2-POOL": true,
+   "3-SETUPS": true
+  },
+  "on_3setups_from_upday": [
+   "ARXS",
+   "BLMN",
+   "CDW",
+   "CERT",
+   "CRWD",
+   "DFTX",
+   "DPC",
+   "DYN",
+   "ERAS",
+   "FTRE",
+   "LFST",
+   "OKTA",
+   "OLLI",
+   "PRGO",
+   "PTRN",
+   "SEI",
+   "SMPL",
+   "TSLA",
+   "TXN",
+   "U",
+   "VIA"
+  ],
+  "changes_today": [
+   {
+    "date": "2026-12-24",
+    "list": "1-UPDAY",
+    "sym": "ALH",
+    "action": "removed",
+    "why": "under your 1-UPDAY numbers (up 4%+, Vol 1x+, 30%+ over the 52-week low, a close over the highest close of 21 days, ADR 4%+)"
+   },
+   {
+    "date": "2026-12-24",
+    "list": "1-UPDAY",
+    "sym": "APPN",
+    "action": "removed",
+    "why": "under your 1-UPDAY numbers (up 4%+, Vol 1x+, 30%+ over the 52-week low, a close over the highest close of 21 days, ADR 4%+)"
+   },
+   {
+    "date": "2026-12-24",
+    "list": "1-UPDAY",
+    "sym": "ARDT",
+    "action": "removed",
+    "why": "under your 1-UPDAY numbers (up 4%+, Vol 1x+, 30%+ over the 52-week low, a close over the highest close of 21 days, ADR 4%+)"
+   }
+  ]
+ },
+ "adr5": {
+  "rule": {
+   "adr": 5
+  },
+  "run": "1-UPDAY numbers: up 4%+, Vol 1x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+ | 1-UPDAY read again with your numbers (up 4%+, Vol 1x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+): 64 left, 15 moved to another up day, 150 stay | nothing new to process (last processed 2026-12-24 ) | 1-UPDAY written: 107 rows",
+  "rows": 107,
+  "upday_rule": {
+   "chg": 4,
+   "rv": 1,
+   "low52": 30,
+   "hc": 0,
+   "adr": 5.0
+  },
+  "state_rule": {
+   "adr": 5.0
+  },
+  "left": [
+   "ALH",
+   "ARQT",
+   "ATRC",
+   "AVPT",
+   "BAH",
+   "BBIO",
+   "BILL",
+   "BIP",
+   "BMRN",
+   "CART",
+   "CDW",
+   "CERT",
+   "CHKP",
+   "CSCO",
+   "CVNA",
+   "DNLI",
+   "DXC",
+   "ELAN",
+   "FTAI",
+   "GDYN",
+   "GNRC",
+   "HLF",
+   "IMVT",
+   "JAN",
+   "KNSA",
+   "KNTK",
+   "MAIR",
+   "MBGL",
+   "MDA",
+   "MIR",
+   "NCLH",
+   "OC",
+   "OLLI",
+   "PACS",
+   "PRGO",
+   "PTGX",
+   "PWR",
+   "RAL",
+   "RKT",
+   "ROIV",
+   "SKY",
+   "SLDE",
+   "SMPL",
+   "SOLS",
+   "SONO",
+   "TLN",
+   "TXN",
+   "VIK",
+   "VRNS",
+   "VSTS",
+   "VVV",
+   "WWW"
+  ],
+  "came": [],
+  "moved": {
+   "ACHC": [
+    "2026-11-06",
+    "2026-11-09",
+    "+4.4%, rel vol 1.2"
+   ],
+   "AKAM": [
+    "2026-12-18",
+    "2026-12-08",
+    "+6.0%, rel vol 1.4"
+   ],
+   "GEO": [
+    "2026-12-17",
+    "2026-12-02",
+    "+4.2%, rel vol 1.8"
+   ],
+   "GRND": [
+    "2026-12-18",
+    "2026-12-11",
+    "+5.3%, rel vol 1.4"
+   ],
+   "MAZE": [
+    "2026-11-06",
+    "2026-10-20",
+    "+9.3%, rel vol 1.6"
+   ],
+   "PLTR": [
+    "2026-12-18",
+    "2026-12-01",
+    "+7.2%, rel vol 1.1"
+   ],
+   "PRG": [
+    "2026-11-02",
+    "2026-11-04",
+    "+9.2%, rel vol 1.2"
+   ],
+   "RELY": [
+    "2026-12-18",
+    "2026-12-01",
+    "+4.2%, rel vol 1.2"
+   ],
+   "RSKD": [
+    "2026-12-18",
+    "2026-12-08",
+    "+5.3%, rel vol 1.0"
+   ],
+   "SPHR": [
+    "2026-12-11",
+    "2026-11-30",
+    "+4.4%, rel vol 1.0"
+   ]
+  },
+  "rows_not_meeting_rule": [],
+  "typing_would_show": 103,
+  "other_lists_same": {
+   "1-EP/GAP": true,
+   "2-POOL": true,
+   "3-SETUPS": true
+  },
+  "on_3setups_from_upday": [
+   "ARQT",
+   "CDW",
+   "CERT",
+   "MDA",
+   "OC",
+   "OLLI",
+   "PRGO",
+   "PTGX",
+   "RKT",
+   "SMPL",
+   "TXN",
+   "VSTS"
+  ],
+  "changes_today": [
+   {
+    "date": "2026-12-24",
+    "list": "1-UPDAY",
+    "sym": "ALH",
+    "action": "removed",
+    "why": "under your 1-UPDAY numbers (up 4%+, Vol 1x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+   },
+   {
+    "date": "2026-12-24",
+    "list": "1-UPDAY",
+    "sym": "ALKS",
+    "action": "removed",
+    "why": "under your 1-UPDAY numbers (up 4%+, Vol 1x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+   },
+   {
+    "date": "2026-12-24",
+    "list": "1-UPDAY",
+    "sym": "ARQT",
+    "action": "removed",
+    "why": "under your 1-UPDAY numbers (up 4%+, Vol 1x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+   }
+  ]
+ },
+ "vol1.5": {
+  "rule": {
+   "rv": 1.5
+  },
+  "run": "1-UPDAY numbers: up 4%+, Vol 1.5x+, 30%+ over the 52-week low, no highest-close test, ADR 4%+ | 1-UPDAY read again with your numbers (up 4%+, Vol 1.5x+, 30%+ over the 52-week low, no highest-close test, ADR 4%+): 97 left, 28 moved to another up day, 117 stay | nothing new to process (last processed 2026-12-24 ) | 1-UPDAY written: 78 rows",
+  "rows": 78,
+  "upday_rule": {
+   "chg": 4,
+   "rv": 1.5,
+   "low52": 30,
+   "hc": 0,
+   "adr": 4
+  },
+  "state_rule": {
+   "rv": 1.5
+  },
+  "left": [
+   "AKAM",
+   "ALGM",
+   "ALH",
+   "AMLX",
+   "ANET",
+   "ANRO",
+   "APPN",
+   "ARDT",
+   "ATRC",
+   "AVEX",
+   "AVGO",
+   "AVPT",
+   "BAH",
+   "BLMN",
+   "BMRN",
+   "BRVE",
+   "CDW",
+   "CELH",
+   "CERT",
+   "CHKP",
+   "CVNA",
+   "DFTX",
+   "DNLI",
+   "DPC",
+   "DUOL",
+   "DXC",
+   "DYN",
+   "ELAN",
+   "EQPT",
+   "EVER",
+   "FLEX",
+   "FSLY",
+   "FTAI",
+   "FTRE",
+   "GDYN",
+   "GH",
+   "GNRC",
+   "GPGI",
+   "ILMN",
+   "IMVT",
+   "JAN",
+   "KNTK",
+   "KRMN",
+   "LFST",
+   "LGN",
+   "LQDA",
+   "MAIR",
+   "MBGL",
+   "MOH",
+   "MPWR",
+   "MTZ",
+   "NTAP",
+   "OKTA",
+   "ON",
+   "ORCL",
+   "PACS",
+   "POWI",
+   "PRAX",
+   "PTGX",
+   "PTRN",
+   "PWR",
+   "RDDT",
+   "RIVN",
+   "RMBS",
+   "RSKD",
+   "SEI",
+   "SIBN",
+   "SKY",
+   "SLDE",
+   "SMPL",
+   "SOLS",
+   "TNGX",
+   "TRVI",
+   "TXG",
+   "TXN",
+   "VCYT",
+   "VRNS",
+   "VSTS",
+   "VVV",
+   "WDC",
+   "ZETA"
+  ],
+  "came": [],
+  "moved": {
+   "ADPT": [
+    "2026-12-16",
+    "2026-11-30",
+    "+7.0%, rel vol 1.6"
+   ],
+   "AMPL": [
+    "2026-12-08",
+    "2026-12-01",
+    "+10.9%, rel vol 2.2"
+   ],
+   "BB": [
+    "2026-12-21",
+    "2026-12-18",
+    "+8.6%, rel vol 5.0"
+   ],
+   "BBIO": [
+    "2026-11-25",
+    "2026-11-24",
+    "+8.5%, rel vol 1.8"
+   ],
+   "BRZE": [
+    "2026-10-15",
+    "2026-10-07",
+    "+8.0%, rel vol 1.6"
+   ],
+   "CLF": [
+    "2026-12-21",
+    "2026-12-18",
+    "+8.9%, rel vol 1.6"
+   ],
+   "GEO": [
+    "2026-12-17",
+    "2026-12-02",
+    "+4.2%, rel vol 1.8"
+   ],
+   "HLF": [
+    "2026-11-27",
+    "2026-11-04",
+    "+6.5%, rel vol 2.0"
+   ],
+   "INSM": [
+    "2026-11-23",
+    "2026-11-19",
+    "+20.6%, rel vol 3.9"
+   ],
+   "MAZE": [
+    "2026-11-06",
+    "2026-10-20",
+    "+9.3%, rel vol 1.6"
+   ],
+   "MFP": [
+    "2026-12-18",
+    "2026-12-11",
+    "+4.7%, rel vol 16.5"
+   ],
+   "PBLS": [
+    "2026-12-21",
+    "2026-12-02",
+    "+11.8%, rel vol 1.6"
+   ],
+   "PRCT": [
+    "2026-12-14",
+    "2026-11-18",
+    "+5.9%, rel vol 1.5"
+   ],
+   "RBRK": [
+    "2026-12-21",
+    "2026-12-18",
+    "+9.7%, rel vol 1.6"
+   ],
+   "REPL": [
+    "2026-12-01",
+    "2026-11-03",
+    "+6.0%, rel vol 1.7"
+   ],
+   "ROIV": [
+    "2026-11-24",
+    "2026-11-09",
+    "+4.6%, rel vol 1.6"
+   ],
+   "RYTM": [
+    "2026-11-17",
+    "2026-11-06",
+    "+6.9%, rel vol 3.2"
+   ],
+   "SHOP": [
+    "2026-12-21",
+    "2026-12-11",
+    "+10.3%, rel vol 11.4"
+   ],
+   "STOK": [
+    "2026-11-25",
+    "2026-11-24",
+    "+16.7%, rel vol 1.6"
+   ],
+   "SYRE": [
+    "2026-12-17",
+    "2026-11-24",
+    "+8.1%, rel vol 1.9"
+   ]
+  },
+  "rows_not_meeting_rule": [],
+  "typing_would_show": 61,
+  "other_lists_same": {
+   "1-EP/GAP": true,
+   "2-POOL": true,
+   "3-SETUPS": true
+  },
+  "on_3setups_from_upday": [
+   "ALGM",
+   "AMLX",
+   "ANRO",
+   "AVGO",
+   "BLMN",
+   "BRVE",
+   "CDW",
+   "CELH",
+   "CERT",
+   "DFTX",
+   "DPC",
+   "DUOL",
+   "DYN",
+   "FLEX",
+   "FSLY",
+   "FTRE",
+   "GH",
+   "ILMN",
+   "KRMN",
+   "LFST",
+   "LGN",
+   "LQDA",
+   "MPWR",
+   "OKTA",
+   "ORCL",
+   "PTGX",
+   "PTRN",
+   "RDDT",
+   "RIVN",
+   "RMBS",
+   "SEI",
+   "SMPL",
+   "TXG",
+   "TXN",
+   "VSTS",
+   "ZETA"
+  ],
+  "changes_today": [
+   {
+    "date": "2026-12-24",
+    "list": "1-UPDAY",
+    "sym": "AKAM",
+    "action": "removed",
+    "why": "under your 1-UPDAY numbers (up 4%+, Vol 1.5x+, 30%+ over the 52-week low, no highest-close test, ADR 4%+)"
+   },
+   {
+    "date": "2026-12-24",
+    "list": "1-UPDAY",
+    "sym": "ALGM",
+    "action": "removed",
+    "why": "under your 1-UPDAY numbers (up 4%+, Vol 1.5x+, 30%+ over the 52-week low, no highest-close test, ADR 4%+)"
+   },
+   {
+    "date": "2026-12-24",
+    "list": "1-UPDAY",
+    "sym": "ALH",
+    "action": "removed",
+    "why": "under your 1-UPDAY numbers (up 4%+, Vol 1.5x+, 30%+ over the 52-week low, no highest-close test, ADR 4%+)"
+   }
+  ]
+ },
+ "yours": {
+  "rule": {
+   "rv": 1.2,
+   "low52": 20,
+   "hc": 9,
+   "adr": 5
+  },
+  "run": "1-UPDAY numbers: up 4%+, Vol 1.2x+, 20%+ over the 52-week low, a close over the highest close of 9 days, ADR 5%+ | 1-UPDAY read again with your numbers (up 4%+, Vol 1.2x+, 20%+ over the 52-week low, a close over the highest close of 9 days, ADR 5%+): 103 left, 23 moved to another up day, 111 stay | nothing new to process (last processed 2026-12-24 ) | 1-UPDAY written: 77 rows",
+  "rows": 77,
+  "upday_rule": {
+   "chg": 4,
+   "rv": 1.2,
+   "low52": 20.0,
+   "hc": 9,
+   "adr": 5.0
+  },
+  "state_rule": {
+   "adr": 5.0,
+   "hc": 9,
+   "low52": 20.0,
+   "rv": 1.2
+  },
+  "left": [
+   "ALH",
+   "ANET",
+   "APPN",
+   "ARDT",
+   "ARQT",
+   "ARXS",
+   "ATRC",
+   "AVPT",
+   "BAH",
+   "BBIO",
+   "BILL",
+   "BIP",
+   "BLMN",
+   "BMRN",
+   "BRVE",
+   "CART",
+   "CDW",
+   "CERT",
+   "CHKP",
+   "CRWD",
+   "CSCO",
+   "CVNA",
+   "DFTX",
+   "DNLI",
+   "DPC",
+   "DXC",
+   "ELAN",
+   "ERAS",
+   "EVER",
+   "FTAI",
+   "FTRE",
+   "GDYN",
+   "GNRC",
+   "GPGI",
+   "HLF",
+   "IMVT",
+   "JAN",
+   "KNSA",
+   "KNTK",
+   "LFST",
+   "MAIR",
+   "MBGL",
+   "MDA",
+   "MIR",
+   "MOH",
+   "NCLH",
+   "OC",
+   "OLLI",
+   "PACS",
+   "PLTR",
+   "PRAX",
+   "PRGO",
+   "PTGX",
+   "PTRN",
+   "PWR",
+   "RAL",
+   "RELY",
+   "RKT",
+   "ROIV",
+   "RSKD",
+   "SEI",
+   "SIBN",
+   "SKY",
+   "SLDE",
+   "SMPL",
+   "SOLS",
+   "SONO",
+   "SPHR",
+   "TLN",
+   "TNGX",
+   "TRVI",
+   "TTD",
+   "TXN",
+   "U",
+   "VCYT",
+   "VIA",
+   "VIK",
+   "VRNS",
+   "VSTS",
+   "VVV",
+   "WWW",
+   "ZETA"
+  ],
+  "came": [],
+  "moved": {
+   "ACHC": [
+    "2026-11-06",
+    "2026-11-09",
+    "+4.4%, rel vol 1.2"
+   ],
+   "ADPT": [
+    "2026-12-16",
+    "2026-11-30",
+    "+7.0%, rel vol 1.6"
+   ],
+   "AKAM": [
+    "2026-12-18",
+    "2026-12-08",
+    "+6.0%, rel vol 1.4"
+   ],
+   "AMLX": [
+    "2026-12-15",
+    "2026-11-25",
+    "+4.3%, rel vol 1.4"
+   ],
+   "BRZE": [
+    "2026-10-15",
+    "2026-10-07",
+    "+8.0%, rel vol 1.6"
+   ],
+   "GEO": [
+    "2026-12-17",
+    "2026-12-02",
+    "+4.2%, rel vol 1.8"
+   ],
+   "GRND": [
+    "2026-12-18",
+    "2026-12-11",
+    "+5.3%, rel vol 1.4"
+   ],
+   "INSM": [
+    "2026-11-23",
+    "2026-11-19",
+    "+20.6%, rel vol 3.9"
+   ],
+   "MAZE": [
+    "2026-11-06",
+    "2026-10-20",
+    "+9.3%, rel vol 1.6"
+   ],
+   "PBLS": [
+    "2026-12-21",
+    "2026-12-02",
+    "+11.8%, rel vol 1.6"
+   ],
+   "PRG": [
+    "2026-11-02",
+    "2026-11-04",
+    "+9.2%, rel vol 1.2"
+   ],
+   "QLYS": [
+    "2026-12-18",
+    "2026-12-03",
+    "+15.4%, rel vol 1.3"
+   ],
+   "RBRK": [
+    "2026-12-21",
+    "2026-12-18",
+    "+9.7%, rel vol 1.6"
+   ],
+   "TENB": [
+    "2026-12-18",
+    "2026-12-03",
+    "+12.2%, rel vol 2.7"
+   ]
+  },
+  "rows_not_meeting_rule": [],
+  "typing_would_show": 68,
+  "other_lists_same": {
+   "1-EP/GAP": true,
+   "2-POOL": true,
+   "3-SETUPS": true
+  },
+  "on_3setups_from_upday": [
+   "ARQT",
+   "ARXS",
+   "BLMN",
+   "BRVE",
+   "CDW",
+   "CERT",
+   "CRWD",
+   "DFTX",
+   "DPC",
+   "ERAS",
+   "FTRE",
+   "LFST",
+   "MDA",
+   "OC",
+   "OLLI",
+   "PLTR",
+   "PRGO",
+   "PTGX",
+   "PTRN",
+   "RELY",
+   "RKT",
+   "SEI",
+   "SMPL",
+   "SPHR",
+   "TXN",
+   "U",
+   "VIA",
+   "VSTS",
+   "ZETA"
+  ],
+  "changes_today": [
+   {
+    "date": "2026-12-24",
+    "list": "1-UPDAY",
+    "sym": "ALH",
+    "action": "removed",
+    "why": "under your 1-UPDAY numbers (up 4%+, Vol 1.2x+, 20%+ over the 52-week low, a close over the highest close of 9 days, ADR 5%+)"
+   },
+   {
+    "date": "2026-12-24",
+    "list": "1-UPDAY",
+    "sym": "ALKS",
+    "action": "removed",
+    "why": "under your 1-UPDAY numbers (up 4%+, Vol 1.2x+, 20%+ over the 52-week low, a close over the highest close of 9 days, ADR 5%+)"
+   },
+   {
+    "date": "2026-12-24",
+    "list": "1-UPDAY",
+    "sym": "ANET",
+    "action": "removed",
+    "why": "under your 1-UPDAY numbers (up 4%+, Vol 1.2x+, 20%+ over the 52-week low, a close over the highest close of 9 days, ADR 5%+)"
+   }
+  ]
+ },
+ "rebuild_yours": {
+  "rule": {
+   "rv": 1.2,
+   "low52": 20,
+   "hc": 9,
+   "adr": 5
+  },
+  "run": ": 20, '1-UPDAY': 36, '2-POOL': 146, '3-SETUPS': 0} | 2026-12-17 {'1-EP/GAP': 23, '1-UPDAY': 68, '2-POOL': 198, '3-SETUPS': 0} | 2026-12-18 {'1-EP/GAP': 23, '1-UPDAY': 95, '2-POOL': 233, '3-SETUPS': 0} | 2026-12-21 {'1-EP/GAP': 26, '1-UPDAY': 95, '2-POOL': 250, '3-SETUPS': 0} | 2026-12-22 {'1-EP/GAP': 26, '1-UPDAY': 82, '2-POOL': 239, '3-SETUPS': 0} | 2026-12-23 {'1-EP/GAP': 26, '1-UPDAY': 75, '2-POOL': 221, '3-SETUPS': 0} | 2026-12-24 {'1-EP/GAP': 25, '1-UPDAY': 74, '2-POOL': 224, '3-SETUPS': 0}",
+  "rows": 65,
+  "rows_without_numbers": 126,
+  "rows_not_meeting_rule": [
+   [
+    "TSLA",
+    {
+     "date": "2026-12-18",
+     "chg_pct": 4.6,
+     "rel_vol": 1.59,
+     "vs_low52_pct": 32.3,
+     "hc_days": 9,
+     "adr_pct": 4.3
+    }
+   ]
+  ]
+ }
+}

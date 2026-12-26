@@ -1,0 +1,115 @@
+{
+ "built_at": "2026-12-18T17:37:49-05:00",
+ "rows": {
+  "MU": {
+   "cuts": 4,
+   "raises": 0,
+   "firms": {
+    "needham": {
+     "dir": "cut",
+     "old": 1650.0,
+     "new": 1100.0,
+     "firm": "Needham",
+     "at": "2026-12-18T08:15-05:00"
+    },
+    "keybanc": {
+     "dir": "cut",
+     "old": 1750.0,
+     "new": 1000.0,
+     "firm": "KeyBanc",
+     "at": "2026-12-18T08:15-05:00"
+    },
+    "morganstanley": {
+     "dir": "cut",
+     "old": 1080.0,
+     "new": 1000.0,
+     "firm": "Morgan Stanley",
+     "at": "2026-12-18T08:16-05:00"
+    },
+    "raymondjames": {
+     "dir": "cut",
+     "old": 1500.0,
+     "new": 990.0,
+     "firm": "Raymond James",
+     "at": "2026-12-18T08:19-05:00"
+    }
+   },
+   "q": [
+    "KeyBanc $1,750 → $1,000",
+    "Raymond James $1,500 → $990",
+    "Needham $1,650 → $1,100",
+    "Morgan Stanley $1,080 → $1,000"
+   ],
+   "headlines": 47,
+   "window": [
+    "2026-12-17T16:00-05:00",
+    "2026-12-18T17:37-05:00"
+   ]
+  },
+  "BB": {
+   "cuts": 0,
+   "raises": 1,
+   "firms": {
+    "rbc": {
+     "dir": "raise",
+     "old": null,
+     "new": 11.0,
+     "firm": "RBC",
+     "at": "2026-12-18T07:41-05:00"
+    }
+   },
+   "q": [
+    "RBC to $11 (raised)"
+   ],
+   "headlines": 17,
+   "window": [
+    "2026-12-17T17:00-05:00",
+    "2026-12-18T17:37-05:00"
+   ]
+  },
+  "CCL": {
+   "cuts": 0,
+   "raises": 0,
+   "firms": {},
+   "q": [],
+   "headlines": 17,
+   "window": [
+    "2026-12-18T06:00-05:00",
+    "2026-12-18T17:37-05:00"
+   ]
+  },
+  "NKE": {
+   "cuts": 0,
+   "raises": 0,
+   "firms": {},
+   "q": [],
+   "headlines": 24,
+   "window": [
+    "2026-12-17T16:00-05:00",
+    "2026-12-18T17:37-05:00"
+   ]
+  },
+  "JBL": {
+   "cuts": 0,
+   "raises": 0,
+   "firms": {},
+   "q": [],
+   "headlines": 9,
+   "window": [
+    "2026-12-16T06:00-05:00",
+    "2026-12-16T20:00-05:00"
+   ]
+  },
+  "LEN": {
+   "cuts": 0,
+   "raises": 0,
+   "firms": {},
+   "q": [],
+   "headlines": 21,
+   "window": [
+    "2026-12-16T16:00-05:00",
+    "2026-12-17T20:00-05:00"
+   ]
+  }
+ }
+}

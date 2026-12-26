@@ -1,0 +1,669 @@
+{
+ "day": "2026-12-24",
+ "built_at": "2026-12-24T15:34:50",
+ "times": {
+  "07:00": {
+   "live_A_run": "{\"saved_at\": \"2026-12-24T07:00:00-05:00\", \"scanned\": 2619, \"with_premarket\": 745, \"yahoo_bars\": 687, \"with_volume\": 693, \"yahoo_quotes\": 0, \"vol_asof\": \"06:44\", \"seconds\": 20}",
+   "live_A_lag_run": "{\"saved_at\": \"2026-12-24T06:45:00-05:00\", \"scanned\": 2619, \"with_premarket\": 714, \"yahoo_bars\": 657, \"with_volume\": 671, \"yahoo_quotes\": 0, \"vol_asof\": \"06:29\", \"seconds\": 21}",
+   "live_B_run": "{\"saved_at\": \"2026-12-24T07:00:00-05:00\", \"scanned\": 2619, \"with_premarket\": 693, \"yahoo_bars\": 0, \"with_volume\": 693, \"yahoo_quotes\": 0, \"vol_asof\": \"06:44\", \"seconds\": 1}",
+   "live_backup": {
+    "rows": 693,
+    "scanned": 2619,
+    "yahoo_bars": 0,
+    "vol_asof": "06:44",
+    "events": 0,
+    "with_gap": 693
+   },
+   "live_yahoo": {
+    "rows": 745,
+    "yahoo_bars": 687,
+    "events": 0
+   },
+   "live_backup_vs_yahoo_same_minutes": {
+    "in_both": 688,
+    "only_yahoo": 26,
+    "only_backup": 5,
+    "abs_diff_median": 0.0,
+    "abs_diff_p90": 0.0,
+    "abs_diff_p99": 0.42,
+    "within_0.25": 675,
+    "within_1": 688,
+    "over_2": 0,
+    "gappers_5_yahoo": 15,
+    "gappers_5_backup": 15,
+    "gappers_5_both": 15,
+    "gappers_missed_by_backup": {},
+    "gappers_only_in_backup": {},
+    "largest_diffs": {
+     "IQ": [
+      -1.98,
+      -1.06
+     ],
+     "PGY": [
+      -0.06,
+      0.68
+     ],
+     "EVGO": [
+      0.68,
+      1.36
+     ],
+     "NVTS": [
+      -0.54,
+      0.0
+     ],
+     "RUM": [
+      0.73,
+      1.22
+     ],
+     "SFNC": [
+      0.56,
+      0.11
+     ],
+     "GM": [
+      0.71,
+      0.29
+     ],
+     "CATY": [
+      0.44,
+      0.06
+     ],
+     "SLDP": [
+      0.73,
+      1.09
+     ],
+     "NTLA": [
+      0.74,
+      0.42
+     ],
+     "XNDU": [
+      2.55,
+      2.87
+     ],
+     "STRL": [
+      0.91,
+      0.6
+     ],
+     "AAOI": [
+      0.06,
+      0.34
+     ],
+     "LRCX": [
+      0.34,
+      0.59
+     ],
+     "STX": [
+      0.08,
+      0.32
+     ]
+    }
+   },
+   "live_backup_vs_yahoo_now": {
+    "in_both": 693,
+    "only_yahoo": 52,
+    "only_backup": 0,
+    "abs_diff_median": 0.0,
+    "abs_diff_p90": 0.21,
+    "abs_diff_p99": 1.21,
+    "within_0.25": 637,
+    "within_1": 682,
+    "over_2": 1,
+    "gappers_5_yahoo": 14,
+    "gappers_5_backup": 15,
+    "gappers_5_both": 14,
+    "gappers_missed_by_backup": {},
+    "gappers_only_in_backup": {
+     "SMDS": [
+      4.13,
+      5.41
+     ]
+    },
+    "largest_diffs": {
+     "SANA": [
+      1.82,
+      -1.81
+     ],
+     "CRSP": [
+      2.15,
+      0.2
+     ],
+     "SITM": [
+      1.7,
+      0.16
+     ],
+     "ASPI": [
+      0.72,
+      2.17
+     ],
+     "SMDS": [
+      4.13,
+      5.41
+     ],
+     "XNDU": [
+      4.14,
+      2.87
+     ],
+     "DNA": [
+      1.67,
+      2.88
+     ],
+     "EGG": [
+      -2.79,
+      -1.7
+     ],
+     "MP": [
+      -5.14,
+      -6.19
+     ],
+     "USAR": [
+      -8.93,
+      -9.97
+     ],
+     "NNE": [
+      0.65,
+      1.68
+     ],
+     "TME": [
+      0.58,
+      -0.24
+     ],
+     "OPEN": [
+      0.91,
+      1.7
+     ],
+     "MXL": [
+      0.71,
+      -0.04
+     ],
+     "GLXY": [
+      1.12,
+      1.83
+     ]
+    }
+   },
+   "live_high_low_pct_apart": {
+    "high_median": 0.0,
+    "high_p90": 0.11,
+    "low_median": 0.0,
+    "low_p90": 0.08
+   },
+   "live_events": {
+    "yahoo": [],
+    "backup": []
+   },
+   "scan_A_run": "EXIT 1: 2239 liquid symbols\nalpaca bars to 06:44 for 45 stocks (Yahoo's chart had pre-market bars for 599 only)\n644 with pre-market bars, 18 gapping 3%+ either way | only 644 of 2239 came back, not saving",
+   "scan_B_run": "EXIT 1: 2239 liquid symbols\nalpaca bars to 06:44 for 599 stocks (Yahoo's chart had pre-market bars for 0 only)\n599 with pre-market bars, 15 gapping 3%+ either way | only 599 of 2239 came back, not saving"
+  },
+  "08:25": {
+   "live_A_run": "{\"saved_at\": \"2026-12-24T08:25:00-05:00\", \"scanned\": 2619, \"with_premarket\": 1144, \"yahoo_bars\": 1076, \"with_volume\": 1077, \"yahoo_quotes\": 0, \"vol_asof\": \"08:09\", \"seconds\": 22}",
+   "live_A_lag_run": "{\"saved_at\": \"2026-12-24T08:10:00-05:00\", \"scanned\": 2619, \"with_premarket\": 1097, \"yahoo_bars\": 1026, \"with_volume\": 1015, \"yahoo_quotes\": 0, \"vol_asof\": \"07:54\", \"seconds\": 20}",
+   "live_B_run": "{\"saved_at\": \"2026-12-24T08:25:00-05:00\", \"scanned\": 2619, \"with_premarket\": 1077, \"yahoo_bars\": 0, \"with_volume\": 1077, \"yahoo_quotes\": 0, \"vol_asof\": \"08:09\", \"seconds\": 1}",
+   "live_backup": {
+    "rows": 1077,
+    "scanned": 2619,
+    "yahoo_bars": 0,
+    "vol_asof": "08:09",
+    "events": 0,
+    "with_gap": 1077
+   },
+   "live_yahoo": {
+    "rows": 1144,
+    "yahoo_bars": 1076,
+    "events": 0
+   },
+   "live_backup_vs_yahoo_same_minutes": {
+    "in_both": 1072,
+    "only_yahoo": 25,
+    "only_backup": 5,
+    "abs_diff_median": 0.0,
+    "abs_diff_p90": 0.0,
+    "abs_diff_p99": 0.75,
+    "within_0.25": 1043,
+    "within_1": 1066,
+    "over_2": 2,
+    "gappers_5_yahoo": 12,
+    "gappers_5_backup": 11,
+    "gappers_5_both": 11,
+    "gappers_missed_by_backup": {
+     "NB": [
+      -5.24,
+      -4.49
+     ]
+    },
+    "gappers_only_in_backup": {},
+    "largest_diffs": {
+     "BRVE": [
+      1.98,
+      4.02
+     ],
+     "JBIO": [
+      1.78,
+      -0.24
+     ],
+     "METC": [
+      0.59,
+      -1.04
+     ],
+     "NAUT": [
+      -0.41,
+      0.82
+     ],
+     "LIME": [
+      2.22,
+      1.05
+     ],
+     "INOD": [
+      -0.54,
+      0.6
+     ],
+     "RMBS": [
+      0.23,
+      -0.73
+     ],
+     "GLUE": [
+      -0.66,
+      0.22
+     ],
+     "BLDP": [
+      0.85,
+      0.0
+     ],
+     "REPL": [
+      -0.55,
+      0.21
+     ],
+     "NB": [
+      -5.24,
+      -4.49
+     ],
+     "SLDP": [
+      0.73,
+      1.46
+     ],
+     "EOSE": [
+      0.68,
+      0.0
+     ],
+     "OUST": [
+      0.53,
+      -0.14
+     ],
+     "TLN": [
+      -0.12,
+      0.43
+     ]
+    }
+   },
+   "live_backup_vs_yahoo_now": {
+    "in_both": 1077,
+    "only_yahoo": 67,
+    "only_backup": 0,
+    "abs_diff_median": 0.0,
+    "abs_diff_p90": 0.38,
+    "abs_diff_p99": 1.66,
+    "within_0.25": 929,
+    "within_1": 1048,
+    "over_2": 5,
+    "gappers_5_yahoo": 14,
+    "gappers_5_backup": 11,
+    "gappers_5_both": 11,
+    "gappers_missed_by_backup": {
+     "BSY": [
+      7.59,
+      null
+     ],
+     "AGLT": [
+      5.91,
+      4.4
+     ],
+     "PSQL": [
+      5.48,
+      4.24
+     ]
+    },
+    "gappers_only_in_backup": {},
+    "largest_diffs": {
+     "QMCO": [
+      -1.33,
+      2.15
+     ],
+     "GDRX": [
+      1.42,
+      -1.89
+     ],
+     "GORO": [
+      3.72,
+      0.68
+     ],
+     "CHKP": [
+      0.04,
+      -2.73
+     ],
+     "LAES": [
+      -1.23,
+      0.82
+     ],
+     "COTY": [
+      -0.84,
+      1.16
+     ],
+     "IQ": [
+      0.0,
+      -2.0
+     ],
+     "KVYO": [
+      1.92,
+      -0.05
+     ],
+     "WYFI": [
+      -16.02,
+      -14.07
+     ],
+     "XXI": [
+      1.86,
+      3.71
+     ],
+     "ON": [
+      -1.11,
+      0.55
+     ],
+     "BVN": [
+      0.38,
+      1.9
+     ],
+     "AGLT": [
+      5.91,
+      4.4
+     ],
+     "VZLA": [
+      0.45,
+      1.8
+     ],
+     "METC": [
+      -2.37,
+      -1.04
+     ]
+    }
+   },
+   "live_high_low_pct_apart": {
+    "high_median": 0.0,
+    "high_p90": 0.09,
+    "low_median": 0.0,
+    "low_p90": 0.08
+   },
+   "live_events": {
+    "yahoo": [],
+    "backup": []
+   },
+   "scan_A_run": "2239 liquid symbols\n924 with pre-market bars, 30 gapping 3%+ either way",
+   "scan_B_run": "2239 liquid symbols\nalpaca bars to 08:09 for 921 stocks (Yahoo's chart had pre-market bars for 0 only)\n921 with pre-market bars, 27 gapping 3%+ either way",
+   "scan_backup": {
+    "scanned": 921,
+    "rows_3pct": 27,
+    "source": "alpaca bars to 08:09 for 921 stocks (Yahoo's chart had pre-market bars for 0 only)"
+   },
+   "scan_yahoo": {
+    "scanned": 924,
+    "rows_3pct": 30
+   },
+   "scan_3pct": {
+    "both": 25,
+    "yahoo_only": {
+     "BRK/A": 7.66,
+     "BSY": 7.59,
+     "GDYN": 4.88,
+     "CAI": 3.2,
+     "SBET": 3.2
+    },
+    "backup_only": {
+     "BRVE": 4.02,
+     "SATS": 3.03
+    }
+   }
+  },
+  "09:25": {
+   "live_A_run": "{\"saved_at\": \"2026-12-24T09:25:00-05:00\", \"scanned\": 2619, \"with_premarket\": 1322, \"yahoo_bars\": 1262, \"with_volume\": 1278, \"yahoo_quotes\": 0, \"vol_asof\": \"09:09\", \"seconds\": 20}",
+   "live_A_lag_run": "{\"saved_at\": \"2026-12-24T09:10:00-05:00\", \"scanned\": 2619, \"with_premarket\": 1294, \"yahoo_bars\": 1230, \"with_volume\": 1215, \"yahoo_quotes\": 0, \"vol_asof\": \"08:54\", \"seconds\": 21}",
+   "live_B_run": "{\"saved_at\": \"2026-12-24T09:25:00-05:00\", \"scanned\": 2619, \"with_premarket\": 1278, \"yahoo_bars\": 0, \"with_volume\": 1278, \"yahoo_quotes\": 0, \"vol_asof\": \"09:09\", \"seconds\": 1}",
+   "live_backup": {
+    "rows": 1278,
+    "scanned": 2619,
+    "yahoo_bars": 0,
+    "vol_asof": "09:09",
+    "events": 0,
+    "with_gap": 1278
+   },
+   "live_yahoo": {
+    "rows": 1322,
+    "yahoo_bars": 1262,
+    "events": 0
+   },
+   "live_backup_vs_yahoo_same_minutes": {
+    "in_both": 1271,
+    "only_yahoo": 23,
+    "only_backup": 7,
+    "abs_diff_median": 0.0,
+    "abs_diff_p90": 0.0,
+    "abs_diff_p99": 0.58,
+    "within_0.25": 1245,
+    "within_1": 1263,
+    "over_2": 2,
+    "gappers_5_yahoo": 12,
+    "gappers_5_backup": 14,
+    "gappers_5_both": 12,
+    "gappers_missed_by_backup": {},
+    "gappers_only_in_backup": {
+     "TRVI": [
+      0.39,
+      -8.92
+     ],
+     "PSNY": [
+      0.0,
+      5.58
+     ]
+    },
+    "largest_diffs": {
+     "TRVI": [
+      0.39,
+      -8.92
+     ],
+     "PSNY": [
+      0.0,
+      5.58
+     ],
+     "ABTC": [
+      2.61,
+      0.65
+     ],
+     "NNBR": [
+      0.0,
+      1.47
+     ],
+     "PGNY": [
+      2.4,
+      0.98
+     ],
+     "LIME": [
+      2.22,
+      1.05
+     ],
+     "PGEN": [
+      1.8,
+      0.67
+     ],
+     "PRCH": [
+      -1.0,
+      0.04
+     ],
+     "METC": [
+      -2.96,
+      -2.22
+     ],
+     "SHIP": [
+      -2.8,
+      -2.07
+     ],
+     "HLT": [
+      -0.3,
+      0.34
+     ],
+     "NNE": [
+      -1.42,
+      -0.78
+     ],
+     "BTSG": [
+      1.04,
+      0.46
+     ],
+     "ADPT": [
+      -0.25,
+      -0.76
+     ],
+     "VIAV": [
+      -0.38,
+      0.09
+     ]
+    }
+   },
+   "live_backup_vs_yahoo_now": {
+    "in_both": 1278,
+    "only_yahoo": 44,
+    "only_backup": 0,
+    "abs_diff_median": 0.0,
+    "abs_diff_p90": 0.3,
+    "abs_diff_p99": 1.99,
+    "within_0.25": 1129,
+    "within_1": 1248,
+    "over_2": 11,
+    "gappers_5_yahoo": 15,
+    "gappers_5_backup": 14,
+    "gappers_5_both": 12,
+    "gappers_missed_by_backup": {
+     "NB": [
+      -5.78,
+      -4.49
+     ],
+     "ASST": [
+      5.12,
+      4.89
+     ],
+     "UUUU": [
+      -5.04,
+      -4.9
+     ]
+    },
+    "gappers_only_in_backup": {
+     "TRVI": [
+      0.39,
+      -8.92
+     ],
+     "PSQL": [
+      2.17,
+      5.48
+     ]
+    },
+    "largest_diffs": {
+     "TRVI": [
+      0.39,
+      -8.92
+     ],
+     "PSQL": [
+      2.17,
+      5.48
+     ],
+     "PEPG": [
+      0.43,
+      3.45
+     ],
+     "FDMT": [
+      1.17,
+      -1.7
+     ],
+     "SBS": [
+      4.52,
+      2.05
+     ],
+     "ANNX": [
+      1.82,
+      -0.61
+     ],
+     "ABTC": [
+      3.04,
+      0.65
+     ],
+     "LWLG": [
+      1.72,
+      -0.64
+     ],
+     "AR": [
+      -1.26,
+      1.03
+     ],
+     "INDP": [
+      5.5,
+      7.65
+     ],
+     "OXM": [
+      -0.57,
+      1.48
+     ],
+     "PTEN": [
+      1.99,
+      0.0
+     ],
+     "KOS": [
+      -1.19,
+      0.8
+     ],
+     "BCRX": [
+      1.41,
+      -0.42
+     ],
+     "RLMD": [
+      12.28,
+      14.07
+     ]
+    }
+   },
+   "live_high_low_pct_apart": {
+    "high_median": 0.0,
+    "high_p90": 0.05,
+    "low_median": 0.0,
+    "low_p90": 0.07
+   },
+   "live_events": {
+    "yahoo": [],
+    "backup": []
+   },
+   "scan_A_run": "2239 liquid symbols\n1078 with pre-market bars, 30 gapping 3%+ either way",
+   "scan_B_run": "2239 liquid symbols\nalpaca bars to 09:09 for 1084 stocks (Yahoo's chart had pre-market bars for 0 only)\n1084 with pre-market bars, 26 gapping 3%+ either way",
+   "scan_backup": {
+    "scanned": 1084,
+    "rows_3pct": 26,
+    "source": "alpaca bars to 09:09 for 1084 stocks (Yahoo's chart had pre-market bars for 0 only)"
+   },
+   "scan_yahoo": {
+    "scanned": 1078,
+    "rows_3pct": 30
+   },
+   "scan_3pct": {
+    "both": 22,
+    "yahoo_only": {
+     "BRK/A": 7.66,
+     "SBS": 4.52,
+     "NRIX": -4.24,
+     "ALM": -3.89,
+     "SBET": 3.42,
+     "ETHB": 3.42,
+     "TMC": -3.33,
+     "CAI": 3.2
+    },
+    "backup_only": {
+     "TRVI": -8.92,
+     "BRVE": 4.02,
+     "QNST": 3.61,
+     "SEB": -3.06
+    }
+   }
+  }
+ }
+}
