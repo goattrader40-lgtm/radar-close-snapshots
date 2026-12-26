@@ -969,13 +969,20 @@ def group_rank(A, cal, stocks_rows, back=5):
     # each stock's rank against the whole market (the user, Nov 3 2026; like IBD's RS rating): its own 1-, 3- and 6-month
     # return, each ranked as a percentile among all these stocks, averaged and ranked again; RS = 1-99 (99 = the best)
     ss = [s for s in ret if cols[0] in ret[s]]
-    rs = {}
+    rs, rs13 = {}, {}
     if len(ss) >= 5:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", RuntimeWarning)
             X = np.array([ret[s][cols[0]][:3] for s in ss], dtype=float).reshape(len(ss), 3)
             pr = _pct_rank_need(np.nanmean([_pct_rank_need(X[:, h], 5) for h in range(3)], axis=0), 5)
         rs = {s: int(min(99, max(1, math.floor(100 * pr[j])))) for j, s in enumerate(ss) if not np.isnan(pr[j])}
+        # RS 1-3M (the user, Dec 26 2026: "what changes in our top 100 stocks if we ignore 6month only consider 1-3 months",
+        # FRVO: +84% in a month, RS 67 on a 6 months of -47%): the same rank on the 1- and 3-month returns alone, next to the
+        # RS, never in its place. Of the top 100 of Dec 24 2026 it keeps 75; FRVO 67 -> 95, QNT 84 -> 98, PLTR 95 -> 92
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            p13 = _pct_rank_need(np.nanmean([_pct_rank_need(X[:, h], 5) for h in range(2)], axis=0), 5)
+        rs13 = {s: int(min(99, max(1, math.floor(100 * p13[j])))) for j, s in enumerate(ss) if not np.isnan(p13[j])}
     # "Heating up" (the user, Nov 10 2026: "I need that column for sure": the strength of the theme / industry group now, and
     # a short-term RS of the stock next to the 1/3/6-month one). Group heat = its stocks' median 1-week move and its breadth
     # (the share of them up on the week), each ranked among the groups of its kind, averaged and ranked again, 1-99.
@@ -1003,7 +1010,7 @@ def group_rank(A, cal, stocks_rows, back=5):
             pw = _pct_rank_need(np.nanmean([_pct_rank_need(X[:, h], 5) for h in range(2)], axis=0), 5)
             rsw = {s: int(min(99, max(1, math.floor(100 * pw[j])))) for j, s in enumerate(ss) if not np.isnan(pw[j])}
     out = {"asof": cal[-1], "back_sessions": back, "top_pct": round(100 * (1 - GR_TOP)), "strong_pct": round(100 * (1 - GR_STRONG)),
-           "leader_min_stocks": 5, "near": round(GR_NEAR, 3), "lead_near": round(GR_LEAD, 3), "small_cap_b": GR_SMALL_B, "rows": [], "_rs": rs, "_rsw": rsw, "tier_min_tradable": GR_TIER_MIN, "same_share": GR_SAME,
+           "leader_min_stocks": 5, "near": round(GR_NEAR, 3), "lead_near": round(GR_LEAD, 3), "small_cap_b": GR_SMALL_B, "rows": [], "_rs": rs, "_rsw": rsw, "_rs13": rs13, "tier_min_tradable": GR_TIER_MIN, "same_share": GR_SAME,
            "hot_heat": GR_HOT, "hot_breadth": GR_HOT_BREADTH}
     for kind, label in (("theme:", "themes"), ("ind:", "industries")):
         rows = [j for j, g in enumerate(names) if g.startswith(kind)]
@@ -4677,6 +4684,7 @@ def main():
         print("group rank: with", len(OVER_CAP), "stocks over the market-cap ceiling:", " ".join(sorted(OVER_CAP)))
         rsmap = grank.pop("_rs", {})
         grank["rs_week"] = grank.pop("_rsw", {})  # the short-term RS (1 week and 1 month) next to it (the user, Nov 10 2026)
+        grank["rs_13"] = grank.pop("_rs13", {})   # RS 1-3M: the 1- and 3-month returns alone (the user, Dec 26 2026)
         grank["rs"] = rsmap                       # every stock's RS, for the Watchlist column (the user, Nov 3 2026)
         gbest = best_ranks(grank, stocks_rows)
         for s_, v_ in rsmap.items():

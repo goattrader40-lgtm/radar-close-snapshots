@@ -1145,20 +1145,23 @@
       <div class="tgr-bar">
         <label class="tgr-f" title="Which themes feed the list: the ones tagged ★ Top or Strong after the last close, or simply the best-ranked ones">Themes <select class="tgr-search" id="lead-themes" aria-label="Which themes"><option value="tier">★ Top + Strong</option><option value="top">★ Top only</option><option value="10">Best 10 by rank</option><option value="20">Best 20 by rank</option><option value="30">Best 30 by rank</option><option value="50">Best 50 by rank</option><option value="all">All themes</option></select></label>
         <label class="tgr-f" title="How many stocks at most from each theme, or from each sub-theme where the theme has them">Per theme / sub-theme <select class="tgr-search" id="lead-per" aria-label="Stocks per theme or sub-theme"><option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="99">All</option></select></label>
+        <label class="tgr-f" title="How many stocks at most from one whole theme, its sub-themes together (Cybersecurity has five sub-themes: 2 each made 10). The theme's leaders first, then the highest RS. Empty = no cap">Max per theme <input class="tgr-num" type="number" inputmode="numeric" step="1" min="1" id="lead-tmax" aria-label="Most stocks from one whole theme"></label>
         <label class="tgr-f" title="Only stocks with an RS at or over this (RS 1-99: the stock's 1-, 3- and 6-month moves against every stock). Empty = any RS">RS ≥ <input class="tgr-num" type="number" inputmode="numeric" step="1" min="1" max="99" id="lead-rs" aria-label="Minimum RS"></label>
         <label class="tgr-f" title="Only stocks with a short-term RS at or over this (RS 1W-1M: the stock's 1-week and 1-month moves against every stock). Empty = any">RS 1W-1M ≥ <input class="tgr-num" type="number" inputmode="numeric" step="1" min="1" max="99" id="lead-rsw" aria-label="Minimum short-term RS"></label>
-        <label class="tgr-f" title="With both RS boxes filled: ticked = a stock passes when EITHER number is met (a long-term leader or a short-term mover); not ticked = it needs both"><input type="checkbox" id="lead-either"> Either RS is enough</label>
+        <label class="tgr-f" title="Only stocks with an RS 1-3M at or over this (the stock's 1- and 3-month moves against every stock, without the 6 months of the RS: a stock turning up off its lows ranks high here before its RS does). Empty = any">RS 1-3M ≥ <input class="tgr-num" type="number" inputmode="numeric" step="1" min="1" max="99" id="lead-rs13" aria-label="Minimum RS 1-3M"></label>
+        <label class="tgr-f" title="With two or three RS boxes filled: ticked = a stock passes when ANY one of them is met (a long-term leader or a short-term mover); not ticked = it needs all of them"><input type="checkbox" id="lead-either"> Either RS is enough</label>
         <label class="tgr-f" title="Only stocks with a 20-day ADR at or over this. Empty = any ADR">ADR ≥ <input class="tgr-num" type="number" inputmode="decimal" step="0.5" min="0" id="lead-adr" aria-label="Minimum ADR, %"> %</label>
         <label class="tgr-f" title="Leave out a stock tagged Laggard inside its theme or sub-theme, even with a high RS (ZS next to NTSK and PANW)"><input type="checkbox" id="lead-nolag"> Hide laggards</label>
       </div>
       <p class="tgr-note" id="lead-note"></p>
-      <details class="tgr-legend tgr-more" data-key="lead"><summary>What this list is</summary><p class="tgr-note">Your leaders list (Dec 26 2026): the best stocks of the best themes in one place, so you don't open the themes one by one. It takes the themes ranked ★ Top or Strong after the last close (or the best 10 / 20 / 30 / 50 by rank, or every theme), and from each theme, or each sub-theme where it has them, the stocks that pass your boxes, 2, 3, 5 or all of them: its leaders first (Top leader, Leader), then the highest RS. A stock under a cash takeover (tagged "bought out") is never on it. Two RS boxes: the regular RS (1, 3 and 6 months) and the short-term RS 1W-1M; fill one or both, and tick "Either RS is enough" to take a stock that meets one of the two. A stock in two themes shows once, under the better-ranked one. <b>Role</b> is its place inside its theme or sub-theme (Top leader, Leader, Follower, Mid level, Laggard: the Groups tab's tags). Only stocks that pass the theme lists' liquidity ($700M+ market cap, $20M+ a day, 700K+ shares or 500K+ at $50M+ a day). It follows the ranks, so it changes after each close. View only: no alert and no other list reads it.</p></details>
+      <details class="tgr-legend tgr-more" data-key="lead"><summary>What this list is</summary><p class="tgr-note">Your leaders list (Dec 26 2026): the best stocks of the best themes in one place, so you don't open the themes one by one. It takes the themes ranked ★ Top or Strong after the last close (or the best 10 / 20 / 30 / 50 by rank, or every theme), and from each theme, or each sub-theme where it has them, the stocks that pass your boxes, 2, 3, 5 or all of them: its leaders first (Top leader, Leader), then the highest RS. "Max per theme" caps a whole theme, its sub-themes together (Cybersecurity has five: 2 each made 10): its leaders first, then the highest RS; empty = no cap. A stock under a cash takeover (tagged "bought out") is never on it. Three RS boxes: the regular RS (1, 3 and 6 months), the short-term RS 1W-1M, and RS 1-3M (1 and 3 months, without the 6: FRVO, up 84% in a month but down 47% on 6 months, is 67 on the RS and 95 here); fill any of them, and tick "Either RS is enough" to take a stock that meets one of them. A stock in two themes shows once, under the better-ranked one. <b>Role</b> is its place inside its theme or sub-theme (Top leader, Leader, Follower, Mid level, Laggard: the Groups tab's tags). Only stocks that pass the theme lists' liquidity ($700M+ market cap, $20M+ a day, 700K+ shares or 500K+ at $50M+ a day). It follows the ranks, so it changes after each close. View only: no alert and no other list reads it.</p></details>
       <div class="tgr-scroll tall">
         <table class="tgr-table" id="lead-table">
           <thead><tr>
             <th><button class="tgr-th" data-sort="symbol">Ticker</button></th>
             <th class="num"><button class="tgr-th" data-sort="rs" title="RS 1-99: its own 1-, 3- and 6-month moves against every stock (99 = best)">RS</button></th>
             <th class="num"><button class="tgr-th" data-sort="rsw" title="The short-term RS: its 1-week and 1-month moves against every stock">RS 1W-1M</button></th>
+            <th class="num"><button class="tgr-th" data-sort="rs13" title="RS 1-3M: its 1- and 3-month moves against every stock, without the 6 months">RS 1-3M</button></th>
             <th><button class="tgr-th" data-sort="theme">Theme</button></th>
             <th><button class="tgr-th" data-sort="sub">Sub-theme</button></th>
             <th><button class="tgr-th" data-sort="ord" title="The theme's rank among the themes after the last close. Tap to put the list back in rank order">Theme rank</button></th>
@@ -2452,6 +2455,7 @@ defCalc('industry_perf', {
   const GR_LEAD_MIN = 5;
   /* RS (market rank 1-99) for every stock, from the evening scan (launch.json group_rank.rs) */
   const ldocRSW = () => { const d = st('launch').status === 'ok' && st('launch').data ? st('launch').data.group_rank : null; return (d && d.rs_week) || {}; };
+  const ldocRS13 = () => { const d = st('launch').status === 'ok' && st('launch').data ? st('launch').data.group_rank : null; return (d && d.rs_13) || {}; };   /* RS 1-3M: the 1- and 3-month moves alone (Dec 26 2026) */
   const ldocRS = () => { const d = st('launch').status === 'ok' && st('launch').data ? st('launch').data.group_rank : null; return (d && d.rs) || {}; };
 
   const grTitle = (g) => !g ? 'No rank: fewer than 3 stocks with 6 months of data, or not in tonight\'s scan' :
@@ -4761,39 +4765,49 @@ defCalc('industry_perf', {
      show ticker, rs then group belongs too, gorup rankg, leader/follower"): the best RS stocks of the leading themes, a few a
      theme or sub-theme, from the last close's ranks (launch.json group_rank: rows, subs, rs, rs_week). The boxes are kept in
      this browser. View only: no alert, list or filter reads it. */
-  const LEADK = 'radar-leaders', LEAD0 = { themes: 'tier', per: 3, rs: 80, rsw: '', either: false, adr: '', nolag: false };
+  const LEADK = 'radar-leaders', LEAD0 = { themes: 'tier', per: 3, tmax: '', rs: 80, rsw: '', rs13: '', either: false, adr: '', nolag: false };
   let LEADV = (() => { try { return Object.assign({}, LEAD0, JSON.parse(localStorage.getItem(LEADK) || '{}')); } catch (e) { return Object.assign({}, LEAD0); } })();
   const LEAD_ROLES = ['Top leader', 'Leader', 'Follower', 'Mid level', 'Laggard'];
   const lead2 = (role) => (role === 'Top leader' ? 0 : role === 'Leader' ? 1 : 2);
   const leadRows = () => {
     const L = st('launch').status === 'ok' ? st('launch').data : null, GR = L && L.group_rank;
     if (!GR || !GR.rows) return null;
-    const rs = GR.rs || {}, rsw = GR.rs_week || {}, v = LEADV, nT = Number(v.themes);
+    const rs = GR.rs || {}, rsw = GR.rs_week || {}, rs13 = GR.rs_13 || {}, v = LEADV, nT = Number(v.themes);
     const themes = GR.rows.filter((r) => r.kind === 'theme' && (v.themes === 'all' ? true : v.themes === 'tier' ? !!r.tier : v.themes === 'top' ? r.tier === 'Top' : r.rank <= nT)).sort((a, c) => a.rank - c.rank);
     const minRs = num(v.rs), minRsw = num(v.rsw), minAdr = num(v.adr), per = Number(v.per) || 3, seen = new Set(), out = [];
     /* your two RS boxes: both must pass, or either one when "Either RS is enough" is ticked (the user, Dec 26 2026: "i can choose
        what rs i choose short term or regular"; LSCC regular 98 in a low-ranked theme, XE regular 29 but 98 on the short one) */
-    const rsOk = (c) => { const a = minRs === null || c.rs >= minRs, b = minRsw === null || (c.rsw ?? -1) >= minRsw; return v.either && minRs !== null && minRsw !== null ? (c.rs >= minRs || (c.rsw ?? -1) >= minRsw) : a && b; };
+    /* + RS 1-3M, the third box (the user, Dec 26 2026): with "Either" ticked any one of the filled boxes is enough, else all of them */
+    const minRs13 = num(v.rs13);
+    const rsOk = (c) => { const t = [[minRs, c.rs], [minRsw, c.rsw ?? -1], [minRs13, c.rs13 ?? -1]].filter((x) => x[0] !== null).map((x) => x[1] >= x[0]); return !t.length || (v.either && t.length > 1 ? t.some(Boolean) : t.every(Boolean)); };
     const list = (x) => String(x || '').split(' ').filter(Boolean);
+    /* your cap on a whole theme, its sub-themes together (the user, Dec 26 2026: "cybcersceurtt has sub themes then it shows 10
+       stocks. i want to be able cap each main theme as well"): empty = none. Of the theme's picks it keeps its leaders first,
+       then the highest RS, as inside a sub-theme; a stock the cap leaves out can still show under another of its themes */
+    const tmax = num(v.tmax) !== null && num(v.tmax) >= 1 ? Math.floor(num(v.tmax)) : null;
+    const best = (a, c) => lead2(a.role) - lead2(c.role) || c.rs - a.rs || (c.rsw ?? 0) - (a.rsw ?? 0);
     themes.forEach((t) => {
       const subs = t.subs && t.subs.length ? t.subs : [{ name: '', stocks: t.order_all || t.order || '', lead: t.lead, leaders: t.leaders, followers: t.followers, lag: t.lag }];
+      const got = [], mine = new Set();
       subs.forEach((sb, si) => {
         const role = new Map();
         list(sb.lag).forEach((s) => role.set(s, 'Laggard'));
         list(sb.followers).forEach((s) => role.set(s, 'Follower'));
         list(sb.leaders).forEach((s) => role.set(s, 'Leader'));
         if (sb.lead) role.set(sb.lead, 'Top leader');
-        list(sb.stocks).map((s) => { const r = SK(s), q = num(rs[s]); return r && q !== null && liquidRow(r) && !r.bought_out ? { s, r, rs: q, rsw: num(rsw[s]), role: role.get(s) || 'Mid level' } : null; })
-          .filter((c) => c && !seen.has(c.s) && rsOk(c) && (minAdr === null || (num(c.r.adr_20) ?? 0) >= minAdr) && !(v.nolag && c.role === 'Laggard'))
+        list(sb.stocks).map((s) => { const r = SK(s), q = num(rs[s]); return r && q !== null && liquidRow(r) && !r.bought_out ? { s, r, rs: q, rsw: num(rsw[s]), rs13: num(rs13[s]), role: role.get(s) || 'Mid level' } : null; })
+          .filter((c) => c && !seen.has(c.s) && !mine.has(c.s) && rsOk(c) && (minAdr === null || (num(c.r.adr_20) ?? 0) >= minAdr) && !(v.nolag && c.role === 'Laggard'))
           /* the theme's leaders first (Top leader, then Leader), then the highest RS (the user, Dec 26 2026, Ad Tech: APP, a
              Leader at RS 95, was left out behind CRTO 99 and MGNI 98) */
-          .sort((a, c) => lead2(a.role) - lead2(c.role) || c.rs - a.rs || (c.rsw ?? 0) - (a.rsw ?? 0))
+          .sort(best)
           .slice(0, per)
-          .forEach((c, k) => {
+          .forEach((c, k) => { mine.add(c.s); got.push({ c, sb, si, k }); });
+      });
+      const keep = tmax !== null && got.length > tmax ? new Set(got.map((x) => x.c).sort(best).slice(0, tmax).map((c) => c.s)) : null;
+      got.filter((x) => !keep || keep.has(x.c.s)).forEach(({ c, sb, si, k }) => {
             seen.add(c.s);
-            out.push({ symbol: c.s, tv: c.r.tv_symbol, rs: c.rs, rsw: c.rsw, theme: t.group, sub: sb.name || '', trank: t.rank, tof: t.of, tier: t.tier || '', role: c.role, rolen: LEAD_ROLES.indexOf(c.role),
+            out.push({ symbol: c.s, tv: c.r.tv_symbol, rs: c.rs, rsw: c.rsw, rs13: c.rs13, theme: t.group, sub: sb.name || '', trank: t.rank, tof: t.of, tier: t.tier || '', role: c.role, rolen: LEAD_ROLES.indexOf(c.role),
               chg_1w: num(c.r.chg_1w), chg_1m: num(c.r.chg_1m), chg_3m: num(c.r.chg_3m), adr: num(c.r.adr_20), dvol: num(c.r.dvol_20_m), price: num(c.r.price), ord: t.rank * 10000 + si * 100 + k });
-          });
       });
     });
     return { rows: out, asof: GR.asof, themes: themes.length };
@@ -4803,21 +4817,23 @@ defCalc('industry_perf', {
     $('#lead-themes').value = String(LEADV.themes); $('#lead-per').value = String(LEADV.per);
     if (document.activeElement !== $('#lead-rs')) $('#lead-rs').value = num(LEADV.rs) === null ? '' : LEADV.rs;
     if (document.activeElement !== $('#lead-rsw')) $('#lead-rsw').value = num(LEADV.rsw) === null ? '' : LEADV.rsw;
+    if (document.activeElement !== $('#lead-rs13')) $('#lead-rs13').value = num(LEADV.rs13) === null ? '' : LEADV.rs13;
     $('#lead-either').checked = !!LEADV.either;
+    if (document.activeElement !== $('#lead-tmax')) $('#lead-tmax').value = num(LEADV.tmax) === null ? '' : LEADV.tmax;
     if (document.activeElement !== $('#lead-adr')) $('#lead-adr').value = num(LEADV.adr) === null ? '' : LEADV.adr;
     $('#lead-nolag').checked = !!LEADV.nolag;
     const d = leadRows(), all = d ? d.rows : [], rows = all.filter((r) => !lq || r.symbol.includes(lq));
     $('#lead-time').textContent = d && d.asof ? 'Ranks after the ' + fDate(d.asof) + ' close' : '—';
-    $('#lead-note').textContent = !d ? 'Loading…' : rows.length + (rows.length === 1 ? ' stock' : ' stocks') + ' from ' + d.themes + (d.themes === 1 ? ' theme' : ' themes') + ': ' + ((Number(LEADV.per) || 3) >= 99 ? 'every stock' : 'up to ' + (Number(LEADV.per) || 3)) + ' in each theme or sub-theme that pass your boxes, its leaders first, then by RS. View only: no alert reads this list.';
+    $('#lead-note').textContent = !d ? 'Loading…' : rows.length + (rows.length === 1 ? ' stock' : ' stocks') + ' from ' + d.themes + (d.themes === 1 ? ' theme' : ' themes') + ': ' + ((Number(LEADV.per) || 3) >= 99 ? 'every stock' : 'up to ' + (Number(LEADV.per) || 3)) + ' in each theme or sub-theme that pass your boxes' + (num(LEADV.tmax) !== null && num(LEADV.tmax) >= 1 ? ', at most ' + Math.floor(num(LEADV.tmax)) + ' from one whole theme' : '') + ', its leaders first, then by RS. View only: no alert reads this list.';
     sortRows(T, rows, { key: 'ord', dir: 1 }, ['symbol', 'theme', 'sub'], '');
     S.leadShown = rows;
-    if (d && !rows.length) noRows(tb, 13, lq ? 'No "' + lq + '" in this list.' : 'No stock passes these boxes.');
+    if (d && !rows.length) noRows(tb, 14, lq ? 'No "' + lq + '" in this list.' : 'No stock passes these boxes.');
     rows.forEach((r) => {
       const tr = h('tr'), key = tkCell(r.symbol, r.tv, true);
       wlTags(key, r.symbol);
       const rk = h('td', 'nw', (r.tier === 'Top' ? '★ Top ' : r.tier === 'Strong' ? 'Strong ' : '') + '#' + r.trank + '/' + r.tof);
       const ro = h('td', 'nw'), chip = h('span', 'wl-tag ' + (r.role === 'Top leader' ? 'tt-full' : r.role === 'Leader' ? 'tt-new' : 'tt-none'), r.role); chip.style.marginLeft = '0'; ro.append(chip);
-      tr.append(key, h('td', 'num' + (r.rs >= 97 ? ' tgr-up' : ''), String(r.rs)), h('td', 'num', r.rsw === null ? '—' : String(r.rsw)), h('td', 'c2', r.theme), h('td', 'c2', r.sub || '—'), rk, ro,
+      tr.append(key, h('td', 'num' + (r.rs >= 97 ? ' tgr-up' : ''), String(r.rs)), h('td', 'num', r.rsw === null ? '—' : String(r.rsw)), h('td', 'num', r.rs13 === null || r.rs13 === undefined ? '—' : String(r.rs13)), h('td', 'c2', r.theme), h('td', 'c2', r.sub || '—'), rk, ro,
         h('td', 'num ' + tone(r.chg_1w), p1(r.chg_1w, true)), h('td', 'num ' + tone(r.chg_1m), p1(r.chg_1m, true)), h('td', 'num ' + tone(r.chg_3m), p1(r.chg_3m, true)),
         h('td', 'num', r.adr === null ? '—' : r.adr.toFixed(1) + '%'), h('td', 'num', r.dvol === null ? '—' : '$' + Math.round(r.dvol) + 'M'), h('td', 'num', fPrice(r.price)));
       tb.append(tr);
@@ -4826,8 +4842,10 @@ defCalc('industry_perf', {
   const leadSet = (k, val) => { LEADV[k] = val; try { localStorage.setItem(LEADK, JSON.stringify(LEADV)); } catch (err) { /* private window */ } draw(); };
   $('#lead-themes').addEventListener('change', (e) => leadSet('themes', e.target.value));
   $('#lead-per').addEventListener('change', (e) => leadSet('per', Number(e.target.value) || 3));
+  $('#lead-tmax').addEventListener('change', (e) => leadSet('tmax', e.target.value === '' ? '' : Number(e.target.value)));
   $('#lead-rs').addEventListener('change', (e) => leadSet('rs', e.target.value === '' ? '' : Number(e.target.value)));
   $('#lead-rsw').addEventListener('change', (e) => leadSet('rsw', e.target.value === '' ? '' : Number(e.target.value)));
+  $('#lead-rs13').addEventListener('change', (e) => leadSet('rs13', e.target.value === '' ? '' : Number(e.target.value)));
   $('#lead-either').addEventListener('change', (e) => leadSet('either', e.target.checked));
   $('#lead-adr').addEventListener('change', (e) => leadSet('adr', e.target.value === '' ? '' : Number(e.target.value)));
   $('#lead-nolag').addEventListener('change', (e) => leadSet('nolag', e.target.checked));
@@ -8174,6 +8192,7 @@ defCalc('industry_perf', {
     ['grank', 'Group rank', 'Rank & trend', 'Its best group\'s rank (★ Top = top 3%, Strong = 3-10%) and its place in the group', ['grank'], (s) => { const g = grBest(s); return cNode(g ? g.pct : null, grStockCell(g, s, false)); }],
     ['rs', 'RS', 'Rank & trend', 'Market rank 1-99 after the last close', ['rs', 'rs_now'], (s) => { const v = num(ldocRS()[s]); return cNum(v, v === null ? '—' : String(v)); }],
     ['rsw', 'RS 1W-1M', 'Rank & trend', 'Short-term market rank 1-99 after the last close: the stock\'s own 1-week and 1-month moves against every stock (RS next to it is the 1/3/6-month one)', ['rsw'], (s) => { const v = num(ldocRSW()[s]); return cNum(v, v === null ? '—' : String(v)); }],
+    ['rs13', 'RS 1-3M', 'Rank & trend', 'Market rank 1-99 after the last close on the stock\'s 1- and 3-month moves alone, without the 6 months of the RS (the user, Dec 26 2026: FRVO +84% in a month, RS 67 on a 6 months of -47%, RS 1-3M 95)', ['rs13'], (s) => { const v = num(ldocRS13()[s]); return cNum(v, v === null ? '—' : String(v)); }],
     ['gheat', 'Heating up', 'Rank & trend', 'The heat of its best group, 1-99: the group\'s median 1-week move and its breadth against the other groups of its kind. 🔥 = heat 90+ with 60%+ of its stocks up', ['gheat'], (s) => { const g = grBest(s), v = g && g.heat ? g.heat : null; return cNode(v, grHeatCell(g)); }],
     ['stars', 'Stars (launch)', 'Rank & trend', '★★ / ★ / ⚠ skip for a launch today, from the last close', ['stars'], (s) => { const x = launchStars(s); return cNode(x ? x.n : null, starCell(x)); }],
     ['earn', 'Earnings date', 'Earnings', 'When it reports this week (the Earnings tab)', ['earn'], (s) => { const e = EK(s); if (!e) return cTxt(null); const t = new Date(e.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' }) + ' ' + ({ bmo: 'AM', amc: 'PM', dmh: 'day' }[e.when] || '?'); return cell(e.date + (e.when === 'amc' ? 'b' : 'a'), t, 'nw', 'Reports ' + fDate(e.date) + ' ' + (ER_WHEN[e.when] || '')); }],
