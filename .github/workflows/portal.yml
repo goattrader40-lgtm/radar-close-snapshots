@@ -1,0 +1,50 @@
+# The portal's second home: copies docs/ (the portal page only) to the user's Cloudflare Pages project, where a login
+# sits in front of it. The project's name and address are kept in secrets and never written in this repo or in a log.
+# Needs three secrets: CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN (permission: Cloudflare Pages - Edit) and
+# PORTAL_PROJECT (the project's name). Without them the job does nothing and stays green.
+name: Portal upload
+
+on:
+  push:
+    branches: [main, claude/cool-cray-fvgjqi]   # the second one is the test branch of the session that built this: drop it at go live
+    paths: [docs/**, .github/workflows/portal.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portal-upload
+  cancel-in-progress: true
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      PORTAL_PROJECT: ${{ secrets.PORTAL_PROJECT }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Are the three secrets there?
+        id: setup
+        run: |
+          if [ -n "$CLOUDFLARE_ACCOUNT_ID" ] && [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$PORTAL_PROJECT" ]; then
+            echo "ready=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=0" >> "$GITHUB_OUTPUT"; echo "::notice::Not set up yet: nothing uploaded."
+          fi
+      - name: Make the project (first run only)
+        if: steps.setup.outputs.ready == '1'
+        run: npx --yes wrangler@4 pages project create "$PORTAL_PROJECT" --production-branch main > /dev/null 2>&1 || true
+      - name: Upload the portal page
+        if: steps.setup.outputs.ready == '1'
+        run: |
+          # quiet on purpose: the output names the address
+          if npx --yes wrangler@4 pages deploy docs --project-name "$PORTAL_PROJECT" --branch main --commit-dirty=true > /tmp/up.log 2>&1; then
+            echo "Uploaded."
+          else
+            grep -i -E "error|denied|not found|invalid|auth" /tmp/up.log | sed -E "s/$PORTAL_PROJECT/<project>/g; s#https?://[^ ]+#<address>#g" | head -20
+            exit 1
+          fi
