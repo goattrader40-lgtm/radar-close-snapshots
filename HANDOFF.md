@@ -323,6 +323,13 @@ alone.
   so no reclaim start): "a big move the day after a small reclaim" was offered as a rule to test, not answered. The
   Pre-market scanner already filters "Above 50-day EMA" (tick box) and "Pre vs 21" >= 0 (+ Filter); a tick box for the
   21 EMA was offered.
+- **RS on 1 and 3 months only, measured, no change** (the user, Dec 26: "why frvo rating lscc rating shows low even
+  though their 1month advancement is really really good", "what changes in our top 100 stocks if we ignore 6month only
+  consider 1-3 months"): FRVO RS 67 (1M +84%, 3M +14%, 6M -47%; RS 1W-1M 56 on a -4.4% week), LSCC RS 98 (its theme
+  Small-cap Chips & Chip IP is #78/121). The radar's RS rebuilt from Yahoo closes (1,961 of 1,963 the same number),
+  then without the 6 months: of the top 100, 75 stay, 25 leave (RS 95-97 -> 91-94: PLTR, NET, ANET, GTLB, MRNA, DUOL,
+  OKTA, ANF ...), 25 come in (FRVO 67 -> 95, QNT 84 -> 98, UTI 75 -> 98, LINC 67 -> 95, MOD, XENE, EXTR ...). An "RS
+  1-3M" box on LEADERS was offered, not answered.
 - **Not approved**: #1 (quiet leg 2+ / BACK ON: needs the 2-year check, ask first), #3 (news grade), #6 (read-through).
 - **First to check**: Mon Dec 28: a gob3 alert's price over its high; the evening's codegrade_results.json on radar-data;
   news_seen-2026-12-28.json on radar-data after the 8:05 run (and `python3 tools/newsday.py SYM`); a warned
