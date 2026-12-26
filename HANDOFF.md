@@ -145,9 +145,9 @@ alone.
   ADR 4% list rule, not said by the user. RS stays as it is (the user asked "keep it or chang eit we already have 1w
   rs and our regular rs": the regular 1/3/6-month RS and RS 1W-1M cover both ends). No "Waking up" tag: the 🔥 Heating
   up sign is the same idea on one week (the user's point).
-- **TEST ONLY, waiting for the user's go: point 5, ONE COMPANY, ONE COUNT, with cable kept ranked** (the user: "5#do it";
+- **LIVE (the user: "5# put live"; Sat Dec 26 about 2:26 PM ET; main d40b272): point 5, ONE COMPANY, ONE COUNT, with cable kept ranked** (the user: "5#do it";
   then on the cable group losing its rank: "do you think it makes sense to go awya the strong sub theme?" -> Claude: no;
-  "5#ok"). Session branch claude/optimistic-fermi-lqq7yy (main + one commit). radar/share_classes.json (24 companies
+  "5#ok"). radar/share_classes.json (24 companies
   with 2-3 tickers; the busiest ticker by 20-day $ volume stands for the company in the co-movement test, the counts
   and the ranks; the other follows it: stocks.json class_of, the same group and themes, its own RS);
   radar/pipeline.py CLASS_OF; scanner/launch.py group_rank / rank_history skip class_of rows in the counts;
@@ -158,17 +158,33 @@ alone.
   take their company's themes / group; NKE and ONON join Apparel & Luxury Goods by the test, EVER Online Marketplaces &
   Listings; Launches the same 174 rows and grades, one tag (SLDE loses "Strong" at its launch); tiers, 3-SETUPS, start
   days identical; no RS moves 2+ points. Without keep_ranked the first dry run dropped the cable group (told to the user).
-- **Offered, waiting for the user**: point 4 = rank themes and groups on 3 months 60% / 1 month 40% (the user's idea:
-  "dont you think month3 then 1 month would be better ranking?"; Claude's "best of three" was turned down: Quantum #3
-  on a one-month bounce), 6 months out of the rank. Estimates told as tables (Dec 24 close, of 121): E-commerce #9 -> #4
-  (Strong -> Top), Power & Grid Contractors #30 -> #6 and AI Power #21 -> #7 (Strong), Medtech #4 -> #8 (Top -> Strong),
-  Defense Tech & Drones #27 -> #13 (Strong), Fintech & Payments loses Strong, Small-cap Chips #78 -> #71. Needs the
-  History test first (ask: "4# do you recommend doing it?" was being answered at this point). **A LEADERS list** (the
-  user's "task1#": the top 20-40 names, the top RS stocks of the ★ Top / Strong themes, 2-3 a theme or sub-theme, with
-  filters and a TradingView export): proposal being written; a preview on the live data gave 47 names, 31 with RS 90+.
-- **Open / next**: the user's go for point 5; the History test and the build of point 4; the LEADERS list. First things
-  to check: Mon Dec 28's evening build keeps the 122 themes, the "own" names and the new industry lists; the follower
-  alerts of the first live session read real peers.
+  - **Checked live** (about 2:40 PM ET): stocks.json 19:29 UTC = the dry run for every stock (themes, group, home,
+    class_of); launch.json 19:40 UTC = the dry run's 174 rows field for field, the same ranks, tiers and counts: cable
+    #3/213 on 4 companies, "Entertainment" no longer a group, CHTR's Dec 8 tag "Strong #8/213 Telecom: Cable & Broadband
+    (industry)". The first Launches rebuild was cancelled by the user's own Up days rule save from the portal (2:31 PM:
+    up 4%, Vol 1x, 20% over the 52-week low, ADR 5%); it was started again. Workbook: the row "One company, one count".
+- **TEST ONLY (the user: "4#do it... task1 # do it.."; session branch claude/optimistic-fermi-lqq7yy = main d40b272 + two
+  commits)**:
+  - **Point 4: the group rank on 3 months 60% / 1 month 40%** (the user's idea: "dont you think month3 then 1 month would
+    be better ranking?"; Claude's "best of three" was turned down: Quantum #3 on a one-month bounce). scanner/launch.py
+    GR_W = (0.4, 0.6, 0.0) and _wmean in group_rank and rank_history; the stocks' RS keeps the 1/3/6-month average (the
+    user: keep it). Estimates told as tables (Dec 24 close, of 121): E-commerce #9 -> #4 (Strong -> Top), Power & Grid
+    Contractors #30 -> #6 and AI Power #21 -> #7 (Strong), Medtech #4 -> #8 (Top -> Strong), Defense Tech & Drones #27 ->
+    #13 (Strong), Fintech & Payments loses Strong, Small-cap Chips #78 -> #71. The History test (radar-tools `launchbt`)
+    was run on main and on the branch after point 5 went live: the comparison of by_tier (launches in a Top / Strong
+    group) is what the user is waiting for. Not done for a go live: the workbook row, the portal's legend ("Score").
+  - **LEADERS list** (the user's "task1#": "list of top 20-40 names across the board, top rs rating in good (strop or
+    top) theme stocks max 2-3 names each theme/sub theme ... i can able to filter them (by their adr and etc) ... export
+    them to tradingview, it would show ticker,rs then group belongs too,gorup rankg.leader/follower"). docs/index.html
+    only: a list on the Watchlist tab next to TREND (card #lead-card, leadRows / drawLeaders): themes ★ Top + Strong (or
+    Top only, or the best 10 / 20 / 30), the top 2 / 3 / 5 by RS a theme or sub-theme, boxes RS ≥ (80), ADR ≥, Hide
+    laggards, kept in the browser (radar-leaders); columns RS, RS 1W-1M, theme, sub-theme, theme rank, role, 1W / 1M / 3M,
+    ADR, $ a day, price; Download for TradingView with one section a theme. View only. Workbook row "LEADERS list".
+    Playwright on the live files: 40 names from 7 themes; RS 90+ with ADR 4%+ and no laggards 24; the download reads
+    "###Ad Tech (Top #1)" then the tickers; the other lists draw; no page errors.
+- **Open / next**: the user's go for point 4 (after the History test's table) and for the LEADERS list. First things to
+  check: Mon Dec 28's evening build keeps the 122 themes, the "own" names, the new industry lists, the 25 second share
+  classes and cable's rank; the follower alerts of the first live session read real peers.
 
 ## Status at the end of the session "Radar: full review (Dec 26)" (Sat Dec 26 2026; session_01PkbDam6Xe7CEfzVbZC4akV)
 
