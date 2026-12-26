@@ -86,7 +86,11 @@ T = [
  ("Software", "Vertical & Financial Software", "IGV", "FDS MORN APPF QTWO BLKB VEEV PRGS AGYS PHR SSNC"),
  ("Internet", "Internet Platforms", "FDN", "UBER DASH ABNB BKNG EXPE LYFT"),
  ("Internet", "China Internet", "KWEB", "BABA JD PDD TCOM BILI TME BEKE VIPS"),
- ("Internet", "Telecom", "IYZ", "T VZ TMUS"),
+ # Dec 25 2026 (the user, CHTR: "it doesnt show under any theme at all", "you can have sub theme as we do have for others so we
+ # can closely watch"): the Canadian carriers and the US cable companies on the theme's own list, not held to the 0.6 of an add
+ # (120 sessions to Dec 18: VZ 0.77 CMCSA 0.76 T 0.73 BCE 0.73 RCI 0.68 TMUS 0.66 CHTR 0.57); its sub-themes Carriers / Cable &
+ # broadband: radar/theme_lines.json. Not added: the Liberty companies (the theme's strength 0.56 -> 0.47), TU (0.35)
+ ("Internet", "Telecom", "IYZ", "T VZ TMUS BCE RCI CMCSA CHTR"),
  ("Financials", "Crypto & Digital Assets", "IBIT BITQ", "COIN HOOD MSTR CRCL BMNR BLSH ASST BTGO XXI"),
  ("Financials", "Fintech & Payments", "FINX ARKF IPAY", "V MA PYPL FISV FIS TOST GPN"),
  # Dec 3 2026 (the user: 'check other industries ... good adr ones, see what we have missed', 'all do it'): packs among the

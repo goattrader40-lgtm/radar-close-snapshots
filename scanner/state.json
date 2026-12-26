@@ -1367,14 +1367,6 @@
     "section": "2026-11-06",
     "why": "+6.4%, rel vol 1.6"
    },
-   "ADPT": {
-    "added": "2026-12-16",
-    "first_day": "2026-11-06",
-    "low": 26.54,
-    "promoted": true,
-    "section": "2026-12-16",
-    "why": "+7.5%, rel vol 1.0"
-   },
    "AGLT": {
     "added": "2026-12-18",
     "first_day": "2026-12-11",
@@ -1383,85 +1375,13 @@
     "section": "2026-12-18",
     "why": "+6.0%, rel vol 3.9"
    },
-   "AKAM": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-03",
-    "low": 97.07,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+6.0%, rel vol 1.4"
-   },
-   "ALGM": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 31.96,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+13.3%, rel vol 1.4"
-   },
-   "ALH": {
-    "added": "2026-11-23",
-    "first_day": "2026-11-23",
-    "low": 24.48,
-    "promoted": false,
-    "section": "2026-11-23",
-    "why": "+6.1%, rel vol 2.3"
-   },
-   "ALKS": {
-    "added": "2026-12-11",
-    "first_day": "2026-11-24",
-    "low": 46.065,
-    "promoted": true,
-    "section": "2026-12-11",
-    "why": "+5.6%, rel vol 2.2"
-   },
-   "ALMR": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-16",
-    "low": 28.91,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+10.2%, rel vol 1.6"
-   },
-   "AMLX": {
-    "added": "2026-12-15",
-    "first_day": "2026-11-24",
-    "low": 27.57,
-    "promoted": true,
-    "section": "2026-12-15",
-    "why": "+5.8%, rel vol 1.1"
-   },
    "AMPL": {
-    "added": "2026-12-08",
+    "added": "2026-12-01",
     "first_day": "2026-10-21",
     "low": 15.655,
     "promoted": true,
-    "section": "2026-12-08",
-    "why": "+4.5%, rel vol 1.2"
-   },
-   "ANET": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-16",
-    "low": 194.45,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+7.6%, rel vol 1.1"
-   },
-   "ANF": {
-    "added": "2026-11-27",
-    "first_day": "2026-11-25",
-    "low": 164.5,
-    "promoted": true,
-    "section": "2026-11-27",
-    "why": "+4.2%, rel vol 1.1"
-   },
-   "ANRO": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-14",
-    "low": 29.96,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+5.6%, rel vol 1.3"
+    "section": "2026-12-01",
+    "why": "+10.9%, rel vol 2.2"
    },
    "APP": {
     "added": "2026-12-18",
@@ -1470,30 +1390,6 @@
     "promoted": false,
     "section": "2026-12-18",
     "why": "+9.2%, rel vol 2.5"
-   },
-   "APPN": {
-    "added": "2026-12-08",
-    "first_day": "2026-12-08",
-    "low": 53.94,
-    "promoted": true,
-    "section": "2026-12-08",
-    "why": "+5.7%, rel vol 1.0"
-   },
-   "ARDT": {
-    "added": "2026-11-20",
-    "first_day": "2026-11-20",
-    "low": 14.3501,
-    "promoted": true,
-    "section": "2026-11-20",
-    "why": "+4.0%, rel vol 1.2"
-   },
-   "ARQT": {
-    "added": "2026-12-11",
-    "first_day": "2026-12-11",
-    "low": 29.46,
-    "promoted": true,
-    "section": "2026-12-11",
-    "why": "+9.0%, rel vol 1.6"
    },
    "ARXS": {
     "added": "2026-12-08",
@@ -1511,46 +1407,6 @@
     "section": "2026-12-18",
     "why": "+9.1%, rel vol 3.9"
    },
-   "ATRC": {
-    "added": "2026-12-04",
-    "first_day": "2026-12-04",
-    "low": 55.35,
-    "promoted": true,
-    "section": "2026-12-04",
-    "why": "+23.9%, rel vol 3.5"
-   },
-   "AVAV": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 123.5767,
-    "promoted": false,
-    "section": "2026-12-17",
-    "why": "+8.5%, rel vol 1.0"
-   },
-   "AVEX": {
-    "added": "2026-12-22",
-    "first_day": "2026-12-22",
-    "low": 18.88,
-    "promoted": false,
-    "section": "2026-12-22",
-    "why": "+9.2%, rel vol 1.5"
-   },
-   "AVGO": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 368.0,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+7.9%, rel vol 1.2"
-   },
-   "AVPT": {
-    "added": "2026-12-16",
-    "first_day": "2026-12-16",
-    "low": 17.82,
-    "promoted": false,
-    "section": "2026-12-16",
-    "why": "+4.7%, rel vol 1.3"
-   },
    "AXGN": {
     "added": "2026-11-11",
     "first_day": "2026-11-11",
@@ -1567,245 +1423,37 @@
     "section": "2026-12-18",
     "why": "+6.3%, rel vol 2.1"
    },
-   "AZTA": {
-    "added": "2026-11-13",
-    "first_day": "2026-11-13",
-    "low": 43.15,
-    "promoted": true,
-    "section": "2026-11-13",
-    "why": "+4.1%, rel vol 1.1"
-   },
-   "BAH": {
-    "added": "2026-12-04",
-    "first_day": "2026-12-03",
-    "low": 89.83,
-    "promoted": false,
-    "section": "2026-12-04",
-    "why": "+4.5%, rel vol 2.3"
-   },
    "BB": {
-    "added": "2026-12-21",
+    "added": "2026-12-18",
     "first_day": "2026-12-01",
     "low": 9.5,
     "promoted": true,
-    "section": "2026-12-21",
-    "why": "+5.3%, rel vol 1.3"
-   },
-   "BBIO": {
-    "added": "2026-11-25",
-    "first_day": "2026-11-24",
-    "low": 80.28,
-    "promoted": true,
-    "section": "2026-11-25",
-    "why": "+4.6%, rel vol 1.3"
+    "section": "2026-12-18",
+    "why": "+8.6%, rel vol 5.0"
    },
    "BBNX": {
-    "added": "2026-12-15",
+    "added": "2026-12-14",
     "first_day": "2026-12-11",
     "low": 17.9475,
     "promoted": true,
-    "section": "2026-12-15",
-    "why": "+11.1%, rel vol 1.7"
-   },
-   "BILL": {
-    "added": "2026-11-17",
-    "first_day": "2026-11-04",
-    "low": 50.27,
-    "promoted": true,
-    "section": "2026-11-17",
-    "why": "+12.6%, rel vol 6.6"
-   },
-   "BIP": {
-    "added": "2026-11-30",
-    "first_day": "2026-11-30",
-    "low": 44.78,
-    "promoted": true,
-    "section": "2026-11-30",
-    "why": "+5.7%, rel vol 3.0"
-   },
-   "BLMN": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 9.57,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+6.6%, rel vol 1.1"
-   },
-   "BMRN": {
-    "added": "2026-11-24",
-    "first_day": "2026-11-24",
-    "low": 62.785,
-    "promoted": true,
-    "section": "2026-11-24",
-    "why": "+6.0%, rel vol 2.3"
+    "section": "2026-12-14",
+    "why": "+5.0%, rel vol 2.0"
    },
    "BRBR": {
-    "added": "2026-11-23",
+    "added": "2026-11-19",
     "first_day": "2026-11-17",
     "low": 10.3,
     "promoted": true,
-    "section": "2026-11-23",
-    "why": "+4.5%, rel vol 1.2"
-   },
-   "BRVE": {
-    "added": "2026-12-16",
-    "first_day": "2026-12-16",
-    "low": 30.13,
-    "promoted": true,
-    "section": "2026-12-16",
-    "why": "+10.4%, rel vol 1.1"
-   },
-   "BRZE": {
-    "added": "2026-10-15",
-    "first_day": "2026-10-07",
-    "low": 26.16,
-    "promoted": true,
-    "section": "2026-10-15",
-    "why": "+7.5%, rel vol 1.1"
-   },
-   "CART": {
-    "added": "2026-10-26",
-    "first_day": "2026-10-26",
-    "low": 52.61,
-    "promoted": true,
-    "section": "2026-10-26",
-    "why": "+7.9%, rel vol 7.2"
-   },
-   "CBRS": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-16",
-    "low": 117.918,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+10.9%, rel vol 1.3"
-   },
-   "CDNA": {
-    "added": "2026-12-16",
-    "first_day": "2026-12-02",
-    "low": 77.76,
-    "promoted": true,
-    "section": "2026-12-16",
-    "why": "+7.0%, rel vol 1.6"
-   },
-   "CDW": {
-    "added": "2026-11-04",
-    "first_day": "2026-11-04",
-    "low": 155.0,
-    "promoted": true,
-    "section": "2026-11-04",
-    "why": "+12.7%, rel vol 2.2"
-   },
-   "CELH": {
-    "added": "2026-12-07",
-    "first_day": "2026-11-30",
-    "low": 29.71,
-    "promoted": true,
-    "section": "2026-12-07",
-    "why": "+5.5%, rel vol 1.2"
-   },
-   "CERT": {
-    "added": "2026-12-16",
-    "first_day": "2026-12-16",
-    "low": 10.06,
-    "promoted": true,
-    "section": "2026-12-16",
-    "why": "+9.9%, rel vol 1.2"
-   },
-   "CHKP": {
-    "added": "2026-12-03",
-    "first_day": "2026-12-03",
-    "low": 163.75,
-    "promoted": false,
-    "section": "2026-12-03",
-    "why": "+8.3%, rel vol 1.8"
-   },
-   "CHTR": {
-    "added": "2026-12-18",
-    "first_day": "2026-11-10",
-    "low": 117.67,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+6.2%, rel vol 1.5"
-   },
-   "CHWY": {
-    "added": "2026-12-21",
-    "first_day": "2026-12-21",
-    "low": 26.16,
-    "promoted": true,
-    "section": "2026-12-21",
-    "why": "+6.8%, rel vol 1.1"
-   },
-   "CHYM": {
-    "added": "2026-11-04",
-    "first_day": "2026-11-04",
-    "low": 28.96,
-    "promoted": true,
-    "section": "2026-11-04",
-    "why": "+5.9%, rel vol 2.0"
-   },
-   "CLF": {
-    "added": "2026-12-21",
-    "first_day": "2026-12-18",
-    "low": 10.86,
-    "promoted": true,
-    "section": "2026-12-21",
-    "why": "+5.0%, rel vol 1.3"
-   },
-   "CMPS": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 9.85,
-    "promoted": false,
-    "section": "2026-12-17",
-    "why": "+16.6%, rel vol 1.8"
+    "section": "2026-11-19",
+    "why": "+10.6%, rel vol 2.9"
    },
    "CRTO": {
-    "added": "2026-12-11",
+    "added": "2026-12-08",
     "first_day": "2026-12-07",
     "low": 19.76,
     "promoted": true,
-    "section": "2026-12-11",
-    "why": "+7.9%, rel vol 1.3"
-   },
-   "CRWD": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-18",
-    "low": 246.86,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+5.8%, rel vol 1.8"
-   },
-   "CRWV": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-18",
-    "low": 50.435,
-    "promoted": false,
-    "section": "2026-12-18",
-    "why": "+7.6%, rel vol 1.6"
-   },
-   "CSCO": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-03",
-    "low": 104.93,
-    "promoted": false,
-    "section": "2026-12-18",
-    "why": "+4.6%, rel vol 2.9"
-   },
-   "CVNA": {
-    "added": "2026-12-11",
-    "first_day": "2026-12-11",
-    "low": 76.08,
-    "promoted": true,
-    "section": "2026-12-11",
-    "why": "+5.0%, rel vol 1.5"
-   },
-   "DFTX": {
-    "added": "2026-12-16",
-    "first_day": "2026-12-16",
-    "low": 32.84,
-    "promoted": true,
-    "section": "2026-12-16",
-    "why": "+7.0%, rel vol 1.1"
+    "section": "2026-12-08",
+    "why": "+8.7%, rel vol 3.4"
    },
    "DMRA": {
     "added": "2026-12-17",
@@ -1822,14 +1470,6 @@
     "section": "2026-11-09",
     "why": "+9.6%, rel vol 1.1"
    },
-   "DNLI": {
-    "added": "2026-11-24",
-    "first_day": "2026-11-24",
-    "low": 19.725,
-    "promoted": true,
-    "section": "2026-11-24",
-    "why": "+7.3%, rel vol 1.0"
-   },
    "DNTH": {
     "added": "2026-12-11",
     "first_day": "2026-12-11",
@@ -1838,133 +1478,21 @@
     "section": "2026-12-11",
     "why": "+6.6%, rel vol 2.2"
    },
-   "DPC": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 35.405,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+4.9%, rel vol 1.0"
-   },
-   "DUOL": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 165.17,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+4.7%, rel vol 1.5"
-   },
-   "DXC": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 13.485,
-    "promoted": false,
-    "section": "2026-12-17",
-    "why": "+6.6%, rel vol 1.2"
-   },
-   "DYN": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-09",
-    "low": 17.42,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+4.7%, rel vol 1.4"
-   },
-   "ELAN": {
-    "added": "2026-11-09",
-    "first_day": "2026-11-06",
-    "low": 23.97,
-    "promoted": true,
-    "section": "2026-11-09",
-    "why": "+4.3%, rel vol 1.3"
-   },
-   "ELVN": {
-    "added": "2026-12-02",
-    "first_day": "2026-11-24",
-    "low": 48.43,
-    "promoted": true,
-    "section": "2026-12-02",
-    "why": "+8.5%, rel vol 1.6"
-   },
    "ENOV": {
-    "added": "2026-12-16",
+    "added": "2026-11-04",
     "first_day": "2026-11-04",
     "low": 21.77,
     "promoted": true,
-    "section": "2026-12-16",
-    "why": "+6.7%, rel vol 1.4"
-   },
-   "EPAM": {
-    "added": "2026-10-30",
-    "first_day": "2026-10-15",
-    "low": 115.97,
-    "promoted": true,
-    "section": "2026-10-30",
-    "why": "+4.3%, rel vol 1.3"
-   },
-   "EQPT": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 16.96,
-    "promoted": false,
-    "section": "2026-12-17",
-    "why": "+9.6%, rel vol 1.2"
-   },
-   "ERAS": {
-    "added": "2026-11-24",
-    "first_day": "2026-11-24",
-    "low": 13.89,
-    "promoted": true,
-    "section": "2026-11-24",
-    "why": "+14.0%, rel vol 1.8"
-   },
-   "EVER": {
-    "added": "2026-11-30",
-    "first_day": "2026-11-30",
-    "low": 26.96,
-    "promoted": true,
-    "section": "2026-11-30",
-    "why": "+4.9%, rel vol 1.0"
+    "section": "2026-11-04",
+    "why": "+16.9%, rel vol 2.5"
    },
    "EXTR": {
-    "added": "2026-12-17",
+    "added": "2026-12-08",
     "first_day": "2026-11-06",
     "low": 23.5,
     "promoted": true,
-    "section": "2026-12-17",
-    "why": "+8.7%, rel vol 1.6"
-   },
-   "FFIV": {
-    "added": "2026-12-16",
-    "first_day": "2026-12-15",
-    "low": 385.71,
-    "promoted": false,
-    "section": "2026-12-16",
-    "why": "+6.4%, rel vol 1.9"
-   },
-   "FLEX": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 84.11,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+7.0%, rel vol 1.4"
-   },
-   "FLYW": {
-    "added": "2026-12-04",
-    "first_day": "2026-11-23",
-    "low": 21.41,
-    "promoted": false,
-    "section": "2026-12-04",
-    "why": "+4.1%, rel vol 1.6"
-   },
-   "FROG": {
-    "added": "2026-12-08",
-    "first_day": "2026-11-09",
-    "low": 98.5,
-    "promoted": true,
     "section": "2026-12-08",
-    "why": "+7.6%, rel vol 1.0"
+    "why": "+9.4%, rel vol 2.6"
    },
    "FRVO": {
     "added": "2026-12-17",
@@ -1974,22 +1502,6 @@
     "section": "2026-12-17",
     "why": "+9.2%, rel vol 2.6"
    },
-   "FSLY": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-18",
-    "low": 20.13,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+6.6%, rel vol 1.4"
-   },
-   "FTAI": {
-    "added": "2026-12-23",
-    "first_day": "2026-12-23",
-    "low": 188.8,
-    "promoted": false,
-    "section": "2026-12-23",
-    "why": "+5.2%, rel vol 1.2"
-   },
    "FTNT": {
     "added": "2026-12-18",
     "first_day": "2026-12-18",
@@ -1997,46 +1509,6 @@
     "promoted": true,
     "section": "2026-12-18",
     "why": "+5.8%, rel vol 3.0"
-   },
-   "FTRE": {
-    "added": "2026-12-16",
-    "first_day": "2026-12-16",
-    "low": 19.86,
-    "promoted": true,
-    "section": "2026-12-16",
-    "why": "+7.0%, rel vol 1.2"
-   },
-   "GDYN": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-18",
-    "low": 15.05,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+5.1%, rel vol 1.4"
-   },
-   "GEO": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-02",
-    "low": 32.12,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+4.9%, rel vol 1.2"
-   },
-   "GH": {
-    "added": "2026-12-16",
-    "first_day": "2026-12-16",
-    "low": 166.13,
-    "promoted": true,
-    "section": "2026-12-16",
-    "why": "+4.8%, rel vol 1.5"
-   },
-   "GKOS": {
-    "added": "2026-10-07",
-    "first_day": "2026-10-07",
-    "low": 159.59,
-    "promoted": true,
-    "section": "2026-10-07",
-    "why": "+6.6%, rel vol 1.7"
    },
    "GMAB": {
     "added": "2026-10-28",
@@ -2046,30 +1518,6 @@
     "section": "2026-10-28",
     "why": "+28.3%, rel vol 5.7"
    },
-   "GNRC": {
-    "added": "2026-12-24",
-    "first_day": "2026-12-24",
-    "low": 228.72,
-    "promoted": false,
-    "section": "2026-12-24",
-    "why": "+6.4%, rel vol 1.4"
-   },
-   "GPGI": {
-    "added": "2026-12-01",
-    "first_day": "2026-11-23",
-    "low": 13.47,
-    "promoted": true,
-    "section": "2026-12-01",
-    "why": "+6.8%, rel vol 1.0"
-   },
-   "GRND": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-11",
-    "low": 16.375,
-    "promoted": false,
-    "section": "2026-12-18",
-    "why": "+7.2%, rel vol 1.9"
-   },
    "HAWK": {
     "added": "2026-12-21",
     "first_day": "2026-12-18",
@@ -2078,109 +1526,13 @@
     "section": "2026-12-21",
     "why": "+12.7%, rel vol 2.8"
    },
-   "HLF": {
-    "added": "2026-11-27",
-    "first_day": "2026-11-03",
-    "low": 13.61,
-    "promoted": true,
-    "section": "2026-11-27",
-    "why": "+6.1%, rel vol 1.2"
-   },
-   "HSAI": {
-    "added": "2026-12-24",
-    "first_day": "2026-12-24",
-    "low": 17.62,
-    "promoted": false,
-    "section": "2026-12-24",
-    "why": "+5.7%, rel vol 1.6"
-   },
-   "ICLR": {
-    "added": "2026-10-21",
-    "first_day": "2026-10-21",
-    "low": 171.54,
-    "promoted": true,
-    "section": "2026-10-21",
-    "why": "+6.3%, rel vol 1.5"
-   },
-   "ILMN": {
-    "added": "2026-12-16",
-    "first_day": "2026-12-16",
-    "low": 211.4502,
-    "promoted": true,
-    "section": "2026-12-16",
-    "why": "+6.7%, rel vol 1.2"
-   },
-   "IMVT": {
-    "added": "2026-12-23",
-    "first_day": "2026-12-23",
-    "low": 34.6,
-    "promoted": false,
-    "section": "2026-12-23",
-    "why": "+4.3%, rel vol 1.0"
-   },
    "INSM": {
-    "added": "2026-11-23",
+    "added": "2026-11-19",
     "first_day": "2026-11-19",
     "low": 118.0,
     "promoted": false,
-    "section": "2026-11-23",
-    "why": "+5.5%, rel vol 1.1"
-   },
-   "IRON": {
-    "added": "2026-11-24",
-    "first_day": "2026-11-24",
-    "low": 76.83,
-    "promoted": true,
-    "section": "2026-11-24",
-    "why": "+15.3%, rel vol 1.0"
-   },
-   "JAN": {
-    "added": "2026-11-06",
-    "first_day": "2026-11-06",
-    "low": 30.43,
-    "promoted": false,
-    "section": "2026-11-06",
-    "why": "+4.0%, rel vol 1.9"
-   },
-   "JBL": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 288.02,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+7.2%, rel vol 2.3"
-   },
-   "KD": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-18",
-    "low": 16.65,
-    "promoted": false,
-    "section": "2026-12-18",
-    "why": "+4.7%, rel vol 1.8"
-   },
-   "KMX": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-18",
-    "low": 58.13,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+7.0%, rel vol 2.4"
-   },
-   "KNSA": {
-    "added": "2026-10-28",
-    "first_day": "2026-10-28",
-    "low": 87.54,
-    "promoted": true,
-    "section": "2026-10-28",
-    "why": "+6.7%, rel vol 1.7"
-   },
-   "KNTK": {
-    "added": "2026-12-01",
-    "first_day": "2026-12-01",
-    "low": 56.575,
-    "promoted": false,
-    "section": "2026-12-01",
-    "why": "+4.0%, rel vol 5.0"
+    "section": "2026-11-19",
+    "why": "+20.6%, rel vol 3.9"
    },
    "KOD": {
     "added": "2026-12-16",
@@ -2190,117 +1542,21 @@
     "section": "2026-12-16",
     "why": "+7.8%, rel vol 2.9"
    },
-   "KRMN": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-18",
-    "low": 35.51,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+7.2%, rel vol 1.4"
-   },
-   "LFST": {
-    "added": "2026-12-03",
-    "first_day": "2026-12-03",
-    "low": 12.54,
-    "promoted": true,
-    "section": "2026-12-03",
-    "why": "+7.0%, rel vol 1.1"
-   },
-   "LFTO": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-08",
-    "low": 24.51,
-    "promoted": false,
-    "section": "2026-12-18",
-    "why": "+8.9%, rel vol 1.5"
-   },
-   "LGN": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 39.6901,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+7.0%, rel vol 1.3"
-   },
    "LIFE": {
-    "added": "2026-12-18",
+    "added": "2026-12-11",
     "first_day": "2026-12-03",
     "low": 33.99,
     "promoted": true,
-    "section": "2026-12-18",
-    "why": "+6.8%, rel vol 1.9"
-   },
-   "LQDA": {
-    "added": "2026-12-14",
-    "first_day": "2026-11-10",
-    "low": 46.21,
-    "promoted": true,
-    "section": "2026-12-14",
-    "why": "+8.2%, rel vol 1.5"
-   },
-   "LSCC": {
-    "added": "2026-12-17",
-    "first_day": "2026-11-30",
-    "low": 105.49,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+6.4%, rel vol 1.4"
-   },
-   "MAIR": {
-    "added": "2026-12-21",
-    "first_day": "2026-12-21",
-    "low": 26.47,
-    "promoted": false,
-    "section": "2026-12-21",
-    "why": "+4.2%, rel vol 1.4"
-   },
-   "MAZE": {
-    "added": "2026-11-06",
-    "first_day": "2026-10-19",
-    "low": 27.83,
-    "promoted": true,
-    "section": "2026-11-06",
-    "why": "+5.1%, rel vol 1.2"
-   },
-   "MBGL": {
-    "added": "2026-11-12",
-    "first_day": "2026-11-12",
-    "low": 21.09,
-    "promoted": false,
-    "section": "2026-11-12",
-    "why": "+16.1%, rel vol 1.7"
-   },
-   "MDA": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-18",
-    "low": 30.18,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+4.8%, rel vol 1.6"
+    "section": "2026-12-11",
+    "why": "+7.9%, rel vol 5.4"
    },
    "MFP": {
-    "added": "2026-12-18",
+    "added": "2026-12-11",
     "first_day": "2026-12-11",
     "low": 43.18,
     "promoted": true,
-    "section": "2026-12-18",
-    "why": "+4.5%, rel vol 1.4"
-   },
-   "MGNI": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-07",
-    "low": 29.54,
-    "promoted": false,
-    "section": "2026-12-17",
-    "why": "+5.6%, rel vol 1.9"
-   },
-   "MIR": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-18",
-    "low": 18.949,
-    "promoted": false,
-    "section": "2026-12-18",
-    "why": "+4.8%, rel vol 2.4"
+    "section": "2026-12-11",
+    "why": "+4.7%, rel vol 16.5"
    },
    "MOD": {
     "added": "2026-12-08",
@@ -2310,78 +1566,6 @@
     "section": "2026-12-08",
     "why": "+8.2%, rel vol 2.1"
    },
-   "MOH": {
-    "added": "2026-12-15",
-    "first_day": "2026-12-15",
-    "low": 203.985,
-    "promoted": true,
-    "section": "2026-12-15",
-    "why": "+4.5%, rel vol 1.5"
-   },
-   "MPWR": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-16",
-    "low": 1323.625,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+11.4%, rel vol 1.5"
-   },
-   "MTZ": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 180.0,
-    "promoted": false,
-    "section": "2026-12-17",
-    "why": "+9.1%, rel vol 1.4"
-   },
-   "NAMS": {
-    "added": "2026-11-24",
-    "first_day": "2026-11-24",
-    "low": 20.9,
-    "promoted": true,
-    "section": "2026-11-24",
-    "why": "+16.9%, rel vol 2.0"
-   },
-   "NAVN": {
-    "added": "2026-12-18",
-    "first_day": "2026-11-23",
-    "low": 24.6801,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+7.4%, rel vol 1.3"
-   },
-   "NCLH": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-01",
-    "low": 17.58,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+7.0%, rel vol 2.6"
-   },
-   "NEO": {
-    "added": "2026-12-02",
-    "first_day": "2026-12-02",
-    "low": 16.91,
-    "promoted": true,
-    "section": "2026-12-02",
-    "why": "+5.3%, rel vol 1.7"
-   },
-   "NHP": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 16.25,
-    "promoted": false,
-    "section": "2026-12-17",
-    "why": "+4.9%, rel vol 1.6"
-   },
-   "NTAP": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 182.035,
-    "promoted": false,
-    "section": "2026-12-17",
-    "why": "+7.4%, rel vol 1.3"
-   },
    "NTSK": {
     "added": "2026-12-18",
     "first_day": "2026-11-18",
@@ -2389,46 +1573,6 @@
     "promoted": true,
     "section": "2026-12-18",
     "why": "+9.0%, rel vol 2.0"
-   },
-   "OC": {
-    "added": "2026-12-09",
-    "first_day": "2026-12-08",
-    "low": 116.699,
-    "promoted": true,
-    "section": "2026-12-09",
-    "why": "+4.4%, rel vol 2.6"
-   },
-   "OKTA": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-18",
-    "low": 216.91,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+5.2%, rel vol 1.3"
-   },
-   "OLLI": {
-    "added": "2026-11-24",
-    "first_day": "2026-11-24",
-    "low": 89.0,
-    "promoted": true,
-    "section": "2026-11-24",
-    "why": "+6.4%, rel vol 1.6"
-   },
-   "ON": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 66.55,
-    "promoted": false,
-    "section": "2026-12-17",
-    "why": "+9.5%, rel vol 1.2"
-   },
-   "ORCL": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 116.491,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+6.8%, rel vol 1.2"
    },
    "ORKA": {
     "added": "2026-12-16",
@@ -2438,102 +1582,6 @@
     "section": "2026-12-16",
     "why": "+15.6%, rel vol 4.2"
    },
-   "P": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-18",
-    "low": 126.65,
-    "promoted": false,
-    "section": "2026-12-18",
-    "why": "+5.2%, rel vol 1.6"
-   },
-   "PACS": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 46.56,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+4.3%, rel vol 1.0"
-   },
-   "PANW": {
-    "added": "2026-12-18",
-    "first_day": "2026-11-30",
-    "low": 378.01,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+4.6%, rel vol 1.6"
-   },
-   "PBLS": {
-    "added": "2026-12-21",
-    "first_day": "2026-11-24",
-    "low": 29.565,
-    "promoted": true,
-    "section": "2026-12-21",
-    "why": "+9.4%, rel vol 1.0"
-   },
-   "PD": {
-    "added": "2026-12-07",
-    "first_day": "2026-12-07",
-    "low": 15.775,
-    "promoted": true,
-    "section": "2026-12-07",
-    "why": "+8.6%, rel vol 1.7"
-   },
-   "PLTR": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-01",
-    "low": 170.7625,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+4.9%, rel vol 2.0"
-   },
-   "POWI": {
-    "added": "2026-12-23",
-    "first_day": "2026-12-23",
-    "low": 42.3,
-    "promoted": false,
-    "section": "2026-12-23",
-    "why": "+6.9%, rel vol 1.2"
-   },
-   "PRAX": {
-    "added": "2026-12-21",
-    "first_day": "2026-12-21",
-    "low": 315.0,
-    "promoted": false,
-    "section": "2026-12-21",
-    "why": "+8.1%, rel vol 1.2"
-   },
-   "PRCH": {
-    "added": "2026-12-09",
-    "first_day": "2026-12-08",
-    "low": 21.48,
-    "promoted": true,
-    "section": "2026-12-09",
-    "why": "+4.6%, rel vol 2.0"
-   },
-   "PRCT": {
-    "added": "2026-12-14",
-    "first_day": "2026-11-09",
-    "low": 20.585,
-    "promoted": true,
-    "section": "2026-12-14",
-    "why": "+5.2%, rel vol 1.3"
-   },
-   "PRG": {
-    "added": "2026-11-02",
-    "first_day": "2026-11-02",
-    "low": 35.4,
-    "promoted": true,
-    "section": "2026-11-02",
-    "why": "+9.9%, rel vol 1.6"
-   },
-   "PRGO": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-18",
-    "low": 15.48,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+4.8%, rel vol 2.2"
-   },
    "PRIM": {
     "added": "2026-12-18",
     "first_day": "2026-12-18",
@@ -2541,30 +1589,6 @@
     "promoted": false,
     "section": "2026-12-18",
     "why": "+4.2%, rel vol 2.2"
-   },
-   "PTGX": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 144.33,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+6.0%, rel vol 1.3"
-   },
-   "PTRN": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 19.61,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+4.9%, rel vol 1.3"
-   },
-   "PWR": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 627.5,
-    "promoted": false,
-    "section": "2026-12-17",
-    "why": "+7.7%, rel vol 1.1"
    },
    "QLYS": {
     "added": "2026-12-18",
@@ -2574,109 +1598,13 @@
     "section": "2026-12-18",
     "why": "+6.5%, rel vol 2.2"
    },
-   "QNT": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-02",
-    "low": 38.32,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+16.2%, rel vol 1.6"
-   },
-   "RAL": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-18",
-    "low": 74.35,
-    "promoted": false,
-    "section": "2026-12-18",
-    "why": "+6.3%, rel vol 1.8"
-   },
-   "RBLX": {
-    "added": "2026-12-21",
-    "first_day": "2026-11-23",
-    "low": 50.415,
-    "promoted": true,
-    "section": "2026-12-21",
-    "why": "+8.7%, rel vol 1.7"
-   },
-   "RBRK": {
-    "added": "2026-12-21",
-    "first_day": "2026-12-18",
-    "low": 122.11,
-    "promoted": true,
-    "section": "2026-12-21",
-    "why": "+6.2%, rel vol 1.1"
-   },
-   "RDDT": {
-    "added": "2026-12-21",
-    "first_day": "2026-12-21",
-    "low": 110.1925,
-    "promoted": true,
-    "section": "2026-12-21",
-    "why": "+5.2%, rel vol 1.3"
-   },
-   "REAL": {
-    "added": "2026-12-18",
-    "first_day": "2026-11-30",
-    "low": 11.48,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+12.8%, rel vol 1.7"
-   },
-   "RELY": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-01",
-    "low": 23.04,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+4.3%, rel vol 2.1"
-   },
    "REPL": {
-    "added": "2026-12-01",
+    "added": "2026-11-02",
     "first_day": "2026-10-27",
     "low": 12.207,
     "promoted": true,
-    "section": "2026-12-01",
-    "why": "+4.2%, rel vol 1.3"
-   },
-   "RIVN": {
-    "added": "2026-12-21",
-    "first_day": "2026-12-21",
-    "low": 12.7,
-    "promoted": true,
-    "section": "2026-12-21",
-    "why": "+10.3%, rel vol 1.4"
-   },
-   "RKT": {
-    "added": "2026-11-25",
-    "first_day": "2026-11-20",
-    "low": 13.14,
-    "promoted": true,
-    "section": "2026-11-25",
-    "why": "+7.4%, rel vol 1.6"
-   },
-   "RLAY": {
-    "added": "2026-12-09",
-    "first_day": "2026-11-24",
-    "low": 16.87,
-    "promoted": true,
-    "section": "2026-12-09",
-    "why": "+7.8%, rel vol 1.5"
-   },
-   "RMBS": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 92.11,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+8.7%, rel vol 1.3"
-   },
-   "ROIV": {
-    "added": "2026-11-24",
-    "first_day": "2026-11-04",
-    "low": 35.705,
-    "promoted": true,
-    "section": "2026-11-24",
-    "why": "+6.8%, rel vol 1.4"
+    "section": "2026-11-02",
+    "why": "+10.7%, rel vol 3.1"
    },
    "RPD": {
     "added": "2026-12-18",
@@ -2686,85 +1614,21 @@
     "section": "2026-12-18",
     "why": "+7.4%, rel vol 5.6"
    },
-   "RSKD": {
-    "added": "2026-12-18",
-    "first_day": "2026-11-23",
-    "low": 9.82,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+4.2%, rel vol 1.1"
-   },
    "RYTM": {
-    "added": "2026-11-17",
+    "added": "2026-11-06",
     "first_day": "2026-11-04",
     "low": 85.04,
     "promoted": true,
-    "section": "2026-11-17",
-    "why": "+8.5%, rel vol 1.4"
-   },
-   "S": {
-    "added": "2026-12-18",
-    "first_day": "2026-11-18",
-    "low": 21.35,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+6.1%, rel vol 1.4"
-   },
-   "SAIL": {
-    "added": "2026-12-11",
-    "first_day": "2026-11-09",
-    "low": 19.02,
-    "promoted": true,
-    "section": "2026-12-11",
-    "why": "+5.3%, rel vol 1.4"
-   },
-   "SEI": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 66.09,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+6.5%, rel vol 1.0"
-   },
-   "SG": {
-    "added": "2026-12-02",
-    "first_day": "2026-10-27",
-    "low": 9.72,
-    "promoted": true,
-    "section": "2026-12-02",
-    "why": "+7.5%, rel vol 1.6"
+    "section": "2026-11-06",
+    "why": "+6.9%, rel vol 3.2"
    },
    "SHOP": {
-    "added": "2026-12-21",
+    "added": "2026-12-11",
     "first_day": "2026-12-11",
     "low": 146.625,
     "promoted": true,
-    "section": "2026-12-21",
-    "why": "+4.8%, rel vol 1.4"
-   },
-   "SIBN": {
-    "added": "2026-11-23",
-    "first_day": "2026-11-23",
-    "low": 23.893,
-    "promoted": true,
-    "section": "2026-11-23",
-    "why": "+4.4%, rel vol 1.3"
-   },
-   "SKY": {
-    "added": "2026-11-04",
-    "first_day": "2026-11-04",
-    "low": 87.4,
-    "promoted": true,
-    "section": "2026-11-04",
-    "why": "+11.3%, rel vol 2.5"
-   },
-   "SLDE": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-18",
-    "low": 25.41,
-    "promoted": false,
-    "section": "2026-12-18",
-    "why": "+4.5%, rel vol 1.5"
+    "section": "2026-12-11",
+    "why": "+10.3%, rel vol 11.4"
    },
    "SMMT": {
     "added": "2026-12-02",
@@ -2773,62 +1637,6 @@
     "promoted": true,
     "section": "2026-12-02",
     "why": "+17.9%, rel vol 2.3"
-   },
-   "SMPL": {
-    "added": "2026-12-11",
-    "first_day": "2026-11-25",
-    "low": 11.67,
-    "promoted": true,
-    "section": "2026-12-11",
-    "why": "+4.4%, rel vol 1.2"
-   },
-   "SOLS": {
-    "added": "2026-11-09",
-    "first_day": "2026-11-09",
-    "low": 58.94,
-    "promoted": false,
-    "section": "2026-11-09",
-    "why": "+9.7%, rel vol 1.1"
-   },
-   "SONO": {
-    "added": "2026-12-21",
-    "first_day": "2026-12-16",
-    "low": 17.95,
-    "promoted": true,
-    "section": "2026-12-21",
-    "why": "+5.3%, rel vol 1.6"
-   },
-   "SPHR": {
-    "added": "2026-12-11",
-    "first_day": "2026-11-30",
-    "low": 131.13,
-    "promoted": true,
-    "section": "2026-12-11",
-    "why": "+4.7%, rel vol 1.5"
-   },
-   "STOK": {
-    "added": "2026-11-25",
-    "first_day": "2026-11-24",
-    "low": 28.305,
-    "promoted": true,
-    "section": "2026-11-25",
-    "why": "+7.8%, rel vol 1.3"
-   },
-   "SYRE": {
-    "added": "2026-12-17",
-    "first_day": "2026-11-24",
-    "low": 94.11,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+4.3%, rel vol 1.5"
-   },
-   "TEM": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 61.95,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+12.7%, rel vol 1.5"
    },
    "TENB": {
     "added": "2026-12-18",
@@ -2839,212 +1647,20 @@
     "why": "+7.8%, rel vol 2.6"
    },
    "TGTX": {
-    "added": "2026-11-24",
+    "added": "2026-11-09",
     "first_day": "2026-11-09",
     "low": 54.605,
     "promoted": true,
-    "section": "2026-11-24",
-    "why": "+9.6%, rel vol 1.7"
-   },
-   "TLN": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-18",
-    "low": 389.73,
-    "promoted": false,
-    "section": "2026-12-18",
-    "why": "+5.0%, rel vol 2.6"
-   },
-   "TMDX": {
-    "added": "2026-12-14",
-    "first_day": "2026-12-14",
-    "low": 90.2861,
-    "promoted": false,
-    "section": "2026-12-14",
-    "why": "+5.4%, rel vol 1.1"
-   },
-   "TNGX": {
-    "added": "2026-11-30",
-    "first_day": "2026-11-30",
-    "low": 24.42,
-    "promoted": true,
-    "section": "2026-11-30",
-    "why": "+5.3%, rel vol 1.1"
-   },
-   "TRVI": {
-    "added": "2026-12-16",
-    "first_day": "2026-12-16",
-    "low": 14.22,
-    "promoted": true,
-    "section": "2026-12-16",
-    "why": "+5.4%, rel vol 1.2"
-   },
-   "TSLA": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-18",
-    "low": 374.591,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+4.6%, rel vol 1.5"
-   },
-   "TTD": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-18",
-    "low": 14.61,
-    "promoted": false,
-    "section": "2026-12-18",
-    "why": "+5.7%, rel vol 1.3"
-   },
-   "TWST": {
-    "added": "2026-12-21",
-    "first_day": "2026-12-17",
-    "low": 119.61,
-    "promoted": true,
-    "section": "2026-12-21",
-    "why": "+6.6%, rel vol 1.7"
-   },
-   "TXG": {
-    "added": "2026-12-16",
-    "first_day": "2026-12-16",
-    "low": 61.5,
-    "promoted": true,
-    "section": "2026-12-16",
-    "why": "+17.5%, rel vol 1.4"
-   },
-   "TXN": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 279.11,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+6.4%, rel vol 1.0"
-   },
-   "U": {
-    "added": "2026-12-21",
-    "first_day": "2026-12-18",
-    "low": 47.1531,
-    "promoted": true,
-    "section": "2026-12-21",
-    "why": "+8.4%, rel vol 1.9"
-   },
-   "UPBD": {
-    "added": "2026-12-17",
-    "first_day": "2026-11-02",
-    "low": 20.7,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+7.5%, rel vol 1.2"
-   },
-   "UTI": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-14",
-    "low": 21.93,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+5.9%, rel vol 1.4"
-   },
-   "VCEL": {
-    "added": "2026-11-09",
-    "first_day": "2026-11-06",
-    "low": 50.76,
-    "promoted": true,
     "section": "2026-11-09",
-    "why": "+6.9%, rel vol 1.7"
-   },
-   "VCYT": {
-    "added": "2026-12-21",
-    "first_day": "2026-12-21",
-    "low": 34.06,
-    "promoted": false,
-    "section": "2026-12-21",
-    "why": "+6.8%, rel vol 1.0"
-   },
-   "VIA": {
-    "added": "2026-12-18",
-    "first_day": "2026-12-18",
-    "low": 39.515,
-    "promoted": true,
-    "section": "2026-12-18",
-    "why": "+7.0%, rel vol 1.5"
-   },
-   "VIK": {
-    "added": "2026-11-18",
-    "first_day": "2026-11-17",
-    "low": 87.1,
-    "promoted": true,
-    "section": "2026-11-18",
-    "why": "+6.5%, rel vol 2.3"
-   },
-   "VRDN": {
-    "added": "2026-12-14",
-    "first_day": "2026-10-19",
-    "low": 19.07,
-    "promoted": true,
-    "section": "2026-12-14",
-    "why": "+4.8%, rel vol 1.3"
-   },
-   "VRNS": {
-    "added": "2026-10-13",
-    "first_day": "2026-10-13",
-    "low": 45.7,
-    "promoted": true,
-    "section": "2026-10-13",
-    "why": "+5.1%, rel vol 1.0"
-   },
-   "VSTS": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-11",
-    "low": 15.78,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+6.8%, rel vol 1.1"
-   },
-   "VVV": {
-    "added": "2026-11-19",
-    "first_day": "2026-11-19",
-    "low": 33.685,
-    "promoted": true,
-    "section": "2026-11-19",
-    "why": "+10.4%, rel vol 3.2"
-   },
-   "WDC": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-16",
-    "low": 329.72,
-    "promoted": false,
-    "section": "2026-12-17",
-    "why": "+9.3%, rel vol 1.4"
+    "why": "+5.9%, rel vol 3.0"
    },
    "WING": {
-    "added": "2026-12-23",
+    "added": "2026-11-02",
     "first_day": "2026-10-29",
     "low": 136.335,
     "promoted": false,
-    "section": "2026-12-23",
-    "why": "+7.2%, rel vol 1.0"
-   },
-   "WWW": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 22.455,
-    "promoted": false,
-    "section": "2026-12-17",
-    "why": "+5.5%, rel vol 1.7"
-   },
-   "XERS": {
-    "added": "2026-11-09",
-    "first_day": "2026-11-06",
-    "low": 13.53,
-    "promoted": true,
-    "section": "2026-11-09",
-    "why": "+4.3%, rel vol 1.6"
-   },
-   "XNCR": {
-    "added": "2026-12-17",
-    "first_day": "2026-11-04",
-    "low": 30.86,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+4.0%, rel vol 1.0"
+    "section": "2026-11-02",
+    "why": "+8.9%, rel vol 2.1"
    },
    "YOU": {
     "added": "2026-12-18",
@@ -3053,22 +1669,6 @@
     "promoted": true,
     "section": "2026-12-18",
     "why": "+5.1%, rel vol 1.9"
-   },
-   "ZETA": {
-    "added": "2026-12-17",
-    "first_day": "2026-12-17",
-    "low": 35.1601,
-    "promoted": true,
-    "section": "2026-12-17",
-    "why": "+9.5%, rel vol 1.2"
-   },
-   "ZS": {
-    "added": "2026-12-03",
-    "first_day": "2026-11-30",
-    "low": 244.5,
-    "promoted": true,
-    "section": "2026-12-03",
-    "why": "+14.3%, rel vol 1.8"
    }
   },
   "2-POOL": {
@@ -20585,8 +19185,1236 @@
    "list": "1-EP/GAP",
    "sym": "ONDS",
    "why": "added by you: gap +10.5%, rel vol 1.8 (from the 2026-12-21 close)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "ADPT",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "AKAM",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "ALGM",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "ALH",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "ALKS",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "ALMR",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "AMLX",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "ANET",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "ANF",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "ANRO",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "APPN",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "ARDT",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "ARQT",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "ATRC",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "AVAV",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "AVEX",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "AVGO",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "AVPT",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "AZTA",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "BAH",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "BBIO",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "BILL",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "BIP",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "BLMN",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "BMRN",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "BRVE",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "BRZE",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "CART",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "CBRS",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "CDNA",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "CDW",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "CELH",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "CERT",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "CHKP",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "CHTR",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "CHWY",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "CHYM",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "CLF",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "CMPS",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "CRWD",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "CRWV",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "CSCO",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "CVNA",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "DFTX",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "DNLI",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "DPC",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "DUOL",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "DXC",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "DYN",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "ELAN",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "ELVN",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "EPAM",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "EQPT",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "ERAS",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "EVER",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "FFIV",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "FLEX",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "FLYW",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "FROG",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "FSLY",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "FTAI",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "FTRE",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "GDYN",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "GEO",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "GH",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "GKOS",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "GNRC",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "GPGI",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "GRND",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "HLF",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "HSAI",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "ICLR",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "ILMN",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "IMVT",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "IRON",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "JAN",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "JBL",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "KD",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "KMX",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "KNSA",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "KNTK",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "KRMN",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "LFST",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "LFTO",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "LGN",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "LQDA",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "LSCC",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "MAIR",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "MAZE",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "MBGL",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "MDA",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "MGNI",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "MIR",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "MOH",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "MPWR",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "MTZ",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "NAMS",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "NAVN",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "NCLH",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "NEO",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "NHP",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "NTAP",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "OC",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "OKTA",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "OLLI",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "ON",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "ORCL",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "P",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "PACS",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "PANW",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "PBLS",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "PD",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "PLTR",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "POWI",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "PRAX",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "PRCH",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "PRCT",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "PRG",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "PRGO",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "PTGX",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "PTRN",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "PWR",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "QNT",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "RAL",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "RBLX",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "RBRK",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "RDDT",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "REAL",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "RELY",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "RIVN",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "RKT",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "RLAY",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "RMBS",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "ROIV",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "RSKD",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "S",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "SAIL",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "SEI",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "SG",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "SIBN",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "SKY",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "SLDE",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "SMPL",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "SOLS",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "SONO",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "SPHR",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "STOK",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "SYRE",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "TEM",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "TLN",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "TMDX",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "TNGX",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "TRVI",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "TSLA",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "TTD",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "TWST",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "TXG",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "TXN",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "U",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "UPBD",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "UTI",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "VCEL",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "VCYT",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "VIA",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "VIK",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "VRDN",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "VRNS",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "VSTS",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "VVV",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "WDC",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "WWW",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "XERS",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "XNCR",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "ZETA",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
+  },
+  {
+   "action": "removed",
+   "date": "2026-12-24",
+   "list": "1-UPDAY",
+   "sym": "ZS",
+   "why": "under your 1-UPDAY numbers (up 4%+, Vol 2x+, 30%+ over the 52-week low, no highest-close test, ADR 5%+)"
   }
  ],
  "pool_refresh": "2026-12-18",
- "upday_rule": {}
+ "upday_rule": {
+  "adr": 5.0,
+  "rv": 2.0
+ }
 }
