@@ -290,7 +290,13 @@ alone.
     **Tested and NOT taken** (the user's own wording: "when all emas stacked up ... stock not even 2 days below 21 ema
     or below 50 ema"): "the 10 > 21 > 50 EMA stacked = no warning" removes 81 of the 83 warned days of the agreed
     examples (AMD Oct 8-9, Jul 1; ALAB Oct 8): at a top the EMAs are still stacked. Told to the user.
-- **Checked**: tools/replay.py --regress the same as main before the change; no 2-year check (no pattern or buy point).
+- **Checked**: tools/replay.py --regress: #2 / #4 / #5 and the headlines the same as main; the warning's end changes AMD
+  Jun 22-29 2026 only (above); no 2-year check (no pattern or buy point; alert and list rules).
+- **Examples**: LFTO 2026-11-13 to 2026-12-24 added to tools/examples.txt with its reads in tools/expected_reads.txt
+  (its block only; the other lines that differ from main's reads are older sessions' and were left). Its bars are in
+  radar-data long_bars.json: radar-tools `long` rewrites that file with the names given, so it was run with the 24
+  stocks it held plus LFTO (their stored bars equal Yahoo's now but for the last stored day, Dec 11).
+- **Test only**: nothing. claude/busy-keller-cscmay equals main.
 - **Review findings (Dec 4-24, entry over the 5-minute range high, stop the day's low, first buy alert a stock-day)**: 621
   trades, 43% won, -0.06R the day, -0.14R after 3 sessions; leg 2+ -0.15R / -0.38R (197), breakout BACK ON -0.15R / -0.45R
   (87), leg 0-1 0.00R / +0.09R (200), HVE +0.26R (17). About 94 buy alerts a day.
@@ -504,7 +510,9 @@ before merging and re-test the merged page.
   other", "6th october doesnt really count bcs it stalled right away", "volatility goes up.. but doesnt make [progress]..
   distribution days"): AMD warning Jul 1, off Jul 7 2026 ("july 7th is good take off!!!"); warning Oct 8, off Oct 12 ("8th and
   9th october end of cycle.. 12th october you take this off the list"). The warning shows in the status ("would be great in
-  status bar").
+  status bar"). **Dec 26 2026 (LFTO)**: a failed breakout's warning ends on a close back over the top it failed at (LFTO
+  Nov 27 over 25.96, failed Dec 1 at 23.97, repaired Dec 2 at 26.21: "lfto never even went below 21 ema or 50 ema how it
+  could be end of cycle"), and a stock that still carries the warning rings its breakout over the buy point, tagged.
 - **The start day = the first strong close over the 21 EMA after a downtrend, the 50 EMA is the confirmation**: RKLB Nov 9
   2026 ("clear downtrending stock, november 9th was a start point upward.. and 10th confirmation!!!"), TTEK Oct 15 only
   ("nov12 nothing, its wild move down and up bad"), LSCC Nov 9, AVGO Nov 10, AMD / ZM / SONO Nov 11; NAVN none ("just
@@ -560,7 +568,11 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 - From the full review (Dec 26): #1 quiet leg 2+ and breakout BACK ON alerts (2-year check first), #3 the news grade, #6 the
   news read-through; Claude's grade track record (gradelog.py) does not adjust for splits (SNDK 8-for-1 reads -87%; gap-down
   C after 20 days shows -5.2%, really -1.1%); the code grade results on the portal; the contract-size test (deal vs
-  revenue / market cap) and the buyout labels; headline-only "20-year deal" and foreign-currency amounts in newsread.py ["Radar: full review (Dec 26)", above].
+  revenue / market cap) and the buyout labels; headline-only "20-year deal" and foreign-currency amounts in newsread.py;
+  offered, not answered: the count of what a $15M a day minimum would add (HSAI Dec 15 / 17), a start day for "a big
+  move the day after a small reclaim" (CBRS Dec 16), an "Above 21-day EMA" tick box on the Pre-market scanner; first
+  checks Mon Dec 28: a gob3 alert over its high, a warned stock's breakout with the ⚠ tag, news_seen-2026-12-28.json,
+  the evening's codegrade_results.json ["Radar: full review (Dec 26)", above].
 - Telecom Services split into six business lines, the Telecom theme with CHTR, BCE, RCI and its sub-themes Carriers /
   Cable & broadband, and a group's list with its unranked stocks last as "not ranked" (live Dec 25-26): first evening
   build Mon Dec 28; open: a group's own rank for every stock of its list (the two share classes counting twice: done

@@ -508,3 +508,13 @@ AZTA from 2026-11-11 (launch)
   2026-11-16 c 47.22 | leg 1 | Retest of the breakout level 43.76-46.41 (bodies-wicks) held | next buy point None 
 COHR from 2026-11-27 (pick)
   2026-11-27 c 223.79 | leg 0 | In the base, day 21, 9% under the top 246.90 (set 2026-10-29) | next buy point 245.73 Inner base (last 20 days)
+LFTO from 2026-11-13 (launch)
+  2026-11-13 c 24.44 | leg 1 | Launch day, cleared its 3-month base | next buy point None 
+  2026-11-25 c 23.79 | leg 1 | Bull pennant breakout: closed over its falling line 23.49 and the 10 & 21 EMA, an entry in the base (leg 1), the volume dried up the 2 days before (0.57x, 0.87x) | next buy point 25.96 Base top
+  2026-11-27 c 26.14 | leg 2 | Base breakout (leg 2), closed 0.7% (0.1 ADR) over the base high 25.96 (a 3-month high), on light volume (0.93x) · also out of its falling range: over the line 25.90 from its 2026-08-05 high 26.50 (80 sessions) | next buy point None 
+  2026-11-30 c 24.79 | leg 2 | Holding after the launch day (day 10): 8% under its high 26.88, every close over the 21 EMA (21.52), the 10 > 21 > 50 EMA all rising · back under its breakout level 24.93: the breakout didn't advance, the base is still valid | next buy point None 
+  2026-12-01 c 23.97 | leg 2 | END OF CYCLE WARNING since 2026-12-01: stalled at the highs, the 2026-11-27 breakout failed. Off the list on a close under the 21 EMA 21.74 · In the base, day 11, 8% under the top 25.96 (set 2026-11-16) · FAILED BREAKOUT: closed 23.97 back under 25.96, 2 sessions after breaking out (2026-11-27); the top is the trigger again | next buy point 25.96 Base top
+  2026-12-02 c 26.21 | leg 2 | Running (leg 2), 1% over 25.96 · a follow-through day of the 2026-11-13 launch (+9.3% on 5.2x), not a new launch | next buy point None 
+  2026-12-09 c 26.65 | leg 2 | In the base, day 6, 2% under the top 27.10 (set 2026-12-02) · the 3rd try of the top 27.10 today (tried 2026-12-02, 2026-12-02): a heads-up | next buy point 27.1 Base top
+  2026-12-11 c 26.88 | leg 2 | Tight at the base top: 2 days stacked near its highest close 26.88, buy over 27.10 (Base top) · base 10 sessions, 15% deep (1.9 ADRs) | next buy point 27.1 Base top
+  2026-12-14 c 27.91 | leg 3 | Base breakout (leg 3), closed 3.0% (0.4 ADR) over the base high 27.10 (a 3-month high), on light volume (0.87x); the 6-month high 27.94 (2026-06-29) right above: traded to 27.98 but closed 27.91 under it, not out of it yet (a close over it is the main base's breakout) | next buy point None 
