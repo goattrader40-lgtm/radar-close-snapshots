@@ -51,7 +51,7 @@ Claude starts asking again about agreed things or gets them wrong. The 8:45 AM g
 alone.
 
 
-## Status at the end of the session "Radar: why the Telecom list mixes groups (Dec 25)" (Fri Dec 25 2026; session_01PkbDakpdv5NotFDv7gQCfY; in progress)
+## Status at the end of the session "Radar: why the Telecom list mixes groups (Dec 25)" (Fri Dec 25 - Sat Dec 26 2026; session_01PkbDakpdv5NotFDv7gQCfY)
 
 - **Asked (two screenshots of the Groups list "Telecom Services · 41 stocks", sorted by 1M)**: "why they ar emixed up all?why
   they are not incely in different industry and themes?", then "they shows telecom #4.then others shows something
@@ -115,6 +115,15 @@ alone.
   - **Not done / open**: LBTYA + LBTYK, LILA + LILAK and GLIBA + GLIBK are two share classes of one company each and count
     as two stocks in the co-movement test (they hold each other up: 6 ranked cable stocks are 4 companies); TSAT (0.66
     with Space, 213K shares a day) not offered to the Space theme; the user has not yet seen the lists on their portal.
+
+- **Offered, not answered**: a group's own list showing that group's rank for every stock (in the Carriers list VZ, T,
+  TMUS read their theme "Telecom", RCI and BCE the group: the Group rank column shows a stock's best group); the Liberty
+  names in the Telecom theme.
+- **State at the wrap-up (Sat Dec 26 about 8:30 AM ET, the market closed)**: main 6bb941c + this wrap-up; nothing only on
+  the test branch (claude/keen-thompson-kj1ypz = main). No new agreed read: tools/examples.txt and expected_reads.txt
+  untouched. First things to check: Mon Dec 28's evening build keeps the six lines and the Telecom theme's two
+  sub-themes (the co-movement window moves to Fri Dec 25's week: BCE 0.70, RCI 0.67, CMCSA 0.61 in their groups are near
+  0.6 and can drop out of the rank).
 
 ## Status at the end of the session "Radar: CHTR missing from EP list (Dec 25)" (Fri Dec 25 2026; session_01PkbDaiB1wXfRv6MSD64jHn; in progress)
 
@@ -784,6 +793,11 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- Telecom Services split into six business lines, the Telecom theme with CHTR, BCE, RCI and its sub-themes Carriers /
+  Cable & broadband, and a group's list with its unranked stocks last as "not ranked" (live Dec 25-26): first evening
+  build Mon Dec 28; open: two share classes of one company count as two stocks in the co-movement test (LBTYA / LBTYK,
+  LILA / LILAK, GLIBA / GLIBK), a group's own rank for every stock of its list, the Liberty names and TSAT in a theme,
+  Cruise Lines #13 -> #18 in the dry run not looked into ["Radar: why the Telecom list mixes groups (Dec 25)", above].
 - TREND's two boxes (10 / 21 / 50 stacked, Early trend) and its new feeders GOB and Start days (live Dec 26): first live
   session Mon Dec 28; view only, no alerts on the early names.
 - GOB (live Dec 25): the gap of the day after the breakout counts (CHTR Dec 8), and a GOB day closes up 5%+ on volume
