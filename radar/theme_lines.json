@@ -112,6 +112,22 @@
     "Sportsbooks & online casino": "DKNG FLUT RSI SGHC",
     "Sports data": "SRAD GENI"
   },
+  "Data Center Power & Cooling": {
+    "On-site power & engines": "GEV INIO EROC CAT CMI GNRC",
+    "Electrical & power gear": "ETN HUBB NVT POWL VRT AEIS FPS ENS AMSC RRX WCC BDC",
+    "Cooling": "TT JCI MOD AAON SPXC"
+  },
+  "Fintech & Payments": {
+    "Card networks": "V MA",
+    "Payments": "DLX GPGI"
+  },
+  "Crypto & Digital Assets": {
+    "Online Brokers": "HOOD BULL"
+  },
+  "Future Mobility (Robotaxi & Air Taxi)": {
+    "Air taxi": "JOBY ACHR BETA",
+    "Robotaxi": "WRD PONY"
+  },
   "_fallback": {
     "Small & Mid-cap Biotech": {
       "Biotech: Oncology": "Oncology",
@@ -123,6 +139,15 @@
       "Biotech: Cell Therapy": "Oncology",
       "Biotech: Eye Disease": "Eye disease",
       "Biotech: Gene Editing & Gene Therapy": "Rare disease & hematology"
+    },
+    "Fintech & Payments": {
+      "Payments": "Payments",
+      "Financial Tech Processors": "Financial Tech Processors"
+    },
+    "Crypto & Digital Assets": {
+      "Crypto Platforms": "Crypto Platforms",
+      "Crypto Treasuries": "Crypto Treasuries",
+      "Online Brokers": "Online Brokers"
     }
   }
 }
