@@ -248,6 +248,23 @@ alone.
     whether the pre-market keeps new news or holds the main one; no December morning could be replayed (one day kept).
     The news pick, grades, alerts and the portal are unchanged (the picks on Dec 24's file identical before / after);
     tested in a sandbox repo (32 dated files + 1 new -> 30, every other file kept). Starts Mon Dec 28, no look-back.
+  - **LFTO: the END OF CYCLE WARNING** (the user, Dec 26: "big issue why lfto has only 2 alerts .december 9th 11th then
+    15th was breakout days", "lfto never even went below 21 ema or 50 ema how it could be end of cycle!!!!!", "ok go",
+    then "ok" to the go-live question; main c9492a8, picks.yml rebuilt). LFTO's Nov 27 breakout over 25.96 failed Dec 1
+    (23.97, over its 21 EMA 21.74): warned, and a warned row sent no buy alert, until the first close over the breakout
+    day's high 26.88 (Dec 14, 27.91). It traded over its 27.10 base top on Dec 9 (27.49), Dec 11 (27.38) and Dec 14
+    (27.98) in silence; the first alert was Dec 15 9:35 at 29.85. Two changes:
+    1. radar/alerts.py find(): a warned row still rings its BREAKOUT over the buy point, with "⚠ END OF CYCLE WARNING
+       since ..." at the end of the text (the page's own breakout alert too); pop, touch, retest, reclaim stay silent.
+       Dec 4-24 at the day highs: 664 -> 684 alerts, the 20 added all breakouts of warned rows, 8 held over the buy point.
+    2. scanner/launch.py follow(): a FAILED BREAKOUT's warning also ends on a close back over the top it failed at
+       (stall_top); the stalled-high warning (two highs close together) is unchanged. LFTO: warned Dec 1 only; buy
+       points, legs, on / off the same every day. Examples: only AMD Jun 22-29 2026 changes (its Jun 15 breakout's
+       failure repaired Jun 22), expected_reads.txt edited for those lines only; AMD Oct 8-9 and Jul 1, ALAB Oct 8 keep
+       their warnings.
+    **Tested and NOT taken** (the user's own wording: "when all emas stacked up ... stock not even 2 days below 21 ema
+    or below 50 ema"): "the 10 > 21 > 50 EMA stacked = no warning" removes 81 of the 83 warned days of the agreed
+    examples (AMD Oct 8-9, Jul 1; ALAB Oct 8): at a top the EMAs are still stacked. Told to the user.
 - **Checked**: tools/replay.py --regress the same as main before the change; no 2-year check (no pattern or buy point).
 - **Review findings (Dec 4-24, entry over the 5-minute range high, stop the day's low, first buy alert a stock-day)**: 621
   trades, 43% won, -0.06R the day, -0.14R after 3 sessions; leg 2+ -0.15R / -0.38R (197), breakout BACK ON -0.15R / -0.45R
@@ -261,9 +278,18 @@ alone.
   move is done (MOD Dec 7 rumor +33%, Dec 9 signed at $267.35 cash, +1% the week after; INSM, LIND, CRTO flat too; ZS,
   EXK, LITE were paid in the buyer's stock and move with it). Claude's 10% / 25% of yearly revenue limits were a guess,
   not tested (the user: "You reallly making things up"): test past contract gaps before proposing numbers.
+- **Answered with no change (Dec 26)**: HSAI on no list Dec 15 / 17: its 20-day $ volume $18.5M / $19.4M under the $20M
+  rule (and 26% over its 52-week low on Dec 15), both Morning breakout boxes off Dec 13-24; a count of what a $15M
+  minimum would add was offered, not answered. CBRS Dec 16 (+17.1%, gap 8.6%, 1.4x): 1-UPDAY that evening, moved to
+  1-EP/GAP by the user's own Add at 8:15 PM, a Launch (B); no EP by rule (2x needed), no GOB (opened 118.29 under the
+  base high 131.30), no start day (5 of 10 closes under the 21 EMA, 6 needed; Dec 15 had already closed over the 21 EMA
+  so no reclaim start): "a big move the day after a small reclaim" was offered as a rule to test, not answered. The
+  Pre-market scanner already filters "Above 50-day EMA" (tick box) and "Pre vs 21" >= 0 (+ Filter); a tick box for the
+  21 EMA was offered.
 - **Not approved**: #1 (quiet leg 2+ / BACK ON: needs the 2-year check, ask first), #3 (news grade), #6 (read-through).
 - **First to check**: Mon Dec 28: a gob3 alert's price over its high; the evening's codegrade_results.json on radar-data;
-  news_seen-2026-12-28.json on radar-data after the 8:05 run (and `python3 tools/newsday.py SYM`).
+  news_seen-2026-12-28.json on radar-data after the 8:05 run (and `python3 tools/newsday.py SYM`); a warned
+  stock's breakout alert carries the ⚠ tag; SAIL, ERAS, PACS without the warning after the rebuild.
 
 ## Status at the end of the session "Radar: why the Telecom list mixes groups (Dec 25)" (Fri Dec 25 - Sat Dec 26 2026; session_01PkbDakpdv5NotFDv7gQCfY)
 
