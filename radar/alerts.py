@@ -858,12 +858,17 @@ def find(live, doc, now=None):
             out.append((f"{sym}:launch", f"{sym} {g} launch", f"{facts}{cat} · ${price:.2f} through its base high ${pivot:.2f}"
                         + (" (delayed: faded gap " + mem[0] + ")" if mem else "") + f"{crossed} · theme {theme}", "high" if g == "A+" else "default", tvs))
     for r in doc.get("launches", []) + doc.get("laggards", []) + s3_rows(doc):
+        n0, warned = len(out), False
         try:
             q = rows.get(r["symbol"])
             if not q or len(q) < 5 or q[4] is None:
                 continue
-            if (r.get("cycle_warn") or "").startswith("END OF CYCLE"):
-                continue                    # stalled at its highs: no buy alerts until a close over the stalled high (the user, Nov 13 2026)
+            # stalled at its highs (END OF CYCLE WARNING): no pop, touch, retest or reclaim alert until a close over the stalled
+            # high (the user, Nov 13 2026). The BREAKOUT over its buy point still rings, with the warning in its text (the user,
+            # Dec 26 2026, LFTO: "big issue why lfto has only 2 alerts .december 9th 11th then 15th was breakout days"; warned
+            # since Dec 1, it traded over its $27.10 base top on Dec 9, 11 and 14 with no alert, the first one came Dec 15 at
+            # $29.85): the `finally` below keeps only that alert of a warned row
+            warned = (r.get("cycle_warn") or "").startswith("END OF CYCLE")
             if gob_of(r, q):
                 continue                    # gapping out of its base: the gap-out-of-base alerts (find_gob) have it today
             price, chg, rv = q[0], q[1], q[4]
@@ -1006,6 +1011,10 @@ def find(live, doc, now=None):
                             + since(r), "high" if g == "A" else "default", tvs))
         except Exception as ex:                     # one bad row skips that stock, not every alert (Nov 4 2026)
             print(f"alerts: {r.get('symbol')} skipped: {ex!r}", file=sys.stderr)
+        finally:
+            if warned:
+                tag = " · ⚠ " + str(r.get("cycle_warn")).split(". ")[0]
+                out[n0:] = [(k_, t_, m_ + tag, p_, v_) for k_, t_, m_, p_, v_ in out[n0:] if k_.endswith(":breakout")]
     # the 50 EMA undercut tab: 2 closes in a row under the 50 EMA at the last close; today it has to close back over it
     for r in doc.get("ema50_undercut", []):
         q = rows.get(r["symbol"])
