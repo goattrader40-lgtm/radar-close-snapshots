@@ -296,6 +296,15 @@ alone.
     theme, its sub-themes together, its leaders first, then the highest RS; a stock the cap leaves out can still show
     under another of its themes. Best 30 / 2 per sub-theme / RS 90 either / ADR 5: 29 stocks, Cybersecurity 9; cap 4:
     24 stocks (NTSK, S, RBRK, TENB); cap 2: 20; emptied: the same 29. View only, kept in the browser; rules workbook row.
+  - **RS 1-3M** (the user, Dec 26: "makes sense...can you make sure that row i can add in groups and themes tab as
+    well.. in those tables as well?", "yes go live"; main c99731c, picks.yml rebuilt): a second market rank next to the
+    RS, on the 1- and 3-month returns alone (scanner/launch.py group_rank -> launch.json group_rank rs_13; the RS itself
+    is unchanged). On the portal: a "RS 1-3M ≥" box and a column on LEADERS ("Either RS is enough" = any one of the
+    filled RS boxes), and "RS 1-3M" in the column catalog, so it can be added (and filtered with + Filter) on every table
+    with stock rows, the Groups & themes tab's stock list (drill table) included; the theme and industry tables list
+    groups, not stocks. FRVO 67 -> 95, QNT 84 -> 98, APP 95 -> 98, LSCC 98 -> 99, LFTO 98 -> 99, PLTR 95 -> 92. Tested:
+    radar-tools `launchdry LFTO` on the branch (rs_13 for 1,963 stocks, 1,939 the same as a rebuild from Yahoo closes,
+    the rest 1 apart; RS and the group rows unchanged), the page with the numbers injected (0 errors).
 - **Checked**: tools/replay.py --regress: #2 / #4 / #5 and the headlines the same as main; the warning's end changes AMD
   Jun 22-29 2026 only (above); no 2-year check (no pattern or buy point; alert and list rules).
 - **Examples**: LFTO 2026-11-13 to 2026-12-24 added to tools/examples.txt with its reads in tools/expected_reads.txt
@@ -328,8 +337,8 @@ alone.
   consider 1-3 months"): FRVO RS 67 (1M +84%, 3M +14%, 6M -47%; RS 1W-1M 56 on a -4.4% week), LSCC RS 98 (its theme
   Small-cap Chips & Chip IP is #78/121). The radar's RS rebuilt from Yahoo closes (1,961 of 1,963 the same number),
   then without the 6 months: of the top 100, 75 stay, 25 leave (RS 95-97 -> 91-94: PLTR, NET, ANET, GTLB, MRNA, DUOL,
-  OKTA, ANF ...), 25 come in (FRVO 67 -> 95, QNT 84 -> 98, UTI 75 -> 98, LINC 67 -> 95, MOD, XENE, EXTR ...). An "RS
-  1-3M" box on LEADERS was offered, not answered.
+  OKTA, ANF ...), 25 come in (FRVO 67 -> 95, QNT 84 -> 98, UTI 75 -> 98, LINC 67 -> 95, MOD, XENE, EXTR ...). Built as
+  "RS 1-3M" (above). The user asked the tables without biotech / medical names: a "hide biotech" box was not asked for.
 - **Not approved**: #1 (quiet leg 2+ / BACK ON: needs the 2-year check, ask first), #3 (news grade), #6 (read-through).
 - **First to check**: Mon Dec 28: a gob3 alert's price over its high; the evening's codegrade_results.json on radar-data;
   news_seen-2026-12-28.json on radar-data after the 8:05 run (and `python3 tools/newsday.py SYM`); a warned
