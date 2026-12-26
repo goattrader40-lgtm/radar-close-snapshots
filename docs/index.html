@@ -1638,6 +1638,7 @@ defCalc('theme_perf', {
       row.strength = v(t.strength);
       row.scores = t.scores || '';
       row.own = t.own || '';   /* its names by business, not by the co-movement test (Dec 26 2026) */
+      row.biz = !!t.biz;       /* a theme made by business (Robotics, Ad Tech, E-commerce ...) */
       row.weak = t.weak || '';
       return row;
     });
@@ -2685,6 +2686,10 @@ defCalc('industry_perf', {
         ne.setAttribute('data-source', 'theme_perf'); ne.setAttribute('data-field', 'n_ext'); ne.setAttribute('data-where', w);
         nc.textContent = String(t.n_core); ne.textContent = String(t.n_ext);
         split.hidden = false;
+      }
+      if (t && t.biz) {
+        kindNote.textContent = 'By business: these companies do the same kind of work. They do not have to move together; each stock\'s score shows how closely it does.';
+        kindNote.hidden = false;
       }
       if (t && t.weak) {
         const list = String(t.weak).split(' ').filter(Boolean).map((p) => p.replace(':', ' ')).join(', ');

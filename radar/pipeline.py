@@ -192,6 +192,9 @@ T = [
  ("Consumer", "Fast Casual Restaurants", "PEJ", "CAVA SHAK SG WING BROS CMG JMKE"),
  ("Consumer", "Online Betting", "BETZ", "DKNG FLUT RSI SGHC SRAD GENI"),
 ]
+# themes made by business, not by the co-movement test (Dec 26 2026): their page says so, and a name under 0.4 gets no
+# "no longer moves with this group" warning (it was never asked to)
+BIZ_THEMES = {"Robotics", "Ad Tech", "E-commerce", "Insurtech", "Fast Casual Restaurants", "Online Betting"}
 # Nasdaq-100 members (Wikipedia list as of Jun 2026; edit here when it changes)
 NDX = set("""ADBE AMD ABNB ALNY GOOGL GOOG AMZN AEP AMGN ADI AAPL AMAT APP ARM ASML ALAB ADSK ADP AXON BKR BKNG AVGO
 CDNS CTAS CSCO CCEP CMCSA CEG CPRT CRWV COST CRWD CSX DDOG DXCM FANG DASH EA EXC FAST FER FTNT GEHC GILD HON IDXX
@@ -1002,7 +1005,8 @@ themes = [{"category": c, "theme": th, "kind": "core", "etfs": " ".join(e.split(
                      + "".join(f" {x}:{own_sc[(th, x)]}" for x in own.get(th, []) if (th, x) in own_sc)
                      + "".join(f" {x}:{sc}" for sc, x in sorted(ext.get(th, []), reverse=True)),
            "strength": strength.get(th),
-           "weak": " ".join(f"{x}:{scores[(th, x)]}" for x in m.split() if (th, x) in scores and scores[(th, x)] < 0.4),
+           "weak": "" if th in BIZ_THEMES else " ".join(f"{x}:{scores[(th, x)]}" for x in m.split() if (th, x) in scores and scores[(th, x)] < 0.4),
+           "biz": th in BIZ_THEMES,
            "missing": " ".join(x for x in m.split() if x not in syms)} for c, th, e, m in T]
 themes += [{"category": "Auto groups", "theme": label, "kind": "auto", "etfs": "",
             "members": " ".join([x for _, x in g] + own.get(label, [])), "n_members": len(g) + len(own.get(label, [])), "ext": "",
