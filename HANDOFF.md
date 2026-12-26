@@ -69,9 +69,7 @@ alone.
   3. The Dec 21 session "Radar: theme & industry sub-categories review (Dec 21)" (session_01PkbDanMnhhRZD9wVFAuHKe)
      built and tested seven changes on claude/relaxed-fermi-ddkwjd (commit 40e0142) that never went live and were never
      written here (it stopped at the user's "Ad tech isnt app the leader?": by the agreed leader rule LFTO is the top
-     leader, APP mid level). Its three themes are live with point 2; **its industry-list part is not**: the Marketing &
-     Ad Tech list split, the on-site power and nuclear groups, the misfiled names (HSAI was going to "Autonomous
-     Driving": the user now reads it as robotics), the theme line names.
+     leader, APP mid level). Its three themes are live with point 2; its industry-list part is **live, below**.
   4. The rank averages the 1-, 3- and 6-month percentiles, so a theme turning up after a sell-off is buried (Small-cap
      Chips & Chip IP +29% on the month, #78/121). The user: "4#this is important ... then we tackle 4 the last". Offered:
      rank on the best of the three (second-hand write-ups describe Qullamaggie's three separate lists; his own material
@@ -117,9 +115,60 @@ alone.
     real portal (github.io): 122 themes, the Robotics and Ad Tech pages with the "By business" note, no page errors.
   - Claude's own calls, told to the user, not answered: FRVO in AI Power, ORCL in Neoclouds, AXON in Defense Tech, ANT
     in AI Software & Data. The full list by theme was sent to the user as a file (not kept in the repo).
-- **Open / next (the user's order: the solutions for 5, 3 and 1 first, "then we tackle 4 the last")**: nothing is built
-  for 1, 3, 4 or 5. First things to check: Mon Dec 28's evening build keeps the 122 themes and the "own" names; the
-  follower alerts of the first live session read real peers.
+- **LIVE (the user: "3#do it fix it" = the test, then "3#go do it go live"; Sat Dec 26 about 2:10 PM ET; main b87eaba; tested
+  alone on the session branch, apart from point 5): THE INDUSTRY LISTS SPLIT BY BUSINESS** = the Dec 21 session's
+  industry-list work (point 3 above), re-applied on today's main. radar/industry_groups.json: Software: Marketing & Ad
+  Tech -> Software: Marketing (HUBS BRZE KVYO CXM SPT AMPL SMWB YEXT GTM ZETA RAMP) and Ad Tech (APP TTD LFTO PUBM MNTN
+  APPS IBTA U DSP + MGNI CRTO NEXN PERI TBLA); new lists On-site Power & Fuel Cells (BE FCEL PLUG INIO EROC PSIX BW),
+  Nuclear Reactors & Fuel (OKLO SMR XE LEU NNE NWCL), Robotics & Lidar (AGLT XTND SYM HSAI OUST AEVA: new today, the
+  user's "hsai is robotics related"; the Dec 21 plan had HSAI / OUST under Autonomous Driving); Consumer Apps &
+  Ride-Hailing -> Ride-Hailing & Delivery (UBER LYFT GRAB DASH) and Consumer Apps; KLAR SEZL AFRM to Consumer Fintech,
+  SRAD GENI to Gambling, KEEL CSQR to AI Cloud & Data-Center Hosting, WSE to Payments, MBLY to Autonomous Driving &
+  Robotaxi. theme_adds.json keep: INIO EROC stay in Data Center Power & Cooling. theme_lines.json: Data Center Power &
+  Cooling = On-site power & engines / Electrical & power gear / Cooling; Fintech & Payments Card networks (V MA) +
+  Payments; Crypto & Digital Assets Online Brokers; Future Mobility Air taxi (JOBY ACHR BETA) / Robotaxi. Workbook: the
+  row "Industry lists split by business".
+  - **Tested** (groupsdry from main + this change only, against the live files): tight groups 148 -> 150: Software:
+    Marketing (the same 8 stocks, #58/214), On-site Power & Fuel Cells (EROC 0.71 INIO 0.69 BE 0.69 BW 0.65, #142/214,
+    top leader BE), Nuclear Reactors & Fuel (OKLO 0.85 SMR 0.83 LEU 0.80 XE 0.71, #205/214); the ad tech names are a
+    list, not a ranked pack (as told on Dec 21: the theme ranks them); KEEL joins AI Cloud & Data-Center Hosting; AMSC and
+    AMPX fall out of their old tight groups; OUST moves with Robotics at 0.61 and leaves the pack "Electronic Components
+    & Instruments". No theme gains or loses a member but OUST. Launches the same 174 rows, no grade, group name or
+    status changes, one tag (EROC "Strong" at its launch); tiers unchanged; 3-SETUPS 109, the start days and the follower
+    watch identical. tools/replay.py --regress identical. Page with the dry files: no errors. No 2-year check.
+  - **Checked live** (about 2:20 PM ET): stocks.json 19:11 UTC = the dry run for every stock (themes, group, home);
+    launch.json 19:18 UTC = the dry run's rows, ranks and tiers; the real portal lists Software: Marketing, Ad Tech,
+    On-site Power & Fuel Cells, Nuclear Reactors & Fuel and Robotics & Lidar, no page errors.
+- **Decided in this session, no build**: point 1 is DROPPED (the user: "i would trade those government it aersopace
+  defense ... why you say i wouldnt trade them", "even if they dont do 4%adr still i want to see ranking real ranking,we
+  cant hide them"): every theme stays in the rank whatever its ADR; Claude's "you never trade them" was read off the
+  ADR 4% list rule, not said by the user. RS stays as it is (the user asked "keep it or chang eit we already have 1w
+  rs and our regular rs": the regular 1/3/6-month RS and RS 1W-1M cover both ends). No "Waking up" tag: the 🔥 Heating
+  up sign is the same idea on one week (the user's point).
+- **TEST ONLY, waiting for the user's go: point 5, ONE COMPANY, ONE COUNT, with cable kept ranked** (the user: "5#do it";
+  then on the cable group losing its rank: "do you think it makes sense to go awya the strong sub theme?" -> Claude: no;
+  "5#ok"). Session branch claude/optimistic-fermi-lqq7yy (main + one commit). radar/share_classes.json (24 companies
+  with 2-3 tickers; the busiest ticker by 20-day $ volume stands for the company in the co-movement test, the counts
+  and the ranks; the other follows it: stocks.json class_of, the same group and themes, its own RS);
+  radar/pipeline.py CLASS_OF; scanner/launch.py group_rank / rank_history skip class_of rows in the counts;
+  industry_groups.json keep_ranked {"Telecom: Cable & Broadband": "CHTR CMCSA LBTYA LILAK"}: a list that stays a ranked
+  group on the companies named when the test alone would not keep 3. Dry run against the live files after point 3:
+  only "Entertainment" (LLYVK LLYVA LYV = 2 companies) stops being a group; cable stays #3 on 4 companies (CHTR 0.71
+  CMCSA 0.66 LILAK 0.57 LBTYA 0.57), CHTR's "Strong #8 ... (industry)" launch tag stays; BRK/A, BBDO, ZG, LEN.B, MKC.V
+  take their company's themes / group; NKE and ONON join Apparel & Luxury Goods by the test, EVER Online Marketplaces &
+  Listings; Launches the same 174 rows and grades, one tag (SLDE loses "Strong" at its launch); tiers, 3-SETUPS, start
+  days identical; no RS moves 2+ points. Without keep_ranked the first dry run dropped the cable group (told to the user).
+- **Offered, waiting for the user**: point 4 = rank themes and groups on 3 months 60% / 1 month 40% (the user's idea:
+  "dont you think month3 then 1 month would be better ranking?"; Claude's "best of three" was turned down: Quantum #3
+  on a one-month bounce), 6 months out of the rank. Estimates told as tables (Dec 24 close, of 121): E-commerce #9 -> #4
+  (Strong -> Top), Power & Grid Contractors #30 -> #6 and AI Power #21 -> #7 (Strong), Medtech #4 -> #8 (Top -> Strong),
+  Defense Tech & Drones #27 -> #13 (Strong), Fintech & Payments loses Strong, Small-cap Chips #78 -> #71. Needs the
+  History test first (ask: "4# do you recommend doing it?" was being answered at this point). **A LEADERS list** (the
+  user's "task1#": the top 20-40 names, the top RS stocks of the ★ Top / Strong themes, 2-3 a theme or sub-theme, with
+  filters and a TradingView export): proposal being written; a preview on the live data gave 47 names, 31 with RS 90+.
+- **Open / next**: the user's go for point 5; the History test and the build of point 4; the LEADERS list. First things
+  to check: Mon Dec 28's evening build keeps the 122 themes, the "own" names and the new industry lists; the follower
+  alerts of the first live session read real peers.
 
 ## Status at the end of the session "Radar: full review (Dec 26)" (Sat Dec 26 2026; session_01PkbDam6Xe7CEfzVbZC4akV)
 
