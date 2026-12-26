@@ -342,7 +342,8 @@ alone.
 - **Not approved**: #1 (quiet leg 2+ / BACK ON: needs the 2-year check, ask first), #3 (news grade), #6 (read-through).
 - **First to check**: Mon Dec 28: a gob3 alert's price over its high; the evening's codegrade_results.json on radar-data;
   news_seen-2026-12-28.json on radar-data after the 8:05 run (and `python3 tools/newsday.py SYM`); a warned
-  stock's breakout alert carries the ⚠ tag; SAIL, ERAS, PACS without the warning after the rebuild.
+  stock's breakout alert carries the ⚠ tag; SAIL, ERAS, PACS without the warning after the rebuild; Mon Dec 28 evening:
+  the first nightly build with rs_13 (the LEADERS "RS 1-3M" column filled, the main RS as before).
 
 ## The user's ground rules
 
