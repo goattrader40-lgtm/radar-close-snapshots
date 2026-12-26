@@ -2021,6 +2021,7 @@ def follow(a, i0, i, pick=False):
     off_since, off_why, back_day, back_from = None, None, None, None
     failed, rng_day, rng = None, None, None                 # the last failed breakout (day, top, breakout day); the falling range broken
     stall, reset_day, reset = None, None, None              # the end-of-cycle warning (day, high bar, peak bar); the reset start
+    stall_top = None                                        # a failed breakout's warning: the top it failed at
     for j in range(i0 + 1, i + 1):
         if not dry_done and dry_armed(a, j - 1, H):
             lv = pop_level(a, j - 1)
@@ -2091,11 +2092,18 @@ def follow(a, i0, i, pick=False):
             rlv, weak_bo = None, None
             if L["off_failed_bo"] and not pick and off_since is None:
                 if L["stall"] and c[j] >= a.e21[j]:       # still over the 21 EMA: the warning, off on the close under it
+                    if not stall:
+                        stall_top = bo[1]
                     stall = stall or (j, bo[0], None)
                 else:
                     off_since, off_why = j, "a failed breakout"
         if L["stall"] and off_since is None:
-            if stall and c[j] > st.h[stall[1]]:
+            # a failed breakout's warning also ends on a close back over the top it failed at: the failure is repaired (the
+            # user, Dec 26 2026, LFTO: "lfto never even went below 21 ema or 50 ema how it could be end of cycle"; its Nov 27 2026
+            # breakout over 25.96 failed Dec 1 at 23.97, Dec 2 closed 26.21 back over it on 5.2x, and the warning stayed to Dec
+            # 14, the first close over the breakout day's high 26.88, with no buy alert on Dec 9, 11 and 14). A stalled high's
+            # warning (two highs close together: AMD Oct 8 2026) is unchanged
+            if stall and (c[j] > st.h[stall[1]] or (stall[2] is None and stall_top is not None and c[j] > stall_top)):
                 stall = None                              # a close over the stalled high: the warning is over
             sh = None if stall else stalled_high(a, j)
             if sh:
