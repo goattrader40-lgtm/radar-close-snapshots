@@ -190,7 +190,38 @@ alone.
   user's LFTO row nothing changes (Ad Tech stays ★ Top #1/121; RS, RS 1W-1M, Heating up untouched). The full table of
   the 121 themes was sent to the user as a file. **The user has not said yes or no.** A go live would still need the
   workbook row and the portal's legend ("Score").
-- **Open / next**: the user's yes or no on point 4. First things to
+- **LIVE (the user, on CRTO first in Ad Tech on LEADERS: "crto should be out it doesnt maek any moves lately it looks like
+  its been bought out", "yes...what else besides crto?"; on the boxes: "you can have filters so i can choose what rs i
+  choose short term or regular.. then i can fitler choose what theme and etc,i mean strenght ranking"; "yes go"; Sat Dec
+  26 about 3:40 PM ET; main 85936ed; tested first on the session branch)**:
+  1. **Bought-out stocks**: radar/bought_out.json, kept by hand, each checked in the Finviz headlines: CRTO (AppLovin's
+     binding offer of $27.50 a share in cash, Dec 16 2026; it closed 26.63 and moved 0.6% in the week), PTC (Schneider
+     Electric), BRZE (Salesforce), BMBL (Ithaca), ADT (Thrive, $10), SLN (Merck KGaA), LIND (Advance, $41), DDI (DoubleU
+     Games, $16.25), GFR (Strathcona); found by a scan for pinned prices (20-day ADR near 1% or a flat week at the 52-week
+     high after a jump). Not on it: XERS (an approach only), MGNI (a buyer). pipeline.py publishes stocks.json bought_out
+     (the deal in words); scanner/launch.py group_rank / rank_history leave such a stock out of the counts, the ranks and
+     the leader tags (as a second share class; it keeps its own RS); the portal tags it "bought out" on a theme's list
+     and never shows it on LEADERS. Take a name out when its deal breaks.
+  2. **LEADERS picks a theme's leaders first** (Top leader, Leader), then the highest RS: Ad Tech showed CRTO 99, LFTO
+     98, MGNI 98 and left out APP (a Leader, RS 95); now LFTO, APP, MGNI.
+  3. **LEADERS boxes**: Themes adds "Best 50 by rank" and "All themes"; Per theme adds "All"; a second RS box "RS 1W-1M ≥"
+     and the tick "Either RS is enough" (both boxes filled: a stock passes on one of the two; unticked it needs both).
+     The user's own TradingView list of 19 was checked against it: 8 were on by default; RBLX 99, LSCC 98, MBX 97 sit in
+     themes that are not top-ranked (they come with "All themes" + RS 97); XE (RS 29) and QNT (85) only by the short-term
+     RS (98 / 99); HAWK is RS 93 and 99 on the short one (the user read it as "above 97": the short-term number).
+  - **Tested** (groupsdry against the live files): no theme or group membership changes; Launches the same 174 rows and
+    grades; Ad Tech #1 -> #2 and Cybersecurity #1 (both still ★ Top; Ad Tech's median 1M 29.6% -> 26.5% without CRTO);
+    every other rank moves 0-2 places; four "at launch" tags (MRNA Top -> Strong, DOCU and SLDE gain Strong, CRTO loses
+    its own); 3-SETUPS, the start days, the follower watch and every RS identical. tools/replay.py --regress identical.
+    Playwright on the dry files: default 40 names; All themes + RS 97 + ADR 4% 39 (RBLX, LSCC, MBX); with RS 1W-1M 98
+    and Either ticked 56 (XE, QNT, HAWK); both required 11; Best 50 with RS 90 48; CRTO tagged "bought out" on the Ad
+    Tech list; no page errors. (Claude first told the user MBX was missing at RS 97: its test script had misread the
+    row; corrected.)
+  - **Checked live** (about 3:50 PM ET): stocks.json 20:42 UTC and launch.json 20:49 UTC = the dry run (the nine
+    bought_out names, the 174 rows, the ranks and tiers); the real portal: "LEADERS (40)", the two new boxes, Ad Tech =
+    LFTO / APP / MGNI, no CRTO, the "bought out" tag on CRTO, no page errors. Workbook: the rows "Bought-out stocks" and
+    "LEADERS list".
+- **Open / next**: the user's yes or no on point 4 (Claude's advice: leave it). The bought-out list is by hand: nothing adds a new deal to it yet (the news reader knows "Signed takeover": a link was not built or offered). First things to
   check: Mon Dec 28's evening build keeps the 122 themes, the "own" names, the new industry lists, the 25 second share
   classes and cable's rank; the follower alerts of the first live session read real peers.
 
