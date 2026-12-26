@@ -175,6 +175,22 @@ T = [
  ("Consumer", "China EV", "KARS", "NIO XPEV LI"),
  ("Transports", "Airlines", "JETS", "DAL UAL AAL LUV ALK JBLU SKYW ULCC"),
  ("Transports", "Transports & Freight", "IYT", "UNP CSX NSC ODFL SAIA XPO JBHT CHRW SNDR KNX WERN"),
+ # Dec 26 2026 (the user, on the review's point 2: 212 of the ~443 stocks that pass the list rules had no theme, 41 of the 118
+ # up 20%+ on the month; "2# do it"): themes BY BUSINESS for the stocks with no theme, each company checked on Finviz. Six
+ # themes that did not exist (below); the joins to themes that did are in radar/theme_adds.json "own" (not part of the
+ # co-movement test). 30 of the 212 stay without a theme: no true peers (GME, RH, HIMS, EQPT, HPQ, RIVN ...).
+ # Robotics (the user: "i think hsai is robotics related as aglt and etc"): AGLT Agility Robotics (humanoid robots), XTND,
+ # SYM (warehouse robots); lidar HSAI AEVA (Finviz describes Hesai's lidar for cars first; robots are its second market:
+ # the user's call), OUST by the "own" list (it stays in the pack the test finds it in). Lines: theme_lines.json
+ ("Industrial Frontier", "Robotics", "", "AGLT XTND SYM HSAI AEVA"),
+ # Ad Tech, Fast Casual Restaurants, Online Betting: the Dec 21 2026 review's themes (built and tested then on
+ # claude/relaxed-fermi-ddkwjd, never live), here with JMKE, RSI and GENI by business. Ad tech is a loose pack (0.25
+ # average pair over the 120 sessions to Dec 18): on its own list by business, not by the test
+ ("Internet", "Ad Tech", "FDN", "APP TTD LFTO MGNI PUBM CRTO U APPS DSP"),
+ ("Internet", "E-commerce", "", "AMZN SHOP EBAY MELI SE CPNG GLBE PTRN ETSY W CHWY RVLV REAL CVNA"),
+ ("Financials", "Insurtech", "", "LMND LIFE NP PRCH ROOT HIPO"),
+ ("Consumer", "Fast Casual Restaurants", "PEJ", "CAVA SHAK SG WING BROS CMG JMKE"),
+ ("Consumer", "Online Betting", "BETZ", "DKNG FLUT RSI SGHC SRAD GENI"),
 ]
 # Nasdaq-100 members (Wikipedia list as of Jun 2026; edit here when it changes)
 NDX = set("""ADBE AMD ABNB ALNY GOOGL GOOG AMZN AEP AMGN ADI AAPL AMAT APP ARM ASML ALAB ADSK ADP AXON BKR BKNG AVGO
@@ -584,6 +600,11 @@ def class_home(x):
     return grp_of[b][0] if b in grp_of else (home_of.get(b) or home_line(b))
 _TA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "theme_adds.json")))
 THEME_ADDS = _TA["adds"]
+# by business (theme_adds.json "own", the user Dec 26 2026: "2# do it"): a stock in a theme because of what the company does,
+# whether or not it moves with it. NOT part of the co-movement test: the theme's pack, its strength and the automatic adds
+# are as they were without these names; only the name's score against the theme is worked out, for information
+THEME_OWN = _TA.get("own") or {}
+own, own_sc = defaultdict(list), {}            # theme -> [sym]; (theme, sym) -> its score against the theme (None: no history)
 KEEP = defaultdict(set)                        # sym -> the themes the user kept it in (theme_adds.json "keep")
 for _th, _m in (_TA.get("keep") or {}).items():
     for _x in _m.split(): KEEP[_x].add(_th)
@@ -739,6 +760,14 @@ try:
         return round(float((C.sum() - n) / (n * (n - 1))), 2)
     for th, m in groups.items(): strength[th] = avg_pair(m + [x for _, x in ext.get(th, [])])
     for label, g in auto: strength[label] = avg_pair([x for _, x in g])
+    _auto_m = {label: [y for _, y in g if y in col] for label, g in auto}
+    for th, _syms in THEME_OWN.items():           # the "own" names' scores (information only)
+        for x in _syms.split():
+            if x not in col: continue
+            if th in groups: own_sc[(th, x)] = round(gcorr(x, th), 2)
+            else:
+                m = [y for y in _auto_m.get(th, []) if y != x]
+                if m: own_sc[(th, x)] = round(corr(Z[:, col[x]], Z[:, [col[y] for y in m]].mean(1)), 2)
     # industry groups: every stock its business-line group, then each group pruned like the auto groups (the weakest
     # out until everyone tracks the rest at COH_FLOOR+, 3 stocks at least); the 2-year test (probe_rolling.py, pruned
     # month by month): Top / Strong launches ran 20%+ 36% vs 32% with the broad industries
@@ -771,6 +800,10 @@ for th, v in ext.items():
     for _, s in v: theme_of[s].append(th)
 for label, g in auto:
     for _, s in g: theme_of[s].append(label)
+for th, _syms in THEME_OWN.items():
+    for s in _syms.split():
+        if s in latest and th not in theme_of.get(s, []):
+            own[th].append(s); theme_of[s].append(th)
 
 def compound(series, n):
     """return over the last n sessions, compounding Nasdaq's daily % change (split-safe)."""
@@ -962,17 +995,25 @@ out.sort(key=lambda x: -x["mcap_b"])
 
 syms = {o["symbol"] for o in out}
 themes = [{"category": c, "theme": th, "kind": "core", "etfs": " ".join(e.split()),
-           "members": " ".join(m.split()), "n_members": len(m.split()),
+           "members": " ".join(m.split() + own.get(th, [])), "n_members": len(m.split()) + len(own.get(th, [])),
+           "own": " ".join(own.get(th, [])),
            "ext": " ".join(x for _, x in sorted(ext.get(th, []), reverse=True)),
            "scores": " ".join(f"{x}:{scores[(th, x)]}" for x in m.split() if (th, x) in scores)
+                     + "".join(f" {x}:{own_sc[(th, x)]}" for x in own.get(th, []) if (th, x) in own_sc)
                      + "".join(f" {x}:{sc}" for sc, x in sorted(ext.get(th, []), reverse=True)),
            "strength": strength.get(th),
            "weak": " ".join(f"{x}:{scores[(th, x)]}" for x in m.split() if (th, x) in scores and scores[(th, x)] < 0.4),
            "missing": " ".join(x for x in m.split() if x not in syms)} for c, th, e, m in T]
 themes += [{"category": "Auto groups", "theme": label, "kind": "auto", "etfs": "",
-            "members": " ".join(x for _, x in g), "n_members": len(g), "ext": "",
-            "scores": " ".join(f"{x}:{sc}" for sc, x in g), "strength": strength.get(label), "weak": "",
-            "missing": ""} for label, g in auto]
+            "members": " ".join([x for _, x in g] + own.get(label, [])), "n_members": len(g) + len(own.get(label, [])), "ext": "",
+            "own": " ".join(own.get(label, [])),
+            "scores": " ".join(f"{x}:{sc}" for sc, x in g) + "".join(f" {x}:{own_sc[(label, x)]}" for x in own.get(label, []) if (label, x) in own_sc),
+            "strength": strength.get(label), "weak": "", "missing": ""} for label, g in auto]
+# an "own" theme the test did not find this week (a pack it finds by itself, like Small & Mid-cap Biotech): its names by business
+_named = {t_["theme"] for t_ in themes}
+themes += [{"category": "By business", "theme": th, "kind": "core", "etfs": "", "members": " ".join(m), "n_members": len(m),
+            "own": " ".join(m), "ext": "", "scores": "", "strength": None, "weak": "", "missing": ""}
+           for th, m in own.items() if th not in _named and m]
 
 json.dump(out, open(os.path.join(OUT, "stocks.json"), "w"), separators=(",", ":"))
 json.dump(themes, open(os.path.join(OUT, "themes.json"), "w"), separators=(",", ":"))

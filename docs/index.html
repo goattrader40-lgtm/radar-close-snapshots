@@ -1637,6 +1637,7 @@ defCalc('theme_perf', {
       row.industries_grp = tally(rs, 'grp');
       row.strength = v(t.strength);
       row.scores = t.scores || '';
+      row.own = t.own || '';   /* its names by business, not by the co-movement test (Dec 26 2026) */
       row.weak = t.weak || '';
       return row;
     });
@@ -2670,8 +2671,11 @@ defCalc('industry_perf', {
       nEl.setAttribute('data-source', 'theme_perf'); nEl.setAttribute('data-field', 'n'); nEl.setAttribute('data-where', 'theme=' + enc(S.sel.name));
       nEl.textContent = t ? String(t.n) : String(rows.length);
       if (t && t.kind === 'auto') {
-        extSet = new Set(rows.map((r) => r.symbol));
-        kindNote.textContent = 'Auto group: the co-movement test found these stocks moving together. It is rechecked every week.';
+        const ownSet = new Set(String(t.own || '').split(' ').filter(Boolean));
+        extSet = new Set(rows.map((r) => r.symbol).filter((s) => !ownSet.has(s)));
+        const ownN = rows.filter((r) => ownSet.has(r.symbol)).length;
+        kindNote.textContent = 'Auto group: the co-movement test found these stocks moving together. It is rechecked every week.'
+          + (ownN ? ' ' + ownN + ' more are here by their business, whether or not they move with it.' : '');
         kindNote.hidden = false;
       } else if (t && num(t.n_ext) > 0) {
         extSet = new Set(String(t.ext || '').split(' ').filter(Boolean));
