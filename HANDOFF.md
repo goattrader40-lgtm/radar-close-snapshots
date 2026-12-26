@@ -67,12 +67,29 @@ alone.
     codegrade_results.json: gap day, held, 1 / 5 / 20 sessions after; the first run back-fills to Nov 4 from Yahoo, a
     skipped evening is read again, splits are taken out. Not shown on the portal. First look, code gap-ups, median 5 / 20
     days: A -0.2% / +4.9% (14 / 7), B +2.7% / +2.5% (12 / 9), C -1.5% / -0.4% (71 / 34): too few A / B to trust.
+  - **The kept headlines of each morning, 30 mornings** (the user's "Ok" to the test, then "go live", Dec 26; main
+    d601b39): radar/codegrade.py seen_save also writes news_seen-YYYY-MM-DD.json, codegrade.yml publishes it with
+    radar/publish.py --keep-dated news_seen 30 (the older dated files leave radar-data in the same commit);
+    tools/newsday.py SYM [DATE] lists the headlines the code had seen for a stock and its pick. Why: the user asked
+    whether the pre-market keeps new news or holds the main one; no December morning could be replayed (one day kept).
+    The news pick, grades, alerts and the portal are unchanged (the picks on Dec 24's file identical before / after);
+    tested in a sandbox repo (32 dated files + 1 new -> 30, every other file kept). Starts Mon Dec 28, no look-back.
 - **Checked**: tools/replay.py --regress the same as main before the change; no 2-year check (no pattern or buy point).
 - **Review findings (Dec 4-24, entry over the 5-minute range high, stop the day's low, first buy alert a stock-day)**: 621
   trades, 43% won, -0.06R the day, -0.14R after 3 sessions; leg 2+ -0.15R / -0.38R (197), breakout BACK ON -0.15R / -0.45R
   (87), leg 0-1 0.00R / +0.09R (200), HVE +0.26R (17). About 94 buy alerts a day.
+- **How the morning's news is picked (told to the user, no change)**: runs about 8:05, 8:35, 8:52, 9:05, 9:18; the
+  biggest kind of news wins, the earliest of that kind; the News column and NEWS GAP keep Claude's 8:45 text when
+  there is one, the read-through reads the code's pick. Proposed and then NOT recommended: a "NEW 9:05: ..." line for
+  later news (no real case; send a ticker and a date first).
+- **News grade and buyouts, talked through, nothing built**: the user: a signed contract / government money is graded
+  by its size against the company's revenue or market cap; a buyout moves on the rumor, after the signed cash deal the
+  move is done (MOD Dec 7 rumor +33%, Dec 9 signed at $267.35 cash, +1% the week after; INSM, LIND, CRTO flat too; ZS,
+  EXK, LITE were paid in the buyer's stock and move with it). Claude's 10% / 25% of yearly revenue limits were a guess,
+  not tested (the user: "You reallly making things up"): test past contract gaps before proposing numbers.
 - **Not approved**: #1 (quiet leg 2+ / BACK ON: needs the 2-year check, ask first), #3 (news grade), #6 (read-through).
-- **First to check**: Mon Dec 28: a gob3 alert's price over its high; the evening's codegrade_results.json on radar-data.
+- **First to check**: Mon Dec 28: a gob3 alert's price over its high; the evening's codegrade_results.json on radar-data;
+  news_seen-2026-12-28.json on radar-data after the 8:05 run (and `python3 tools/newsday.py SYM`).
 
 ## Status at the end of the session "Radar: why the Telecom list mixes groups (Dec 25)" (Fri Dec 25 - Sat Dec 26 2026; session_01PkbDakpdv5NotFDv7gQCfY)
 
@@ -494,7 +511,8 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 - From the full review (Dec 26): #1 quiet leg 2+ and breakout BACK ON alerts (2-year check first), #3 the news grade, #6 the
   news read-through; Claude's grade track record (gradelog.py) does not adjust for splits (SNDK 8-for-1 reads -87%; gap-down
-  C after 20 days shows -5.2%, really -1.1%); the code grade results on the portal ["Radar: full review (Dec 26)", above].
+  C after 20 days shows -5.2%, really -1.1%); the code grade results on the portal; the contract-size test (deal vs
+  revenue / market cap) and the buyout labels; headline-only "20-year deal" and foreign-currency amounts in newsread.py ["Radar: full review (Dec 26)", above].
 - Telecom Services split into six business lines, the Telecom theme with CHTR, BCE, RCI and its sub-themes Carriers /
   Cable & broadband, and a group's list with its unranked stocks last as "not ranked" (live Dec 25-26): first evening
   build Mon Dec 28; open: two share classes of one company count as two stocks in the co-movement test (LBTYA / LBTYK,
