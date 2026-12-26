@@ -1150,7 +1150,7 @@
         <label class="tgr-f" title="Leave out a stock tagged Laggard inside its theme or sub-theme, even with a high RS (ZS next to NTSK and PANW)"><input type="checkbox" id="lead-nolag"> Hide laggards</label>
       </div>
       <p class="tgr-note" id="lead-note"></p>
-      <details class="tgr-legend tgr-more" data-key="lead"><summary>What this list is</summary><p class="tgr-note">Your leaders list (Dec 26 2026): the best stocks of the best themes in one place, so you don't open the themes one by one. It takes the themes ranked ★ Top or Strong after the last close (or the best 10 / 20 / 30 by rank), and from each theme, or each sub-theme where it has them, the stocks with the highest RS that pass your boxes, 2, 3 or 5 of them. A stock in two themes shows once, under the better-ranked one. <b>Role</b> is its place inside its theme or sub-theme (Top leader, Leader, Follower, Mid level, Laggard: the Groups tab's tags). Only stocks that pass the theme lists' liquidity ($700M+ market cap, $20M+ a day, 700K+ shares or 500K+ at $50M+ a day). It follows the ranks, so it changes after each close. View only: no alert and no other list reads it.</p></details>
+      <details class="tgr-legend tgr-more" data-key="lead"><summary>What this list is</summary><p class="tgr-note">Your leaders list (Dec 26 2026): the best stocks of the best themes in one place, so you don't open the themes one by one. It takes the themes ranked ★ Top or Strong after the last close (or the best 10 / 20 / 30 by rank), and from each theme, or each sub-theme where it has them, the stocks that pass your boxes, 2, 3 or 5 of them: its leaders first (Top leader, Leader), then the highest RS. A stock under a cash takeover (tagged "bought out") is never on it. A stock in two themes shows once, under the better-ranked one. <b>Role</b> is its place inside its theme or sub-theme (Top leader, Leader, Follower, Mid level, Laggard: the Groups tab's tags). Only stocks that pass the theme lists' liquidity ($700M+ market cap, $20M+ a day, 700K+ shares or 500K+ at $50M+ a day). It follows the ranks, so it changes after each close. View only: no alert and no other list reads it.</p></details>
       <div class="tgr-scroll tall">
         <table class="tgr-table" id="lead-table">
           <thead><tr>
@@ -1858,6 +1858,7 @@ defCalc('industry_perf', {
     }
     /* top leader / leader / follower / mid level / laggard inside the picked theme or group (the user, Dec 1 2026; launch.json group_rank) */
     if (role) td.append(roleSpan(role));
+    if (r.bought_out) { const bo = h('span', 'tgr-etag', 'bought out'); bo.title = 'Under a cash takeover: ' + r.bought_out + '. Pinned under its offer price, so it is not counted in the rank, gets no leader tag and is not on LEADERS'; td.append(bo); }
     if (isExt) { const x = h('span', 'tgr-auto', 'auto'); x.setAttribute('aria-label', 'Added by the co-movement test'); td.append(x); }
     if (isG(r)) { const d = h('span', 'tgr-gdot'); d.setAttribute('aria-label', 'Passes your gainer filters today'); td.append(d); }
     if (r.big_move === true || r.big_move === 'true') { const f = h('span', 'tgr-flag', '⚠'); f.setAttribute('aria-label', 'Had a one-day move of 50% or more in the last 3 months'); td.append(f); }
@@ -4761,6 +4762,7 @@ defCalc('industry_perf', {
   const LEADK = 'radar-leaders', LEAD0 = { themes: 'tier', per: 3, rs: 80, adr: '', nolag: false };
   let LEADV = (() => { try { return Object.assign({}, LEAD0, JSON.parse(localStorage.getItem(LEADK) || '{}')); } catch (e) { return Object.assign({}, LEAD0); } })();
   const LEAD_ROLES = ['Top leader', 'Leader', 'Follower', 'Mid level', 'Laggard'];
+  const lead2 = (role) => (role === 'Top leader' ? 0 : role === 'Leader' ? 1 : 2);
   const leadRows = () => {
     const L = st('launch').status === 'ok' ? st('launch').data : null, GR = L && L.group_rank;
     if (!GR || !GR.rows) return null;
@@ -4776,9 +4778,11 @@ defCalc('industry_perf', {
         list(sb.followers).forEach((s) => role.set(s, 'Follower'));
         list(sb.leaders).forEach((s) => role.set(s, 'Leader'));
         if (sb.lead) role.set(sb.lead, 'Top leader');
-        list(sb.stocks).map((s) => { const r = SK(s), q = num(rs[s]); return r && q !== null && liquidRow(r) ? { s, r, rs: q, rsw: num(rsw[s]), role: role.get(s) || 'Mid level' } : null; })
+        list(sb.stocks).map((s) => { const r = SK(s), q = num(rs[s]); return r && q !== null && liquidRow(r) && !r.bought_out ? { s, r, rs: q, rsw: num(rsw[s]), role: role.get(s) || 'Mid level' } : null; })
           .filter((c) => c && !seen.has(c.s) && (minRs === null || c.rs >= minRs) && (minAdr === null || (num(c.r.adr_20) ?? 0) >= minAdr) && !(v.nolag && c.role === 'Laggard'))
-          .sort((a, c) => c.rs - a.rs || (c.rsw ?? 0) - (a.rsw ?? 0))
+          /* the theme's leaders first (Top leader, then Leader), then the highest RS (the user, Dec 26 2026, Ad Tech: APP, a
+             Leader at RS 95, was left out behind CRTO 99 and MGNI 98) */
+          .sort((a, c) => lead2(a.role) - lead2(c.role) || c.rs - a.rs || (c.rsw ?? 0) - (a.rsw ?? 0))
           .slice(0, per)
           .forEach((c, k) => {
             seen.add(c.s);
@@ -4797,7 +4801,7 @@ defCalc('industry_perf', {
     $('#lead-nolag').checked = !!LEADV.nolag;
     const d = leadRows(), all = d ? d.rows : [], rows = all.filter((r) => !lq || r.symbol.includes(lq));
     $('#lead-time').textContent = d && d.asof ? 'Ranks after the ' + fDate(d.asof) + ' close' : '—';
-    $('#lead-note').textContent = !d ? 'Loading…' : rows.length + (rows.length === 1 ? ' stock' : ' stocks') + ' from ' + d.themes + (d.themes === 1 ? ' theme' : ' themes') + ': the best ' + (Number(LEADV.per) || 3) + ' by RS in each theme or sub-theme that pass your boxes. View only: no alert reads this list.';
+    $('#lead-note').textContent = !d ? 'Loading…' : rows.length + (rows.length === 1 ? ' stock' : ' stocks') + ' from ' + d.themes + (d.themes === 1 ? ' theme' : ' themes') + ': up to ' + (Number(LEADV.per) || 3) + ' in each theme or sub-theme that pass your boxes, its leaders first, then by RS. View only: no alert reads this list.';
     sortRows(T, rows, { key: 'ord', dir: 1 }, ['symbol', 'theme', 'sub'], '');
     S.leadShown = rows;
     if (d && !rows.length) noRows(tb, 13, lq ? 'No "' + lq + '" in this list.' : 'No stock passes these boxes.');

@@ -627,6 +627,12 @@ try:
             CLASS_OF.update({x: _main for x in _m if x != _main})
 except (OSError, ValueError, KeyError):
     CLASS_OF = {}
+# stocks under a cash takeover (radar/bought_out.json, the user Dec 26 2026, CRTO): pinned under the offer price; published
+# as stocks.json bought_out (the deal in a few words) so that the ranks, the leader tags and the LEADERS list leave them out
+try:
+    BOUGHT_OUT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bought_out.json")))["stocks"]
+except (OSError, ValueError, KeyError):
+    BOUGHT_OUT = {}
 igroups, grp_of = {}, {}                       # tight group -> [(score, sym)]; sym -> (group, score)
 home_of = {}                                   # sym -> its business-line group even when it does not move with it (Dec 2 2026)
 coh_anchor = None
@@ -1011,6 +1017,7 @@ for s, r in latest.items():
         # a second share class: its company's main ticker (share_classes.json); it follows that ticker's group and themes
         # and is not counted again in them (scanner/launch.py group_rank)
         "class_of": CLASS_OF.get(s),
+        "bought_out": BOUGHT_OUT.get(s),
         # the business-line group it belongs to by what it does, tight or not (display only: ranks and tiers use "group")
         # a second share class (LEN.B, UHAL.B, MOG.B, GEF.B, CIG.C, MKC.V) shows in its main ticker's group (the user, Dec 11
         # 2026: they sat alone as "<industry> · other"); display only, it does not count in that group's rank
