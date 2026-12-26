@@ -224,6 +224,21 @@ alone.
 - **Open / next**: the user's yes or no on point 4 (Claude's advice: leave it). The bought-out list is by hand: nothing adds a new deal to it yet (the news reader knows "Signed takeover": a link was not built or offered). First things to
   check: Mon Dec 28's evening build keeps the 122 themes, the "own" names, the new industry lists, the 25 second share
   classes and cable's rank; the follower alerts of the first live session read real peers.
+- **How the user wanted it told (this session)**: the first long answers with lists of tools were not followed ("Not really
+  getting anything useful frkm you", "?", "what you saying?"): one straight answer, then one table; a status asked in one
+  line ("all live besides leaders?", "is all live now?") gets a table of what is live and what is not. "5# ok" after
+  a question was a yes to that question; "do it" = build and test on the session branch; "go live" / "put live" /
+  "yes go" = main. Twice the user's own Save on the portal (the Start days rule 1:55 PM, the Up days rule 2:31 PM)
+  pushed to main during a go live: the second one cancelled a Launches rebuild (picks.yml: a new run cancels the one in
+  progress); it was started again.
+- **State at the wrap-up (Sat Dec 26 2026, about 4:10 PM ET, the market closed)**: main 7951320 + this wrap-up; the
+  session branch claude/optimistic-fermi-lqq7yy = main. **Live**: themes by business (six new themes, the "own"
+  lists), the industry lists split, one company one count with cable kept ranked, the LEADERS list with its boxes, the
+  bought-out list, leaders first on LEADERS. **Test only**: point 4 (the 3-month / 1-month group rank), commit c441a8f,
+  on no branch any more: it is three small edits in scanner/launch.py (GR_W = (0.4, 0.6, 0.0), _wmean, the two rank
+  lines), quick to redo. **No new agreed reads**: tools/examples.txt and tools/expected_reads.txt untouched. The
+  session's scratch files (the dry runs, the Finviz pages, the page drivers, the three files sent to the user) were
+  not kept.
 
 ## Status at the end of the session "Radar: full review (Dec 26)" (Sat Dec 26 2026; session_01PkbDam6Xe7CEfzVbZC4akV)
 
@@ -516,6 +531,7 @@ alone.
 | 📈 Morning breakouts (portal only) | radar/alerts.py check_morning (any stock, 9:35-10:30 by default); the user's settings and + Filters: alerts/morning.json on main (Alerts tab, Save); the level ticks read setups/resistance.json (evening scan) and radar-data ath.json (ath.yml, Saturdays); replay: radar-tools `morning` |
 | Opening ranges (+ Filter "Above ORH" 1min / 2min / 5min) | radar/levels.py from day.py's live updates and minute reads, 9:31 on -> radar-data levels.json (stocks up 2%+) |
 | Parabolic shorts (list + alerts, 🔻 Shorts box) | scanner/parabolic.py (a step of scanner.yml, Alpaca, every US stock) → setups/parabolic.json; radar/alerts.py find_para on each list stock's 1-minute chart; the rule: radar/para.py; dry run: radar-tools `paradry` |
+| Themes, industry groups and LEADERS | radar/pipeline.py (the themes' own lists T, the co-movement test) with the hand lists radar/theme_adds.json (adds / keep / own = by business), radar/theme_lines.json (sub-themes), radar/industry_groups.json (business lines; keep_ranked), radar/share_classes.json (one company, one count), radar/bought_out.json (cash takeovers); the ranks, tiers and leader tags: scanner/launch.py group_rank → launch.json group_rank; the LEADERS list: the portal only (Watchlist tab) |
 | Data branch | `radar-data`: stocks.json, long_bars.json, probe_catalyst.json, alerts.json, gradelog.json |
 
 GitHub jobs: `scanner.yml` (4:40 PM ET: Watchlist + Launches), `picks.yml` "Follow picks" (rebuilds Launches; run it
@@ -523,7 +539,10 @@ after a change goes live), `radar-day.yml` (live alerts), `premarket.yml`, `rada
 2-year check → radar-data probe_catalyst.json; cmd `setups3` = the 3-SETUPS check, incl. the Ready opening-range trades →
 radar-data probe_setups3.json; cmd `setupsdry` = tonight's 3-SETUPS without saving → radar-data setups_dry.json;
 cmd `launchdry SYM ...` = the Launches build with test picks; cmd `long SYM ...` = daily history → radar-data
-long_bars.json; cmd `gapbasedry` = the GOB list as a first run would build it → radar-data gapbase_dry.json). The
+long_bars.json; cmd `gapbasedry` = the GOB list as a first run would build it → radar-data gapbase_dry.json; cmd
+`groupsdry` = the portal build and the launch build of a branch, not published live → radar-data stocks_dry.json,
+themes_dry.json, groups_dry.json, launch_dry.json: the test of a theme / group change; cmd `launchbt` = the launch build
+and the History test of a branch → launch_dry.json + launch_bt_dry.json, by_tier = launches in a ★ Top / Strong group). The
 evening scan can be re-run by hand (scanner.yml, workflow_dispatch) to rebuild 3-SETUPS; with `lists_only=1` it does
 the list step only (no Launches rebuild, no parabolic list, no phone heads-ups: the after-close heads-ups have no
 sent-memory, a full re-run sends them again). A new
@@ -709,14 +728,23 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- Themes by business, the industry lists, one company one count, the LEADERS list, the bought-out list (all live Dec
+  26): first evening build Mon Dec 28 (the 122 themes, the "own" names, the 25 second share classes, cable's rank on 4
+  companies, the nine bought_out names) and the first live session's follower alerts (they now read real peers); open:
+  the user's yes or no on the group rank on 3 months / 1 month (History test a tie, Claude's advice: leave it); Claude's
+  own theme calls not confirmed (FRVO in AI Power, ORCL in Neoclouds, AXON in Defense Tech, ANT in AI Software & Data);
+  the Ad Tech top leader (LFTO by the rule, the user reads APP); 30 tradable stocks left without a theme; the bought-out
+  list is by hand (nothing adds a new deal); thin names (PUBM, APPS under $20M a day) on LEADERS offered, not asked for;
+  a quantstats report on a 2-year check offered on Dec 19 and again today, not asked for ["Radar: ready-made GitHub
+  tools (Dec 26)", above].
 - From the full review (Dec 26): #1 quiet leg 2+ and breakout BACK ON alerts (2-year check first), #3 the news grade, #6 the
   news read-through; Claude's grade track record (gradelog.py) does not adjust for splits (SNDK 8-for-1 reads -87%; gap-down
   C after 20 days shows -5.2%, really -1.1%); the code grade results on the portal; the contract-size test (deal vs
   revenue / market cap) and the buyout labels; headline-only "20-year deal" and foreign-currency amounts in newsread.py ["Radar: full review (Dec 26)", above].
 - Telecom Services split into six business lines, the Telecom theme with CHTR, BCE, RCI and its sub-themes Carriers /
   Cable & broadband, and a group's list with its unranked stocks last as "not ranked" (live Dec 25-26): first evening
-  build Mon Dec 28; open: two share classes of one company count as two stocks in the co-movement test (LBTYA / LBTYK,
-  LILA / LILAK, GLIBA / GLIBK), a group's own rank for every stock of its list, the Liberty names and TSAT in a theme,
+  build Mon Dec 28; open: a group's own rank for every stock of its list (the two share classes counting twice: done
+  Dec 26, "one company, one count"), the Liberty names and TSAT in a theme,
   Cruise Lines #13 -> #18 in the dry run not looked into ["Radar: why the Telecom list mixes groups (Dec 25)", above].
 - TREND's two boxes (10 / 21 / 50 stacked, Early trend) and its new feeders GOB and Start days (live Dec 26): first live
   session Mon Dec 28; view only, no alerts on the early names.
