@@ -51,6 +51,76 @@ Claude starts asking again about agreed things or gets them wrong. The 8:45 AM g
 alone.
 
 
+## Status at the end of the session "Radar: ready-made GitHub tools (Dec 26)" (Sat Dec 26 2026; session_01PkbDamsEDtiKPspsuspRD9)
+
+- **Asked**: whether ready-made GitHub skills / tools beat "tuning and figuring things out" ourselves. Answered, no change:
+  none found that replaces the portal (tradermonty/claude-trading-skills, axidzz/Qullamaggie-Setups, BennyThadikaran/
+  stock-pattern: read through search summaries only, their pages are blocked here). The user had already shared
+  vectorbt / quantstats screenshots on Dec 19 (answered then "maybe"; a quantstats trial on one 2-year check was offered,
+  never run). The first long answers were not followed ("Not really getting anything useful frkm you"): one straight
+  answer, then one table.
+- **Asked: "reveiw the portal and advise ... themes and grouos needs tuning"**. Five findings on the Dec 24 close, told
+  as one before / after table:
+  1. The theme rank is full of thin groups: 87 of 115 themes had under 4 tradable stocks (45 had none), 9 of the top 12;
+     only 3 themes carried a tier. Fix offered: rank and tier only the themes / groups with 4+ tradable stocks, the
+     slow ones in their own list with no rank. **Not built** (the user asked for "solutions for 5 and 3, 1" first).
+  2. 212 of about 443 tradable stocks (the list rules, ADR 4%+) had no theme, 41 of the 118 up 20%+ on the month. **LIVE,
+     below.**
+  3. The Dec 21 session "Radar: theme & industry sub-categories review (Dec 21)" (session_01PkbDanMnhhRZD9wVFAuHKe)
+     built and tested seven changes on claude/relaxed-fermi-ddkwjd (commit 40e0142) that never went live and were never
+     written here (it stopped at the user's "Ad tech isnt app the leader?": by the agreed leader rule LFTO is the top
+     leader, APP mid level). Its three themes are live with point 2; **its industry-list part is not**: the Marketing &
+     Ad Tech list split, the on-site power and nuclear groups, the misfiled names (HSAI was going to "Autonomous
+     Driving": the user now reads it as robotics), the theme line names.
+  4. The rank averages the 1-, 3- and 6-month percentiles, so a theme turning up after a sell-off is buried (Small-cap
+     Chips & Chip IP +29% on the month, #78/121). The user: "4#this is important ... then we tackle 4 the last". Offered:
+     rank on the best of the three (second-hand write-ups describe Qullamaggie's three separate lists; his own material
+     not checked). Needs the 2-year check (it changes which launches read Top / Strong): ask first.
+  5. Two share classes of one company count as two stocks in a group (Entertainment #13/212 = LLYVK LLYVA LYV; ZG / Z,
+     BRK/A / BRK/B, BELFA / BELFB, BBD / BBDO, the Liberty pairs in cable). **Not built.**
+- **LIVE (the user: "2#do it...i think hsai is robotics related as aglt and etc" = the test, then "Go live 2#"; Sat Dec 26
+  about 12:50 PM ET; main 211ee14; tested first on the session branch claude/optimistic-fermi-lqq7yy): THEMES BY
+  BUSINESS for the tradable stocks with no theme.** Each of the 212 checked on Finviz.
+  - **Six new themes** (radar/pipeline.py T; BIZ_THEMES: their page says "By business", no "no longer moves with this
+    group" warning): Robotics (AGLT XTND SYM; lidar HSAI AEVA, OUST by the "own" list; Finviz describes Hesai's lidar
+    for cars first: the user's call), Ad Tech (APP TTD LFTO MGNI PUBM CRTO U APPS DSP), E-commerce (AMZN SHOP EBAY MELI
+    SE CPNG GLBE PTRN ETSY W CHWY RVLV REAL CVNA), Insurtech (LMND LIFE NP PRCH ROOT HIPO), Fast Casual Restaurants
+    (CAVA SHAK SG WING BROS CMG JMKE), Online Betting (DKNG FLUT RSI SGHC SRAD GENI).
+  - **Joins to themes that existed: radar/theme_adds.json "own"** (new): a stock in a theme because of what the company
+    does, NOT part of the co-movement test (the theme's pack, its strength and the automatic adds are as they were; its
+    score is published as its fit). 49 themes, e.g. BB YOU RSKD Cybersecurity, CBRS AI Chips & CPUs, ORCL Neoclouds &
+    AI Hosting, AXON AVEX Defense Tech & Drones, HAWK Space, FTAI ARXS DPC Aerospace Supply Chain, RBLX RDDT PINS DUOL
+    GRND Internet Platforms, BBNX TNDM PRCT Medtech, FRVO Power Generation (AI Power), 56 biotechs in Small & Mid-cap
+    Biotech (a theme the test finds by itself: in a week it does not, the "own" names are the theme). Sub-themes:
+    radar/theme_lines.json (Robotics, E-commerce, Online Betting; new lines in Cybersecurity, Internet Platforms, Small &
+    Mid-cap Biotech "Obesity & cardiometabolic" / "Eye disease", Defense Tech "Public safety tech" ...).
+  - **30 left without a theme** (no true peers): GME ASO BBWI RH EYE WRBY AAP KMX MLKN ELF HIMS LFST ACHC EQPT VSTS WSC
+    UTI HRB KODK RHI UNFI MFP SPHR CALX HPQ SONO ARLO RIVN BLBD PRM.
+  - docs/index.html: the theme page's note only (by business; "N more are here by their business" on an auto group).
+    Workbook: the row "Theme members by business".
+  - **Tested** (radar-tools `groupsdry` twice from the branch against the live files, the Dec 24 close): 204 stocks gain
+    a theme (the 182 + 22 peers), none loses one, no industry group or home line changes, no existing theme's pack,
+    strength or automatic adds change. Themes 116 -> 122. Tiers 3 -> 7: Ad Tech ★ Top #1/121 (top leader LFTO),
+    Cybersecurity ★ Top #2, Insurtech ★ Top #3 and Medtech ★ Top #4 (each ranked on 4-5 tradable stocks: thin, told to
+    the user), App Delivery Strong #6 (was Top #3), E-commerce Strong #9, Fintech & Payments Strong #11; Power Generation
+    (AI Power) #12 -> #21 loses Strong (TLN, VST). Launches: the same 174 stocks; three rows show another launch day
+    because their old row was a follower row in the catch-all "Software" group, which BB / NAVN / SHOP / PTRN left (HAWK
+    Dec 21 B -> Nov 13 A+ in Space, PRCH Dec 9 C -> Oct 29 A in Insurtech, HNGE Dec 18 C -> May 6 A); no grade changes on
+    the other 171; 57 rows a new group name, 20 a new Top / Strong tag. The follower watch follows real peers (INTC /
+    ARM after CBRS, W / ETSY after SHOP; before AGCO after AGLT): 46 stocks leave it, 24 join. 3-SETUPS 109 rows and
+    the 105 start days identical (24 group names). tools/replay.py --regress: the same output with the live stock file
+    and with the dry one. Playwright on the dry files: Robotics shows "Humanoid & warehouse robots" (top leader AGLT)
+    and "Lidar & sensors" (top leader HSAI), no page errors. No 2-year check (which theme a stock is in, no pattern or
+    buy point; said to the user).
+  - **Checked live** (about 1:10 PM ET): radar-day `daily` (stocks.json 17:53 UTC) gives every stock the dry run's
+    themes; picks.yml (launch.json 18:10 UTC): the dry run's 174 rows field for field, the same ranks and tiers; the
+    real portal (github.io): 122 themes, the Robotics and Ad Tech pages with the "By business" note, no page errors.
+  - Claude's own calls, told to the user, not answered: FRVO in AI Power, ORCL in Neoclouds, AXON in Defense Tech, ANT
+    in AI Software & Data. The full list by theme was sent to the user as a file (not kept in the repo).
+- **Open / next (the user's order: the solutions for 5, 3 and 1 first, "then we tackle 4 the last")**: nothing is built
+  for 1, 3, 4 or 5. First things to check: Mon Dec 28's evening build keeps the 122 themes and the "own" names; the
+  follower alerts of the first live session read real peers.
+
 ## Status at the end of the session "Radar: full review (Dec 26)" (Sat Dec 26 2026; session_01PkbDam6Xe7CEfzVbZC4akV)
 
 - **Asked**: a review of the whole radar (logic, alerts, themes / groups, the Pre-market tab, the news read-through): what
