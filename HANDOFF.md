@@ -8,8 +8,9 @@ title starting "Radar: " (e.g. "Radar: work session (Nov 4)"). At the start, set
 claude-code-remote tools set_session_tags and set_session_title (get_session with no id gives your session id).
 Other projects live in their own repo with their own HANDOFF.md, tag and title prefix.
 
-Read first in every new session, in its short version (`python3 .claude/scripts/handoff_brief.py`, which prints the
-Status, The system, Checking a change and the first line of each open item; grep the rest when a task needs it). It is what earlier sessions agreed with the user; the code comments carry the
+Read first in every new session, in its short version (`python3 .claude/scripts/handoff_brief.py`, which prints each
+recent session's status in short (its state and open points whole, the first line of its other points), The system,
+Checking a change and the first line of each open item; grep the rest when a task needs it, or run it with --full). It is what earlier sessions agreed with the user; the code comments carry the
 same rules with the user's examples (scanner/launch.py, scanner/run.py, radar/alerts.py), and the portal legend
 (docs/index.html) shows them to the user. Keep this file current: before a session ends, update it with what changed.
 Older session notes and every past change, unchanged: HANDOFF_ARCHIVE.md (index at the top; search it, don't read it
@@ -239,6 +240,15 @@ alone.
   lines), quick to redo. **No new agreed reads**: tools/examples.txt and tools/expected_reads.txt untouched. The
   session's scratch files (the dry runs, the Finviz pages, the page drivers, the three files sent to the user) were
   not kept.
+- **After the wrap-up, the user on the size of a new session** ("when i open new sessiosn as soona s i text it shows over
+  130k context", "anyway we can get that sessions start at least to 100-110k not more", "yes,but it woldnt casue any
+  issues?"). Measured on this session: the first request is 91,200 tokens before anything is read (the session's own
+  tools and standing instructions: not changeable from the repo), 135,600 after the first reply (the handoff read about
+  11,000, the look-ups for the first question about 33,000). **LIVE (tooling only): .claude/scripts/handoff_brief.py
+  prints the status sections in short** (the first line of each point; State at the wrap-up, Open, Not covered, Test
+  only and First things whole; no "Moved to the archive" pointer lines): 42.7 KB -> 17.2 KB, about 6,400 tokens less a
+  session start (Claude's first estimate was 8,000). `--full` prints them whole as before. CLAUDE.md step 3 and the
+  header above say so. No portal, scanner or alert file touched.
 
 ## Status at the end of the session "Radar: full review (Dec 26)" (Sat Dec 26 2026; session_01PkbDam6Xe7CEfzVbZC4akV)
 

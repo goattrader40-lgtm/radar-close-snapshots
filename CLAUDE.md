@@ -18,7 +18,8 @@ no new tag or title, no waiting for a task. The 8:45 AM grading has its own sess
 2. Check the repo is here with push access. If it is missing or read-only, tell the user at once
    (claude.ai/connect-github, or a new session with the repo selected) before any other work.
 3. Read the short version of HANDOFF.md as it is on main: `git fetch origin main && python3
-   .claude/scripts/handoff_brief.py` (status, the system, how to check a change, open items' first lines). Don't read
+   .claude/scripts/handoff_brief.py` (each recent session in short: its state and open points whole, the first line of its other points; the system; how to
+   check a change; open items' first lines). A point ending "[...]" has more in HANDOFF.md. Don't read
    HANDOFF.md in full: when a task touches something else, grep it (`git show origin/main:HANDOFF.md | grep -n -i
    "word"`) and HANDOFF_ARCHIVE.md. Follow the ground rules (copied below).
 4. Tell the user in 5 short lines what you understood, what is live now and what is open.
