@@ -763,9 +763,11 @@ def group_rank(A, cal, stocks_rows, back=5):
         s = r["symbol"]
         if s not in A:
             continue
-        if r.get("class_of"):                     # a second share class (stocks.json class_of, radar/share_classes.json): its
+        if r.get("class_of") or r.get("bought_out"):   # a second share class (stocks.json class_of, radar/share_classes.json): its
             second.append(s)                      # company counts once, by its main ticker (the user, Dec 26 2026); it keeps
-            continue                              # its own RS (below) and reads its groups' rank (best_ranks)
+            continue                              # its own RS (below) and reads its groups' rank (best_ranks). The same for
+                                                  # a stock under a cash takeover (stocks.json bought_out, radar/bought_out.json,
+                                                  # the user Dec 26 2026, CRTO: pinned under its offer price): no count, no tag
         for t in [x for x in (r.get("themes") or "").split(" | ") if x]:
             mem["theme:" + t].append(s)
         k_ = ind_key(r, ug)
@@ -1092,7 +1094,7 @@ def rank_history(A, cal, stocks_rows, full=False):
         s = r["symbol"]
         if s not in A or any(d not in pos for d in A[s].st.dates):
             continue
-        one = not r.get("class_of")               # a second share class reads its groups' rank and is not counted in them
+        one = not (r.get("class_of") or r.get("bought_out"))   # a second share class, or a bought-out stock, reads its groups' rank and is not counted in them
         if not one: second.append(s)
         for t in [x for x in (r.get("themes") or "").split(" | ") if x]:
             sg[s].append("theme:" + t)
