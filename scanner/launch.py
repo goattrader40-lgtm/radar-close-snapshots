@@ -1134,7 +1134,15 @@ def best_ranks(grank, stocks_rows):
         c = [x for x in c if x]
         if c:
             b = max(c, key=lambda x: (min(x["pct"], 89.9) if x.get("loose") else x["pct"], -x["rank"]))
-            out[r["symbol"]] = dict(group=b["group"], kind=b["kind"], rank=b["rank"], of=b["of"], pct=b["pct"], tier=b["tier"])
+            # "alert" = the group an alert names: an industry's "· other" leftover group only for a stock with no ranked theme,
+            # as on the Earnings tab (the user, Dec 26 2026, ASTS Dec 21: "Fixed & Integrated Telecom · other #82/212" for its
+            # theme Space #61/116). The rank, the tier and the breakout grade keep the best group: a theme that loses to a
+            # leftover group (counted at 89.9 at most) is never Top or Strong
+            al = b
+            if b.get("loose"):
+                al = max((x for x in c if x["kind"] == "theme"), key=lambda x: (x["pct"], -x["rank"]), default=b)
+            out[r["symbol"]] = dict(group=b["group"], kind=b["kind"], rank=b["rank"], of=b["of"], pct=b["pct"], tier=b["tier"],
+                                    alert={k: al[k] for k in ("group", "kind", "rank", "of", "tier")})
     return out
 
 
@@ -4397,13 +4405,14 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
     if gbest:
         order = {(g_["kind"], g_["group"]): (g_.get("order") or "").split() for g_ in (grank or {}).get("rows", [])}
         for s_, w_ in list(watch.items()) + list(ep_watch.items()):
-            b = gbest.get(s_) or {}
+            b0 = gbest.get(s_) or {}
+            b = b0.get("alert") or b0             # the stock's theme before an "· other" leftover group (Dec 26 2026)
             txt = None
             if b.get("group"):
                 o_ = order.get((b["kind"], b["group"]), [])
                 txt = (("★ Top " if b["tier"] == "Top" else "Strong " if b["tier"] == "Strong" else "") + f"{b['group']} #{b['rank']}/{b['of']}"
                        + (f" · #{o_.index(s_) + 1} of {len(o_)} in it" if s_ in o_ else ""))
-            w_ += [txt, b.get("rs")]
+            w_ += [txt, b0.get("rs")]
     # the group rank on the launch day (the user, Nov 3 2026: replaces "Theme then -> now"; the History test's tiers)
     if ghist:
         for r in rows + lag:
@@ -4416,7 +4425,8 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
         b = (gbest or {}).get(r["symbol"]) or {}
         if gbest:
             r["group_tier_now"] = b.get("tier", "") if b.get("group") else ""
-            r["group_rank_now"] = f"{b['group']} #{b['rank']}/{b['of']}" if b.get("group") else None
+            al = b.get("alert") or b              # the group the breakout alert names (Dec 26 2026); the tier above is the best group's
+            r["group_rank_now"] = f"{al['group']} #{al['rank']}/{al['of']}" if al.get("group") else None
             r["rs_now"] = b.get("rs")             # its market rank (RS 1-99) after this close
     G = []
     for g, (ms, stt, sh21, m21) in GS.items():

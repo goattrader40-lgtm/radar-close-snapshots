@@ -3680,8 +3680,11 @@ def main():
                 else:
                     n_ = int(key[-1])
                     rg = gob_range(gbars[sym_], n_)
-                    if not (rg and rg[2] and q_ and q_[0] > rg[1]):
-                        print(f"{key}: the {n_}-min high not broken yet ({rg}), not sent")
+                    # the price over the high NOW, not only a trade over it since (the user, Dec 26 2026: 19 of 39 alerts of Dec
+                    # 4-24 went out with the price back under it, PANW Dec 18 "$490.00 over ... $490.44"); it waits, and is sent
+                    # at the first check over the high. In its box it still holds while over its stop, the range's low
+                    if not (rg and rg[2] and q_ and q_[0] > rg[0]):
+                        print(f"{key}: not over the {n_}-min high now ({rg}, {q_ and q_[0]}), not sent")
                         continue
                     risk = 100 * (rg[0] / rg[1] - 1)
                     msg = (f"${q_[0]:.2f} over the {n_}-minute opening range high ${rg[0]:.2f} · stop ${rg[1]:.2f}, its low: risk {risk:.1f}%"

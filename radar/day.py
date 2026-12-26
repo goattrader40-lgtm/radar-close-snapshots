@@ -473,6 +473,19 @@ def daily(quick=False):
         log("gradelog:", (r.stdout or r.stderr).strip()[-300:])
         if r.returncode == 0:
             files.append(p)
+    cl = data_file("codegrade_log.json")               # what the code grades did afterwards (the user, Dec 26 2026)
+    if cl:
+        lp, rp = os.path.join(WORK, "codegrade_log.json"), os.path.join(OUT, "codegrade_results.json")
+        open(lp, "w").write(cl)
+        open(rp, "w").write(data_file("codegrade_results.json") or "{}")
+        try:
+            r = sh(sys.executable, os.path.join(HERE, "coderesults.py"), "update", lp, rp, os.path.join(OUT, "stocks.json"),
+                   os.path.join(OUT, "build.json"), check=False)
+            log("code grade results:", (r.stdout or r.stderr).strip()[-300:])
+            if r.returncode == 0:
+                files.append(rp)
+        except Exception as e:                         # never in the way of the evening's data
+            log("code grade results failed:", e)
     r = sh(sys.executable, os.path.join(HERE, "revenue.py"), os.path.join(OUT, "themes.json"), os.path.join(OUT, "revenue.json"), check=False)
     log("revenue:", (r.stdout or r.stderr).strip()[-200:])
     if r.returncode == 0:

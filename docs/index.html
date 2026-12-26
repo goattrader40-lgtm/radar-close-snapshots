@@ -5675,7 +5675,7 @@ defCalc('industry_perf', {
        followed from its EP day, the same buy points; one row a stock (3-SETUPS first) */
     const s3s = new Set((doc.setups3 || []).map((r) => r.symbol));
     return (doc.setups3 || []).concat((doc.ep_follow || []).filter((r) => !s3s.has(r.symbol))).filter((r) => r.live && !fol.has(r.symbol)).map((r) => {
-      const g = grBest(r.symbol);
+      const g = grBestEr(r.symbol);     /* the group its alert names: its theme before an "· other" leftover group (Dec 26 2026) */
       return Object.assign({}, r.live, { symbol: r.symbol, tv: r.tv || r.symbol, s3: true, group_tier_now: g && !g.loose ? (g.tier || '') : '', group_rank_now: g ? g.group + ' #' + g.rank + '/' + g.of : null });
     });
   };
