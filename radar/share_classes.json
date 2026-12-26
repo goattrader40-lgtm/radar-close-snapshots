@@ -1,0 +1,8 @@
+{
+ "_about": "One company, two or three tickers (the user, Dec 26 2026, the review's point 5: '5#do it'). Each company counts once: its busiest ticker (20-day average $ volume, worked out at each build) stands for it in the co-movement test, in the count of a group's stocks and in the group ranks; the other ticker follows it (the same group and themes, stocks.json class_of) and stays on the lists. Before, the two classes held each other up in the test (0.95+ with each other): 'Entertainment' was LLYVK LLYVA LYV, cable's six ranked stocks were four companies. Each set checked by name in the stock file; preferred shares and warrants are not in it.",
+ "sets": [
+  "GOOGL GOOG", "BRK/B BRK/A", "FOXA FOX", "FWONK FWONA", "BBD BBDO", "NWSA NWS", "LEN LEN.B", "MKC MKC.V",
+  "LLYVK LLYVA", "CIG CIG.C", "Z ZG", "RUSHA RUSHB", "LBTYA LBTYK LBTYB", "BATRK BATRA", "BELFB BELFA", "WLY WLYB",
+  "CENTA CENT", "LILAK LILA", "UAA UA", "DGICA DGICB", "GLIBK GLIBA", "KELYA KELYB", "GEF GEF.B", "UHAL UHAL.B"
+ ]
+}

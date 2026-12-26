@@ -758,10 +758,14 @@ def group_rank(A, cal, stocks_rows, back=5):
     import warnings
     ug = uses_groups(stocks_rows)
     mem = collections.defaultdict(list)
+    second = []
     for r in stocks_rows:
         s = r["symbol"]
         if s not in A:
             continue
+        if r.get("class_of"):                     # a second share class (stocks.json class_of, radar/share_classes.json): its
+            second.append(s)                      # company counts once, by its main ticker (the user, Dec 26 2026); it keeps
+            continue                              # its own RS (below) and reads its groups' rank (best_ranks)
         for t in [x for x in (r.get("themes") or "").split(" | ") if x]:
             mem["theme:" + t].append(s)
         k_ = ind_key(r, ug)
@@ -805,6 +809,11 @@ def group_rank(A, cal, stocks_rows, back=5):
         if m_ is not None:
             ret[s] = m_
     # the group's other stocks (under the liquidity floors), for the leader / laggard tags only: no rank, tier or RS reads them
+    for s in second:
+        if s not in ret:
+            m_ = moves(s)
+            if m_ is not None:
+                ret[s] = m_
     ret_all = dict(ret)
     for s in {x for g in names for x in full[g]} - set(ret):
         m_ = moves(s)
@@ -1078,19 +1087,23 @@ def rank_history(A, cal, stocks_rows, full=False):
     ug = uses_groups(stocks_rows)
     pos = {d: k for k, d in enumerate(cal)}
     T = len(cal)
-    mem, sg = collections.defaultdict(list), collections.defaultdict(list)
+    mem, sg, second = collections.defaultdict(list), collections.defaultdict(list), []
     for r in stocks_rows:
         s = r["symbol"]
         if s not in A or any(d not in pos for d in A[s].st.dates):
             continue
+        one = not r.get("class_of")               # a second share class reads its groups' rank and is not counted in them
+        if not one: second.append(s)
         for t in [x for x in (r.get("themes") or "").split(" | ") if x]:
-            mem["theme:" + t].append(s); sg[s].append("theme:" + t)
+            sg[s].append("theme:" + t)
+            if one: mem["theme:" + t].append(s)
         k_ = ind_key(r, ug)
         if k_:
-            mem["ind:" + k_].append(s); sg[s].append("ind:" + k_)
+            sg[s].append("ind:" + k_)
+            if one: mem["ind:" + k_].append(s)
     names = [g for g, ms in mem.items() if len(ms) >= 3]
     gi = {g: j for j, g in enumerate(names)}
-    syms = sorted({s for g in names for s in mem[g]})
+    syms = sorted({s for g in names for s in mem[g]} | {s for s in second if any(g in gi for g in sg[s])})
     si = {s: j for j, s in enumerate(syms)}
     R = {n: np.full((len(syms), T), np.nan) for n in (21, 63, 126)}
     for s in syms:

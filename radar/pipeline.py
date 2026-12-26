@@ -611,6 +611,22 @@ own, own_sc = defaultdict(list), {}            # theme -> [sym]; (theme, sym) ->
 KEEP = defaultdict(set)                        # sym -> the themes the user kept it in (theme_adds.json "keep")
 for _th, _m in (_TA.get("keep") or {}).items():
     for _x in _m.split(): KEEP[_x].add(_th)
+# one company, one count (radar/share_classes.json, the user Dec 26 2026): the busiest ticker (20-day average $ volume)
+# stands for the company in the co-movement test and in every count; the other class follows it (CLASS_OF: its ticker ->
+# the company's main one) with the same group and themes. Two classes of one company move 0.95+ together and held each
+# other up in the test ("Entertainment" = LLYVK LLYVA LYV; cable's six ranked stocks were four companies)
+def _dv20(x):
+    v = [hist[x][d][0] * hist[x][d][2] for d in sessions[-20:] if d in hist.get(x, {}) and hist[x][d][0] and hist[x][d][2] is not None]
+    return sum(v) / len(v) if v else 0
+CLASS_OF = {}
+try:
+    for _set in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "share_classes.json")))["sets"]:
+        _m = [x for x in _set.split() if x in latest]
+        if len(_m) > 1:
+            _main = max(_m, key=_dv20)
+            CLASS_OF.update({x: _main for x in _m if x != _main})
+except (OSError, ValueError, KeyError):
+    CLASS_OF = {}
 igroups, grp_of = {}, {}                       # tight group -> [(score, sym)]; sym -> (group, score)
 home_of = {}                                   # sym -> its business-line group even when it does not move with it (Dec 2 2026)
 coh_anchor = None
@@ -705,7 +721,7 @@ try:
         if not (sc >= COH_FLOOR and sector(x) in {sector(y) for y in groups[th]} and line_ok(x, th)): return False
         return not (cat_of.get(th) == "AI & Semis" and semi_f is not None and beyond_fit(x, th) < SEMI_FLOOR)
     for x in liquid:
-        if x in incore: continue
+        if x in incore or x in CLASS_OF: continue
         th, sc = best_fit(x)
         if not joins(x, th, sc):
             # not its best fit's business: the theme of its own business line it tracks best, by the same tests (the
@@ -727,7 +743,7 @@ try:
         return []
     by_ind = defaultdict(list)
     for x in liquid:
-        if x not in taken: by_ind[(fd.get(x) or {}).get("industry") or latest[x].get("industry") or "Other"].append(x)
+        if x not in taken and x not in CLASS_OF: by_ind[(fd.get(x) or {}).get("industry") or latest[x].get("industry") or "Other"].append(x)
     used_names = set(core)
     for ind, names in sorted(by_ind.items(), key=lambda kv: -len(kv[1])):
         rest = names
@@ -778,7 +794,7 @@ try:
     for x in univ:
         g_ = base_group(x)
         if g_ not in IG["exclude"]:
-            bg[g_].append(x)
+            if x not in CLASS_OF: bg[g_].append(x)
             # its own business line, shown on the portal's Groups list even when it is not in the tight group (the user,
             # Dec 2 2026: "is there even a name software other industry group ... they should belong to real industry
             # group"); none for the catch-alls (Software: Other, Biotech: Other)
@@ -789,7 +805,25 @@ try:
         if len(kept) >= 3:
             igroups[g_] = kept
             for sc, x in kept: grp_of[x] = (g_, sc)
+    # a list the user keeps ranked (industry_groups.json keep_ranked, Dec 26 2026: cable, when its two Liberty share classes
+    # count once): the companies named there are the group when the test alone does not keep 3 of them; their scores
+    # (each against the others) are still published
+    for g_, _syms in (IG.get("keep_ranked") or {}).items():
+        if g_ in igroups: continue
+        ms_ = []
+        for x in _syms.split():
+            x = CLASS_OF.get(x, x)
+            if x in col and x not in ms_: ms_.append(x)
+        if len(ms_) >= 3:
+            Zk = Z[:, [col[x] for x in ms_]]; tot_ = Zk.sum(1)
+            kept = sorted(((round(corr(Zk[:, i], (tot_ - Zk[:, i]) / (len(ms_) - 1)), 2), x) for i, x in enumerate(ms_)), reverse=True)
+            igroups[g_] = kept
+            for sc, x in kept: grp_of[x] = (g_, sc)
     for g_, kept in igroups.items(): strength["group:" + g_] = avg_pair([x for _, x in kept])
+    for x, main_ in CLASS_OF.items():             # the other class: its company's group, not counted in it (class_of)
+        if main_ in grp_of: grp_of[x] = grp_of[main_]
+        elif x in grp_of: del grp_of[x]
+        if main_ in home_of: home_of[x] = home_of[main_]
     print(f"industry groups: {len(igroups)} tight, {len(grp_of)} stocks in them", file=sys.stderr)
     print(f"co-movement: window {win[0]}..{coh_anchor}, {len(univ)} stocks, {len(liquid)} liquid, "
           f"{sum(len(v) for v in ext.values())} auto-added to baskets, {len(auto)} auto groups", file=sys.stderr)
@@ -807,6 +841,8 @@ for th, _syms in THEME_OWN.items():
     for s in _syms.split():
         if s in latest and th not in theme_of.get(s, []):
             own[th].append(s); theme_of[s].append(th)
+for s, main_ in CLASS_OF.items():                 # a second share class: its company's themes, nothing of its own
+    theme_of[s] = list(theme_of.get(main_, []))
 
 def compound(series, n):
     """return over the last n sessions, compounding Nasdaq's daily % change (split-safe)."""
@@ -972,6 +1008,9 @@ for s, r in latest.items():
         "themes": " | ".join(theme_of.get(s, [])), "index": " | ".join(idx), "gainer": g,
         # its business-line group when it moves with it (score 0.6+), else none (it ranks under "<industry> · other")
         "group": grp_of[s][0] if s in grp_of else None, "group_score": grp_of[s][1] if s in grp_of else None,
+        # a second share class: its company's main ticker (share_classes.json); it follows that ticker's group and themes
+        # and is not counted again in them (scanner/launch.py group_rank)
+        "class_of": CLASS_OF.get(s),
         # the business-line group it belongs to by what it does, tight or not (display only: ranks and tiers use "group")
         # a second share class (LEN.B, UHAL.B, MOG.B, GEF.B, CIG.C, MKC.V) shows in its main ticker's group (the user, Dec 11
         # 2026: they sat alone as "<industry> · other"); display only, it does not count in that group's rank
