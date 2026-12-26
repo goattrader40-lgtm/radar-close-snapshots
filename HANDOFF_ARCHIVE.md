@@ -6,6 +6,8 @@ and when something was decided. /wrapup adds newer sections at the top, under th
 
 ## Index (date · section)
 
+- Dec 26 2026 · Status at the end of the session "Radar: why the Telecom list mixes groups (Dec 25)" (Fri Dec 25 - Sat Dec 26 2026; session_01PkbDakpdv5NotFDv7gQCfY)
+- Dec 26 2026 · Status at the end of the session "Radar: CHTR missing from EP list (Dec 25)" (Fri Dec 25 - Sat Dec 26 2026; session_01PkbDaiB1wXfRv6MSD64jHn)
 - Dec 25 2026 · Status at the end of the session "Radar: premarket scanner acting up (Dec 24)" (Thu Dec 24 - Fri Dec 25 2026; session_01PkbDai1GoQooQ9EtiJfgTA)
 - Dec 25 2026 · Status at the end of the session "Radar: portal health check (Dec 23)" (Wed Dec 23 - Fri Dec 25 2026; session_01PkbDai7GiJqxRnKdajEvUM)
 - Dec 24 2026 · Status at the end of the session "Radar: XE alert accuracy check (Dec 24)" (Thu Dec 24 2026; session_01PkbDamLdDzVGfH3b661Quu; in progress)
@@ -146,6 +148,196 @@ and when something was decided. /wrapup adds newer sections at the top, under th
 - Nov 1 2026 · Status at the end of the session before (Nov 1 2026, evening)
 - Nov 1 2026 · Tests run on Nov 1 2026 (test/pb1h)
 - Nov 8 2026 · Lines replaced in HANDOFF.md on Nov 8 2026 (the Session routine now says /start and /wrapup)
+
+## Status at the end of the session "Radar: why the Telecom list mixes groups (Dec 25)" (Fri Dec 25 - Sat Dec 26 2026; session_01PkbDakpdv5NotFDv7gQCfY)
+
+- **Asked (two screenshots of the Groups list "Telecom Services · 41 stocks", sorted by 1M)**: "why they ar emixed up all?why
+  they are not incely in different industry and themes?", then "they shows telecom #4.then others shows something
+  else....then all in one", then "do it in a right way..... tehy should be in right theme and sub theme if ther eis any..and
+  correct indsutry group".
+- **Cause**: "Telecom Services" is Yahoo's one industry for cable, the carriers of every country, satellite and spectrum.
+  10 of the 41 moved together (the group ranked #4/211: CMCSA BCE VZ CHTR LILAK LILA T LBTYK LBTYA RCI); the other 31 were
+  listed there greyed ("not moving with it") while their Group rank cell named the leftover bucket they are ranked in
+  ("Fixed & Integrated Telecom · other" #62, "Entertainment · other", "Networking & Communications Equipment · other").
+- **LIVE (the user's "do it in a right way" = the test, then "Go live", Fri Dec 25 about 1:20 PM ET; tested first on the
+  session branch claude/keen-thompson-kj1ypz; main a20f761)**:
+  1. **radar/industry_groups.json** (each of the 41 checked on Finviz): Telecom: US & Canada Carriers (VZ T TMUS BCE RCI
+     TU), Telecom: Cable & Broadband (CHTR CMCSA LBTYA LBTYK LBTYB LILA LILAK GLIBA GLIBK), Telecom: Latin America (AMX VIV
+     TIMB TEO TIGO TV), Telecom: Europe, Asia & Emerging Markets (VOD CHT SKM KT TLK PHI TKC VEON KYIV SIFY), Telecom: US
+     Regional & Fiber (LUMN TDS AD SHEN ATNI IDT ATEX); ECHO GSAT GOGO to Satellite Communications. Claude's own calls,
+     told to the user: the Liberty companies with cable (0.66-0.73 with CHTR / CMCSA), GOGO with satellite, LUMN with the
+     regional names.
+  2. **Themes**: radar/theme_lines.json Telecom = Carriers (T VZ TMUS BCE RCI TU) / Cable & broadband (CMCSA CHTR); Space's
+     Satellite communications also lists GSAT. radar/theme_adds.json: Telecom RCI BCE TU CMCSA CHTR (CMCSA was an automatic
+     add while cable and the carriers shared one industry group: the business-line rule would have dropped it), Space GSAT:
+     each joins the weeks it tracks the theme at 0.6+.
+  3. **docs/index.html, a group's own list (every group)**: the stocks outside its rank come last under their own line
+     ("Not moving with the group lately · N stocks"), in every order (a column, an added column, Biggest move); their Group
+     rank / Heating up cells (the columns the user added) read "not ranked" + the list's name and "—", not the "· other"
+     bucket (a stock with a ranked theme keeps the theme's: ECHO, ASTS Space); a business line with no ranked group is not
+     greyed row by row, one line says "Not ranked". Every other table keeps the "· other" rank (stockRow _off, offTd,
+     DR_ALLOFF, applyLay).
+  - **Tested** (radar-tools `groupsdry` from the branch against the live files, both the Dec 24 close): exactly the 41
+    stocks changed, no other group's members, no theme's members. Cable & Broadband #3/212 (LILAK 0.73 LBTYA 0.72 LILA 0.71
+    LBTYK 0.70 CHTR 0.66 CMCSA 0.61; top leader CHTR; LBTYB, GLIBA, GLIBK outside), US & Canada Carriers #39/212 (VZ 0.78
+    T 0.77 BCE 0.70 TMUS 0.68 RCI 0.67; top leader RCI; TU outside); the other four lines no rank (under 3 stocks at 0.6+:
+    country and single-stock stories). Grey rows 31 -> 4. Telecom theme: the same members (T VZ TMUS + CMCSA), #20/115, now
+    with the sub-themes Carriers (VZ T TMUS, leader VZ) and Cable & broadband (CMCSA); BCE, RCI, TU, CHTR, GSAT under 0.6
+    with their theme, waiting. 170 other groups move 1-2 places (one group became two), no other tier changed. Launches:
+    the same 174 names; one tier: CHTR's Dec 8 launch "Strong #8/212 Telecom: Cable & Broadband" for "#27/211 Telecom
+    Services"; start days, 3-SETUPS, the 50 EMA undercut rows identical. The score rebuilt in the session on Yahoo's
+    prices gave the same members before the dry run. Playwright on the live data and on the page merged with main's GOB
+    change: the old Telecom list 10 ranked + the line + 31; Satellite Communications "Not ranked · 4 stocks"; Space keeps
+    its 4 sections; the other tabs draw; no page errors. tools/replay.py --regress: the same output on the branch as on
+    main (main's own output differs from expected_reads.txt in 43 lines: not this change, not looked into). No pattern,
+    buy point or alert rule: no 2-year check. Workbook: the Industry groups, Loose stocks and Business lines rows.
+  - **Checked live (about 1:35 PM ET)**: radar-day `daily` (stocks.json built 18:21 UTC: the six lines, 6 + 5 ranked) and
+    picks.yml (launch.json 18:30 UTC, 174 launches) both succeeded; the numbers are the dry run's. Playwright on the real
+    portal (github.io): Cable & Broadband 6 ranked + the line + 3, US & Canada Carriers 5 + TU, Latin America / Europe, Asia
+    & Emerging Markets / US Regional & Fiber / Satellite Communications each "Not ranked · N stocks", no "Telecom Services"
+    row, no page errors. In the Carriers list the Group rank of VZ, T, TMUS reads "#20/115 Telecom" (their theme, their
+    best group: 83.3 vs the group's 82.0), RCI and BCE read the group: the column's own "best group" rule, told to the user.
+- **LIVE (the user, after searching CHTR: "i put charter it doesnt show under any theme at all"; A / B offered; "no you can
+  have sub theme as we do have for others so we can closely watch" = the test; "Go live", Sat Dec 26 about 8:05 AM ET;
+  main 5878e5e): BCE, RCI, CMCSA, CHTR on the Telecom theme's own list** (radar/pipeline.py T: T VZ TMUS BCE RCI CMCSA
+  CHTR; radar/theme_adds.json Telecom keeps TU only). CHTR had been on the waiting list (0.43 with T VZ TMUS, 0.6 needed).
+  - **Tested** (groupsdry from the branch against live, the Dec 24 close): only CHTR, RCI, BCE get a theme; no industry
+    group changes; Telecom T 0.73 VZ 0.77 TMUS 0.66 BCE 0.73 RCI 0.68 CMCSA 0.76 CHTR 0.57 (on the list, not held to 0.6),
+    strength 0.63 -> 0.55, rank #20 -> #10/115, top leader CHTR (was CMCSA); sub-themes Cable & broadband (CHTR leader,
+    CMCSA) and Carriers (RCI leader, VZ T TMUS, BCE laggard). Seven other themes move, most by one place; Cruise Lines
+    #13 -> #18 not looked into; no tier changed. Launches the same 174, start days, 3-SETUPS, the 50 EMA undercut rows
+    identical. No replay (no scanner or alert file), no 2-year check. Workbook: the Business lines by hand row.
+  - **Checked live**: radar-day `daily` (stocks.json 13:09 UTC) and picks.yml (launch.json 13:15 UTC) succeeded with the
+    dry run's numbers; the real portal's Telecom theme shows the two sections with 2 + 5 stocks, no page errors.
+  - Not added (told to the user): the Liberty names (strength would go to 0.47), TU (0.35).
+  - **Not done / open**: LBTYA + LBTYK, LILA + LILAK and GLIBA + GLIBK are two share classes of one company each and count
+    as two stocks in the co-movement test (they hold each other up: 6 ranked cable stocks are 4 companies); TSAT (0.66
+    with Space, 213K shares a day) not offered to the Space theme; the user has not yet seen the lists on their portal.
+
+- **Offered, not answered**: a group's own list showing that group's rank for every stock (in the Carriers list VZ, T,
+  TMUS read their theme "Telecom", RCI and BCE the group: the Group rank column shows a stock's best group); the Liberty
+  names in the Telecom theme.
+- **State at the wrap-up (Sat Dec 26 about 8:30 AM ET, the market closed)**: the code main 5878e5e, nothing only on the
+  test branch (claude/keen-thompson-kj1ypz = main). No new agreed read: tools/examples.txt and expected_reads.txt
+  untouched. The three older sections were moved to the archive by the wrap-up of "Radar: CHTR missing from EP list
+  (Dec 25)" a few minutes earlier (this session's own move of the same three was dropped). First things to check: Mon
+  Dec 28's evening build keeps the six lines and the Telecom theme's two sub-themes (the co-movement window moves on a
+  week: BCE 0.70, RCI 0.67, CMCSA 0.61 in their groups are near 0.6 and can drop out of the rank).
+
+## Status at the end of the session "Radar: CHTR missing from EP list (Dec 25)" (Fri Dec 25 - Sat Dec 26 2026; session_01PkbDaiB1wXfRv6MSD64jHn)
+
+- **Asked (Fri Dec 25, about 12:10 PM ET)**: "why chtr not in ep list?", then "why its not on gob either?". Answered:
+  CHTR's closest day, Tue Dec 8 2026, gapped +4.6% (open 167.39 on a close of 160.02; the EP needs over 5%) on 1.77x (2x
+  needed), closed +11.5% at 178.39. Its other big days were no gaps (Nov 10 +10.6%, Nov 25 +8.4%, Dec 18 +6.2%). It is on
+  1-UPDAY (Dec 18) and 2-POOL (Dec 11). GOB: every test passed but "the base high set 5+ sessions ago": the 20-day high on
+  Dec 8 was Dec 7's own high 161.67 (Dec 7 opened 150.61 and traded through the Nov 27 high 156.56).
+- **The user's read**: "you got the logic wrong.gob is same as ep its requirement is less than that.. so it was supposed
+  to be", "it is clear gob", "gob is simply smaller ep stocks that they dont fit ep but fits gob", a TradingView screenshot
+  with a GOB tag on the Dec 8 bar (that tag's rule is not in the script version on branch ccr-c2794d3f-0uvpif: not
+  found, the portal was matched to CHTR, not to the script). The session asked "A or B?" several times and the user did
+  not follow the wording ("what fix wha tyou talking", "you didnt tell me wha tyou fixing.show in table"): say the fix in
+  one before / after table with the stock's dates and prices, first.
+- **LIVE (the user's "come on gob is something doesnt fit ep very simple" = the test, then "go live", Fri Dec 25 12:46 PM
+  ET; main e34ca4d; tested first on the session branch claude/keen-hypatia-jac8uu): GOB also takes the gap of THE DAY
+  AFTER THE BREAKOUT.** scanner/settings.json "GAP OUT OF BASE" day_after_breakout true; scanner/screens.py gap_base:
+  when the 20-day high is the day before's own high (1 session old), the gap day still counts if the day before is the
+  day that traded through a base high set 5+ sessions before IT, from an open at or under it (a gap that day was that
+  day's GOB), and the day before that closed at or under it. The gap day still opens and closes over the day before's
+  high and its low stays over it (the real-gap rule, unchanged: the user asked "what if decmeber 8th was withing range of
+  decmeber 7th" -> no GOB, now or before). The row's base high is the base's (CHTR: 156.56 of Nov 27), Why ends "the day
+  after it broke it" (scanner/run.py), the line to hold stays the low of the day before the gap (146.96). No gap size, no
+  volume rule, the exits and every other list, Launches and the alerts unchanged. docs/index.html: the button tooltip,
+  the rules box and the list note. Workbook: the GOB row.
+  - **Tested** (the session's own download of the bars, 2,679 stocks, the Dec 24 close; gap_base_dry three ways): the
+    switch off = the live list (the same 10 shown, 33 held, the same text). On: 22 shown (+ CHTR Dec 8, ANET FLEX ILMN P
+    WDC Dec 17, AXON Dec 18, FTAI PRIM RBRK TEM Dec 21, OLLI Sep 22), 54 held, none leaves, no row of the 33 changed; 182
+    adds in 120 sessions for 125 (57 more, all "the day after"); 5 more hidden on 1-EP/GAP (FRVO LSCC QNT RBLX VCEL).
+    Charts drawn and read (the 12 + 12 older ones): clean gaps over a base CHTR, ANET, ILMN, P, WDC, RBRK, OLLI, LSCC,
+    MANH, ZS; weak AXON, FTAI, PRIM (gaps of 1-2%), TEM (closed 66.57, back under its base high 67); failed since PENG,
+    COIN, VOYG. Without the 5-session test at all (not built): 35 shown, 399 adds. tools/replay.py --regress: the same
+    output as main's. A rehearsal of the list run on a copy: only GOB's files change.
+  - **Checked after the rebuild** (scanner.yml lists_only=1 by hand, run 51824119987, main 5b0b78f, 12:51 PM ET):
+    latest.json GOB 22 with CHTR ("gap +4.6%, opened +6.9% over its 20-day base high 156.56 (Nov 27), the day after it
+    broke it; off under 146.96"), the 10 old rows unchanged, 1-EP/GAP 71, 1-UPDAY 159, 2-POOL 279, 3-SETUPS 121
+    identical; state.json 54 held; the TradingView file has CHTR. Page with Playwright on the live files: "GOB (22)",
+    CHTR's row, 12 rows "the day after it broke it", the rules box sentence, no page errors.
+  - No 2-year check (a list rule), no Launches rebuild.
+- **The user after that go live: "tem not a gob at all", "same ftai.not enouhg close above..come on you know rules of
+  GOB... SHOW ME GOB RULES", "YOU LOOK LIKE CHANGED SETTINGS WITHOUT MY APPROVAL", "YOU MISSING A LOT,YOU CHANGED IT..GOB
+  DAY HAS OT HAVE ENOUGH VOLUME + GAP +PLUST PERCENTAGE CLOSE".** Answered with the rules as a table: GOB never had a
+  volume, gap-size or close-% number (Dec 19: "1#no volume requirement", any close over the base high); the day-after
+  case let more names reach those loose rules (TEM Dec 21: gap +3.3%, closed +5.2% on 0.93x, back at 66.57 under its base
+  high 67; FTAI Dec 21: gap +1.1%, +1.8% on 0.76x). A "shelf under the high" test was offered for TEM (not the user's
+  reason, not built). The user sees a GOB day as a smaller EP.
+- **LIVE (the user: "if you do 5% change would that help?", "and do volume over 1x", "ok tell me wha tyou doing before
+  anything" -> the plan -> "what test?do the change"; Fri Dec 25 1:14 PM ET; main 81fcbbc; built on the session branch,
+  rehearsed on a copy, then pushed): a GOB day closes UP 5%+ on VOLUME OVER 1x.** scanner/settings.json "GAP OUT OF BASE"
+  close_chg_pct 5, rel_vol_over 1; scanner/screens.py gap_base: the gap day's close vs the day before at or over 5%, its
+  volume over 1x the 20-day average (relvol, the 1-EP/GAP measure; a half day is not scaled). Both GOB cases (the first
+  day, the day after the breakout). No gap size. Rows carry day_chg_pct / day_rel_vol and Why reads "gap +4.6%, closed
+  +11.5% on 1.8x, opened ..." (scanner/run.py). docs/index.html: the tooltip, the rules box (from the settings), the list
+  note. Workbook: the GOB row.
+  - **Checked** (the rehearsal of the list run on a copy, then the real run: scanner.yml lists_only=1, run 51827562040,
+    main b144c51, 1:20 PM ET): GOB 22 -> 14 shown (CHTR, CDNA, KOD, SHAZ, SITM, VIAV, RMBS, WDC, FLEX, MTSI, ANET, ANRO,
+    AXON, RBRK), 54 -> 43 held. Off for the close: FTAI +1.8%, PRIM +2.6%, ILMN +2.9%, ATEN +3.4%, OLLI +3.5%, P +4.8%;
+    for the volume: TEM 0.93x, SANM 0.86x; held and hidden names off: CDW, MIR, NRG. The four lists identical row for
+    row (71 / 159 / 279 / 121), state.json's other keys the same. CSCO Dec 3 (+7.5% on 1.45x) passes both numbers.
+  - Small gaps stay with a strong close: AXON +1.7% (+6.3% on 2.2x), RBRK +2.1%, ANRO +2.5%: no gap size (a 3% gap
+    minimum was offered with 1.2x and 4%: the user chose 5% and over 1x, no gap number).
+  - No 2-year check (a list rule), no Launches rebuild, tools/replay.py --regress not run again (no launch.py change).
+- **Asked (Dec 25): "chtr 1st went to which wl in our portal?", "since what they its been on trend wl?", "whats
+  requrieemtn for trend wl?". Answered, no change**: CHTR first on 1-UPDAY at the Nov 10 close (+10.6% on 1.4x), 2-POOL
+  Nov 13, Launches Dec 8, 3-SETUPS Dec 17-23; on TREND since Nov 17 (the first close with 10 > 21 > 50 EMA: 21 EMA 124.06
+  over the 50 EMA 123.33; recomputed, the portal keeps no date), "Up 22d" from Nov 24; the TREND rules as tables.
+- **LIVE (the user: "1#add start day there as well,gob as well.. .. for trend wl i need you make box- where i clikc 5 ema
+  over 10 10 ema over 21 and 10ema and 21 ema rising, and 50 ema rising as well.it shows stock that not 10/21/50 stacked
+  up ,only thing missing is 50 ema not stacked up alignment yet...it would basically shows early trend ones", "when i
+  tick i want it to show only those names. then i need you do 2nd box for full trend.so if i tick both it shows all,if i
+  tick one of them only shows those", then "Go live... early tren(5/10/21 and 10 21 rising and 50 rising correct)"; Sat
+  Dec 26 8:07 AM ET; main e1b95df; tested first on the session branch): the TREND list takes GOB and Start days, and has
+  two boxes.** docs/index.html only (no scan, no build, no alert file):
+  - trendSrc: GOB (latest.json gap_base) and the Start days table (launch.json start_days, less the user's ✕) feed TREND
+    after the five lists (sections GOB, START DAYS; a name on an earlier list keeps that section).
+  - Two tick boxes over the table (wl-tr-bar; kept in the browser, radar-trend-view; "10 / 21 / 50 stacked" ticked at
+    first; unticking the last one ticks the other): stacked = the list as it was (Up, Turn up, Reclaim, Resting); Early
+    trend (earlyOf) = 5 EMA > 10 EMA > 21 EMA, the 10, 21 and 50 EMA rising, the 21 EMA NOT over the 50 EMA; its Trend
+    cell reads "Early" on the TREND list only. An EMA rises exactly when the price is over it, so stocks.json's tr (the
+    last close's EMAs) is enough: no pipeline change. Live in the session through trendOf, as the Trend.
+  - **For viewing only**: the TREND triggers keep their own feeders (2-POOL, 1-UPDAY, 1-EP/GAP with a stacked trend);
+    no alert, list rule or Launches change. The other readers of the list (the alert tabs, the list filters) read the
+    stacked list, with the two new feeders. Workbook: the TREND list row.
+  - **Tested** (Playwright on the Dec 24 close, the branch against main's page): stacked 234 for main's 231 (AAON, EEFT,
+    MMED from Start days; no GOB name is new: all 14 are on another list), early 59, both 293, no stock in both, the ticks
+    kept over a reload; 2-POOL and GOB read as on main (no "Early" there); no page errors. After the merge with main (the
+    user's saved 1-UPDAY rule had been applied meanwhile: 1-UPDAY 159 -> 22, 3-SETUPS 121 -> 109) and on the public
+    page (github.io, reachable from this session): stacked 217, early 58, both 275, no page errors.
+  - Not tested: the boxes with live prices in a session (the market was closed). CHTR's example (early Nov 10-16) was
+    recomputed from the closes, not seen on the page.
+- **Not covered / open**:
+  - The TREND boxes: first live session Mon Dec 28 (the Early names move with the live price); the early and Start days
+    names are view only (the user was told; alerts on them were not asked for).
+  - No GOB row has its Resistance until the next evening scan (Mon Dec 28): a run by hand does not add it (the 10 old
+    rows had already lost it in the morning's runs by hand of the other sessions).
+  - GOB has no gap size: AXON +1.7%, RBRK +2.1%, ANRO +2.5% are on with a 5%+ close on volume over 1x; told the user.
+  - Only the day right after the breakout counts (a gap 2+ days after it does not); a base high 1-4 sessions old with
+    no breakout day before it stays out (QLYS Dec 3, RPD Dec 3, TENB Dec 3 in the "no 5-session test" run).
+  - The rule behind the GOB tag on the user's TradingView chart was not found.
+- **First thing to check (Mon Dec 28 evening)**: the scan keeps the 43 held names by the rules (GOB count, CHTR's row,
+  Resistance on the new rows), and the day's new GOB rows read right ("the day after it broke it" where it applies).
+- **How the user wants a fix told (this session)**: the first "A or B?" replies were not followed ("what fix wha tyou
+  talking", "not following you", "you didnt tell me wha tyou fixing.show in table"); one before / after table with the
+  stock's dates and prices was. "ok tell me wha tyou doing before anything" = the plan first; "what test?do the change"
+  = build it, check it, put it live (the checks were run before the push, not asked about). A first test build was
+  started on "come on gob is something doesnt fit ep very simple", which was not a clear go: the user later wrote "YOU
+  LOOK LIKE CHANGED SETTINGS WITHOUT MY APPROVAL" (the push itself had waited for "go live"). Read back and wait for a
+  plain go, as with the TREND boxes ("do you read it right?" -> the table -> "Go live").
+- **State at the wrap-up (Sat Dec 26, about 8:30 AM ET, the market closed)**: main = the session branch
+  claude/keen-hypatia-jac8uu but for this wrap-up; nothing is only on the test branch. Live: GOB with the day after the
+  breakout, close up 5%+ and volume over 1x (14 shown, 43 held, CHTR Dec 8 on; settings.json "GAP OUT OF BASE"
+  day_after_breakout, close_chg_pct 5, rel_vol_over 1); the TREND list's two boxes and its feeders GOB and Start days
+  (the public page: stacked 217, early 58). No new agreed reads: tools/examples.txt and tools/expected_reads.txt are
+  unchanged. No 2-year check, no Launches rebuild in this session. The session's own bars download and its test
+  scripts (three GOB runs, the charts, the page drivers) were in its scratch folder only: not kept.
 
 ## Status at the end of the session "Radar: premarket scanner acting up (Dec 24)" (Thu Dec 24 - Fri Dec 25 2026; session_01PkbDai1GoQooQ9EtiJfgTA)
 
