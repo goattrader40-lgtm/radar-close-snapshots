@@ -163,26 +163,34 @@ alone.
     #3/213 on 4 companies, "Entertainment" no longer a group, CHTR's Dec 8 tag "Strong #8/213 Telecom: Cable & Broadband
     (industry)". The first Launches rebuild was cancelled by the user's own Up days rule save from the portal (2:31 PM:
     up 4%, Vol 1x, 20% over the 52-week low, ADR 5%); it was started again. Workbook: the row "One company, one count".
-- **TEST ONLY (the user: "4#do it... task1 # do it.."; session branch claude/optimistic-fermi-lqq7yy = main d40b272 + two
-  commits)**:
-  - **Point 4: the group rank on 3 months 60% / 1 month 40%** (the user's idea: "dont you think month3 then 1 month would
-    be better ranking?"; Claude's "best of three" was turned down: Quantum #3 on a one-month bounce). scanner/launch.py
-    GR_W = (0.4, 0.6, 0.0) and _wmean in group_rank and rank_history; the stocks' RS keeps the 1/3/6-month average (the
-    user: keep it). Estimates told as tables (Dec 24 close, of 121): E-commerce #9 -> #4 (Strong -> Top), Power & Grid
-    Contractors #30 -> #6 and AI Power #21 -> #7 (Strong), Medtech #4 -> #8 (Top -> Strong), Defense Tech & Drones #27 ->
-    #13 (Strong), Fintech & Payments loses Strong, Small-cap Chips #78 -> #71. The History test (radar-tools `launchbt`)
-    was run on main and on the branch after point 5 went live: the comparison of by_tier (launches in a Top / Strong
-    group) is what the user is waiting for. Not done for a go live: the workbook row, the portal's legend ("Score").
-  - **LEADERS list** (the user's "task1#": "list of top 20-40 names across the board, top rs rating in good (strop or
-    top) theme stocks max 2-3 names each theme/sub theme ... i can able to filter them (by their adr and etc) ... export
-    them to tradingview, it would show ticker,rs then group belongs too,gorup rankg.leader/follower"). docs/index.html
-    only: a list on the Watchlist tab next to TREND (card #lead-card, leadRows / drawLeaders): themes ★ Top + Strong (or
-    Top only, or the best 10 / 20 / 30), the top 2 / 3 / 5 by RS a theme or sub-theme, boxes RS ≥ (80), ADR ≥, Hide
-    laggards, kept in the browser (radar-leaders); columns RS, RS 1W-1M, theme, sub-theme, theme rank, role, 1W / 1M / 3M,
-    ADR, $ a day, price; Download for TradingView with one section a theme. View only. Workbook row "LEADERS list".
-    Playwright on the live files: 40 names from 7 themes; RS 90+ with ADR 4%+ and no laggards 24; the download reads
-    "###Ad Tech (Top #1)" then the tickers; the other lists draw; no page errors.
-- **Open / next**: the user's go for point 4 (after the History test's table) and for the LEADERS list. First things to
+- **LIVE (the user: "task1 # do it" = the test, then "task1#go live"; Sat Dec 26 about 3:00 PM ET; main a93bb8d): the
+  LEADERS list** (the user's "task1#": "list of top 20-40 names across the board, top rs rating in good (strop or top)
+  theme stocks max 2-3 names each theme/sub theme ... i can able to filter them (by their adr and etc) ... export them
+  to tradingview, it would show ticker,rs then group belongs too,gorup rankg.leader/follower"). docs/index.html only: a
+  list on the Watchlist tab next to TREND (card #lead-card, leadRows / drawLeaders): themes ★ Top + Strong (or Top only,
+  or the best 10 / 20 / 30 by rank), the top 2 / 3 / 5 by RS a theme or sub-theme (3 at first), boxes RS ≥ (80 at
+  first), ADR ≥, Hide laggards, kept in the browser (radar-leaders); columns RS, RS 1W-1M, theme, sub-theme, theme rank,
+  role, 1W / 1M / 3M, ADR, $ a day, price; Download for TradingView with one section a theme. View only: no alert, list
+  or filter reads it. Workbook row "LEADERS list". Tested with Playwright on the live files (40 names from 7 themes; RS
+  90+ with ADR 4%+ and no laggards 24; the download reads "###Ad Tech (Top #1)" then the tickers; the other lists draw;
+  no page errors) and **checked on the real portal**: the button reads "LEADERS (40)", 40 rows, no page errors. No
+  scanner, alert or Launches change; no rebuild.
+- **TEST ONLY, Claude's advice is to leave it: point 4, the group rank on 3 months 60% / 1 month 40%** (the user's idea:
+  "dont you think month3 then 1 month would be better ranking?"; "4#do it" = the test). Session branch
+  claude/optimistic-fermi-lqq7yy, commit c441a8f: scanner/launch.py GR_W = (0.4, 0.6, 0.0) and _wmean in group_rank and
+  rank_history; the stocks' RS keeps the 1/3/6-month average. **History test** (radar-tools `launchbt` on main and on the
+  branch, both after point 5 went live; 2,387 launches Oct 15 2025 - Dec 24 2026): a tie. Top: ran 20%+ 35% -> 34%, avg
+  20 days +8.3% -> +8.0%; Strong 33% -> 33%, +5.9% -> +6.4%; Top + Strong 33.9% -> 33.5%, +6.9% -> +7.1%; the rest +4.6%
+  -> +4.5%. Tags it would change today: E-commerce Strong -> ★ Top (#9 -> #4), Medtech ★ Top -> Strong (#4 -> #8), Power
+  & Grid Contractors #30 -> #6 and Power Generation (AI Power) #21 -> #7 and Defense Tech & Drones #27 -> #13 gain
+  Strong, Fintech & Payments #11 -> #17 loses it; 11 launch rows change tag, no grade; 47 of 121 themes move 5 places or
+  less, 20 move 20+. The user then: "4b# sometimes some group rests lets say 1month,for next leg up": Claude's answer:
+  that is the weak spot of the change (a resting leader's weak month counts 40% instead of 33% and the 6 months that
+  hold it up are gone: IT Services #14 -> #24, Medtech loses ★ Top), the test shows no gain, so LEAVE the formula. On the
+  user's LFTO row nothing changes (Ad Tech stays ★ Top #1/121; RS, RS 1W-1M, Heating up untouched). The full table of
+  the 121 themes was sent to the user as a file. **The user has not said yes or no.** A go live would still need the
+  workbook row and the portal's legend ("Score").
+- **Open / next**: the user's yes or no on point 4. First things to
   check: Mon Dec 28's evening build keeps the 122 themes, the "own" names, the new industry lists, the 25 second share
   classes and cable's rank; the follower alerts of the first live session read real peers.
 
