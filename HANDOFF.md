@@ -119,13 +119,14 @@ alone.
 - **Offered, not answered**: a group's own list showing that group's rank for every stock (in the Carriers list VZ, T,
   TMUS read their theme "Telecom", RCI and BCE the group: the Group rank column shows a stock's best group); the Liberty
   names in the Telecom theme.
-- **State at the wrap-up (Sat Dec 26 about 8:30 AM ET, the market closed)**: main 6bb941c + this wrap-up; nothing only on
-  the test branch (claude/keen-thompson-kj1ypz = main). No new agreed read: tools/examples.txt and expected_reads.txt
-  untouched. First things to check: Mon Dec 28's evening build keeps the six lines and the Telecom theme's two
-  sub-themes (the co-movement window moves to Fri Dec 25's week: BCE 0.70, RCI 0.67, CMCSA 0.61 in their groups are near
-  0.6 and can drop out of the rank).
+- **State at the wrap-up (Sat Dec 26 about 8:30 AM ET, the market closed)**: the code main 5878e5e, nothing only on the
+  test branch (claude/keen-thompson-kj1ypz = main). No new agreed read: tools/examples.txt and expected_reads.txt
+  untouched. The three older sections were moved to the archive by the wrap-up of "Radar: CHTR missing from EP list
+  (Dec 25)" a few minutes earlier (this session's own move of the same three was dropped). First things to check: Mon
+  Dec 28's evening build keeps the six lines and the Telecom theme's two sub-themes (the co-movement window moves on a
+  week: BCE 0.70, RCI 0.67, CMCSA 0.61 in their groups are near 0.6 and can drop out of the rank).
 
-## Status at the end of the session "Radar: CHTR missing from EP list (Dec 25)" (Fri Dec 25 2026; session_01PkbDaiB1wXfRv6MSD64jHn; in progress)
+## Status at the end of the session "Radar: CHTR missing from EP list (Dec 25)" (Fri Dec 25 - Sat Dec 26 2026; session_01PkbDaiB1wXfRv6MSD64jHn)
 
 - **Asked (Fri Dec 25, about 12:10 PM ET)**: "why chtr not in ep list?", then "why its not on gob either?". Answered:
   CHTR's closest day, Tue Dec 8 2026, gapped +4.6% (open 167.39 on a close of 160.02; the EP needs over 5%) on 1.77x (2x
@@ -225,6 +226,20 @@ alone.
   - The rule behind the GOB tag on the user's TradingView chart was not found.
 - **First thing to check (Mon Dec 28 evening)**: the scan keeps the 43 held names by the rules (GOB count, CHTR's row,
   Resistance on the new rows), and the day's new GOB rows read right ("the day after it broke it" where it applies).
+- **How the user wants a fix told (this session)**: the first "A or B?" replies were not followed ("what fix wha tyou
+  talking", "not following you", "you didnt tell me wha tyou fixing.show in table"); one before / after table with the
+  stock's dates and prices was. "ok tell me wha tyou doing before anything" = the plan first; "what test?do the change"
+  = build it, check it, put it live (the checks were run before the push, not asked about). A first test build was
+  started on "come on gob is something doesnt fit ep very simple", which was not a clear go: the user later wrote "YOU
+  LOOK LIKE CHANGED SETTINGS WITHOUT MY APPROVAL" (the push itself had waited for "go live"). Read back and wait for a
+  plain go, as with the TREND boxes ("do you read it right?" -> the table -> "Go live").
+- **State at the wrap-up (Sat Dec 26, about 8:30 AM ET, the market closed)**: main = the session branch
+  claude/keen-hypatia-jac8uu but for this wrap-up; nothing is only on the test branch. Live: GOB with the day after the
+  breakout, close up 5%+ and volume over 1x (14 shown, 43 held, CHTR Dec 8 on; settings.json "GAP OUT OF BASE"
+  day_after_breakout, close_chg_pct 5, rel_vol_over 1); the TREND list's two boxes and its feeders GOB and Start days
+  (the public page: stacked 217, early 58). No new agreed reads: tools/examples.txt and tools/expected_reads.txt are
+  unchanged. No 2-year check, no Launches rebuild in this session. The session's own bars download and its test
+  scripts (three GOB runs, the charts, the page drivers) were in its scratch folder only: not kept.
 
 ## The user's ground rules
 
@@ -510,13 +525,18 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
   ["Radar: TradingView alerts question (Dec 5)", above].
 - FLAT TOP BREAKOUT (lone-wick case) + its retest band: LIVE Dec 7 2026; first live alert to check
   ["Radar: flat top breakout + retest band (Dec 6)", above].
-- Moved to the archive on Dec 26 (the "above" in the pre-market backup item and in the 1-EP/GAP first-5-sessions item
-  at the top of this list now means the archive; "Radar: premarket scanner acting up (Dec 24)", "Radar: portal health
-  check (Dec 23)"):
+- Moved to the archive on Dec 26 (check there before raising one; the "above" in the pre-market Alpaca backup item and
+  in the 1-EP/GAP first-5-sessions item at the top of this list now means the archive):
+  - Seen, not looked into: the RS numbers in launch.json group_rank differ between two builds of the same code on the
+    same bars; to propose: stop asking Yahoo after the first failures, a stale-day line on the Pre-market tab ["Radar:
+    premarket scanner acting up (Dec 24)"].
+  - Two check-ins set in that session for Mon Dec 28 4:55 PM and 4:58 PM ET (the evening scan's 1-EP/GAP rows, the
+    under-$10 names); COMP's launch lost its Nov 6 "start" label; CRML, NB, UAMY have no leader tag ["Radar: portal
+    health check (Dec 23)"].
   - Seen, not changed: a "touched its buy point" alert a minute after the same stock's breakout alert (XE Dec 24 9:47 /
-    9:48); the falling-range rule's 8-ADR depth cap and its 200-day test skipped under 200 sessions; the pipeline's and
-    snapshot.yml's own readers of Yahoo's daily bars have no guard for a bar without a close; XE's falling line 10.87 for
-    Mon Dec 28 ["Radar: XE alert accuracy check (Dec 24)"].
+    9:48); the falling-range rule's 8-ADR depth cap and its skipped 200-day test for a young stock; the pipeline's and
+    snapshot.yml's daily-bar readers have no missing-close guard; XE's falling line 10.87 can fire a "BREAKOUT of its
+    falling range" on Dec 28 ["Radar: XE alert accuracy check (Dec 24)"; that session was still in progress].
 - Moved to the archive on Dec 25 (the "above" in the second-price-source item at the top of this list now means the
   archive):
   - Not pushed, the user's decision: the Nasdaq calls through a browser-like request; to propose: keep the dayfix /

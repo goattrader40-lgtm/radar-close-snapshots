@@ -8,7 +8,7 @@ and when something was decided. /wrapup adds newer sections at the top, under th
 
 - Dec 25 2026 · Status at the end of the session "Radar: premarket scanner acting up (Dec 24)" (Thu Dec 24 - Fri Dec 25 2026; session_01PkbDai1GoQooQ9EtiJfgTA)
 - Dec 25 2026 · Status at the end of the session "Radar: portal health check (Dec 23)" (Wed Dec 23 - Fri Dec 25 2026; session_01PkbDai7GiJqxRnKdajEvUM)
-- Dec 25 2026 · Status at the end of the session "Radar: XE alert accuracy check (Dec 24)" (Thu Dec 24 2026; session_01PkbDamLdDzVGfH3b661Quu; in progress)
+- Dec 24 2026 · Status at the end of the session "Radar: XE alert accuracy check (Dec 24)" (Thu Dec 24 2026; session_01PkbDamLdDzVGfH3b661Quu; in progress)
 - Dec 23 2026 · Status at the end of the session "Radar: premarket showing yesterday (Dec 22)" (Tue Dec 22 - Wed Dec 23 2026; session_01PkbDamEgnP9RDCirMcdSqZ)
 - Dec 21 2026 · Status at the end of the session "Radar: start-day RVOL filter (Dec 21)" (Mon Dec 21 2026; session_01PkbDanFySo21h1uNJJTX1x; in progress)
 - Dec 20 2026 · Status at the end of the session "Radar: weekend portal changes + CBRS / GOB list (Dec 20)" (Sun Dec 20 2026; session_01PkbDakN9y2eLmtkhvERoCx; in progress)
