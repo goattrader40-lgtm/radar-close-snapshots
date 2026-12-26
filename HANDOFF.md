@@ -51,6 +51,29 @@ Claude starts asking again about agreed things or gets them wrong. The 8:45 AM g
 alone.
 
 
+## Status at the end of the session "Radar: full review (Dec 26)" (Sat Dec 26 2026; session_01PkbDam6Xe7CEfzVbZC4akV)
+
+- **Asked**: a review of the whole radar (logic, alerts, themes / groups, the Pre-market tab, the news read-through): what
+  is flawed, what can be tuned. Answered with 6 proposals; the user: "Yea do 2,4,5", then "go live" (Dec 26 2026).
+- **LIVE (main 7c11b7d; built and tested first on claude/busy-keller-cscmay)**:
+  - **#2 "3-min high broke" (gob3)**: sent only while the price is over the 3-minute high at the check; under it, it waits
+    (radar/alerts.py main()). 19 of the 36 alerts of Dec 4-24 went out under the high (PANW Dec 18 $490.00 under $490.44:
+    now 9:36 at $493.30); 18 of them come later, S Dec 21 never. The wait does not trade better: -0.31R against -0.24R on
+    those 19 (stop the 3-minute low, out at the close). In its box it still holds while over the range's low.
+  - **#4 the group an alert names**: the best-ranked theme before an industry's "· other" group, as on the Earnings tab
+    (scanner/launch.py best_ranks "alert", watch [15], group_rank_now; docs/index.html s3Live). ASTS: Space. 67 of 844
+    watched stocks and 15 of 175 Launches rows change text; tiers, RS, the breakout grade and the best rank do not.
+  - **#5 code grade results**: radar/coderesults.py, run by radar/day.py each evening -> radar-data
+    codegrade_results.json: gap day, held, 1 / 5 / 20 sessions after; the first run back-fills to Nov 4 from Yahoo, a
+    skipped evening is read again, splits are taken out. Not shown on the portal. First look, code gap-ups, median 5 / 20
+    days: A -0.2% / +4.9% (14 / 7), B +2.7% / +2.5% (12 / 9), C -1.5% / -0.4% (71 / 34): too few A / B to trust.
+- **Checked**: tools/replay.py --regress the same as main before the change; no 2-year check (no pattern or buy point).
+- **Review findings (Dec 4-24, entry over the 5-minute range high, stop the day's low, first buy alert a stock-day)**: 621
+  trades, 43% won, -0.06R the day, -0.14R after 3 sessions; leg 2+ -0.15R / -0.38R (197), breakout BACK ON -0.15R / -0.45R
+  (87), leg 0-1 0.00R / +0.09R (200), HVE +0.26R (17). About 94 buy alerts a day.
+- **Not approved**: #1 (quiet leg 2+ / BACK ON: needs the 2-year check, ask first), #3 (news grade), #6 (read-through).
+- **First to check**: Mon Dec 28: a gob3 alert's price over its high; the evening's codegrade_results.json on radar-data.
+
 ## Status at the end of the session "Radar: why the Telecom list mixes groups (Dec 25)" (Fri Dec 25 - Sat Dec 26 2026; session_01PkbDakpdv5NotFDv7gQCfY)
 
 - **Asked (two screenshots of the Groups list "Telecom Services · 41 stocks", sorted by 1M)**: "why they ar emixed up all?why
@@ -469,6 +492,9 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- From the full review (Dec 26): #1 quiet leg 2+ and breakout BACK ON alerts (2-year check first), #3 the news grade, #6 the
+  news read-through; Claude's grade track record (gradelog.py) does not adjust for splits (SNDK 8-for-1 reads -87%; gap-down
+  C after 20 days shows -5.2%, really -1.1%); the code grade results on the portal ["Radar: full review (Dec 26)", above].
 - Telecom Services split into six business lines, the Telecom theme with CHTR, BCE, RCI and its sub-themes Carriers /
   Cable & broadband, and a group's list with its unranked stocks last as "not ranked" (live Dec 25-26): first evening
   build Mon Dec 28; open: two share classes of one company count as two stocks in the co-movement test (LBTYA / LBTYK,
