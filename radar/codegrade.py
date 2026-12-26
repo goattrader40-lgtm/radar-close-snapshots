@@ -1052,10 +1052,16 @@ def seen_merge(old, new):
 
 
 def seen_save(day, seen):
-    """written only where the job asks for it (NEWS_SEEN_OUT: the live news / grading runs), so a test run never changes it"""
+    """written only where the job asks for it (NEWS_SEEN_OUT: the live news / grading runs), so a test run never changes it.
+    The same file again under the day's name next to it (news_seen-YYYY-MM-DD.json; Dec 26 2026): the job keeps the last
+    30 mornings on radar-data, to look up later which headlines the code had seen for a stock (tools/newsday.py). Nothing
+    reads the dated files during the day"""
     p = os.environ.get("NEWS_SEEN_OUT")
     if p:
-        json.dump({"day": day, "saved_at": datetime.datetime.now(NY).isoformat(timespec="seconds"), "seen": seen}, open(p, "w"), separators=(",", ":"))
+        txt = json.dumps({"day": day, "saved_at": datetime.datetime.now(NY).isoformat(timespec="seconds"), "seen": seen}, separators=(",", ":"))
+        open(p, "w").write(txt)
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(day)):
+            open(os.path.splitext(p)[0] + f"-{day}.json", "w").write(txt)
 
 
 def yahoo_headlines(syms, t_from, t_to, budget=YAHOO_BUDGET):
