@@ -99,6 +99,19 @@ alone.
     & Emerging Markets / US Regional & Fiber / Satellite Communications each "Not ranked · N stocks", no "Telecom Services"
     row, no page errors. In the Carriers list the Group rank of VZ, T, TMUS reads "#20/115 Telecom" (their theme, their
     best group: 83.3 vs the group's 82.0), RCI and BCE read the group: the column's own "best group" rule, told to the user.
+- **LIVE (the user, after searching CHTR: "i put charter it doesnt show under any theme at all"; A / B offered; "no you can
+  have sub theme as we do have for others so we can closely watch" = the test; "Go live", Sat Dec 26 about 8:05 AM ET;
+  main 5878e5e): BCE, RCI, CMCSA, CHTR on the Telecom theme's own list** (radar/pipeline.py T: T VZ TMUS BCE RCI CMCSA
+  CHTR; radar/theme_adds.json Telecom keeps TU only). CHTR had been on the waiting list (0.43 with T VZ TMUS, 0.6 needed).
+  - **Tested** (groupsdry from the branch against live, the Dec 24 close): only CHTR, RCI, BCE get a theme; no industry
+    group changes; Telecom T 0.73 VZ 0.77 TMUS 0.66 BCE 0.73 RCI 0.68 CMCSA 0.76 CHTR 0.57 (on the list, not held to 0.6),
+    strength 0.63 -> 0.55, rank #20 -> #10/115, top leader CHTR (was CMCSA); sub-themes Cable & broadband (CHTR leader,
+    CMCSA) and Carriers (RCI leader, VZ T TMUS, BCE laggard). Seven other themes move, most by one place; Cruise Lines
+    #13 -> #18 not looked into; no tier changed. Launches the same 174, start days, 3-SETUPS, the 50 EMA undercut rows
+    identical. No replay (no scanner or alert file), no 2-year check. Workbook: the Business lines by hand row.
+  - **Checked live**: radar-day `daily` (stocks.json 13:09 UTC) and picks.yml (launch.json 13:15 UTC) succeeded with the
+    dry run's numbers; the real portal's Telecom theme shows the two sections with 2 + 5 stocks, no page errors.
+  - Not added (told to the user): the Liberty names (strength would go to 0.47), TU (0.35).
   - **Not done / open**: LBTYA + LBTYK, LILA + LILAK and GLIBA + GLIBK are two share classes of one company each and count
     as two stocks in the co-movement test (they hold each other up: 6 ranked cable stocks are 4 companies); TSAT (0.66
     with Space, 213K shares a day) not offered to the Space theme; the user has not yet seen the lists on their portal.
