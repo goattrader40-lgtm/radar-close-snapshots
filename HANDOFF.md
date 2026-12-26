@@ -164,7 +164,37 @@ alone.
   - Small gaps stay with a strong close: AXON +1.7% (+6.3% on 2.2x), RBRK +2.1%, ANRO +2.5%: no gap size (a 3% gap
     minimum was offered with 1.2x and 4%: the user chose 5% and over 1x, no gap number).
   - No 2-year check (a list rule), no Launches rebuild, tools/replay.py --regress not run again (no launch.py change).
+- **Asked (Dec 25): "chtr 1st went to which wl in our portal?", "since what they its been on trend wl?", "whats
+  requrieemtn for trend wl?". Answered, no change**: CHTR first on 1-UPDAY at the Nov 10 close (+10.6% on 1.4x), 2-POOL
+  Nov 13, Launches Dec 8, 3-SETUPS Dec 17-23; on TREND since Nov 17 (the first close with 10 > 21 > 50 EMA: 21 EMA 124.06
+  over the 50 EMA 123.33; recomputed, the portal keeps no date), "Up 22d" from Nov 24; the TREND rules as tables.
+- **LIVE (the user: "1#add start day there as well,gob as well.. .. for trend wl i need you make box- where i clikc 5 ema
+  over 10 10 ema over 21 and 10ema and 21 ema rising, and 50 ema rising as well.it shows stock that not 10/21/50 stacked
+  up ,only thing missing is 50 ema not stacked up alignment yet...it would basically shows early trend ones", "when i
+  tick i want it to show only those names. then i need you do 2nd box for full trend.so if i tick both it shows all,if i
+  tick one of them only shows those", then "Go live... early tren(5/10/21 and 10 21 rising and 50 rising correct)"; Sat
+  Dec 26 8:07 AM ET; main e1b95df; tested first on the session branch): the TREND list takes GOB and Start days, and has
+  two boxes.** docs/index.html only (no scan, no build, no alert file):
+  - trendSrc: GOB (latest.json gap_base) and the Start days table (launch.json start_days, less the user's ✕) feed TREND
+    after the five lists (sections GOB, START DAYS; a name on an earlier list keeps that section).
+  - Two tick boxes over the table (wl-tr-bar; kept in the browser, radar-trend-view; "10 / 21 / 50 stacked" ticked at
+    first; unticking the last one ticks the other): stacked = the list as it was (Up, Turn up, Reclaim, Resting); Early
+    trend (earlyOf) = 5 EMA > 10 EMA > 21 EMA, the 10, 21 and 50 EMA rising, the 21 EMA NOT over the 50 EMA; its Trend
+    cell reads "Early" on the TREND list only. An EMA rises exactly when the price is over it, so stocks.json's tr (the
+    last close's EMAs) is enough: no pipeline change. Live in the session through trendOf, as the Trend.
+  - **For viewing only**: the TREND triggers keep their own feeders (2-POOL, 1-UPDAY, 1-EP/GAP with a stacked trend);
+    no alert, list rule or Launches change. The other readers of the list (the alert tabs, the list filters) read the
+    stacked list, with the two new feeders. Workbook: the TREND list row.
+  - **Tested** (Playwright on the Dec 24 close, the branch against main's page): stacked 234 for main's 231 (AAON, EEFT,
+    MMED from Start days; no GOB name is new: all 14 are on another list), early 59, both 293, no stock in both, the ticks
+    kept over a reload; 2-POOL and GOB read as on main (no "Early" there); no page errors. After the merge with main (the
+    user's saved 1-UPDAY rule had been applied meanwhile: 1-UPDAY 159 -> 22, 3-SETUPS 121 -> 109) and on the public
+    page (github.io, reachable from this session): stacked 217, early 58, both 275, no page errors.
+  - Not tested: the boxes with live prices in a session (the market was closed). CHTR's example (early Nov 10-16) was
+    recomputed from the closes, not seen on the page.
 - **Not covered / open**:
+  - The TREND boxes: first live session Mon Dec 28 (the Early names move with the live price); the early and Start days
+    names are view only (the user was told; alerts on them were not asked for).
   - No GOB row has its Resistance until the next evening scan (Mon Dec 28): a run by hand does not add it (the 10 old
     rows had already lost it in the morning's runs by hand of the other sessions).
   - GOB has no gap size: AXON +1.7%, RBRK +2.1%, ANRO +2.5% are on with a 5%+ close on volume over 1x; told the user.
@@ -741,6 +771,8 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- TREND's two boxes (10 / 21 / 50 stacked, Early trend) and its new feeders GOB and Start days (live Dec 26): first live
+  session Mon Dec 28; view only, no alerts on the early names.
 - GOB (live Dec 25): the gap of the day after the breakout counts (CHTR Dec 8), and a GOB day closes up 5%+ on volume
   over 1x: first evening scan Mon Dec 28 (the 43 held names, CHTR's row, Resistance back on the GOB rows); no gap size.
 - The pre-market scans' Alpaca backup (live Dec 24): first real use Mon Dec 28 7:00 AM; the START DAYS numbers (highest
