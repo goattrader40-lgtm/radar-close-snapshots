@@ -72,13 +72,45 @@ alone.
   (a 50 EMA only rises on a close over it); "21 over 50" and "10 > 21 > 50" -> 23 (also out: KRMN, PRIM, CLF, QMCO,
   GENI, EROC, CSQR, ALM, MP, RUN, BLSH, XE, CRWV: the fresh turn-ups the RS 1W-1M box finds). Add, set, reload,
   delete with the x all work; every other tab's tables have the same row counts as main's page; no page error.
+- **Asked: "this leaders wl ... does scan all name sin every indsutry and theme we have correct based on my filters?"**
+  Answered: LEADERS reads the themes only (all 121 with "All themes"), each stock that passes the page's liquidity
+  ($700M+, $20M+ a day, 700K+ shares or 500K+ at $50M+) AND has an RS. Dec 24 close: 1,674 liquid stocks; 1,091 in a
+  theme with an RS (read); 70 in a theme without an RS (cannot show: 53 ADR under 3.5%, AMZN CAT UBER; 10 under $10,
+  CIFR ONDS; 7 other); 513 in no theme, an industry group only (never read: 347 of them ADR under 3.5%, AAPL MSFT
+  GOOGL META NFLX; TSLA 3.6%), 6 of which pass the user's boxes (KODK, LUMN, AMPX, RIVN, MFP, UTI). Claude first said
+  "inside the themes it is complete" and corrected it. **Why a stock has no RS**: group_rank only ranks the stocks
+  that count in a group (a group with 4+ tradable stocks is ranked on those; a thin one on all its stocks), so the RS
+  map is uneven: JPM (ADR 1.9%) and LLY have one through a thin theme, AAPL and AMZN do not.
+- **LIVE (the user: "if price less than $10 volume of 70million averag can be put to the theme..rs and tank should
+  get it anything over 70m for stocks under 10$", then "Test it", "you tell me", "Ok go"; Sat Dec 26 about 11:55 PM
+  ET; tested on test/rank-under10): UNDER $10 ON $70M+ A DAY COUNTS IN THE GROUP RANKS AND GETS AN RS.**
+  scanner/launch.py Arr.rank_ok = the old tradable test (liquid20) or: under min_price, 700K+ shares, $70M+ a day
+  (20-day), today's ADR 3.5%+ (settings.json launch `rank_low_price_min_dollar_vol_20d_millions` 70); group_rank's two
+  tradable lines read it. The ranks only: Launches, the lists and the alerts keep their minimums; START DAYS and
+  1-EP/GAP keep $100M (two numbers on purpose: told to the user). rank_history (the History test) has no tradable
+  test, so `launchbt` cannot measure it.
+  - **Tested** (radar-tools `launchbt` on main and on the branch, the Dec 24 close): no theme or industry group gains
+    or loses ★ Top / Strong; Launches the same 175 rows, no grade changes (the rank number in group_rank_now on 92
+    rows, rs_now by 1 on 9). RS: 1,963 -> 1,967 stocks; new: AMC 98, SNAP 92, PURR 43, ONDS 32 (RS 1W-1M 99, RS 1-3M
+    53: on LEADERS with the user's boxes, Defense Tech & Drones / Drones, Mid level), CIFR 23 (RS 1W-1M 47), RDW 16,
+    PATH 6, CTVA 4, STLA 3, AUR 2; lost: RXRX, QUBT, SVM, HSLV, NEWP, GENB (not tradable, in a theme that now has 4+
+    tradable stocks); 181 others move by 1. Themes moving 5+: Alt Asset Managers #53 -> #33 (OWL counts: ranked on its
+    4 tradable stocks instead of all 12), Enterprise SaaS #71 -> #87 (PATH), Crypto & Digital Assets #106 -> #93
+    (PURR), Defense Tech & Drones #27 -> #38 (ONDS's weak 3 and 6 months), Rare Earths & Critical Minerals #102 -> #94,
+    Silver Miners #95 -> #90 (EXK), Optics & CPO #96 -> #101; the other 114 move 0-4. Leader tags, 9 change: UEC Top
+    leader of Uranium miners (CCJ Leader), EXK of Silver producers (AYA Mid level), PURR of Crypto Treasuries (BMNR
+    Mid level), **PPTA of Critical minerals over ALM** (ALM +38% on the month but 9.35 on $58.7M a day: under the
+    $70M, not counted; told to the user as the one tag that gets worse: the fix would be a lower number).
+  - Not done, told: the low-ADR names (AAPL, MSFT, AMZN) stay without an RS (Claude's advice: they never pass the
+    user's ADR box); an "Also stocks with no theme" tick box on LEADERS was offered (the 6 names above), no answer.
 - **How the user wanted it told (this session)**: Claude first offered four new tick boxes and kept saying "test
   branch"; the user: "why you saying test we already ahev these filters already in other parts of portal dont we",
   "im not following ti ,i already have thee filters,all you doing making sure those filters available there as well.is
   it live/.". When the user asks for a filter "we already have", reuse + Filter and say so in one line; ask for the go
   once.
 - **Open / first to check**: Mon Dec 28 in the session: the EMA filters on LEADERS move with the live price (the
-  ranks stay the last close's). Not built: a slower "50 EMA rising" (against 5 or 10 sessions ago) would need the
+  ranks stay the last close's). Mon Dec 28's evening build: ONDS and CIFR keep an RS, the leader tags of the under-$10
+  names (UEC, EXK, PURR, PPTA) and whether ALM reaches $70M a day; the "no theme" tick box still has no answer. Not built: a slower "50 EMA rising" (against 5 or 10 sessions ago) would need the
   evening build to save one more number: offered, not asked for.
 
 ## Status at the end of the session "Radar: portal privacy (Dec 26)" (Sat Dec 26 2026; session_01PkbDajYEfRB4xAdPsDniWS)
