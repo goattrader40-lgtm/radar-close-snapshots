@@ -79,12 +79,15 @@ alone.
   "the name was free" when Cloudflare had added letters (corrected, that project deleted by the user).
   `gh api -X POST .../actions/runs/<id>/rerun` works (used to upload again after the user changed the name).
 - **Open (the user's clicks, not done yet)**: (1) the old address goattrader40-lgtm.github.io/radar-close-snapshots is
-  STILL ON and open to anyone: the user switches GitHub Pages off in the repo's Settings > Pages; (2) the check that
-  only the user's email gets a code: the policy's rule was not read (the user could not find the page); the simple
-  test = a different email on a device that is not logged in, no code must arrive; (3) the login's length: one setting
+  STILL ON and open to anyone: the user switches GitHub Pages off in the repo's Settings > Pages; (2) DONE: only the
+  user's email gets a code (the policy's one rule, read from the user's screenshot: Include, Emails, the user's own
+  address; action Allow); (3) the login's length: one setting
   in the Access application (session duration, one month) or Cloudflare asks for a code about daily; (4) on the new
-  address the browser keeps nothing from the old one: the GitHub key is entered once per device, desktop alerts
-  allowed again.
+  address the browser keeps nothing from the old one: the GitHub key is entered once per device (done on the user's
+  computer: a second key "Radar portal 2"; Follow AAPL and Follow TSLA saved from the new address Dec 26 evening,
+  maybe only as a test), desktop alerts allowed again. The user wants to check everything before the old address goes
+  off ("i have to make sure everything good before turning this off"): Watchlist, Launches, login and Follow checked
+  with them; Monday Dec 28's open on the new page is the next check.
 - **The user expected a username and a password** ("you told me it would have username and password"; "whole point was
   to have log in with email and pass. anybody now can put email and log in"): Claude had first offered a login screen
   built into the page (username + password), then moved to Cloudflare, whose login is email + code; that was said once
