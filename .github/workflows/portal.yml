@@ -70,10 +70,15 @@ jobs:
             grep -i -E "error|denied|not found|invalid|auth" /tmp/up.log | sed -E "s/$PORTAL_PROJECT/<project>/g; s#https?://[^ ]+#<address>#g" | head -20
             exit 1
           fi
-      - name: The address is exactly the name (no extra letters added)
+      # Cloudflare adds letters to the address when the name is already someone else's. A step that is allowed to fail
+      # still reads "success" from outside, so the answer is a step that only runs when letters were added.
+      - name: Read the address Cloudflare gave
+        id: addr
         if: steps.setup.outputs.ready == '1'
-        continue-on-error: true
         run: |
           curl -sS -o /tmp/pj.json -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
             "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PORTAL_PROJECT"
-          python3 -c "import json,os,sys; d=json.load(open('/tmp/pj.json')).get('result') or {}; sys.exit(0 if d.get('subdomain')==os.environ['PORTAL_PROJECT']+'.pages.dev' else 1)"
+          python3 -c "import json,os; d=json.load(open('/tmp/pj.json')).get('result') or {}; print('exact=' + ('1' if d.get('subdomain')==os.environ['PORTAL_PROJECT']+'.pages.dev' else '0'))" >> "$GITHUB_OUTPUT"
+      - name: "The name was taken: Cloudflare added letters to the address"
+        if: steps.setup.outputs.ready == '1' && steps.addr.outputs.exact != '1'
+        run: echo "::notice::pick another name"
