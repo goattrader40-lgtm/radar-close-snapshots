@@ -1,10 +1,10 @@
 {
   "_about": "A theme's business lines by hand (the user, Dec 2 2026), where one industry group holds the whole theme and the automatic split by industry group can't see the types. scanner/launch.py group_rank (GR_LINES): each line is read on its own (its top leader, leaders, followers, mid level, laggards), 2 stocks are enough, no 'Other lines'. A line left with 1 stock keeps its name (Dec 14 2026: Space's Earth imaging with PL, Aerospace & Defense's Defense electronics with LHX): its own section, no top leader, the stock keeps the tag it has in the whole theme; the sections need one line of 2+ stocks and a second line. A theme member not listed here goes to 'Other lines' until it is added. Only the split of these themes reads this file: industry ranks, tiers, RS, alerts and Launches don't. '_fallback': {theme: {industry list of radar/industry_groups.json 'hand': line}}: a member not listed takes its line from that list (the theme's own list first).",
   "Cybersecurity": {
-    "Network & SASE": "PANW FTNT ZS NTSK NET",
+    "Network & SASE": "PANW FTNT ZS NTSK NET CHKP",
     "Endpoint & Identity": "CRWD S OKTA SAIL",
     "Vulnerability / exposure": "TENB RPD QLYS",
-    "Data & software security": "RBRK AVPT FROG",
+    "Data & software security": "RBRK AVPT FROG CVLT",
     "Identity, fraud & secure communications": "BB YOU RSKD"
   },
   "Space": {
@@ -134,6 +134,54 @@
     "Optical chips": "MTSI SMTC MXL",
     "Fiber, materials & foundry": "GLW AXTI TSEM TTMI"
   },
+  "Homebuilders & Housing": {
+    "Residential Construction": "DHI LEN PHM NVR TOL KBH MTH SKY",
+    "Home Improvement Retail": "HD LOW FND",
+    "Building Products & Equipment": "BLDR MAS AWI AOS QXO",
+    "Mortgage & real estate services": "RKT COMP",
+    "Home furnishings & appliances": "SGI WHR",
+    "Landscape & pool supplies": "SITE POOL"
+  },
+  "Vertical & Financial Software": {
+    "Software: Vertical & Industry": "VIA VEEV TYL APPF LSPD AGYS BLKB",
+    "Software: Finance & Banking": "VERX SSNC QTWO NCNO",
+    "Healthcare software": "WAY PHR",
+    "Financial data & research": "FDS MORN",
+    "Software: Infrastructure & IT Management": "OTEX PRGS"
+  },
+  "Enterprise SaaS": {
+    "Software: Majors": "TEAM INTU SAP ROP WDAY ADBE ADSK NOW CRM",
+    "Software: Collaboration & Work Management": "APPN DOCU BOX DBX PEGA MNDY FRSH ASAN PATH",
+    "Software: Vertical & Industry": "IOT PCOR MANH TTAN GWRE",
+    "Software: Marketing": "AMPL CXM KVYO HUBS",
+    "Software: Design & Engineering": "SNPS BSY CDNS FIG",
+    "Software: Communications & Contact Center": "FIVN RNG NICE",
+    "Software: Finance & Banking": "BL WK",
+    "Software: Web Presence & Domains": "WIX"
+  },
+  "Genomics & Diagnostics": {
+    "Diagnostics & Research": "VCYT NEO ILMN GH ADPT WGS CDNA NTRA CSTL BLLN RDNT GRAL",
+    "Bio Tools & Services": "TWST MRVI CAI TXG ALMR PACB",
+    "AI diagnostics": "TEM HTFL"
+  },
+  "AI Networking": {
+    "Networking Equipment": "CSCO ANET EXTR NOK",
+    "Semis: AI Connectivity & Interconnect": "MRVL ALAB CRDO AVGO",
+    "Systems & contract manufacturing": "CLS PENG"
+  },
+  "Data Center Builders & REITs": {
+    "Engineering & Construction": "MTZ PWR EME FIX STRL DY",
+    "Data center operators": "EQIX DLR IRM CSQR GDS"
+  },
+  "Silver Miners": {
+    "Producers": "PAAS AG HL CDE EXK SSRM FSM SVM AYA",
+    "Developers & explorers": "VZLA NEWP HSLV SA HYMC SSMR"
+  },
+  "Semi Test & Packaging": {
+    "Semi Equipment: Test & Packaging": "TER AEHR COHU KLIC AMKR FORM",
+    "Semi Equipment: Front-End": "ONTO VECO NVMI ACMR CAMT",
+    "Semi Materials & Subsystems": "ENTG Q PLAB ESI"
+  },
   "_fallback": {
     "Small & Mid-cap Biotech": {
       "Biotech: Oncology": "Oncology",
@@ -154,6 +202,37 @@
       "Crypto Platforms": "Crypto Platforms",
       "Crypto Treasuries": "Crypto Treasuries",
       "Online Brokers": "Online Brokers"
+    },
+    "Vertical & Financial Software": {
+      "Software: Vertical & Industry": "Software: Vertical & Industry",
+      "Software: Finance & Banking": "Software: Finance & Banking",
+      "Software: Infrastructure & IT Management": "Software: Infrastructure & IT Management",
+      "Financial Data & Stock Exchanges": "Financial data & research"
+    },
+    "Enterprise SaaS": {
+      "Software: Majors": "Software: Majors",
+      "Software: Collaboration & Work Management": "Software: Collaboration & Work Management",
+      "Software: Vertical & Industry": "Software: Vertical & Industry",
+      "Software: Marketing": "Software: Marketing",
+      "Software: Design & Engineering": "Software: Design & Engineering",
+      "Software: Communications & Contact Center": "Software: Communications & Contact Center",
+      "Software: Finance & Banking": "Software: Finance & Banking",
+      "Software: Web Presence & Domains": "Software: Web Presence & Domains"
+    },
+    "Genomics & Diagnostics": {
+      "Bio Tools & Services": "Bio Tools & Services"
+    },
+    "AI Networking": {
+      "Networking Equipment": "Networking Equipment",
+      "Semis: AI Connectivity & Interconnect": "Semis: AI Connectivity & Interconnect"
+    },
+    "Data Center Builders & REITs": {
+      "China Data Centers": "Data center operators"
+    },
+    "Semi Test & Packaging": {
+      "Semi Equipment: Test & Packaging": "Semi Equipment: Test & Packaging",
+      "Semi Equipment: Front-End": "Semi Equipment: Front-End",
+      "Semi Materials & Subsystems": "Semi Materials & Subsystems"
     }
   }
 }
