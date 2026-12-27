@@ -87,8 +87,12 @@ alone.
   failed as Pages went off: expected, GitHub may mail the user about it.
 - **Open (the user's clicks, not done yet)**: (1) done, see above; (2) DONE: only the
   user's email gets a code (the policy's one rule, read from the user's screenshot: Include, Emails, the user's own
-  address; action Allow); (3) the login's length: one setting
-  in the Access application (session duration, one month) or Cloudflare asks for a code about daily; (4) on the new
+  address; action Allow); (3) DONE: the login's length is one month (the user set the
+  application's Session Duration from 24 hours to 1 month, Dec 26 evening; Cloudflare notes that a policy or the
+  global session can override it: if it still asks about daily, that is the next setting to look at). To open the
+  Applications page the user had to choose a Zero Trust plan: Free, $0 a seat, 50 seats, shown as "Current plan" (the
+  user saw a line about usage over the free limits and went on before it was read: check the Cloudflare billing page
+  once); (4) on the new
   address the browser keeps nothing from the old one: the GitHub key is entered once per device (done on the user's
   computer: a second key "Radar portal 2"; Follow AAPL and Follow TSLA saved from the new address Dec 26 evening,
   maybe only as a test), desktop alerts allowed again. The user wants to check everything before the old address goes
