@@ -2462,7 +2462,7 @@ defCalc('industry_perf', {
     (g.kind === 'theme' ? 'Theme ' : 'Industry ') + g.group + ': #' + g.rank + ' of ' + g.of + (g.kind === 'theme' ? ' themes' : ' industries') +
     (g.tier === 'Top' ? ' (★ Top group: top 3%)' : g.tier === 'Strong' ? ' (Strong: top 3-10%)' : '') + (g.rank_before ? '; #' + g.rank_before + ' a week ago' : '') +
     '. Median of its ' + (g.tradable >= 4 ? g.tradable + ' tradable stocks (of ' + g.members + ')' : g.members + ' stocks') + ': 1M ' + p1(g.median_1m, true) + ', 3M ' + p1(g.median_3m, true) + ', 6M ' + p1(g.median_6m, true) +
-    (g.thin ? '. Under 4 tradable stocks (liquid, ADR 3.5%+): ranked, but no ★ Top / Strong' : '');
+    (g.thin ? '. Under 4 tradable stocks (liquid, ADR 3.5%+; a stock under $10 counts on $70M+ a day): ranked, but no ★ Top / Strong' : '');
   /* Heating up (the user, Nov 10 2026: "I need that column for sure"): the group's heat 1-99 = its stocks' median 1-week move
      and its breadth (the share of them up on the week), each ranked among the groups of its kind; 🔥 = heat 90+ with 60%+ up */
   const grHeatCell = (g) => {
