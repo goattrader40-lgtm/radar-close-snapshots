@@ -27,6 +27,10 @@
   "TSLA": {
    "added": "2026-12-26T16:30:00",
    "from": "Launches tab (by hand)"
+  },
+  "AAPL": {
+   "added": "2026-12-26T16:30:00",
+   "from": "Launches tab (by hand)"
   }
  },
  "removed": {
