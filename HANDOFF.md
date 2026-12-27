@@ -159,15 +159,39 @@ alone.
     Data Center Power & Cooling"; picks.yml (launch.json 23:16 UTC) = the dry run's rank rows and 174 launch rows field
     for field; BE's row "Data Center Power & Cooling #78/121 · #1 of 9 in it"; the real portal's ticker search shows both
     themes, no page errors.
+- **LIVE (the user, on the 47 "Other lines" stocks: "TTMI, GLW, AXTI, TSEMtheya re optics and cpo where you get your
+  stuff from?" -> they stay in Optics & CPO, the question was their line inside it; "so sub theme them correctly please"
+  = the test, then "Go live Optics"; Sat Dec 26 about 8:45 PM ET; main a468c07; tested first on the session branch):
+  OPTICS & CPO SUB-THEMES BY BUSINESS.** radar/theme_lines.json "Optics & CPO", each company checked on Finviz: Lasers &
+  optical modules (COHR LITE AAOI FN POET, and LWLG LASR the weeks they are in the theme), Optical networks & test
+  (CIEN VIAV), Optical chips (MTSI SMTC MXL), Fiber, materials & foundry (GLW AXTI TSEM TTMI). It was the automatic
+  split: Optical Networking & Photonics (COHR LITE VIAV FN CIEN AAOI) / Semis: AI Connectivity & Interconnect (SMTC MTSI
+  MXL) / Other lines (TTMI GLW AXTI TSEM, no top leader). Workbook: a sentence on the row "Business lines by hand".
+  Claude's calls, told to the user, not answered: FN with the lasers and modules (it builds them for others), VIAV with
+  CIEN, TTMI (circuit boards) a loose fit on its line; the line's name is Claude's wording (the user was asked what to
+  call it and said "sub theme them correctly").
+  - **Tested** (radar-tools `groupsdry` from the branch against the live files): stocks.json, themes.json, groups.json
+    identical; in launch.json only the theme's sub-theme sections change (top leaders COHR / VIAV / SMTC / TTMI); its rank
+    #96/121, top leader COHR and leaders as before; Launches, 3-SETUPS, the start days, RS identical (RS 1W-1M and RS
+    1-3M 1 point apart on 24 stocks between two builds half an hour apart: not this change). No 2-year check.
+  - **Checked live** (about 8:50 PM ET): picks.yml (launch.json 01:49 UTC Dec 27) = the dry run's rank rows and launch
+    rows field for field, the four lines with their top leaders. The portal page itself was not opened (it moved to the
+    user's Cloudflare address with a login the same evening).
+  - **Only Optics & CPO was done**: the other 43 "Other lines" stocks are untouched (the table with a line offered for
+    each was shown to the user: Homebuilders RKT COMP SITE AOS SGI POOL WHR; Vertical & Financial Software WAY FDS MORN
+    PHR OTEX PRGS; Enterprise SaaS BL WIX WK PATH; Genomics TXG TEM ALMR HTFL; AI Networking AVGO CLS PENG;
+    Cybersecurity CHKP CVLT; Data Center Builders CSQR GDS ...; those lines are Claude's own wording, not checked on
+    Finviz yet).
 - **Answered with no change**: "what theme is grnd": Internet Platforms #15/121, sub-theme Consumer apps (its top
   leader), #2 of 12, RS 95. "why when i search filter columns in group themes and wl- rs 1m-3m doenst pull up?": the
   column is named "RS 1-3M" and the ⚙ search matches the letters as typed ("rs 1m-3m", "rs 1m", "1m-3m" find nothing;
   "rs 1-3m" or "rs" find it; tried on the live page); the theme and industry tables list groups, so they have no
   add-a-column search (the stock list under a theme has). Offered, no go: a forgiving search ("1m-3m", "1m 3m"). The
   user then: "it shows now".
-- **Open / next**: the user's answer on fixes 2 and 3 above and on the forgiving column search; point 4 of the session
+- **Open / next**: the user's answer on the rest of fix 2 (the other themes' lines; Optics & CPO is live), on fix 3
+  above and on the forgiving column search; point 4 of the session
   before (the 3-month / 1-month group rank: Claude's advice is to leave it) still has no yes or no. First to check: Mon
-  Dec 28's evening build keeps BE in both themes and on its line.
+  Dec 28's evening build keeps BE in both themes and on its line, and Optics & CPO's four lines.
 
 ## Status at the end of the session "Radar: ready-made GitHub tools (Dec 26)" (Sat Dec 26 2026; session_01PkbDamsEDtiKPspsuspRD9)
 
