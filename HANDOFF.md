@@ -78,8 +78,14 @@ alone.
   continue-on-error reads "success" from outside even when it failed: the first name check did, and the user was told
   "the name was free" when Cloudflare had added letters (corrected, that project deleted by the user).
   `gh api -X POST .../actions/runs/<id>/rerun` works (used to upload again after the user changed the name).
-- **Open (the user's clicks, not done yet)**: (1) the old address goattrader40-lgtm.github.io/radar-close-snapshots is
-  STILL ON and open to anyone: the user switches GitHub Pages off in the repo's Settings > Pages; (2) DONE: only the
+- **The old address is OFF (the user: "ok lets turn off"; Sat Dec 26 about 8:05 PM ET)**:
+  goattrader40-lgtm.github.io/radar-close-snapshots answers 404 and the repo reads has_pages false (checked from the
+  session: that host is reachable now). The user set Settings > Pages > Branch to None and saved. **To turn it back
+  on** (the backup if Cloudflare or its code email fails; the user asked): the same page, Source "Deploy from a
+  branch", Branch main, folder /docs, Save, then GitHub needs some minutes (told: up to about 10, not measured). Not
+  the red "Unpublish site" button: the next push would publish again. The last "pages build and deployment" run
+  failed as Pages went off: expected, GitHub may mail the user about it.
+- **Open (the user's clicks, not done yet)**: (1) done, see above; (2) DONE: only the
   user's email gets a code (the policy's one rule, read from the user's screenshot: Include, Emails, the user's own
   address; action Allow); (3) the login's length: one setting
   in the Access application (session duration, one month) or Cloudflare asks for a code about daily; (4) on the new
@@ -479,7 +485,7 @@ alone.
 
 | What | Where |
 |---|---|
-| Portal | docs/index.html, uploaded by portal.yml to the user's Cloudflare Pages address behind a Cloudflare Access login (the address = the secret PORTAL_PROJECT + .pages.dev: never write it in a file, a commit or a log). The old open address https://goattrader40-lgtm.github.io/radar-close-snapshots/ (GitHub Pages) is on until the user switches it off |
+| Portal | docs/index.html, uploaded by portal.yml to the user's Cloudflare Pages address behind a Cloudflare Access login (the address = the secret PORTAL_PROJECT + .pages.dev: never write it in a file, a commit or a log). The old open address https://goattrader40-lgtm.github.io/radar-close-snapshots/ (GitHub Pages) is switched off since Dec 26 2026 (back on: Settings > Pages > Branch main, /docs, Save) |
 | Watchlist (nightly) | scanner/run.py → setups/latest.json (1-EP/GAP, 1-UPDAY, 2-POOL; GOB = gap out of base under its own key `gap_base`, Dec 19 2026: no other list or alert reads it); 3-SETUPS right after by scanner/launch.py --watchlist (scanner.yml only; a Follow-button rebuild keeps the evening's setups3) |
 | Launches (nightly + picks) | scanner/launch.py → setups/launch.json; the user's picks: setups/picks.json |
 | Live alerts (phone, ntfy) | radar/alerts.py (every 5 min, 1 min at the open/close via radar/fast.py), radar/eod_alerts.py (after the close; also the 3-SETUPS Ready list as one text file) |
