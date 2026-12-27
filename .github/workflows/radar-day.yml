@@ -71,6 +71,7 @@ jobs:
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           SEC_UA: ${{ secrets.SEC_UA }}     # the morning breakout alerts' news (radar/codegrade.py stock_news)
+          PORTAL_PROJECT: ${{ secrets.PORTAL_PROJECT }}     # the NEWS GAP alert's link to the portal (radar/newsgap.py)
         run: |
           git config user.name "radar-bot"
           git config user.email "radar-bot@users.noreply.github.com"

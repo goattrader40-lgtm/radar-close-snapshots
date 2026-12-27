@@ -88,4 +88,5 @@ user to type /wrapup before they leave.
 - **rules/SCANNER_RULES.md** (and rules/scanner_rules.xlsx): every live rule, kept in step with the code (rule 6b).
 - **The code comments** carry the same rules with the user's examples (scanner/launch.py, scanner/run.py,
   radar/alerts.py); the portal legend (docs/index.html) shows them to the user.
-- **docs/** is the public portal (GitHub Pages): no notes, logs or secrets there.
+- **docs/** is the portal page (portal.yml uploads it to the user's Cloudflare address, which has a login and is not
+  written in this repo; the folder itself is public here): no notes, logs or secrets there.

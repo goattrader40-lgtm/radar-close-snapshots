@@ -52,6 +52,66 @@ Claude starts asking again about agreed things or gets them wrong. The 8:45 AM g
 alone.
 
 
+## Status at the end of the session "Radar: portal privacy (Dec 26)" (Sat Dec 26 2026; session_01PkbDajYEfRB4xAdPsDniWS)
+
+- **Asked**: "should we go private on our portal so not everybody can see? can you see ... anybody was checking our
+  portal?" Told: GitHub's traffic for the repo Dec 12-25: 0 views, 0 visitors, no referring sites, 0 stars / forks;
+  14,074 clones = our own jobs (a stranger's clone can't be told apart); the page carries noindex; GitHub Pages keeps
+  no visitor log, so visits to the portal itself can't be seen. **The user's aim, said later: "down the road this
+  portal i want to sell it, or make it subscription based".**
+- **LIVE (the user: "lets do step 1" = the test, then "go live"; Sat Dec 26 evening ET): the portal has a second home
+  behind a login.** `.github/workflows/portal.yml` ("Portal upload") copies docs/ to the user's Cloudflare Pages
+  project on every push to main that touches docs/ (and by hand). **The address is not written in this repo, a commit
+  or a log**: it is the secret `PORTAL_PROJECT` + `.pages.dev` (the name was free, no letters added); the two other
+  secrets are `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` (permission Cloudflare Pages: Edit only). The login is
+  Cloudflare Access in the user's own Cloudflare account (Zero Trust, Free plan): one application "<project> -
+  Cloudflare Pages" with two public hostnames (`*.` for the upload copies and the bare address), the policy
+  "Cloudflare Pages Preview URLs" (Allow, 1 rule); the user logs in with their email and a code Cloudflare emails.
+  The NEWS GAP alert's tap (radar/newsgap.py PORTAL) opens the new address (radar-day.yml hands it PORTAL_PROJECT;
+  without the secret it falls back to the old one). The page itself is unchanged (it reads its data from
+  raw.githubusercontent.com as before).
+- **How a session checks an upload** (the run logs are not readable, and the secrets list and the Pages settings are
+  blocked for sessions): each check in portal.yml is a step of its own, read with
+  `gh api repos/<repo>/actions/runs/<id>/jobs --jq '.jobs[].steps[] | "\(.conclusion)\t\(.name)"'`: "Missing secret:
+  ..." and "The name was taken: ..." are steps that only run when that is true (skipped = fine); "The login is in front
+  of the portal" fails the run when a stranger would get the page instead of Cloudflare's sign-in. A step with
+  continue-on-error reads "success" from outside even when it failed: the first name check did, and the user was told
+  "the name was free" when Cloudflare had added letters (corrected, that project deleted by the user).
+  `gh api -X POST .../actions/runs/<id>/rerun` works (used to upload again after the user changed the name).
+- **Open (the user's clicks, not done yet)**: (1) the old address goattrader40-lgtm.github.io/radar-close-snapshots is
+  STILL ON and open to anyone: the user switches GitHub Pages off in the repo's Settings > Pages; (2) the check that
+  only the user's email gets a code: the policy's rule was not read (the user could not find the page); the simple
+  test = a different email on a device that is not logged in, no code must arrive; (3) the login's length: one setting
+  in the Access application (session duration, one month) or Cloudflare asks for a code about daily; (4) on the new
+  address the browser keeps nothing from the old one: the GitHub key is entered once per device, desktop alerts
+  allowed again.
+- **The user expected a username and a password** ("you told me it would have username and password"; "whole point was
+  to have log in with email and pass. anybody now can put email and log in"): Claude had first offered a login screen
+  built into the page (username + password), then moved to Cloudflare, whose login is email + code; that was said once
+  in a long message and missed. Offered: keep email + code (fits subscribers: one email per person), or a username +
+  password screen built into the page (two more secrets). The user: "now tell me what i have to do" -> email + code
+  kept. Not settled for good: answer the worry first next time (a stranger can type an email, but only an allowed
+  email is sent a code).
+- **Told, nothing built** (the three steps): 1 = the new address + login (this, live); 2 = scramble the list files in
+  the repo so they are unreadable without the key (free, a rebuild of every job: needed before a first paying
+  customer); 3 = the repo private, which hides the code, the rules and these notes: the jobs then cost money (about 900
+  job minutes a trading day, Dec 23: Radar day alone 828; about 19,000 a month against 2,000-3,000 free = roughly $100 a
+  month at list price) or run on the user's own server (they have two at DigitalOcean, 2 CPUs / 4 GB+: one for a
+  practice trading bot, one for real money with the IBKR gateway: use the practice one, never the real one; our need
+  is about 2 CPUs / 4 GB / 50 GB, to be measured). Before selling: one user's picks and settings today (a build), a
+  data licence (Yahoo / Finviz / Alpaca are for personal use; Alpaca business = a quote, list prices found for others
+  $50-$400 a month, not confirmed), a lawyer on selling alerts.
+- **Asked, no change: live volume and price "not accurate 1st 10-15 mins"**: the live volume is Yahoo's (ahead of the
+  true volume, radar/sipcal.py) and Alpaca's exact numbers come 15 minutes late on the free plan, so the first
+  correction lands about 9:55. The fix is Alpaca's paid plan (list $99 a month, a price tracker says the page changed
+  in late Nov 2026: the user checks the price in their Alpaca account), then a small change (no wait in sipcal). The
+  user has not decided.
+- **How the user wanted it told (this session)**: tables and "three steps" were not followed ("didnt really undertsnad
+  tbh", "you really confusing me", "you making simple things confusing"); what worked: one click at a time, from their
+  screenshot, naming the exact words on the screen. Cloudflare's screens differ from what Claude knew (ask for a
+  screenshot before describing a screen). "About 5 minutes" was said for the account; the whole setup took over an
+  hour ("you told me 5mins its been over an hr now"): give the whole time, not one step's.
+
 ## Status at the end of the session "Radar: themes / groups / sub-themes review (Dec 26)" (Sat Dec 26 2026; session_01PkbDajhbEBpWHcsFKHvUN1)
 
 - **Asked: "how is portal review my portalt themes industry group and sub themes"** (after the day's theme work went
@@ -416,7 +476,7 @@ alone.
 
 | What | Where |
 |---|---|
-| Portal | https://goattrader40-lgtm.github.io/radar-close-snapshots/ (docs/index.html, GitHub Pages) |
+| Portal | docs/index.html, uploaded by portal.yml to the user's Cloudflare Pages address behind a Cloudflare Access login (the address = the secret PORTAL_PROJECT + .pages.dev: never write it in a file, a commit or a log). The old open address https://goattrader40-lgtm.github.io/radar-close-snapshots/ (GitHub Pages) is on until the user switches it off |
 | Watchlist (nightly) | scanner/run.py → setups/latest.json (1-EP/GAP, 1-UPDAY, 2-POOL; GOB = gap out of base under its own key `gap_base`, Dec 19 2026: no other list or alert reads it); 3-SETUPS right after by scanner/launch.py --watchlist (scanner.yml only; a Follow-button rebuild keeps the evening's setups3) |
 | Launches (nightly + picks) | scanner/launch.py → setups/launch.json; the user's picks: setups/picks.json |
 | Live alerts (phone, ntfy) | radar/alerts.py (every 5 min, 1 min at the open/close via radar/fast.py), radar/eod_alerts.py (after the close; also the 3-SETUPS Ready list as one text file) |

@@ -43,7 +43,9 @@ SYMP_MAX = 8              # names a line
 NONEWS_GAP = 8.0          # a gap this big with no news of its own is alerted too, and says so ($10+)
 LOW_PRICE_VOL = 10.0      # a leader under $10: its news and a pre-market volume of this % of its average day
 FROM, TO = (9, 20), (9, 30)
-PORTAL = "https://goattrader40-lgtm.github.io/radar-close-snapshots/"
+# the alert's tap opens the portal: its Cloudflare address (the name is the PORTAL_PROJECT secret, never written here)
+_PP = os.environ.get("PORTAL_PROJECT", "").strip()
+PORTAL = f"https://{_PP}.pages.dev/" if _PP else "https://goattrader40-lgtm.github.io/radar-close-snapshots/"
 BRIEF_NEWS = 90           # characters of a stock's headline in the combined alert
 _BRIEF = {}               # symbol -> its line in the combined alert (find_newsgap fills it)
 LOW_GAP, LOW_VOL = 8.0, 3.0       # low priority: a gap under LOW_GAP% on a pre-market volume under LOW_VOL% of its average day
