@@ -52,7 +52,7 @@ Claude starts asking again about agreed things or gets them wrong. The 8:45 AM g
 alone.
 
 
-## Status at the end of the session "Radar: LEADERS EMA filters (Dec 26)" (Sat Dec 26 2026; session_01PkbDakxSyeMBKwWSVRgTtf)
+## Status at the end of the session "Radar: LEADERS EMA filters (Dec 26)" (Sat Dec 26 - Sun Dec 27 2026; session_01PkbDakxSyeMBKwWSVRgTtf)
 
 - **Asked** (on the LEADERS bar, a screenshot of the boxes): "i wan tyou add above 50 ema filter,i can click,we already
   have dont make antyhing form scratch we should have something from fitler.. plus ema stacking (10 over 21 21 over
@@ -82,7 +82,7 @@ alone.
   that count in a group (a group with 4+ tradable stocks is ranked on those; a thin one on all its stocks), so the RS
   map is uneven: JPM (ADR 1.9%) and LLY have one through a thin theme, AAPL and AMZN do not.
 - **LIVE (the user: "if price less than $10 volume of 70million averag can be put to the theme..rs and tank should
-  get it anything over 70m for stocks under 10$", then "Test it", "you tell me", "Ok go"; Sat Dec 26 about 11:55 PM
+  get it anything over 70m for stocks under 10$", then "Test it", "you tell me", "Ok go"; Sun Dec 27 about 2:35 PM
   ET; tested on test/rank-under10): UNDER $10 ON $70M+ A DAY COUNTS IN THE GROUP RANKS AND GETS AN RS.**
   scanner/launch.py Arr.rank_ok = the old tradable test (liquid20) or: under min_price, 700K+ shares, $70M+ a day
   (20-day), today's ADR 3.5%+ (settings.json launch `rank_low_price_min_dollar_vol_20d_millions` 70); group_rank's two
@@ -101,6 +101,9 @@ alone.
     leader of Uranium miners (CCJ Leader), EXK of Silver producers (AYA Mid level), PURR of Crypto Treasuries (BMNR
     Mid level), **PPTA of Critical minerals over ALM** (ALM +38% on the month but 9.35 on $58.7M a day: under the
     $70M, not counted; told to the user as the one tag that gets worse: the fix would be a lower number).
+  - **Live checked** (main 328ed61, then picks.yml: launch.json made Dec 27 2:43 PM ET): the same numbers as the test
+    (RS map 1,967; ONDS 32 / 99 / 53, CIFR 23 / 47, AMC 98, SNAP 92; Defense Tech & Drones #38 on 6 of 8, Alt Asset
+    Managers #33 on 4 of 12; the seven ★ Top / Strong themes unchanged; 175 launches).
   - Not done, told: the low-ADR names (AAPL, MSFT, AMZN) stay without an RS (Claude's advice: they never pass the
     user's ADR box); an "Also stocks with no theme" tick box on LEADERS was offered (the 6 names above), no answer.
 - **How the user wanted it told (this session)**: Claude first offered four new tick boxes and kept saying "test
