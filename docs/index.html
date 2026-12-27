@@ -1154,7 +1154,7 @@
         <label class="tgr-f" title="Leave out a stock tagged Laggard inside its theme or sub-theme, even with a high RS (ZS next to NTSK and PANW)"><input type="checkbox" id="lead-nolag"> Hide laggards</label>
       </div>
       <p class="tgr-note" id="lead-note"></p>
-      <details class="tgr-legend tgr-more" data-key="lead"><summary>What this list is</summary><p class="tgr-note">Your leaders list (Dec 26 2026): the best stocks of the best themes in one place, so you don't open the themes one by one. It takes the themes ranked ★ Top or Strong after the last close (or the best 10 / 20 / 30 / 50 by rank, or every theme), and from each theme, or each sub-theme where it has them, the stocks that pass your boxes, 2, 3, 5 or all of them: its leaders first (Top leader, Leader), then the highest RS. "Max per theme" caps a whole theme, its sub-themes together (Cybersecurity has five: 2 each made 10): its leaders first, then the highest RS; empty = no cap. A stock under a cash takeover (tagged "bought out") is never on it. Three RS boxes: the regular RS (1, 3 and 6 months), the short-term RS 1W-1M, and RS 1-3M (1 and 3 months, without the 6: FRVO, up 84% in a month but down 47% on 6 months, is 67 on the RS and 95 here); fill any of them, and tick "Either RS is enough" to take a stock that meets one of them. A stock in two themes shows once, under the better-ranked one. <b>Role</b> is its place inside its theme or sub-theme (Top leader, Leader, Follower, Mid level, Laggard: the Groups tab's tags). Only stocks that pass the theme lists' liquidity ($700M+ market cap, $20M+ a day, 700K+ shares or 500K+ at $50M+ a day). It follows the ranks, so it changes after each close. View only: no alert and no other list reads it.</p></details>
+      <details class="tgr-legend tgr-more" data-key="lead"><summary>What this list is</summary><p class="tgr-note">Your leaders list (Dec 26 2026): the best stocks of the best themes in one place, so you don't open the themes one by one. It takes the themes ranked ★ Top or Strong after the last close (or the best 10 / 20 / 30 / 50 by rank, or every theme), and from each theme, or each sub-theme where it has them, the stocks that pass your boxes, 2, 3, 5 or all of them: its leaders first (Top leader, Leader), then the highest RS. "Max per theme" caps a whole theme, its sub-themes together (Cybersecurity has five: 2 each made 10): its leaders first, then the highest RS; empty = no cap. A stock under a cash takeover (tagged "bought out") is never on it. Three RS boxes: the regular RS (1, 3 and 6 months), the short-term RS 1W-1M, and RS 1-3M (1 and 3 months, without the 6: FRVO, up 84% in a month but down 47% on 6 months, is 67 on the RS and 95 here); fill any of them, and tick "Either RS is enough" to take a stock that meets one of them. <b>+ Filter</b> works as on the Watchlist, with a set of its own for this list: add any criterion and remove it with ✕ ("vs 50 EMA" ≥ 0 = over the 50 EMA; "EMA stack" = 10 over 21, 21 over 50 or 10 &gt; 21 &gt; 50; "50 EMA rising" = higher than the day before; Trend, Trend tag ...). They are checked before the pick, so the next stock of the theme that passes takes a freed place; live in the session, and a stock too new to have a 50 EMA is left out while one of those is set. A stock in two themes shows once, under the better-ranked one. <b>Role</b> is its place inside its theme or sub-theme (Top leader, Leader, Follower, Mid level, Laggard: the Groups tab's tags). Only stocks that pass the theme lists' liquidity ($700M+ market cap, $20M+ a day, 700K+ shares or 500K+ at $50M+ a day). It follows the ranks, so it changes after each close. View only: no alert and no other list reads it.</p></details>
       <div class="tgr-scroll tall">
         <table class="tgr-table" id="lead-table">
           <thead><tr>
@@ -2442,7 +2442,7 @@ defCalc('industry_perf', {
   /* RS and Trend filters (the user, Nov 4 2026): one set for the Watchlist (all five lists), one for Launches and Launch
      laggards; kept in this browser. RS = at least that rank; Trend = any of the ticked ones ("—" = no trend label). */
   const TR_OPTS = ['Up', 'Turn up', 'Reclaim', 'Resting', 'Negative', '—'], FKEY = 'radar-filters';
-  const FLT = (() => { const d = () => ({ rs: 0, tr: [], gt: '', x: [] }); try { const o = JSON.parse(localStorage.getItem(FKEY) || '{}'); const r = { wl: Object.assign(d(), o.wl), ln: Object.assign(d(), o.ln), g: Object.assign(d(), o.g), pmu: Object.assign(d(), o.pmu), pmd: Object.assign(d(), o.pmd), er: Object.assign(d(), o.er) }; Object.values(r).forEach((f) => { if (!Array.isArray(f.x)) f.x = []; }); return r; } catch (e) { return { wl: d(), ln: d(), g: d(), pmu: d(), pmd: d(), er: d() }; } })();   /* x = your own filters (+ Filter); pmu / pmd = the pre-market scanner's gap ups / gap downs */
+  const FLT = (() => { const d = () => ({ rs: 0, tr: [], gt: '', x: [] }); try { const o = JSON.parse(localStorage.getItem(FKEY) || '{}'); const r = { wl: Object.assign(d(), o.wl), ln: Object.assign(d(), o.ln), g: Object.assign(d(), o.g), pmu: Object.assign(d(), o.pmu), pmd: Object.assign(d(), o.pmd), er: Object.assign(d(), o.er), lead: Object.assign(d(), o.lead) }; Object.values(r).forEach((f) => { if (!Array.isArray(f.x)) f.x = []; }); return r; } catch (e) { return { wl: d(), ln: d(), g: d(), pmu: d(), pmd: d(), er: d(), lead: d() }; } })();   /* x = your own filters (+ Filter); pmu / pmd = the pre-market scanner's gap ups / gap downs; lead = the LEADERS list (its x only) */
   const saveFlt = () => { try { localStorage.setItem(FKEY, JSON.stringify(FLT)); } catch (e) { /* private window: not kept */ } };
   const trLabel = (sym) => { const x = trendOf(sym); return x && x.st ? x.st : '—'; };
   /* the group rank filter (Watchlist only, the user Nov 4 2026): '' all, 'top' = ★ Top only, 'ts' = Top or Strong (the stock's best group, as in the Group rank column) */
@@ -4781,6 +4781,12 @@ defCalc('industry_perf', {
     const minRs13 = num(v.rs13);
     const rsOk = (c) => { const t = [[minRs, c.rs], [minRsw, c.rsw ?? -1], [minRs13, c.rs13 ?? -1]].filter((x) => x[0] !== null).map((x) => x[1] >= x[0]); return !t.length || (v.either && t.length > 1 ? t.some(Boolean) : t.every(Boolean)); };
     const list = (x) => String(x || '').split(' ').filter(Boolean);
+    /* + Filter on LEADERS (the user, Dec 26 2026: "add above 50 ema filter, i can click, we already have dont make antyhing
+       form scratch ... plus ema stacking (10 over 21 21 over 50)", "and i can delete those filter as well", "i already have
+       thee filters, all you doing making sure those filters available there as well"): the portal's own + Filter with a set
+       of its own (FLT.lead.x: vs 50 EMA, EMA stack, 50 EMA rising, Trend, any catalog criterion), checked before the pick,
+       so the next stock of the theme that passes takes a freed place. As on the other tabs: live in the session, and a
+       stock without a value (too new for a 50 EMA) is left out while one is set */
     /* your cap on a whole theme, its sub-themes together (the user, Dec 26 2026: "cybcersceurtt has sub themes then it shows 10
        stocks. i want to be able cap each main theme as well"): empty = none. Of the theme's picks it keeps its leaders first,
        then the highest RS, as inside a sub-theme; a stock the cap leaves out can still show under another of its themes */
@@ -4796,7 +4802,7 @@ defCalc('industry_perf', {
         list(sb.leaders).forEach((s) => role.set(s, 'Leader'));
         if (sb.lead) role.set(sb.lead, 'Top leader');
         list(sb.stocks).map((s) => { const r = SK(s), q = num(rs[s]); return r && q !== null && liquidRow(r) && !r.bought_out ? { s, r, rs: q, rsw: num(rsw[s]), rs13: num(rs13[s]), role: role.get(s) || 'Mid level' } : null; })
-          .filter((c) => c && !seen.has(c.s) && !mine.has(c.s) && rsOk(c) && (minAdr === null || (num(c.r.adr_20) ?? 0) >= minAdr) && !(v.nolag && c.role === 'Laggard'))
+          .filter((c) => c && !seen.has(c.s) && !mine.has(c.s) && rsOk(c) && (minAdr === null || (num(c.r.adr_20) ?? 0) >= minAdr) && !(v.nolag && c.role === 'Laggard') && xfOk(FLT.lead.x, c.s))
           /* the theme's leaders first (Top leader, then Leader), then the highest RS (the user, Dec 26 2026, Ad Tech: APP, a
              Leader at RS 95, was left out behind CRTO 99 and MGNI 98) */
           .sort(best)
@@ -4824,7 +4830,7 @@ defCalc('industry_perf', {
     $('#lead-nolag').checked = !!LEADV.nolag;
     const d = leadRows(), all = d ? d.rows : [], rows = all.filter((r) => !lq || r.symbol.includes(lq));
     $('#lead-time').textContent = d && d.asof ? 'Ranks after the ' + fDate(d.asof) + ' close' : '—';
-    $('#lead-note').textContent = !d ? 'Loading…' : rows.length + (rows.length === 1 ? ' stock' : ' stocks') + ' from ' + d.themes + (d.themes === 1 ? ' theme' : ' themes') + ': ' + ((Number(LEADV.per) || 3) >= 99 ? 'every stock' : 'up to ' + (Number(LEADV.per) || 3)) + ' in each theme or sub-theme that pass your boxes' + (num(LEADV.tmax) !== null && num(LEADV.tmax) >= 1 ? ', at most ' + Math.floor(num(LEADV.tmax)) + ' from one whole theme' : '') + ', its leaders first, then by RS. View only: no alert reads this list.';
+    $('#lead-note').textContent = !d ? 'Loading…' : rows.length + (rows.length === 1 ? ' stock' : ' stocks') + ' from ' + d.themes + (d.themes === 1 ? ' theme' : ' themes') + ': ' + ((Number(LEADV.per) || 3) >= 99 ? 'every stock' : 'up to ' + (Number(LEADV.per) || 3)) + ' in each theme or sub-theme that pass your boxes' + (num(LEADV.tmax) !== null && num(LEADV.tmax) >= 1 ? ', at most ' + Math.floor(num(LEADV.tmax)) + ' from one whole theme' : '') + ', its leaders first, then by RS.' + (xfText(FLT.lead.x).length ? ' Filtered: ' + xfText(FLT.lead.x).join(', ') + '.' : '') + ' View only: no alert reads this list.';
     sortRows(T, rows, { key: 'ord', dir: 1 }, ['symbol', 'theme', 'sub'], '');
     S.leadShown = rows;
     if (d && !rows.length) noRows(tb, 14, lq ? 'No "' + lq + '" in this list.' : 'No stock passes these boxes.');
@@ -8078,6 +8084,10 @@ defCalc('industry_perf', {
     const a = e10 > e21, b = e21 > e50, c = sma ? e50 > sma : null;
     return { a, b, c, txt: '10 ' + (a ? '>' : '<') + ' 21 ' + (b ? '>' : '<') + ' 50' + (c === null ? '' : ' ' + (c ? '>' : '<') + ' 200') };
   };
+  /* the 50 EMA higher than the day before (the user's rule of Nov 12 2026, as FULL TREND and the TREND list read it), at
+     the live price in the session like the Trend column: true / false, null without a 50 EMA (a new issue). A + Filter
+     choice and a column (the user, Dec 26 2026: "any option for 50 ema rising?") */
+  const e50Up = (s) => { const x = trendOf(s); if (!x || !x.t) return null; const a = num(x.t[3]), b = num(x.t[4]); return a === null || b === null ? null : a > b; };
   /* The Trend tag next to a Watchlist ticker (the user, Nov 21 2026: "trend shows state of the stock", "i want you add
      trend tag on ticker in wls", "50 ema has to be rising in full trend (meaning bigger than yesterday)", under the 21 EMA
      "not a pullback: to be cautious"). The big picture with the 200 SMA in it; every stock gets exactly one, first match:
@@ -8177,6 +8187,7 @@ defCalc('industry_perf', {
     ['vs200', 'vs 200 SMA', 'Moving averages', 'The price vs the 200-day SMA: during the session the live price vs today\'s average (it moves with the price); before the open yesterday\'s close vs yesterday\'s average (use Pre vs 200 then)', ['vs_200', 'vs200'], (s) => { const r = SK(s), m = maOf(s), v = r ? vsPct(pxOf(s), m && m.s200) ?? num(r.vs_200) : null; return cNum(v, p1(v, true), tone(v)); }],
     ['vs50e', 'vs 50 EMA', 'Moving averages', 'The price vs the 50-day EMA: during the session the live price vs today\'s average (it moves with the price); before the open yesterday\'s close vs yesterday\'s average (use Pre vs 50 then)', ['vs_50e', 'vs50e', 'vs50'], (s) => { const r = SK(s), m = maOf(s), v = r ? vsPct(pxOf(s), m && m.e50) ?? num(r.vs_50e) : null; return cNum(v, p1(v, true), tone(v)); }],
     ['vs21e', 'vs 21 EMA', 'Moving averages', 'The price vs the 21-day EMA: during the session the live price vs today\'s average (it moves with the price); before the open yesterday\'s close vs yesterday\'s average (use Pre vs 21 then)', ['vs21e'], (s) => { const d = LDOC(), w = d && d.watch ? d.watch[s] : null, m = maOf(s), e21 = (m && m.e21) ?? num((LK(s) || {}).ema21) ?? num(((WK(s) || {}).row || {}).ema21) ?? (w ? num(w[3]) : null), v = e21 ? vsPct(pxOf(s), e21) : null; return cNum(v, p1(v, true), tone(v)); }],
+    ['e50up', '50 EMA rising', 'Moving averages', 'The 50-day EMA against the day before: Rising = higher than the day before (during the session today\'s average, moving with the live price, against the last close\'s). As a filter: Yes / No', [], (s) => { const v = e50Up(s), x = trendOf(s); return cTxt(v === null ? null : v ? 'Rising' : 'Falling', v === null ? '' : '50 EMA ' + num(x.t[3]).toFixed(2) + ', the day before ' + num(x.t[4]).toFixed(2)); }],
     ['name', 'Company', 'Company', 'Company name', ['name'], (s) => { const r = SK(s); return cell(r ? r.name : null, r ? r.name : '—', 'name'); }],
     ['sector', 'Sector', 'Company', 'Sector', [], (s) => cTxt((SK(s) || {}).sector)],
     ['industry', 'Industry', 'Company', 'Industry (detailed)', ['ind'], (s) => { const r = SK(s) || {}; return cTxt(r.industry_detail || r.industry); }],
@@ -8508,6 +8519,7 @@ defCalc('industry_perf', {
       ['10 > 21 > 50', (s) => { const k = stackOf(s); return !!(k && k.a && k.b); }], ['10 > 21 > 50 > 200 SMA', (s) => { const k = stackOf(s); return !!(k && k.a && k.b && k.c === true); }]] },
     w_list: { k: 'cat', opts: ['3-SETUPS', '2-POOL', '1-UPDAY', '1-EP/GAP'].map((o) => [o, (s) => { const w = WK(s); return !!w && w.lists.includes(o); }]).concat([['Not on the Watchlist', (s) => !WK(s)]]) },
     coil: { k: 'cat', opts: [['Has a coil', (s) => !!COILK(s)], ['No coil', (s) => !COILK(s)]] },
+    e50up: { k: 'cat', opts: [['Yes', (s) => e50Up(s) === true], ['No', (s) => e50Up(s) === false]] },
   };
   const xfOp0 = (id) => (['d21h', 'd62h'].includes(id) ? '<=' : '>=');   /* Days 21H / 62H start as "at most" (within N days of the high) */
   const xfSpec = (id) => XF[id] || { k: 'num' };
@@ -8529,7 +8541,7 @@ defCalc('industry_perf', {
   /* short names (the user: "above orh-5min is better than this so long filter name"). One ORH filter, its range picked on
      the chip (the user, Nov 17 2026: "above orh, then when i put it does 1min, if i put 2min it does 2 mins, if i put 5min
      it does 5min, so basically just 1 filter"): f.m = 1 / 2 / 5, a filter saved before that is the 5-minute one */
-  const LVLF = { pdh: 'Above PDH', orh: 'Above ORH', hc21: 'Above 21D closing high' };
+  const LVLF = { pdh: 'Above PDH', orh: 'Above ORH', hc21: 'Above 21D closing high', e50up: '50 EMA rising' };
   const LVLO = { 'Over it': 'Yes', 'Under it': 'No' };
   const xfName = (f) => (f.col ? f.name : f.id === 'orh' ? 'Above ORH-' + orhM(f) + 'min' : LVLF[f.id] || (CAT.get(f.id) || [])[1] || f.id);
   const xfDesc = (f) => { const t = f.col ? f.t : xfSpec(f.id).k; return xfName(f) + (t === 'cat' && !f.col && LVLF[f.id] ? ': ' + (LVLO[f.v] || f.v) : t === 'cat' ? ' is ' + f.v : t === 'text' ? ' ' + ({ is: 'is', not: 'has no' }[f.op] || 'has') + ' "' + f.v + '"' : ' ' + (f.op === '<=' ? '≤' : '≥') + ' ' + f.v); };
@@ -8694,6 +8706,7 @@ defCalc('industry_perf', {
   const xfRender = {};
   document.querySelectorAll('.tgr-flt[data-f]').forEach((box) => { const k = box.dataset.f; if (FLT[k]) xfRender[k] = xfBox(k, box); });
   { const gf = $('#g-filters'); if (gf) { const sp = h('span', 'tgr-flt'); sp.style.flexBasis = '100%'; gf.append(sp); xfRender.g = xfBox('g', sp); } }
+  { const lb = $('#lead-nolag'), bar = lb && lb.closest('.tgr-bar'); if (bar) { const sp = h('span', 'tgr-flt'); sp.style.flexBasis = '100%'; bar.append(sp); xfRender.lead = xfBox('lead', sp); } }   /* LEADERS: + Filter only, its own set */
   $('#g-reset').addEventListener('click', () => { FLT.g.x = []; saveFlt(); if (xfRender.g) xfRender.g(); draw(); });   /* Reset to my defaults also clears your added Gainers filters */
   { const pf = $('#pml-filters'); if (pf) ['pmu', 'pmd'].forEach((k) => { const sp = h('span', 'tgr-flt'); sp.style.flexBasis = '100%'; sp.hidden = k !== (PMF.dir === 'down' ? 'pmd' : 'pmu'); pf.append(sp); xfRender[k] = xfBox(k, sp); }); }
   $('#pml-reset').addEventListener('click', () => { FLT.pmu.x = []; FLT.pmd.x = []; saveFlt(); ['pmu', 'pmd'].forEach((k) => xfRender[k] && xfRender[k]()); draw(); });   /* and your added pre-market filters, both sets (the user, Nov 7 2026) */
