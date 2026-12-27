@@ -299,7 +299,8 @@ def start_rule_of(path):
 # ADR of the last 63 sessions (L adr_look), and the off line stays L off_adr 3.2% for every stock: at 3.7% the user's own
 # charts would leave the list in their quiet weeks (DOCU Nov 11 2026 at its flag line, ADR 3.65%; ANF Oct 7 - Nov 3 2026,
 # 3.36-3.68%). rank_min_adr: the group ranking's tradable test keeps its 3.5% on today's ADR (not asked to change)
-LIQ = dict(min_price=10, low_price_min_dollar_vol_20d_millions=100, min_dollar_vol_20d_millions=20, min_avg_vol_20d=700000, min_adr=4, big_mcap_b=1000, big_min_adr=3.5, rank_min_adr=3.5)
+LIQ = dict(min_price=10, low_price_min_dollar_vol_20d_millions=100, min_dollar_vol_20d_millions=20, min_avg_vol_20d=700000, min_adr=4, big_mcap_b=1000, big_min_adr=3.5, rank_min_adr=3.5,
+           rank_low_price_min_dollar_vol_20d_millions=70)
 
 
 def is_big(st):
@@ -402,6 +403,16 @@ class Arr:
         lp_ = LQ.get("low_price_min_dollar_vol_20d_millions") or 0
         self.heavy_noadr = np.array([bool(lp_) and c[i] < LQ["min_price"] and avgv20[i] >= LQ["min_avg_vol_20d"] and dv20[i] >= lp_ for i in range(n)])
         self.heavy_low = self.heavy_noadr & (adr_hi >= ma)
+        # the group ranking's tradable test also takes a stock UNDER the price minimum on $70M+ a day
+        # (rank_low_price_min_dollar_vol_20d_millions; the user, Dec 26 2026: "if price less than $10 volume of 70million
+        # averag can be put to the theme..rs and tank should get it anything over 70m for stocks under 10$"; ONDS 5.17 on
+        # $163M a day in Defense Tech & Drones and CIFR 6.89 on $326M in Neoclouds & AI Hosting were not counted and had no
+        # RS), with the same shares and ADR tests (700K+, today's 20-day ADR 3.5%+). For group_rank only (the ranks, the
+        # tiers, the leader tags and the RS map): Launches, the lists and the alerts keep their own minimums, START DAYS
+        # and 1-EP/GAP their $100M (heavy_low)
+        rl_ = LQ.get("rank_low_price_min_dollar_vol_20d_millions") or 0
+        self.rank_ok = self.liquid20 | (np.array([bool(rl_) and c[i] < LQ["min_price"] and avgv20[i] >= LQ["min_avg_vol_20d"] and dv20[i] >= rl_ for i in range(n)])
+                                        & (st.adr >= LQ.get("rank_min_adr", LQ["min_adr"])))
         self.ret21 = np.full(n, np.nan)
         self.ret21[21:] = 100 * (c[21:] / c[:-21] - 1)
         self.ret5 = np.full(n, np.nan)
@@ -775,7 +786,7 @@ def group_rank(A, cal, stocks_rows, back=5):
             mem["ind:" + k_].append(s)
     names = sorted(g for g, ms in mem.items() if len(ms) >= 3)
     # ranked on its tradable stocks when it has 4+ (the user, Nov 10 2026), else on all of them without a tier
-    trad = {g: [s for s in ms if A[s].liquid20[-1]] for g, ms in mem.items()}
+    trad = {g: [s for s in ms if A[s].rank_ok[-1]] for g, ms in mem.items()}
     full = dict(mem)
     mem = {g: (trad[g] if len(trad[g]) >= GR_TIER_MIN else ms) for g, ms in mem.items()}
     thin = {g for g in names if len(trad[g]) < GR_TIER_MIN}
@@ -1046,7 +1057,7 @@ def group_rank(A, cal, stocks_rows, back=5):
     ind_rows = [r for r in out["rows"] if r["kind"] == "ind"]
     for wname in GR_WIDE:
         allm = [r["symbol"] for r in stocks_rows if r.get("industry") == wname and r["symbol"] in A]
-        tr_ = [s for s in allm if A[s].liquid20[-1]]
+        tr_ = [s for s in allm if A[s].rank_ok[-1]]
         ms = [s for s in (tr_ if len(tr_) >= GR_TIER_MIN else allm) if s in ret and cols[0] in ret[s]]
         if len(ms) < 3 or not ind_rows:
             continue
