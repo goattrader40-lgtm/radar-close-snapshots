@@ -128,6 +128,12 @@
     "Air taxi": "JOBY ACHR BETA",
     "Robotaxi": "WRD PONY"
   },
+  "Optics & CPO": {
+    "Lasers & optical modules": "COHR LITE AAOI FN POET LWLG LASR",
+    "Optical networks & test": "CIEN VIAV",
+    "Optical chips": "MTSI SMTC MXL",
+    "Fiber, materials & foundry": "GLW AXTI TSEM TTMI"
+  },
   "_fallback": {
     "Small & Mid-cap Biotech": {
       "Biotech: Oncology": "Oncology",
