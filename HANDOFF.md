@@ -52,6 +52,50 @@ Claude starts asking again about agreed things or gets them wrong. The 8:45 AM g
 alone.
 
 
+## Status at the end of the session "Radar: themes / groups / sub-themes review (Dec 26)" (Sat Dec 26 2026; session_01PkbDajhbEBpWHcsFKHvUN1)
+
+- **Asked: "how is portal review my portalt themes industry group and sub themes"** (after the day's theme work went
+  live). Read on the Dec 24 close: in good shape; 412 of 442 tradable stocks in a theme (the same 30 loners), 7 themes
+  with a tier. Three fixes offered as one table: 1) BE has no ranked theme (LIVE, below); 2) the sub-theme lines of the
+  23 themes still split automatically by industry name are wrong or leftover: Silver Miners has a line "Gold" (CDE PAAS
+  SSRM), Crude & Product Tankers reads "Marine Shipping" / "Oil & Gas Midstream", Medtech "Medical Devices" (18 stocks)
+  / "Medical Instruments & Supplies", 47 stocks in "Other lines" over 19 themes (CHKP CVLT, TWLO, AVGO CLS PENG, GLW
+  TTMI AXTI TSEM, TEM TXG, CSQR GDS, 7 in Homebuilders): hand lines in radar/theme_lines.json offered for Medtech,
+  Tankers, Silver, Genomics, Optics, AI Networking, Semi Test, Enterprise SaaS (sub-theme sections and LEADERS only);
+  3) wrong members by business in automatic groups, none tradable: CTAS (top leader) and VLTO in Waste Management, ECL
+  and SMG in Paints & Coatings, the dry bulk SBLK GNK SB in Crude & Product Tankers. **2 and 3: no answer, not built.**
+  Told with no change: Medtech's Top #4 is ranked on its 5 tradable names (ATRC PRCT ENOV BBNX TNDM: 1 month +6.0%, 3
+  months +22.5%; all of Medtech +0.9% / +10.4%), by the Nov 10 rule; 261 of the 442 tradable stocks have no tight
+  industry group (the theme is their rank), only 2 industry groups carry a tier; the semis themes are all at the bottom.
+- **LIVE (the user: "yes do be thing..." = the test, "this is only for be right ?" -> yes, then "go live"; Sat Dec 26
+  about 6:00 PM ET; main 8565bf3; tested first on the session branch claude/nice-rubin-0fwfo1): BE ALSO IN DATA CENTER
+  POWER & COOLING, by business.** Its own theme Fuel Cells & On-site Power (BE PLUG FCEL) has only 2 stocks that count
+  (FCEL is under the floors), so it has no rank; BE's row read its industry group ("On-site Power & Fuel Cells #144/213
+  · #1 of 3 in it"). radar/theme_adds.json "own": "Data Center Power & Cooling": "BE"; radar/theme_lines.json: BE on the
+  line "On-site power & engines" (BE INIO EROC GNRC GEV CMI CAT). **The Fuel Cells theme is kept as it is** (first
+  offered: drop it; not done because the Dec 1 news read-through, news_chains.json / newsread.py / theme_words.json /
+  bellwethers.json, reads that theme); PLUG and FCEL stay there only. Workbook: a sentence on the row "Theme members by
+  business".
+  - **Tested** (radar-tools `groupsdry` from the branch against the live files): only BE's themes change in stocks.json;
+    groups.json identical; Data Center Power & Cooling #81 -> #78/121, 22 -> 23 members, 8 -> 9 tradable, top leader INIO
+    -> BE (by the agreed score: 1 month +36.4%, 3.4% over its 50 EMA; its RS is 45, 3 months -27%), INIO a leader; nine
+    other themes one place up or down, no tier; Launches the same 174 rows and grades (6 rows another rank number);
+    3-SETUPS 109, the start days (BE's group name only), every RS, the industry groups identical. tools/replay.py
+    --regress: the same output on the branch as on main. No 2-year check (which theme a stock is in).
+  - **Checked live** (about 6:20 PM ET): radar-day `daily` (stocks.json 23:05 UTC): BE "Fuel Cells & On-site Power |
+    Data Center Power & Cooling"; picks.yml (launch.json 23:16 UTC) = the dry run's rank rows and 174 launch rows field
+    for field; BE's row "Data Center Power & Cooling #78/121 · #1 of 9 in it"; the real portal's ticker search shows both
+    themes, no page errors.
+- **Answered with no change**: "what theme is grnd": Internet Platforms #15/121, sub-theme Consumer apps (its top
+  leader), #2 of 12, RS 95. "why when i search filter columns in group themes and wl- rs 1m-3m doenst pull up?": the
+  column is named "RS 1-3M" and the ⚙ search matches the letters as typed ("rs 1m-3m", "rs 1m", "1m-3m" find nothing;
+  "rs 1-3m" or "rs" find it; tried on the live page); the theme and industry tables list groups, so they have no
+  add-a-column search (the stock list under a theme has). Offered, no go: a forgiving search ("1m-3m", "1m 3m"). The
+  user then: "it shows now".
+- **Open / next**: the user's answer on fixes 2 and 3 above and on the forgiving column search; point 4 of the session
+  before (the 3-month / 1-month group rank: Claude's advice is to leave it) still has no yes or no. First to check: Mon
+  Dec 28's evening build keeps BE in both themes and on its line.
+
 ## Status at the end of the session "Radar: ready-made GitHub tools (Dec 26)" (Sat Dec 26 2026; session_01PkbDamsEDtiKPspsuspRD9)
 
 - **Asked**: whether ready-made GitHub skills / tools beat "tuning and figuring things out" ourselves. Answered, no change:
@@ -342,7 +386,8 @@ alone.
 - **Not approved**: #1 (quiet leg 2+ / BACK ON: needs the 2-year check, ask first), #3 (news grade), #6 (read-through).
 - **First to check**: Mon Dec 28: a gob3 alert's price over its high; the evening's codegrade_results.json on radar-data;
   news_seen-2026-12-28.json on radar-data after the 8:05 run (and `python3 tools/newsday.py SYM`); a warned
-  stock's breakout alert carries the ⚠ tag; SAIL, ERAS, PACS without the warning after the rebuild.
+  stock's breakout alert carries the ⚠ tag; SAIL, ERAS, PACS without the warning after the rebuild; Mon Dec 28 evening:
+  the first nightly build with rs_13 (the LEADERS "RS 1-3M" column filled, the main RS as before).
 
 ## The user's ground rules
 

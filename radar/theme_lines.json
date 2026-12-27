@@ -113,7 +113,7 @@
     "Sports data": "SRAD GENI"
   },
   "Data Center Power & Cooling": {
-    "On-site power & engines": "GEV INIO EROC CAT CMI GNRC",
+    "On-site power & engines": "GEV INIO EROC CAT CMI GNRC BE",
     "Electrical & power gear": "ETN HUBB NVT POWL VRT AEIS FPS ENS AMSC RRX WCC BDC",
     "Cooling": "TT JCI MOD AAON SPXC"
   },

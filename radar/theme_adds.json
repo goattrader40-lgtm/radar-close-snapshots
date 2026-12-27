@@ -58,7 +58,7 @@
   "Medtech": "SNN",
   "Data Center Power & Cooling": "INIO EROC"
  },
- "_own": "By business (the user, Dec 26 2026, on the review's point 2 'nearly half the stocks you can trade have no theme': '2# do it'; 'i think hsai is robotics related as aglt'): a stock listed here is in the theme because of what the company does, each checked on Finviz, whether or not it moves with the theme. pipeline.py: it is not part of the co-movement test (the theme's pack, its strength and the automatic adds stay as they are); its score against the theme is published for information. A theme the test finds by itself (Small & Mid-cap Biotech, Auto Parts, Beverages ...) takes its names too; in a week the test does not find that theme, the names listed here are the theme.",
+ "_own": "By business (the user, Dec 26 2026, on the review's point 2 'nearly half the stocks you can trade have no theme': '2# do it'; 'i think hsai is robotics related as aglt'): a stock listed here is in the theme because of what the company does, each checked on Finviz, whether or not it moves with the theme. pipeline.py: it is not part of the co-movement test (the theme's pack, its strength and the automatic adds stay as they are); its score against the theme is published for information. A theme the test finds by itself (Small & Mid-cap Biotech, Auto Parts, Beverages ...) takes its names too; in a week the test does not find that theme, the names listed here are the theme. Dec 26 2026 (the user, on the review: BE's own theme Fuel Cells & On-site Power has 2 stocks that count, so no rank: 'yes do be thing'): BE also in Data Center Power & Cooling, line On-site power & engines (with EROC, INIO, GEV, GNRC); the Fuel Cells theme stays as it is (the news read-through reads it).",
  "own": {
   "Cybersecurity": "BB YOU RSKD",
   "AI Chips & CPUs": "CBRS",
@@ -83,6 +83,7 @@
   "Future Mobility (Robotaxi & Air Taxi)": "BETA",
   "Robotics": "OUST",
   "Power Generation (AI Power)": "FRVO",
+  "Data Center Power & Cooling": "BE",
   "Shale & Permian E&P": "LB",
   "Natural Gas Producers": "BKV",
   "Oil Services": "NESR",
