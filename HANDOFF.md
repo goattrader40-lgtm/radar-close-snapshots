@@ -177,21 +177,59 @@ alone.
   - **Checked live** (about 8:50 PM ET): picks.yml (launch.json 01:49 UTC Dec 27) = the dry run's rank rows and launch
     rows field for field, the four lines with their top leaders. The portal page itself was not opened (it moved to the
     user's Cloudflare address with a login the same evening).
-  - **Only Optics & CPO was done**: the other 43 "Other lines" stocks are untouched (the table with a line offered for
+  - **Only Optics & CPO was done at that point** (the rest followed, below): the other 43 "Other lines" stocks are untouched (the table with a line offered for
     each was shown to the user: Homebuilders RKT COMP SITE AOS SGI POOL WHR; Vertical & Financial Software WAY FDS MORN
     PHR OTEX PRGS; Enterprise SaaS BL WIX WK PATH; Genomics TXG TEM ALMR HTFL; AI Networking AVGO CLS PENG;
     Cybersecurity CHKP CVLT; Data Center Builders CSQR GDS ...; those lines are Claude's own wording, not checked on
     Finviz yet).
+- **LIVE (the user: "The other themes' sub-themes (43 stocks in "Other lines") not started: waiting for your go tell me do
+  it" = the test, then "go live"; Sat Dec 26 about 9:40 PM ET; main a899331; tested first on the session branch): THE
+  STOCKS LEFT IN "OTHER LINES", nine themes.** radar/theme_lines.json, each company checked on Finviz; 30 of the 43
+  now have a line. The eight themes that were split automatically are now hand themes with the lines the automatic
+  split had, plus a line for the leftovers (a hand line needs 2 stocks, the automatic split 3):
+  - Cybersecurity (already by hand): CHKP to Network & SASE, CVLT to Data & software security.
+  - Homebuilders & Housing: AOS to Building Products & Equipment; Mortgage & real estate services (RKT COMP), Home
+    furnishings & appliances (SGI WHR), Landscape & pool supplies (SITE POOL).
+  - Vertical & Financial Software: Healthcare software (WAY PHR), Financial data & research (FDS MORN), Software:
+    Infrastructure & IT Management (OTEX PRGS).
+  - Enterprise SaaS: Software: Finance & Banking (BL WK), PATH to Collaboration & Work Management (with APPN, PEGA), WIX
+    alone on Software: Web Presence & Domains (a 1-stock line: its own section, no top leader).
+  - Genomics & Diagnostics: TXG and ALMR to Bio Tools & Services, AI diagnostics (TEM HTFL).
+  - AI Networking: AVGO to Semis: AI Connectivity & Interconnect, Systems & contract manufacturing (CLS PENG).
+  - Data Center Builders & REITs: Data center operators (EQIX DLR IRM CSQR GDS; the line was "REIT - Specialty").
+  - Silver Miners: Producers (PAAS AG HL CDE EXK SSRM FSM SVM AYA), Developers & explorers (VZLA NEWP HSLV SA HYMC, and
+    SSMR when it is in); it was the split by Finviz's industry label "Silver" / "Gold". Claude's calls, told to the user,
+    not answered: AYA a producer (Finviz's text is vague; its Zgounder mine), HYMC a developer (its mine is not producing).
+  - Semi Test & Packaging: ESI to Semi Materials & Subsystems.
+  - "_fallback" for these themes: a new member takes its line from the repo's industry lists where the line is one of
+    them (the Software lists, Bio Tools & Services, Networking Equipment, Semis: AI Connectivity & Interconnect, the three
+    Semi lists, China Data Centers -> Data center operators); where the line is a Finviz name (Homebuilders' lines,
+    Diagnostics & Research, Engineering & Construction, Silver's two) a new member waits in "Other lines" until it is
+    added to theme_lines.json.
+  - **Left in "Other lines" (13, no peer inside their theme; their themes untouched)**: IDXX (Medtech), MRNA RPRX
+    (Biotech), BEKE TCOM (China Internet), TWLO (AI Software & Data), CPRI (Apparel & Luxury Goods), HIMX (Analog & Auto
+    Semis), DEO (Beverages), IRT FRT (Net Lease & Diversified REITs), FNF AXS (P&C Insurance & Brokers: no tradable
+    stock, an automatic group whose members change).
+  - Workbook: the row "Business lines by hand".
+  - **Tested** (radar-tools `groupsdry` from the branch against the live files): stocks.json, themes.json, groups.json
+    identical; in launch.json only the "subs" of these nine themes change, no rank, tier or theme-level leader; Launches
+    (175 rows), 3-SETUPS, the start days, RS identical. New top leaders of a line: CSQR (Data center operators), AVGO
+    (AI connectivity), TXG (Bio Tools), HYMC (Developers & explorers), WAY, FDS, PRGS, WK, TEM, CLS, RKT, WHR, SITE. No
+    2-year check.
+  - **Checked live** (about 9:50 PM ET): picks.yml (launch.json 02:46 UTC Dec 27) = the dry run's rank rows and 175
+    launch rows field for field; 13 stocks left in "Other lines". The portal page itself was not opened (Cloudflare login).
 - **Answered with no change**: "what theme is grnd": Internet Platforms #15/121, sub-theme Consumer apps (its top
   leader), #2 of 12, RS 95. "why when i search filter columns in group themes and wl- rs 1m-3m doenst pull up?": the
   column is named "RS 1-3M" and the ⚙ search matches the letters as typed ("rs 1m-3m", "rs 1m", "1m-3m" find nothing;
   "rs 1-3m" or "rs" find it; tried on the live page); the theme and industry tables list groups, so they have no
   add-a-column search (the stock list under a theme has). Offered, no go: a forgiving search ("1m-3m", "1m 3m"). The
   user then: "it shows now".
-- **Open / next**: the user's answer on the rest of fix 2 (the other themes' lines; Optics & CPO is live), on fix 3
-  above and on the forgiving column search; point 4 of the session
+- **Open / next**: fix 2's two names not done (Medtech's "Medical Devices" / "Medical Instruments & Supplies" lines,
+  Crude & Product Tankers' "Marine Shipping" / "Oil & Gas Midstream"): offered at the start, not asked again; the user's
+  answer on fix 3 above and on the forgiving column search; point 4 of the session
   before (the 3-month / 1-month group rank: Claude's advice is to leave it) still has no yes or no. First to check: Mon
-  Dec 28's evening build keeps BE in both themes and on its line, and Optics & CPO's four lines.
+  Dec 28's evening build keeps BE in both themes and on its line, Optics & CPO's four lines and the nine themes' new lines (a new
+  member of a hand theme shows in "Other lines" until it is added).
 
 ## Status at the end of the session "Radar: ready-made GitHub tools (Dec 26)" (Sat Dec 26 2026; session_01PkbDamsEDtiKPspsuspRD9)
 
