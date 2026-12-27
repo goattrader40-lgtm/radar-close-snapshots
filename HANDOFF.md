@@ -52,6 +52,35 @@ Claude starts asking again about agreed things or gets them wrong. The 8:45 AM g
 alone.
 
 
+## Status at the end of the session "Radar: LEADERS EMA filters (Dec 26)" (Sat Dec 26 2026; session_01PkbDakxSyeMBKwWSVRgTtf)
+
+- **Asked** (on the LEADERS bar, a screenshot of the boxes): "i wan tyou add above 50 ema filter,i can click,we already
+  have dont make antyhing form scratch we should have something from fitler.. plus ema stacking (10 over 21 21 over
+  50)"; then "any option for 50 ema rising?" and "and i can delete those filter as well".
+- **LIVE (the user: "Go live"; Sat Dec 26 about 9:40 PM ET; main 3cf9773; built on the session branch, checked on the
+  page before the push): the portal's own + Filter on LEADERS.** A set of its own (radar-filters: `lead.x`; no RS /
+  Trend dropdowns there, the bar has its RS boxes), the catalog criteria only (no "In this table" columns), checked
+  inside leadRows BEFORE the per-theme pick, so the next stock of the theme that passes takes a freed place. As on
+  the other tabs: live in the session, and a stock without a value is left out while one is set (AGLT, too new for a
+  50 EMA). What the user picks: "vs 50 EMA" at least 0 = over the 50 EMA; "EMA stack (live)" = 10 over 21 / 21 over
+  50 / 10 > 21 > 50; **"50 EMA rising" Yes / No, the one new choice** (catalog id `e50up`: the 50 EMA higher than the
+  day before, the Nov 12 rule FULL TREND reads; also a column and a + Filter on every other tab). The list's note
+  names the filters that are on. Legend ("What this list is") and the workbook's LEADERS row updated.
+- **Checked** (Playwright on the page with the user's boxes: All themes, 3 a theme, max 5, RS 1W-1M 90, RS 1-3M 50,
+  ADR 5; the Dec 24 close): no filter 40 stocks, the same 40 as main; "vs 50 EMA" at least 0 -> 36 (out: DELL 369.71
+  under 372.44, VOYG 23.05 under 23.59, LBRT 13.54 under 13.78, AGLT no 50 EMA); "50 EMA rising" Yes -> the same 36
+  (a 50 EMA only rises on a close over it); "21 over 50" and "10 > 21 > 50" -> 23 (also out: KRMN, PRIM, CLF, QMCO,
+  GENI, EROC, CSQR, ALM, MP, RUN, BLSH, XE, CRWV: the fresh turn-ups the RS 1W-1M box finds). Add, set, reload,
+  delete with the x all work; every other tab's tables have the same row counts as main's page; no page error.
+- **How the user wanted it told (this session)**: Claude first offered four new tick boxes and kept saying "test
+  branch"; the user: "why you saying test we already ahev these filters already in other parts of portal dont we",
+  "im not following ti ,i already have thee filters,all you doing making sure those filters available there as well.is
+  it live/.". When the user asks for a filter "we already have", reuse + Filter and say so in one line; ask for the go
+  once.
+- **Open / first to check**: Mon Dec 28 in the session: the EMA filters on LEADERS move with the live price (the
+  ranks stay the last close's). Not built: a slower "50 EMA rising" (against 5 or 10 sessions ago) would need the
+  evening build to save one more number: offered, not asked for.
+
 ## Status at the end of the session "Radar: portal privacy (Dec 26)" (Sat Dec 26 2026; session_01PkbDajYEfRB4xAdPsDniWS)
 
 - **Asked**: "should we go private on our portal so not everybody can see? can you see ... anybody was checking our
