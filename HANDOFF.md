@@ -113,8 +113,17 @@ alone.
   once.
 - **Open / first to check**: Mon Dec 28 in the session: the EMA filters on LEADERS move with the live price (the
   ranks stay the last close's). Mon Dec 28's evening build: ONDS and CIFR keep an RS, the leader tags of the under-$10
-  names (UEC, EXK, PURR, PPTA) and whether ALM reaches $70M a day; the "no theme" tick box still has no answer. Not built: a slower "50 EMA rising" (against 5 or 10 sessions ago) would need the
-  evening build to save one more number: offered, not asked for.
+  names (UEC, EXK, PURR, PPTA) and whether ALM reaches $70M a day. No answer yet: the "Also stocks with no theme" tick
+  box on LEADERS (TSLA, NFLX and the six that pass the user's boxes: KODK, LUMN, AMPX, RIVN, MFP, UTI). Not built,
+  offered: an RS for every liquid stock whatever its ADR (AAPL, MSFT, AMZN; Claude's advice: leave it); a slower "50
+  EMA rising" (against 5 or 10 sessions ago), which needs the evening build to save one more number.
+- **State at the wrap-up (Sun Dec 27 2026, about 10:20 PM ET, the market closed)**: main 8882a1b + this wrap-up; the
+  session branch claude/magical-ptolemy-eyzxoj = main. **Live**: + Filter on LEADERS with the "50 EMA rising" choice
+  (a column and a + Filter on every tab), and the under-$10 on $70M+ rule for the group ranks and the RS. **Test
+  only**: nothing (test/rank-under10 is merged: it equals main before the HANDOFF commits). **No new agreed reads**:
+  tools/examples.txt and tools/expected_reads.txt untouched; no 2-year check run (not needed: no pattern, buy point
+  or new rule; the rank change was checked with `launchbt` on main and on the branch). The session's scratch files
+  (the page drivers, the two launch_dry copies, the screenshot sent to the user) were not kept.
 
 ## Status at the end of the session "Radar: portal privacy (Dec 26)" (Sat Dec 26 2026; session_01PkbDajYEfRB4xAdPsDniWS)
 
@@ -822,6 +831,12 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- + Filter on LEADERS, "50 EMA rising", and under $10 on $70M+ a day in the group ranks and the RS (live Dec 26-27):
+  first live session and first evening build Mon Dec 28 (ONDS and CIFR keep an RS; the leader tags UEC, EXK, PURR,
+  PPTA; ALM at $58.7M a day misses the $70M); open: the user's yes or no on an "Also stocks with no theme" tick box on
+  LEADERS (513 liquid stocks are in an industry group only: TSLA, NFLX, KODK ...); offered, not asked for: an RS for
+  every liquid stock (AAPL, MSFT, AMZN have none: ADR under 3.5%), a slower "50 EMA rising" ["Radar: LEADERS EMA
+  filters (Dec 26)", above].
 - Themes by business, the industry lists, one company one count, the LEADERS list, the bought-out list (all live Dec
   26): first evening build Mon Dec 28 (the 122 themes, the "own" names, the 25 second share classes, cable's rank on 4
   companies, the nine bought_out names) and the first live session's follower alerts (they now read real peers); open:
