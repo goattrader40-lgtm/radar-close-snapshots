@@ -300,7 +300,7 @@ def start_rule_of(path):
 # charts would leave the list in their quiet weeks (DOCU Nov 11 2026 at its flag line, ADR 3.65%; ANF Oct 7 - Nov 3 2026,
 # 3.36-3.68%). rank_min_adr: the group ranking's tradable test keeps its 3.5% on today's ADR (not asked to change)
 LIQ = dict(min_price=10, low_price_min_dollar_vol_20d_millions=100, min_dollar_vol_20d_millions=20, min_avg_vol_20d=700000, min_adr=4, big_mcap_b=1000, big_min_adr=3.5, rank_min_adr=3.5,
-           rank_low_price_min_dollar_vol_20d_millions=70)
+           rank_low_price_min_dollar_vol_20d_millions=70, rank_heavy_min_dollar_vol_20d_millions=70, rank_heavy_min_avg_vol_20d=500000)
 
 
 def is_big(st):
@@ -413,6 +413,12 @@ class Arr:
         rl_ = LQ.get("rank_low_price_min_dollar_vol_20d_millions") or 0
         self.rank_ok = self.liquid20 | (np.array([bool(rl_) and c[i] < LQ["min_price"] and avgv20[i] >= LQ["min_avg_vol_20d"] and dv20[i] >= rl_ for i in range(n)])
                                         & (st.adr >= LQ.get("rank_min_adr", LQ["min_adr"])))
+        # and a stock on $70M+ a day with 500K+ shares instead of 700K+ (rank_heavy_*; the user, Dec 28 2026: "if daily volume
+        # goes over 70m$ it should be" ranked, then "should we add 500k shares and it would still add powl?"; POWL 166.42 on
+        # 624K shares = $102M a day did not count in Data Center Power & Cooling). The same ADR test; the ranks only, as above
+        rh_, rs_ = LQ.get("rank_heavy_min_dollar_vol_20d_millions") or 0, LQ.get("rank_heavy_min_avg_vol_20d") or 0
+        self.rank_ok = self.rank_ok | (np.array([bool(rh_ and rs_) and c[i] >= LQ["min_price"] and avgv20[i] >= rs_ and dv20[i] >= rh_ for i in range(n)])
+                                       & (st.adr >= LQ.get("rank_min_adr", LQ["min_adr"])))
         self.ret21 = np.full(n, np.nan)
         self.ret21[21:] = 100 * (c[21:] / c[:-21] - 1)
         self.ret5 = np.full(n, np.nan)
