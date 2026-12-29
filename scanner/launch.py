@@ -2689,13 +2689,13 @@ def follow(a, i0, i, pick=False):
                              f"{', '.join([st.dates[kt]] + [st.dates[k] for k in tr[1:-1]])}), {above}: a heads-up")
                 stage += " · " + tries_txt
     # a flat-top base (the user, Dec 2 2026, SIBN: "flat-top base after a gap up, which is an ascending-triangle-shaped
-    # consolidation"; "its ascending triangle as well as flat top"): the top a ceiling it keeps coming back to (flat_touches:
+    # consolidation"; "its ascending triangle as well as flat top"): the top a ceiling it keeps coming back to (flat_touches_near:
     # 3+ touches) with higher lows under it, the buy over the top. "after a gap up" when the top came within 3 sessions of
     # a big up day (2+ ADRs on 1.5x+ volume: SIBN Nov 3 2026 +17.6% on 5x, the top 25.92 on Nov 4). A read in the status
     # only: the buy point stays the base top
     if tries_txt is None and tops and stage.startswith("In the base"):
         tb, kt = min(tops)
-        ft = flat_touches(a, i, tb)
+        ft = flat_touches_near(a, i, tb)
         k0 = max(kt + 1, i - 45)
         if ft and i - k0 >= 6:
             kl = k0 + int(np.argmin(st.l[k0:i + 1]))
@@ -4083,29 +4083,26 @@ def write_watchlist(rows, wl_path, wl):
         print("README not rewritten:", e)
 
 
-def flat_touches(a, i, top, look=45, tol=1.5, need=3):
+def flat_touches_near(a, i, top, look=45, tol=1.5, need=3):
     """the base high as a ceiling the stock keeps coming back to (the user, Dec 1 2026: "both cohr and powl is flat base",
     "cohrs 29th 11th and yesterdya was the touch same range high zone"): the highs of the last `look` sessions that came
     within tol % of the top, on either side. Days in a row in the zone are one touch (its highest high); a high that
     trades through the zone ends the count, and the way down through the zone is no touch (the ceiling starts once it has
     traded under it). COHR at the Nov 30 2026 close, top 245.73: Oct 21 243.64, Oct 29 246.90, Nov 11 245.73, Nov 30
     247.36 = 4 (the user named the last 3); POWL, top 166.44: Nov 3 166.44, Nov 19 165.61, Nov 23 165.73, Nov 30
-    165.75 = 4. `need`+ touches -> dict(n, lo, hi, since, dates, close_hi), else None. A tag for the breakout alerts only: it
-    changes no buy point, no pattern name and no list. dates = each touch's day (its highest high), close_hi = the highest
-    close of the days in the zone: the user's flat zone is that close up to the highest high (Dec 29 2026, FRVO: "zone is
-    highest high and highest candle"; Nov 11 H 13.28 C 12.94, Dec 3 H 13.20, Dec 14 H 13.09 = the zone 12.94-13.28, broken
-    Dec 15)"""
+    165.75 = 4. `need`+ touches -> dict(n, lo, hi, since), else None. Since Dec 29 2026 only the status read "flat-top base
+    (an ascending triangle)" counts this way (the user, Dec 2 2026, SIBN: unchanged); the alerts' FLAT BASE tag counts
+    the touches of the user's zone: flat_touches below"""
     st = a.st
     z0, z1 = top * (1 - tol / 100), top * (1 + tol / 100)
-    t, zd, inz, under = [], [], False, True             # under: it has traded under the zone since it last traded through it
+    t, inz, under = [], False, True                     # under: it has traded under the zone since it last traded through it
     for k in range(max(0, i - look + 1), i + 1):
         h = float(st.h[k])
         if h > z1:
-            t, zd, inz, under = [], [], False, False
+            t, inz, under = [], False, False
         elif h >= z0:
             if not under:                               # still on its way down through the zone (COHR Oct 16-19 2026): no touch
                 continue
-            zd.append(k)
             if inz:
                 if h > t[-1][1]:
                     t[-1] = (k, h)
@@ -4116,8 +4113,50 @@ def flat_touches(a, i, top, look=45, tol=1.5, need=3):
             inz, under = False, True
     if len(t) < need:
         return None
-    return dict(n=len(t), lo=fnum(min(h for _, h in t)), hi=fnum(max(h for _, h in t)), since=st.dates[t[0][0]],
-                dates=[st.dates[k] for k, _ in t], close_hi=fnum(max(float(st.c[k]) for k in zd)))
+    return dict(n=len(t), lo=fnum(min(h for _, h in t)), hi=fnum(max(h for _, h in t)), since=st.dates[t[0][0]])
+
+
+def flat_touches(a, i, top, look=45, tol=1.5, need=3):
+    """the FLAT BASE: the base high as a ceiling the stock keeps coming back to (the user, Dec 1 2026: "both cohr and powl is
+    flat base", "cohrs 29th 11th and yesterdya was the touch same range high zone"). The user's rule, Dec 29 2026 (FRVO, LFTO,
+    QNT): "zone means highest close and highest high area", "zone needs to be formed then, 2 more touches in that zone
+    area", "it means 3 touches to the zone". The base = the last `look` sessions since the stock last traded through the
+    top (a high more than tol % over it). The ZONE = the base's highest close up to its highest high. A touch = a high that
+    reaches the zone; days in a row in it are one touch (its highest high); the way down through the zone, right after it
+    traded through the top, is no touch. `need`+ touches -> dict(n, lo, hi, since, dates, close_hi), else None: lo / hi =
+    the lowest and highest touch high, dates = each touch's day, close_hi = the zone's bottom. A tag for the breakout
+    alerts only: it changes no buy point, no pattern name and no list.
+    FRVO at the Dec 14 2026 close (buy point 13.20): zone 12.94 (Nov 11 close) - 13.28 (Nov 11 high); Nov 11, Dec 2-3 (13.20),
+    Dec 14 (13.09) = 3, broken Dec 15. LFTO Dec 11 (27.10): zone 26.88-27.49; Nov 27, Dec 2, Dec 9, Dec 11 = 4, broken Dec
+    14. QNT Dec 16 (62.61, the Dec 4 high): zone 56.15 (Dec 3 close) - 62.61; Dec 3-4, Dec 9 (56.68), Dec 15 (58.73) = 3,
+    broken Dec 18. (Until Dec 29 2026 a touch was a high within tol % of the top, on either side: FRVO 3, LFTO 3, QNT
+    none; COHR at the Nov 30 2026 close, top 245.73, and POWL, top 166.44, the user's Dec 1 examples, had 4 each)"""
+    st = a.st
+    lo = max(0, i - look + 1)
+    r2 = lambda x: round(float(x), 2)
+    through = [k for k in range(lo, i + 1) if float(st.h[k]) > top * (1 + tol / 100)]
+    days = list(range(through[-1] + 1 if through else lo, i + 1))
+    runs, bot = [], None
+    while days:
+        bot = max(r2(st.c[k]) for k in days)
+        runs, cur = [], None
+        for k in days:
+            if r2(st.h[k]) >= bot:
+                if cur is None:
+                    cur = []
+                    runs.append(cur)
+                cur.append(k)
+            else:
+                cur = None
+        if through and runs and runs[0][0] == days[0]:   # still on its way down through the zone (COHR Oct 16-19 2026)
+            days = days[len(runs[0]):]
+            continue
+        break
+    if len(runs) < need:
+        return None
+    t = [max(r_, key=lambda k: float(st.h[k])) for r_ in runs]
+    return dict(n=len(t), lo=fnum(min(float(st.h[k]) for k in t)), hi=fnum(max(float(st.h[k]) for k in t)), since=st.dates[t[0]],
+                dates=[st.dates[k] for k in t], close_hi=fnum(bot))
 
 
 def flat_top(a, i, look=None):

@@ -1267,33 +1267,33 @@ _GOB_BAD = set()              # today's stocks whose official open was no gap ov
 
 
 def flat_text(r):
-    """" · flat base: 3 touches of $245.73-$247.36 since 2026-10-29" when the base high is a ceiling the stock kept coming
-    back to (scanner/launch.py flat_touches; the user, Dec 1 2026, COHR / POWL), else "" """
+    """" · flat base: 3 touches of $12.94-$13.28 (Nov 11, Dec 3, Dec 14)" when the base high is a ceiling the stock kept
+    coming back to (scanner/launch.py flat_touches; the user, Dec 1 2026, COHR / POWL), else "". The prices = the user's zone,
+    the base's highest close up to its highest high (Dec 29 2026: "zone means highest close and highest high area"). An
+    evening file from before Dec 29 2026 has no dates and no close_hi: the old words, the touches' highs and "since" """
     ft = r.get("gap_base_flat")
-    return f" · flat base: {ft['n']} touches of ${ft['lo']:.2f}-${ft['hi']:.2f} since {ft['since']}" if ft and ft.get("n") else ""
+    if not ft or not ft.get("n"):
+        return ""
+    if not ft.get("dates") or not ft.get("close_hi"):
+        return f" · flat base: {ft['n']} touches of ${ft['lo']:.2f}-${ft['hi']:.2f} since {ft['since']}"
+    md = lambda d: datetime.date.fromisoformat(d).strftime("%b %-d")
+    top = max(float(ft["hi"]), float(r.get("gap_base_level") or 0))
+    return f" · flat base: {ft['n']} touches of ${float(ft['close_hi']):.2f}-${top:.2f} ({', '.join(md(d) for d in ft['dates'])})"
 
 
 def flat_zone(r, level, price):
     """the FLAT BASE tag of a Launches / 3-SETUPS breakout alert (the user, Dec 29 2026, FRVO Dec 15: "breakout of flat zone
     ... where it already touched the zone 3 times and when it does breakout it does mention it", "so i know its important
-    alert"): the buy point is the base high the touches were counted on (gap_base_level: not a flag line or a pop) and that
-    high is a ceiling with 3+ touches (gap_base_flat, scanner/launch.py flat_touches). The zone = the highest close of the
-    touch days up to their highest high ("zone is highest high and highest candle"). -> (title tag, text) or ("", "").
-    FRVO at the Dec 14 2026 close: buy point 13.20, touches Nov 11 (H 13.28, C 12.94), Dec 3 (13.20), Dec 14 (13.09) = the
-    zone 12.94-13.28; Dec 15 9:35 at 13.24 = over the buy point, the zone's top 13.28 still to clear (9:45, 13.36). The
-    words only: no alert fires or stays quiet because of it. An evening file from before Dec 29 2026 has no dates and no
-    close_hi: the old words (the touches' highs, "since")"""
+    alert"): the buy point is the base high the touches were counted on (gap_base_level: not a flag line or a pop) and the
+    base has 3+ touches of its zone (gap_base_flat, scanner/launch.py flat_touches). -> (title tag, text) or ("", "").
+    FRVO at the Dec 14 2026 close: buy point 13.20, zone 12.94-13.28 (Nov 11, Dec 3, Dec 14); Dec 15 9:35 at 13.24 = over
+    the buy point, the zone's top 13.28 still to clear (9:45, 13.36). The words only: no alert fires or stays quiet
+    because of it"""
     ft, gl = r.get("gap_base_flat"), r.get("gap_base_level")
     if not ft or not ft.get("n") or not level or not gl or abs(level / gl - 1) > 0.001:
         return "", ""
     top = max(float(ft["hi"]), float(gl))
-    bot = ft.get("close_hi")
-    bot = float(bot) if bot and float(bot) < top else float(ft["lo"])
-    md = lambda d: datetime.date.fromisoformat(d).strftime("%b %-d")
-    when = f" ({', '.join(md(d) for d in ft['dates'])})" if ft.get("dates") else f" since {ft['since']}"
-    return (f"FLAT BASE, {ft['n']} touches · ",
-            f" · flat base: {ft['n']} touches of ${bot:.2f}-${top:.2f}{when}"
-            + (f", the zone's top ${top:.2f} not cleared yet" if price <= top else ""))
+    return f"FLAT BASE, {ft['n']} touches · ", flat_text(r) + (f", the zone's top ${top:.2f} not cleared yet" if price <= top else "")
 
 
 def official_open(sym, day):

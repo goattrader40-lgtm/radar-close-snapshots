@@ -5940,16 +5940,19 @@ defCalc('industry_perf', {
     /* gap out of base for every other list stock (launch.json gob_watch: 1-EP/GAP, 1-UPDAY, 2-POOL, Start days; the user, Dec 1
        2026, COHR: "make sure it checks all of my wl not only launches and setups"): the same rule */
     /* "flat base: 3 touches of ..." when the base high is a ceiling the stock kept coming back to (launch.py flat_touches; the user, Dec 1 2026, COHR / POWL) */
-    const flatTxt = (r) => { const ft = r.gap_base_flat; return ft && ft.n ? ' · flat base: ' + ft.n + ' touches of ' + fPrice(ft.lo) + '-' + fPrice(ft.hi) + ' since ' + ft.since : ''; };
+    /* the prices = the user's zone, the base's highest close up to its highest high, with the touch days (Dec 29 2026: "zone means highest
+       close and highest high area"); an evening file from before that has no dates / close_hi: the old words */
+    const flatTop = (r) => Math.max(Number(r.gap_base_flat.hi), Number(r.gap_base_level) || 0);
+    const flatTxt = (r) => { const ft = r.gap_base_flat; if (!ft || !ft.n) return '';
+      if (!ft.dates || !ft.dates.length || !ft.close_hi) return ' · flat base: ' + ft.n + ' touches of ' + fPrice(ft.lo) + '-' + fPrice(ft.hi) + ' since ' + ft.since;
+      return ' · flat base: ' + ft.n + ' touches of ' + fPrice(ft.close_hi) + '-' + fPrice(flatTop(r)) + ' (' + ft.dates.map((d) => fDate(d).replace(/, \d{4}$/, '')).join(', ') + ')'; };
     /* the FLAT BASE tag of a Launches / 3-SETUPS breakout (the user, Dec 29 2026, FRVO Dec 15: "breakout of flat zone ... where it already
        touched the zone 3 times and when it does breakout it does mention it"; radar/alerts.py flat_zone, the same words): the buy point is
-       the base high the touches were counted on; the zone = the touch days' highest close up to their highest high. [title tag, text] */
+       the base high the touches were counted on (the zone: flatTxt). [title tag, text] */
     const flatZone = (r, level, price) => {
       const ft = r.gap_base_flat, gl = r.gap_base_level;
       if (!ft || !ft.n || !level || !gl || Math.abs(level / gl - 1) > 0.001) return ['', ''];
-      const top = Math.max(Number(ft.hi), Number(gl)), bot = ft.close_hi && Number(ft.close_hi) < top ? Number(ft.close_hi) : Number(ft.lo);
-      const when = ft.dates && ft.dates.length ? ' (' + ft.dates.map((d) => fDate(d).replace(/, \d{4}$/, '')).join(', ') + ')' : ' since ' + ft.since;
-      return ['FLAT BASE, ' + ft.n + ' touches · ', ' · flat base: ' + ft.n + ' touches of ' + fPrice(bot) + '-' + fPrice(top) + when + (price <= top ? ', the zone\'s top ' + fPrice(top) + ' not cleared yet' : '')];
+      return ['FLAT BASE, ' + ft.n + ' touches · ', flatTxt(r) + (price <= flatTop(r) ? ', the zone\'s top ' + fPrice(flatTop(r)) + ' not cleared yet' : '')];
     };
     { const gw = doc.gob_watch || {};
       const have = new Set((doc.launches || []).concat(doc.laggards || []).concat(s3Live(doc)).filter((r) => r.gap_base_level).map((r) => r.symbol));
