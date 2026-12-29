@@ -1522,6 +1522,128 @@
     "AI Networking",
     "Semis: AI Accelerators & CPUs"
    ]
+  },
+  {
+   "key": "CBIO:retestback1537",
+   "time": "15:37",
+   "title": "CBIO RETEST BUY BACK ON -1.6%",
+   "msg": "back over its breakout level $20.88 (first alert 10:15) \u00b7 $20.96 \u00b7 -1.6% \u00b7 vol 0.5x for the time of day",
+   "tv": "NASDAQ:CBIO",
+   "kind": "trigger",
+   "groups": [
+    "Small & Mid-cap Biotech"
+   ]
+  },
+  {
+   "key": "MP:gapbaseback1543",
+   "time": "15:43",
+   "title": "MP PATTERN BREAKOUT BACK ON +1.0%",
+   "msg": "gap out of base: meets its rules again (first alert 09:31) \u00b7 $41.98 \u00b7 +1.0% \u00b7 vol 2.8x for the time of day \u00b7 quiet: its BACK ON today was at 10:07",
+   "tv": "NYSE:MP",
+   "kind": "trigger",
+   "groups": [
+    "Rare Earths & Critical Minerals"
+   ],
+   "grouped": true
+  },
+  {
+   "key": "GRND:retest",
+   "time": "15:45",
+   "title": "GRND RETEST HOLDING into the close + 10 EMA \u00b7 UNDER VWAP (weaker)",
+   "msg": "came back to its breakout level $17.58-$18.14 (bodies-wicks) (broken 2026-12-18) and trades $17.77 over it \u00b7 over the 10 EMA ($17.67 at the last close) \u00b7 the buy: at the close, if it holds over $17.58 \u00b7 -2.9% \u00b7 vol 0.6x \u00b7 leg 1 \u00b7 launched 2026-12-18 (C) \u00b7 today's low $17.57 \u00b7 UNDER VWAP $17.79: weaker (of 7 retests held under VWAP at 3:45 PM, 5 were lower the next day) \u00b7 INTERNET PLATFORMS MOVE: also DUOL in the retest zone 09:40",
+   "tv": "NYSE:GRND",
+   "kind": "trigger",
+   "groups": [
+    "Internet Platforms"
+   ]
+  },
+  {
+   "key": "LASR:ema21",
+   "time": "15:45",
+   "title": "LASR 21 EMA RETEST holding into the close",
+   "msg": "back over the 21 EMA $41.08 (the last close's) at $41.92 \u00b7 the buy: at the close, if it holds over it \u00b7 -0.7% \u00b7 vol 0.9x \u00b7 leg 2 \u00b7 launched 2026-11-09 (B) \u00b7 today's low $40.80 under it \u00b7 OPTICAL NETWORKING & PHOTONICS MOVE: also COHR at the 21 EMA 09:35",
+   "tv": "NASDAQ:LASR",
+   "kind": "heads-up",
+   "groups": [
+    "Optical Networking & Photonics"
+   ]
+  },
+  {
+   "key": "LQDA:ema21zone",
+   "time": "15:50",
+   "title": "LQDA at its 21 EMA in the base",
+   "msg": "$62.99 at the 21 EMA $62.27 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -3.3% \u00b7 vol 0.6x \u00b7 leg 1 \u00b7 3-SETUPS Triggered today (from 2-POOL 2026-11-20) \u00b7 SMALL & MID-CAP BIOTECH MOVE: also ELVN breakout 09:35, KOD at the 21 EMA 09:35, MBX in the retest zone 09:35, SMMT at the 21 EMA 09:35, REPL back over its breakout level 09:35, CBIO in the retest zone 09:35, STOK back over its breakout level 09:36, KRSA at the 21 EMA 09:49, SYRE mboback1007 10:07, BRVE at the 21 EMA 11:39, DNTH at the 21 EMA 13:30, DFTX at the 21 EMA 15:07",
+   "tv": "NASDAQ:LQDA",
+   "kind": "heads-up",
+   "groups": [
+    "Small & Mid-cap Biotech"
+   ]
+  },
+  {
+   "key": "KRSA:ema21",
+   "time": "15:50",
+   "title": "KRSA 21 EMA RETEST holding into the close",
+   "msg": "back over the 21 EMA $40.57 (the last close's) at $41.62 \u00b7 the buy: at the close, if it holds over it \u00b7 +1.9% \u00b7 vol 0.9x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-12-18) \u00b7 today's low $40.48 under it \u00b7 SMALL & MID-CAP BIOTECH MOVE: also ELVN breakout 09:35, LQDA breakout 09:35, KOD at the 21 EMA 09:35, MBX in the retest zone 09:35, SMMT at the 21 EMA 09:35, REPL back over its breakout level 09:35, CBIO in the retest zone 09:35, STOK back over its breakout level 09:36, SYRE mboback1007 10:07, BRVE at the 21 EMA 11:39, DNTH at the 21 EMA 13:30, DFTX at the 21 EMA 15:07",
+   "tv": "NASDAQ:KRSA",
+   "kind": "heads-up",
+   "groups": [
+    "Small & Mid-cap Biotech"
+   ]
+  },
+  {
+   "key": "DUOL:breakout",
+   "time": "15:55",
+   "title": "DUOL C breakout: Bull flag (trendline)",
+   "msg": "$172.81 over the buy point $172.79 \u00b7 2nd breakout since the launch, group not top 10% Internet Platforms #16/121 \u00b7 +2.3% \u00b7 vol 0.5x for the time of day (light) \u00b7 base 4 days \u00b7 an entry in the base (still leg 2), the base top is next \u00b7 launched 2026-11-04 (A) \u00b7 INTERNET PLATFORMS MOVE: also GRND in the retest zone 14:45",
+   "tv": "NASDAQ:DUOL",
+   "kind": "trigger",
+   "groups": [
+    "Internet Platforms"
+   ]
+  },
+  {
+   "key": "COHR:ema21",
+   "time": "15:56",
+   "title": "COHR 21 EMA RETEST holding into the close",
+   "msg": "back over the 21 EMA $253.05 (the last close's) at $253.41 \u00b7 the buy: at the close, if it holds over it \u00b7 -1.6% \u00b7 vol 0.5x \u00b7 leg 1 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-12-18) \u00b7 today's low $247.23 under it \u00b7 OPTICAL NETWORKING & PHOTONICS MOVE: also LASR at the 21 EMA 09:35",
+   "tv": "NYSE:COHR",
+   "kind": "heads-up",
+   "groups": [
+    "Optics & CPO",
+    "Optical Networking & Photonics"
+   ]
+  },
+  {
+   "key": "GRND:retestback1556",
+   "time": "15:56",
+   "title": "GRND RETEST BUY BACK ON -3.4%",
+   "msg": "back over its breakout level $17.58 (first alert 15:45) \u00b7 $17.68 \u00b7 -3.4% \u00b7 vol 0.7x for the time of day",
+   "tv": "NYSE:GRND",
+   "kind": "trigger",
+   "groups": [
+    "Internet Platforms"
+   ]
+  },
+  {
+   "key": "INFQ:ema21",
+   "time": "15:58",
+   "title": "INFQ 21 EMA RETEST holding into the close",
+   "msg": "back over the 21 EMA $9.06 (the last close's) at $9.09 \u00b7 the buy: at the close, if it holds over it \u00b7 -2.9% \u00b7 vol 0.6x \u00b7 leg 1 \u00b7 launched 2026-12-03 (B) \u00b7 today's low $8.94 under it",
+   "tv": "NYSE:INFQ",
+   "kind": "heads-up",
+   "groups": [
+    "Quantum Computing",
+    "Quantum Computing"
+   ]
+  },
+  {
+   "key": "KMX:breakout",
+   "time": "16:00",
+   "title": "KMX B breakout: Tight days' high (2 days)",
+   "msg": "$61.00 over the buy point $60.97 \u00b7 1st breakout since the launch, group not top 10% Specialty Retail \u00b7 other #181/213, volume building \u00b7 +0.7% \u00b7 vol 0.5x for the time of day (light) \u00b7 base 62 days \u00b7 an entry in the base (still leg 1), the base top is next \u00b7 launched 2026-12-17 (A+)",
+   "tv": "NYSE:KMX",
+   "kind": "trigger",
+   "groups": []
   }
  ],
  "log": [
@@ -1664,7 +1786,18 @@
   "15:27 ANF PATTERN BREAKOUT BACK ON +3.8%: breakout: meets its rules again (first alert 09:35) \u00b7 $193.50 \u00b7 +3.8% \u00b7 vol 1.9x for the time of day \u00b7 quiet: its BACK ON today was at 09:44",
   "15:32 AVGO B breakout: Inner base (last 20 days): $403.06 over the buy point $403.00 \u00b7 1st breakout since the launch, group not top 10% AI Networking #89/121, volume building \u00b7 +1.2% \u00b7 vol 0.5x for the time of day (light) \u00b7 would be leg 2 \u00b7 3-SETUPS Ready (from 2-POOL 2026-12-18) \u00b7 AI CHIPS & CPUS MOVE: also CBRS in the retest zone 09:35",
   "15:32 GROUP MOVE: AI Chips & CPUs (#98/121, 8 stocks): CBRS, AVGO: CBRS in the retest zone 09:35 \u00b7 AVGO breakout 15:32 \u00b7 2 stocks of AI Chips & CPUs alerting today",
-  "15:33 AVGO touched its buy point, back under: traded up to $403.08 today, over the buy point $403.00, now $402.94 (-0.0%) \u00b7 not a breakout yet: that alert comes when it trades over $403.00 at a check \u00b7 +1.1% \u00b7 vol 0.5x \u00b7 3-SETUPS Ready (from 2-POOL 2026-12-18) \u00b7 AI CHIPS & CPUS MOVE: also CBRS in the retest zone 09:35"
+  "15:33 AVGO touched its buy point, back under: traded up to $403.08 today, over the buy point $403.00, now $402.94 (-0.0%) \u00b7 not a breakout yet: that alert comes when it trades over $403.00 at a check \u00b7 +1.1% \u00b7 vol 0.5x \u00b7 3-SETUPS Ready (from 2-POOL 2026-12-18) \u00b7 AI CHIPS & CPUS MOVE: also CBRS in the retest zone 09:35",
+  "15:37 CBIO RETEST BUY BACK ON -1.6%: back over its breakout level $20.88 (first alert 10:15) \u00b7 $20.96 \u00b7 -1.6% \u00b7 vol 0.5x for the time of day",
+  "15:43 MP PATTERN BREAKOUT BACK ON +1.0%: gap out of base: meets its rules again (first alert 09:31) \u00b7 $41.98 \u00b7 +1.0% \u00b7 vol 2.8x for the time of day \u00b7 quiet: its BACK ON today was at 10:07",
+  "15:45 GRND RETEST HOLDING into the close + 10 EMA \u00b7 UNDER VWAP (weaker): came back to its breakout level $17.58-$18.14 (bodies-wicks) (broken 2026-12-18) and trades $17.77 over it \u00b7 over the 10 EMA ($17.67 at the last close) \u00b7 the buy: at the close, if it holds over $17.58 \u00b7 -2.9% \u00b7 vol 0.6x \u00b7 leg 1 \u00b7 launched 2026-12-18 (C) \u00b7 today's low $17.57 \u00b7 UNDER VWAP $17.79: weaker (of 7 retests held under VWAP at 3:45 PM, 5 were lower the next day) \u00b7 INTERNET PLATFORMS MOVE: also DUOL in the retest zone 09:40",
+  "15:45 LASR 21 EMA RETEST holding into the close: back over the 21 EMA $41.08 (the last close's) at $41.92 \u00b7 the buy: at the close, if it holds over it \u00b7 -0.7% \u00b7 vol 0.9x \u00b7 leg 2 \u00b7 launched 2026-11-09 (B) \u00b7 today's low $40.80 under it \u00b7 OPTICAL NETWORKING & PHOTONICS MOVE: also COHR at the 21 EMA 09:35",
+  "15:50 LQDA at its 21 EMA in the base: $62.99 at the 21 EMA $62.27 (the last close's) \u00b7 a 21 EMA retest (a controlled pullback into it) setup: the buy is the close back over it, in the upper half of the day \u00b7 -3.3% \u00b7 vol 0.6x \u00b7 leg 1 \u00b7 3-SETUPS Triggered today (from 2-POOL 2026-11-20) \u00b7 SMALL & MID-CAP BIOTECH MOVE: also ELVN breakout 09:35, KOD at the 21 EMA 09:35, MBX in the retest zone 09:35, SMMT at the 21 EMA 09:35, REPL back over its breakout level 09:35, CBIO in the retest zone 09:35, STOK back over its breakout level 09:36, KRSA at the 21 EMA 09:49, SYRE mboback1007 10:07, BRVE at the 21 EMA 11:39, DNTH at the 21 EMA 13:30, DFTX at the 21 EMA 15:07",
+  "15:50 KRSA 21 EMA RETEST holding into the close: back over the 21 EMA $40.57 (the last close's) at $41.62 \u00b7 the buy: at the close, if it holds over it \u00b7 +1.9% \u00b7 vol 0.9x \u00b7 leg 0 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-12-18) \u00b7 today's low $40.48 under it \u00b7 SMALL & MID-CAP BIOTECH MOVE: also ELVN breakout 09:35, LQDA breakout 09:35, KOD at the 21 EMA 09:35, MBX in the retest zone 09:35, SMMT at the 21 EMA 09:35, REPL back over its breakout level 09:35, CBIO in the retest zone 09:35, STOK back over its breakout level 09:36, SYRE mboback1007 10:07, BRVE at the 21 EMA 11:39, DNTH at the 21 EMA 13:30, DFTX at the 21 EMA 15:07",
+  "15:55 DUOL C breakout: Bull flag (trendline): $172.81 over the buy point $172.79 \u00b7 2nd breakout since the launch, group not top 10% Internet Platforms #16/121 \u00b7 +2.3% \u00b7 vol 0.5x for the time of day (light) \u00b7 base 4 days \u00b7 an entry in the base (still leg 2), the base top is next \u00b7 launched 2026-11-04 (A) \u00b7 INTERNET PLATFORMS MOVE: also GRND in the retest zone 14:45",
+  "15:56 COHR 21 EMA RETEST holding into the close: back over the 21 EMA $253.05 (the last close's) at $253.41 \u00b7 the buy: at the close, if it holds over it \u00b7 -1.6% \u00b7 vol 0.5x \u00b7 leg 1 \u00b7 3-SETUPS Setting up (from 2-POOL 2026-12-18) \u00b7 today's low $247.23 under it \u00b7 OPTICAL NETWORKING & PHOTONICS MOVE: also LASR at the 21 EMA 09:35",
+  "15:56 GRND RETEST BUY BACK ON -3.4%: back over its breakout level $17.58 (first alert 15:45) \u00b7 $17.68 \u00b7 -3.4% \u00b7 vol 0.7x for the time of day",
+  "15:58 INFQ 21 EMA RETEST holding into the close: back over the 21 EMA $9.06 (the last close's) at $9.09 \u00b7 the buy: at the close, if it holds over it \u00b7 -2.9% \u00b7 vol 0.6x \u00b7 leg 1 \u00b7 launched 2026-12-03 (B) \u00b7 today's low $8.94 under it",
+  "16:00 KMX B breakout: Tight days' high (2 days): $61.00 over the buy point $60.97 \u00b7 1st breakout since the launch, group not top 10% Specialty Retail \u00b7 other #181/213, volume building \u00b7 +0.7% \u00b7 vol 0.5x for the time of day (light) \u00b7 base 62 days \u00b7 an entry in the base (still leg 1), the base top is next \u00b7 launched 2026-12-17 (A+)"
  ],
  "lost": {
   "FIGS:mbo": {
@@ -1774,17 +1907,53 @@
    "at": "15:16",
    "price": 13.85
   },
-  "DUOL:bflag": {
-   "at": "15:20",
-   "price": 172.13
-  },
-  "AVGO:breakout": {
-   "at": "15:33",
-   "price": 402.94
+  "ANF:breakout": {
+   "at": "15:41",
+   "price": 193.44
   },
   "CBIO:retest": {
-   "at": "15:35",
+   "at": "15:55",
    "price": 20.86
+  },
+  "DUOL:breakout": {
+   "at": "15:57",
+   "price": 172.59
+  },
+  "KOD:ema21zone": {
+   "at": "16:00",
+   "price": 112.68,
+   "why": "close21",
+   "ema21": 116.12
+  },
+  "MRNA:ema21zone": {
+   "at": "16:00",
+   "price": 234.82,
+   "why": "close21",
+   "ema21": 239.29
+  },
+  "BLMN:ema21zone": {
+   "at": "16:00",
+   "price": 10.25,
+   "why": "close21",
+   "ema21": 10.46
+  },
+  "COHR:ema21zone": {
+   "at": "16:00",
+   "price": 252.09,
+   "why": "close21",
+   "ema21": 253.05
+  },
+  "CDNA:ema21zone": {
+   "at": "16:00",
+   "price": 81.28,
+   "why": "close21",
+   "ema21": 83.42
+  },
+  "IRON:ema21zone": {
+   "at": "16:00",
+   "price": 82.18,
+   "why": "close21",
+   "ema21": 83.24
   }
  },
  "back": {
@@ -1841,8 +2010,8 @@
    "price": 105.98
   },
   "MP:gapbase": {
-   "at": "11:51",
-   "price": 42.0
+   "at": "15:56",
+   "price": 42.11
   },
   "DUOL:retest": {
    "at": "10:20",
@@ -1853,12 +2022,12 @@
    "price": 110.4
   },
   "CHKP:breakout": {
-   "at": "15:31",
-   "price": 186.12
+   "at": "15:49",
+   "price": 186.13
   },
   "FTRE:breakout": {
-   "at": "15:07",
-   "price": 23.23
+   "at": "15:55",
+   "price": 23.24
   },
   "IMVT:mbo": {
    "at": "10:40",
@@ -1885,15 +2054,30 @@
    "price": 13.86
   },
   "DUOL:bflag": {
-   "at": "15:17",
-   "price": 172.31
+   "at": "15:55",
+   "price": 172.81
+  },
+  "CBIO:retest": {
+   "at": "15:48",
+   "price": 20.93
+  },
+  "AVGO:breakout": {
+   "at": "15:55",
+   "price": 403.94
+  },
+  "AGLT:epb21": {
+   "at": "15:46",
+   "price": 15.79
+  },
+  "GRND:retest": {
+   "at": "16:00",
+   "price": 17.68
   }
  },
  "hold": {
-  "at": "15:35",
+  "at": "16:10",
   "keys": [
    "MP:gapbase",
-   "ANF:breakout",
    "OLLI:breakout",
    "FLYW:reclaimbo2",
    "SNOW:breakout",
@@ -1905,23 +2089,61 @@
    "AVAH:breakout",
    "CBRS:epb21",
    "SMMT:epb21",
+   "DUOL:bflag",
    "AGLT:epb21",
-   "DNTH:epb21"
+   "DNTH:epb21",
+   "AVGO:breakout",
+   "GRND:retest",
+   "KMX:breakout"
   ],
   "now": [
    "AGLT:epb21",
-   "ANF:breakout",
+   "AGLT:retest",
+   "AMPL:retest",
    "AVAH:breakout",
+   "AVAH:retest",
+   "AVAV:retest",
+   "AVGO:breakout",
+   "BRVE:retest",
    "CBRS:epb21",
    "CHKP:breakout",
+   "CHWY:retest",
    "DNTH:epb21",
+   "DT:retest",
+   "DUOL:bflag",
+   "DUOL:retest",
+   "FLYW:reclaimbo2",
    "FTRE:breakout",
+   "GRND:retest",
+   "HAWK:retest",
+   "HNGE:retest",
+   "ILMN:retest",
    "INSW:breakout",
+   "KMX:breakout",
+   "MGNI:retest",
+   "MIR:retest",
    "MP:gapbase",
    "MP:gob3",
+   "NAVN:retest",
+   "NEO:retest",
+   "NTSK:retest",
    "OLLI:breakout",
+   "ONDS:retest",
+   "ORKA:retest",
+   "PANW:retest",
+   "PTRN:retest",
+   "QNT:retest",
+   "RDDT:retest",
+   "RELY:retest",
+   "RKT:retest",
+   "RPD:retest",
+   "SHAZ:retest",
    "SMMT:epb21",
-   "SNOW:breakout"
+   "SNOW:breakout",
+   "SONO:retest",
+   "STX:retest",
+   "TXG:retest",
+   "VRDN:retest"
   ]
  },
  "ebd_stopped": {},
