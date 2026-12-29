@@ -5941,6 +5941,16 @@ defCalc('industry_perf', {
        2026, COHR: "make sure it checks all of my wl not only launches and setups"): the same rule */
     /* "flat base: 3 touches of ..." when the base high is a ceiling the stock kept coming back to (launch.py flat_touches; the user, Dec 1 2026, COHR / POWL) */
     const flatTxt = (r) => { const ft = r.gap_base_flat; return ft && ft.n ? ' · flat base: ' + ft.n + ' touches of ' + fPrice(ft.lo) + '-' + fPrice(ft.hi) + ' since ' + ft.since : ''; };
+    /* the FLAT BASE tag of a Launches / 3-SETUPS breakout (the user, Dec 29 2026, FRVO Dec 15: "breakout of flat zone ... where it already
+       touched the zone 3 times and when it does breakout it does mention it"; radar/alerts.py flat_zone, the same words): the buy point is
+       the base high the touches were counted on; the zone = the touch days' highest close up to their highest high. [title tag, text] */
+    const flatZone = (r, level, price) => {
+      const ft = r.gap_base_flat, gl = r.gap_base_level;
+      if (!ft || !ft.n || !level || !gl || Math.abs(level / gl - 1) > 0.001) return ['', ''];
+      const top = Math.max(Number(ft.hi), Number(gl)), bot = ft.close_hi && Number(ft.close_hi) < top ? Number(ft.close_hi) : Number(ft.lo);
+      const when = ft.dates && ft.dates.length ? ' (' + ft.dates.map((d) => fDate(d).replace(/, \d{4}$/, '')).join(', ') + ')' : ' since ' + ft.since;
+      return ['FLAT BASE, ' + ft.n + ' touches · ', ' · flat base: ' + ft.n + ' touches of ' + fPrice(bot) + '-' + fPrice(top) + when + (price <= top ? ', the zone\'s top ' + fPrice(top) + ' not cleared yet' : '')];
+    };
     { const gw = doc.gob_watch || {};
       const have = new Set((doc.launches || []).concat(doc.laggards || []).concat(s3Live(doc)).filter((r) => r.gap_base_level).map((r) => r.symbol));
       (gw.date === doc.date ? gw.rows || [] : []).forEach((r) => {
@@ -5984,8 +5994,9 @@ defCalc('industry_perf', {
           const gtxt = hasRank ? 'group ' + (tierNow === 'Top' ? '★ Top ' : tierNow === 'Strong' ? 'Strong ' : 'not top 10% ') + (r.group_rank_now || 'unranked') : 'theme ' + (lead ? 'leading' : (r.group_status_now || 'none').toLowerCase());
           const g = early && lead && build ? 'A' : early && (lead || build) ? 'B' : 'C';
           const why = (early ? (r.breakouts ? '2nd' : '1st') + ' breakout since the launch' : 'late (3rd+ breakout or 50+ sessions on)') + ', ' + gtxt + (build ? ', volume building' : '');
-          out.push([r.symbol + ':breakout', r.symbol + ' ' + g + ' breakout: ' + (r.pattern && !r.pattern.startsWith('Base forming') ? r.pattern : 'base'),
-            fPrice(price) + ' over ' + fPrice(bp) + (r.buy_point_top_date ? ' (top set ' + fDate(r.buy_point_top_date).replace(/, \d{4}$/, '') + ')' : '') + ' · ' + why + ' · ' + f1(chg) + vol + (rv < 1 ? ' (light)' : '') + baseLenTxt(r) + ' · leg ' + nxt + (nxt >= 4 ? ' (late)' : '') + (String(r.cycle_warn || '').startsWith('END OF CYCLE') ? ' · ⚠ ' + String(r.cycle_warn).split('. ')[0] : ''), r.tv]);
+          const fz = flatZone(r, bp, price);
+          out.push([r.symbol + ':breakout', r.symbol + ' ' + g + ' breakout: ' + fz[0] + (r.pattern && !r.pattern.startsWith('Base forming') ? r.pattern : 'base'),
+            fPrice(price) + ' over ' + fPrice(bp) + (r.buy_point_top_date ? ' (top set ' + fDate(r.buy_point_top_date).replace(/, \d{4}$/, '') + ')' : '') + fz[1] + ' · ' + why + ' · ' + f1(chg) + vol + (rv < 1 ? ' (light)' : '') + baseLenTxt(r) + ' · leg ' + nxt + (nxt >= 4 ? ' (late)' : '') + (String(r.cycle_warn || '').startsWith('END OF CYCLE') ? ' · ⚠ ' + String(r.cycle_warn).split('. ')[0] : ''), r.tv]);
           return;
         }
         /* heads-up: a real gap up (2%+) on volume (1.2x+ for the time of day), within 2% under the buy point */
@@ -6147,7 +6158,7 @@ defCalc('industry_perf', {
     else if (k === 'pop') pat = 'pop out of the consolidation';
     else if (k === 's3') { pat = clean((/: (.+?) trigger$/.exec(t) || [])[1]); lvl = at(/over \$([\d,.]+)/, body); }
     else if (k === 'trend') { pat = clean((/TREND trigger \((.+)\)$/.exec(t) || [])[1]); lvl = at(/over \$([\d,.]+)/, body); }
-    else if (k === 'breakout') { pat = clean((/ breakout: (.+)$/.exec(t) || [])[1]); lvl = at(/over (?:the (?:base top|buy point) )?\$([\d,.]+)/, body); }
+    else if (k === 'breakout') { pat = clean((/ breakout: (.+)$/.exec(t) || [])[1]).replace(/^FLAT BASE, (\d+) touches · /, 'flat base, $1 touches, '); lvl = at(/over (?:the (?:base top|buy point) )?\$([\d,.]+)/, body); }
     { const ft = /^gapbase$|^gob[135]$/.test(k) && /flat base: (\d+) touches/.exec(body); if (ft) pat += ', flat base, ' + ft[1] + ' touches'; }     /* the user, Dec 1 2026: "its flat base!!which is more improtant,does it say it?" */
     const days = (/ · base (\d+) days?\b/.exec(body) || [])[1];
     return (pat ? ', ' + pat : '') + (lvl ? ', ' + lvl : '') + volSay(t + ' — ' + body) + (days ? ', base ' + days + (days === '1' ? ' day' : ' days') : '');
@@ -6395,6 +6406,10 @@ defCalc('industry_perf', {
     if (!p.stock || p.tier === 3) return sayOf(b);      /* a theme / group line and a short keep their words */
     const t = p.hve && !p.hve.first ? p.hve.rest : String(b.title || ''), kind = String(b.key || '').split(':')[1] || '', kb = kind.replace(/back\d{4}$/, '');
     let w = / GAP DAY RETEST BUY/.test(t) ? 'E P retest buy' : / POWER DAY/.test(t) ? 'power day' : / EPISODIC PIVOT/.test(t) ? 'E P' : '';
+    /* a flat base first (the user, Dec 29 2026, FRVO Dec 15: "so i know its important alert"): "Flat base breakout, 3 touches, F R V O,
+       volume 1.3 times"; still inside the zone (over the buy point, under the zone's top): "Flat base, 3 touches, top not cleared, ..." */
+    { const fb = !w && kb === 'breakout' && / breakout: FLAT BASE, (\d+) touches · /.exec(t);
+      if (fb) w = / not cleared yet/.test(String(b.body || '')) ? 'flat base, ' + fb[1] + ' touches, top not cleared' : 'flat base breakout, ' + fb[1] + ' touches'; }
     if (!w && kb === 'breakout') w = String((/ breakout: (.+)$/.exec(t.split(' + ')[0]) || [])[1] || '').replace(/\s*\([^)]*\)/g, '').replace(/&/g, 'and').trim().toLowerCase();
     if (!w) w = PACK_KIND[kb] || KIND_WORDS[kb] || BOX_SAY[b.box] || 'buy';
     const back = kb !== kind || / BACK ON/.test(t) ? ', back on' : '';

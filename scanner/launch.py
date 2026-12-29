@@ -4090,18 +4090,22 @@ def flat_touches(a, i, top, look=45, tol=1.5, need=3):
     trades through the zone ends the count, and the way down through the zone is no touch (the ceiling starts once it has
     traded under it). COHR at the Nov 30 2026 close, top 245.73: Oct 21 243.64, Oct 29 246.90, Nov 11 245.73, Nov 30
     247.36 = 4 (the user named the last 3); POWL, top 166.44: Nov 3 166.44, Nov 19 165.61, Nov 23 165.73, Nov 30
-    165.75 = 4. `need`+ touches -> dict(n, lo, hi, since), else None. A tag for the gap out of base alert only: it changes
-    no buy point, no pattern name and no list"""
+    165.75 = 4. `need`+ touches -> dict(n, lo, hi, since, dates, close_hi), else None. A tag for the breakout alerts only: it
+    changes no buy point, no pattern name and no list. dates = each touch's day (its highest high), close_hi = the highest
+    close of the days in the zone: the user's flat zone is that close up to the highest high (Dec 29 2026, FRVO: "zone is
+    highest high and highest candle"; Nov 11 H 13.28 C 12.94, Dec 3 H 13.20, Dec 14 H 13.09 = the zone 12.94-13.28, broken
+    Dec 15)"""
     st = a.st
     z0, z1 = top * (1 - tol / 100), top * (1 + tol / 100)
-    t, inz, under = [], False, True                     # under: it has traded under the zone since it last traded through it
+    t, zd, inz, under = [], [], False, True             # under: it has traded under the zone since it last traded through it
     for k in range(max(0, i - look + 1), i + 1):
         h = float(st.h[k])
         if h > z1:
-            t, inz, under = [], False, False
+            t, zd, inz, under = [], [], False, False
         elif h >= z0:
             if not under:                               # still on its way down through the zone (COHR Oct 16-19 2026): no touch
                 continue
+            zd.append(k)
             if inz:
                 if h > t[-1][1]:
                     t[-1] = (k, h)
@@ -4112,7 +4116,8 @@ def flat_touches(a, i, top, look=45, tol=1.5, need=3):
             inz, under = False, True
     if len(t) < need:
         return None
-    return dict(n=len(t), lo=fnum(min(h for _, h in t)), hi=fnum(max(h for _, h in t)), since=st.dates[t[0][0]])
+    return dict(n=len(t), lo=fnum(min(h for _, h in t)), hi=fnum(max(h for _, h in t)), since=st.dates[t[0][0]],
+                dates=[st.dates[k] for k, _ in t], close_hi=fnum(max(float(st.c[k]) for k in zd)))
 
 
 def flat_top(a, i, look=None):
