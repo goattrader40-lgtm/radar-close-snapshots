@@ -1152,9 +1152,10 @@
         <label class="tgr-f" title="With two or three RS boxes filled: ticked = a stock passes when ANY one of them is met (a long-term leader or a short-term mover); not ticked = it needs all of them"><input type="checkbox" id="lead-either"> Either RS is enough</label>
         <label class="tgr-f" title="Only stocks with a 20-day ADR at or over this. Empty = any ADR">ADR ≥ <input class="tgr-num" type="number" inputmode="decimal" step="0.5" min="0" id="lead-adr" aria-label="Minimum ADR, %"> %</label>
         <label class="tgr-f" title="Leave out a stock tagged Laggard inside its theme or sub-theme, even with a high RS (ZS next to NTSK and PANW)"><input type="checkbox" id="lead-nolag"> Hide laggards</label>
+        <label class="tgr-f" title="Also read the stocks that are in no theme (UTI, KODK, MFP): each one under its industry group, after the themes, with the same boxes, the same number per group and the group's own rank and leader tags. The Themes choice picks the industry groups the same way (All themes = every group)"><input type="checkbox" id="lead-notheme"> Also stocks with no theme</label>
       </div>
       <p class="tgr-note" id="lead-note"></p>
-      <details class="tgr-legend tgr-more" data-key="lead"><summary>What this list is</summary><p class="tgr-note">Your leaders list (Dec 26 2026): the best stocks of the best themes in one place, so you don't open the themes one by one. It takes the themes ranked ★ Top or Strong after the last close (or the best 10 / 20 / 30 / 50 by rank, or every theme), and from each theme, or each sub-theme where it has them, the stocks that pass your boxes, 2, 3, 5 or all of them: its leaders first (Top leader, Leader), then the highest RS. "Max per theme" caps a whole theme, its sub-themes together (Cybersecurity has five: 2 each made 10): its leaders first, then the highest RS; empty = no cap. A stock under a cash takeover (tagged "bought out") is never on it. Three RS boxes: the regular RS (1, 3 and 6 months), the short-term RS 1W-1M, and RS 1-3M (1 and 3 months, without the 6: FRVO, up 84% in a month but down 47% on 6 months, is 67 on the RS and 95 here); fill any of them, and tick "Either RS is enough" to take a stock that meets one of them. <b>+ Filter</b> works as on the Watchlist, with a set of its own for this list: add any criterion and remove it with ✕ ("vs 50 EMA" ≥ 0 = over the 50 EMA; "EMA stack" = 10 over 21, 21 over 50 or 10 &gt; 21 &gt; 50; "50 EMA rising" = higher than the day before; Trend, Trend tag ...). They are checked before the pick, so the next stock of the theme that passes takes a freed place; live in the session, and a stock too new to have a 50 EMA is left out while one of those is set. A stock in two themes shows once, under the better-ranked one. <b>Role</b> is its place inside its theme or sub-theme (Top leader, Leader, Follower, Mid level, Laggard: the Groups tab's tags). Only stocks that pass the theme lists' liquidity ($700M+ market cap, $20M+ a day, 700K+ shares or 500K+ at $50M+ a day). It follows the ranks, so it changes after each close. View only: no alert and no other list reads it.</p></details>
+      <details class="tgr-legend tgr-more" data-key="lead"><summary>What this list is</summary><p class="tgr-note">Your leaders list (Dec 26 2026): the best stocks of the best themes in one place, so you don't open the themes one by one. It takes the themes ranked ★ Top or Strong after the last close (or the best 10 / 20 / 30 / 50 by rank, or every theme), and from each theme, or each sub-theme where it has them, the stocks that pass your boxes, 2, 3, 5 or all of them: its leaders first (Top leader, Leader), then the highest RS. "Max per theme" caps a whole theme, its sub-themes together (Cybersecurity has five: 2 each made 10): its leaders first, then the highest RS; empty = no cap. A stock under a cash takeover (tagged "bought out") is never on it. Three RS boxes: the regular RS (1, 3 and 6 months), the short-term RS 1W-1M, and RS 1-3M (1 and 3 months, without the 6: FRVO, up 84% in a month but down 47% on 6 months, is 67 on the RS and 95 here); fill any of them, and tick "Either RS is enough" to take a stock that meets one of them. <b>+ Filter</b> works as on the Watchlist, with a set of its own for this list: add any criterion and remove it with ✕ ("vs 50 EMA" ≥ 0 = over the 50 EMA; "EMA stack" = 10 over 21, 21 over 50 or 10 &gt; 21 &gt; 50; "50 EMA rising" = higher than the day before; Trend, Trend tag ...). They are checked before the pick, so the next stock of the theme that passes takes a freed place; live in the session, and a stock too new to have a 50 EMA is left out while one of those is set. A stock in two themes shows once, under the better-ranked one. <b>Also stocks with no theme</b> (Dec 29 2026): ticked, the list also reads the stocks no theme holds (UTI, KODK, MFP), each under its industry group, after the themes: the Themes choice picks the industry groups the same way on their own rank (All themes = every group), with the same boxes and the same number a group; the Sub-theme column says "no theme · industry group", and Rank and Role are the group's. <b>Role</b> is its place inside its theme or sub-theme (Top leader, Leader, Follower, Mid level, Laggard: the Groups tab's tags). Only stocks that pass the theme lists' liquidity ($700M+ market cap, $20M+ a day, 700K+ shares or 500K+ at $50M+ a day). It follows the ranks, so it changes after each close. View only: no alert and no other list reads it.</p></details>
       <div class="tgr-scroll tall">
         <table class="tgr-table" id="lead-table">
           <thead><tr>
@@ -4781,7 +4782,7 @@ defCalc('industry_perf', {
      show ticker, rs then group belongs too, gorup rankg, leader/follower"): the best RS stocks of the leading themes, a few a
      theme or sub-theme, from the last close's ranks (launch.json group_rank: rows, subs, rs, rs_week). The boxes are kept in
      this browser. View only: no alert, list or filter reads it. */
-  const LEADK = 'radar-leaders', LEAD0 = { themes: 'tier', per: 3, tmax: '', rs: 80, rsw: '', rs13: '', either: false, adr: '', nolag: false };
+  const LEADK = 'radar-leaders', LEAD0 = { themes: 'tier', per: 3, tmax: '', rs: 80, rsw: '', rs13: '', either: false, adr: '', nolag: false, notheme: false };
   let LEADV = (() => { try { return Object.assign({}, LEAD0, JSON.parse(localStorage.getItem(LEADK) || '{}')); } catch (e) { return Object.assign({}, LEAD0); } })();
   const LEAD_ROLES = ['Top leader', 'Leader', 'Follower', 'Mid level', 'Laggard'];
   const lead2 = (role) => (role === 'Top leader' ? 0 : role === 'Leader' ? 1 : 2);
@@ -4789,7 +4790,15 @@ defCalc('industry_perf', {
     const L = st('launch').status === 'ok' ? st('launch').data : null, GR = L && L.group_rank;
     if (!GR || !GR.rows) return null;
     const rs = GR.rs || {}, rsw = GR.rs_week || {}, rs13 = GR.rs_13 || {}, v = LEADV, nT = Number(v.themes);
-    const themes = GR.rows.filter((r) => r.kind === 'theme' && (v.themes === 'all' ? true : v.themes === 'tier' ? !!r.tier : v.themes === 'top' ? r.tier === 'Top' : r.rank <= nT)).sort((a, c) => a.rank - c.rank);
+    const pickG = (r) => (v.themes === 'all' ? true : v.themes === 'tier' ? !!r.tier : v.themes === 'top' ? r.tier === 'Top' : r.rank <= nT);
+    const themes = GR.rows.filter((r) => r.kind === 'theme' && pickG(r)).sort((a, c) => a.rank - c.rank);
+    /* "Also stocks with no theme" (the user, Dec 29 2026, UTI: "fix it"; offered Dec 26: 513 liquid stocks sit in an industry
+       group only and were never read, UTI, KODK, MFP among them): after the themes, the industry groups (group_rank rows of
+       kind ind) picked by the same Themes choice on their own rank and tier, and from each only the stocks NO theme holds,
+       with the same boxes, the same number a group and the group's own leader tags. Off = the list as before */
+    const inTheme = new Set();
+    GR.rows.forEach((r) => { if (r.kind === 'theme') { String(r.order_all || r.order || '').split(' ').forEach((x) => x && inTheme.add(x)); (r.subs || []).forEach((sb) => String(sb.stocks || '').split(' ').forEach((x) => x && inTheme.add(x))); } });
+    const inds = v.notheme ? GR.rows.filter((r) => r.kind === 'ind' && pickG(r)).sort((a, c) => a.rank - c.rank) : [];
     const minRs = num(v.rs), minRsw = num(v.rsw), minAdr = num(v.adr), per = Number(v.per) || 3, seen = new Set(), out = [];
     /* your two RS boxes: both must pass, or either one when "Either RS is enough" is ticked (the user, Dec 26 2026: "i can choose
        what rs i choose short term or regular"; LSCC regular 98 in a low-ranked theme, XE regular 29 but 98 on the short one) */
@@ -4808,8 +4817,9 @@ defCalc('industry_perf', {
        then the highest RS, as inside a sub-theme; a stock the cap leaves out can still show under another of its themes */
     const tmax = num(v.tmax) !== null && num(v.tmax) >= 1 ? Math.floor(num(v.tmax)) : null;
     const best = (a, c) => lead2(a.role) - lead2(c.role) || c.rs - a.rs || (c.rsw ?? 0) - (a.rsw ?? 0);
-    themes.forEach((t) => {
-      const subs = t.subs && t.subs.length ? t.subs : [{ name: '', stocks: t.order_all || t.order || '', lead: t.lead, leaders: t.leaders, followers: t.followers, lag: t.lag }];
+    themes.concat(inds).forEach((t) => {
+      const ind = t.kind === 'ind';
+      const subs = !ind && t.subs && t.subs.length ? t.subs : [{ name: '', stocks: t.order_all || t.order || '', lead: t.lead, leaders: t.leaders, followers: t.followers, lag: t.lag }];
       const got = [], mine = new Set();
       subs.forEach((sb, si) => {
         const role = new Map();
@@ -4818,7 +4828,7 @@ defCalc('industry_perf', {
         list(sb.leaders).forEach((s) => role.set(s, 'Leader'));
         if (sb.lead) role.set(sb.lead, 'Top leader');
         list(sb.stocks).map((s) => { const r = SK(s), q = num(rs[s]); return r && q !== null && liquidRow(r) && !r.bought_out ? { s, r, rs: q, rsw: num(rsw[s]), rs13: num(rs13[s]), role: role.get(s) || 'Mid level' } : null; })
-          .filter((c) => c && !seen.has(c.s) && !mine.has(c.s) && rsOk(c) && (minAdr === null || (num(c.r.adr_20) ?? 0) >= minAdr) && !(v.nolag && c.role === 'Laggard') && xfOk(FLT.lead.x, c.s))
+          .filter((c) => c && !(ind && inTheme.has(c.s)) && !seen.has(c.s) && !mine.has(c.s) && rsOk(c) && (minAdr === null || (num(c.r.adr_20) ?? 0) >= minAdr) && !(v.nolag && c.role === 'Laggard') && xfOk(FLT.lead.x, c.s))
           /* the theme's leaders first (Top leader, then Leader), then the highest RS (the user, Dec 26 2026, Ad Tech: APP, a
              Leader at RS 95, was left out behind CRTO 99 and MGNI 98) */
           .sort(best)
@@ -4828,11 +4838,11 @@ defCalc('industry_perf', {
       const keep = tmax !== null && got.length > tmax ? new Set(got.map((x) => x.c).sort(best).slice(0, tmax).map((c) => c.s)) : null;
       got.filter((x) => !keep || keep.has(x.c.s)).forEach(({ c, sb, si, k }) => {
             seen.add(c.s);
-            out.push({ symbol: c.s, tv: c.r.tv_symbol, rs: c.rs, rsw: c.rsw, rs13: c.rs13, theme: t.group, sub: sb.name || '', trank: t.rank, tof: t.of, tier: t.tier || '', role: c.role, rolen: LEAD_ROLES.indexOf(c.role),
-              chg_1w: num(c.r.chg_1w), chg_1m: num(c.r.chg_1m), chg_3m: num(c.r.chg_3m), adr: num(c.r.adr_20), dvol: num(c.r.dvol_20_m), price: num(c.r.price), ord: t.rank * 10000 + si * 100 + k });
+            out.push({ symbol: c.s, tv: c.r.tv_symbol, rs: c.rs, rsw: c.rsw, rs13: c.rs13, theme: t.group, sub: ind ? 'no theme · industry group' : sb.name || '', ind, trank: t.rank, tof: t.of, tier: t.tier || '', role: c.role, rolen: LEAD_ROLES.indexOf(c.role),
+              chg_1w: num(c.r.chg_1w), chg_1m: num(c.r.chg_1m), chg_3m: num(c.r.chg_3m), adr: num(c.r.adr_20), dvol: num(c.r.dvol_20_m), price: num(c.r.price), ord: (ind ? 1e8 : 0) + t.rank * 10000 + si * 100 + k });
       });
     });
-    return { rows: out, asof: GR.asof, themes: themes.length };
+    return { rows: out, asof: GR.asof, themes: themes.length, noTheme: out.filter((r) => r.ind).length };
   };
   const drawLeaders = (lq) => {
     const T = $('#lead-table'), tb = T.querySelector('tbody'); tb.replaceChildren();
@@ -4844,9 +4854,10 @@ defCalc('industry_perf', {
     if (document.activeElement !== $('#lead-tmax')) $('#lead-tmax').value = num(LEADV.tmax) === null ? '' : LEADV.tmax;
     if (document.activeElement !== $('#lead-adr')) $('#lead-adr').value = num(LEADV.adr) === null ? '' : LEADV.adr;
     $('#lead-nolag').checked = !!LEADV.nolag;
+    $('#lead-notheme').checked = !!LEADV.notheme;
     const d = leadRows(), all = d ? d.rows : [], rows = all.filter((r) => !lq || r.symbol.includes(lq));
     $('#lead-time').textContent = d && d.asof ? 'Ranks after the ' + fDate(d.asof) + ' close' : '—';
-    $('#lead-note').textContent = !d ? 'Loading…' : rows.length + (rows.length === 1 ? ' stock' : ' stocks') + ' from ' + d.themes + (d.themes === 1 ? ' theme' : ' themes') + ': ' + ((Number(LEADV.per) || 3) >= 99 ? 'every stock' : 'up to ' + (Number(LEADV.per) || 3)) + ' in each theme or sub-theme that pass your boxes' + (num(LEADV.tmax) !== null && num(LEADV.tmax) >= 1 ? ', at most ' + Math.floor(num(LEADV.tmax)) + ' from one whole theme' : '') + ', its leaders first, then by RS.' + (xfText(FLT.lead.x).length ? ' Filtered: ' + xfText(FLT.lead.x).join(', ') + '.' : '') + ' View only: no alert reads this list.';
+    $('#lead-note').textContent = !d ? 'Loading…' : rows.length + (rows.length === 1 ? ' stock' : ' stocks') + ' from ' + d.themes + (d.themes === 1 ? ' theme' : ' themes') + ': ' + ((Number(LEADV.per) || 3) >= 99 ? 'every stock' : 'up to ' + (Number(LEADV.per) || 3)) + ' in each theme or sub-theme that pass your boxes' + (num(LEADV.tmax) !== null && num(LEADV.tmax) >= 1 ? ', at most ' + Math.floor(num(LEADV.tmax)) + ' from one whole theme' : '') + ', its leaders first, then by RS.' + (LEADV.notheme ? ' Of them ' + d.noTheme + ' with no theme, under ' + (d.noTheme === 1 ? 'its' : 'their') + ' industry group, after the themes.' : '') + (xfText(FLT.lead.x).length ? ' Filtered: ' + xfText(FLT.lead.x).join(', ') + '.' : '') + ' View only: no alert reads this list.';
     sortRows(T, rows, { key: 'ord', dir: 1 }, ['symbol', 'theme', 'sub'], '');
     S.leadShown = rows;
     if (d && !rows.length) noRows(tb, 14, lq ? 'No "' + lq + '" in this list.' : 'No stock passes these boxes.');
@@ -4871,6 +4882,7 @@ defCalc('industry_perf', {
   $('#lead-either').addEventListener('change', (e) => leadSet('either', e.target.checked));
   $('#lead-adr').addEventListener('change', (e) => leadSet('adr', e.target.value === '' ? '' : Number(e.target.value)));
   $('#lead-nolag').addEventListener('change', (e) => leadSet('nolag', e.target.checked));
+  $('#lead-notheme').addEventListener('change', (e) => leadSet('notheme', e.target.checked));
   $('#lead-dl').addEventListener('click', () => {   /* one TradingView section per theme, the themes in rank order */
     const rows = (S.leadShown || []).slice().sort((a, c) => a.ord - c.ord);
     if (!rows.length) { toast('No rows to save.'); return; }
