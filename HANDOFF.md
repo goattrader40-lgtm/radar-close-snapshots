@@ -52,6 +52,29 @@ Claude starts asking again about agreed things or gets them wrong. The 8:45 AM g
 alone.
 
 
+## Status at the end of the session "Radar: missing space stocks (Dec 29)" (Tue Dec 29 2026; session_01PkbDamepM6aXvm6xTEeq4E)
+
+- **Asked**: "Some of space stocks missing from the theme", "One example bksy". Cause: BKSY was in Space all along; a theme's
+  list hid every stock under its floors ($0.7B, $20M a day, 700K shares or 500K at $50M+): BKSY at $19.1M a day on the Dec 28
+  close. 129 stocks were hidden that way.
+- **LIVE (the user: "Got it..Ok do it." = the test, then "Fix it.do live"; Tue Dec 29 about 8:32 PM ET; main 4b291b2)**:
+  1. **docs/index.html, every theme's list**: the stocks under the floors come last, in every order, under their own line "Below
+     the volume limit". Shown only: not in the theme's count or moves, no level tag there, not in the TradingView download.
+  2. **Space**: SATL, SPIR, TSAT, YSS by business (radar/theme_adds.json "own", each checked on Finviz; lines in
+     radar/theme_lines.json); IRDM off (Rocket Lab bought it, closed Dec 17 2026, delisted). GSAT stays out (Amazon is buying
+     it at up to $90; it does not reach 0.6 with Space and stays on the waiting list).
+  3. **A sort on an added column** (Group rank ...) piled a theme's section headers on top of the list: now it sorts inside each
+     section, like the built-in columns.
+- **Checked** (`groupsdry` on main and on the branch, both the Dec 28 close): no theme / group rank, tier or leader moved (Space
+  #87/124), the same 172 launches. Side effects: TSAT counts among the satellite stocks for the tags, ASTS Mid level ->
+  Laggard; RKLB's launch-day group rank #82 -> #89, MPWR and ARXS one place. Playwright on all 125 themes, main's page vs the
+  new one: the same lists above the new line, 0 page errors. No replay and no 2-year check (no pattern, buy point or alert).
+- **Checked live**: not yet (radar-day `daily`, then picks.yml, were running when this was written).
+- **radar-tools queue**: this session's dispatch cancelled another session's waiting job (`launchdry FRVO`, branch
+  claude/funny-wright-m1hwj7): it needs a rerun there. Check that nothing is waiting before a dispatch (gh api
+  actions/workflows/radar-tools.yml/runs), above all when two sessions work the same day.
+- **Open / first to check**: Wed Dec 30's evening build keeps the four names in Space.
+
 ## Status at the end of the session "Radar: LEADERS EMA filters (Dec 26)" (Sat Dec 26 - Sun Dec 27 2026; session_01PkbDakxSyeMBKwWSVRgTtf)
 
 - **Asked** (on the LEADERS bar, a screenshot of the boxes): "i wan tyou add above 50 ema filter,i can click,we already
@@ -564,7 +587,7 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 - Telecom Services split into six business lines, the Telecom theme with CHTR, BCE, RCI and its sub-themes Carriers /
   Cable & broadband, and a group's list with its unranked stocks last as "not ranked" (live Dec 25-26): first evening
   build Mon Dec 28; open: a group's own rank for every stock of its list (the two share classes counting twice: done
-  Dec 26, "one company, one count"), the Liberty names and TSAT in a theme,
+  Dec 26, "one company, one count"), the Liberty names in a theme (TSAT: in Space since Dec 29),
   Cruise Lines #13 -> #18 in the dry run not looked into ["Radar: why the Telecom list mixes groups (Dec 25)", above].
 - TREND's two boxes (10 / 21 / 50 stacked, Early trend) and its new feeders GOB and Start days (live Dec 26): first live
   session Mon Dec 28; view only, no alerts on the early names.
