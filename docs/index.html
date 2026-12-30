@@ -474,7 +474,7 @@
       <div class="tgr-card" id="themes-card">
         <div class="tgr-cardhead"><h2 id="themes-h">Themes</h2></div>
         <details class="tgr-legend tgr-more" data-key="themes"><summary>About this table (ranks, vs ETF, strength)</summary>
-        <p class="tgr-note">Ranked across all themes; click any column to sort. <b>vs ETF</b> = the theme's move minus its area's main ETF (SMH for AI &amp; semis, IGV for software…), so it shows which themes lead or lag their area. Pick "By area" in Layout to see each area under its main ETF. Your baskets, each with any extra names that pass the same co-movement test, plus auto groups the test found on its own. Only liquid names count and show: market cap $700M+, 20-day average volume 700K+ shares (500K+ is enough at $50M+ a day), 20-day average $ volume $20M+. Strength = how tightly the whole group moves together: <span class="tgr-sdot s1"></span>0.6+ tight pack (Cybersecurity is 0.63), <span class="tgr-sdot s2"></span>0.45–0.6, <span class="tgr-sdot s3"></span>looser. Click a theme to list its names, or an industry chip to jump to that industry. <b>Rank</b> = after each close, every theme is ranked against all the other themes (and every industry against the other industries) on its stocks' median 1-, 3- and 6-month moves, the way Qullamaggie ranks groups; ▲▼ = places gained or lost in a week. <b>Tier</b>: <span class="tgr-up">★ Top</span> = the top 3%, <span class="tgr-up">Strong</span> = the top 3–10%. In 2 years of data, 5%+ gap-ups in a Top group ran 20%+ within 20 days 44% of the time (Strong 37%, the rest 28–29%), launches 35% (Strong 31%, the rest 21–23%); below the top 10% no group did better than the bottom half, so there is no tier there.</p>
+        <p class="tgr-note">Ranked across all themes; click any column to sort. <b>vs ETF</b> = the theme's move minus its area's main ETF (SMH for AI &amp; semis, IGV for software…), so it shows which themes lead or lag their area. Pick "By area" in Layout to see each area under its main ETF. Your baskets, each with any extra names that pass the same co-movement test, plus auto groups the test found on its own. Only liquid names count (the others come last in a theme's own list, under "Below the volume limit"): market cap $700M+, 20-day average volume 700K+ shares (500K+ is enough at $50M+ a day), 20-day average $ volume $20M+. Strength = how tightly the whole group moves together: <span class="tgr-sdot s1"></span>0.6+ tight pack (Cybersecurity is 0.63), <span class="tgr-sdot s2"></span>0.45–0.6, <span class="tgr-sdot s3"></span>looser. Click a theme to list its names, or an industry chip to jump to that industry. <b>Rank</b> = after each close, every theme is ranked against all the other themes (and every industry against the other industries) on its stocks' median 1-, 3- and 6-month moves, the way Qullamaggie ranks groups; ▲▼ = places gained or lost in a week. <b>Tier</b>: <span class="tgr-up">★ Top</span> = the top 3%, <span class="tgr-up">Strong</span> = the top 3–10%. In 2 years of data, 5%+ gap-ups in a Top group ran 20%+ within 20 days 44% of the time (Strong 37%, the rest 28–29%), launches 35% (Strong 31%, the rest 21–23%); below the top 10% no group did better than the bottom half, so there is no tier there.</p>
         </details>
         <div class="tgr-scroll">
           <table class="tgr-table" id="theme-table">
@@ -543,7 +543,7 @@
       <div class="tgr-etfs" id="drill-etfs-wrap" hidden><span>Theme ETFs on TradingView:</span><span class="tgr-tks" id="drill-etfs"></span></div>
       <p class="tgr-note" id="drill-kind" hidden></p>
       <details class="tgr-legend tgr-more" data-key="drill"><summary>About this list (scores, columns)</summary>
-      <p class="tgr-note"><span id="drill-note-lead"><span class="tgr-role top">Top leader</span> <span class="tgr-role lead">Leader</span> <span class="tgr-role fol">Follower</span> <span class="tgr-role mid">Mid level</span> <span class="tgr-role lag">Laggard</span> (after each close, Dec 2 2026): each stock's level inside this theme or group, set by the group itself: the least bad stock of a weak group is still its leader, the weakest of a strong group still its laggard (the theme's own strength is its Rank and Heating up). Score = the stock's 1-month move + its 1-week move + the average of its distance to its 21 EMA and its 50 EMA (the gauge). Top leader = the best score among the tradable stocks (the launch list's liquidity) with a market cap of $2B+; every group has one. The biggest companies count too (Dec 17, 2026): the stocks over $2T (NVDA, AAPL ...) are ranked and tagged in their themes and groups like any other; Launches, the Watchlist lists and the alerts still leave them out. SPCX, right at $2,000B, stays on the lists on the days it closes over it. Leader = closely following it: at least half the way from the group's middle stock up to the top leader. Follower = the same with a market cap under $2B: the small, high-beta name. Laggard (greyed out) = at least a quarter of the way from the middle stock down to the group's worst. Mid level = the rest, around the middle. The list: leaders, followers, mid level, laggards, each by score. A theme whose stocks sit in 2+ business lines of 3+ stocks (Data Center Power &amp; Cooling: Specialty Industrial Machinery, Electrical Equipment &amp; Parts ...; a stock's line is its business line even when it doesn't move with that group) is read line by line: its own section, its own levels and top leader (the sections stay in every order: a click on a column, Tightest first or Biggest move sorts inside each section); the stocks of smaller lines together as Other lines, with their level in the whole theme. Themes whose stocks sit in one industry group but do different businesses have their lines listed by hand (Cybersecurity, Space, Aerospace &amp; Defense, Pipelines &amp; Midstream, Small &amp; Mid-cap Biotech, Restaurants, Life Science Tools &amp; CROs, Internet Platforms, IT Services &amp; Consulting): each line its own, 2 stocks are enough; a line left with 1 stock keeps its name, with no top leader (Dec 14, 2026: Earth imaging in Space). A top leader marked "not listed" is under this list's volume floor. The score next to the ticker says only that the stocks move on the same days: a laggard can score as high as the leader. </span><span id="drill-note-theme">The number next to each ticker is its score: how closely it tracks the rest of this theme (0 to 1, market move removed). <span class="tgr-fit f1">0.7+</span> tight, <span class="tgr-fit f2">0.6–0.7</span> moves with the group, <span class="tgr-fit f3">under 0.6</span> loose (greyed out). <span class="tgr-auto">auto</span> = added by the co-movement test, not hand-picked. "vs" above = this theme's move minus its area's main ETF.</span><span id="drill-note-ind" hidden>Every US-listed stock over $300M market cap that FinanceDatabase classifies in this industry (no scores: membership is by classification, not by how the stocks trade). "vs" above = the median move of these stocks minus the industry ETF's move; the ETF is weighted by its own holdings, so its biggest names count most.</span> Tickers open the TradingView chart. <span class="tgr-gdot" aria-hidden="true"></span> = passes your gainer filters today. ⚠ = a one-day move of 50%+ in the last 3 months, often a split or spin-off, so check the chart before trusting 1W/1M/3M. Last Q rev = revenue in the latest reported quarter (hover for which quarter); Rev growth = that quarter vs a year earlier; Next Q est. growth = analysts' average revenue estimate for the quarter now under way vs a year earlier (hover for the estimate). Company guidance itself isn't in free data feeds, so this is the consensus, which usually sits close to guidance after a report (Yahoo, refreshed after each close). Use Columns to hide any column. A dash means no price yet for the newest day; that listing fills in with the next update.</p>
+      <p class="tgr-note"><span id="drill-note-lead"><span class="tgr-role top">Top leader</span> <span class="tgr-role lead">Leader</span> <span class="tgr-role fol">Follower</span> <span class="tgr-role mid">Mid level</span> <span class="tgr-role lag">Laggard</span> (after each close, Dec 2 2026): each stock's level inside this theme or group, set by the group itself: the least bad stock of a weak group is still its leader, the weakest of a strong group still its laggard (the theme's own strength is its Rank and Heating up). Score = the stock's 1-month move + its 1-week move + the average of its distance to its 21 EMA and its 50 EMA (the gauge). Top leader = the best score among the tradable stocks (the launch list's liquidity) with a market cap of $2B+; every group has one. The biggest companies count too (Dec 17, 2026): the stocks over $2T (NVDA, AAPL ...) are ranked and tagged in their themes and groups like any other; Launches, the Watchlist lists and the alerts still leave them out. SPCX, right at $2,000B, stays on the lists on the days it closes over it. Leader = closely following it: at least half the way from the group's middle stock up to the top leader. Follower = the same with a market cap under $2B: the small, high-beta name. Laggard (greyed out) = at least a quarter of the way from the middle stock down to the group's worst. Mid level = the rest, around the middle. The list: leaders, followers, mid level, laggards, each by score. A theme whose stocks sit in 2+ business lines of 3+ stocks (Data Center Power &amp; Cooling: Specialty Industrial Machinery, Electrical Equipment &amp; Parts ...; a stock's line is its business line even when it doesn't move with that group) is read line by line: its own section, its own levels and top leader (the sections stay in every order: a click on a column, Tightest first or Biggest move sorts inside each section); the stocks of smaller lines together as Other lines, with their level in the whole theme. Themes whose stocks sit in one industry group but do different businesses have their lines listed by hand (Cybersecurity, Space, Aerospace &amp; Defense, Pipelines &amp; Midstream, Small &amp; Mid-cap Biotech, Restaurants, Life Science Tools &amp; CROs, Internet Platforms, IT Services &amp; Consulting): each line its own, 2 stocks are enough; a line left with 1 stock keeps its name, with no top leader (Dec 14, 2026: Earth imaging in Space). A theme's stocks under this list's floors (market cap $700M, $20M a day, 700K shares; 500K is enough at $50M+ a day) come last, under "Below the volume limit" (Dec 29, 2026: BKSY in Space, at $19.1M a day): shown so you can watch them, but not in the theme's count or moves, with no level tag, and not in the TradingView download. The score next to the ticker says only that the stocks move on the same days: a laggard can score as high as the leader. </span><span id="drill-note-theme">The number next to each ticker is its score: how closely it tracks the rest of this theme (0 to 1, market move removed). <span class="tgr-fit f1">0.7+</span> tight, <span class="tgr-fit f2">0.6–0.7</span> moves with the group, <span class="tgr-fit f3">under 0.6</span> loose (greyed out). <span class="tgr-auto">auto</span> = added by the co-movement test, not hand-picked. "vs" above = this theme's move minus its area's main ETF.</span><span id="drill-note-ind" hidden>Every US-listed stock over $300M market cap that FinanceDatabase classifies in this industry (no scores: membership is by classification, not by how the stocks trade). "vs" above = the median move of these stocks minus the industry ETF's move; the ETF is weighted by its own holdings, so its biggest names count most.</span> Tickers open the TradingView chart. <span class="tgr-gdot" aria-hidden="true"></span> = passes your gainer filters today. ⚠ = a one-day move of 50%+ in the last 3 months, often a split or spin-off, so check the chart before trusting 1W/1M/3M. Last Q rev = revenue in the latest reported quarter (hover for which quarter); Rev growth = that quarter vs a year earlier; Next Q est. growth = analysts' average revenue estimate for the quarter now under way vs a year earlier (hover for the estimate). Company guidance itself isn't in free data feeds, so this is the consensus, which usually sits close to guidance after a report (Yahoo, refreshed after each close). Use Columns to hide any column. A dash means no price yet for the newest day; that listing fills in with the next update.</p>
       </details>
       <div class="tgr-scroll tall">
         <table class="tgr-table" id="drill-table">
@@ -2710,14 +2710,15 @@ defCalc('industry_perf', {
     if (S.sel.kind === 'theme') {
       const t = themes.find((r) => r.theme === S.sel.name);
       fits = fitMap(t && t.scores);
-      rows = rowsOf('stocks').filter((r) => String(r.themes || '').split(' | ').includes(S.sel.name) && liquidRow(r));
+      /* every stock of the theme; the ones under the list's floors come last, under their own line (lowRow below) */
+      rows = rowsOf('stocks').filter((r) => String(r.themes || '').split(' | ').includes(S.sel.name));
       nameEl.textContent = S.sel.name;
       nEl.setAttribute('data-source', 'theme_perf'); nEl.setAttribute('data-field', 'n'); nEl.setAttribute('data-where', 'theme=' + enc(S.sel.name));
-      nEl.textContent = t ? String(t.n) : String(rows.length);
+      nEl.textContent = t ? String(t.n) : String(rows.filter(liquidRow).length);
       if (t && t.kind === 'auto') {
         const ownSet = new Set(String(t.own || '').split(' ').filter(Boolean));
         extSet = new Set(rows.map((r) => r.symbol).filter((s) => !ownSet.has(s)));
-        const ownN = rows.filter((r) => ownSet.has(r.symbol)).length;
+        const ownN = rows.filter((r) => ownSet.has(r.symbol) && liquidRow(r)).length;
         kindNote.textContent = 'Auto group: the co-movement test found these stocks moving together. It is rechecked every week.'
           + (ownN ? ' ' + ownN + ' more are here by their business, whether or not they move with it.' : '');
         kindNote.hidden = false;
@@ -2792,9 +2793,16 @@ defCalc('industry_perf', {
     const offRow = (r) => S.level === 'grp' && S.sel.kind === 'industry' && !r.group && !!r.group_home && S.sel.name === r.group_home;
     const nOff = rows.filter(offRow).length;
     if (nOff) rows.sort((a, b) => (offRow(a) ? 1 : 0) - (offRow(b) ? 1 : 0));   /* a stable sort: the chosen order is kept on each side */
+    /* a theme's stocks under this list's floors (liquidRow: $0.7B, $20M a day, 700k shares), last and under their own line, in
+       every order (the user, Dec 29 2026: "Some of space stocks missing from the theme", BKSY: in Space, hidden at $19.1M a day).
+       Shown only: not in the theme's count, its moves or its rank, no level tag, not in the TradingView download */
+    const lowRow = (r) => S.sel.kind === 'theme' && !liquidRow(r);
+    const nLow = rows.filter(lowRow).length;
+    if (nLow) rows.sort((a, b) => (lowRow(a) ? 1 : 0) - (lowRow(b) ? 1 : 0));   /* a stable sort, as above */
+    let lowHead = false;
     let offHead = false;
     DR_ALLOFF = nOff > 0 && nOff === rows.length;
-    let lastSub = null;
+    let lastSub = null, secN = 0;   /* secN: the section's place on the page; applyLay keeps it when an added column sorts */
     rows.forEach((r) => {
       if (nOff && !offHead && offRow(r)) {
         offHead = true;
@@ -2804,19 +2812,27 @@ defCalc('industry_perf', {
           : 'Not moving with the group lately · ' + nOff + (nOff === 1 ? ' stock' : ' stocks') + ' · same business line, outside the group\'s rank, strength and leader tags');
         td.colSpan = 14; tr.append(td); tb.append(tr);
       }
-      if (secOn) {
+      const low = nLow > 0 && lowRow(r);
+      if (low && !lowHead) {
+        lowHead = true;
+        const tr = h('tr', 'tgr-subhead'); tr._lowHead = true;
+        const td = h('td', '', 'Below the volume limit · ' + nLow + (nLow === 1 ? ' stock' : ' stocks') + ' · under $0.7B, $20M a day or 700K shares: shown only, not in the theme\'s numbers');
+        td.colSpan = 14; tr.append(td); tb.append(tr);
+      }
+      if (secOn && !low) {
         const ro = roles.get(r.symbol), su = ro ? ro.sub : -2;
         if (su !== lastSub) {
           lastSub = su;
-          const u = su >= 0 ? gk.subs[su] : null, cnt = rows.filter((x) => ((roles.get(x.symbol) || {}).sub === undefined ? -2 : roles.get(x.symbol).sub) === su).length;
-          const tr = h('tr', 'tgr-subhead'); const td = h('td', '', (u ? u.name : 'Not ranked (no price history yet)') + ' · ' + cnt + (cnt === 1 ? ' stock' : ' stocks') + (u ? (u.lead ? ' · top leader ' + u.lead + (leadHid(u.lead) ? ' (not listed: under this list\'s volume floor)' : '') : ' · no top leader') : ''));
+          const u = su >= 0 ? gk.subs[su] : null, cnt = rows.filter((x) => !lowRow(x) && ((roles.get(x.symbol) || {}).sub === undefined ? -2 : roles.get(x.symbol).sub) === su).length;
+          const tr = h('tr', 'tgr-subhead'); tr._secHead = ++secN; const td = h('td', '', (u ? u.name : 'Not ranked (no price history yet)') + ' · ' + cnt + (cnt === 1 ? ' stock' : ' stocks') + (u ? (u.lead ? ' · top leader ' + u.lead + (leadHid(u.lead) ? ' (below the volume limit, at the bottom)' : '') : ' · no top leader') : ''));
           td.colSpan = 14; tr.append(td); tb.append(tr);
         }
       }
-      tb.append(stockRow(r, ['symbol', 'name', 'chg_1d', 'chg_1w', 'chg_1m', 'chg_3m', 'mcap_b', 'avg_vol_30d', 'rel_vol', 'q_rev_m', 'rev_growth', 'next_q_growth', 'ind', 'themes'], symMap, extSet, fits, roles));
+      tb.append(stockRow(r, ['symbol', 'name', 'chg_1d', 'chg_1w', 'chg_1m', 'chg_3m', 'mcap_b', 'avg_vol_30d', 'rel_vol', 'q_rev_m', 'rev_growth', 'next_q_growth', 'ind', 'themes'], symMap, extSet, fits, low ? null : roles));
+      if (low) tb.lastElementChild._low = true; else if (secN) tb.lastElementChild._sec = secN;
     });
     DR_ALLOFF = false;
-    S.drShown = { name: S.sel.name, rows };   /* for Download for TradingView */
+    S.drShown = { name: S.sel.name, rows: rows.filter((r) => !lowRow(r)) };   /* for Download for TradingView */
   };
 
   const drawGainers = (symMap) => {
@@ -8432,11 +8448,15 @@ defCalc('industry_perf', {
     if (spec && String(spec.key).startsWith('x:') && want.includes(spec.key)) {
       const rows = [...tb.children].filter((tr) => tr._sym);
       const val = (tr) => { const td = [...tr.children].find((x) => x._ck === spec.key); return td ? td._v : null; };
-      const sorted = rows.slice().sort((a, b) => (a._off ? 1 : 0) - (b._off ? 1 : 0) || (spec.dir > 0 ? cmp(val(a), val(b)) : cmp(val(b), val(a))));
+      const sorted = rows.slice().sort((a, b) => (a._off || a._low ? 1 : 0) - (b._off || b._low ? 1 : 0) || (a._sec || 0) - (b._sec || 0) || (spec.dir > 0 ? cmp(val(a), val(b)) : cmp(val(b), val(a))));
       if (sorted.some((r, i) => r !== rows[i])) {
         tb.append(...sorted);
         const oh = [...tb.children].find((x) => x._offHead), fo = sorted.find((x) => x._off);
         if (oh && fo) tb.insertBefore(oh, fo);
+        const lh = [...tb.children].find((x) => x._lowHead), fl = sorted.find((x) => x._low);
+        if (lh && fl) tb.insertBefore(lh, fl);
+        /* a theme's section headers stay over their own stocks (Dec 29 2026: a sort on an added column piled them all on top) */
+        [...tb.children].filter((x) => x._secHead).forEach((sh) => { const fs = sorted.find((x) => x._sec === sh._secHead); if (fs) tb.insertBefore(sh, fs); });
       }
       markSort(t, spec);
     }

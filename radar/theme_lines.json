@@ -9,10 +9,10 @@
   },
   "Space": {
     "Launch": "RKLB FLY SPCX",
-    "Spacecraft & lunar": "MDA LUNR RDW VOYG",
-    "Satellite communications": "VSAT IRDM ASTS ECHO GSAT",
-    "Earth imaging": "PL BKSY",
-    "Space-based intelligence": "HAWK"
+    "Spacecraft & lunar": "MDA LUNR RDW VOYG YSS",
+    "Satellite communications": "VSAT ASTS ECHO GSAT TSAT",
+    "Earth imaging": "PL BKSY SATL",
+    "Space-based intelligence": "HAWK SPIR"
   },
   "Telecom": {
     "Carriers": "T VZ TMUS BCE RCI TU",

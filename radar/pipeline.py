@@ -106,7 +106,8 @@ T = [
  # Dec 4 2026 (the user: "2,3,4,6 accepted"): the government IT / defense services pack, each 0.61-0.75 with the rest
  ("Industrial Frontier", "Government IT & Defense Services", "ITA", "LDOS BAH CACI SAIC KBR PSN"),
  ("Industrial Frontier", "Defense Tech & Drones", "SHLD", "KTOS AVAV ONDS RCAT UMAC MRCY BBAI"),
- ("Industrial Frontier", "Space", "UFO ARKX", "SPCX RKLB ASTS PL LUNR FLY ECHO VSAT RDW IRDM BKSY VOYG MDA"),
+ # Dec 29 2026 (the user's ok): IRDM off, Rocket Lab bought it (closed Dec 17 2026, delisted)
+ ("Industrial Frontier", "Space", "UFO ARKX", "SPCX RKLB ASTS PL LUNR FLY ECHO VSAT RDW BKSY VOYG MDA"),
  ("Industrial Frontier", "Industrial Automation", "AIRR", "AME TKR GTES ROK EMR TEX"),
  ("Industrial Frontier", "Quantum Computing", "QTUM", "IONQ RGTI QBTS QUBT ARQQ INFQ QNT"),
  # Dec 3 2026: robotaxi and air-taxi stocks trading as one speculative pack (QS, SOUN moved with JOBY, left out)
