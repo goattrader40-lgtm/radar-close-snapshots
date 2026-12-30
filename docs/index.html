@@ -2802,7 +2802,7 @@ defCalc('industry_perf', {
     let lowHead = false;
     let offHead = false;
     DR_ALLOFF = nOff > 0 && nOff === rows.length;
-    let lastSub = null;
+    let lastSub = null, secN = 0;   /* secN: the section's place on the page; applyLay keeps it when an added column sorts */
     rows.forEach((r) => {
       if (nOff && !offHead && offRow(r)) {
         offHead = true;
@@ -2824,12 +2824,12 @@ defCalc('industry_perf', {
         if (su !== lastSub) {
           lastSub = su;
           const u = su >= 0 ? gk.subs[su] : null, cnt = rows.filter((x) => !lowRow(x) && ((roles.get(x.symbol) || {}).sub === undefined ? -2 : roles.get(x.symbol).sub) === su).length;
-          const tr = h('tr', 'tgr-subhead'); const td = h('td', '', (u ? u.name : 'Not ranked (no price history yet)') + ' · ' + cnt + (cnt === 1 ? ' stock' : ' stocks') + (u ? (u.lead ? ' · top leader ' + u.lead + (leadHid(u.lead) ? ' (below the volume limit, at the bottom)' : '') : ' · no top leader') : ''));
+          const tr = h('tr', 'tgr-subhead'); tr._secHead = ++secN; const td = h('td', '', (u ? u.name : 'Not ranked (no price history yet)') + ' · ' + cnt + (cnt === 1 ? ' stock' : ' stocks') + (u ? (u.lead ? ' · top leader ' + u.lead + (leadHid(u.lead) ? ' (below the volume limit, at the bottom)' : '') : ' · no top leader') : ''));
           td.colSpan = 14; tr.append(td); tb.append(tr);
         }
       }
       tb.append(stockRow(r, ['symbol', 'name', 'chg_1d', 'chg_1w', 'chg_1m', 'chg_3m', 'mcap_b', 'avg_vol_30d', 'rel_vol', 'q_rev_m', 'rev_growth', 'next_q_growth', 'ind', 'themes'], symMap, extSet, fits, low ? null : roles));
-      if (low) tb.lastElementChild._low = true;
+      if (low) tb.lastElementChild._low = true; else if (secN) tb.lastElementChild._sec = secN;
     });
     DR_ALLOFF = false;
     S.drShown = { name: S.sel.name, rows: rows.filter((r) => !lowRow(r)) };   /* for Download for TradingView */
@@ -8422,13 +8422,15 @@ defCalc('industry_perf', {
     if (spec && String(spec.key).startsWith('x:') && want.includes(spec.key)) {
       const rows = [...tb.children].filter((tr) => tr._sym);
       const val = (tr) => { const td = [...tr.children].find((x) => x._ck === spec.key); return td ? td._v : null; };
-      const sorted = rows.slice().sort((a, b) => (a._off || a._low ? 1 : 0) - (b._off || b._low ? 1 : 0) || (spec.dir > 0 ? cmp(val(a), val(b)) : cmp(val(b), val(a))));
+      const sorted = rows.slice().sort((a, b) => (a._off || a._low ? 1 : 0) - (b._off || b._low ? 1 : 0) || (a._sec || 0) - (b._sec || 0) || (spec.dir > 0 ? cmp(val(a), val(b)) : cmp(val(b), val(a))));
       if (sorted.some((r, i) => r !== rows[i])) {
         tb.append(...sorted);
         const oh = [...tb.children].find((x) => x._offHead), fo = sorted.find((x) => x._off);
         if (oh && fo) tb.insertBefore(oh, fo);
         const lh = [...tb.children].find((x) => x._lowHead), fl = sorted.find((x) => x._low);
         if (lh && fl) tb.insertBefore(lh, fl);
+        /* a theme's section headers stay over their own stocks (Dec 29 2026: a sort on an added column piled them all on top) */
+        [...tb.children].filter((x) => x._secHead).forEach((sh) => { const fs = sorted.find((x) => x._sec === sh._secHead); if (fs) tb.insertBefore(sh, fs); });
       }
       markSort(t, spec);
     }
