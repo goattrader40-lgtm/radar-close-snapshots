@@ -1278,7 +1278,16 @@ def flat_text(r):
         return f" · flat base: {ft['n']} touches of ${ft['lo']:.2f}-${ft['hi']:.2f} since {ft['since']}"
     md = lambda d: datetime.date.fromisoformat(d).strftime("%b %-d")
     top = max(float(ft["hi"]), float(r.get("gap_base_level") or 0))
-    return f" · flat base: {ft['n']} touches of ${float(ft['close_hi']):.2f}-${top:.2f} ({', '.join(md(d) for d in ft['dates'])})"
+    return (f" · flat base: {ft['n']} touches of ${float(ft['close_hi']):.2f}-${top:.2f} ({', '.join(md(d) for d in ft['dates'])})"
+            + (", higher lows " + ", ".join(f"${x:.2f}" for x in ft["lows"]) if ft.get("lows") else ""))
+
+
+def flat_name(r):
+    """the title's words: "ASCENDING TRIANGLE, flat base, 3 touches" when the lows under the zone rise (gap_base_flat lows:
+    the lowest low between two touches after a real pullback, each higher than the one before; the user, Dec 29-30 2026,
+    FRVO / LFTO / QNT), else "FLAT BASE, 3 touches" """
+    ft = r.get("gap_base_flat") or {}
+    return ("ASCENDING TRIANGLE, flat base, " if ft.get("lows") else "FLAT BASE, ") + f"{ft.get('n')} touches"
 
 
 def flat_zone(r, level, price):
@@ -1293,7 +1302,7 @@ def flat_zone(r, level, price):
     if not ft or not ft.get("n") or not level or not gl or abs(level / gl - 1) > 0.001:
         return "", ""
     top = max(float(ft["hi"]), float(gl))
-    return f"FLAT BASE, {ft['n']} touches · ", flat_text(r) + (f", the zone's top ${top:.2f} not cleared yet" if price <= top else "")
+    return flat_name(r) + " · ", flat_text(r) + (f" · the zone's top ${top:.2f} not cleared yet" if price <= top else "")
 
 
 def official_open(sym, day):
@@ -1410,7 +1419,7 @@ def find_list_breakout(live, doc, now=None):
             continue
         pat = r.get("gap_base_pattern") or "Base top"
         s200, e50 = r.get("sma200"), r.get("ema50")
-        out.append((f"{sym}:breakout", f"{sym} breakout: {pat}" + (f" · FLAT BASE, {r['gap_base_flat']['n']} touches" if flat_text(r) else ""),
+        out.append((f"{sym}:breakout", f"{sym} breakout: {pat}" + (" · " + flat_name(r) if flat_text(r) else ""),
                     f"${price:.2f} over the {'base top' if pat == 'Base top' else 'buy point'} ${gl:.2f}" + flat_text(r)
                     + f" · {chg:+.1f}% · vol {rv:.1f}x for the time of day · over the 5-min opening range high ${orh:.2f}"
                     + (" · a start day today" if r.get("sw") else f" · on {', '.join(r.get('lists') or ['your lists'])}")
@@ -1531,7 +1540,7 @@ def find_gob(live, doc, now=None):
         w_ = (doc.get("watch") or {}).get(sym) or (doc.get("ep_watch") or {}).get(sym)
         m1t, m1d = m1_tag(doc, sym, op, w_)
         rank = f" · theme {gtext(w_)}" if w_ and len(w_) > 16 and (w_[15] or w_[16] is not None) else ""
-        out.append((f"{sym}:gapbase", f"{sym} GAP OUT OF BASE" + (f" · FLAT BASE, {r['gap_base_flat']['n']} touches" if flat_text(r) else "") + m1t.replace(" · ", " · OPENED ", 1),
+        out.append((f"{sym}:gapbase", f"{sym} GAP OUT OF BASE" + (" · " + flat_name(r) if flat_text(r) else "") + m1t.replace(" · ", " · OPENED ", 1),
                     f"{base} · now ${price:.2f} ({chg:+.1f}%)" + tail + rank + m1d
                     + (f" · volume under {need:g}x: the 3-minute entry alert waits for {need:g}x" if rv < need else "")
                     + f" · the entry: over the 3-minute opening range high, the stop its low; out at 9:50 if the volume pace isn't {need:g}x",

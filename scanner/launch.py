@@ -4123,8 +4123,9 @@ def flat_touches(a, i, top, look=45, tol=1.5, need=3):
     area", "it means 3 touches to the zone". The base = the last `look` sessions since the stock last traded through the
     top (a high more than tol % over it). The ZONE = the base's highest close up to its highest high. A touch = a high that
     reaches the zone; days in a row in it are one touch (its highest high); the way down through the zone, right after it
-    traded through the top, is no touch. `need`+ touches -> dict(n, lo, hi, since, dates, close_hi), else None: lo / hi =
-    the lowest and highest touch high, dates = each touch's day, close_hi = the zone's bottom. A tag for the breakout
+    traded through the top, is no touch. `need`+ touches -> dict(n, lo, hi, since, dates, close_hi, lows), else None: lo / hi =
+    the lowest and highest touch high, dates = each touch's day, close_hi = the zone's bottom, lows = the rising lows of an
+    ascending triangle (below) or None. A tag for the breakout
     alerts only: it changes no buy point, no pattern name and no list.
     FRVO at the Dec 14 2026 close (buy point 13.20): zone 12.94 (Nov 11 close) - 13.28 (Nov 11 high); Nov 11, Dec 2-3 (13.20),
     Dec 14 (13.09) = 3, broken Dec 15. LFTO Dec 11 (27.10): zone 26.88-27.49; Nov 27, Dec 2, Dec 9, Dec 11 = 4, broken Dec
@@ -4155,8 +4156,24 @@ def flat_touches(a, i, top, look=45, tol=1.5, need=3):
     if len(runs) < need:
         return None
     t = [max(r_, key=lambda k: float(st.h[k])) for r_ in runs]
+    # higher lows under the zone = an ASCENDING TRIANGLE (the user, Dec 29-30 2026: "engine would check low between two
+    # touches and if low in between them higher then before 1st touch it would count as higher low"; "intermittent touches
+    # wouldnt be higher low, bigger pics should be"): the lowest low between two touches counts only after a real pullback,
+    # 1 ADR+ under the zone's bottom (LFTO Dec 10 2026: 25.70 between the Dec 9 and Dec 11 touches, 0.6 ADR under 26.88,
+    # one day: not a swing low). Each counted low higher than the one before, the first one higher than the lowest low of
+    # the base before the 1st touch. FRVO 7.64 (Nov 5) -> 8.40 (Nov 25) -> 11.28 (Dec 8); LFTO -> 22.99 (Dec 1) -> 24.22
+    # (Dec 4); QNT -> 46.26 (Dec 7) -> 47.78 (Dec 11). lows = those lows when they rise, else None
+    need_low = bot * (1 - _adr(st, i) / 100)
+    lows = [min(float(st.l[k]) for k in range(days[0], runs[0][0]))] if runs[0][0] > days[0] else []
+    n0 = len(lows)
+    for r1, r2_ in zip(runs, runs[1:]):
+        if r2_[0] - r1[-1] > 1:
+            m = min(float(st.l[k]) for k in range(r1[-1] + 1, r2_[0]))
+            if m <= need_low:
+                lows.append(m)
+    rising = len(lows) - n0 >= 1 and len(lows) >= 2 and all(y > x for x, y in zip(lows, lows[1:]))
     return dict(n=len(t), lo=fnum(min(float(st.h[k]) for k in t)), hi=fnum(max(float(st.h[k]) for k in t)), since=st.dates[t[0]],
-                dates=[st.dates[k] for k in t], close_hi=fnum(bot))
+                dates=[st.dates[k] for k in t], close_hi=fnum(bot), lows=[fnum(x) for x in lows] if rising else None)
 
 
 def flat_top(a, i, look=None):
