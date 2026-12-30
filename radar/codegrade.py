@@ -8,7 +8,8 @@ Two layers, then one combined grade:
 
   NEWS  (the user's A / B / C / F definitions, made measurable; filings accepted since the last close at 4 PM ET up
         to the grading time, so nothing after the open counts)
-        gap-ups   F  an offering / ATM / shelf takedown (424B, S-1, S-3, F-1, F-3, 8-K 3.02), a delisting notice (3.01),
+        gap-ups   F  an offering / ATM / shelf takedown (424B, S-1, S-3, F-1, F-3, 8-K 3.02; not when the new shares are
+                     sold above the last close: dilution_terms, SHAZ Dec 30 2026), a delisting notice (3.01),
                      a reverse split, going concern
                   A  earnings: beat (or no estimate) + guidance raised or above the street + revenue growth 20%+ or
                      3+ points faster than last quarter; a signed takeover of the company; an FDA approval;
@@ -414,7 +415,14 @@ def _num(x):
     return float(x)
 
 
-def dilution_terms(docs, close=None, mcap=None):
+def is_resale(f, t):
+    """a prospectus under which holders sell shares they already have: no new shares, no money to the company (FA Nov 12, SHAZ
+    Dec 21 2026); an 8-K 3.02 is always the company's own issue"""
+    return f["form"].startswith(("424B", "S-", "F-")) and (f["form"] == "424B7" or bool(RESALE.search(t[:20000]))) and \
+        not re.search(r"\bwe are (?:offering|selling) (?!stock|share)|(?:offered|sold|sale) by us\b", t[:20000], re.I)
+
+
+def dilution_terms(docs, close=None, mcap=None, resale=False):
     """the offering's own papers -> {shares, price, raised, warrant, vs_close (%), more_shares (%), above, resale, text}. price
     = the lowest sale price per share / unit found (pre-funded ones cost the same less a cent); above = every sale price is over the
     last close; None where the papers don't say"""
@@ -438,36 +446,41 @@ def dilution_terms(docs, close=None, mcap=None):
         raised = shares * price
     if raised is None and not shares:                   # a title only: "... US$330 Million ..."
         raised = money_first(t[:400]) or None
-    w = [_num(m.group(1)) for m in WARRANT_PX.finditer(t)] if re.search(r"warrant", t, re.I) else []
+    # a warrant's price, not a stock option's ("options ... at a weighted-average exercise price of $7.37": LFST Nov 9 2026)
+    w = [_num(m.group(1)) for m in WARRANT_PX.finditer(t) if (lambda c: re.search(r"warrant", c, re.I) and not re.search(r"\boptions?\b|weighted|incentive", c, re.I))(t[max(0, m.start() - 160):m.end() + 30])]
     w = next((x for x in w if lo <= x <= hi * 4), None)
-    resale = bool(RESALE.search(t[:12000])) and not price
     had = mcap * 1e9 / close if mcap and close else None
     more = 100 * shares / had if shares and had else None
     if more is not None and more > 1000:                # a misread count: say nothing rather than a wrong size
         shares = more = None
+    if raised is not None and not price and mcap and raised > 0.6 * mcap * 1e9:
+        raised = None                                   # not this sale's money (GME Dec 11 2026: "$15.13B", over its market cap)
     vs = 100 * (price / close - 1) if price and close else None
+    same = vs is not None and abs(vs) < 0.5             # the quoted close itself (a fee table, "an assumed price of"): not over it
     big = lambda v: f"${v / 1e9:.2f}B" if v >= 1e9 else f"${v / 1e6:,.0f}M" if v >= 1e6 else f"${v:,.0f}"
     cn = lambda v: f"{v / 1e6:.2f}M" if v >= 1e6 else f"{v / 1e3:,.0f}K"
     bits = []
     if shares or price:
-        bits.append(((cn(shares) + (" shares for resale by holders" if resale else " new shares")) if shares else "new shares") +
-                    (f" at ${price:,.2f}" if price else "") + (f" ({abs(vs):.0f}% {'above' if vs > 0 else 'below'} the ${close:,.2f} close)" if vs is not None else ""))
-    if raised:
+        bits.append(((cn(shares) + (" shares holders may resell, no new shares" if resale else " new shares")) if shares else "new shares") +
+                    ("" if resale or not price else f" at about the ${close:,.2f} close" if same else f" at ${price:,.2f}") + (f" ({abs(vs):.0f}% {'above' if vs > 0 else 'below'} the ${close:,.2f} close)" if vs is not None and not same and not resale else ""))
+    elif resale:
+        bits.append("shares holders may resell, no new shares")
+    if raised and not resale:
         bits.append(big(raised) + ("" if more is not None or not mcap else f" = {raised / (mcap * 1e9) * 100:.0f}% of the market cap"))
     if more is not None:
         bits.append(f"about {more:.0f}% {'of the shares' if resale else 'more shares'}" if more >= 1 else "under 1% more shares")
-    if w:
+    if w and not resale:
         bits.append(f"plus warrants at ${w:,.2f}")
-    if not price:
+    if not price and not resale:
         bits.append("sale price not found in the filing")
     return {"shares": round(shares) if shares else None, "price": price, "raised": round(raised) if raised else None, "warrant": w,
             "vs_close": round(vs, 1) if vs is not None else None, "more_shares": round(more, 1) if more is not None else None,
-            "above": bool(px and close and price > close), "resale": resale, "text": " · ".join(bits)}
+            "above": bool(price and close and not same and not resale and price > close), "resale": resale, "text": " · ".join(bits)}
 
 
 def dil_short(d):
     """the size in a few words, for the front of a reason: alerts cut a long one"""
-    return f"⚠ dilution, about {d['more_shares']:.0f}% more shares" if d.get("more_shares") and d["more_shares"] >= 1 else "⚠ dilution"
+    return f"⚠ dilution, about {d['more_shares']:.0f}% more shares" if not d.get("resale") and d.get("more_shares") and d["more_shares"] >= 1 else "⚠ dilution"
 
 
 def full_reason(nw):
@@ -502,10 +515,13 @@ def classify(fs, texts, direction, mcap, e=None, close=None, odocs=None, no_dil=
         flags.append("dilution: " + ", ".join(sorted({f["form"] for f in offer})) if offer else "dilution: an offering in the release")
         by_head = [f for f in fs if f not in offer and re.search(OFFER_HEAD, texts.get(f["acc"], ("", ""))[1][:700], re.I)]
         own = [f["acc"] for f in offer + by_head]
-        dil = dilution_terms([x for a in own for x in (texts.get(a, ("", ""))[1], (odocs or {}).get(a, "")) if x] or [head], close, mcap)
+        docs = lambda a: [x for x in (texts.get(a, ("", ""))[1], (odocs or {}).get(a, "")) if x]
+        held = [f["acc"] for f in offer if is_resale(f, " ".join(docs(f["acc"])))]      # holders reselling: named as such, unless a new issue is there too
+        new = [a for a in own if a not in held]
+        dil = dilution_terms([x for a in (new or own) for x in docs(a)] or [head], close, mcap, resale=bool(own) and not new)
         # each offering has to be sold over the close: one without a price keeps the F
-        each = [dilution_terms([x for x in (texts.get(f["acc"], ("", ""))[1], (odocs or {}).get(f["acc"], "")) if x], close, mcap)["above"] for f in offer + by_head]
-        dil["above"] = bool(each) and all(each) and dil["above"]
+        each = [dilution_terms(docs(a), close, mcap)["above"] for a in new]
+        dil["above"] = bool(each) and not held and all(each) and dil["above"]
         out["dil"] = dil
     if re.search(r"reverse (?:stock )?split", head, re.I):
         flags.append("reverse split")
