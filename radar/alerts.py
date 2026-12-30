@@ -1079,6 +1079,11 @@ def find_start(live, doc, now, sent=()):
         # differentiate it"): back over the 21 EMA within 20 sessions after its last start day failed, no downtrend needed
         # (launch.json start_watch [9]: "2026-11-09, failed 2026-11-20"; LSCC Nov 30 2026)
         rc = w[9] if len(w) > 9 else None
+        # a WAITED START (the user, Dec 29-30 2026, UTI Dec 14: "how come 14th december we missed", "we need fix so we dont miss
+        # days like that", "we still have to volume"): the stock closed back over its 21 EMA after a downtrend on w[11], a
+        # quiet day, and has closed over it since with no start day; today is its strong day. The same volume, move, red
+        # candle, opening range, top-half and 52-week-low tests as any start day (scanner/launch.py waited_start)
+        wt = w[11] if len(w) > 11 else None
         # up 1 ADR+, or up 4%+ with 0.8 ADR+ (the user, Nov 15 2026: ZETA Nov 9, TTEK Oct 15; the rules come with launch.json)
         move = chg >= R.get("start_adr", 1) * adr or ("start_pct" in R and chg >= max(R["start_pct"], R.get("start_pct_adr", 0.8) * adr))
         # a reclaim start needs 1x+ volume (reclaim_rv, the user Dec 3 2026), a regular start 0.8x+. The volume is your START
@@ -1114,7 +1119,11 @@ def find_start(live, doc, now, sent=()):
         conf = (f"over the 50 EMA ${e50:.2f} too" if price > e50 else f"still under the 50 EMA ${e50:.2f}: the close over it is the confirmation")
         if rc:
             tag += f" · RECLAIM START: its start day {rc.replace(', failed', ' failed')}"
-        out.append((f"{sym}:start", f"{sym} RECLAIM START: back over its 21 EMA after a failed start" if rc else f"{sym} START DAY: over its 21 EMA after a downtrend",
+        if wt:
+            tag += f" · WAITED START: back over its 21 EMA since {datetime.date.fromisoformat(wt).strftime('%b %-d')} after a downtrend, this is its first strong day"
+        out.append((f"{sym}:start", f"{sym} RECLAIM START: back over its 21 EMA after a failed start" if rc
+                    else f"{sym} START DAY: the strong day after its turn of {datetime.date.fromisoformat(wt).strftime('%b %-d')}" if wt
+                    else f"{sym} START DAY: over its 21 EMA after a downtrend",
                     f"{chg:+.1f}% ({chg / adr:.1f} ADR) · vol {rv:.1f}x for the time of day{' (light volume, under 1x)' if rv < 1 else ''} · ${price:.2f} over the 21 EMA ${e21:.2f} (the last close's), "
                     f"{conf} · over the 5-min opening range high ${orh:.2f} · stop: today's low ${low:.2f} ({100 * (price / low - 1) / adr:.1f} ADR)"
                     + (f" · over the red candle's high ${red:.2f}" if red else "")

@@ -217,6 +217,9 @@ L = dict(off_200=2, bo_adr=0, bo_rv=1, leg_adr=1.25, flag_adr_min=1.25, flag_adr
          #   movement"; RKLB Nov 9 closed 58.86 over the Nov 5 candle's high 50.83). The confirmation = the first close over the 50
          #   EMA after it (RKLB Nov 10)
          start_down=6, start_down_look=10, start_first=20,
+         # start_wait: how many sessions a turn (the close back over the 21 EMA after a downtrend) waits for its strong day
+         # (Arr.waited_start; the user, Dec 29-30 2026, UTI: the turn Dec 8, the start day Dec 14, 4 sessions on)
+         start_wait=10,
          # reclaim_rv: the volume a RECLAIM START needs (the user, Dec 3 2026: "we just go with your option": 1x+; 2 years, 345
          # reclaim starts: 0.8-1x ran 20%+ in 20 days 20% / failed in 5 days 41%, 1-2x 22% / 37%, 2x+ 34% / 36%; normal start
          # days 25% / 35%). LSCC Nov 30 2026 at 1.2x stays a reclaim start
@@ -556,10 +559,11 @@ class Arr:
             return bool(self.liquid[i] or self.heavy_low[i])
         return bool((self.liq_noadr[i] or self.heavy_noadr[i]) and self.adr_hi[i] >= (min(x, self.adr_min) if self.big else x))
 
-    def start_base(self, i):
+    def start_base(self, i, prev=True):
         """the start day's own tests but "after a downtrend" (start_down): liquid, the volume, the day before under the 21 or the
-        50 EMA, the close over the 21 EMA, no violent red candle in the way, 30% over the 52-week low, the move"""
-        key = ("b", i)
+        50 EMA, the close over the 21 EMA, no violent red candle in the way, 30% over the 52-week low, the move.
+        prev=False leaves out the day-before test: the strong day of a WAITED START (waited_start)"""
+        key = ("b", i) if prev else ("b", i, prev)
         sr = self._sr_l if LIST_RULE[0] else self._sr
         if key in sr:
             return sr[key]
@@ -572,7 +576,7 @@ class Arr:
         hc = int(L.get("list_start_hc") or 0) if LIST_RULE[0] else 0
         chg_min = float(L.get("list_start_chg") or 0) if LIST_RULE[0] else 0      # your day-change number (Dec 25 2026)
         ok = bool((not chg_min or self.chg[i] >= chg_min) and i >= max(self.start, n + 2) and self.list_liquid(i) and self.rv_start[i] >= rv_min
-                  and (c[i - 1] < self.e21[i - 1] or c[i - 1] < self.e50[i - 1]) and c[i] > self.e21[i]
+                  and (not prev or c[i - 1] < self.e21[i - 1] or c[i - 1] < self.e50[i - 1]) and c[i] > self.e21[i]
                   and (not hc or (i >= hc and c[i] > c[i - hc:i].max()))
                   and not self.red_inside(i)
                   # your 30% rule holds for a start day too (the user, Nov 15 2026: "30% rule is the point, we are not interested
@@ -586,6 +590,55 @@ class Arr:
                   # 1 ADR rule stays; a stock moving 8% a day still needs +6.4%)
                   and ((self.start_move(i) and self.clpos[i] >= L["min_clpos"])
                        or (self.chg[i] >= L["gap_keep"] * self.gap[i] and self.gap[i] >= L["start_gap"] and st.o[i] > self.e21[i])))
+        sr[key] = ok
+        return ok
+
+    def start_turn(self, k):
+        """the TURN, whatever its strength: the close back over the 21 EMA after a downtrend. The start day's own "where"
+        tests without its "how strong" ones: 6+ of the 10 closes before under the 21 EMA with the 21 EMA falling
+        (start_down), the day before under the 21 or the 50 EMA, the close over the 21 EMA; liquid. UTI Dec 8 2026: 21.39
+        over the 21 EMA 20.38 after 9 of 10 closes under it"""
+        c = self.st.c
+        return bool(k >= max(self.start, L["start_down_look"] + 2) and self.list_liquid(k) and self.start_down(k)
+                    and (c[k - 1] < self.e21[k - 1] or c[k - 1] < self.e50[k - 1]) and c[k] > self.e21[k])
+
+    def waiting_of(self, i):
+        """the bar of the turn the stock is still waiting on at the close of bar i (i may be the last bar: for tomorrow), else
+        None: a start_turn day in the last start_wait sessions, bar i included, with every close since over the 21 EMA
+        (a close back under it ends the wait: the next strong day is then a start day the old way) and no start day of any
+        kind since. The earliest turn of that unbroken run"""
+        c = self.st.c
+        kk = None
+        for k in range(i, max(self.start, 1, i - L["start_wait"]), -1):
+            if not c[k] > self.e21[k]:
+                break
+            if self.start_turn(k):
+                kk = k
+        if kk is None or any(self.start_day(m) or self.reclaim_start(m) or self.waited_start(m) for m in range(kk, i + 1)):
+            return None
+        return kk
+
+    def waited_start(self, i):
+        """a WAITED START (the user, Dec 29-30 2026, UTI Dec 14: "how come 14th december we missed", "we need fix so we dont miss
+        days like that", "we still have to volume"). The rule asked for the turn and the strength on the SAME day: a stock
+        that closed back over its 21 EMA on a quiet day was past the turn when its strong day came (the day before no
+        longer under an EMA, the 10 closes before no longer a downtrend) and never got a start day. Now the turn waits:
+        day i is the start day when a turn (start_turn) is behind it, in the last start_wait sessions with every close
+        since over the 21 EMA and no start day since, and day i itself passes every "how strong" test of a start day: the
+        volume, the move (1 ADR+, or 4%+ with 0.8 ADR+) in the top half of the day, the close over the 21 EMA, the %
+        over the 52-week low, no violent red candle in the way (your START DAYS numbers while that list is read).
+        UTI: the turn Dec 8 2026 (+6.3% on 1.0x, 25% over its low 17.14: under the rule's 30%, and under the user's 1.2x
+        volume box); Dec 9 +0.7%, Dec 10 -2.0%, Dec 11 +3.9% are no start; Dec 14 +13.3% (1.75 ADR) on 1.46x closed 24.86,
+        45% over the low, over the 21 / 50 EMA 21.05 / 21.51 = the start day.
+        Only for the Start days table and the START DAY alert, as the reclaim start: Launches read start_day alone"""
+        key = ("ws", i)
+        sr = self._sr_l if LIST_RULE[0] else self._sr
+        if key in sr:
+            return sr[key]
+        sr[key] = False
+        ok = False
+        if i >= 2 and self.start_base(i, prev=False) and not self.start_day(i) and not self.reclaim_start(i):
+            ok = self.waiting_of(i - 1) is not None
         sr[key] = ok
         return ok
 
@@ -1914,13 +1967,25 @@ def start_watch_of(a, i):
     tomorrow cannot be one: [21 EMA, 50 EMA, ADR %, the high a violent red candle of the last 5 sessions leaves to clear (0 = none),
     under the 200 SMA, lower highs of a reset (0 = none), the last lower high, the first start (False: only the reset start alerts),
     the RECLAIM START's failed start "2026-11-09, failed 2026-11-20" (None: a start after a downtrend), the highest close of
-    the last list_start_hc sessions, today's included (None: no such number saved; the user, Dec 25 2026)]"""
+    the last list_start_hc sessions, today's included (None: no such number saved; the user, Dec 25 2026), and for a WAITED
+    START only: the day of its waiting turn "2026-12-08" (Dec 29-30 2026, UTI)]"""
     st = a.st
     c = st.c
     n = L["start_down_look"]
+    hc = int(L.get("list_start_hc") or 0) if LIST_RULE[0] else 0
+    # a WAITED START tomorrow (the user, Dec 29-30 2026, UTI Dec 14): a turn is still waiting at today's close (waiting_of:
+    # the close back over the 21 EMA after a downtrend, every close since over it, no start day since). Tomorrow needs the
+    # alert's usual tests (over the 21 EMA, the move, the volume, the red candle's high, the % over the low at the live
+    # price); the day before under an EMA and the downtrend are not asked again. [11] = the turn's day. Before the other
+    # ways: such a stock may have closed over both EMAs (UTI Dec 11 2026: 21.94 over 20.67 and 21.38)
+    if i >= max(a.start, n + 2) and a.list_liquid(i):
+        wk = a.waiting_of(i)
+        if wk is not None:
+            red = max([st.h[d] for d in range(max(1, i + 1 - L["red_look"]), i + 1) if a.chg[d] <= -L["red_adr"] * _adr(st, d)], default=0)
+            return [fnum(a.e21[i]), fnum(a.e50[i]), fnum(_adr(st, i), 1), fnum(red), bool(c[i] <= a.s200[i]), 0, None, True, None,
+                    fnum(c[max(0, i - hc + 1):i + 1].max()) if hc else None, st.dates[wk]]
     if i < max(a.start, n + 2) or not a.list_liquid(i) or not (c[i] < a.e21[i] or c[i] < a.e50[i]):
         return None
-    hc = int(L.get("list_start_hc") or 0) if LIST_RULE[0] else 0
     rc = None
     if sum(1 for k in range(i - n + 1, i + 1) if c[k] < a.e21[k]) < L["start_down"] or not a.e21[i] < a.e21[i - n]:
         # no downtrend: a RECLAIM START tomorrow (the user, Dec 3 2026, option A): today closed under the 21 EMA within
@@ -3135,12 +3200,19 @@ def reclaim_of(a, k):
 
 
 @list_rule
+def waited_of(a, k):
+    """for the START DAYS table: the bar of the waiting turn when the list's start day k is a WAITED START, else None"""
+    return a.waiting_of(k - 1) if k >= 1 and not a.start_day(k) and not a.reclaim_start(k) and a.waited_start(k) else None
+
+
+@list_rule
 def newest_start(a, i):
     """the bar of the stock's NEWEST start day if it still holds at bar i (the Start days list's rule: start_listed), else
     None; an older start day does not come back when a newer one fails (the user, Nov 16 2026)"""
     lo = max(a.start, i - L["start_list_days"]) if L["start_list_days"] else a.start
     # a RECLAIM START counts as the newest start too (the user, Dec 3 2026, LSCC Nov 30: option A)
-    k = next((m for m in range(i, lo, -1) if a.start_day(m) or a.reclaim_start(m)), None)
+    # and a WAITED START (the user, Dec 29-30 2026, UTI Dec 14)
+    k = next((m for m in range(i, lo, -1) if a.start_day(m) or a.reclaim_start(m) or a.waited_start(m)), None)
     if k is not None and a.st.dates[k] < L["start_from"]:
         # the 0.8x volume rule (Dec 1 2026) can make an October day on 0.8-1x the stock's first start, before the table's own
         # first date: the start day the table showed under the 1x rule then stays (PENN Nov 2 2026, XMTR Nov 3 2026)
@@ -4590,6 +4662,9 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
         # differentiate it"): the failed start it follows, for the status on the page
         f_ = reclaim_of(a, k)
         d.update(reclaim=bool(f_), reclaim_of=st.dates[f_[0]] if f_ else None, reclaim_failed=st.dates[f_[1]] if f_ else None)
+        # a WAITED START (the user, Dec 29-30 2026, UTI Dec 14): the day of its turn, the quiet close back over the 21 EMA
+        w0_ = waited_of(a, k)
+        d.update(waited=w0_ is not None, waited_of=st.dates[w0_] if w0_ is not None else None)
         cf = next((m for m in range(k, i + 1) if st.c[m] > a.e50[m]), None)      # the confirmation: the first close over the 50 EMA
         d.update(confirmed=st.dates[cf] if cf is not None else None, over_50ema=bool(st.c[k] > a.e50[k]))
         d["resistance"] = resistance(a, i)             # for the Resistance column you can add on this table
@@ -4603,7 +4678,7 @@ def daily(A, groups, GS, cal, S, out_path, news=None, earnings=None, picks=None,
             continue
         w_ = start_watch_of(a, i)
         if w_:
-            start_watch[s] = w_[:8] + [run.tv_symbol(s, a.st.exchange)] + w_[8:]    # [9] = the reclaim start's failed start, [10] = your highest-close level (radar/alerts.py find_start)
+            start_watch[s] = w_[:8] + [run.tv_symbol(s, a.st.exchange)] + w_[8:]    # [9] = the reclaim start's failed start, [10] = your highest-close level, [11] = a waited start's turn day (radar/alerts.py find_start)
     # the falling ranges a list stock (on the list or off it, waiting) could break tomorrow, for the phone alert
     range_watch = {}
     for s in {r["symbol"] for r in rows} | {x[0] for x in off_watch}:
