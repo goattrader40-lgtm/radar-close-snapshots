@@ -164,6 +164,20 @@ alone.
   triangles; 12 armed for a triangle touch alert on Dec 30 (ENOV, AVAV, CHWY, MBX, NAVN, MRNA, SYRE, ERAS, GH, KD...).
   The picks rebuild keeps the evening's list rows (gob_watch, 279) and 3-SETUPS rows (90): those still have the old
   count and words and no zone until Wed Dec 30's evening build (their first touch alerts: Thu Dec 31).
+- **NOTED, nothing built (the user, on QNT's "BREAKOUT of its falling range" alerts of Dec 15 and Dec 17: "thats non
+  sense.doesnt make sense at all", "keep this noted")**: the falling line ran from the Aug 12 2026 high $72.40 through
+  the Dec 9 high $56.68, a swing high only 4 sessions old inside the new base (scanner/launch.py range_line: the top of
+  the last 90 sessions through the latest lower swing high no close has cleared), $55.92 on Dec 15 (high $58.73, closed
+  $54.40: not confirmed), $55.54 on Dec 17 (closed $58.24: the rule's breakout). By then QNT had run from $27.11 (Nov 20)
+  to $62.61 (Dec 4, 9% over the line) with higher lows: the user's ascending triangle, not a falling range. Claude's
+  view, told: the falling-range alert should stay quiet once the stock has left the range; before any change, check
+  how many past falling-range alerts were like QNT so INTC / OKTA / COHR keep theirs. Offered, no go yet.
+- **Asked, no change: "was $qmco anywhere in our lsits that it does get alerted on its buy points?"** On no list until
+  Dec 18 (2-POOL, momentum; 1-UPDAY Dec 29), so its Dec 17 breakout (+17.4% on 1.5x, $15.94 -> $18.71) had no alert;
+  never on Launches or 3-SETUPS. As a list stock its only buy point in the engine is the base top $35.65 (Oct 5), 60%
+  over the price ("In the base, day 59, 43% under the top"): no nearer level (Dec 21 high $20.48, Dec 24 high $21.80),
+  so no buy-point alert could fire. Its one alert: Dec 29 10:04 MORNING BREAKOUT +8.7% at $22.00 (cleared its 1-month
+  $20.86-$21.80). Since the waited start it is on START DAYS (start day Dec 17, turn Dec 11).
 - **Open / first to check (the waited start)**: Wed Dec 30: the first "START DAY: the strong day after its turn of ..."
   alerts (77 stocks waiting; how many fire, and whether 62 more watched stocks make it noisy); Wed evening's build:
   which waited starts come onto 3-SETUPS (UTI, under its 200 SMA) and whether UTI's retest alerts then read as in the
@@ -689,6 +703,9 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- NOTED (the user, Dec 30 2026, QNT Dec 15 / 17: "thats non sense", "keep this noted"): the falling-range alert on a stock
+  that has already left its range (the line through a swing high 4 sessions old); check the past alerts first, no go
+  yet ["Radar: flat zone breakout, FRVO Dec 15 (Dec 29)", above].
 - The WAITED START (live Dec 29 2026: a quiet turn waits up to 10 sessions for its strong day; UTI Dec 14): first live
   alerts Wed Dec 30, the names it gives 3-SETUPS from Wed's evening build, the wait's length (10, Claude's number)
   ["Radar: flat zone breakout, FRVO Dec 15 (Dec 29)", above].
