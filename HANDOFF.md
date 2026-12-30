@@ -69,7 +69,9 @@ alone.
   #87/124), the same 172 launches. Side effects: TSAT counts among the satellite stocks for the tags, ASTS Mid level ->
   Laggard; RKLB's launch-day group rank #82 -> #89, MPWR and ARXS one place. Playwright on all 125 themes, main's page vs the
   new one: the same lists above the new line, 0 page errors. No replay and no 2-year check (no pattern, buy point or alert).
-- **Checked live**: not yet (radar-day `daily`, then picks.yml, were running when this was written).
+- **Checked live (Tue Dec 29 about 8:55 PM ET)**: radar-day `daily` (build of the Dec 29 close) and picks.yml succeeded; the live
+  page's code on the live data: Space with "Below the volume limit · 5 stocks" (BKSY TSAT YSS SPIR SATL), IRDM gone, the
+  headers over their own stocks on a Group rank sort, 125 themes, 0 page errors.
 - **radar-tools queue**: this session's dispatch cancelled another session's waiting job (`launchdry FRVO`, branch
   claude/funny-wright-m1hwj7): it needs a rerun there. Check that nothing is waiting before a dispatch (gh api
   actions/workflows/radar-tools.yml/runs), above all when two sessions work the same day.
