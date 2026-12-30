@@ -52,6 +52,75 @@ Claude starts asking again about agreed things or gets them wrong. The 8:45 AM g
 alone.
 
 
+## Status at the end of the session "Radar: flat zone breakout, FRVO Dec 15 (Dec 29)" (Tue Dec 29 2026; session_01PkbDanFn3kzATJACFqPtaj)
+
+- **Asked** (a FRVO chart, the blue zone $12.94-$13.28): "Do we have in our portal that breakout of flat zone ... where it
+  already touched the zone 3 times and when it does breakout it does mention it, as it was supposed to be on December
+  15th?" Answer: yes, Dec 15 9:35 "FRVO C breakout: Inner base" ($13.24 over $13.20) and 9:45 "FRVO FLAT TOP BREAKOUT
+  $13.36" (band $12.94-$13.28, 3 tries Nov 11, Dec 3, Dec 14, the Oct 12 wick $13.84 left out); but the 9:35 alert did not
+  say flat base, and the FLAT TOP alert only exists for the lone-wick case.
+- **LIVE (the user: "go live"; Tue Dec 29 about 9:35 PM ET; main a7ce1ac; built on the session branch
+  claude/funny-wright-m1hwj7; picks.yml run after it). Words, voice and one new heads-up: no buy point, no list, no
+  Launches read changes** (`tools/replay.py --regress` reads the same as main before it):
+  1. **The zone and the touches, the user's rule** ("zone means highest close and highest high area", "zone needs to be
+     formed then, 2 more touches in that zone area", "it means 3 touches to the zone"): scanner/launch.py flat_touches.
+     The base = the last 45 sessions since the stock last traded more than 1.5% over its base high; the zone = the
+     base's highest close up to its highest high; a touch = a high that reaches the zone, days in a row = one touch;
+     3+ = FLAT BASE. Before, a touch was a high within 1.5% of the base high (QNT had none): that old count now lives
+     only in flat_touches_near, for the status read "flat-top base (an ascending triangle)" (SIBN Dec 2), unchanged.
+     FRVO Dec 14 close: zone $12.94-$13.28, Nov 11, Dec 3, Dec 14, broken Dec 15. LFTO Dec 11: $26.88-$27.49, Nov 27,
+     Dec 2, Dec 9, Dec 11, broken Dec 14. QNT Dec 16: $56.15 (Dec 3 close) - $62.61 (Dec 4 high), Dec 3-4, Dec 9, Dec 15;
+     at the Dec 17 close $58.24-$62.61 (Dec 4, Dec 15, Dec 17), broken Dec 18. COHR Nov 30 (the Dec 1 example): 4, the
+     same days.
+  2. **ASCENDING TRIANGLE = a flat base with higher lows** (the user: "engine would check low between two touches and if
+     low in between them higher then before 1st touch it would count as higher low", "intermittent touches wouldnt be
+     higher low, bigger pics should be"): the lowest low between two touches counts only after a real pullback, 1 ADR+
+     under the zone's bottom (the 1 ADR is Claude's number, the user: "makes sense"; LFTO Dec 10 $25.70, 0.6 ADR, one
+     day: not counted); each counted low higher than the one before, the first higher than the base's lowest low
+     before the 1st touch. FRVO $7.64, $8.40, $11.28; LFTO $13.96, $22.99, $24.22; QNT $27.11, $46.26, $47.78; COHR
+     Nov 30: not rising = FLAT BASE.
+  3. **The tag in front of every breakout alert** (the user: "so i know its important alert"): radar/alerts.py flat_zone /
+     flat_name / flat_text and the page's flatZone / flatName / flatTxt. "FRVO C breakout: ASCENDING TRIANGLE, flat
+     base, 3 touches · Inner base (last 20 days)" (or "FLAT BASE, 3 touches"), text "flat base: 3 touches of
+     $12.94-$13.28 (Nov 11, Dec 3, Dec 14), higher lows $7.64, $8.40, $11.28", and "the zone's top $13.28 not cleared
+     yet" while the price is over the buy point but inside the zone (FRVO Dec 15 9:35 at $13.24). Only when the buy
+     point is the base high the touches were counted on (not a flag line or a pop). The gap out of base and list-stock
+     breakout alerts carry the same name and zone words. Voice: "Ascending triangle breakout, 3 touches, F R V O,
+     volume 1.3 times"; inside the zone "Ascending triangle, 3 touches, top not cleared, ...".
+  4. **New heads-up: "QNT ASCENDING TRIANGLE: 3rd touch"** (the user, QNT Dec 15 / 17: "i want that alert starting from
+     3rd touch...its not falling range..its ascending triangle"; key ztouch, radar/alerts.py find_flat_touch; the
+     evening build saves the zone from 2 touches on as flat_watch): the 3rd and every later touch, the last session no
+     touch day, the price in the zone (over the top is the breakout), from 9:35, ADR 4%+, Launches / 3-SETUPS / list
+     stocks, once a day, no volume or opening-range rule. **Only ascending triangles** (the user: "accept your
+     proposal"): counted on the real December lists (the evening files Dec 1-28, 19 sessions, Yahoo daily bars): both
+     kinds 175 = 9.2 a day (max 29 on Dec 18), triangles 64 = 3.4 a day, traded over the top within 5 sessions 70%
+     (flat only 63%), closed over it 55% (43%). FRVO Dec 14 (3rd); LFTO Dec 4 (3rd) and Dec 8 (4th), the zone then
+     $26.21-$27.10; QNT Dec 15 (3rd), Dec 17 (4th). Shown in Heads-ups; voice "Ascending triangle, 3rd touch, Q N T".
+  rules/make_rules.py has two new rows (the count + tag, the touch alert); no 2-year check (words and a heads-up; the
+  count above was the check).
+- **Answered with no change**: LFTO had no alert on Dec 14 = the END OF CYCLE hold-back fixed Dec 26. QNT's breakout
+  day by the zone rule is Dec 18 (over $62.61), not Dec 17 (high $58.47, closed $58.24 inside the zone). The count can
+  drop when a new highest close lifts the zone's bottom (QNT: 4 touches on Dec 17, "3 touches" in the Dec 18 alert):
+  asked "do you want a touch to stay counted", no answer. The "BREAKOUT of its falling range" alerts QNT got Dec 15 /
+  17 (line from the Aug 12 high $72.40) are a separate rule, not touched; the user: "its not falling range".
+- **How the user wanted it told (this session)**: the code's own measures (1.5%, quarter ADR, the wick) next to their
+  definition confused them ("you confusing me", "I was clear"): answer with their zone first, the code's difference in
+  one line after.
+- **Checked after the go live** (picks.yml run 52663829212, main 06452cb, launch.json of the Dec 29 close): the 168
+  Launches rows carry the new fields: 65 with a zone (2+ touches), 27 with the flat tag (3+), 15 of them ascending
+  triangles; 12 armed for a triangle touch alert on Dec 30 (ENOV, AVAV, CHWY, MBX, NAVN, MRNA, SYRE, ERAS, GH, KD...).
+  The picks rebuild keeps the evening's list rows (gob_watch, 279) and 3-SETUPS rows (90): those still have the old
+  count and words and no zone until Wed Dec 30's evening build (their first touch alerts: Thu Dec 31).
+- **Open / first to check**: Wed Dec 30: the first "ASCENDING TRIANGLE: Nth touch" heads-ups (Launches rows only that
+  day) and whether the page reads them out (the voice line was not tested live); the first breakout alert with the
+  tag. Wed evening's build: flat_watch on the list rows and the 3-SETUPS rows. Not checked: POWL (the other Dec 1 example; its bars did not load). tools/expected_reads.txt differs from main
+  on 43 lines already before this session ("Tight at the base top" wording and others; the user: "tight at the base
+  is good thing"): to rewrite once the user agrees the reads. A cap on the zone's width (QNT's was 10%) was mentioned,
+  not asked for.
+- **State** (Tue Dec 29 2026, about 9:45 PM ET, the market closed): main 06452cb + this note; the session branch
+  claude/funny-wright-m1hwj7 = main. Test only: nothing. No new agreed reads: tools/examples.txt and
+  tools/expected_reads.txt untouched.
+
 ## Status at the end of the session "Radar: missing space stocks (Dec 29)" (Tue Dec 29 2026; session_01PkbDamepM6aXvm6xTEeq4E)
 
 - **Asked**: "Some of space stocks missing from the theme", "One example bksy". Cause: BKSY was in Space all along; a theme's
@@ -563,6 +632,9 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- The flat zone the user's way, ASCENDING TRIANGLE, the tag on every breakout alert and the "3rd touch" heads-up (live Dec 29
+  2026): first live alerts Wed Dec 30 and the voice; a touch that stays counted when the zone's bottom rises (no answer);
+  POWL; expected_reads.txt 43 lines behind main ["Radar: flat zone breakout, FRVO Dec 15 (Dec 29)", above].
 - + Filter on LEADERS, "50 EMA rising", and under $10 on $70M+ a day in the group ranks and the RS (live Dec 26-27):
   first live session and first evening build Mon Dec 28 (ONDS and CIFR keep an RS; the leader tags UEC, EXK, PURR,
   PPTA; ALM at $58.7M a day misses the $70M); open: the user's yes or no on an "Also stocks with no theme" tick box on
