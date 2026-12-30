@@ -98,7 +98,26 @@ alone.
      $26.21-$27.10; QNT Dec 15 (3rd), Dec 17 (4th). Shown in Heads-ups; voice "Ascending triangle, 3rd touch, Q N T".
   rules/make_rules.py has two new rows (the count + tag, the touch alert); no 2-year check (words and a heads-up; the
   count above was the check).
-- **Answered with no change**: LFTO had no alert on Dec 14 = the END OF CYCLE hold-back fixed Dec 26. QNT's breakout
+- **LIVE (the user, on UTI: "The 'Also stocks with no theme' tick box on LEADERS ... fix it", then "go live with changes
+  you jsut did"; Tue Dec 29 about 11:40 PM ET; page only, docs/index.html leadRows): LEADERS has the tick box "Also
+  stocks with no theme"** (LEADV.notheme, off by default = the list as before). Ticked, after the themes it reads the
+  industry groups (group_rank rows of kind ind), picked by the same Themes choice on their own rank and tier, and from
+  each only the stocks no theme holds: the same boxes, the same number a group, the group's rank and leader tags; the
+  Sub-theme column says "no theme · industry group". Checked (Playwright, the Dec 29 close, the boxes All themes, 3 a
+  theme, max 5, RS 1W-1M 90, RS 1-3M 50, ADR 5): off 18 rows, on 23 = the same 18 + EQPT, SKYD, AMC, UTI (RS 78 / 99 /
+  99, Education & Training Services #127/210, Follower), KODK; with "★ Top + Strong" no no-theme row; no page error.
+  Legend and the workbook's LEADERS row updated. No picks.yml run (no build code changed).
+- **Asked, no change: "why uti wasnt in our wl since december 14th"**: it was: 1-UPDAY Dec 14-24 (+13.3%, rel vol 1.4;
+  off Dec 25 with the user's new 1-UPDAY numbers; on again Dec 29, +6.6%), 2-POOL since Dec 18; 3-SETUPS only the Dec
+  24 build (a start day); never Launches (under its 200 SMA, $30.59 against $28.79) and not on LEADERS (no theme).
+  **"wasnt we supposed to get retest of breakout level on 15th and 16th"**: the lows $23.65 / $23.72 did come back to
+  the level $23.62-$23.88 (the Nov 11 base top), the user's read; no alert because retest alerts read Launches /
+  3-SETUPS rows only (UTI had none), and followed it would still have needed a low of $23.18 (1.5 ADRs off the $26.32
+  high at the 20-day ADR of that day, 8.0%; the drop was 10.1% = 1.27 ADRs). The user: "its easily 1.5adr", "adr is
+  for 20 or 30 day average not that days average" (it is the 20-day average, 8.0% on Dec 15, 5.9% on Dec 29: told).
+  Nothing changed in the retest rule; not asked: retest alerts for list stocks under the 200 SMA.
+- **Answered with no change**: S since Dec 21 is not this type (2 touches at most: its highs sat in the zone day after
+  day; the engine read a base top $34.19, then a Tight flag, the breakout Dec 29 9:39 at $35.28). LFTO had no alert on Dec 14 = the END OF CYCLE hold-back fixed Dec 26. QNT's breakout
   day by the zone rule is Dec 18 (over $62.61), not Dec 17 (high $58.47, closed $58.24 inside the zone). The count can
   drop when a new highest close lifts the zone's bottom (QNT: 4 touches on Dec 17, "3 touches" in the Dec 18 alert):
   asked "do you want a touch to stay counted", no answer. The "BREAKOUT of its falling range" alerts QNT got Dec 15 /
