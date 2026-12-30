@@ -638,7 +638,11 @@ class Arr:
         sr[key] = False
         ok = False
         if i >= 2 and self.start_base(i, prev=False) and not self.start_day(i) and not self.reclaim_start(i):
-            ok = self.waiting_of(i - 1) is not None
+            # "the first one" as for a start day: no start day in the last start_first sessions whose move still holds (TENB:
+            # its start day Nov 18 2026 held, so Dec 3 2026, a strong day after a new turn on Nov 23, is no second start)
+            c = self.st.c
+            ok = (self.waiting_of(i - 1) is not None
+                  and not any(self.start_raw(m) and (c[m + 1:i] >= c[m - 1]).all() for m in range(max(self.start, 1, i - L["start_first"]), i)))
         sr[key] = ok
         return ok
 
@@ -1980,7 +1984,7 @@ def start_watch_of(a, i):
     # ways: such a stock may have closed over both EMAs (UTI Dec 11 2026: 21.94 over 20.67 and 21.38)
     if i >= max(a.start, n + 2) and a.list_liquid(i):
         wk = a.waiting_of(i)
-        if wk is not None:
+        if wk is not None and not any(a.start_raw(m) and (c[m + 1:i + 1] >= c[m - 1]).all() for m in range(max(a.start, 1, i + 1 - L["start_first"]), i + 1)):
             red = max([st.h[d] for d in range(max(1, i + 1 - L["red_look"]), i + 1) if a.chg[d] <= -L["red_adr"] * _adr(st, d)], default=0)
             return [fnum(a.e21[i]), fnum(a.e50[i]), fnum(_adr(st, i), 1), fnum(red), bool(c[i] <= a.s200[i]), 0, None, True, None,
                     fnum(c[max(0, i - hc + 1):i + 1].max()) if hc else None, st.dates[wk]]
