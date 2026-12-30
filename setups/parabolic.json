@@ -1,6 +1,6 @@
 {
- "date": "2026-12-28",
- "made_at": "2026-12-28T16:37:50-05:00",
+ "date": "2026-12-29",
+ "made_at": "2026-12-29T16:43:07-05:00",
  "rules": {
   "up_days": 3,
   "gain3_pct": 50.0,
@@ -14,17 +14,29 @@
   "max_gap_need_pct": 150.0
  },
  "rows": {
-  "EHGO": {
-   "tv": "NASDAQ:EHGO",
-   "name": "Eshallgo International Inc Class A Ordinary Shares",
-   "close": 4.23,
-   "gain3": 193.8,
-   "up_days": 4,
-   "dvol_m": 76.1,
-   "lo20": 1.38,
-   "run20": 206.5,
+  "CSAI": {
+   "tv": "NASDAQ:CSAI",
+   "name": "Cloudastructure, Inc. Class A Common Stock",
+   "close": 4.07,
+   "gain3": 109.8,
+   "up_days": 9,
+   "dvol_m": 35.5,
+   "lo20": 0.3749,
+   "run20": 985.6,
    "need_open": 5.0,
-   "gap_need": 18.2
+   "gap_need": 22.9
+  },
+  "SGLY": {
+   "tv": "NASDAQ:SGLY",
+   "name": "Compower Ltd. Common Stock",
+   "close": 6.21,
+   "gain3": 232.1,
+   "up_days": 5,
+   "dvol_m": 86.6,
+   "lo20": 1.6,
+   "run20": 288.1,
+   "need_open": 6.4,
+   "gap_need": 3.0
   }
  },
  "shorts": [],
@@ -37,17 +49,6 @@
   "max_rows": 15,
   "last_entry_min": 360
  },
- "blowoff": {
-  "USAR": {
-   "tv": "NASDAQ:USAR",
-   "name": "USA Rare Earth, Inc. Class A Common Stock",
-   "close": 6.895,
-   "high": 7.15,
-   "day_pct": 13.1,
-   "up_days": 7,
-   "dvol_m": 962.8,
-   "dvol_x": 4.8
-  }
- },
- "stocks": 5330
+ "blowoff": {},
+ "stocks": 5333
 }
