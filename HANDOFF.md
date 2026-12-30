@@ -99,7 +99,7 @@ alone.
   rules/make_rules.py has two new rows (the count + tag, the touch alert); no 2-year check (words and a heads-up; the
   count above was the check).
 - **LIVE (the user, on UTI: "The 'Also stocks with no theme' tick box on LEADERS ... fix it", then "go live with changes
-  you jsut did"; Tue Dec 29 about 11:40 PM ET; page only, docs/index.html leadRows): LEADERS has the tick box "Also
+  you jsut did"; Tue Dec 29 about 10:10 PM ET; main eb53090; page only, docs/index.html leadRows): LEADERS has the tick box "Also
   stocks with no theme"** (LEADV.notheme, off by default = the list as before). Ticked, after the themes it reads the
   industry groups (group_rank rows of kind ind), picked by the same Themes choice on their own rank and tier, and from
   each only the stocks no theme holds: the same boxes, the same number a group, the group's rank and leader tags; the
