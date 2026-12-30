@@ -107,6 +107,38 @@ alone.
   theme, max 5, RS 1W-1M 90, RS 1-3M 50, ADR 5): off 18 rows, on 23 = the same 18 + EQPT, SKYD, AMC, UTI (RS 78 / 99 /
   99, Education & Training Services #127/210, Follower), KODK; with "★ Top + Strong" no no-theme row; no page error.
   Legend and the workbook's LEADERS row updated. No picks.yml run (no build code changed).
+- **LIVE (the user: "how come 14th december we missed.we need fix so we dont miss days like that", "we still have to
+  volume", "yes build it and test it", "go live"; Tue Dec 29 about 11:15 PM ET; main e423aac, then picks.yml):
+  the WAITED START.** The start-day rule asked for the turn and the strength on the same day; UTI turned on Dec 8 2026
+  (+6.3% on 1.0x: under the user's 1.2x volume box, and 25% over its low, under the rule's own 30%) and by its strong
+  day, Dec 14 (+13.3% on 1.46x), the day before was over both EMAs and only 5 of the 10 closes before under the 21 EMA:
+  no start day ever, so no START DAY alert, no base-breakout alert, no START DAYS row, no way onto 3-SETUPS under its
+  200 SMA. Now (scanner/launch.py Arr.start_turn / waiting_of / waited_start, L start_wait 10): the TURN = the close back
+  over the 21 EMA after a downtrend (start_down, the day before under the 21 or the 50 EMA), whatever its strength; it
+  waits up to 10 sessions while every close stays over the 21 EMA and no start day comes; the first day that passes
+  every strength test (start_base without the day-before test: volume, move, top half, red candle, 52-week low; the
+  user's START DAYS numbers on the list and in the alert) is the start day, and only as the first start of a move
+  (TENB: its Nov 18 start holds, Dec 3 is no second one). Only the Start days table (newest_start; row fields waited /
+  waited_of, the tag "Waited start"), the names it gives 3-SETUPS and the live START DAY alert (start_watch_of: a
+  waiting stock is watched, [11] = the turn's day; radar/alerts.py find_start: "UTI START DAY: the strong day after its
+  turn of Dec 8"); Launches and the "start <date>" under a launch read start_day alone (as the reclaim start).
+  - **Tested**: `tools/replay.py --regress` = main. UTI with the user's boxes: waiting Dec 8-11, start day Dec 14, on the
+    table through Dec 29; the alert replay fires once the pace reaches 1.2x (Claude's estimate about 2:30 PM, $24.70;
+    the paces are estimates). A simulation with UTI as a 3-SETUPS row from Dec 14: Dec 15 no alert (closed at its low
+    $23.72), Dec 16 3:50 PM "RETEST HOLDING into the close + 10 EMA" (not run through the real 3-SETUPS build).
+  - **The count** (history/bars_2y.json.gz, 3,740 stocks, about 277 sessions to Oct 23 2026; before the first-of-a-move
+    tightening): the user's boxes, wait 10: 1,004 start days (3.6 a day) + 524 waited (1.9 a day, +52%); ran 10%+ in 20
+    sessions 56% (now 57%), 20%+ 28% (31%), closed under the start day's low within 5 sessions 32% (33%). The rule's
+    numbers: 2,345 + 820 (+35%), 52% / 25% / 34% against 55% / 28% / 35%. Wait 5 / 20 sessions: +42% / +57%.
+  - **Dry build** (radar-tools `groupsdry` on the branch, the Dec 29 close, the user's boxes, before the tightening):
+    START DAYS 56 -> 75 rows, none gone, 20 waited (after the tightening 18: YOU, REAL, RBRK, KRMN, ECHO, QMCO, RMBS, TXG,
+    UTI, SHOP, LIFE, AKAM, S Dec 4, FTNT Dec 3, BB, QNT Dec 2, NTSK Nov 23, HROW; TENB and PANW out); the START DAY watch
+    list 216 -> 278 (77 waiting); Launches the same 167 rows with no read changed.
+  - **Live checked** (picks.yml run 52676930053, main 5ed7f90, launch.json of the Dec 29 close): START DAYS 56 -> 74
+    rows, none gone, no start date moved, 18 waited (UTI Dec 14, turn Dec 8, +13.3% on 1.5x, +15.8% since); the START DAY
+    watch list 216 -> 278 (77 waiting on a turn); Launches the same 167 rows, no read changed; 3-SETUPS keeps the
+    evening's 90 rows (the waited starts reach it at Wed Dec 30's evening build).
+  rules/make_rules.py: the row "Waited start"; the page's Start days note says it.
 - **Asked, no change: "why uti wasnt in our wl since december 14th"**: it was: 1-UPDAY Dec 14-24 (+13.3%, rel vol 1.4;
   off Dec 25 with the user's new 1-UPDAY numbers; on again Dec 29, +6.6%), 2-POOL since Dec 18; 3-SETUPS only the Dec
   24 build (a start day); never Launches (under its 200 SMA, $30.59 against $28.79) and not on LEADERS (no theme).
@@ -115,7 +147,9 @@ alone.
   3-SETUPS rows only (UTI had none), and followed it would still have needed a low of $23.18 (1.5 ADRs off the $26.32
   high at the 20-day ADR of that day, 8.0%; the drop was 10.1% = 1.27 ADRs). The user: "its easily 1.5adr", "adr is
   for 20 or 30 day average not that days average" (it is the 20-day average, 8.0% on Dec 15, 5.9% on Dec 29: told).
-  Nothing changed in the retest rule; not asked: retest alerts for list stocks under the 200 SMA.
+  Nothing changed in the retest rule. Claude first blamed the 30% rule alone and offered the user's own words (21-day
+  high, EMAs stacked) as a fix: "you taking my words and pretending like its the way to get there"; the real cause, the
+  turn and the strength on one day, came out when the test read the user's own START DAYS boxes.
 - **Answered with no change**: S since Dec 21 is not this type (2 touches at most: its highs sat in the zone day after
   day; the engine read a base top $34.19, then a Tight flag, the breakout Dec 29 9:39 at $35.28). LFTO had no alert on Dec 14 = the END OF CYCLE hold-back fixed Dec 26. QNT's breakout
   day by the zone rule is Dec 18 (over $62.61), not Dec 17 (high $58.47, closed $58.24 inside the zone). The count can
@@ -130,13 +164,17 @@ alone.
   triangles; 12 armed for a triangle touch alert on Dec 30 (ENOV, AVAV, CHWY, MBX, NAVN, MRNA, SYRE, ERAS, GH, KD...).
   The picks rebuild keeps the evening's list rows (gob_watch, 279) and 3-SETUPS rows (90): those still have the old
   count and words and no zone until Wed Dec 30's evening build (their first touch alerts: Thu Dec 31).
+- **Open / first to check (the waited start)**: Wed Dec 30: the first "START DAY: the strong day after its turn of ..."
+  alerts (77 stocks waiting; how many fire, and whether 62 more watched stocks make it noisy); Wed evening's build:
+  which waited starts come onto 3-SETUPS (UTI, under its 200 SMA) and whether UTI's retest alerts then read as in the
+  simulation. start_wait 10 is Claude's number (5 and 20 counted too).
 - **Open / first to check**: Wed Dec 30: the first "ASCENDING TRIANGLE: Nth touch" heads-ups (Launches rows only that
   day) and whether the page reads them out (the voice line was not tested live); the first breakout alert with the
   tag. Wed evening's build: flat_watch on the list rows and the 3-SETUPS rows. Not checked: POWL (the other Dec 1 example; its bars did not load). tools/expected_reads.txt differs from main
   on 43 lines already before this session ("Tight at the base top" wording and others; the user: "tight at the base
   is good thing"): to rewrite once the user agrees the reads. A cap on the zone's width (QNT's was 10%) was mentioned,
   not asked for.
-- **State** (Tue Dec 29 2026, about 9:45 PM ET, the market closed): main 06452cb + this note; the session branch
+- **State** (Tue Dec 29 2026, about 11:25 PM ET, the market closed): main 5ed7f90 + this note; the session branch
   claude/funny-wright-m1hwj7 = main. Test only: nothing. No new agreed reads: tools/examples.txt and
   tools/expected_reads.txt untouched.
 
@@ -651,6 +689,9 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- The WAITED START (live Dec 29 2026: a quiet turn waits up to 10 sessions for its strong day; UTI Dec 14): first live
+  alerts Wed Dec 30, the names it gives 3-SETUPS from Wed's evening build, the wait's length (10, Claude's number)
+  ["Radar: flat zone breakout, FRVO Dec 15 (Dec 29)", above].
 - The flat zone the user's way, ASCENDING TRIANGLE, the tag on every breakout alert and the "3rd touch" heads-up (live Dec 29
   2026): first live alerts Wed Dec 30 and the voice; a touch that stays counted when the zone's bottom rises (no answer);
   POWL; expected_reads.txt 43 lines behind main ["Radar: flat zone breakout, FRVO Dec 15 (Dec 29)", above].
