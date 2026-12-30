@@ -8,7 +8,8 @@ Two layers, then one combined grade:
 
   NEWS  (the user's A / B / C / F definitions, made measurable; filings accepted since the last close at 4 PM ET up
         to the grading time, so nothing after the open counts)
-        gap-ups   F  an offering / ATM / shelf takedown (424B, S-1, S-3, F-1, F-3, 8-K 3.02), a delisting notice (3.01),
+        gap-ups   F  an offering / ATM / shelf takedown (424B, S-1, S-3, F-1, F-3, 8-K 3.02; not when the new shares are
+                     sold above the last close: dilution_terms, SHAZ Dec 30 2026), a delisting notice (3.01),
                      a reverse split, going concern
                   A  earnings: beat (or no estimate) + guidance raised or above the street + revenue growth 20%+ or
                      3+ points faster than last quarter; a signed takeover of the company; an FDA approval;
@@ -179,6 +180,19 @@ def offer_kind(f):
         k = "shelf"
     _ok[f["acc"]] = k
     return k
+
+
+def offer_doc(f):
+    """the main document of an offering's filing, whole (the 8-K's item 1.01 / 3.02 text, a prospectus): the count, the price"""
+    if f["acc"] not in _od:
+        try:
+            _od[f["acc"]] = clean(sec_get(f["base"] + f["primary"], raw=True)[:600000].decode("utf-8", "replace"))[:60000]
+        except Exception:
+            _od[f["acc"]] = ""
+    return _od[f["acc"]]
+
+
+_od = {}
 
 
 # ───────── the news ─────────
@@ -368,8 +382,117 @@ LEADER_IN = (r"\b(?:appoint\w*|reinstat\w*|nam(?:ed|es|ing)|elect(?:s|ed)?|promo
              r"(?:\bchief executive\b|\bCEO\b).{0,40}\b(?:appoint\w*|reinstat\w*|named|elected|returns?|returning)\b")
 
 
-def classify(fs, texts, direction, mcap, e=None):
-    """filings in the window + their release texts -> {news, catalyst, reason, flags, sources, inflection, inflection_score}"""
+# ───────── how much dilution, and at what price (the user, Dec 30 2026, SHAZ) ─────────
+# SHAZ +11.8% pre-market: a $920M GPU contract (79% of its market cap) and a $330M share sale came out together at 7:00 AM; the
+# 8-K's item 3.02 made the row "F by rule: dilution: 8-K" and nothing else was read or shown ("it had a news but our
+# platform doesnt show"). Agreed ("Agree with your proposal do it go live...but it should show how much its doing dilution"):
+#   1 a dilution row also names the stock's other news of today ("also");
+#   2 new shares sold ABOVE the last close are no F: the other news is graded, the dilution stays as a warning (SHAZ: units at
+#     $38.14, 25% over the $30.51 close). At or under the close, or no sale price found: F as before. A convertible's conversion
+#     price, a warrant's exercise price and an exchange-listed quote are not a sale price;
+#   3 the row says how much: the new shares, the price vs the last close, the money, the % more shares ("dil").
+SALE_ABOVE = "Share sale above the close"
+OFFER_HEAD = (r"pricing of (?:its |an? |the )?(?:upsized )?(?:\$[\d.,]+ ?(?:million|billion|[mb])\b )?(?:upsized )?(?:underwritten |public |registered direct |private )?(?:offering|placement)|"
+              r"at[- ]the[- ]market (?:equity )?(?:offering|program)|convertible (?:senior )?notes offering")
+_USD = r"(?:US|U\.S\. ?)?\$ ?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?![\d,]*\d| ?(?:million|billion|[mb]\b))"
+_SEC = r"(?:shares?|units?|ADSs?|American depositary shares?|ordinary shares?|common stock)"
+SALE_PX = re.compile(r"(?:(?:purchase|offering|issue|issuance|subscription|sale|selling) price|price to the public|at a price|price of|priced at|sold at|\bunits? at|\bshares? at)"
+                     r"[^$;]{0,60}?" + _USD + r"\s*(?:per|for each|a|/)\s*(?:\w+[- ]){0,5}?" + _SEC, re.I)
+NOT_PX = re.compile(r"exercis|conver[st]|strike|\bpar\b|nominal|redempt|redeem|clos(?:e|ing)\b|last reported|trading price|market price|average price|VWAP|"
+                    r"threshold|liquidation|repurchase|\bfloor\b|\bcap price|dividend|merger consideration|in cash", re.I)
+WARRANT_PX = re.compile(r"(?:exercise price|exercisable)[^$;]{0,60}?" + _USD, re.I)
+NEW_SHARES = re.compile(r"(?<![\d,.$])(?<!\$ )(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)? million)\s+(?:\w+[-, ]+){0,7}?" + _SEC + r"\b", re.I)
+NOT_NEW = re.compile(r"outstanding|held by|owned|authorized|beneficial|resale|selling (?:stock|share|security)", re.I)
+RESALE = re.compile(r"selling (?:stock|share|security ?)holders?|resale (?:from time to time|by)|will not receive any (?:of the )?proceeds", re.I)
+RAISED = re.compile(r"(?:gross proceeds|aggregate (?:purchase|offering) price|aggregate gross)[^$;]{0,80}(?:US)?" + r"(\$\s?[\d,]+(?:\.\d+)?(?: ?(?:million|billion)\b)?)", re.I)
+
+
+def _num(x):
+    x = x.lower().replace(",", "").replace("$", "").strip()
+    for u, k in (("million", 1e6), ("billion", 1e9)):
+        if x.endswith(u):
+            return float(x[:-len(u)]) * k
+    return float(x)
+
+
+def is_resale(f, t):
+    """a prospectus under which holders sell shares they already have: no new shares, no money to the company (FA Nov 12, SHAZ
+    Dec 21 2026); an 8-K 3.02 is always the company's own issue"""
+    return f["form"].startswith(("424B", "S-", "F-")) and (f["form"] == "424B7" or bool(RESALE.search(t[:20000]))) and \
+        not re.search(r"\bwe are (?:offering|selling) (?!stock|share)|(?:offered|sold|sale) by us\b", t[:20000], re.I)
+
+
+def dilution_terms(docs, close=None, mcap=None, resale=False):
+    """the offering's own papers -> {shares, price, raised, warrant, vs_close (%), more_shares (%), above, resale, text}. price
+    = the lowest sale price per share / unit found (pre-funded ones cost the same less a cent); above = every sale price is over the
+    last close; None where the papers don't say"""
+    t = " ".join(docs)
+    lo, hi = (0.05 * close, 5 * close) if close else (0.05, 1e5)
+    px = [_num(m.group(1)) for m in SALE_PX.finditer(t) if not NOT_PX.search(t[max(0, m.start() - 45):m.start(1)])]
+    px = [x for x in px if lo <= x <= hi]
+    price = min(px) if px else None
+    m = RAISED.search(t)
+    raised = _num(m.group(1)) if m else None
+    if raised is not None and raised < 1e5:
+        raised = None
+    cnt = [_num(m.group(1)) for m in NEW_SHARES.finditer(t) if not NOT_NEW.search(t[max(0, m.start() - 60):m.end() + 40])]
+    cnt = [x for x in cnt if x >= 1e4]
+    shares = None
+    if price and raised:                                # the count that fits the price and the money, else worked out of them
+        shares = next((x for x in cnt if abs(x * price / raised - 1) < 0.08), None) or raised / price
+    elif cnt:
+        shares = cnt[0]
+    if raised is None and price and shares:
+        raised = shares * price
+    if raised is None and not shares:                   # a title only: "... US$330 Million ..."
+        raised = money_first(t[:400]) or None
+    # a warrant's price, not a stock option's ("options ... at a weighted-average exercise price of $7.37": LFST Nov 9 2026)
+    w = [_num(m.group(1)) for m in WARRANT_PX.finditer(t) if (lambda c: re.search(r"warrant", c, re.I) and not re.search(r"\boptions?\b|weighted|incentive", c, re.I))(t[max(0, m.start() - 160):m.end() + 30])]
+    w = next((x for x in w if lo <= x <= hi * 4), None)
+    had = mcap * 1e9 / close if mcap and close else None
+    more = 100 * shares / had if shares and had else None
+    if more is not None and more > 1000:                # a misread count: say nothing rather than a wrong size
+        shares = more = None
+    if raised is not None and not price and mcap and raised > 0.6 * mcap * 1e9:
+        raised = None                                   # not this sale's money (GME Dec 11 2026: "$15.13B", over its market cap)
+    vs = 100 * (price / close - 1) if price and close else None
+    same = vs is not None and abs(vs) < 0.5             # the quoted close itself (a fee table, "an assumed price of"): not over it
+    big = lambda v: f"${v / 1e9:.2f}B" if v >= 1e9 else f"${v / 1e6:,.0f}M" if v >= 1e6 else f"${v:,.0f}"
+    cn = lambda v: f"{v / 1e6:.2f}M" if v >= 1e6 else f"{v / 1e3:,.0f}K"
+    bits = []
+    if shares or price:
+        bits.append(((cn(shares) + (" shares holders may resell, no new shares" if resale else " new shares")) if shares else "new shares") +
+                    ("" if resale or not price else f" at about the ${close:,.2f} close" if same else f" at ${price:,.2f}") + (f" ({abs(vs):.0f}% {'above' if vs > 0 else 'below'} the ${close:,.2f} close)" if vs is not None and not same and not resale else ""))
+    elif resale:
+        bits.append("shares holders may resell, no new shares")
+    if raised and not resale:
+        bits.append(big(raised) + ("" if more is not None or not mcap else f" = {raised / (mcap * 1e9) * 100:.0f}% of the market cap"))
+    if more is not None:
+        bits.append(f"about {more:.0f}% {'of the shares' if resale else 'more shares'}" if more >= 1 else "under 1% more shares")
+    if w and not resale:
+        bits.append(f"plus warrants at ${w:,.2f}")
+    if not price and not resale:
+        bits.append("sale price not found in the filing")
+    return {"shares": round(shares) if shares else None, "price": price, "raised": round(raised) if raised else None, "warrant": w,
+            "vs_close": round(vs, 1) if vs is not None else None, "more_shares": round(more, 1) if more is not None else None,
+            "above": bool(price and close and not same and not resale and price > close), "resale": resale, "text": " · ".join(bits)}
+
+
+def dil_short(d):
+    """the size in a few words, for the front of a reason: alerts cut a long one"""
+    return f"⚠ dilution, about {d['more_shares']:.0f}% more shares" if not d.get("resale") and d.get("more_shares") and d["more_shares"] >= 1 else "⚠ dilution"
+
+
+def full_reason(nw):
+    """the reason with the dilution's size and the other news, for places with one line of text (the alerts)"""
+    d, a = nw.get("dil"), nw.get("also")
+    return nw["reason"] + (f" ({d['text']})" if d else "") + (f"; also: {a['title']}" if a else "")
+
+
+def classify(fs, texts, direction, mcap, e=None, close=None, odocs=None, no_dil=False):
+    """filings in the window + their release texts -> {news, catalyst, reason, flags, sources, inflection, inflection_score}, on
+    a dilution also "dil" (its size and price) and "also" (the other news); close = the last close, odocs = {acc: the offering's
+    main document}; no_dil: the other news alone (the offering's own filings are already taken out)"""
     out = dict(news="C", catalyst="No company news", reason="No SEC filing or company release since the last close",
                flags="", sources=[], inflection="None", inflection_score=0)
     if fs is None:
@@ -387,9 +510,19 @@ def classify(fs, texts, direction, mcap, e=None):
     lead = " ".join(tidy(t[1])[:700] for t in read) or " ".join(tidy(t[1])[:700] for t in texts.values())   # the same, for the reason shown (no exhibit header)
     srcs = [texts[f["acc"]][0] for f in fs if f["acc"] in texts and texts[f["acc"]][0]] or [f["base"] for f in fs][:3]
     out["sources"] = srcs[:3]
-    if offer or re.search(r"pricing of (?:its |an? |the )?(?:upsized )?(?:\$[\d.,]+ ?(?:million|billion|[mb])\b )?(?:upsized )?(?:underwritten |public |registered direct |private )?(?:offering|placement)|"
-                          r"at[- ]the[- ]market (?:equity )?(?:offering|program)|convertible (?:senior )?notes offering", head, re.I):
+    dil = None
+    if not no_dil and (offer or re.search(OFFER_HEAD, head, re.I)):
         flags.append("dilution: " + ", ".join(sorted({f["form"] for f in offer})) if offer else "dilution: an offering in the release")
+        by_head = [f for f in fs if f not in offer and re.search(OFFER_HEAD, texts.get(f["acc"], ("", ""))[1][:700], re.I)]
+        own = [f["acc"] for f in offer + by_head]
+        docs = lambda a: [x for x in (texts.get(a, ("", ""))[1], (odocs or {}).get(a, "")) if x]
+        held = [f["acc"] for f in offer if is_resale(f, " ".join(docs(f["acc"])))]      # holders reselling: named as such, unless a new issue is there too
+        new = [a for a in own if a not in held]
+        dil = dilution_terms([x for a in (new or own) for x in docs(a)] or [head], close, mcap, resale=bool(own) and not new)
+        # each offering has to be sold over the close: one without a price keeps the F
+        each = [dilution_terms(docs(a), close, mcap)["above"] for a in new]
+        dil["above"] = bool(each) and not held and all(each) and dil["above"]
+        out["dil"] = dil
     if re.search(r"reverse (?:stock )?split", head, re.I):
         flags.append("reverse split")
     if re.search(r"substantial doubt|going concern", alltxt, re.I):
@@ -400,6 +533,22 @@ def classify(fs, texts, direction, mcap, e=None):
     note = ([f"debt offering ({', '.join(sorted({f['form'] for f in debt}))}: not dilution)"] if debt else []) + \
            ([f"new shelf registration ({', '.join(sorted({f['form'] for f in shelf}))}): possible future dilution"] if shelf else [])
     out["flags"] = "; ".join(flags + note)
+    if dil and direction == "up":
+        # the other news: the offering's own filings out (an 8-K that also carries the results, 2.02, stays, for the results)
+        ofs = [dict(f, items=",".join(x for x in items(f).split(",") if x.strip() != "3.02")) if "2.02" in items(f) else f
+               for f in fs if f["acc"] not in own or "2.02" in items(f)]
+        oth = classify(ofs, {f["acc"]: texts[f["acc"]] for f in ofs if f["acc"] in texts}, direction, mcap, e, no_dil=True)
+        real = oth["catalyst"] not in NO_NEWS
+        if len(flags) == 1 and dil["above"]:
+            if real:
+                out.update({k: oth[k] for k in ("news", "catalyst", "inflection", "inflection_score")}, reason=f"{dil_short(dil)}. {oth['reason']}")
+                out["sources"] = (oth["sources"] + [u for u in srcs if u not in oth["sources"]])[:3]
+            else:
+                out.update(news="C", catalyst=SALE_ABOVE, reason=f"New shares sold over the last close, no other news found: {lead[:160]}")
+            out["flags"] = "; ".join(x for x in (out["flags"], "the new shares are sold above the last close: a warning, not an F") if x)
+            return out
+        if real:
+            out["also"] = {"kind": oth["catalyst"], "title": oth["reason"][:220], "source": "SEC", "at": "", "url": (oth["sources"] or [""])[0]}
     if flags and direction == "up":
         out.update(news="F", catalyst="Dilution / warning", reason="F by rule: " + out["flags"])
         return out
@@ -756,7 +905,7 @@ def live(pm_path, stocks_path, earn_path, out_path, asof=None, grade=True):
         sym, d = r["symbol"], r["direction"]
         st = S.get(sym, {})
         mcap = st.get("mcap_b") or r.get("mcap_b")
-        nw, er = news_of(sym, d, mcap, E, t_from, t_to, day)
+        nw, er = news_of(sym, d, mcap, E, t_from, t_to, day, st.get("price"))
         # the chart: the stage at the last close, then the gap at the pre-market price
         px, lo52 = r.get("pm_last"), st.get("low_52w")
         ol = round((px / lo52 - 1) * 100, 1) if lo52 and px else None
@@ -830,7 +979,7 @@ def live(pm_path, stocks_path, earn_path, out_path, asof=None, grade=True):
         if time.time() - t0 > NEWS_BUDGET:
             print(f"news: out of time after {len(news)} stocks, the rest have none this run")
             break
-        nw, _ = news_of(sym, d, (S.get(sym) or {}).get("mcap_b") or g.get("mcap_b"), E, t_from, t_to, day)
+        nw, _ = news_of(sym, d, (S.get(sym) or {}).get("mcap_b") or g.get("mcap_b"), E, t_from, t_to, day, (S.get(sym) or {}).get("price"))
         news[sym] = dict(nw, direction=d, gap_pct=g.get("gap_pct"), pm_last=g.get("pm_last"), dropped=g.get("dropped") or "")
         print(f"{sym:6} {d:4} news only ({g.get('dropped') or 'not on the list'}): {nw['news']} | {nw['catalyst']}")
     try:                                                # a stock's own headline when the SEC has nothing (FLY Nov 6: the AST
@@ -892,7 +1041,7 @@ ROUTINE_FORMS = {"3", "4", "5", "3/A", "4/A", "5/A", "144", "144/A", "SC 13G", "
                  "S-8", "S-8 POS", "10-Q", "10-K", "DEF 14A", "DEFA14A", "ARS", "SD", "11-K", "CORRESP", "UPLOAD"}   # no news in them
 
 
-def news_of(sym, d, mcap, E, t_from, t_to, day):
+def news_of(sym, d, mcap, E, t_from, t_to, day, close=None):
     """the news behind one gap: the SEC filings accepted since the last close, their releases and the Earnings tab's
     numbers -> (classify()'s dict, the earnings filings)"""
     try:
@@ -915,7 +1064,9 @@ def news_of(sym, d, mcap, E, t_from, t_to, day):
             e = earn_fields(sym, texts.get(er[0]["acc"], ("", ""))[1], day)
         except Exception as ex:
             print("earnings", sym, repr(ex)[:120])
-    nw = classify(fs, texts, d, mcap, e)
+    odocs = {f["acc"]: offer_doc(f) for f in [f for f in (fs or []) if "3.02" in (f.get("items") or "") or
+                                              (f["form"] in OFFER_FORMS and offer_kind(f) == "equity")][:5]}
+    nw = classify(fs, texts, d, mcap, e, close, odocs)
     routine = bool(fs) and all(f["form"] in ROUTINE_FORMS or (f["form"] in ("8-K", "8-K/A") and not worth_reading(f)) for f in fs)
     if old and (nw["catalyst"] == "No company news" or (nw["catalyst"] == "Filing, not classified" and routine)):
         dt = datetime.date.fromisoformat(old["date"])    # say so instead of "no news" (Claude's U Nov 6: "Day-2 after Q3 beat")
@@ -1152,13 +1303,19 @@ def alpaca_headlines(syms, t_from, t_to):
     return out
 
 
+def name_rx(k):
+    """a company name as the titles write it: "SharonAI" (the listing) is "Sharon AI" in its own releases (Dec 30 2026: its $920M
+    contract release, PR Newswire 7:00 AM, was not read as its own)"""
+    return re.sub(r"(?<=[a-z])(?=[A-Z])", lambda m: r"\s?", re.escape(k))
+
+
 def mentions(title, sym, name):
     """the headline is about this company: its ticker (2+ letters, as written) or its name's first words"""
     if len(sym) >= 2 and re.search(rf"(?<![A-Za-z]){re.escape(sym)}(?![A-Za-z])", title):
         return True
     w = SUFFIX.sub(" ", re.sub(r"[,.()]", " ", name or "")).split()
     keys = ([" ".join(w[:2])] if len(w) >= 2 else []) + ([w[0]] if w and len(w[0]) >= 4 and w[0].lower() not in GENERIC else [])
-    return any(re.search(rf"(?<![A-Za-z]){re.escape(k)}(?![A-Za-z])", title, re.I) for k in keys)
+    return any(re.search(rf"(?<![A-Za-z]){name_rx(k)}(?![A-Za-z])", title, re.I) for k in keys)
 
 
 # The companies with a report of their own in today's window ({SYM: name}, set by live() from the Earnings tab's rows). A
@@ -1243,7 +1400,7 @@ def is_wire(n):
 def own_title(title, sym, name):
     w = SUFFIX.sub(" ", re.sub(r"[,.()]", " ", name or "")).split()
     keys = ([" ".join(w[:2])] if len(w) >= 2 else []) + ([w[0]] if w and len(w[0]) >= 3 and w[0].lower() not in GENERIC else [])
-    pos = [m.start() for k in keys for m in [re.search(rf"(?<![A-Za-z]){re.escape(k)}(?![A-Za-z])", title, re.I)] if m]
+    pos = [m.start() for k in keys for m in [re.search(rf"(?<![A-Za-z]){name_rx(k)}(?![A-Za-z])", title, re.I)] if m]
     if len(sym) >= 2:
         pos += [m.start() for m in [re.search(rf"(?<![A-Za-z]){re.escape(sym)}(?![A-Za-z])", title)] if m]
     return bool(pos) and min(pos) <= OWN_WITHIN
@@ -1268,6 +1425,18 @@ def release_news(sym, name, arts, direction, mcap):
     return None, None
 
 
+def also_news(sym, r, name, arts, mcap):
+    """a dilution F's other news of today from the headlines: the company's own newswire release first (its title: "Sharon AI
+    Signs US$920 Million GPU Contract ...", PR Newswire 7:00 AM), else a report of a deal, earnings, an FDA item ... -> or None"""
+    for n in own_release(sym, name, arts):
+        nw = classify([], {"release": (n.get("url") or "", n["headline"].strip())}, "up", mcap)
+        if nw["catalyst"] not in NO_NEWS and nw["news"] != "F":
+            hl = best_headline(sym, name, [n])
+            if hl:
+                return dict(hl, kind=nw["catalyst"])
+    return best_headline(sym, name, arts, kinds=[k for k, _ in KINDS if k != "Offering" and not k.startswith("Analyst")])
+
+
 def use_headlines(allr, H, S):
     """each gapper's own headline goes on its row ("headline"); when the SEC had nothing of its own (weak news): the
     company's own newswire release is read and graded like a filing's (release_news; "evidence": "release"); else an event
@@ -1282,21 +1451,29 @@ def use_headlines(allr, H, S):
             continue
         r["headline"] = hl
         st = S.get(sym) or {}
-        nw, art = release_news(sym, st.get("name"), H.get(sym) or [], r["direction"], st.get("mcap_b")) if weak_news(r) else (None, None)
+        if r.get("dil") and r.get("news") == "F":       # the F stays, its other news is named (SHAZ Dec 30 2026)
+            r["also"] = also_news(sym, r, st.get("name"), H.get(sym) or [], st.get("mcap_b")) or r.get("also")
+        sold = r.get("catalyst") == SALE_ABOVE          # new shares over the close, nothing else at the SEC: the newswires' news counts
+        arts = [n for n in H.get(sym) or [] if not re.search(OFFER_HEAD, n.get("headline") or "", re.I)] if sold else H.get(sym) or []
+        if sold:
+            hl = best_headline(sym, st.get("name"), arts, kinds=[k for k, _ in KINDS if k != "Offering"])
+            if not hl:
+                continue
+        nw, art = release_news(sym, st.get("name"), arts, r["direction"], st.get("mcap_b")) if weak_news(r) or sold else (None, None)
         if nw:                                          # the company's own release: a primary source, graded by the rules
             rl = best_headline(sym, st.get("name"), [art]) or hl
-            sec = "" if r["catalyst"] == "No company news" else f"; SEC: {r['catalyst']}: {r['reason'][:100]}"
+            sec = "" if r["catalyst"] in ("No company news", SALE_ABOVE) else f"; SEC: {r['catalyst']}: {r['reason'][:100]}"
             amt = re.search(r"\(\$[\d,]+M = \d+% of the market cap[^)]*\)", nw["reason"])
             r.update(news=nw["news"], catalyst=nw["catalyst"], inflection=nw["inflection"], inflection_score=nw["inflection_score"],
-                     reason=(nw["reason"] if nw["reason"].startswith("F by rule") else "") +
+                     reason=(dil_short(r["dil"]) + ". " if sold else "") + (nw["reason"] if nw["reason"].startswith("F by rule") else "") +
                             f"{': ' if nw['reason'].startswith('F by rule') else ''}{rl['title']} ({rl['source']} {rl['at']}, the company's release)" +
                             (" " + amt.group(0) if amt else "") + sec,
                      sources=[art.get("url") or ""] + (r.get("sources") or [])[:2], evidence="release", headline=rl,
                      flags="; ".join(x for x in (r.get("flags"), nw.get("flags"), "the company's release on a newswire: no SEC filing on it yet") if x))
             m += 1
-        elif weak_news(r) and hl["kind"] not in MINOR:
-            sec = "" if r["catalyst"] == "No company news" else f"; SEC: {r['catalyst']}: {r['reason'][:100]}"
-            r.update(catalyst=hl["kind"] + " (headline)", reason=f"{hl['title']} ({hl['source']} {hl['at']})" + sec,
+        elif (weak_news(r) or sold) and hl["kind"] not in MINOR:
+            sec = "" if r["catalyst"] in ("No company news", SALE_ABOVE) else f"; SEC: {r['catalyst']}: {r['reason'][:100]}"
+            r.update(catalyst=hl["kind"] + " (headline)", reason=(dil_short(r["dil"]) + ". " if sold else "") + f"{hl['title']} ({hl['source']} {hl['at']})" + sec,
                      sources=[hl["url"]] + (r.get("sources") or [])[:2],
                      flags="; ".join(x for x in (r.get("flags"), "headline only: no SEC filing on it yet") if x), evidence="headline")
             n += 1
@@ -1430,7 +1607,7 @@ def earlier_one(sym, name, mcap, arts, w_from, w_to, day, sec=True):
             print("earlier sec", sym, repr(ex)[:120])
     if got:
         nw, at = got
-        return {"label": f"{at:%a %b} {at.day}", "date": at.date().isoformat(), "kind": nw["catalyst"], "text": nw["reason"],
+        return {"label": f"{at:%a %b} {at.day}", "date": at.date().isoformat(), "kind": nw["catalyst"], "text": full_reason(nw),
                 "source": "SEC", "url": (nw.get("sources") or [""])[0], "at": f"{at:%b} {at.day} {at:%-I:%M %p} ET"}
     hl = best_headline(sym, name, [n for n in arts or [] if w_from < datetime.datetime.fromisoformat((n.get("created_at") or "1970-01-01T00:00:00Z").replace("Z", "+00:00")) <= w_to], kinds=FUND_HL)
     if not hl:
@@ -1486,7 +1663,7 @@ def stock_news(syms, S, E=None, now=None, budget=40):
             out[sym] = {"checked": False}
             continue
         st = S.get(sym) or {}
-        nw, _ = news_of(sym, "up", st.get("mcap_b"), E or {}, t_from, now, day)
+        nw, _ = news_of(sym, "up", st.get("mcap_b"), E or {}, t_from, now, day, st.get("price"))
         hl = best_headline(sym, st.get("name"), [n for n in H.get(sym) or [] if ts(n) > t_from])
         if hl and weak_news(nw) and hl["kind"] not in MINOR:
             nw.update(catalyst=hl["kind"] + " (headline)", reason=f"{hl['title']} ({hl['source']} {hl['at']})", sources=[hl["url"]] + (nw.get("sources") or [])[:2])
@@ -1495,7 +1672,7 @@ def stock_news(syms, S, E=None, now=None, budget=40):
             x = earlier_one(sym, st.get("name"), st.get("mcap_b"), [n for n in H.get(sym) or [] if ts(n) <= w_to], w_from, w_to, day)
             if x:
                 use_earlier(nw, x)
-        out[sym] = {"checked": True, "catalyst": nw["catalyst"], "reason": nw["reason"], "url": (nw.get("sources") or [""])[0],
+        out[sym] = {"checked": True, "catalyst": nw["catalyst"], "reason": full_reason(nw), "url": (nw.get("sources") or [""])[0],
                     "earlier": x, "weak": weak_news(nw) and not x}
     return out
 

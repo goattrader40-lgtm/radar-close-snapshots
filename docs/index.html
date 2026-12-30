@@ -199,6 +199,8 @@
   .tgr-flags { color: var(--color-bad); }
   #pml-table td.pml-news { min-width: 16rem; max-width: 26rem; }
   #pml-table td.pml-news a { text-decoration: none; }
+  .pml-dil { color: var(--color-fg-default, inherit); font-size: 0.92em; }
+  .pml-also { font-size: 0.92em; }
   .pml-why { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .tgr-filters { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); align-items: center; padding: var(--cds-pad-md); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); }
   .tgr-f { display: inline-flex; align-items: center; gap: 4px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); white-space: nowrap; }
@@ -3395,10 +3397,10 @@ defCalc('industry_perf', {
        8:45 grading covered the stock today, else the code grader's (its graded list, then its news-only gappers) */
     const cgOn = !!(CGR && CGR.day && CGR.day === PML.date);
     const newsOf = (sym, g) => {
-      if (g && g.scan_date === PML.date && (g.catalyst || g.reason)) return { by: 'Claude', cat: g.catalyst || '', why: g.reason || '', flags: g.flags || '', src: String(g.sources || '').split(' ').filter(Boolean)[0] || '' };
       const c = (cgOn ? ((CGR.rows || {})[sym] || (CGR.news || {})[sym]) : null) ||
         (PMN && PMN.day === PML.date ? (PMN.news || {})[sym] : null);   /* before 8:45: the 8:05 / 8:35 news runs */
-      return c ? { by: 'code', cat: c.catalyst || '', why: c.reason || '', flags: c.flags || '', src: (c.sources || [])[0] || '', dropped: c.dropped || '' } : null;
+      if (g && g.scan_date === PML.date && (g.catalyst || g.reason)) return { by: 'Claude', cat: g.catalyst || '', why: g.reason || '', flags: g.flags || '', src: String(g.sources || '').split(' ').filter(Boolean)[0] || '', dil: c && c.dil };
+      return c ? { by: 'code', cat: c.catalyst || '', why: c.reason || '', flags: c.flags || '', src: (c.sources || [])[0] || '', dropped: c.dropped || '', dil: c.dil, also: c.also } : null;
     };
     const out = [];
     const earnToday = earnReact(PML.date);
@@ -3963,6 +3965,14 @@ defCalc('industry_perf', {
         if (n.by === 'code') nc.append(h('span', 'tgr-lbl', ' (code)'));
         if (n.src) { const l = h('a', '', ' 📰'); l.href = n.src; l.target = '_blank'; l.rel = 'noopener'; l.title = 'The source: ' + n.src; nc.append(l); }
         if (n.why) nc.append(h('div', 'tgr-lbl pml-why', n.why));
+        /* a share sale: how much, at what price vs the last close; and the stock's other news of today (the user, Dec 30 2026,
+           SHAZ: its $920M contract was hidden behind "dilution: 8-K"; "it should show how much its doing dilution") */
+        if (n.dil && n.dil.text) nc.append(h('div', 'pml-dil', '⚠ Dilution: ' + n.dil.text));
+        if (n.also && n.also.title) {
+          const al = h('div', 'pml-also'); al.append(h('b', '', 'Also: '), n.also.title + ' (' + [n.also.source || 'news', n.also.at].filter(Boolean).join(' ') + ')');
+          if (/^https:\/\//.test(n.also.url || '')) { const l = h('a', '', ' 📰'); l.href = n.also.url; l.target = '_blank'; l.rel = 'noopener'; l.title = 'The source: ' + n.also.url; al.append(l); }
+          nc.append(al);
+        }
         nc.title = [(n.by === 'code' ? 'Code grader' : 'Claude (8:45 grading)') + ': ' + (n.cat || ''), n.why, n.flags ? 'Flags: ' + n.flags : '',
           n.dropped ? 'Not on the graded list: ' + n.dropped + ' (news only, no grade)' : ''].filter(Boolean).join('\n');
       } else nc.append(h('span', 'tgr-lbl', Math.abs(num(r.pm_chg) || 0) < 5 ? '' : PML && ((CGR && CGR.day === PML.date) || (PMN && PMN.day === PML.date)) ? '—' : 'after 8:05'));

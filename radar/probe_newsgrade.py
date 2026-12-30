@@ -13,7 +13,10 @@ if __name__ == "__main__":
     L = json.load(open(sys.argv[1]))
     S = {r["symbol"]: r for r in json.load(open(sys.argv[2]))}
     days = collections.defaultdict(list)
+    only = "dilution" in os.environ.get("CMD", "")      # "newsgrade dilution": the offering rows alone (about a minute)
     for e in L:
+        if only and e.get("catalyst") not in ("Dilution / warning", "Offering / dilution"):
+            continue
         days[e["date"]].append(e)
     out = {"days": len(days), "entries": len(L), "wire_items": 0, "own_releases": 0, "rows": [], "contracts": [], "errors": []}
     for day in sorted(days):
@@ -42,6 +45,17 @@ if __name__ == "__main__":
                 elif own:
                     out["rows"].append({"date": day, "symbol": sym, "direction": d, "logged": [e.get("news"), cat, e.get("grade")], "claude": e.get("claude"),
                                         "new": None, "title": own[0].get("headline"), "url": own[0].get("url")})
+            if cat in ("Dilution / warning", "Offering / dilution"):      # how much, at what price, what else (Dec 30 2026, SHAZ)
+                try:
+                    cl = cg.yahoo_bars(sym, day)[0][-1]
+                    mc = st["mcap_b"] * cl / st["price"] if st.get("mcap_b") and st.get("price") else st.get("mcap_b")
+                    nw, _ = cg.news_of(sym, d, mc, {}, t_from, t_to, day, cl)
+                    one = {sym: dict(nw, direction=d)}
+                    cg.use_headlines(one, H, S)
+                    out.setdefault("dilution", []).append({"date": day, "symbol": sym, "direction": d, "close": cl, "logged": [e.get("news"), cat, e.get("grade")], "claude": e.get("claude"), "papers": {a: t[:700] for a, t in list(cg._od.items())[-3:]},
+                                                           **{k: one[sym].get(k) for k in ("news", "catalyst", "reason", "flags", "dil", "also", "sources")}})
+                except Exception as ex:
+                    out["errors"].append(f"{day} {sym} {ex!r}"[:160])
             if "Contract" in cat or cat == "Filing, not classified":
                 try:
                     nw, _ = cg.news_of(sym, d, st.get("mcap_b"), {}, t_from, t_to, day)

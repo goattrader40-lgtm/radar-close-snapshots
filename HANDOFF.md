@@ -52,6 +52,30 @@ Claude starts asking again about agreed things or gets them wrong. The 8:45 AM g
 alone.
 
 
+## Status at the end of the session "Radar: SHAZ pre-market news missing (Dec 30)" (Wed Dec 30 2026; session_01PkbDanFBpH9EAsckg4uUfa)
+
+- **Asked** (SHAZ +11.8% pre-market, the scanner's News column "Dilution / warning (code), F by rule: dilution: 8-K"): "it
+  had a news but our platfordm doesnt show" (its $920M GPU contract, 7:00 AM). Cause: a $330M share sale came out at the same
+  minute, its 8-K has item 3.02, and classify stopped at F; the contract headline was saved, never shown. Its own release was also
+  not matched: the listing says "SharonAI", the release "Sharon AI".
+- **LIVE (the user: "Agree with your proposal do it go live...but it should show how much its doing dilution"; Wed Dec 30
+  about 8:35 AM ET; built on the session branch claude/fervent-rubin-tinndc)**: radar/codegrade.py (dilution_terms,
+  also_news, classify, name_rx) and the News column (docs/index.html):
+  - the size on every offering row: new shares, price vs the last close, money raised, about how many % more shares, warrants
+    named (SHAZ: 8.65M at $38.14, 25% above the $30.51 close, $330M, about 23% more shares, warrants at $61.02);
+  - a gap-up whose new shares are sold ABOVE the last close is no F: its other news is graded, the dilution stays as a ⚠
+    (SHAZ: Contract / agreement, news A, 79% of the market cap); nothing else = "Share sale above the close", C. At / under the
+    close, or no sale price found: F as before;
+  - a dilution F also names the stock's other news ("Also: ...").
+- **Checked**: radar-tools `pmnews 2026-12-30T08:33` on the branch (SHAZ as above, from the real filings); `newsgrade dilution`
+  (new: only the offering rows of the code-grade log): the gap-up F's that replay stay F (FA, PANW, WOLF, DB, IONQ, SHAZ Dec
+  22); KOD Dec 17 and ATEN Dec 9 can't be replayed (their releases came from Yahoo, which keeps no history).
+- **Told**: with the A, SHAZ is still not eligible for a grade (35% under its 200 SMA at the close, the limit is 20%); the
+  contract replaces ones ended by the export rules (total contract value $8.9B, $9.6B in November).
+- **Open / first to check**: the 8:45-9:20 code grades of Dec 30 with the new rule. Noticed, not changed: DB Dec 22 read F
+  "dilution" on a 424B2 that is the bank's own notes (debt, offer_kind reads it as shares). PANW Nov 19: code F, Claude A
+  (results plus an acquisition, no sale price in the 8-K): it stays F, now with "Also: ... Reports Q1 ...".
+
 ## Status at the end of the session "Radar: flat zone breakout, FRVO Dec 15 (Dec 29)" (Tue Dec 29 2026; session_01PkbDanFn3kzATJACFqPtaj)
 
 - **Asked** (a FRVO chart, the blue zone $12.94-$13.28): "Do we have in our portal that breakout of flat zone ... where it
