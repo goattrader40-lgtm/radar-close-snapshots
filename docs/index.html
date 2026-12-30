@@ -6210,7 +6210,7 @@ defCalc('industry_perf', {
      volume (and "light" under 1x) for 🚀 launches, ⚡ EPs and power days, 🎯 pattern breakouts and 📈 morning breakouts; the
      pattern breakouts also say the pattern, the price point and the base's days. No volume for ↩️ pullbacks / retests,
      👀 heads-ups, 👥 group moves, ⏰ pre-market */
-  const isZoneTouch = (b) => / (ASCENDING TRIANGLE|FLAT BASE): (\d+(?:st|nd|rd|th)) touch$/.exec(String((b && b.title) || ''));
+  const isZoneTouch = (b) => / (ASCENDING TRIANGLE): (\d+(?:st|nd|rd|th)) touch$/.exec(String((b && b.title) || ''));
   const sayOf = (b) => {
     if (b.say) return b.say;
     if (b.ready) return epReadySay(b);
@@ -6231,7 +6231,7 @@ defCalc('industry_perf', {
     { const m = / EARLY: (power-day gap|EP gap)/.exec(String(b.title || ''));       /* 9:31: "Power gap, S, above 1 month high" (no volume: the opening auction) */
       if (m) return (m[1] === 'EP gap' ? 'E P gap' : 'Power gap') + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + m1Say(b.title); }
     /* the 3rd (and later) touch of a flat zone (the user, Dec 30 2026, QNT: "i want that alert starting from 3rd touch"): "Ascending triangle, 3rd touch, Q N T" */
-    { const m = isZoneTouch(b); if (m) return (m[1] === 'FLAT BASE' ? 'Flat base' : 'Ascending triangle') + ', ' + m[2] + ' touch' + (b.sym ? ', ' + b.sym.split('').join(' ') : ''); }
+    { const m = isZoneTouch(b); if (m) return 'Ascending triangle, ' + m[2] + ' touch' + (b.sym ? ', ' + b.sym.split('').join(' ') : ''); }
     if (isStart(b)) return 'Start day' + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + volSay(full);
     if (isNewsGap(b)) return newsGapSay(b);
     if (/ W (CROSSING THE 200|closed over its 200)/.test(b.title)) return 'W ' + (/CROSSING/.test(b.title) ? 'crossing' : 'closed over') + ' the two hundred, ' + (b.sym || '').split('').join(' ');

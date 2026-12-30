@@ -53,7 +53,7 @@ Alerts, each stock and kind once a day (alerts.json keeps what was sent, on the 
   ztouch      the 3RD (and every later) TOUCH of a flat zone (find_flat_touch; the user, Dec 30 2026, QNT Dec 15 / 17): a
               heads-up before the breakout. The zone = the base's highest close up to its highest high with 2+ touches
               at the last close, the last session no touch day, the price in the zone now; from 9:35, ADR 4%+, once a
-              day; "ASCENDING TRIANGLE: 3rd touch" with rising lows under the zone, else "FLAT BASE: 3rd touch"
+              day; only with rising lows under the zone: "ASCENDING TRIANGLE: 3rd touch" (a flat base without them: none)
   flattop     FLAT TOP BREAKOUT (find_flat_top; the user, Dec 6 2026, PTRN Dec 1): the price trades over a flat top's band
               top (3+ tries of the same ceiling within 0.25 ADR, a lone wick left out whole; band = the tries' highest close to
               their highest high: PTRN $20.71-21.00) from a close at or under it; any volume (the pace in the text), no gap, no
@@ -1478,7 +1478,9 @@ def find_flat_touch(live, doc, now=None):
     session was no touch day (days in a row are one touch); now the price trades in the zone (at or over its bottom, at
     or under its top: over the top is the breakout, its own alerts). From 9:35, ADR 4%+, every stock the list breakouts
     read (gob_rows: Launches, 3-SETUPS, the list stocks). No volume and no opening range rule: a heads-up, once a day.
-    "ASCENDING TRIANGLE" when the lows under the zone rise (next_lows), else "FLAT BASE".
+    Only an ASCENDING TRIANGLE, the lows under the zone rising (next_lows): a flat base without them gets no touch alert,
+    its breakout alert keeps the FLAT BASE tag (the user, Dec 30 2026: "accept your proposal"; on the December lists both
+    were 9.2 alerts a day, the triangles alone 3.4, and those traded over the top within 5 sessions 70% against 63%).
     QNT, zone 56.15-62.61 (Dec 3-4, Dec 9): Dec 15 the 3rd touch (high 58.73), Dec 17 the 4th; over 62.61 on Dec 18.
     FRVO, zone 12.94-13.28 (Nov 11, Dec 3): Dec 14 the 3rd touch, the breakout Dec 15"""
     out, rows = [], live.get("rows") or {}
@@ -1498,7 +1500,9 @@ def find_flat_touch(live, doc, now=None):
         if not bot <= price <= top:
             continue
         lows = fw.get("next_lows")
-        out.append((f"{sym}:ztouch", f"{sym} {'ASCENDING TRIANGLE' if lows else 'FLAT BASE'}: {nth(fw['n'] + 1)} touch",
+        if not lows:
+            continue                        # a flat base without rising lows: the tag on its breakout alert only
+        out.append((f"{sym}:ztouch", f"{sym} ASCENDING TRIANGLE: {nth(fw['n'] + 1)} touch",
                     f"${price:.2f} in the zone ${bot:.2f}-${top:.2f} ({', '.join(md(d) for d in fw.get('dates') or [])}, today)"
                     + (" · higher lows " + ", ".join(f"${x:.2f}" for x in lows) if lows else "")
                     + f" · the breakout is over ${top:.2f}"
