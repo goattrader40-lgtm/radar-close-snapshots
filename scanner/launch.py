@@ -2832,7 +2832,10 @@ def follow(a, i0, i, pick=False):
         ema50_under_adr=[fnum(100 * (c[m] / a.e50[m] - 1) / _adr(st, m), 1) for m in (i - 1, i)] if under50 else None,
         price=fnum(c[i]), chg_today_pct=fnum(a.chg[i], 1), rel_vol_today=fnum(a.rv[i], 1),
         gap_base_level=fnum(gb[0]) if gb else None, gap_base_pattern=gb[1] if gb else None,
-        gap_base_flat=flat_touches(a, i, gb[0]) if gb else None,
+        # flat_watch: the zone from 2 touches on, for the alert on the 3rd and later touches (radar/alerts.py find_flat_touch);
+        # gap_base_flat: the same from 3 touches on, the FLAT BASE / ASCENDING TRIANGLE tag of the breakout alerts
+        flat_watch=(fw_ := flat_touches(a, i, gb[0], need=2) if gb else None),
+        gap_base_flat=fw_ if fw_ and fw_["n"] >= 3 else None,
         # tomorrow's FLAT TOP BREAKOUT (radar/alerts.py find_flat_top) and whether the retest level is a flat-top band
         flat_top=(lambda ft_: ft_ if ft_ and ft_.get("wick") else None)(flat_top(a, i)), retest_flat=flat_rl,
         pattern=pat, buy_point=fnum(bp) if bp else None, to_buy_point_pct=fnum(100 * (bp / c[i] - 1), 1) if bp else None,
@@ -3260,6 +3263,7 @@ def gob_watch(A, today, wl, removed_starts=None):
         out.append(dict(symbol=sym, tv=x["tv"] or run.tv_symbol(sym, st.exchange), gw=True, lists=x["lists"], sw=bool(x.get("sw")),
                         gap_base_level=gl, gap_base_pattern=f.get("gap_base_pattern") if gl == was else "Base top",
                         gap_base_flat=f.get("gap_base_flat") if gl == was else flat_touches(a, last, gl), gap_base_ok=True, price=fnum(c),
+                        flat_watch=f.get("flat_watch") if gl == was else flat_touches(a, last, gl, need=2),
                         flat_top=f.get("flat_top"),
                         adr_pct=fnum(float(f.get("adr_pct") or st.adr[last]), 2), ema50=fnum(e50),
                         sma200=None if np.isnan(s200) else fnum(s200)))
@@ -3403,7 +3407,7 @@ S3_LIVE = ("adr_pct", "buy_point", "buy_point_top_date", "day_open", "price", "e
            "last_breakout_days_ago", "last_breakout_top", "last_breakout_date", "late", "leg", "pattern", "flag_shape",
            "push_level", "reclaim_level", "retest_away", "retest_level", "retest_level_wick", "retest_need_low", "retest_zone",
            "retest_from", "retest_tried", "retest_low", "retest_testing", "breakouts", "sessions", "vol_build",
-           "gap_base_level", "gap_base_pattern", "gap_base_ok", "gap_base_flat", "off_high_pct", "flat_top", "retest_flat")
+           "gap_base_level", "gap_base_pattern", "gap_base_ok", "gap_base_flat", "flat_watch", "off_high_pct", "flat_top", "retest_flat")
 
 
 def setups3(A, today, wl, prev=(), removed=None, removed_starts=None):
@@ -4123,9 +4127,10 @@ def flat_touches(a, i, top, look=45, tol=1.5, need=3):
     area", "it means 3 touches to the zone". The base = the last `look` sessions since the stock last traded through the
     top (a high more than tol % over it). The ZONE = the base's highest close up to its highest high. A touch = a high that
     reaches the zone; days in a row in it are one touch (its highest high); the way down through the zone, right after it
-    traded through the top, is no touch. `need`+ touches -> dict(n, lo, hi, since, dates, close_hi, lows), else None: lo / hi =
-    the lowest and highest touch high, dates = each touch's day, close_hi = the zone's bottom, lows = the rising lows of an
-    ascending triangle (below) or None. A tag for the breakout
+    traded through the top, is no touch. `need`+ touches -> dict(n, lo, hi, since, dates, close_hi, lows, touch_today,
+    next_lows), else None: lo / hi = the lowest and highest touch high, dates = each touch's day, close_hi = the zone's
+    bottom, lows = the rising lows of an ascending triangle (below) or None, touch_today = day i is a touch day,
+    next_lows = the rising lows if the next session touches the zone. A tag for the breakout
     alerts only: it changes no buy point, no pattern name and no list.
     FRVO at the Dec 14 2026 close (buy point 13.20): zone 12.94 (Nov 11 close) - 13.28 (Nov 11 high); Nov 11, Dec 2-3 (13.20),
     Dec 14 (13.09) = 3, broken Dec 15. LFTO Dec 11 (27.10): zone 26.88-27.49; Nov 27, Dec 2, Dec 9, Dec 11 = 4, broken Dec
@@ -4171,9 +4176,18 @@ def flat_touches(a, i, top, look=45, tol=1.5, need=3):
             m = min(float(st.l[k]) for k in range(r1[-1] + 1, r2_[0]))
             if m <= need_low:
                 lows.append(m)
-    rising = len(lows) - n0 >= 1 and len(lows) >= 2 and all(y > x for x, y in zip(lows, lows[1:]))
+    rising = lambda x: len(x) - n0 >= 1 and len(x) >= 2 and all(b_ > a_ for a_, b_ in zip(x, x[1:]))
+    # tomorrow's touch (radar/alerts.py find_flat_touch: the alert from the 3rd touch on; the user, Dec 30 2026, QNT: "i
+    # want that alert starting from 3rd touch"): today no touch day -> the pullback since the last touch is its low
+    today = runs[-1][-1] == i
+    nxt = list(lows)
+    if not today:
+        m = min(float(st.l[k]) for k in range(runs[-1][-1] + 1, i + 1))
+        if m <= need_low:
+            nxt.append(m)
     return dict(n=len(t), lo=fnum(min(float(st.h[k]) for k in t)), hi=fnum(max(float(st.h[k]) for k in t)), since=st.dates[t[0]],
-                dates=[st.dates[k] for k in t], close_hi=fnum(bot), lows=[fnum(x) for x in lows] if rising else None)
+                dates=[st.dates[k] for k in t], close_hi=fnum(bot), lows=[fnum(x) for x in lows] if rising(lows) else None,
+                touch_today=bool(today), next_lows=[fnum(x) for x in nxt] if rising(nxt) else None)
 
 
 def flat_top(a, i, look=None):

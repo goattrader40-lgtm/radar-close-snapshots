@@ -2238,7 +2238,7 @@ defCalc('industry_perf', {
     'pop', 's3', 'trend', 'retest', 'push', 'reclaimbo2', 'ema21', 'ema21bl', 'ema50', 'ema21hold', 'ema50hold']);
   const EOD_PB = new Set(['retest', 'push', 'ema21', 'ema21bl', 'reclaimbo2', 'ema21hold', 'ema50hold']);     /* the pullback entries (★★★) */
   const EOD_NAME = { gob1: '1-min entry (stop)', gob3: '3-min entry (stop)', gob5: '5-min entry (stop)', gapbase: 'gap out of base', ep: 'episodic pivot',
-    breakout: 'breakout', flattop: 'flat top breakout', bflag: 'bull flag breakout', s3: '3-SETUPS trigger', trend: 'TREND trigger', basebreak: 'base high cleared', confirm: 'breakout confirmed', retest: 'retest holding',
+    breakout: 'breakout', flattop: 'flat top breakout', ztouch: 'touch of the flat zone', bflag: 'bull flag breakout', s3: '3-SETUPS trigger', trend: 'TREND trigger', basebreak: 'base high cleared', confirm: 'breakout confirmed', retest: 'retest holding',
     push: 'push', reclaimbo2: 'breakout undercut & reclaim', ema21: '21 EMA undercut & reclaim', ema21bl: '21 EMA retest + breakout level',
     ema50: '50 EMA undercut & reclaim', ema21hold: '21 EMA hold (tight day)', ema50hold: '50 EMA hold (tight day)', pop: 'pop', power: 'power day', catalyst: 'catalyst gap', launch: 'launch', stars: '★ launching', reversal: 'reversal launch' };
   /* today's alerts as { key, tab, text }: this page's log lines and GitHub's record (its tab as the Alerts tab files it) */
@@ -6061,7 +6061,7 @@ defCalc('industry_perf', {
   const isTrigger = (key, title) => { if (/^(grp|thm):/.test(String(key)) || /^★/.test(title || '') || BACKK.test(String(key).split(':')[1] || '')) return true;   /* a starred alert (Nov 4 2026) too */ const kind = String(key).split(':')[1] || ''; if (kind === 'hve950') return / CONFIRMED/.test(title || '');   /* the 9:50 check of an ON PACE FOR HVE alert: confirmed = loud, faded = quiet */ return kind === 'ema21' ? /UNDERCUT/.test(title || '') : kind === 'retest' ? (/ \+ /.test(title || '') || /RETEST BUY/.test(title || '')) /* with an EMA at the level (Nov 10 2026); alone a heads-up; the 15-minute RETEST BUY (Dec 4 2026) always a buy (the user, Dec 11 2026: LSCC 10:15, ZS 11:30 were heads-ups here) */ : /^mbo2?back/.test(kind) /* a morning breakout back on (Nov 17 2026) */ || /^ebdback/.test(kind) /* an earnings breakdown back on */ || TRIGGERS.has(kind); };
   /* a few words per kind for the group-move lines (radar/alerts.py KIND_WORDS) */
   const KIND_WORDS = { retest: 'retest holding', zone: 'in the retest zone', ema21: '21 EMA retest', ema21bl: '21 EMA + breakout level', ema21zone: 'at the 21 EMA',
-    breakout: 'breakout', flattop: 'flat top breakout', bflag: 'bull flag breakout', touch: 'touched the buy point', confirm: 'breakout confirmed', power: 'power day', catalyst: 'catalyst gap', basebreak: 'base high cleared',
+    breakout: 'breakout', flattop: 'flat top breakout', ztouch: 'touch of the flat zone', bflag: 'bull flag breakout', touch: 'touched the buy point', confirm: 'breakout confirmed', power: 'power day', catalyst: 'catalyst gap', basebreak: 'base high cleared',
     launch: 'launch', reversal: 'reversal launch', laggard: 'laggard launch', reclaimbo: 'back over its breakout level', reclaimbo2: 'breakout undercut & reclaim',
     ema50back: 'back over the 50 EMA', ema50: '50 EMA undercut & reclaim', push: 'push', pop: 'pop', gapbase: 'gap out of base', gob1: 'gap out of base', gob3: 'gap out of base',
     gob5: 'gap out of base', s3: '3-SETUPS trigger', trend: 'TREND trigger', ep: 'episodic pivot', w200: 'W crossing the 200', w200now: 'W over the 200', w200close: 'W closed over the 200', early: 'early gap', near: 'gapping to the buy point', mbo: 'morning breakout', mbo2: 'breakout, not in trend', bolight: 'over the buy point on light volume', bowide: 'breakout, the day\'s low far',
@@ -6210,6 +6210,7 @@ defCalc('industry_perf', {
      volume (and "light" under 1x) for 🚀 launches, ⚡ EPs and power days, 🎯 pattern breakouts and 📈 morning breakouts; the
      pattern breakouts also say the pattern, the price point and the base's days. No volume for ↩️ pullbacks / retests,
      👀 heads-ups, 👥 group moves, ⏰ pre-market */
+  const isZoneTouch = (b) => / (ASCENDING TRIANGLE|FLAT BASE): (\d+(?:st|nd|rd|th)) touch$/.exec(String((b && b.title) || ''));
   const sayOf = (b) => {
     if (b.say) return b.say;
     if (b.ready) return epReadySay(b);
@@ -6229,6 +6230,8 @@ defCalc('industry_perf', {
     if (/ EPISODIC PIVOT/.test(b.title)) { const n = (/^★+/.exec(b.title) || [''])[0].length; return 'Episodic pivot' + (n ? ', ' + STARS_SAY[Math.min(n, 3)] : '') + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + m1Say(b.title.split(' + ')[0]) + volSay(full) + epMoreSay(String(b.body || '').split(' + ')[0]); }
     { const m = / EARLY: (power-day gap|EP gap)/.exec(String(b.title || ''));       /* 9:31: "Power gap, S, above 1 month high" (no volume: the opening auction) */
       if (m) return (m[1] === 'EP gap' ? 'E P gap' : 'Power gap') + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + m1Say(b.title); }
+    /* the 3rd (and later) touch of a flat zone (the user, Dec 30 2026, QNT: "i want that alert starting from 3rd touch"): "Ascending triangle, 3rd touch, Q N T" */
+    { const m = isZoneTouch(b); if (m) return (m[1] === 'FLAT BASE' ? 'Flat base' : 'Ascending triangle') + ', ' + m[2] + ' touch' + (b.sym ? ', ' + b.sym.split('').join(' ') : ''); }
     if (isStart(b)) return 'Start day' + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + volSay(full);
     if (isNewsGap(b)) return newsGapSay(b);
     if (/ W (CROSSING THE 200|closed over its 200)/.test(b.title)) return 'W ' + (/CROSSING/.test(b.title) ? 'crossing' : 'closed over') + ' the two hundred, ' + (b.sym || '').split('').join(' ');
@@ -6647,7 +6650,7 @@ defCalc('industry_perf', {
     ['b', '↩️', 'Pullback entries'], ['h', '👀', 'Heads-ups'], ['g', '👥', 'Groups & news'],
     ['z', '↓', 'Dropped out']];     /* what left its trigger box (the user, Nov 30 2026: "if they dropped out of box, we need get either in log, or another box ... headsup is headsup not failure"): silent, no mute button; back in its own box when it holds again */
   const BOX_OF = { power: 'e', catalyst: 'l', launch: 'l', stars: 'l', reversal: 'l', laggard: 'l',
-    breakout: 'p', flattop: 'p', bflag: 'p', confirm: 'p', gapbase: 'p', gob1: 'p', gob3: 'p', gob5: 'p', gob950: 'p', gob2x: 'p', gobopen: 'p', basebreak: 'p', pop: 'p', s3: 'p', trend: 'p',
+    breakout: 'p', flattop: 'p', ztouch: 'p', bflag: 'p', confirm: 'p', gapbase: 'p', gob1: 'p', gob3: 'p', gob5: 'p', gob950: 'p', gob2x: 'p', gobopen: 'p', basebreak: 'p', pop: 'p', s3: 'p', trend: 'p',
     ep: 'e', epr10: 'e', epb10: 'e', epr21: 'e', epb21: 'e', eprgr: 'e', epbgr: 'e', gdr: 'e', gdb: 'e',     /* EP pullbacks in the ⚡ box (the user, Nov 23 2026: "same box") */
     hve: 'e', hve950: 'e',     /* on pace for its highest volume ever, and its 9:50 check: ⚡ too (the user, Dec 1 2026: "alert inside ep box") */
     parag: 'd', paras: 'd', parar: 'd', parac: 'd', parac2: 'd', parab: 'd', parab2: 'd',     /* parabolic shorts: in 🔻 Shorts with the earnings breakdowns (the user, Nov 28 2026: "lets do shared box") */
@@ -7404,7 +7407,7 @@ defCalc('industry_perf', {
             bflag: 'bflag', catalyst: 'launch', launch: 'launch', stars: 'launch', reversal: 'launch', laggard: 'launch', w200: 'launch',
             /* a 1-EP/GAP name's READY lines (Dec 14 2026) */
             zone: 'rdy', ema21zone: 'rdy', reclaimbo: 'rdy' };
-          const PK = { breakout: 'bo', basebreak: 'bo', flattop: 'flat', bflag: 'bflag', confirm: 'conf', gapbase: 'gob', gob1: 'gob', gob3: 'gob', gob5: 'gob', gob950: 'gob', gob2x: 'gob', gobopen: 'gob', pop: 'pop', s3: 's3', trend: 'trend' };
+          const PK = { breakout: 'bo', basebreak: 'bo', flattop: 'flat', ztouch: 'flat', bflag: 'bflag', confirm: 'conf', gapbase: 'gob', gob1: 'gob', gob3: 'gob', gob5: 'gob', gob950: 'gob', gob2x: 'gob', gobopen: 'gob', pop: 'pop', s3: 's3', trend: 'trend' };
           const HK = { start: 'start', newsgap: 'news', rtdown: 'news', early: 'early', near: 'early', ema21zone: 'e21', zone: 'zone', reclaimbo: 'back', rangebo: 'range', gob950: 'gob', gob2x: 'gob', ebdr: 'short', ebdr2: 'short', parag: 'short' };
           const TY = code === 'e' ? [['power', 'Power day'], ['ep', 'EP'], ['epp', 'EP pullback'], ['rdy', 'Ready'], ['hve', 'HVE'], ['rt', 'Retest'], ['push', 'Push'], ['ema', '21 / 50 EMA'], ['bo', 'Breakout'], ['bflag', 'Bull flag'], ['launch', 'Launch'], ['other', 'Other']] : code === 'p' ? [['bo', 'Breakout'], ['flat', 'Flat top'], ['bflag', 'Bull flag'], ['conf', 'Breakout confirmed'], ['gob', 'Gap out of base'], ['pop', 'Pop'], ['s3', '3-SETUPS'], ['trend', 'TREND'], ['other', 'Other']] : code === 'z' ? [['touch', 'Touched buy point'], ['e21', '👀 21 EMA heads-up'], ['o', '📈 Morning'], ['n', '📊 Not in trend'], ['p', '🎯 Pattern'], ['l', '🚀 Launch'], ['e', '⚡ EP'], ['b', '↩️ Pullback'], ['d', '🔻 Short']]
             : [['start', 'Start day'], ['news', 'News gap'], ['early', 'Early gap'], ['e21', '21 EMA'], ['zone', 'Retest zone'], ['back', 'Back over level'], ['range', 'Falling range'], ['gob', 'Gap out of base'], ['short', 'Short ready'], ['other', 'Other']];
@@ -7483,7 +7486,7 @@ defCalc('industry_perf', {
       ['h', 'AAL EARLY: catalyst gap', '', 'AAL:early'], ['g', 'grp', '', 'grp:x']];
     EX.filter(([bx]) => !MUTED.has(bx)).forEach(([bx, ti, bo, k], i) => setTimeout(() => {
       chime(sndOf({ box: bx, title: ti }));
-      setTimeout(() => say((bx === 'h' || bx === 'g') && !isStart({ title: ti }) ? BOX_SAY[bx] : sayOf({ box: bx, title: ti, body: bo, key: k, sym: tickerOfTitle(ti) })), 600);
+      setTimeout(() => say((bx === 'h' || bx === 'g') && !isStart({ title: ti }) && !isZoneTouch({ title: ti }) ? BOX_SAY[bx] : sayOf({ box: bx, title: ti, body: bo, key: k, sym: tickerOfTitle(ti) })), 600);
     }, 400 + i * 5200));
   });
   $('#ln-alert-voice').addEventListener('click', () => {

@@ -50,6 +50,10 @@ Alerts, each stock and kind once a day (alerts.json keeps what was sent, on the 
               half of the day: the 50 EMA undercut & reclaim holding into the close (AEHR Mar 31 2026). The buy is the close
   touch       a launch being followed traded over its buy point (today's high) but is back under it at the check: not a
               breakout, a heads-up (LION Oct 29 2026 touched $12.98 at 1:26 PM and fell back between two 5-minute updates)
+  ztouch      the 3RD (and every later) TOUCH of a flat zone (find_flat_touch; the user, Dec 30 2026, QNT Dec 15 / 17): a
+              heads-up before the breakout. The zone = the base's highest close up to its highest high with 2+ touches
+              at the last close, the last session no touch day, the price in the zone now; from 9:35, ADR 4%+, once a
+              day; "ASCENDING TRIANGLE: 3rd touch" with rising lows under the zone, else "FLAT BASE: 3rd touch"
   flattop     FLAT TOP BREAKOUT (find_flat_top; the user, Dec 6 2026, PTRN Dec 1): the price trades over a flat top's band
               top (3+ tries of the same ceiling within 0.25 ADR, a lone wick left out whole; band = the tries' highest close to
               their highest high: PTRN $20.71-21.00) from a close at or under it; any volume (the pace in the text), no gap, no
@@ -198,7 +202,7 @@ def short(a):
 # a few words for each kind, for the group-move lines (RPD 21 EMA + breakout level 3:46)
 KIND_WORDS = {"ebd": "earnings breakdown (short)", "ebdr": "earnings breakdown ready (short)", "ebdr2": "earnings breakdown ready (short)", "epr10": "EP pullback ready (10 EMA)", "epb10": "EP pullback buy (10 EMA)", "epr21": "EP pullback ready (21 EMA)",
               "epb21": "EP pullback buy (21 EMA)", "eprgr": "EP pullback ready (gap retest)", "epbgr": "EP pullback buy (gap retest)", "gdr": "gap-day retest ready", "gdb": "gap-day retest buy", "retest": "retest holding", "zone": "in the retest zone", "ema21": "21 EMA retest", "ema21bl": "21 EMA + breakout level",
-              "ema21zone": "at the 21 EMA", "breakout": "breakout", "flattop": "flat top breakout", "bflag": "bull flag breakout", "touch": "touched the buy point", "confirm": "breakout confirmed",
+              "ema21zone": "at the 21 EMA", "breakout": "breakout", "flattop": "flat top breakout", "bflag": "bull flag breakout", "touch": "touched the buy point", "ztouch": "touch of the flat zone", "confirm": "breakout confirmed",
               "power": "power day", "catalyst": "catalyst gap", "basebreak": "base high cleared", "launch": "launch",
               "reversal": "reversal launch", "laggard": "laggard launch", "reclaimbo": "back over its breakout level",
               "reclaimbo2": "breakout undercut & reclaim", "ema50back": "back over the 50 EMA", "ema50": "50 EMA undercut & reclaim",
@@ -1465,6 +1469,43 @@ def find_flat_top(live, doc, now=None):
 
 
 BFLAG = {"date": None, "rows": {}}    # setups/bullflag.json (the evening scan, scanner/bullflag.py); main() fills it (--bflag)
+
+
+def find_flat_touch(live, doc, now=None):
+    """the 3RD (and every later) TOUCH of a flat zone, a heads-up before the breakout (the user, Dec 30 2026, QNT Dec 15 and
+    Dec 17: "i want that alert starting from 3rd touch ... its ascending triangle"). The zone = the base's highest close
+    up to its highest high, with 2+ touches at the last close (flat_watch, scanner/launch.py flat_touches); the last
+    session was no touch day (days in a row are one touch); now the price trades in the zone (at or over its bottom, at
+    or under its top: over the top is the breakout, its own alerts). From 9:35, ADR 4%+, every stock the list breakouts
+    read (gob_rows: Launches, 3-SETUPS, the list stocks). No volume and no opening range rule: a heads-up, once a day.
+    "ASCENDING TRIANGLE" when the lows under the zone rise (next_lows), else "FLAT BASE".
+    QNT, zone 56.15-62.61 (Dec 3-4, Dec 9): Dec 15 the 3rd touch (high 58.73), Dec 17 the 4th; over 62.61 on Dec 18.
+    FRVO, zone 12.94-13.28 (Nov 11, Dec 3): Dec 14 the 3rd touch, the breakout Dec 15"""
+    out, rows = [], live.get("rows") or {}
+    now = now or datetime.datetime.now(NY)
+    if now.hour * 60 + now.minute < 575:
+        return out
+    md = lambda d: datetime.date.fromisoformat(d).strftime("%b %-d")
+    nth = lambda n: f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+    for r in gob_rows(doc):
+        fw, sym, gl = r.get("flat_watch"), r.get("symbol"), r.get("gap_base_level")
+        q = rows.get(sym)
+        if (not fw or (fw.get("n") or 0) < 2 or fw.get("touch_today") or not fw.get("close_hi") or not gl or not q or not q[0]
+                or (r.get("adr_pct") or 0) < adr_floor(sym, FT_MIN_ADR)):
+            continue
+        price, chg, rv = q[0], q[1], (q[4] if len(q) > 4 else None)
+        top, bot = max(float(fw["hi"]), float(gl)), float(fw["close_hi"])
+        if not bot <= price <= top:
+            continue
+        lows = fw.get("next_lows")
+        out.append((f"{sym}:ztouch", f"{sym} {'ASCENDING TRIANGLE' if lows else 'FLAT BASE'}: {nth(fw['n'] + 1)} touch",
+                    f"${price:.2f} in the zone ${bot:.2f}-${top:.2f} ({', '.join(md(d) for d in fw.get('dates') or [])}, today)"
+                    + (" · higher lows " + ", ".join(f"${x:.2f}" for x in lows) if lows else "")
+                    + f" · the breakout is over ${top:.2f}"
+                    + (f" · {chg:+.1f}%" if chg is not None else "") + (f" · vol {rv:.1f}x for the time of day" if rv is not None else "")
+                    + (" · a start day today" if r.get("sw") else f" · on {', '.join(r.get('lists') or ['your lists'])}" if r.get("gw") else ""),
+                    "default", r.get("tv") or sym))
+    return out
 
 
 def find_bullflag(live, now=None):
@@ -3591,6 +3632,10 @@ def main():
             found += find_flat_top(live, doc, now)
         except Exception as e:                          # never at the cost of the other alerts
             print(f"flat top breakouts: {e!r}", file=sys.stderr)
+        try:
+            found += find_flat_touch(live, doc, now)
+        except Exception as e:                          # never at the cost of the other alerts
+            print(f"flat zone touches: {e!r}", file=sys.stderr)
         try:
             found += find_bullflag(live, now)
         except Exception as e:                          # never at the cost of the other alerts
