@@ -96,6 +96,11 @@ jobs:
             python3 scanner/run.py --bars /tmp/bars.json.gz
           fi
 
+      - name: DOWNTREND, the mirror of TREND for shorts (scanner/downtrend.py). May fail without touching the other steps
+        if: steps.gate.outputs.go == 'yes'
+        continue-on-error: true
+        run: python3 scanner/downtrend.py --bars /tmp/bars.json.gz --out setups/downtrend.json
+
       - name: Trend launches (launch days, their themes and the bases that follow)
         if: steps.gate.outputs.go == 'yes' && github.event.inputs.lists_only != '1'
         continue-on-error: true
