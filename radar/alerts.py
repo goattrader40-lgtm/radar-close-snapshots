@@ -58,6 +58,9 @@ Alerts, each stock and kind once a day (alerts.json keeps what was sent, on the 
               top (3+ tries of the same ceiling within 0.25 ADR, a lone wick left out whole; band = the tries' highest close to
               their highest high: PTRN $20.71-21.00) from a close at or under it; any volume (the pace in the text), no gap, no
               opening range rule; ADR 4%+; Launches, 3-SETUPS and the list stocks. Its retests use the band (zone above)
+              Also the ASCENDING TRIANGLE BREAKOUT of a lower flat zone under an older, higher base high (find_flat_shelf; the
+              user, Dec 31 2026, NTSK Sep 14: over $15.64 under the $16.58 base high): 3+ touches with a higher low before
+              each new one; 1x+ volume pace, over the 5-minute opening range high
   bflag       BULL FLAG BREAKOUT (find_bullflag; the user, Dec 8 2026, U Dec 4-7; TEST): a stock of last night's BULL FLAG list
               (setups/bullflag.json, scanner/bullflag.py: the radar's stock rules, ADR 5%+, the 21 EMA over the 50 over the 200
               SMA, an advance of 3+ ADRs, then 3+ candles drifting down on quiet volume) trades over yesterday's high (the
@@ -1474,6 +1477,43 @@ def find_flat_top(live, doc, now=None):
                     + f" · retests: the band, the touch zone ${top:.2f} down to {ft.get('zone_adr', 0.5):g} ADR under ${bot:.2f}"
                     + (" · a start day today" if r.get("sw") else f" · on {', '.join(r.get('lists') or ['your lists'])}" if r.get("gw") else ""),
                     "default", r.get("tv") or sym))
+    return out
+
+
+def find_flat_shelf(live, doc, now=None):
+    """the ASCENDING TRIANGLE BREAKOUT of a lower flat zone, under an older, higher base high (the user, Dec 31 2026, NTSK Sep
+    14 2026: zone 15.37-15.64, 4 touches, under the Aug 14 high 16.58; scanner/launch.py flat_shelf). From 9:35, a stock that
+    closed at or under the zone's top trades over it and over its 5-minute opening range high on a volume pace of 1x+ (the
+    list breakouts' rules). ADR 4%+; Launches, 3-SETUPS and the list stocks (gob_rows). Once the price is over the base
+    high too, the base breakout alerts have it. Same key and box as the FLAT TOP BREAKOUT"""
+    out, rows = [], live.get("rows") or {}
+    now = now or datetime.datetime.now(NY)
+    if now.hour * 60 + now.minute < 575:
+        return out
+    md = lambda d: datetime.date.fromisoformat(d).strftime("%b %-d")
+    for r in gob_rows(doc):
+        fs, sym, gl = r.get("flat_shelf"), r.get("symbol"), r.get("gap_base_level")
+        q = rows.get(sym)
+        if not fs or not gl or not q or len(q) < 6 or not q[0] or q[4] is None or (r.get("adr_pct") or 0) < adr_floor(sym, FT_MIN_ADR):
+            continue
+        price, chg, rv, top = q[0], q[1], q[4], float(fs["top"])
+        if not ((r.get("price") or 0) <= top < price) or gob_of(r, q) or rv < LB_RV:
+            continue
+        if not _LB_ORH.get(sym):
+            _LB_ORH[sym] = opening_range_high(sym)
+        orh = _LB_ORH.get(sym)
+        if not orh or not price > orh:
+            continue
+        s200, e50 = r.get("sma200"), r.get("ema50")
+        days = ", ".join("-".join(md(x) for x in d.split("/")) for d in fs.get("dates") or [])
+        out.append((f"{sym}:flattop", f"{sym} ASCENDING TRIANGLE BREAKOUT, {fs['n']} touches ${price:.2f} · vol {rv:.1f}x",
+                    f"${price:.2f} over the flat top ${top:.2f} (zone ${float(fs['close_hi']):.2f}-${top:.2f}, {fs['n']} touches: {days}; higher lows "
+                    + ", ".join(f"${x:.2f}" for x in fs.get("lows") or []) + ")"
+                    + (f" · {chg:+.1f}%" if chg is not None else "") + f" · vol {rv:.1f}x for the time of day · over the 5-min opening range high ${orh:.2f}"
+                    + (f" · next: its base high ${gl:.2f}, {100 * (gl / price - 1):+.1f}%" if price <= gl else f" · also over its base high ${gl:.2f}")
+                    + (" · a start day today" if r.get("sw") else f" · on {', '.join(r.get('lists') or ['your lists'])}" if r.get("gw") else "")
+                    + (f" · still under its 200 SMA ${s200:.2f}" if s200 and price <= s200 else "")
+                    + (f" · still under its 50 EMA ${e50:.2f}" if e50 and price <= e50 else ""), "default", r.get("tv") or sym))
     return out
 
 
@@ -3643,6 +3683,9 @@ def main():
             print(f"list breakouts: {e!r}", file=sys.stderr)
         try:
             found += find_flat_top(live, doc, now)
+            have_ft = {a[0] for a in found}             # the lone-wick flat top first: one flat top alert a stock
+            found += [a for a in find_flat_shelf(live, doc, now) if a[0] not in have_ft]
+            state["lb_orh"] = {k: v for k, v in _LB_ORH.items() if v}
         except Exception as e:                          # never at the cost of the other alerts
             print(f"flat top breakouts: {e!r}", file=sys.stderr)
         try:

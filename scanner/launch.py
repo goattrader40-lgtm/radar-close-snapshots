@@ -2905,6 +2905,8 @@ def follow(a, i0, i, pick=False):
         # gap_base_flat: the same from 3 touches on, the FLAT BASE / ASCENDING TRIANGLE tag of the breakout alerts
         flat_watch=(fw_ := flat_touches(a, i, gb[0], need=2) if gb else None),
         gap_base_flat=fw_ if fw_ and fw_["n"] >= 3 else None,
+        # a lower flat zone under that base high: its own ASCENDING TRIANGLE buy point (radar/alerts.py find_flat_shelf)
+        flat_shelf=flat_shelf(a, i, gb[0]) if gb else None,
         # tomorrow's FLAT TOP BREAKOUT (radar/alerts.py find_flat_top) and whether the retest level is a flat-top band
         flat_top=(lambda ft_: ft_ if ft_ and ft_.get("wick") else None)(flat_top(a, i)), retest_flat=flat_rl,
         pattern=pat, buy_point=fnum(bp) if bp else None, to_buy_point_pct=fnum(100 * (bp / c[i] - 1), 1) if bp else None,
@@ -2951,7 +2953,7 @@ def follow(a, i0, i, pick=False):
     out.update(momentum_start=st.dates[ms], momentum_start_low=fnum(st.l[ms]), run_from_start_pct=fnum(run_, 0), extended=bool(L["max_run_pct"] and run_ >= L["max_run_pct"]))
     if out["extended"]:
         out.update(buy_point=None, to_buy_point_pct=None, pattern=None, retest_zone=None, ema21_watch=None, push_level=None, reclaim_level=None,
-                   gap_base_level=None, stage=out["stage"] + f" · EXTENDED: +{run_:.0f}% from its momentum start ({st.dates[ms]}, {st.l[ms]:.2f}), no buy points")
+                   gap_base_level=None, flat_shelf=None, stage=out["stage"] + f" · EXTENDED: +{run_:.0f}% from its momentum start ({st.dates[ms]}, {st.l[ms]:.2f}), no buy points")
     return out
 
 
@@ -3340,7 +3342,7 @@ def gob_watch(A, today, wl, removed_starts=None):
                         gap_base_level=gl, gap_base_pattern=f.get("gap_base_pattern") if gl == was else "Base top",
                         gap_base_flat=f.get("gap_base_flat") if gl == was else flat_touches(a, last, gl), gap_base_ok=True, price=fnum(c),
                         flat_watch=f.get("flat_watch") if gl == was else flat_touches(a, last, gl, need=2),
-                        flat_top=f.get("flat_top"),
+                        flat_top=f.get("flat_top"), flat_shelf=f.get("flat_shelf") if gl == was else flat_shelf(a, last, gl),
                         adr_pct=fnum(float(f.get("adr_pct") or st.adr[last]), 2), ema50=fnum(e50),
                         sma200=None if np.isnan(s200) else fnum(s200)))
     return out
@@ -3483,7 +3485,7 @@ S3_LIVE = ("adr_pct", "buy_point", "buy_point_top_date", "day_open", "price", "e
            "last_breakout_days_ago", "last_breakout_top", "last_breakout_date", "late", "leg", "pattern", "flag_shape",
            "push_level", "reclaim_level", "retest_away", "retest_level", "retest_level_wick", "retest_need_low", "retest_zone",
            "retest_from", "retest_tried", "retest_low", "retest_testing", "breakouts", "sessions", "vol_build",
-           "gap_base_level", "gap_base_pattern", "gap_base_ok", "gap_base_flat", "flat_watch", "off_high_pct", "flat_top", "retest_flat")
+           "gap_base_level", "gap_base_pattern", "gap_base_ok", "gap_base_flat", "flat_watch", "flat_shelf", "off_high_pct", "flat_top", "retest_flat")
 
 
 def setups3(A, today, wl, prev=(), removed=None, removed_starts=None):
@@ -4264,6 +4266,58 @@ def flat_touches(a, i, top, look=45, tol=1.5, need=3):
     return dict(n=len(t), lo=fnum(min(float(st.h[k]) for k in t)), hi=fnum(max(float(st.h[k]) for k in t)), since=st.dates[t[0]],
                 dates=[st.dates[k] for k in t], close_hi=fnum(bot), lows=[fnum(x) for x in lows] if rising(lows) else None,
                 touch_today=bool(today), next_lows=[fnum(x) for x in nxt] if rising(nxt) else None)
+
+
+def flat_shelf(a, i, level, look=45, tol=1.5, need=3):
+    """a LOWER FLAT ZONE inside the base: an ascending triangle under an older, higher base high (the user, Dec 31 2026, NTSK Sep
+    14 2026: the base high 16.58 of Aug 14 had one touch, the flat zone under it four, so the breakout alert came at
+    16.59 and not at 15.64). `level` = the base high (gap_base_level). The candidates = the highs since then that no later
+    session traded over, each more than tol % under the level; the highest one that passes is the zone's top. The days = the
+    last `look` sessions since the stock last traded more than tol % over that top; the zone = their highest close up to the
+    top. A touch = a high in the zone, and the user's rule for a NEW touch: a real pullback in between, 1 ADR+ under the
+    zone's bottom, with a higher low than the one before ("between 3rd touch and 2nd touch needs to make bases higher
+    low which happened on 2nd september"); without one it is still the same touch ("27-31st considered as 2nd touch").
+    The days right after the high count too ("17/18th is 1st touch"). `need`+ touches, every low higher than the one
+    before, the low since the last touch included. A buy point of its own (radar/alerts.py find_flat_shelf); it changes no
+    buy point, pattern name, status or list. NTSK at the Sep 11 2026 close: zone 15.37-15.64; Aug 17-18, Aug 27-31, Sep 3,
+    Sep 10 = 4; lows 13.14, 13.26, 13.31. dict(n, top, close_hi, dates, lows) or None"""
+    st = a.st
+    lo = max(0, i - look + 1)
+    r2 = lambda x: round(float(x), 2)
+    h, hi, tops = st.h, 0.0, []
+    for k in range(i, lo - 1, -1):                      # backwards: each high over every later one
+        if float(h[k]) > hi:
+            hi = float(h[k])
+            tops.append(hi)
+    for top in reversed(tops):                          # the highest first
+        if top * (1 + tol / 100) >= level:
+            continue
+        through = [k for k in range(lo, i + 1) if float(h[k]) > top * (1 + tol / 100)]
+        days = range(through[-1] + 1 if through else lo, i + 1)
+        if r2(max(float(h[k]) for k in days)) > r2(top):
+            continue                                    # an earlier high a little over it is the zone's top
+        bot = max(r2(st.c[k]) for k in days)
+        need_low = bot * (1 - _adr(st, i) / 100)
+        runs, lows = [], []
+        for k in days:
+            if r2(h[k]) < bot:
+                continue
+            m = min((float(st.l[q]) for q in range(runs[-1][-1] + 1, k)), default=None) if runs else None
+            if runs and (m is None or m > need_low):
+                runs[-1].append(k)
+            else:
+                if runs:
+                    lows.append(m)
+                runs.append([k])
+        if len(runs) < need:
+            continue
+        since = min((float(st.l[q]) for q in range(runs[-1][-1] + 1, i + 1)), default=None)
+        chk = lows + ([since] if since is not None and since <= need_low else [])
+        if not all(y > x for x, y in zip(chk, chk[1:])):
+            continue
+        return dict(n=len(runs), top=fnum(top), close_hi=fnum(bot), lows=[fnum(x) for x in lows],
+                    dates=[st.dates[r_[0]] if len(r_) == 1 else f"{st.dates[r_[0]]}/{st.dates[r_[-1]]}" for r_ in runs])
+    return None
 
 
 def flat_top(a, i, look=None):
