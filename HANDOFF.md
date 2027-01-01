@@ -52,6 +52,20 @@ Claude starts asking again about agreed things or gets them wrong. The 8:45 AM g
 alone.
 
 
+## Status at the end of the session "Radar: Watchlist 21 EMA vs 200 SMA filter (Jan 1)" (Fri Jan 1 2027; session_01PkbDamojNVH69mgv7S6YNg)
+
+- **Asked** (on TREND, the + Filter "vs 200 SMA" open): "do we have option hear i can filter 21 ema wheter abvoe 200 sma or others or not?"
+  Answer: no. "vs 200 SMA" is the price, "EMA stack" has only the 50 EMA against the 200. Then: "ifwe dont have that
+  option 21 ema vs 200 sma build it now".
+- **LIVE (the user: "Go live"; Fri Jan 1 2027, main 66c9ce5): + Filter "21 EMA over 200 SMA": Yes / No**, also a column
+  (Over / Under): docs/index.html e21s200. Both averages move with the live price in the session; a stock without a 200
+  SMA (a new issue) is left out of both. Offered wherever the portal's + Filter is (Watchlist, LEADERS, Launches,
+  Gainers, Pre-market, Earnings), not in the morning breakout alert's own filters (MBO_X / alerts.py MORNING_X). A view
+  filter only: no list, alert, grade or Launches design reads it. Rules workbook: one line in the LEADERS row.
+- **Checked** (the Dec 31 close, against a separate calculation, none wrong or missing): TREND 153 = Yes 131, No 14, no 200 SMA 8;
+  2-POOL 218 = 184 / 25 / 9; 1-UPDAY 28 = 21 / 4 / 3. A simulated live session: PWR pushed up 15% went from No to Yes.
+- **Open / first to check**: Mon Jan 4 2027: the filter in a real live session. **Test only**: nothing. **No new agreed reads.**
+
 ## Status at the end of the session "Radar: NTSK Sep 14 ascending triangle check (Dec 31)" (Thu Dec 31 2026; session_01PkbDamXY3ugXDVnPvnJFgj)
 
 - **Asked**: "after our fix of ascnedint triangel and high zone flat area, would it ntsk alerted 14th september as a buy?" Answer:
