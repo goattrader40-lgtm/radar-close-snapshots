@@ -66,8 +66,14 @@ alone.
     $15.37-$15.64, lows $13.14 (Aug 26), $13.26 (Sep 2), $13.31 (Sep 8);
   - the alert: 3+ touches, over the zone and the 5-minute opening range high, 1x+ volume pace, ADR 4%+. NTSK Sep 14: 9:41 AM at
     $15.70 (real minute bars; the volume pace is an estimate). The base top's own alert still comes later;
-  - where: 🎯 Pattern breakouts, tab "Flat top" (a 1-EP/GAP name: ⚡, tab Breakout); a trigger: phone push, pop-up, voice
+  - where: 🎯 Pattern breakouts, tab "Triangle" (next point; a 1-EP/GAP name: ⚡, tab Breakout); a trigger: phone push, pop-up, voice
     "Ascending triangle breakout, 4 touches, N T S K, volume 1.5 times". No list, status or buy point column changes.
+- **LIVE (the user: "its important trigger alert, i need to see somewhere important", "yes" to a tab of its own, then "Go live"; Thu Dec
+  31 evening ET; page only, docs/index.html isTri): 🎯 Pattern breakouts has a first tab "Triangle"**: every ASCENDING TRIANGLE
+  breakout, a lower flat zone's (NTSK Sep 14) and the base top's (FRVO Dec 15, before under "Breakout"). A gap out of base keeps
+  its tab; ⚡ has no such tab. Checked in a browser with made-up NTSK / FRVO / PTRN / LFTO lines, no page error.
+- **Checked live** (picks.yml, main 9c8532a): the 136 Launches rows kept every status and buy point; all carry flat_shelf; armed
+  for Mon Jan 4: U over $55.34, AMPL over $20.24 (HLF $18.42 too, but its ADR 3.3% is under the 4% minimum).
 - **Checked**: `--regress` the same output as main; 12 charts read (NTSK, TREX, HRMY right; PGY, NBIS, KNSA weaker: the first
   touch is the drop from the high). On 1-EP/GAP, 1-UPDAY and 2-POOL, Jul 31 - Oct 23 2026 (60 sessions, daily bars): 38
   breakouts on 1x+ volume, 0.6 a day (max 7), 61% closed over the zone; of 31 with 20 sessions after, 42% ran 10%+, 48%
