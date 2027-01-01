@@ -6290,6 +6290,7 @@ defCalc('industry_perf', {
       { const m = / BLOW-OFF SHORT(?: 2nd)? - lost (previous day high|VWAP)/.exec(tt); if (m) return 'Blow-off short' + sp + ', lost ' + (m[1] === 'VWAP' ? 'V wap' : 'previous day high'); }      /* "Blow-off short, I O N Q, lost previous day high" (Dec 5 2026) */
  }
     if (/ BULL FLAG BREAKOUT/.test(String(b.title || ''))) return 'Bull flag breakout' + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + volSay(full);      /* "Bull flag breakout, U, volume 0.8 times" (Dec 8 2026, test) */
+    { const m = / ASCENDING TRIANGLE BREAKOUT, (\d+) touches/.exec(String(b.title || '')); if (m) return 'Ascending triangle breakout, ' + m[1] + ' touches' + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + volSay(full); }      /* a lower flat zone's breakout (NTSK Sep 14; the user, Dec 31 2026) */
     if (/ FLAT TOP BREAKOUT/.test(String(b.title || ''))) return 'Flat top breakout' + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + volSay(full);      /* "Flat top breakout, P T R N, volume 0.7 times" (Dec 6 2026) */
     { const m = / (HVE|HVIPO) CONFIRMED\b/.exec(String(b.title || ''));       /* the 9:50 check: "H V E confirmed, S H A Z, volume 2.4 times" */
       if (m) return (m[1] === 'HVE' ? 'H V E' : 'H V I P O') + ' confirmed' + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + volSay(full); }
@@ -6462,6 +6463,7 @@ defCalc('industry_perf', {
        zone's top): "Ascending triangle, 3 touches, top not cleared, ..." */
     { const fb = !w && kb === 'breakout' && / breakout: (ASCENDING TRIANGLE, flat base|FLAT BASE), (\d+) touches · /.exec(t), nm = fb && (fb[1].startsWith('A') ? 'ascending triangle' : 'flat base');
       if (fb) w = / not cleared yet/.test(String(b.body || '')) ? nm + ', ' + fb[2] + ' touches, top not cleared' : nm + ' breakout, ' + fb[2] + ' touches'; }
+    { const m = !w && kb === 'flattop' && / ASCENDING TRIANGLE BREAKOUT, (\d+) touches/.exec(t); if (m) w = 'ascending triangle breakout, ' + m[1] + ' touches'; }
     if (!w && kb === 'breakout') w = String((/ breakout: (.+)$/.exec(t.split(' + ')[0]) || [])[1] || '').replace(/\s*\([^)]*\)/g, '').replace(/&/g, 'and').trim().toLowerCase();
     if (!w) w = PACK_KIND[kb] || KIND_WORDS[kb] || BOX_SAY[b.box] || 'buy';
     const back = kb !== kind || / BACK ON/.test(t) ? ', back on' : '';
