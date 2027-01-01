@@ -14,22 +14,38 @@ NOT mirrored: price, $ and share volume, market cap (read on the real chart), an
 a close "over the 50 EMA" is the one you see). ADR is the same number on both charts (high / low).
 The lists hold no state: every run replays the last DAYS sessions, so a run by hand gives the same list.
 
+Each stacked-down row also carries tomorrow's SHORT points (row "pl", plays_of; the user, Jan 1 2027: "i want those ema boucne
+fails only for ep/gob (mirror ones)", "everything else is mirro of ep buys sell side.. and resistance zones,and
+brekaoutmirros", "plus chart patterns", "Build all of it"), made by the buy side's own code on the upside-down chart:
+  only the mirrored EP / GOB names:  e10, e21, gr = the EP pullbacks (launch.py write_ep_pullback); e50 = the 21 EMA play on
+                                     the 50 EMA (an addition: the buy side has no 50 EMA play)
+  every name:                        rz = a resistance zone overhead (the breakout retest's zone, launch.py follow; else a
+                                     broken support, launch.py broken_support); bf = the BULL FLAG list (bullflag.py); ft /
+                                     tri / w3 = flat top, lower flat zone, 3rd touch; pop = the pop out of the consolidation
+radar/dnshort.py reads them on today's 1-minute chart. Prices in "pl" are the real ones.
+
 Reads nothing but the bars and picks.json, writes setups/downtrend.json only: no other list, Launches or alert file changes.
 The page (docs/index.html) shows the names whose Trend is stacked down (10 < 21 < 50 EMA, the 50 falling, under the 21).
 
 Usage: python scanner/downtrend.py --bars BARS.json.gz --out setups/downtrend.json [--date YYYY-MM-DD]
 """
 import argparse
+import contextlib
 import copy
 import datetime
+import io
 import json
 import os
 import sys
+import tempfile
+import types
 
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import bullflag  # noqa: E402
+import launch  # noqa: E402
 import msf  # noqa: E402
 import run  # noqa: E402
 import screens  # noqa: E402
@@ -169,7 +185,186 @@ def lists_at(stocks, cfg, cal, last):
     return dict({n: state["lists"][n] for n in ORDER if n != run.GB}, **{run.GB: state.get("gap_base") or {}}), state["log"]
 
 
-def make(D, cfg, last=None):
+STACKED = ("Down", "Turn down", "Rejected", "Resting")
+E50_MAX = 30                     # sessions after the gap down the 50 EMA play waits for its first touch (the 21 EMA's limit)
+AWAY_ADR = 1.25                  # a broken support is a short again once the price moved this far from it (the retest's own number)
+OVER_ADR = 1.5                   # ... and is off 1.5 ADRs over it (the retest zone's depth)
+
+
+def arr(st, new_listing):
+    """the Launches engine's arrays of one upside-down chart, with the real EMAs"""
+    a = launch.Arr(st, launch.LIQ, new_listing=new_listing, sym=st.sym)
+    a.e5, a.e10 = st.k / st.R["e5"], st.k / st.R["e10"]
+    return a
+
+
+def gap_plays(A, L, cal):
+    """the EP pullbacks of the mirrored EP / GOB names: write_ep_pullback on the upside-down charts (biotech is not left out
+    here: no stocks file is given)"""
+    lst = {}
+    for n in ("1-EP/GAP", run.GB):
+        for s, e in L[n].items():
+            if s in A and e["added"] > lst.get(s, ""):
+                lst[s] = e["added"]
+    with tempfile.TemporaryDirectory() as t, contextlib.redirect_stdout(io.StringIO()):
+        w, o = os.path.join(t, "w.json"), os.path.join(t, "o.json")
+        json.dump({"lists": {"1-EP/GAP": [dict(symbol=s, added=d) for s, d in lst.items()]}}, open(w, "w"))
+        launch.write_ep_pullback(o, {s: A[s] for s in lst}, cal, None, None, w)
+        rows = json.load(open(o))["rows"]
+    return lst, rows
+
+
+def gap_of(a, x):
+    """one name's EP plays in real prices: only the ones a touch tomorrow can trigger ("wait")"""
+    st, k = a.st, a.st.k
+    P = lambda v, n=4: None if v is None else round(k / v, n)       # noqa: E731
+    out = dict(ep=x["ep"], days=x["days"], c0=P(x["c0"]), h0=P(x["l0"]), pc=P(x["pc"]), gt=P(x["gt"]), gb=P(x["gb"]))
+    n0 = len(out)
+    first = lambda p: dict({q: p[q] for q in ("first_touch",) if p.get(q)}, **({"thi": P(p["tlow"])} if p.get("tlow") else {}),       # noqa: E731
+                           **({"cont": dict(date=p["cont"]["date"], level=P(p["cont"]["level"]))} if p.get("cont") else {}))
+    if x["p10"]["status"] == "wait":
+        out["e10"] = dict(level=P(x["p10"]["level"]), ceil=P(x["p10"]["floor"]))
+    if x["p21"]["status"] == "wait":
+        out["e21"] = dict(level=P(x["p21"]["level"]), **first(x["p21"]))
+    z = [dict(level=P(q["level"]), hc=P(q["hc"]), tol=P(q["tol"]), name=q["name"].replace("gap-down", "gap-up"), **first(q))
+         for q in (x.get("pgr") or {}).get("zones") or [] if q["status"] == "wait"]
+    if z:
+        out["gr"] = z
+    return out, n0
+
+
+def e50_of(a, j):
+    """the 21 EMA play on the 50 EMA: the 50 falling, its first touch (within 1%) since the gap-down day j, that day and the next
+    morning; off once the gap filled (a trade over the close before the gap)"""
+    R, i = a.st.R, a.st.c.size - 1
+    e, h = R["e50"], R["h"]
+    if j < 1 or i + 1 - j > E50_MAX or not e[i] < e[i - 1] or (i > j and h[j + 1:i + 1].max() > R["c"][j - 1]):
+        return None
+    t = next((q for q in range(j + 1, i + 1) if h[q] >= e[q - 1] / 1.01), None)
+    if t is None:
+        return dict(level=round(float(e[i]), 4))
+    if t != i:
+        return None
+    return dict(level=round(float(e[i]), 4), first_touch=a.st.dates[t], thi=round(float(h[t]), 4),
+                cont=dict(date=a.st.dates[i], level=round(float(e[i - 1]), 4)))
+
+
+def support_over(a):
+    """the nearest broken support overhead (launch.py broken_support on the real chart), when the price has moved AWAY_ADR ADRs
+    from it since it broke or was last touched: the next bounce into it is a fresh one"""
+    st, R, i = a.st, a.st.R, a.st.c.size - 1
+    c, v = R["c"], st.v
+    chg, rv = np.full(c.size, np.nan), np.full(c.size, np.nan)
+    chg[1:] = 100 * (c[1:] / c[:-1] - 1)
+    rv[20:] = [v[q] / v[q - 20:q].mean() if v[q - 20:q].mean() > 0 else np.nan for q in range(20, c.size)]
+    real = types.SimpleNamespace(st=types.SimpleNamespace(c=c, l=R["l"], adr=st.adr, dates=st.dates), chg=chg, rv=rv)
+    for lo, hi, d0, d1, dk, n in launch.broken_support(real, i):
+        if lo <= c[i]:
+            continue
+        k, adr = st.pos[dk], float(st.adr[i])
+        t = next((q for q in range(i, k, -1) if R["h"][q] >= lo), k)
+        if i - k < 2 or R["l"][t:i + 1].min() > lo * (1 - AWAY_ADR * adr / 100) or (t > k and t == i):
+            return None
+        return dict(kind="support", level=round(lo, 4), wick=round(hi, 4), touch=round(lo, 4), off=round(lo * (1 + OVER_ADR * adr / 100), 4),
+                    tests=n, **{"from": dk})
+    return None
+
+
+def zone_of(a, f):
+    """the resistance zone a bounce can fail at tomorrow: the last broken base low (the breakout retest's zone, read as radar/
+    alerts.py find_retest15 reads it), else a broken support overhead"""
+    k = a.st.k
+    z, lv = f.get("retest_zone"), f.get("retest_level")
+    if z and lv and f.get("retest_away"):
+        need = min(f.get("retest_need_low") or 0, 1e99 if f.get("retest_testing") else (f.get("retest_low") or 1e99))
+        top = min(z[1], need)
+        if top > z[0]:
+            return dict(kind="base", level=round(k / lv, 4), wick=round(k / (f.get("retest_level_wick") or lv), 4), touch=round(k / top, 4),
+                        off=round(k / z[0], 4), **{"from": f.get("retest_from")})
+    return support_over(a)
+
+
+def patterns_of(a, f, S):
+    """the chart patterns the list's own short point does not name: bear flag (the BULL FLAG list), flat bottom under a lone wick,
+    lower-high flat zone (descending triangle), the 3rd touch of a flat low, the drop out of the consolidation"""
+    st, i = a.st, a.st.c.size - 1
+    P = lambda v, n=2: round(st.k / v, n)         # noqa: E731
+    out = {}
+    g = bullflag.stock_rows(st, a.e10, i)
+    if g and g[0] in ("ready", "forming") and st.standard(i, dict(S, min_adr=bullflag.MIN_ADR, big_min_adr=bullflag.MIN_ADR)):
+        x = g[1]
+        out["bf"] = dict(s=g[0], level=round(float(st.R["l"][i]), 2), n=x["candles"], top=P(x["top"]), since=st.dates[x["top_i"]], vol=x["vol"])
+    ft, fs, fw = f.get("flat_top"), f.get("flat_shelf"), f.get("flat_watch")
+    if ft and ft.get("wick"):
+        out["ft"] = dict(level=P(ft["top"]), edge=P(ft["bottom"]), n=ft["n"], days=ft["tries"])
+    if fs:
+        out["tri"] = dict(level=P(fs["top"]), edge=P(fs["close_hi"]), n=fs["n"], days=fs["dates"], highs=[P(v) for v in fs["lows"]])
+    if fw and (fw.get("n") or 0) >= 2 and not fw.get("touch_today") and fw.get("next_lows") and f.get("gap_base_level"):
+        out["w3"] = dict(level=P(max(fw["hi"], f["gap_base_level"])), edge=P(fw["close_hi"]), n=fw["n"], days=fw["dates"], highs=[P(v) for v in fw["next_lows"]])
+    fl = f.get("gap_base_flat")
+    if fl and fl.get("n"):
+        out["flat"] = dict(n=fl["n"], level=P(max(fl["hi"], f["gap_base_level"])), edge=P(fl["close_hi"]), lower=bool(fl.get("lows")))
+    if str(f.get("pattern") or "").startswith("Pop") and f.get("buy_point"):
+        out["pop"] = dict(level=P(f["buy_point"]))
+    return out
+
+
+def plays_of(rows, stocks, L, cfg, cal, gone):
+    """row["pl"] of every stacked-down row (not the ones you took off with the x): tomorrow's short points"""
+    launch.LIQ.update({k: v for k, v in cfg.get("launch", {}).items() if not k.startswith("_")})
+    rows = [r for r in rows if r["trend"] in STACKED and not (r["symbol"] in gone and (r["added"] or "") <= gone[r["symbol"]])]
+    A = {r["symbol"]: arr(stocks[r["symbol"]], stocks[r["symbol"]].dates[0] > cal[5]) for r in rows}
+    mine, ep = gap_plays(A, L, cal)
+    for r in rows:
+        s, a = r["symbol"], A[r["symbol"]]
+        i, pl = a.st.c.size - 1, {}
+        try:
+            if s in mine:
+                r["epm"] = True                                       # a mirrored EP / GOB name
+                g, n0 = gap_of(a, ep[s]) if s in ep else (dict(ep=mine[s]), 1)
+                j = a.st.pos.get(g["ep"])
+                e50 = e50_of(a, j) if j is not None else None
+                if e50:
+                    g["e50"] = e50
+                    g.setdefault("pc", round(float(a.st.R["c"][j - 1]), 4))
+                    g.setdefault("c0", round(float(a.st.R["c"][j]), 4))
+                    g.setdefault("days", i + 1 - j)
+                if any(q in g for q in ("e10", "e21", "e50", "gr")):
+                    pl["gap"] = g
+            i0 = max(60, min(max((k for k in range(i + 1) if a.st.dates[k] <= (r["added"] or cal[-1])), default=i), i))
+            f = launch.follow(a, i0, i, pick=True) if i > 61 else {}
+            z = zone_of(a, f)
+            if z:
+                pl["rz"] = z
+            pl.update(patterns_of(a, f, cfg["standard"]))
+        except Exception as ex:                                       # one stock's read never stops the list
+            print("downtrend plays:", s, repr(ex))
+        if pl:
+            r["pl"] = pl
+
+
+def gap_watch(D, cfg, last):
+    """every liquid stock's levels for the gap-down heads-ups before and at the open (the user, Jan 1 2027: "i need early gp up
+    (mirror for gapdowns),the one we get at 920 am ,and then othe oen we get at 931 am"): symbol -> [close, 50 EMA, 200 SMA, the
+    1-month lowest low, the 1-month lowest close, the 52-week high, ADR %, TradingView name]. Your Launches minimums: $10+,
+    700K+ shares and $20M+ a day, ADR 4%+"""
+    Q, S, out = launch.LIQ, cfg["standard"], {}
+    for s, bs in D["bars"].items():
+        mc = D["market_cap"].get(s, 0)
+        if s == "SPY" or len(bs) < 60 or bs[-1][0] != last or not screens.mcap_ok(S, s, mc):
+            continue
+        a = np.array([b[1:6] for b in bs[-260:]], dtype=float)
+        h, lo, c, v = a[:, 1], a[:, 2], a[:, 3], a[:, 4]
+        adr = 100 * (np.mean(h[-20:] / lo[-20:]) - 1)
+        if c[-1] < Q["min_price"] or v[-20:].mean() < Q["min_avg_vol_20d"] or (c * v)[-20:].mean() / 1e6 < Q["min_dollar_vol_20d_millions"] or adr < Q["min_adr"]:
+            continue
+        full = np.array([b[4] for b in bs], dtype=float)
+        out[s] = [round(float(x), 2) for x in (c[-1], ema(full, 50)[-1])] + [round(float(full[-200:].mean()), 2) if full.size >= 200 else None] \
+            + [round(float(x), 2) for x in (lo[-21:].min(), c[-21:].min(), h[-252:].max(), adr)] + [run.tv_symbol(s, D.get("exchange", {}).get(s))]
+    return out
+
+
+def make(D, cfg, last=None, gone=None):
     if last:
         D = dict(D, bars={s: [b for b in bs if b[0] <= last] for s, bs in D["bars"].items()})
         D["bars"] = {s: b for s, b in D["bars"].items() if b}
@@ -187,9 +382,14 @@ def make(D, cfg, last=None):
             if name == "2-POOL" and st.R["c"][st.pos[last]] < cfg["standard"]["min_price"]:
                 continue
             seen.add(sym)
-            rows.append(row_of(name, sym, st, e, last, P))
+            r = row_of(name, sym, st, e, last, P)
+            # every list it is on, for the short watchlist's sub-lists (the section is the first one only, as on TREND)
+            r["lists"] = [r["section"] if n == name else "DOWN MOMENTUM" if n == "2-POOL" and L[n][sym].get("section") == "Momentum" else SECTION[n]
+                          for n in ORDER if sym in L[n]]
+            rows.append(r)
+    plays_of(rows, stocks, L, cfg, cal, gone or {})
     return dict(date=last, made_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-                counts={n: len(L[n]) for n in ORDER}, rows=rows), stocks
+                counts={n: len(L[n]) for n in ORDER}, rows=rows, gap=gap_watch(D, cfg, last)), stocks
 
 
 def main():
@@ -200,10 +400,17 @@ def main():
     a = ap.parse_args()
     cfg = json.load(open(os.path.join(HERE, "settings.json")))
     cfg["upday_rule"] = run.upday_rule_of(os.path.join(run.OUT, "picks.json"))      # your 1-UPDAY numbers, mirrored
-    doc, _ = make(run.load_bars(a.bars), cfg, a.date)
+    try:
+        gone = {s: v.get("added") or "" for s, v in (json.load(open(os.path.join(run.OUT, "picks.json"))).get("removed_down") or {}).items()}
+    except Exception:
+        gone = {}
+    doc, _ = make(run.load_bars(a.bars), cfg, a.date, gone)
     json.dump(doc, open(a.out, "w"), separators=(",", ":"))
     n = sum(1 for r in doc["rows"] if r["trend"] in ("Down", "Turn down", "Rejected", "Resting"))
-    print("DOWNTREND", doc["date"], doc["counts"], len(doc["rows"]), "rows,", n, "stacked down")
+    print("DOWNTREND", doc["date"], doc["counts"], len(doc["rows"]), "rows,", n, "stacked down,",
+          sum(1 for r in doc["rows"] if r.get("epm")), "mirrored EP / GOB,", len(doc["gap"]), "watched for a gap down; short points:",
+          {k: sum(1 for r in doc["rows"] if k in (r.get("pl") or {}) or k in ((r.get("pl") or {}).get("gap") or {}))
+           for k in ("e10", "e21", "e50", "gr", "rz", "bf", "ft", "tri", "w3", "pop", "flat")})
 
 
 if __name__ == "__main__":

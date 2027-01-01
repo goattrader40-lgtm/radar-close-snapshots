@@ -149,7 +149,7 @@ def live_once():
             files.append(hp)
         load_alert_state()
         r = sh(sys.executable, os.path.join(HERE, "alerts.py"), os.path.join(OUT, "live.json"), os.path.join(OUT, "launch.json"),
-               os.path.join(OUT, "alerts.json"), *premarket_args(), *codenews_args(), *morning_args(), *lists_args(), *resistance_args(), *events_args(), *epp_args(), *para_args(), *hve_args(), *bflag_args(), check=False)
+               os.path.join(OUT, "alerts.json"), *premarket_args(), *codenews_args(), *morning_args(), *lists_args(), *resistance_args(), *events_args(), *epp_args(), *para_args(), *hve_args(), *bflag_args(), *down_args(), check=False)
         log((r.stdout or r.stderr).strip()[-600:])
         if r.returncode == 0 and os.path.exists(os.path.join(OUT, "alerts.json")):
             files.append(os.path.join(OUT, "alerts.json"))
@@ -303,6 +303,17 @@ def para_args():
     return ["--para", p] if os.path.exists(p) else []
 
 
+def down_args():
+    """last night's DOWNTREND list (setups/downtrend.json on main, scanner/downtrend.py) for the DOWNTREND shorts (radar/
+    dnshort.py), as alerts.py / fast.py arguments; read once a job"""
+    p = os.path.join(OUT, "downtrend.json")
+    if not os.path.exists(p):
+        txt = main_file("setups/downtrend.json")
+        if txt:
+            open(p, "w").write(txt)
+    return ["--down", p] if os.path.exists(p) else []
+
+
 def events_args():
     """the bellwether events (radar/event.py -> radar-data events.json) for the alerts' "why" line, as alerts.py arguments"""
     try:                                       # the switch: off = the Event card only, the alerts are left exactly as they are
@@ -353,7 +364,7 @@ def newsgap_once():
     load_alert_state()
     r = sh(sys.executable, os.path.join(HERE, "newsgap.py"), os.path.join(OUT, "premarket_live.json"), os.path.join(OUT, "launch.json"),
            os.path.join(OUT, "alerts.json"), os.path.join(OUT, "codenews.json"), os.path.join(OUT, "pm_themes.json"),
-           os.path.join(OUT, "pm_stocks.json"), *premarket_args(), check=False)     # + Claude's 8:45 grading (Dec 3 2026)
+           os.path.join(OUT, "pm_stocks.json"), *premarket_args(), *down_args(), check=False)     # + Claude's 8:45 grading (Dec 3 2026)
     txt = (r.stdout or r.stderr).strip()
     log("news gap:", txt[-600:])
     if r.returncode == 0 and " 0 new" not in txt and "newsgap: no " not in txt and os.path.exists(os.path.join(OUT, "alerts.json")):
@@ -373,13 +384,13 @@ def fast_once():
     out = os.path.join(OUT, "live_fast.json")
     load_opens()
     mo = morning_args()
-    r = sh(sys.executable, os.path.join(HERE, "fast.py"), *need[:3], os.path.join(OUT, "sipcal.json"), out, *mo, *lists_args(), *resistance_args(), check=False)   # mo: + the Earnings tab's rows (today's reporters, the earnings breakdown)
+    r = sh(sys.executable, os.path.join(HERE, "fast.py"), *need[:3], os.path.join(OUT, "sipcal.json"), out, *mo, *lists_args(), *resistance_args(), *down_args(), check=False)   # mo: + the Earnings tab's rows (today's reporters, the earnings breakdown)
     if r.returncode:
         log("fast:", (r.stderr or r.stdout).strip()[-300:])
         return
     sh(sys.executable, os.path.join(HERE, "livelog.py"), out, need[0], load_history(), os.path.join(OUT, "sipcal.json"), check=False)   # the morning record
     load_alert_state()
-    r = sh(sys.executable, os.path.join(HERE, "alerts.py"), out, need[0], os.path.join(OUT, "alerts.json"), "--fast", *premarket_args(), *codenews_args(), *mo, *lists_args(), *resistance_args(), *events_args(), *epp_args(), *para_args(), *hve_args(), *bflag_args(), check=False)
+    r = sh(sys.executable, os.path.join(HERE, "alerts.py"), out, need[0], os.path.join(OUT, "alerts.json"), "--fast", *premarket_args(), *codenews_args(), *mo, *lists_args(), *resistance_args(), *events_args(), *epp_args(), *para_args(), *hve_args(), *bflag_args(), *down_args(), check=False)
     txt = (r.stdout or r.stderr).strip()
     if r.returncode == 0 and " 0 new," not in txt:
         log("fast:", txt[-600:])

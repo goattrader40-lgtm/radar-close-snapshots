@@ -35,6 +35,19 @@ def main():
                 syms = sorted(set(syms) | {r["symbol"] for r in rows_ or [] if isinstance(r, dict) and r.get("symbol")})
         except Exception as e:
             print(f"fast: the Watchlist's lists not read: {e!r}", file=sys.stderr)
+    # + every stock watched for a gap down (setups/downtrend.json "gap"), 9:31-9:34 only: the EARLY GAP DOWN heads-up
+    if "--down" in sys.argv and (now.hour, now.minute) < (9, 35):
+        try:
+            syms = sorted(set(syms) | set(json.load(open(sys.argv[sys.argv.index("--down") + 1])).get("gap") or {}))
+        except Exception as e:
+            print(f"fast: the gap-down watch not read: {e!r}", file=sys.stderr)
+    # + the DOWNTREND stocks with a READY or a SHORT today (radar/dnshort.py), so a failed bounce alerts within a minute
+    try:
+        sent_ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(out_p)), "alerts.json")))
+        if sent_.get("date") == now.date().isoformat():
+            syms = sorted(set(syms) | {k.split(":")[0] for k in sent_.get("sent") or [] if ":dnr" in k or ":dns" in k})
+    except Exception:
+        pass                                            # no alerts yet today
     try:
         prof = json.load(open(prof_p))["rows"]
     except Exception:
