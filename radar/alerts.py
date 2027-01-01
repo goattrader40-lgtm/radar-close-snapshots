@@ -242,7 +242,7 @@ def group_moves(doc, state, alerts_now, now):
             if ":" in it.get("key", "") and not it["key"].startswith(("summary:", "grp:", "thm:")) and not it["key"].endswith((":mbo", ":mbo2", ":ebd", ":ebdr", ":ebdr2")) and ":mbo2back" not in it["key"] and ":ebdback" not in it["key"]]       # (a short is no group move)
     for key, title, t in past + [(a[0], a[1], f"{now:%H:%M}") for a in alerts_now]:
         sym = key.split(":")[0]
-        if key.split(":", 1)[-1].startswith(("para", "dns", "dnr", "newsdn", "earlydn")):      # a parabolic short is no stock moving up with its group (nor a DOWNTREND short or a gap-down)
+        if key.split(":", 1)[-1].startswith(("para", "dns", "dnr", "newsdn", "earlydn", "startdn")):      # a parabolic short is no stock moving up with its group (nor a DOWNTREND short or a gap-down)
             continue
         if (_ADR.get(sym) or 0) < adr_floor(sym, GROUP_MIN_ADR):          # MD 3.73%, WAT 3.42%, BSY 3.20% on Nov 18 2026: not counted
             continue
@@ -3980,6 +3980,10 @@ def main():
             dns = dnshort.find(live, now, sent, state, chart_bars_today, chart_bars_day, fast=fast)
         except Exception as e:                      # never at the cost of the other alerts
             print(f"DOWNTREND shorts: {e!r}", file=sys.stderr)
+        try:                                        # START DAY mirrored: the first strong day of a new downtrend
+            dns += dnshort.start(live, doc, now, sent, chart_bars_today)
+        except Exception as e:
+            print(f"start days down: {e!r}", file=sys.stderr)
     # triggers (the buys) always get their own alert, up to MAX_TRIGGERS a run; the heads-ups fill what is left of
     # MAX_PER_RUN and the rest are grouped into one alert that still names each one, its kind and price. Every alert's
     # full text is saved in alerts.json either way, so the portal's log shows each one (grouped ones without a pop-up)

@@ -19,9 +19,14 @@ fails only for ep/gob (mirror ones)", "everything else is mirro of ep buys sell 
 brekaoutmirros", "plus chart patterns", "Build all of it"), made by the buy side's own code on the upside-down chart:
   only the mirrored EP / GOB names:  e10, e21, gr = the EP pullbacks (launch.py write_ep_pullback); e50 = the 21 EMA play on
                                      the 50 EMA (an addition: the buy side has no 50 EMA play)
-  every name:                        rz = a resistance zone overhead (the breakout retest's zone, launch.py follow; else a
+  every name (and the two lists below): rz = a resistance zone overhead (the breakout retest's zone, launch.py follow; else a
                                      broken support, launch.py broken_support); bf = the BULL FLAG list (bullflag.py); ft /
                                      tri / w3 = flat top, lower flat zone, 3rd touch; pop = the pop out of the consolidation
+Two more lists, for the whole short cycle (the user, Jan 1 2027: "My main thing is to have ep/gap mirror starts day where we catch
+new downtrend days...and watch them after those and our short/sell points", "Add step 1 and 4"), sub-lists of SHORTS:
+  START DAYS   START DAYS mirrored: the strong day down through the 21 EMA after an uptrend (launch.py newest_start), your saved
+               START DAYS numbers mirrored too (picks.json start_rule); row "sd"; "sw" = what a start day tomorrow needs
+  SETUPS       3-SETUPS mirrored (launch.py setups3): Triggered today, Ready, Setting up; row "s3"
 radar/dnshort.py reads them on today's 1-minute chart. Prices in "pl" are the real ones.
 
 Reads nothing but the bars and picks.json, writes setups/downtrend.json only: no other list, Launches or alert file changes.
@@ -36,6 +41,7 @@ import datetime
 import io
 import json
 import os
+import re
 import sys
 import tempfile
 import types
@@ -52,7 +58,7 @@ import screens  # noqa: E402
 
 DAYS = 120                       # sessions replayed (as GOB's first run)
 SCALE = 1e6                      # the flipped chart's last price: large, so rounding on it never shows on the real price
-SECTION = {"1-EP/GAP": "GAP DOWN", "1-UPDAY": "DOWN DAY", "2-POOL": "50 EMA LOST", run.GB: "GAP DOWN BASE"}
+SECTION = {"1-EP/GAP": "GAP DOWN", "1-UPDAY": "DOWN DAY", "2-POOL": "50 EMA LOST", run.GB: "GAP DOWN BASE", "START": "START DAYS"}
 ORDER = ["2-POOL", "1-UPDAY", "1-EP/GAP", run.GB]     # as TREND: a name on an earlier list keeps that section
 NAMES = {"High tight flag": "Low tight flag", "Cup with handle": "Upside-down cup with handle",
          "Cup (no handle)": "Upside-down cup", "Ascending triangle": "Descending triangle",
@@ -127,6 +133,8 @@ def why_of(name, st, e):
     if k is None or k < 1:
         return ""
     chg, gap, rv = 100 * (c[k] / c[k - 1] - 1), 100 * (o[k] / c[k - 1] - 1), st.relvol[k]
+    if name == "START":
+        return f"{chg:+.1f}% on {rv:.1f}x, under its 21 EMA" + ("" if c[k] < st.R["e50"][k] else ", still over its 50 EMA")
     if name == "1-EP/GAP":
         return f"gap {gap:+.1f}%, closed {chg:+.1f}%, rel vol {rv:.1f}"
     if name == "1-UPDAY":
@@ -309,17 +317,88 @@ def patterns_of(a, f, S):
     return out
 
 
-def plays_of(rows, stocks, L, cfg, cal, gone):
-    """row["pl"] of every stacked-down row (not the ones you took off with the x): tomorrow's short points"""
+def liquid(st, i):
+    """your Launches minimums on the real price: $10+, 700K+ shares, $20M+ a day; under $10 on $100M+ a day (START DAYS' own
+    exception). The ADR is the Launches engine's"""
+    Q, c, av = launch.LIQ, st.R["c"], st.v[i - 19:i + 1].mean()
+    dv = float((st.R["c"][i - 19:i + 1] * st.v[i - 19:i + 1]).mean()) / 1e6
+    return av >= Q["min_avg_vol_20d"] and dv >= Q["min_dollar_vol_20d_millions"] and (c[i] >= Q["min_price"] or dv >= Q["low_price_min_dollar_vol_20d_millions"])
+
+
+def engine(stocks, picks, cfg, cal, last):
+    """the Launches engine's arrays of every liquid stock's upside-down chart, your START DAYS numbers read"""
     launch.LIQ.update({k: v for k, v in cfg.get("launch", {}).items() if not k.startswith("_")})
-    rows = [r for r in rows if r["trend"] in STACKED and not (r["symbol"] in gone and (r["added"] or "") <= gone[r["symbol"]])]
-    A = {r["symbol"]: arr(stocks[r["symbol"]], stocks[r["symbol"]].dates[0] > cal[5]) for r in rows}
+    launch.L.update(launch.start_rule_of(picks))
+    return {s: arr(st, st.dates[0] > cal[5]) for s, st in stocks.items() if st.dates[-1] == last and len(st.dates) > 61 and liquid(st, len(st.dates) - 1)}
+
+
+def starts_of(A):
+    """START DAYS mirrored: ({symbol: its start day's bar}, {symbol: what a start day tomorrow needs, in real prices: 21 EMA, 50 EMA, ADR %,
+    the low of a violent green candle to clear (0 = none), over the 200 SMA, higher lows of a reset, the last one, the first start,
+    the RECLAIM's failed start, the lowest close of your N sessions, a WAITED start's turn day, TradingView name})"""
+    sd, sw = {}, {}
+    was, launch.LIST_RULE[0] = launch.LIST_RULE[0], launch.list_rule_differs()
+    try:
+        for s, a in A.items():
+            i, k = len(a.st.dates) - 1, a.st.k
+            try:
+                n = launch.newest_start(a, i)
+                if n is not None:
+                    sd[s] = n
+                w = launch.start_watch_of(a, i)
+            except Exception as ex:                      # one stock's read never stops the list
+                print("downtrend starts:", s, repr(ex))
+                continue
+            if w:
+                P = lambda v: round(k / v, 2) if v else v               # noqa: E731
+                w = list(w) + [None] * (11 - len(w))
+                sw[s] = [P(w[0]), P(w[1]), w[2], P(w[3]), w[4], w[5], P(w[6]), w[7], w[8], P(w[9]), w[10], run.tv_symbol(s, a.st.exchange)]
+    finally:
+        launch.LIST_RULE[0] = was
+    return sd, sw
+
+
+S3_WORDS = [("21 EMA undercut & reclaim", "Failed poke over the 21 EMA"), ("21 EMA retest setup", "21 EMA bounce setup"), ("21 EMA retest", "21 EMA bounce failed"), ("Retest held", "Bounce failed at resistance"),
+            ("Breakout undercut & reclaim", "Failed poke over the broken base low"), ("Push out of the 21 EMA", "Push down from the 21 EMA"),
+            ("Near the retest zone", "Near the resistance zone"), ("After the breakout", "After the breakdown"), ("Base breakout", "Base breakdown"),
+            ("Deep base breakout", "Deep base breakdown"), ("Qullamaggie breakout", "Tight range breakdown"), ("High tight flag", "Low tight flag"),
+            ("Ascending triangle", "Descending triangle"), ("Cup", "Upside-down cup"), ("Base top", "Base low"), ("Tight days' high", "Tight days' low"),
+            ("falling line", "rising line"), ("trendline", "rising line"), ("Pop out", "Drop out"), ("Bull", "Bear"), ("breakout", "breakdown"), ("Breakout", "Breakdown"),
+            ("Buy point", "Short point")]
+
+
+def s3_words(t):
+    """a 3-SETUPS setup's name, mirrored"""
+    for a, b in S3_WORDS:
+        t = t.replace(a, b)
+    return re.sub(r"\bTight flag\b", "Tight bear flag", t)
+
+
+def setups_of(A, L, last, prev):
+    """3-SETUPS mirrored: {symbol: {sec, setup, level (the short point), from}}"""
+    wl = {"lists": {n: [dict(symbol=s, tv=s, added=e["added"]) for s, e in L[n].items() if s in A] for n in ("1-EP/GAP", "1-UPDAY", "2-POOL")}}
+    out = {}
+    for r in launch.setups3(A, last, wl, prev):
+        a = A[r["symbol"]]
+        if a.st.R["c"][-1] < launch.LIQ["min_price"]:
+            continue
+        lv, adr = r.get("buy_point"), r.get("adr_pct") or 5.0
+        c = float(a.st.R["c"][-1])
+        out[r["symbol"]] = dict(sec=r["section"], setup=s3_words(r["setup"]), level=round(a.st.k / lv, 2) if lv else None,
+                                away=round((c / (a.st.k / lv) - 1) * 100 / adr, 1) if lv else None, src=SECTION.get(r["source"], "START DAYS"), since=r["added"])
+    return out
+
+
+def plays_of(rows, stocks, L, cfg, cal, gone, E):
+    """row["pl"] of every stacked-down row (not the ones you took off with the x): tomorrow's short points"""
+    rows = [r for r in rows if (r["trend"] in STACKED or r.get("sd") or r.get("s3")) and not (r["symbol"] in gone and r["last_in"] <= gone[r["symbol"]])]
+    A = {r["symbol"]: E.get(r["symbol"]) or arr(stocks[r["symbol"]], stocks[r["symbol"]].dates[0] > cal[5]) for r in rows}
     mine, ep = gap_plays(A, L, cal)
     for r in rows:
         s, a = r["symbol"], A[r["symbol"]]
         i, pl = a.st.c.size - 1, {}
         try:
-            if s in mine:
+            if s in mine and r["trend"] in STACKED:
                 r["epm"] = True                                       # a mirrored EP / GOB name
                 g, n0 = gap_of(a, ep[s]) if s in ep else (dict(ep=mine[s]), 1)
                 j = a.st.pos.get(g["ep"])
@@ -364,7 +443,7 @@ def gap_watch(D, cfg, last):
     return out
 
 
-def make(D, cfg, last=None, gone=None):
+def make(D, cfg, last=None, gone=None, prev=()):
     if last:
         D = dict(D, bars={s: [b for b in bs if b[0] <= last] for s, bs in D["bars"].items()})
         D["bars"] = {s: b for s, b in D["bars"].items() if b}
@@ -387,9 +466,36 @@ def make(D, cfg, last=None, gone=None):
             r["lists"] = [r["section"] if n == name else "DOWN MOMENTUM" if n == "2-POOL" and L[n][sym].get("section") == "Momentum" else SECTION[n]
                           for n in ORDER if sym in L[n]]
             rows.append(r)
-    plays_of(rows, stocks, L, cfg, cal, gone or {})
+    # START DAYS and SETUPS, mirrored: on the row the stock has, or a row of its own (not stacked down yet: a new turn)
+    E = engine(stocks, os.path.join(run.OUT, "picks.json"), cfg, cal, last)
+    sd, sw = starts_of(E)
+    s3 = setups_of(E, L, last, prev)
+    by = {r["symbol"]: r for r in rows}
+    for s in sorted(set(sd) | set(s3)):
+        st = stocks[s]
+        if s not in by:
+            day = st.dates[sd[s]] if s in sd else s3[s]["since"]
+            r = by[s] = row_of("START", s, st, {"added": day}, last, P)
+            r["lists"] = []
+            if r["trend"] is None:
+                del by[s]
+                continue
+            rows.append(r)
+        r = by[s]
+        if s in sd:
+            k, R = sd[s], st.R
+            r["lists"].append("START DAYS")
+            r["sd"] = dict(day=st.dates[k], chg=round(float(100 * (R["c"][k] / R["c"][k - 1] - 1)), 1), rv=round(float(E[s].rv_start[k]), 1),
+                           close=round(float(R["c"][k]), 2), high=round(float(R["h"][k]), 2),
+                           since=round(float(100 * (R["c"][-1] / R["c"][k] - 1)), 1), n=len(st.dates) - 1 - k, why=why_of("START", st, {"added": st.dates[k]}))
+        if s in s3:
+            r["lists"].append("SETUPS")
+            r["s3"] = s3[s]
+    for r in rows:
+        r["last_in"] = max(r["added"] or "", (r.get("sd") or {}).get("day") or "")      # your x holds until a newer one
+    plays_of(rows, stocks, L, cfg, cal, gone or {}, E)
     return dict(date=last, made_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-                counts={n: len(L[n]) for n in ORDER}, rows=rows, gap=gap_watch(D, cfg, last)), stocks
+                counts={n: len(L[n]) for n in ORDER}, rows=rows, gap=gap_watch(D, cfg, last), sw=sw), stocks
 
 
 def main():
@@ -404,10 +510,15 @@ def main():
         gone = {s: v.get("added") or "" for s, v in (json.load(open(os.path.join(run.OUT, "picks.json"))).get("removed_down") or {}).items()}
     except Exception:
         gone = {}
-    doc, _ = make(run.load_bars(a.bars), cfg, a.date, gone)
+    try:                                                 # yesterday's SETUPS: a name on the list stays on 3-SETUPS' looser numbers
+        prev = {r["symbol"] for r in json.load(open(a.out))["rows"] if r.get("s3")}
+    except Exception:
+        prev = set()
+    doc, _ = make(run.load_bars(a.bars), cfg, a.date, gone, prev)
     json.dump(doc, open(a.out, "w"), separators=(",", ":"))
     n = sum(1 for r in doc["rows"] if r["trend"] in ("Down", "Turn down", "Rejected", "Resting"))
     print("DOWNTREND", doc["date"], doc["counts"], len(doc["rows"]), "rows,", n, "stacked down,",
+          sum(1 for r in doc["rows"] if r.get("sd")), "start days,", sum(1 for r in doc["rows"] if r.get("s3")), "setups,", len(doc["sw"]), "watched for a start day;",
           sum(1 for r in doc["rows"] if r.get("epm")), "mirrored EP / GOB,", len(doc["gap"]), "watched for a gap down; short points:",
           {k: sum(1 for r in doc["rows"] if k in (r.get("pl") or {}) or k in ((r.get("pl") or {}).get("gap") or {}))
            for k in ("e10", "e21", "e50", "gr", "rz", "bf", "ft", "tri", "w3", "pop", "flat")})

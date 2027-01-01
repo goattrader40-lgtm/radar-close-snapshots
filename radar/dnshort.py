@@ -15,6 +15,9 @@ The levels come from the evening (setups/downtrend.json row "pl", scanner/downtr
     rz   a resistance zone: the broken base low, or a broken support         epp.check_level15 15-minute candle
     bf ft tri pop  bear flag, flat bottom under a lone wick, descending triangle (a zone over the base low), the drop out of
          the consolidation; w3 = the 3rd (4th ...) touch of a flat low, a heads-up
+    s3   a SETUPS name (3-SETUPS mirrored) under its own short point
+  START DAY DOWN (start(), key startdn; the user, Jan 1 2027: "starts day where we catch new downtrend days", "Add step 1 and 4"): the live
+  START DAY alert mirrored, any liquid stock; a heads-up, phone and portal as START DAY.
   the base low itself (the list's own short point) is the page's alert (docs/index.html dnAlerts), not read here.
 
 Keys: SYM:dnr<play> = READY, a heads-up (the level touched); SYM:dns<play> = SHORT, a trigger. One line for one stock a check:
@@ -34,7 +37,7 @@ SAME = 0.005           # a pattern level within 0.5% of the list's short point i
 NAME = {"10": "10 EMA", "21": "21 EMA", "50": "50 EMA", "gr": "GAP ZONE", "rz": "RESISTANCE"}
 STACKED = ("Down", "Turn down", "Rejected", "Resting")
 K = 1e4
-ROWS = {"date": None, "rows": [], "gap": {}}
+ROWS = {"date": None, "rows": [], "gap": {}, "sw": {}}
 GAP = 5.0              # the gap-down heads-ups (the user, Jan 1 2027): the gap-ups' own numbers
 NONEWS_GAP = 8.0       # ... with no news of its own, and for a stock still over its 50 EMA
 POWER_GAP = 10.0
@@ -53,7 +56,7 @@ def load(path):
     """setups/downtrend.json into ROWS"""
     import json
     d = json.load(open(path))
-    ROWS.update(date=d.get("date"), rows=d.get("rows") or [], gap=d.get("gap") or {})
+    ROWS.update(date=d.get("date"), rows=d.get("rows") or [], gap=d.get("gap") or {}, sw=d.get("sw") or {})
 
 
 def names(syms, n=12):
@@ -67,9 +70,56 @@ def m1_low(px, w):
     return t, f"1 month (21 sessions): lowest close ${w[4]:.2f}, low ${w[3]:.2f}"
 
 
+def watched(r):
+    """a row whose short points are live: stacked down, or a START DAYS / SETUPS name (a new turn is not stacked yet)"""
+    return bool(r.get("trend") in STACKED or r.get("sd") or r.get("s3"))
+
+
+def start(live, doc, now, sent, bars_of):
+    """START DAY DOWN, live: radar/alerts.py find_start mirrored, on the same numbers (launch.json rules: your START DAYS boxes). A stock that
+    closed over its 21 or 50 EMA after an uptrend (ROWS sw) trades under its 21 EMA, down 1 ADR+ (or 4%+ with 0.8 ADR+, mirrored) and your
+    day-change number, on your volume pace, under the low of any violent green candle of the last 5 sessions, under your N-day lowest
+    close, in the bottom half of today's range and under its 5-minute opening range low. From 9:36, once a day"""
+    out, R = [], doc.get("rules") or {}
+    if (now.hour, now.minute) < (9, 36) or not (str(live.get("session") or "") > str(ROWS["date"])):
+        return out
+    high = {r["symbol"]: r.get("high_52w") for r in ROWS["rows"]}
+    for sym, w in ROWS["sw"].items():
+        q = live["rows"].get(sym)
+        if f"{sym}:startdn" in sent or not q or len(q) < 6 or q[0] is None or q[1] is None or q[4] is None or q[1] <= -99:
+            continue
+        price, chg, rv = q[0], q[1], q[4]
+        e21, e50, adr, green, over200, rs_n, rs_lv, first, rc, lc, wt, tv = w
+        down = 100 * (1 / (1 + chg / 100) - 1)                       # the same move on the upside-down chart (-4.8% = +5%)
+        move = down >= R.get("start_adr", 1) * adr or ("start_pct" in R and down >= max(R["start_pct"], R.get("start_pct_adr", 0.8) * adr))
+        srv = R.get("list_start_rv", R.get("start_rv", 1))
+        if not (price < e21 and move and rv >= (max(R.get("reclaim_rv", 1), srv) if rc else srv) and (not green or price < green)) \
+                or (lc and not price < lc) or down < (R.get("list_start_chg") or 0):
+            continue
+        h52 = high.get(sym) or (ROWS["gap"].get(sym) or [None] * 6)[5]
+        if h52 and price > h52 / (1 + R.get("list_start_low52", 30) / 100):
+            continue
+        reset = bool(rs_n and rs_lv and price < rs_lv and price < e50 and rv >= R.get("reset_rv", 1))
+        if not first and not reset:
+            continue
+        nowm = now.hour * 60 + now.minute - 570
+        b = [x for x in bars_of(sym) if x[0] < nowm]
+        orl, hi, lo = min((x[3] for x in b if x[0] < 5), default=None), max((x[2] for x in b), default=None), min((x[3] for x in b), default=None)
+        if not orl or not price < orl or price > (hi + lo) / 2:
+            continue
+        out.append((f"{sym}:startdn", f"{sym} START DAY DOWN: " + ("back under its 21 EMA after a failed start down" if rc else f"the strong down day after its turn of {d_(wt)}" if wt
+                    else "under its 21 EMA after an uptrend"),
+                    f"{chg:+.1f}% ({down / adr:.1f} ADR) · vol {rv:.1f}x for the time of day · ${price:.2f} under the 21 EMA ${e21:.2f} (the last close's), "
+                    + (f"under the 50 EMA ${e50:.2f} too" if price < e50 else f"still over the 50 EMA ${e50:.2f}: the close under it is the confirmation")
+                    + f" · under the 5-min opening range low ${orl:.2f} · stop: today's high ${hi:.2f} ({100 * (hi / price - 1) / adr:.1f} ADR)"
+                    + (f" · under the green candle's low ${green:.2f}" if green else "") + (f" · under its lowest close of {R.get('list_start_hc')} days ${lc:.2f}" if lc else "")
+                    + (f" · NEW DOWNTREND after a reset: {rs_n} higher lows, now under the last one ${rs_lv:.2f}" if reset else ""), "high", tv))
+    return out
+
+
 def on_list(sym):
     """' · on DOWNTREND (GAP DOWN), short point $x broken' of a listed stock's row, or None"""
-    return next((r for r in ROWS["rows"] if r["symbol"] == sym and r.get("trend") in STACKED), None)
+    return next((r for r in ROWS["rows"] if r["symbol"] == sym and watched(r)), None)
 
 
 def early(live, doc, now, sent, earn_from, news_of, own_news):
@@ -227,6 +277,7 @@ def patterns(r, q, orl):
     pl, sym, out = r.get("pl") or {}, r["symbol"], []
     price, rv, op, sp, cl = q[0], q[4], q[5] if len(q) > 5 else None, r.get("short_point"), r["close"]
     adr = r.get("adr_pct") or 0
+    st3 = r.get("s3") or {}
     own = lambda lv: bool(sp and lv <= sp * (1 + SAME))                       # noqa: E731  the list's short point: the page's alert
     vol = f" · vol {rv:.1f}x for the time of day" if rv is not None else ""
     days = lambda x: ", ".join("-".join(d_(y) for y in str(v).split("/")) for v in x)       # noqa: E731
@@ -246,6 +297,8 @@ def patterns(r, q, orl):
     b = pl.get("pop")
     if b and op and op < b["level"] and price <= b["level"] and op < cl:
         out.append((f"{sym}:dnspop", "DROP OUT OF THE CONSOLIDATION", f"opened ${op:.2f} under yesterday's tight candle and the falling 10 and 21 EMA (${b['level']:.2f}), now ${price:.2f}" + vol, b["level"]))
+    if st3.get("level") and (st3.get("away") or 0) >= 0 and not own(st3["level"]) and price < st3["level"] <= cl and not st3["setup"].startswith("Drop out"):
+        out.append((f"{sym}:dnss3", f"SETUPS {st3['sec']}: {st3['setup']}", f"${price:.2f} under ${st3['level']:.2f}" + vol, st3["level"]))
     return out
 
 
@@ -261,11 +314,11 @@ def find(live, now, sent, state, bars_of, day_bars_of, fast=False):
     want, todo = [], []
     for r in ROWS["rows"]:
         sym, q = r["symbol"], rows.get(r["symbol"])
-        if r.get("trend") not in STACKED or not r.get("pl") or not q or not q[0]:
+        if not watched(r) or not (r.get("pl") or r.get("s3")) or not q or not q[0]:
             continue
         hi = q[7] if len(q) > 7 and q[7] and nowm >= 15 else q[0]             # Yahoo's day high is yesterday's until 9:45
         lv = {p: x for p, x in levels(r).items() if f"{sym}:dns{p}" not in sent and f"{sym}:{p}" not in off
-              and gates(r, q[0], sma=p == "rz")
+              and gates(r, q[0], sma=p == "rz" and not r.get("sd"))
               and (f"{sym}:dnr{p}" in sent or (not fast and max(q[0], min(hi, 2 * q[0])) >= x / (1 + FETCH_PCT / 100)))}
         if lv:
             want.append((r, q, lv))
@@ -335,7 +388,7 @@ def find(live, now, sent, state, bars_of, day_bars_of, fast=False):
                 state["sent"].append(f"{sym}:dnr{p}")
     for r, q in todo:
         sym = r["symbol"]
-        if len(q) < 5 or not gates(r, q[0]):
+        if len(q) < 5 or not gates(r, q[0], sma=not r.get("sd")):       # a new turn can still be over its 200 SMA
             continue
         box = {}
 
@@ -344,7 +397,7 @@ def find(live, now, sent, state, bars_of, day_bars_of, fast=False):
                 b = [x for x in bars_of(s) if x[0] < 5]
                 box[s] = min((x[3] for x in b), default=None)
             return box[s]
-        new = [] if any(f"{sym}:dns{x}" in sent for x in ("bf", "ft", "tri", "pop")) else patterns(r, q, orl)      # one a day
+        new = [] if any(f"{sym}:dns{x}" in sent for x in ("bf", "ft", "tri", "pop", "s3")) else patterns(r, q, orl)      # one a day
         if new:
             key, what, text, lv = new[0]
             i = next((i for i, a in enumerate(out) if a[0].startswith(f"{sym}:dns")), None)
