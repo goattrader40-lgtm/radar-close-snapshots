@@ -52,6 +52,36 @@ Claude starts asking again about agreed things or gets them wrong. The 8:45 AM g
 alone.
 
 
+## Status at the end of the session "Radar: downtrend watchlist, mirror of TREND for shorts (Dec 31)" (Thu Dec 31 2026 - Fri Jan 1 2027; session_01PkbDajNK7tgH9FnUkY96fP)
+
+- **Asked**: "i have wl for trend, i need exact same for downtrend.mirror of that ... then we will have buy points of those stocks
+  as a short, and short sell alerts"; then "i want those ema boucne fails only for ep/gob (mirror ones) ... everything else is
+  mirro of ep buys sell side.. and resistance zones,and brekaoutmirros", "plus chart patterns", "Build all of it"; then a
+  short alerts tab with EP / Gap and Patterns, the 9:20 and 9:31 gap alerts mirrored for gap-downs, a short watchlist with
+  its own sub-lists; "dont add anything else"; "no need 2 year check".
+- **LIVE (the user: "Go live"; Fri Jan 1 2027 about 5:45 PM ET, a holiday; main b036728, then scanner.yml lists_only=1,
+  81b5343): the short side.** Charts are turned upside down (a price p = K / p) and read by the buys' own code.
+  1. Watchlist > **SHORTS** (setups/downtrend.json, scanner/downtrend.py, a step of the evening scan): the mirror of TREND;
+     sub-lists GAP DOWN, GAP DOWN BASE, DOWN DAY, 50 EMA LOST, DOWN MOMENTUM. The x = picks.json removed_down.
+  2. Alerts > Short: **EP / Gap** and **Patterns** (docs/index.html SHORT_T). READY lines in Heads-ups, SHORT in the Shorts box.
+  3. radar/dnshort.py (from alerts.py, --down): bounce fails at the 10 / 21 / 50 EMA and the gap zone, only the mirrored EP / GOB
+     names (row epm; the 50 EMA is an addition, no buy of this kind exists); resistance zone, bear flag, flat bottom,
+     descending triangle (3rd touch a heads-up) and the drop out of the consolidation, every DOWNTREND name. Keys dnr... =
+     READY, dns... = SHORT; the base low's break is the page's own alert (dnt). The portal only, no phone.
+  4. **NEWS GAP DOWN** 9:20 (newsgap.py find_newsdown, key newsdn) and **EARLY GAP DOWN** 9:31-9:34 (dnshort.early, key earlydn): any liquid
+     4%+ ADR stock; phone and portal, several in one check = one alert.
+- **Checked**: replay of Dec 3-31 on 1-minute bars: 325 shorts (about 16 a day, base low breaks not counted), each re-read on
+  the plain candles; 56% went 1R+, 58% stopped within 5 sessions (one month, no costs: no proof). GWRE Dec 8: 10 EMA 146.47,
+  short 144.45 at 11:00, stop 147.81. Dec 31 12:52 PM old code against new: the 46 other alerts the same; the other
+  Watchlist views and the log the same in a browser. **Not run**: a live session, --regress (no buy code changed), the 2-year check.
+- **Told to the user**: BLLN Dec 21 (an early example) gives no alert, it is no EP / GOB mirror name; biotech counts here, the EP
+  pullback buys leave it out; a short whose candle closed 30+ minutes ago is not sent.
+- lists_only leaves the GOB rows without their Resistance column (the Launches step fills it): put back by hand from ef44494.
+- **Open / first to check**: Mon Jan 4 2027: the 9:20 and 9:31 gap-down alerts, the first READY / SHORT, the voice lines, the run time
+  with up to 60 more charts a check. **Offered, no answer**: hide under $10 (23 of 270) and ADR under 4% (90 of 270), 1x+ volume on
+  base low breaks, a "Bounce short at" column, a 3:45 PM resistance short, the shorts on the phone. **Test only**: nothing.
+  **No new agreed reads.**
+
 ## Status at the end of the session "Radar: Watchlist 21 EMA vs 200 SMA filter (Jan 1)" (Fri Jan 1 2027; session_01PkbDamojNVH69mgv7S6YNg)
 
 - **Asked** (on TREND, the + Filter "vs 200 SMA" open): "do we have option hear i can filter 21 ema wheter abvoe 200 sma or others or not?"
@@ -365,6 +395,8 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- The short side (live Jan 1 2027): first live session Mon Jan 4, and the six ideas offered with no answer yet (under $10, ADR under 4%,
+  volume on base low breaks, a bounce column, a 3:45 PM short, the phone) ["Radar: downtrend watchlist ... (Dec 31)", above].
 - The ASCENDING TRIANGLE BREAKOUT of a lower flat zone (live Dec 31 2026, NTSK Sep 14): first live alert, the flat_shelf
   field on the list rows from Mon Jan 4, and whether the new touch rule also goes on the top-of-base zone (QNT Dec 17).
 - NOTED (the user, Dec 30 2026, QNT Dec 15 / 17: "thats non sense", "keep this noted"): the falling-range alert on a stock

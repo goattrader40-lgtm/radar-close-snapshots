@@ -31,7 +31,7 @@ get no read through"; "2# do that"): a heavyweight ($25B+ or one of its theme's 
 down 5%+ pre-market on its earnings report or deal / order news gets one heads-up, "CIEN GAP DOWN -6.9% pre-market ·
 READ-THROUGH DOWN", with its theme's stocks down 3%+ and the other themes of its chain down 1%+ (radar/readthrough.py
 find_down). Key SYM:rtdown, once a day, default priority, a line in 👀. Nothing when no linked stock is down with it.
-Since Jan 1 2027 (TEST) the NEWS GAP mirrored, for shorts (the user: "i need early gp up (mirror for gapdowns),the one we get at 920
+Since Jan 1 2027 the NEWS GAP mirrored, for shorts (the user: "i need early gp up (mirror for gapdowns),the one we get at 920
 am"): find_newsdown, every liquid stock (setups/downtrend.json "gap", --down) down 5%+ with news of its own, or 8%+ without;
 "CRM NEWS GAP DOWN -8.1% pre-market · BELOW 1M LOW", the same news reads, its theme's stocks down with it; several in one scan =
 one alert, "NEWS GAPS DOWN (3): ...". Key SYM:newsdn, once a day.
