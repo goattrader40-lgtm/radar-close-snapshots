@@ -52,6 +52,33 @@ Claude starts asking again about agreed things or gets them wrong. The 8:45 AM g
 alone.
 
 
+## Status at the end of the session "Radar: NTSK Sep 14 ascending triangle check (Dec 31)" (Thu Dec 31 2026; session_01PkbDamXY3ugXDVnPvnJFgj)
+
+- **Asked**: "after our fix of ascending triangle and high zone flat area, would it NTSK alerted 14th september as a buy?" Answer:
+  only "NTSK breakout: Base top" at about 11:16 AM at $16.59 (list stock: 1-UPDAY, 2-POOL), no triangle tag: the Dec 29 count
+  reads the top of the base only, there the Aug 14 high $16.58 with 1 touch; the user's flat zone sat under it.
+- **LIVE (the user: "yes build it", then "go live"; Thu Dec 31 about 7:50 PM ET; main 9ccf192, then picks.yml): the ASCENDING
+  TRIANGLE BREAKOUT of a lower flat zone under an older, higher base high** (scanner/launch.py flat_shelf, a row field of
+  Launches, 3-SETUPS and the list stocks; radar/alerts.py find_flat_shelf, key flattop):
+  - the user's touches: "17/18th is 1st touch / 27-31st considered as 2nd touch, 3rd september 3rd touch, because between 3rd touch and
+    2nd touch needs to make bases higher low which happened on 2nd september, 4th touch on 10th". So a new touch needs a real
+    pullback (1 ADR+ under the zone's bottom: Claude's number, as on Dec 29) with a higher low; else the same touch. NTSK: zone
+    $15.37-$15.64, lows $13.14 (Aug 26), $13.26 (Sep 2), $13.31 (Sep 8);
+  - the alert: 3+ touches, over the zone and the 5-minute opening range high, 1x+ volume pace, ADR 4%+. NTSK Sep 14: 9:41 AM at
+    $15.70 (real minute bars; the volume pace is an estimate). The base top's own alert still comes later;
+  - where: 🎯 Pattern breakouts, tab "Flat top" (a 1-EP/GAP name: ⚡, tab Breakout); a trigger: phone push, pop-up, voice
+    "Ascending triangle breakout, 4 touches, N T S K, volume 1.5 times". No list, status or buy point column changes.
+- **Checked**: `--regress` the same output as main; 12 charts read (NTSK, TREX, HRMY right; PGY, NBIS, KNSA weaker: the first
+  touch is the drop from the high). On 1-EP/GAP, 1-UPDAY and 2-POOL, Jul 31 - Oct 23 2026 (60 sessions, daily bars): 38
+  breakouts on 1x+ volume, 0.6 a day (max 7), 61% closed over the zone; of 31 with 20 sessions after, 42% ran 10%+, 48%
+  closed under the day's low within 5 sessions. The 2-year check was offered with the reason (a new buy point, a small
+  sample); the user went live without it.
+- **Not changed, the user's call**: the same touch rule on the top-of-base zone (the Dec 29 count) would take away QNT's Dec 17 touch
+  (an agreed example) and make LFTO 3 touches instead of 4. No "3rd touch" heads-up for a lower zone (not asked).
+- **Open / first to check**: Mon Jan 4 2027: launch.json gob_watch and setups3 rows carry flat_shelf (they come from the evening scan,
+  not from picks.yml; the scheduled scan of Fri Jan 1, a holiday, should rebuild them, else Mon evening's does); the first
+  live alert and its voice line (the page was checked for syntax and the title's words only, not in a browser).
+
 ## Status at the end of the session "Radar: SHAZ pre-market news missing (Dec 30)" (Wed Dec 30 2026; session_01PkbDanFBpH9EAsckg4uUfa)
 
 - **Asked** (SHAZ +11.8% pre-market, the scanner's News column "Dilution / warning (code), F by rule: dilution: 8-K"): "it
@@ -727,6 +754,8 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- The ASCENDING TRIANGLE BREAKOUT of a lower flat zone (live Dec 31 2026, NTSK Sep 14): first live alert, the flat_shelf
+  field on the list rows from Mon Jan 4, and whether the new touch rule also goes on the top-of-base zone (QNT Dec 17).
 - NOTED (the user, Dec 30 2026, QNT Dec 15 / 17: "thats non sense", "keep this noted"): the falling-range alert on a stock
   that has already left its range (the line through a swing high 4 sessions old); check the past alerts first, no go
   yet ["Radar: flat zone breakout, FRVO Dec 15 (Dec 29)", above].
