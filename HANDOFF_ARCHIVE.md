@@ -6,6 +6,11 @@ and when something was decided. /wrapup adds newer sections at the top, under th
 
 ## Index (date · section)
 
+- Dec 29 2026 · Status at the end of the session "Radar: flat zone breakout, FRVO Dec 15 (Dec 29)" (Tue Dec 29 2026; session_01PkbDanFn3kzATJACFqPtaj)
+- Dec 29 2026 · Status at the end of the session "Radar: missing space stocks (Dec 29)" (Tue Dec 29 2026; session_01PkbDamepM6aXvm6xTEeq4E)
+- Dec 27 2026 · Status at the end of the session "Radar: LEADERS EMA filters (Dec 26)" (Sat Dec 26 - Sun Dec 27 2026; session_01PkbDakxSyeMBKwWSVRgTtf)
+- Dec 26 2026 · Status at the end of the session "Radar: portal privacy (Dec 26)" (Sat Dec 26 2026; session_01PkbDajYEfRB4xAdPsDniWS)
+- Dec 26 2026 · Status at the end of the session "Radar: themes / groups / sub-themes review (Dec 26)" (Sat Dec 26 2026; session_01PkbDajhbEBpWHcsFKHvUN1)
 - Dec 26 2026 · Status at the end of the session "Radar: ready-made GitHub tools (Dec 26)" (Sat Dec 26 2026; session_01PkbDamsEDtiKPspsuspRD9)
 - Dec 26 2026 · Status at the end of the session "Radar: full review (Dec 26)" (Sat Dec 26 2026; session_01PkbDam6Xe7CEfzVbZC4akV)
 - Dec 26 2026 · Status at the end of the session "Radar: why the Telecom list mixes groups (Dec 25)" (Fri Dec 25 - Sat Dec 26 2026; session_01PkbDakpdv5NotFDv7gQCfY)
@@ -150,6 +155,423 @@ and when something was decided. /wrapup adds newer sections at the top, under th
 - Nov 1 2026 · Status at the end of the session before (Nov 1 2026, evening)
 - Nov 1 2026 · Tests run on Nov 1 2026 (test/pb1h)
 - Nov 8 2026 · Lines replaced in HANDOFF.md on Nov 8 2026 (the Session routine now says /start and /wrapup)
+
+## Status at the end of the session "Radar: flat zone breakout, FRVO Dec 15 (Dec 29)" (Tue Dec 29 2026; session_01PkbDanFn3kzATJACFqPtaj)
+
+- **Asked** (a FRVO chart, the blue zone $12.94-$13.28): "Do we have in our portal that breakout of flat zone ... where it
+  already touched the zone 3 times and when it does breakout it does mention it, as it was supposed to be on December
+  15th?" Answer: yes, Dec 15 9:35 "FRVO C breakout: Inner base" ($13.24 over $13.20) and 9:45 "FRVO FLAT TOP BREAKOUT
+  $13.36" (band $12.94-$13.28, 3 tries Nov 11, Dec 3, Dec 14, the Oct 12 wick $13.84 left out); but the 9:35 alert did not
+  say flat base, and the FLAT TOP alert only exists for the lone-wick case.
+- **LIVE (the user: "go live"; Tue Dec 29 about 9:35 PM ET; main a7ce1ac; built on the session branch
+  claude/funny-wright-m1hwj7; picks.yml run after it). Words, voice and one new heads-up: no buy point, no list, no
+  Launches read changes** (`tools/replay.py --regress` reads the same as main before it):
+  1. **The zone and the touches, the user's rule** ("zone means highest close and highest high area", "zone needs to be
+     formed then, 2 more touches in that zone area", "it means 3 touches to the zone"): scanner/launch.py flat_touches.
+     The base = the last 45 sessions since the stock last traded more than 1.5% over its base high; the zone = the
+     base's highest close up to its highest high; a touch = a high that reaches the zone, days in a row = one touch;
+     3+ = FLAT BASE. Before, a touch was a high within 1.5% of the base high (QNT had none): that old count now lives
+     only in flat_touches_near, for the status read "flat-top base (an ascending triangle)" (SIBN Dec 2), unchanged.
+     FRVO Dec 14 close: zone $12.94-$13.28, Nov 11, Dec 3, Dec 14, broken Dec 15. LFTO Dec 11: $26.88-$27.49, Nov 27,
+     Dec 2, Dec 9, Dec 11, broken Dec 14. QNT Dec 16: $56.15 (Dec 3 close) - $62.61 (Dec 4 high), Dec 3-4, Dec 9, Dec 15;
+     at the Dec 17 close $58.24-$62.61 (Dec 4, Dec 15, Dec 17), broken Dec 18. COHR Nov 30 (the Dec 1 example): 4, the
+     same days.
+  2. **ASCENDING TRIANGLE = a flat base with higher lows** (the user: "engine would check low between two touches and if
+     low in between them higher then before 1st touch it would count as higher low", "intermittent touches wouldnt be
+     higher low, bigger pics should be"): the lowest low between two touches counts only after a real pullback, 1 ADR+
+     under the zone's bottom (the 1 ADR is Claude's number, the user: "makes sense"; LFTO Dec 10 $25.70, 0.6 ADR, one
+     day: not counted); each counted low higher than the one before, the first higher than the base's lowest low
+     before the 1st touch. FRVO $7.64, $8.40, $11.28; LFTO $13.96, $22.99, $24.22; QNT $27.11, $46.26, $47.78; COHR
+     Nov 30: not rising = FLAT BASE.
+  3. **The tag in front of every breakout alert** (the user: "so i know its important alert"): radar/alerts.py flat_zone /
+     flat_name / flat_text and the page's flatZone / flatName / flatTxt. "FRVO C breakout: ASCENDING TRIANGLE, flat
+     base, 3 touches · Inner base (last 20 days)" (or "FLAT BASE, 3 touches"), text "flat base: 3 touches of
+     $12.94-$13.28 (Nov 11, Dec 3, Dec 14), higher lows $7.64, $8.40, $11.28", and "the zone's top $13.28 not cleared
+     yet" while the price is over the buy point but inside the zone (FRVO Dec 15 9:35 at $13.24). Only when the buy
+     point is the base high the touches were counted on (not a flag line or a pop). The gap out of base and list-stock
+     breakout alerts carry the same name and zone words. Voice: "Ascending triangle breakout, 3 touches, F R V O,
+     volume 1.3 times"; inside the zone "Ascending triangle, 3 touches, top not cleared, ...".
+  4. **New heads-up: "QNT ASCENDING TRIANGLE: 3rd touch"** (the user, QNT Dec 15 / 17: "i want that alert starting from
+     3rd touch...its not falling range..its ascending triangle"; key ztouch, radar/alerts.py find_flat_touch; the
+     evening build saves the zone from 2 touches on as flat_watch): the 3rd and every later touch, the last session no
+     touch day, the price in the zone (over the top is the breakout), from 9:35, ADR 4%+, Launches / 3-SETUPS / list
+     stocks, once a day, no volume or opening-range rule. **Only ascending triangles** (the user: "accept your
+     proposal"): counted on the real December lists (the evening files Dec 1-28, 19 sessions, Yahoo daily bars): both
+     kinds 175 = 9.2 a day (max 29 on Dec 18), triangles 64 = 3.4 a day, traded over the top within 5 sessions 70%
+     (flat only 63%), closed over it 55% (43%). FRVO Dec 14 (3rd); LFTO Dec 4 (3rd) and Dec 8 (4th), the zone then
+     $26.21-$27.10; QNT Dec 15 (3rd), Dec 17 (4th). Shown in Heads-ups; voice "Ascending triangle, 3rd touch, Q N T".
+  rules/make_rules.py has two new rows (the count + tag, the touch alert); no 2-year check (words and a heads-up; the
+  count above was the check).
+- **LIVE (the user, on UTI: "The 'Also stocks with no theme' tick box on LEADERS ... fix it", then "go live with changes
+  you jsut did"; Tue Dec 29 about 10:10 PM ET; main eb53090; page only, docs/index.html leadRows): LEADERS has the tick box "Also
+  stocks with no theme"** (LEADV.notheme, off by default = the list as before). Ticked, after the themes it reads the
+  industry groups (group_rank rows of kind ind), picked by the same Themes choice on their own rank and tier, and from
+  each only the stocks no theme holds: the same boxes, the same number a group, the group's rank and leader tags; the
+  Sub-theme column says "no theme · industry group". Checked (Playwright, the Dec 29 close, the boxes All themes, 3 a
+  theme, max 5, RS 1W-1M 90, RS 1-3M 50, ADR 5): off 18 rows, on 23 = the same 18 + EQPT, SKYD, AMC, UTI (RS 78 / 99 /
+  99, Education & Training Services #127/210, Follower), KODK; with "★ Top + Strong" no no-theme row; no page error.
+  Legend and the workbook's LEADERS row updated. No picks.yml run (no build code changed).
+- **LIVE (the user: "how come 14th december we missed.we need fix so we dont miss days like that", "we still have to
+  volume", "yes build it and test it", "go live"; Tue Dec 29 about 11:15 PM ET; main e423aac, then picks.yml):
+  the WAITED START.** The start-day rule asked for the turn and the strength on the same day; UTI turned on Dec 8 2026
+  (+6.3% on 1.0x: under the user's 1.2x volume box, and 25% over its low, under the rule's own 30%) and by its strong
+  day, Dec 14 (+13.3% on 1.46x), the day before was over both EMAs and only 5 of the 10 closes before under the 21 EMA:
+  no start day ever, so no START DAY alert, no base-breakout alert, no START DAYS row, no way onto 3-SETUPS under its
+  200 SMA. Now (scanner/launch.py Arr.start_turn / waiting_of / waited_start, L start_wait 10): the TURN = the close back
+  over the 21 EMA after a downtrend (start_down, the day before under the 21 or the 50 EMA), whatever its strength; it
+  waits up to 10 sessions while every close stays over the 21 EMA and no start day comes; the first day that passes
+  every strength test (start_base without the day-before test: volume, move, top half, red candle, 52-week low; the
+  user's START DAYS numbers on the list and in the alert) is the start day, and only as the first start of a move
+  (TENB: its Nov 18 start holds, Dec 3 is no second one). Only the Start days table (newest_start; row fields waited /
+  waited_of, the tag "Waited start"), the names it gives 3-SETUPS and the live START DAY alert (start_watch_of: a
+  waiting stock is watched, [11] = the turn's day; radar/alerts.py find_start: "UTI START DAY: the strong day after its
+  turn of Dec 8"); Launches and the "start <date>" under a launch read start_day alone (as the reclaim start).
+  - **Tested**: `tools/replay.py --regress` = main. UTI with the user's boxes: waiting Dec 8-11, start day Dec 14, on the
+    table through Dec 29; the alert replay fires once the pace reaches 1.2x (Claude's estimate about 2:30 PM, $24.70;
+    the paces are estimates). A simulation with UTI as a 3-SETUPS row from Dec 14: Dec 15 no alert (closed at its low
+    $23.72), Dec 16 3:50 PM "RETEST HOLDING into the close + 10 EMA" (not run through the real 3-SETUPS build).
+  - **The count** (history/bars_2y.json.gz, 3,740 stocks, about 277 sessions to Oct 23 2026; before the first-of-a-move
+    tightening): the user's boxes, wait 10: 1,004 start days (3.6 a day) + 524 waited (1.9 a day, +52%); ran 10%+ in 20
+    sessions 56% (now 57%), 20%+ 28% (31%), closed under the start day's low within 5 sessions 32% (33%). The rule's
+    numbers: 2,345 + 820 (+35%), 52% / 25% / 34% against 55% / 28% / 35%. Wait 5 / 20 sessions: +42% / +57%.
+  - **Dry build** (radar-tools `groupsdry` on the branch, the Dec 29 close, the user's boxes, before the tightening):
+    START DAYS 56 -> 75 rows, none gone, 20 waited (after the tightening 18: YOU, REAL, RBRK, KRMN, ECHO, QMCO, RMBS, TXG,
+    UTI, SHOP, LIFE, AKAM, S Dec 4, FTNT Dec 3, BB, QNT Dec 2, NTSK Nov 23, HROW; TENB and PANW out); the START DAY watch
+    list 216 -> 278 (77 waiting); Launches the same 167 rows with no read changed.
+  - **Live checked** (picks.yml run 52676930053, main 5ed7f90, launch.json of the Dec 29 close): START DAYS 56 -> 74
+    rows, none gone, no start date moved, 18 waited (UTI Dec 14, turn Dec 8, +13.3% on 1.5x, +15.8% since); the START DAY
+    watch list 216 -> 278 (77 waiting on a turn); Launches the same 167 rows, no read changed; 3-SETUPS keeps the
+    evening's 90 rows (the waited starts reach it at Wed Dec 30's evening build).
+  rules/make_rules.py: the row "Waited start"; the page's Start days note says it.
+- **Asked, no change: "why uti wasnt in our wl since december 14th"**: it was: 1-UPDAY Dec 14-24 (+13.3%, rel vol 1.4;
+  off Dec 25 with the user's new 1-UPDAY numbers; on again Dec 29, +6.6%), 2-POOL since Dec 18; 3-SETUPS only the Dec
+  24 build (a start day); never Launches (under its 200 SMA, $30.59 against $28.79) and not on LEADERS (no theme).
+  **"wasnt we supposed to get retest of breakout level on 15th and 16th"**: the lows $23.65 / $23.72 did come back to
+  the level $23.62-$23.88 (the Nov 11 base top), the user's read; no alert because retest alerts read Launches /
+  3-SETUPS rows only (UTI had none), and followed it would still have needed a low of $23.18 (1.5 ADRs off the $26.32
+  high at the 20-day ADR of that day, 8.0%; the drop was 10.1% = 1.27 ADRs). The user: "its easily 1.5adr", "adr is
+  for 20 or 30 day average not that days average" (it is the 20-day average, 8.0% on Dec 15, 5.9% on Dec 29: told).
+  Nothing changed in the retest rule. Claude first blamed the 30% rule alone and offered the user's own words (21-day
+  high, EMAs stacked) as a fix: "you taking my words and pretending like its the way to get there"; the real cause, the
+  turn and the strength on one day, came out when the test read the user's own START DAYS boxes.
+- **Answered with no change**: S since Dec 21 is not this type (2 touches at most: its highs sat in the zone day after
+  day; the engine read a base top $34.19, then a Tight flag, the breakout Dec 29 9:39 at $35.28). LFTO had no alert on Dec 14 = the END OF CYCLE hold-back fixed Dec 26. QNT's breakout
+  day by the zone rule is Dec 18 (over $62.61), not Dec 17 (high $58.47, closed $58.24 inside the zone). The count can
+  drop when a new highest close lifts the zone's bottom (QNT: 4 touches on Dec 17, "3 touches" in the Dec 18 alert):
+  asked "do you want a touch to stay counted", no answer. The "BREAKOUT of its falling range" alerts QNT got Dec 15 /
+  17 (line from the Aug 12 high $72.40) are a separate rule, not touched; the user: "its not falling range".
+- **How the user wanted it told (this session)**: the code's own measures (1.5%, quarter ADR, the wick) next to their
+  definition confused them ("you confusing me", "I was clear"): answer with their zone first, the code's difference in
+  one line after.
+- **Checked after the go live** (picks.yml run 52663829212, main 06452cb, launch.json of the Dec 29 close): the 168
+  Launches rows carry the new fields: 65 with a zone (2+ touches), 27 with the flat tag (3+), 15 of them ascending
+  triangles; 12 armed for a triangle touch alert on Dec 30 (ENOV, AVAV, CHWY, MBX, NAVN, MRNA, SYRE, ERAS, GH, KD...).
+  The picks rebuild keeps the evening's list rows (gob_watch, 279) and 3-SETUPS rows (90): those still have the old
+  count and words and no zone until Wed Dec 30's evening build (their first touch alerts: Thu Dec 31).
+- **NOTED, nothing built (the user, on QNT's "BREAKOUT of its falling range" alerts of Dec 15 and Dec 17: "thats non
+  sense.doesnt make sense at all", "keep this noted")**: the falling line ran from the Aug 12 2026 high $72.40 through
+  the Dec 9 high $56.68, a swing high only 4 sessions old inside the new base (scanner/launch.py range_line: the top of
+  the last 90 sessions through the latest lower swing high no close has cleared), $55.92 on Dec 15 (high $58.73, closed
+  $54.40: not confirmed), $55.54 on Dec 17 (closed $58.24: the rule's breakout). By then QNT had run from $27.11 (Nov 20)
+  to $62.61 (Dec 4, 9% over the line) with higher lows: the user's ascending triangle, not a falling range. Claude's
+  view, told: the falling-range alert should stay quiet once the stock has left the range; before any change, check
+  how many past falling-range alerts were like QNT so INTC / OKTA / COHR keep theirs. Offered, no go yet.
+- **Asked, no change: "was $qmco anywhere in our lsits that it does get alerted on its buy points?"** On no list until
+  Dec 18 (2-POOL, momentum; 1-UPDAY Dec 29), so its Dec 17 breakout (+17.4% on 1.5x, $15.94 -> $18.71) had no alert;
+  never on Launches or 3-SETUPS. As a list stock its only buy point in the engine is the base top $35.65 (Oct 5), 60%
+  over the price ("In the base, day 59, 43% under the top"): no nearer level (Dec 21 high $20.48, Dec 24 high $21.80),
+  so no buy-point alert could fire. Its one alert: Dec 29 10:04 MORNING BREAKOUT +8.7% at $22.00 (cleared its 1-month
+  $20.86-$21.80). Since the waited start it is on START DAYS (start day Dec 17, turn Dec 11).
+- **Open / first to check (the waited start)**: Wed Dec 30: the first "START DAY: the strong day after its turn of ..."
+  alerts (77 stocks waiting; how many fire, and whether 62 more watched stocks make it noisy); Wed evening's build:
+  which waited starts come onto 3-SETUPS (UTI, under its 200 SMA) and whether UTI's retest alerts then read as in the
+  simulation. start_wait 10 is Claude's number (5 and 20 counted too).
+- **Open / first to check**: Wed Dec 30: the first "ASCENDING TRIANGLE: Nth touch" heads-ups (Launches rows only that
+  day) and whether the page reads them out (the voice line was not tested live); the first breakout alert with the
+  tag. Wed evening's build: flat_watch on the list rows and the 3-SETUPS rows. Not checked: POWL (the other Dec 1 example; its bars did not load). tools/expected_reads.txt differs from main
+  on 43 lines already before this session ("Tight at the base top" wording and others; the user: "tight at the base
+  is good thing"): to rewrite once the user agrees the reads. A cap on the zone's width (QNT's was 10%) was mentioned,
+  not asked for.
+- **State** (Tue Dec 29 2026, about 11:25 PM ET, the market closed): main 5ed7f90 + this note; the session branch
+  claude/funny-wright-m1hwj7 = main. Test only: nothing. No new agreed reads: tools/examples.txt and
+  tools/expected_reads.txt untouched.
+
+## Status at the end of the session "Radar: missing space stocks (Dec 29)" (Tue Dec 29 2026; session_01PkbDamepM6aXvm6xTEeq4E)
+
+- **Asked**: "Some of space stocks missing from the theme", "One example bksy". Cause: BKSY was in Space all along; a theme's
+  list hid every stock under its floors ($0.7B, $20M a day, 700K shares or 500K at $50M+): BKSY at $19.1M a day on the Dec 28
+  close. 129 stocks were hidden that way.
+- **LIVE (the user: "Got it..Ok do it." = the test, then "Fix it.do live"; Tue Dec 29 about 8:32 PM ET; main 4b291b2)**:
+  1. **docs/index.html, every theme's list**: the stocks under the floors come last, in every order, under their own line "Below
+     the volume limit". Shown only: not in the theme's count or moves, no level tag there, not in the TradingView download.
+  2. **Space**: SATL, SPIR, TSAT, YSS by business (radar/theme_adds.json "own", each checked on Finviz; lines in
+     radar/theme_lines.json); IRDM off (Rocket Lab bought it, closed Dec 17 2026, delisted). GSAT stays out (Amazon is buying
+     it at up to $90; it does not reach 0.6 with Space and stays on the waiting list).
+  3. **A sort on an added column** (Group rank ...) piled a theme's section headers on top of the list: now it sorts inside each
+     section, like the built-in columns.
+- **Checked** (`groupsdry` on main and on the branch, both the Dec 28 close): no theme / group rank, tier or leader moved (Space
+  #87/124), the same 172 launches. Side effects: TSAT counts among the satellite stocks for the tags, ASTS Mid level ->
+  Laggard; RKLB's launch-day group rank #82 -> #89, MPWR and ARXS one place. Playwright on all 125 themes, main's page vs the
+  new one: the same lists above the new line, 0 page errors. No replay and no 2-year check (no pattern, buy point or alert).
+- **Checked live (Tue Dec 29 about 8:55 PM ET)**: radar-day `daily` (build of the Dec 29 close) and picks.yml succeeded; the live
+  page's code on the live data: Space with "Below the volume limit · 5 stocks" (BKSY TSAT YSS SPIR SATL), IRDM gone, the
+  headers over their own stocks on a Group rank sort, 125 themes, 0 page errors.
+- **radar-tools queue**: this session's dispatch cancelled another session's waiting job (`launchdry FRVO`, branch
+  claude/funny-wright-m1hwj7): it needs a rerun there. Check that nothing is waiting before a dispatch (gh api
+  actions/workflows/radar-tools.yml/runs), above all when two sessions work the same day.
+- **Open / first to check**: Wed Dec 30's evening build keeps the four names in Space.
+
+## Status at the end of the session "Radar: LEADERS EMA filters (Dec 26)" (Sat Dec 26 - Sun Dec 27 2026; session_01PkbDakxSyeMBKwWSVRgTtf)
+
+- **Asked** (on the LEADERS bar, a screenshot of the boxes): "i wan tyou add above 50 ema filter,i can click,we already
+  have dont make antyhing form scratch we should have something from fitler.. plus ema stacking (10 over 21 21 over
+  50)"; then "any option for 50 ema rising?" and "and i can delete those filter as well".
+- **LIVE (the user: "Go live"; Sat Dec 26 about 9:40 PM ET; main 3cf9773; built on the session branch, checked on the
+  page before the push): the portal's own + Filter on LEADERS.** A set of its own (radar-filters: `lead.x`; no RS /
+  Trend dropdowns there, the bar has its RS boxes), the catalog criteria only (no "In this table" columns), checked
+  inside leadRows BEFORE the per-theme pick, so the next stock of the theme that passes takes a freed place. As on
+  the other tabs: live in the session, and a stock without a value is left out while one is set (AGLT, too new for a
+  50 EMA). What the user picks: "vs 50 EMA" at least 0 = over the 50 EMA; "EMA stack (live)" = 10 over 21 / 21 over
+  50 / 10 > 21 > 50; **"50 EMA rising" Yes / No, the one new choice** (catalog id `e50up`: the 50 EMA higher than the
+  day before, the Nov 12 rule FULL TREND reads; also a column and a + Filter on every other tab). The list's note
+  names the filters that are on. Legend ("What this list is") and the workbook's LEADERS row updated.
+- **Checked** (Playwright on the page with the user's boxes: All themes, 3 a theme, max 5, RS 1W-1M 90, RS 1-3M 50,
+  ADR 5; the Dec 24 close): no filter 40 stocks, the same 40 as main; "vs 50 EMA" at least 0 -> 36 (out: DELL 369.71
+  under 372.44, VOYG 23.05 under 23.59, LBRT 13.54 under 13.78, AGLT no 50 EMA); "50 EMA rising" Yes -> the same 36
+  (a 50 EMA only rises on a close over it); "21 over 50" and "10 > 21 > 50" -> 23 (also out: KRMN, PRIM, CLF, QMCO,
+  GENI, EROC, CSQR, ALM, MP, RUN, BLSH, XE, CRWV: the fresh turn-ups the RS 1W-1M box finds). Add, set, reload,
+  delete with the x all work; every other tab's tables have the same row counts as main's page; no page error.
+- **Asked: "this leaders wl ... does scan all name sin every indsutry and theme we have correct based on my filters?"**
+  Answered: LEADERS reads the themes only (all 121 with "All themes"), each stock that passes the page's liquidity
+  ($700M+, $20M+ a day, 700K+ shares or 500K+ at $50M+) AND has an RS. Dec 24 close: 1,674 liquid stocks; 1,091 in a
+  theme with an RS (read); 70 in a theme without an RS (cannot show: 53 ADR under 3.5%, AMZN CAT UBER; 10 under $10,
+  CIFR ONDS; 7 other); 513 in no theme, an industry group only (never read: 347 of them ADR under 3.5%, AAPL MSFT
+  GOOGL META NFLX; TSLA 3.6%), 6 of which pass the user's boxes (KODK, LUMN, AMPX, RIVN, MFP, UTI). Claude first said
+  "inside the themes it is complete" and corrected it. **Why a stock has no RS**: group_rank only ranks the stocks
+  that count in a group (a group with 4+ tradable stocks is ranked on those; a thin one on all its stocks), so the RS
+  map is uneven: JPM (ADR 1.9%) and LLY have one through a thin theme, AAPL and AMZN do not.
+- **LIVE (the user: "if price less than $10 volume of 70million averag can be put to the theme..rs and tank should
+  get it anything over 70m for stocks under 10$", then "Test it", "you tell me", "Ok go"; Sun Dec 27 about 2:35 PM
+  ET; tested on test/rank-under10): UNDER $10 ON $70M+ A DAY COUNTS IN THE GROUP RANKS AND GETS AN RS.**
+  scanner/launch.py Arr.rank_ok = the old tradable test (liquid20) or: under min_price, 700K+ shares, $70M+ a day
+  (20-day), today's ADR 3.5%+ (settings.json launch `rank_low_price_min_dollar_vol_20d_millions` 70); group_rank's two
+  tradable lines read it. The ranks only: Launches, the lists and the alerts keep their minimums; START DAYS and
+  1-EP/GAP keep $100M (two numbers on purpose: told to the user). rank_history (the History test) has no tradable
+  test, so `launchbt` cannot measure it.
+  - **Tested** (radar-tools `launchbt` on main and on the branch, the Dec 24 close): no theme or industry group gains
+    or loses ★ Top / Strong; Launches the same 175 rows, no grade changes (the rank number in group_rank_now on 92
+    rows, rs_now by 1 on 9). RS: 1,963 -> 1,967 stocks; new: AMC 98, SNAP 92, PURR 43, ONDS 32 (RS 1W-1M 99, RS 1-3M
+    53: on LEADERS with the user's boxes, Defense Tech & Drones / Drones, Mid level), CIFR 23 (RS 1W-1M 47), RDW 16,
+    PATH 6, CTVA 4, STLA 3, AUR 2; lost: RXRX, QUBT, SVM, HSLV, NEWP, GENB (not tradable, in a theme that now has 4+
+    tradable stocks); 181 others move by 1. Themes moving 5+: Alt Asset Managers #53 -> #33 (OWL counts: ranked on its
+    4 tradable stocks instead of all 12), Enterprise SaaS #71 -> #87 (PATH), Crypto & Digital Assets #106 -> #93
+    (PURR), Defense Tech & Drones #27 -> #38 (ONDS's weak 3 and 6 months), Rare Earths & Critical Minerals #102 -> #94,
+    Silver Miners #95 -> #90 (EXK), Optics & CPO #96 -> #101; the other 114 move 0-4. Leader tags, 9 change: UEC Top
+    leader of Uranium miners (CCJ Leader), EXK of Silver producers (AYA Mid level), PURR of Crypto Treasuries (BMNR
+    Mid level), **PPTA of Critical minerals over ALM** (ALM +38% on the month but 9.35 on $58.7M a day: under the
+    $70M, not counted; told to the user as the one tag that gets worse: the fix would be a lower number).
+  - **Live checked** (main 328ed61, then picks.yml: launch.json made Dec 27 2:43 PM ET): the same numbers as the test
+    (RS map 1,967; ONDS 32 / 99 / 53, CIFR 23 / 47, AMC 98, SNAP 92; Defense Tech & Drones #38 on 6 of 8, Alt Asset
+    Managers #33 on 4 of 12; the seven ★ Top / Strong themes unchanged; 175 launches).
+  - Not done, told: the low-ADR names (AAPL, MSFT, AMZN) stay without an RS (Claude's advice: they never pass the
+    user's ADR box); an "Also stocks with no theme" tick box on LEADERS was offered (the 6 names above), no answer.
+- **How the user wanted it told (this session)**: Claude first offered four new tick boxes and kept saying "test
+  branch"; the user: "why you saying test we already ahev these filters already in other parts of portal dont we",
+  "im not following ti ,i already have thee filters,all you doing making sure those filters available there as well.is
+  it live/.". When the user asks for a filter "we already have", reuse + Filter and say so in one line; ask for the go
+  once.
+- **Open / first to check**: Mon Dec 28 in the session: the EMA filters on LEADERS move with the live price (the
+  ranks stay the last close's). Mon Dec 28's evening build: ONDS and CIFR keep an RS, the leader tags of the under-$10
+  names (UEC, EXK, PURR, PPTA) and whether ALM reaches $70M a day. No answer yet: the "Also stocks with no theme" tick
+  box on LEADERS (TSLA, NFLX and the six that pass the user's boxes: KODK, LUMN, AMPX, RIVN, MFP, UTI). Not built,
+  offered: an RS for every liquid stock whatever its ADR (AAPL, MSFT, AMZN; Claude's advice: leave it); a slower "50
+  EMA rising" (against 5 or 10 sessions ago), which needs the evening build to save one more number.
+- **State at the wrap-up (Sun Dec 27 2026, about 10:20 PM ET, the market closed)**: main 8882a1b + this wrap-up; the
+  session branch claude/magical-ptolemy-eyzxoj = main. **Live**: + Filter on LEADERS with the "50 EMA rising" choice
+  (a column and a + Filter on every tab), and the under-$10 on $70M+ rule for the group ranks and the RS. **Test
+  only**: nothing (test/rank-under10 is merged: it equals main before the HANDOFF commits). **No new agreed reads**:
+  tools/examples.txt and tools/expected_reads.txt untouched; no 2-year check run (not needed: no pattern, buy point
+  or new rule; the rank change was checked with `launchbt` on main and on the branch). The session's scratch files
+  (the page drivers, the two launch_dry copies, the screenshot sent to the user) were not kept.
+
+## Status at the end of the session "Radar: portal privacy (Dec 26)" (Sat Dec 26 2026; session_01PkbDajYEfRB4xAdPsDniWS)
+
+- **Asked**: "should we go private on our portal so not everybody can see? can you see ... anybody was checking our
+  portal?" Told: GitHub's traffic for the repo Dec 12-25: 0 views, 0 visitors, no referring sites, 0 stars / forks;
+  14,074 clones = our own jobs (a stranger's clone can't be told apart); the page carries noindex; GitHub Pages keeps
+  no visitor log, so visits to the portal itself can't be seen. **The user's aim, said later: "down the road this
+  portal i want to sell it, or make it subscription based".**
+- **LIVE (the user: "lets do step 1" = the test, then "go live"; Sat Dec 26 evening ET): the portal has a second home
+  behind a login.** `.github/workflows/portal.yml` ("Portal upload") copies docs/ to the user's Cloudflare Pages
+  project on every push to main that touches docs/ (and by hand). **The address is not written in this repo, a commit
+  or a log**: it is the secret `PORTAL_PROJECT` + `.pages.dev` (the name was free, no letters added); the two other
+  secrets are `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` (permission Cloudflare Pages: Edit only). The login is
+  Cloudflare Access in the user's own Cloudflare account (Zero Trust, Free plan): one application "<project> -
+  Cloudflare Pages" with two public hostnames (`*.` for the upload copies and the bare address), the policy
+  "Cloudflare Pages Preview URLs" (Allow, 1 rule); the user logs in with their email and a code Cloudflare emails.
+  The NEWS GAP alert's tap (radar/newsgap.py PORTAL) opens the new address (radar-day.yml hands it PORTAL_PROJECT;
+  without the secret it falls back to the old one). The page itself is unchanged (it reads its data from
+  raw.githubusercontent.com as before).
+- **How a session checks an upload** (the run logs are not readable, and the secrets list and the Pages settings are
+  blocked for sessions): each check in portal.yml is a step of its own, read with
+  `gh api repos/<repo>/actions/runs/<id>/jobs --jq '.jobs[].steps[] | "\(.conclusion)\t\(.name)"'`: "Missing secret:
+  ..." and "The name was taken: ..." are steps that only run when that is true (skipped = fine); "The login is in front
+  of the portal" fails the run when a stranger would get the page instead of Cloudflare's sign-in. A step with
+  continue-on-error reads "success" from outside even when it failed: the first name check did, and the user was told
+  "the name was free" when Cloudflare had added letters (corrected, that project deleted by the user).
+  `gh api -X POST .../actions/runs/<id>/rerun` works (used to upload again after the user changed the name).
+- **The old address is OFF (the user: "ok lets turn off"; Sat Dec 26 about 8:05 PM ET)**:
+  goattrader40-lgtm.github.io/radar-close-snapshots answers 404 and the repo reads has_pages false (checked from the
+  session: that host is reachable now). The user set Settings > Pages > Branch to None and saved. **To turn it back
+  on** (the backup if Cloudflare or its code email fails; the user asked): the same page, Source "Deploy from a
+  branch", Branch main, folder /docs, Save, then GitHub needs some minutes (told: up to about 10, not measured). Not
+  the red "Unpublish site" button: the next push would publish again. The last "pages build and deployment" run
+  failed as Pages went off: expected, GitHub may mail the user about it.
+- **Open (the user's clicks, not done yet)**: (1) done, see above; (2) DONE: only the
+  user's email gets a code (the policy's one rule, read from the user's screenshot: Include, Emails, the user's own
+  address; action Allow); (3) DONE: the login's length is one month (the user set the
+  application's Session Duration from 24 hours to 1 month, Dec 26 evening; Cloudflare notes that a policy or the
+  global session can override it: if it still asks about daily, that is the next setting to look at). To open the
+  Applications page the user had to choose a Zero Trust plan: Free, $0 a seat, 50 seats, shown as "Current plan" (the
+  user saw a line about usage over the free limits and went on before it was read: check the Cloudflare billing page
+  once); (4) on the new
+  address the browser keeps nothing from the old one: the GitHub key is entered once per device (done on the user's
+  computer: a second key "Radar portal 2"; Follow AAPL and Follow TSLA saved from the new address Dec 26 evening,
+  maybe only as a test), desktop alerts allowed again. The user wants to check everything before the old address goes
+  off ("i have to make sure everything good before turning this off"): Watchlist, Launches, login and Follow checked
+  with them; Monday Dec 28's open on the new page is the next check.
+- **The user expected a username and a password** ("you told me it would have username and password"; "whole point was
+  to have log in with email and pass. anybody now can put email and log in"): Claude had first offered a login screen
+  built into the page (username + password), then moved to Cloudflare, whose login is email + code; that was said once
+  in a long message and missed. Offered: keep email + code (fits subscribers: one email per person), or a username +
+  password screen built into the page (two more secrets). The user: "now tell me what i have to do" -> email + code
+  kept. Not settled for good: answer the worry first next time (a stranger can type an email, but only an allowed
+  email is sent a code).
+- **Told, nothing built** (the three steps): 1 = the new address + login (this, live); 2 = scramble the list files in
+  the repo so they are unreadable without the key (free, a rebuild of every job: needed before a first paying
+  customer); 3 = the repo private, which hides the code, the rules and these notes: the jobs then cost money (about 900
+  job minutes a trading day, Dec 23: Radar day alone 828; about 19,000 a month against 2,000-3,000 free = roughly $100 a
+  month at list price) or run on the user's own server (they have two at DigitalOcean, 2 CPUs / 4 GB+: one for a
+  practice trading bot, one for real money with the IBKR gateway: use the practice one, never the real one; our need
+  is about 2 CPUs / 4 GB / 50 GB, to be measured). Before selling: one user's picks and settings today (a build), a
+  data licence (Yahoo / Finviz / Alpaca are for personal use; Alpaca business = a quote, list prices found for others
+  $50-$400 a month, not confirmed), a lawyer on selling alerts.
+- **Asked, no change: live volume and price "not accurate 1st 10-15 mins"**: the live volume is Yahoo's (ahead of the
+  true volume, radar/sipcal.py) and Alpaca's exact numbers come 15 minutes late on the free plan, so the first
+  correction lands about 9:55. The fix is Alpaca's paid plan (list $99 a month, a price tracker says the page changed
+  in late Nov 2026: the user checks the price in their Alpaca account), then a small change (no wait in sipcal). The
+  user has not decided.
+- **How the user wanted it told (this session)**: tables and "three steps" were not followed ("didnt really undertsnad
+  tbh", "you really confusing me", "you making simple things confusing"); what worked: one click at a time, from their
+  screenshot, naming the exact words on the screen. Cloudflare's screens differ from what Claude knew (ask for a
+  screenshot before describing a screen). "About 5 minutes" was said for the account; the whole setup took over an
+  hour ("you told me 5mins its been over an hr now"): give the whole time, not one step's.
+
+## Status at the end of the session "Radar: themes / groups / sub-themes review (Dec 26)" (Sat Dec 26 2026; session_01PkbDajhbEBpWHcsFKHvUN1)
+
+- **Asked: "how is portal review my portalt themes industry group and sub themes"** (after the day's theme work went
+  live). Read on the Dec 24 close: in good shape; 412 of 442 tradable stocks in a theme (the same 30 loners), 7 themes
+  with a tier. Three fixes offered as one table: 1) BE has no ranked theme (LIVE, below); 2) the sub-theme lines of the
+  23 themes still split automatically by industry name are wrong or leftover: Silver Miners has a line "Gold" (CDE PAAS
+  SSRM), Crude & Product Tankers reads "Marine Shipping" / "Oil & Gas Midstream", Medtech "Medical Devices" (18 stocks)
+  / "Medical Instruments & Supplies", 47 stocks in "Other lines" over 19 themes (CHKP CVLT, TWLO, AVGO CLS PENG, GLW
+  TTMI AXTI TSEM, TEM TXG, CSQR GDS, 7 in Homebuilders): hand lines in radar/theme_lines.json offered for Medtech,
+  Tankers, Silver, Genomics, Optics, AI Networking, Semi Test, Enterprise SaaS (sub-theme sections and LEADERS only);
+  3) wrong members by business in automatic groups, none tradable: CTAS (top leader) and VLTO in Waste Management, ECL
+  and SMG in Paints & Coatings, the dry bulk SBLK GNK SB in Crude & Product Tankers. **2 and 3: no answer, not built.**
+  Told with no change: Medtech's Top #4 is ranked on its 5 tradable names (ATRC PRCT ENOV BBNX TNDM: 1 month +6.0%, 3
+  months +22.5%; all of Medtech +0.9% / +10.4%), by the Nov 10 rule; 261 of the 442 tradable stocks have no tight
+  industry group (the theme is their rank), only 2 industry groups carry a tier; the semis themes are all at the bottom.
+- **LIVE (the user: "yes do be thing..." = the test, "this is only for be right ?" -> yes, then "go live"; Sat Dec 26
+  about 6:00 PM ET; main 8565bf3; tested first on the session branch claude/nice-rubin-0fwfo1): BE ALSO IN DATA CENTER
+  POWER & COOLING, by business.** Its own theme Fuel Cells & On-site Power (BE PLUG FCEL) has only 2 stocks that count
+  (FCEL is under the floors), so it has no rank; BE's row read its industry group ("On-site Power & Fuel Cells #144/213
+  · #1 of 3 in it"). radar/theme_adds.json "own": "Data Center Power & Cooling": "BE"; radar/theme_lines.json: BE on the
+  line "On-site power & engines" (BE INIO EROC GNRC GEV CMI CAT). **The Fuel Cells theme is kept as it is** (first
+  offered: drop it; not done because the Dec 1 news read-through, news_chains.json / newsread.py / theme_words.json /
+  bellwethers.json, reads that theme); PLUG and FCEL stay there only. Workbook: a sentence on the row "Theme members by
+  business".
+  - **Tested** (radar-tools `groupsdry` from the branch against the live files): only BE's themes change in stocks.json;
+    groups.json identical; Data Center Power & Cooling #81 -> #78/121, 22 -> 23 members, 8 -> 9 tradable, top leader INIO
+    -> BE (by the agreed score: 1 month +36.4%, 3.4% over its 50 EMA; its RS is 45, 3 months -27%), INIO a leader; nine
+    other themes one place up or down, no tier; Launches the same 174 rows and grades (6 rows another rank number);
+    3-SETUPS 109, the start days (BE's group name only), every RS, the industry groups identical. tools/replay.py
+    --regress: the same output on the branch as on main. No 2-year check (which theme a stock is in).
+  - **Checked live** (about 6:20 PM ET): radar-day `daily` (stocks.json 23:05 UTC): BE "Fuel Cells & On-site Power |
+    Data Center Power & Cooling"; picks.yml (launch.json 23:16 UTC) = the dry run's rank rows and 174 launch rows field
+    for field; BE's row "Data Center Power & Cooling #78/121 · #1 of 9 in it"; the real portal's ticker search shows both
+    themes, no page errors.
+- **LIVE (the user, on the 47 "Other lines" stocks: "TTMI, GLW, AXTI, TSEMtheya re optics and cpo where you get your
+  stuff from?" -> they stay in Optics & CPO, the question was their line inside it; "so sub theme them correctly please"
+  = the test, then "Go live Optics"; Sat Dec 26 about 8:45 PM ET; main a468c07; tested first on the session branch):
+  OPTICS & CPO SUB-THEMES BY BUSINESS.** radar/theme_lines.json "Optics & CPO", each company checked on Finviz: Lasers &
+  optical modules (COHR LITE AAOI FN POET, and LWLG LASR the weeks they are in the theme), Optical networks & test
+  (CIEN VIAV), Optical chips (MTSI SMTC MXL), Fiber, materials & foundry (GLW AXTI TSEM TTMI). It was the automatic
+  split: Optical Networking & Photonics (COHR LITE VIAV FN CIEN AAOI) / Semis: AI Connectivity & Interconnect (SMTC MTSI
+  MXL) / Other lines (TTMI GLW AXTI TSEM, no top leader). Workbook: a sentence on the row "Business lines by hand".
+  Claude's calls, told to the user, not answered: FN with the lasers and modules (it builds them for others), VIAV with
+  CIEN, TTMI (circuit boards) a loose fit on its line; the line's name is Claude's wording (the user was asked what to
+  call it and said "sub theme them correctly").
+  - **Tested** (radar-tools `groupsdry` from the branch against the live files): stocks.json, themes.json, groups.json
+    identical; in launch.json only the theme's sub-theme sections change (top leaders COHR / VIAV / SMTC / TTMI); its rank
+    #96/121, top leader COHR and leaders as before; Launches, 3-SETUPS, the start days, RS identical (RS 1W-1M and RS
+    1-3M 1 point apart on 24 stocks between two builds half an hour apart: not this change). No 2-year check.
+  - **Checked live** (about 8:50 PM ET): picks.yml (launch.json 01:49 UTC Dec 27) = the dry run's rank rows and launch
+    rows field for field, the four lines with their top leaders. The portal page itself was not opened (it moved to the
+    user's Cloudflare address with a login the same evening).
+  - **Only Optics & CPO was done at that point** (the rest followed, below): the other 43 "Other lines" stocks are untouched (the table with a line offered for
+    each was shown to the user: Homebuilders RKT COMP SITE AOS SGI POOL WHR; Vertical & Financial Software WAY FDS MORN
+    PHR OTEX PRGS; Enterprise SaaS BL WIX WK PATH; Genomics TXG TEM ALMR HTFL; AI Networking AVGO CLS PENG;
+    Cybersecurity CHKP CVLT; Data Center Builders CSQR GDS ...; those lines are Claude's own wording, not checked on
+    Finviz yet).
+- **LIVE (the user: "The other themes' sub-themes (43 stocks in "Other lines") not started: waiting for your go tell me do
+  it" = the test, then "go live"; Sat Dec 26 about 9:40 PM ET; main a899331; tested first on the session branch): THE
+  STOCKS LEFT IN "OTHER LINES", nine themes.** radar/theme_lines.json, each company checked on Finviz; 30 of the 43
+  now have a line. The eight themes that were split automatically are now hand themes with the lines the automatic
+  split had, plus a line for the leftovers (a hand line needs 2 stocks, the automatic split 3):
+  - Cybersecurity (already by hand): CHKP to Network & SASE, CVLT to Data & software security.
+  - Homebuilders & Housing: AOS to Building Products & Equipment; Mortgage & real estate services (RKT COMP), Home
+    furnishings & appliances (SGI WHR), Landscape & pool supplies (SITE POOL).
+  - Vertical & Financial Software: Healthcare software (WAY PHR), Financial data & research (FDS MORN), Software:
+    Infrastructure & IT Management (OTEX PRGS).
+  - Enterprise SaaS: Software: Finance & Banking (BL WK), PATH to Collaboration & Work Management (with APPN, PEGA), WIX
+    alone on Software: Web Presence & Domains (a 1-stock line: its own section, no top leader).
+  - Genomics & Diagnostics: TXG and ALMR to Bio Tools & Services, AI diagnostics (TEM HTFL).
+  - AI Networking: AVGO to Semis: AI Connectivity & Interconnect, Systems & contract manufacturing (CLS PENG).
+  - Data Center Builders & REITs: Data center operators (EQIX DLR IRM CSQR GDS; the line was "REIT - Specialty").
+  - Silver Miners: Producers (PAAS AG HL CDE EXK SSRM FSM SVM AYA), Developers & explorers (VZLA NEWP HSLV SA HYMC, and
+    SSMR when it is in); it was the split by Finviz's industry label "Silver" / "Gold". Claude's calls, told to the user,
+    not answered: AYA a producer (Finviz's text is vague; its Zgounder mine), HYMC a developer (its mine is not producing).
+  - Semi Test & Packaging: ESI to Semi Materials & Subsystems.
+  - "_fallback" for these themes: a new member takes its line from the repo's industry lists where the line is one of
+    them (the Software lists, Bio Tools & Services, Networking Equipment, Semis: AI Connectivity & Interconnect, the three
+    Semi lists, China Data Centers -> Data center operators); where the line is a Finviz name (Homebuilders' lines,
+    Diagnostics & Research, Engineering & Construction, Silver's two) a new member waits in "Other lines" until it is
+    added to theme_lines.json.
+  - **Left in "Other lines" (13, no peer inside their theme; their themes untouched)**: IDXX (Medtech), MRNA RPRX
+    (Biotech), BEKE TCOM (China Internet), TWLO (AI Software & Data), CPRI (Apparel & Luxury Goods), HIMX (Analog & Auto
+    Semis), DEO (Beverages), IRT FRT (Net Lease & Diversified REITs), FNF AXS (P&C Insurance & Brokers: no tradable
+    stock, an automatic group whose members change).
+  - Workbook: the row "Business lines by hand".
+  - **Tested** (radar-tools `groupsdry` from the branch against the live files): stocks.json, themes.json, groups.json
+    identical; in launch.json only the "subs" of these nine themes change, no rank, tier or theme-level leader; Launches
+    (175 rows), 3-SETUPS, the start days, RS identical. New top leaders of a line: CSQR (Data center operators), AVGO
+    (AI connectivity), TXG (Bio Tools), HYMC (Developers & explorers), WAY, FDS, PRGS, WK, TEM, CLS, RKT, WHR, SITE. No
+    2-year check.
+  - **Checked live** (about 9:50 PM ET): picks.yml (launch.json 02:46 UTC Dec 27) = the dry run's rank rows and 175
+    launch rows field for field; 13 stocks left in "Other lines". The portal page itself was not opened (Cloudflare login).
+- **Answered with no change**: "what theme is grnd": Internet Platforms #15/121, sub-theme Consumer apps (its top
+  leader), #2 of 12, RS 95. "why when i search filter columns in group themes and wl- rs 1m-3m doenst pull up?": the
+  column is named "RS 1-3M" and the ⚙ search matches the letters as typed ("rs 1m-3m", "rs 1m", "1m-3m" find nothing;
+  "rs 1-3m" or "rs" find it; tried on the live page); the theme and industry tables list groups, so they have no
+  add-a-column search (the stock list under a theme has). Offered, no go: a forgiving search ("1m-3m", "1m 3m"). The
+  user then: "it shows now".
+- **Open / next**: fix 2's two names not done (Medtech's "Medical Devices" / "Medical Instruments & Supplies" lines,
+  Crude & Product Tankers' "Marine Shipping" / "Oil & Gas Midstream"): offered at the start, not asked again; the user's
+  answer on fix 3 above and on the forgiving column search; point 4 of the session
+  before (the 3-month / 1-month group rank: Claude's advice is to leave it) still has no yes or no. First to check: Mon
+  Dec 28's evening build keeps BE in both themes and on its line, Optics & CPO's four lines and the nine themes' new lines (a new
+  member of a hand theme shows in "Other lines" until it is added).
 
 ## Status at the end of the session "Radar: ready-made GitHub tools (Dec 26)" (Sat Dec 26 2026; session_01PkbDamsEDtiKPspsuspRD9)
 
