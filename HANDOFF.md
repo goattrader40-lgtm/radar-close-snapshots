@@ -54,7 +54,7 @@ alone.
 
 ## Status at the end of the session "Radar: NTSK Sep 14 ascending triangle check (Dec 31)" (Thu Dec 31 2026; session_01PkbDamXY3ugXDVnPvnJFgj)
 
-- **Asked**: "after our fix of ascending triangle and high zone flat area, would it NTSK alerted 14th september as a buy?" Answer:
+- **Asked**: "after our fix of ascnedint triangel and high zone flat area, would it ntsk alerted 14th september as a buy?" Answer:
   only "NTSK breakout: Base top" at about 11:16 AM at $16.59 (list stock: 1-UPDAY, 2-POOL), no triangle tag: the Dec 29 count
   reads the top of the base only, there the Aug 14 high $16.58 with 1 touch; the user's flat zone sat under it.
 - **LIVE (the user: "yes build it", then "go live"; Thu Dec 31 about 7:50 PM ET; main 9ccf192, then picks.yml): the ASCENDING
@@ -83,7 +83,15 @@ alone.
   (an agreed example) and make LFTO 3 touches instead of 4. No "3rd touch" heads-up for a lower zone (not asked).
 - **Open / first to check**: Mon Jan 4 2027: launch.json gob_watch and setups3 rows carry flat_shelf (they come from the evening scan,
   not from picks.yml; the scheduled scan of Fri Jan 1, a holiday, should rebuild them, else Mon evening's does); the first
-  live alert and its voice line (the page was checked for syntax and the title's words only, not in a browser).
+  live alert, that it lands in the Triangle tab, and its voice line (never heard; the page itself opened in a browser with no error).
+- **How the user wanted it told (this session)**: a column "The triangle you see" in the first answer confused them ("i thought thats what
+  we fixed 2 days ago"); what worked: one table, FRVO (fixed) next to NTSK (not covered), and why.
+- **Read from the live data at the wrap-up** (the Dec 31 close): SATL, SPIR, TSAT, YSS are in Space and BE in both its themes; 16 waited
+  starts on START DAYS, UTI on 3-SETUPS (Setting up); the first live waited-start alerts: DDOG (turn Dec 15)
+  and SNAP (turn Dec 17) on Dec 30, PBF (turn Dec 18) on Dec 31; no ASCENDING TRIANGLE alert on either day.
+- **State at the wrap-up (Thu Dec 31 2026, evening ET, the market closed, Fri Jan 1 a holiday)**: the session branch
+  claude/wonderful-hopper-605p5g = main. **Test only**: nothing. **No new agreed reads**: the touch count is an alert's, not a Launches
+  status; tools/examples.txt (NTSK Sep 14 is in it) and tools/expected_reads.txt untouched.
 
 ## Status at the end of the session "Radar: SHAZ pre-market news missing (Dec 30)" (Wed Dec 30 2026; session_01PkbDanFBpH9EAsckg4uUfa)
 
