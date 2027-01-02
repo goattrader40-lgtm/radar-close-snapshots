@@ -642,11 +642,12 @@ def our_flag(st, i):
 
 def ep_day(o, h, l, c, k0):
     """how a gap day (bar k0) ended, for the 1-EP/GAP tags: FADED = closed below its open or in the bottom half of its
-    day's range; UNDER 21D HIGH = closed at or under the highest close of the 21 sessions before it"""
+    day's range; UNDER 21D HIGH = closed at or under the highest close of the 21 sessions before it. high_21 = the highest
+    high (the wick) of the same 21 sessions, for the portal's "EP day closed over" choice (the user, Jan 1 2027)"""
     o0, h0, l0, c0 = float(o[k0]), float(h[k0]), float(l[k0]), float(c[k0])
     pos0 = (c0 - l0) / (h0 - l0) if h0 > l0 else 1.0
-    hc0 = float(max(c[max(0, k0 - 21):k0]))
-    return dict(open=fnum(o0), close=fnum(c0), high=fnum(h0), low=fnum(l0), range_pos=fnum(pos0), close_high_21=fnum(hc0),
+    hc0, hh0 = float(max(c[max(0, k0 - 21):k0])), float(max(h[max(0, k0 - 21):k0]))
+    return dict(open=fnum(o0), close=fnum(c0), high=fnum(h0), low=fnum(l0), range_pos=fnum(pos0), close_high_21=fnum(hc0), high_21=fnum(hh0),
                 faded=bool(c0 < o0 or pos0 < 0.5), under_21d=bool(c0 <= hc0))
 
 
