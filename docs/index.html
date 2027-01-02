@@ -920,6 +920,10 @@
         <button class="tgr-lite" id="wl-add-go" type="button">Add</button>
       </div>
       <p class="tgr-note" id="wl-add-note" hidden></p>
+      <div class="tgr-bar" id="wl-ep-bar" hidden>
+        <label class="tgr-f" title="Shows only the names whose EP day (the gap day) closed over its 1-month high: the highest close, or the highest high (the wick, the stricter one), of the 21 sessions before it. It reads the EP day's own close, not today's price. Only what this table shows: the list's rules, the alerts and the other lists stay the same">EP day closed over <select class="tgr-search" id="wl-ep-over" aria-label="EP day closed over"><option value="">no filter</option><option value="close">21-day highest close</option><option value="high">21-day highest high</option></select></label>
+        <span class="tgr-lbl" id="wl-ep-cnt"></span>
+      </div>
       <div class="tgr-bar" id="wl-tr-bar" hidden>
         <span class="tgr-lbl">Show</span>
         <label class="tgr-f" title="The stacked trends, the TREND list as it always was: 10 EMA over the 21 EMA over the 50 EMA with the 50 EMA rising (Up, Resting, Turn up, Reclaim)"><input type="checkbox" id="wl-tr-full"> 10 / 21 / 50 stacked <span class="tgr-lbl" id="wl-tr-full-n"></span></label>
@@ -962,7 +966,7 @@
           <li><span class="wl-tag tt-none" style="margin-left:0">NO TREND</span> the rest.</li>
         </ul>
         <p><b>Momentum tag</b> <span class="wl-tag tt-mom" style="margin-left:0">MOM 1M</span>: the stock is on 2-POOL's Momentum section. 3M = it passed +50% in 3 months at the pool's weekly test, else 1M = +25% in 1 month (only one of the two shows); 6M shows only when it is up 100% or more in 6 months. The 1-week test and a 6-month gain under 100% show no tag.</p>
-        <p><b>EP day tags</b> (1-EP/GAP only): how the gap day itself ended; they don't change afterwards. <span class="wl-tag tt-fade" style="margin-left:0">FADED</span> it closed below its open, or in the bottom half of its day's range. <span class="wl-tag tt-fade" style="margin-left:0">UNDER 21D HIGH</span> it closed under the highest close of the 21 sessions before it. In 2026 these closed under the EP day's low within 5 sessions about half the time (a third for the others); just as many went on to run 20%+. A warning for the first days, not a reason to drop the name: the list's rules are unchanged.</p>
+        <p><b>EP day tags</b> (1-EP/GAP only): how the gap day itself ended; they don't change afterwards. <span class="wl-tag tt-fade" style="margin-left:0">FADED</span> it closed below its open, or in the bottom half of its day's range. <span class="wl-tag tt-fade" style="margin-left:0">UNDER 21D HIGH</span> it closed under the highest close of the 21 sessions before it. In 2026 these closed under the EP day's low within 5 sessions about half the time (a third for the others); just as many went on to run 20%+. A warning for the first days, not a reason to drop the name: the list's rules are unchanged. To see only the others, pick <b>EP day closed over</b> above the table: the 21-day highest close, or the 21-day highest high (the wick, stricter).</p>
         <p>The Trend column (Up, Resting, Reclaim, Turn up, Negative) is the day-to-day reading of the 10, 21 and 50 EMA and is unchanged. + Filter has both tags (Trend tag, Momentum tag).</p>
       </details>
       <details class="tgr-legend" id="wl-about-box" open>
@@ -4274,6 +4278,20 @@ defCalc('industry_perf', {
     $('#wl-tr-full-n').textContent = doc ? '(' + trendSrc(doc, { full: true, early: false }).length + ')' : '';
     $('#wl-tr-early-n').textContent = doc ? '(' + trendSrc(doc, { full: false, early: true }).length + ')' : '';
   };
+  /* 1-EP/GAP: "EP day closed over" (the user, Jan 1 2027, IONQ Dec 29 2026: closed 32.05 under its 21-day highest close 36.72:
+     "i can have option to chose ep day closed over 21 day high/close"): a choice of what the table shows, kept in this
+     browser; no rule of the list. A row without the number yet stays shown */
+  const EPOVK = 'radar-ep-over';
+  const epOver = () => { try { const v = localStorage.getItem(EPOVK); return v === 'close' || v === 'high' ? v : ''; } catch (e) { return ''; } };
+  const epLevel = (r, v) => { const e = r.ep_day; return e && num(e.close) !== null ? num(v === 'high' ? e.high_21 : e.close_high_21) : null; };
+  const epRowOk = (r, v) => { const lv = epLevel(r, v); return lv === null || num(r.ep_day.close) > lv; };
+  const drawEpBar = (doc, shown, all0) => {
+    const on = S.wl === '1-EP/GAP', v = epOver();
+    $('#wl-ep-bar').hidden = !on; if (!on) return;
+    $('#wl-ep-over').value = v; $('#wl-ep-over').classList.toggle('on', !!v);
+    const miss = v ? all0.filter((r) => epLevel(r, v) === null).length : 0;
+    $('#wl-ep-cnt').textContent = !v || !doc ? '' : '→ ' + shown + ' of ' + all0.length + ' shown' + (miss ? ' · ' + miss + ' without this number until the next evening scan (shown)' : '');
+  };
   const drawWlAdd = (doc) => {
     const on = S.wl === '1-EP/GAP', note = $('#wl-add-note');
     $('#wl-add-bar').hidden = !on;
@@ -5301,13 +5319,15 @@ defCalc('industry_perf', {
     const doc = st('setups').status === 'ok' ? st('setups').data : null;
     WLD = doc ? doc.date : null;
     const all0 = wlRows(symMap), upB = S.wl === '1-UPDAY' ? upBoxes() : null;
-    const all = upB ? all0.filter((r) => upRowOk(r, upB)) : all0;      /* 1-UPDAY: your boxes over the table (Dec 25 2026) */
+    const epV = S.wl === '1-EP/GAP' ? epOver() : '';
+    const all = upB ? all0.filter((r) => upRowOk(r, upB)) : epV ? all0.filter((r) => epRowOk(r, epV)) : all0;      /* 1-UPDAY: your boxes over the table (Dec 25 2026); 1-EP/GAP: EP day closed over (Jan 1 2027) */
     /* today's triggers on a read from an earlier close: a 3-SETUPS row holding one moves to the triggered part */
     const LT = WLD && WLD < todayNY() ? liveTrigs() : new Map();
     all.forEach((r) => { const ts = LT.get(r.symbol); r.lt = ts || null; if (S.wl === '3-SETUPS' && ts && ts.some((t) => !t.lost)) r.section = 'Triggered today'; });
     document.querySelectorAll('.tgr-seg[data-k="wl"] button').forEach((b) => { const n = b.dataset.v === 'DIP' ? (DIP && S.wl === 'DIP' ? (S.dipShown || []).length : null) : b.dataset.v === 'EP PULLBACKS' ? (EPPD && S.wl === 'EP PULLBACKS' ? (S.eppShown || []).length : null) : b.dataset.v === 'PARABOLIC' ? (PARAD ? Object.keys(PARAD.rows || {}).length : null) : b.dataset.v === 'BULL FLAG' ? (BFD ? Object.values(BFD.rows || {}).filter((r) => r.s !== 'forming').length : null) : b.dataset.v === 'HVE' ? (HVED ? hveAll().length : null) : b.dataset.v === 'START DAYS' ? sdCount() : b.dataset.v === 'DOWNTREND' ? (DND ? dnRows().length : null) : b.dataset.v === 'LEADERS' ? (() => { const d = leadRows(); return d ? d.rows.length : null; })() : b.dataset.v === 'TREND' ? (doc ? (S.wl === 'TREND' ? all.length : trendSrc(doc, true).length) : null) : doc && doc.counts ? doc.counts[b.dataset.v] : null; b.textContent = (b.dataset.v === 'DOWNTREND' ? 'SHORTS' : b.dataset.v) + (n === null || n === undefined ? '' : ' (' + n + ')'); });
     drawWlAdd(doc);
     drawUpBar(doc, all.length, all0.length);
+    drawEpBar(doc, all.length, all0);
     drawTrBar(doc);
     $('#wl-time').textContent = doc ? 'Scan of the ' + fDate(doc.date) + ' close' : st('setups').status === 'error' ? 'Could not load the lists' : '—';
     const rules = wlRules(S.wl, doc && doc.settings), rbox = $('#wl-rules');
@@ -5321,7 +5341,7 @@ defCalc('industry_perf', {
     const secs = wlSecs(S.wl, all);
     if (S.wlsec && !secs.includes(S.wlsec)) S.wlsec = '';
     const sel = $('#wl-sec');
-    const want = [''].concat(secs).join('\n');
+    const want = [''].concat(secs).join('\n') + '\n' + all.length;     /* the count too: a box over the table changes it (Jan 1 2027) */
     if (sel.dataset.opts !== S.wl + '\n' + want) {
       sel.replaceChildren();
       const o = h('option', '', 'All (' + all.length + ')'); o.value = ''; sel.append(o);
@@ -5516,6 +5536,7 @@ defCalc('industry_perf', {
     try { localStorage.setItem(TRVK, JSON.stringify(v)); } catch (er) { /* private window */ }
     draw();
   }));
+  $('#wl-ep-over').addEventListener('change', (e) => { try { if (e.target.value) localStorage.setItem(EPOVK, e.target.value); else localStorage.removeItem(EPOVK); } catch (er) { /* private window */ } draw(); });
   /* the 1-UPDAY boxes (Dec 25 2026): a number filters the rows at once; Save stores the rule for the evening scan */
   [['#wl-up-chg', UPK.chg, false], ['#wl-up-rv', UPK.rv, false], ['#wl-up-low', UPK.low52, true], ['#wl-up-hc', UPK.hc, true], ['#wl-up-adr', UPK.adr, false]].forEach(([q, k, zero]) => $(q).addEventListener('input', (e) => {
     const t = e.target.value.trim(), v = Number(t);
