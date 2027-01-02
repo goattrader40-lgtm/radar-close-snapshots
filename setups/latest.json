@@ -23365,7 +23365,14 @@
    "gap_pct": 2.1,
    "pre_low": 122.1,
    "section": "2026-12-21",
-   "why": "gap +2.1%, closed +6.2% on 1.1x, opened +8.4% over its 20-day base high 123.65 (Nov 19), the day after it broke it; off under 122.1"
+   "why": "gap +2.1%, closed +6.2% on 1.1x, opened +8.4% over its 20-day base high 123.65 (Nov 19), the day after it broke it; off under 122.1",
+   "resistance": [
+    [
+     "1m/3m/6m/9m/52w",
+     170.59,
+     167.97
+    ]
+   ]
   },
   {
    "symbol": "AXON",
@@ -23405,7 +23412,19 @@
    "gap_pct": 1.7,
    "pre_low": 385.06,
    "section": "2026-12-18",
-   "why": "gap +1.7%, closed +6.3% on 2.2x, opened +2.6% over its 20-day base high 411.04 (Dec 9), the day after it broke it; off under 385.06"
+   "why": "gap +1.7%, closed +6.3% on 2.2x, opened +2.6% over its 20-day base high 411.04 (Dec 9), the day after it broke it; off under 385.06",
+   "resistance": [
+    [
+     "1m/3m",
+     458.67,
+     445.76
+    ],
+    [
+     "6m/9m/52w",
+     665.07,
+     645.72
+    ]
+   ]
   },
   {
    "symbol": "ANET",
@@ -23442,7 +23461,8 @@
    "gap_pct": 3.4,
    "pre_low": 194.45,
    "section": "2026-12-17",
-   "why": "gap +3.4%, closed +7.6% on 1.2x, opened +3.1% over its 20-day base high 204.66 (Dec 3), the day after it broke it; off under 194.45"
+   "why": "gap +3.4%, closed +7.6% on 1.2x, opened +3.1% over its 20-day base high 204.66 (Dec 3), the day after it broke it; off under 194.45",
+   "resistance": []
   },
   {
    "symbol": "ANRO",
@@ -23482,7 +23502,14 @@
    "gap_pct": 2.5,
    "pre_low": 31.57,
    "section": "2026-12-17",
-   "why": "gap +2.5%, closed +5.6% on 1.3x, opened +0.3% over its 20-day base high 33.74 (Dec 4); off under 31.57"
+   "why": "gap +2.5%, closed +5.6% on 1.3x, opened +0.3% over its 20-day base high 33.74 (Dec 4); off under 31.57",
+   "resistance": [
+    [
+     "6m/9m/52w",
+     37.48,
+     36.64
+    ]
+   ]
   },
   {
    "symbol": "FLEX",
@@ -23519,7 +23546,29 @@
    "gap_pct": 4.7,
    "pre_low": 78.47,
    "section": "2026-12-17",
-   "why": "gap +4.7%, closed +7.0% on 1.4x, opened +2.1% over its 20-day base high 83.61 (Dec 3), the day after it broke it; off under 78.47"
+   "why": "gap +4.7%, closed +7.0% on 1.4x, opened +2.1% over its 20-day base high 83.61 (Dec 3), the day after it broke it; off under 78.47",
+   "resistance": [
+    [
+     "1m",
+     90.22,
+     88.81
+    ],
+    [
+     "3m",
+     121.84,
+     121.38
+    ],
+    [
+     "6m",
+     146.0,
+     139.94
+    ],
+    [
+     "9m/52w",
+     166.86,
+     162.07
+    ]
+   ]
   },
   {
    "symbol": "RMBS",
@@ -23559,7 +23608,29 @@
    "gap_pct": 5.1,
    "pre_low": 83.78,
    "section": "2026-12-17",
-   "why": "gap +5.1%, closed +8.7% on 1.4x, opened +2.1% over its 20-day base high 90.5 (Dec 3); off under 83.78"
+   "why": "gap +5.1%, closed +8.7% on 1.4x, opened +2.1% over its 20-day base high 90.5 (Dec 3); off under 83.78",
+   "resistance": [
+    [
+     "1m",
+     98.91,
+     97.47
+    ],
+    [
+     "3m",
+     114.97,
+     114.09
+    ],
+    [
+     "6m",
+     122.32,
+     114.13
+    ],
+    [
+     "9m/52w",
+     174.1,
+     170.66
+    ]
+   ]
   },
   {
    "symbol": "WDC",
@@ -23598,7 +23669,24 @@
    "gap_pct": 5.4,
    "pre_low": 329.72,
    "section": "2026-12-17",
-   "why": "gap +5.4%, closed +9.3% on 1.5x, opened +6.3% over its 20-day base high 344.8 (Dec 2), the day after it broke it; off under 329.72"
+   "why": "gap +5.4%, closed +9.3% on 1.5x, opened +6.3% over its 20-day base high 344.8 (Dec 2), the day after it broke it; off under 329.72",
+   "resistance": [
+    [
+     "3m",
+     447.71,
+     441.64
+    ],
+    [
+     "6m",
+     601.5,
+     582.59
+    ],
+    [
+     "9m/52w",
+     799.87,
+     746.23
+    ]
+   ]
   },
   {
    "symbol": "CHTR",
@@ -23635,7 +23723,24 @@
    "gap_pct": 4.6,
    "pre_low": 146.96,
    "section": "2026-12-08",
-   "why": "gap +4.6%, closed +11.5% on 1.8x, opened +6.9% over its 20-day base high 156.56 (Nov 27), the day after it broke it; off under 146.96"
+   "why": "gap +4.6%, closed +11.5% on 1.8x, opened +6.9% over its 20-day base high 156.56 (Nov 27), the day after it broke it; off under 146.96",
+   "resistance": [
+    [
+     "1m/3m/6m",
+     187.04,
+     185.51
+    ],
+    [
+     "9m",
+     254.11,
+     244.69
+    ],
+    [
+     "52w",
+     254.11,
+     248.19
+    ]
+   ]
   },
   {
    "symbol": "KOD",
@@ -23674,7 +23779,8 @@
    "gap_pct": 90.8,
    "pre_low": 31.0,
    "section": "2026-09-28",
-   "why": "gap +90.8%, closed +178.0% on 45.0x, opened +55.8% over its 20-day base high 39.62 (Aug 28); off under 31"
+   "why": "gap +90.8%, closed +178.0% on 45.0x, opened +55.8% over its 20-day base high 39.62 (Aug 28); off under 31",
+   "resistance": []
   },
   {
    "symbol": "CDNA",
@@ -23713,7 +23819,8 @@
    "gap_pct": 11.5,
    "pre_low": 28.86,
    "section": "2026-07-31",
-   "why": "gap +11.5%, closed +14.7% on 2.5x, opened +5.0% over its 20-day base high 40.47 (Jul 17); off under 28.86"
+   "why": "gap +11.5%, closed +14.7% on 2.5x, opened +5.0% over its 20-day base high 40.47 (Jul 17); off under 28.86",
+   "resistance": []
   }
  ],
  "hand_adds": {

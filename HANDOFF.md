@@ -87,14 +87,24 @@ alone.
      READY, dns... = SHORT; the base low's break is the page's own alert (dnt). The portal only, no phone.
   4. **NEWS GAP DOWN** 9:20 (newsgap.py find_newsdown, key newsdn) and **EARLY GAP DOWN** 9:31-9:34 (dnshort.early, key earlydn): any liquid
      4%+ ADR stock; phone and portal, several in one check = one alert.
-- **Checked**: replay of Dec 3-31 on 1-minute bars: 325 shorts (about 16 a day, base low breaks not counted), each re-read on
+- **LIVE, part 2 (the user: "My main thing is to have ep/gap mirror starts day where we catch new downtrend days...and watch them
+  after those and our short/sell points", "Add step 1 and 4..i dont really use portla for trad emanagement", "Go live"; Fri Jan 1
+  2027 about 7:35 PM ET; main f489a5b, then scanner.yml lists_only=1, 3a0b1ac): the cycle up to the entry.** No cover alerts.
+  5. SHORTS > **START DAYS** (downtrend.py starts_of, row sd): START DAYS mirrored on the user's saved numbers (4%+, 1.2x, 9-day
+     close, ADR 5%+, 20%), until the start fails; resistance / pattern / base low shorts also over the 200 SMA. Live **START DAY
+     DOWN** (dnshort.start, key startdn, the file's "sw"): Short > Start day, phone and portal. Dec 31 close: 42 names.
+  6. SHORTS > **SETUPS** (downtrend.py setups_of, row s3): 3-SETUPS mirrored; a break of its own short point = SHORT (key dnss3,
+     Short > Patterns, portal only). Dec 31 close: 90 names (46 Ready, 24 Setting up, 20 Triggered today).
+  Replay Dec 3-31: 53 START DAY DOWN alerts, 22 of the 31 start days that held at the close (7 of the 9 missed: the replay's
+  minute bars lack the auctions' volume). The 59 other alerts of Dec 31 12:52 PM: the same.
+- **Checked**: replay of Dec 3-31 on 1-minute bars (part 1): 325 shorts (about 16 a day, base low breaks not counted), each re-read on
   the plain candles; 56% went 1R+, 58% stopped within 5 sessions (one month, no costs: no proof). GWRE Dec 8: 10 EMA 146.47,
   short 144.45 at 11:00, stop 147.81. Dec 31 12:52 PM old code against new: the 46 other alerts the same; the other
   Watchlist views and the log the same in a browser. **Not run**: a live session, --regress (no buy code changed), the 2-year check.
 - **Told to the user**: BLLN Dec 21 (an early example) gives no alert, it is no EP / GOB mirror name; biotech counts here, the EP
   pullback buys leave it out; a short whose candle closed 30+ minutes ago is not sent.
-- lists_only leaves the GOB rows without their Resistance column (the Launches step fills it): put back by hand from ef44494.
-- **Open / first to check**: Mon Jan 4 2027: the 9:20 and 9:31 gap-down alerts, the first READY / SHORT, the voice lines, the run time
+- lists_only leaves the GOB rows without their Resistance column (the Launches step fills it): put back by hand, both times (part 2 too).
+- **Open / first to check**: Mon Jan 4 2027: the 9:20 and 9:31 gap-down alerts, the first START DAY DOWN / READY / SHORT, the voice lines, the run time
   with up to 60 more charts a check. **Offered, no answer**: hide under $10 (23 of 270) and ADR under 4% (90 of 270), 1x+ volume on
   base low breaks, a "Bounce short at" column, a 3:45 PM resistance short, the shorts on the phone. **Test only**: nothing.
   **No new agreed reads.**
