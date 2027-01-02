@@ -706,7 +706,9 @@ def details(sym, st, d, entry, P, name=None):
     # A tag only: the list's rules are unchanged.
     k0 = st.pos.get(entry.get("added")) if name == "1-EP/GAP" else None
     if k0 is not None and k0 >= 1:
-        out.update(ep_day=ep_day(st.o, st.h, st.l, st.c, k0))
+        # sma200 = the 200 SMA on the EP day (None: too new to have one), for the portal's "EP day closed over its 200 SMA" box
+        # (the user, Jan 1 2027); a filter of the table, the list has no 200 SMA rule
+        out.update(ep_day=dict(ep_day(st.o, st.h, st.l, st.c, k0), sma200=fnum(st.sma200[k0])))
     ku = st.pos.get(entry.get("added")) if name == "1-UPDAY" else None       # for the boxes over the 1-UPDAY table (Dec 25 2026)
     if ku is not None and ku >= 1:
         out.update(up_day=up_day_of(st, ku))

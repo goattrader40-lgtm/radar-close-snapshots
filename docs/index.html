@@ -922,6 +922,7 @@
       <p class="tgr-note" id="wl-add-note" hidden></p>
       <div class="tgr-bar" id="wl-ep-bar" hidden>
         <label class="tgr-f" title="Shows only the names whose EP day (the gap day) closed over its 1-month high: the highest close, or the highest high (the wick, the stricter one), of the 21 sessions before it. It reads the EP day's own close, not today's price. Only what this table shows: the list's rules, the alerts and the other lists stay the same">EP day closed over <select class="tgr-search" id="wl-ep-over" aria-label="EP day closed over"><option value="">no filter</option><option value="close">21-day highest close</option><option value="high">21-day highest high</option></select></label>
+        <label class="tgr-f" title="Shows only the names whose EP day (the gap day) closed over its 200-day SMA of that day. It reads the EP day's own close, not today's price. A stock too new to have a 200 SMA stays shown. Only what this table shows: the list has no 200 SMA rule"><input type="checkbox" id="wl-ep-200"> EP day closed over 200 SMA</label>
         <span class="tgr-lbl" id="wl-ep-cnt"></span>
       </div>
       <div class="tgr-bar" id="wl-tr-bar" hidden>
@@ -966,7 +967,7 @@
           <li><span class="wl-tag tt-none" style="margin-left:0">NO TREND</span> the rest.</li>
         </ul>
         <p><b>Momentum tag</b> <span class="wl-tag tt-mom" style="margin-left:0">MOM 1M</span>: the stock is on 2-POOL's Momentum section. 3M = it passed +50% in 3 months at the pool's weekly test, else 1M = +25% in 1 month (only one of the two shows); 6M shows only when it is up 100% or more in 6 months. The 1-week test and a 6-month gain under 100% show no tag.</p>
-        <p><b>EP day tags</b> (1-EP/GAP only): how the gap day itself ended; they don't change afterwards. <span class="wl-tag tt-fade" style="margin-left:0">FADED</span> it closed below its open, or in the bottom half of its day's range. <span class="wl-tag tt-fade" style="margin-left:0">UNDER 21D HIGH</span> it closed under the highest close of the 21 sessions before it. In 2026 these closed under the EP day's low within 5 sessions about half the time (a third for the others); just as many went on to run 20%+. A warning for the first days, not a reason to drop the name: the list's rules are unchanged. To see only the others, pick <b>EP day closed over</b> above the table: the 21-day highest close, or the 21-day highest high (the wick, stricter).</p>
+        <p><b>EP day tags</b> (1-EP/GAP only): how the gap day itself ended; they don't change afterwards. <span class="wl-tag tt-fade" style="margin-left:0">FADED</span> it closed below its open, or in the bottom half of its day's range. <span class="wl-tag tt-fade" style="margin-left:0">UNDER 21D HIGH</span> it closed under the highest close of the 21 sessions before it. In 2026 these closed under the EP day's low within 5 sessions about half the time (a third for the others); just as many went on to run 20%+. A warning for the first days, not a reason to drop the name: the list's rules are unchanged. To see only the others, pick <b>EP day closed over</b> above the table: the 21-day highest close, or the 21-day highest high (the wick, stricter). <b>EP day closed over 200 SMA</b> next to it does the same with that day's 200 SMA.</p>
         <p>The Trend column (Up, Resting, Reclaim, Turn up, Negative) is the day-to-day reading of the 10, 21 and 50 EMA and is unchanged. + Filter has both tags (Trend tag, Momentum tag).</p>
       </details>
       <details class="tgr-legend" id="wl-about-box" open>
@@ -4281,16 +4282,23 @@ defCalc('industry_perf', {
   /* 1-EP/GAP: "EP day closed over" (the user, Jan 1 2027, IONQ Dec 29 2026: closed 32.05 under its 21-day highest close 36.72:
      "i can have option to chose ep day closed over 21 day high/close"): a choice of what the table shows, kept in this
      browser; no rule of the list. A row without the number yet stays shown */
-  const EPOVK = 'radar-ep-over';
+  const EPOVK = 'radar-ep-over', EP200K = 'radar-ep-200';
   const epOver = () => { try { const v = localStorage.getItem(EPOVK); return v === 'close' || v === 'high' ? v : ''; } catch (e) { return ''; } };
   const epLevel = (r, v) => { const e = r.ep_day; return e && num(e.close) !== null ? num(v === 'high' ? e.high_21 : e.close_high_21) : null; };
   const epRowOk = (r, v) => { const lv = epLevel(r, v); return lv === null || num(r.ep_day.close) > lv; };
+  /* "EP day closed over 200 SMA" (the user, Jan 1 2027: "Build 200 SMA box"): a tick box next to it, both apply together. A stock
+     too new for a 200 SMA (sma200 null) and a row without the number yet stay shown */
+  const ep200 = () => { try { return localStorage.getItem(EP200K) === '1'; } catch (e) { return false; } };
+  const ep200Of = (r) => (r.ep_day && num(r.ep_day.close) !== null ? num(r.ep_day.sma200) : null);
+  const ep200Ok = (r) => { const m = ep200Of(r); return m === null || num(r.ep_day.close) > m; };
   const drawEpBar = (doc, shown, all0) => {
-    const on = S.wl === '1-EP/GAP', v = epOver();
+    const on = S.wl === '1-EP/GAP', v = epOver(), t2 = ep200();
     $('#wl-ep-bar').hidden = !on; if (!on) return;
-    $('#wl-ep-over').value = v; $('#wl-ep-over').classList.toggle('on', !!v);
-    const miss = v ? all0.filter((r) => epLevel(r, v) === null).length : 0;
-    $('#wl-ep-cnt').textContent = !v || !doc ? '' : '→ ' + shown + ' of ' + all0.length + ' shown' + (miss ? ' · ' + miss + ' without this number until the next evening scan (shown)' : '');
+    $('#wl-ep-over').value = v; $('#wl-ep-over').classList.toggle('on', !!v); $('#wl-ep-200').checked = t2;
+    const wait = (r) => !r.ep_day || r.ep_day.sma200 === undefined;
+    const miss = all0.filter((r) => (v && epLevel(r, v) === null) || (t2 && wait(r))).length;
+    const young = t2 ? all0.filter((r) => !wait(r) && ep200Of(r) === null && (!v || epRowOk(r, v))).length : 0;
+    $('#wl-ep-cnt').textContent = !(v || t2) || !doc ? '' : '→ ' + shown + ' of ' + all0.length + ' shown' + (young ? ' · ' + young + ' too new for a 200 SMA (shown)' : '') + (miss ? ' · ' + miss + ' without this number until the next evening scan (shown)' : '');
   };
   const drawWlAdd = (doc) => {
     const on = S.wl === '1-EP/GAP', note = $('#wl-add-note');
@@ -5325,8 +5333,8 @@ defCalc('industry_perf', {
     const doc = st('setups').status === 'ok' ? st('setups').data : null;
     WLD = doc ? doc.date : null;
     const all0 = wlRows(symMap), upB = S.wl === '1-UPDAY' ? upBoxes() : null;
-    const epV = S.wl === '1-EP/GAP' ? epOver() : '';
-    const all = upB ? all0.filter((r) => upRowOk(r, upB)) : epV ? all0.filter((r) => epRowOk(r, epV)) : all0;      /* 1-UPDAY: your boxes over the table (Dec 25 2026); 1-EP/GAP: EP day closed over (Jan 1 2027) */
+    const epV = S.wl === '1-EP/GAP' ? epOver() : '', ep2 = S.wl === '1-EP/GAP' && ep200();
+    const all = upB ? all0.filter((r) => upRowOk(r, upB)) : epV || ep2 ? all0.filter((r) => (!epV || epRowOk(r, epV)) && (!ep2 || ep200Ok(r))) : all0;      /* 1-UPDAY: your boxes over the table (Dec 25 2026); 1-EP/GAP: EP day closed over (Jan 1 2027) */
     /* today's triggers on a read from an earlier close: a 3-SETUPS row holding one moves to the triggered part */
     const LT = WLD && WLD < todayNY() ? liveTrigs() : new Map();
     all.forEach((r) => { const ts = LT.get(r.symbol); r.lt = ts || null; if (S.wl === '3-SETUPS' && ts && ts.some((t) => !t.lost)) r.section = 'Triggered today'; });
@@ -5542,6 +5550,7 @@ defCalc('industry_perf', {
     try { localStorage.setItem(TRVK, JSON.stringify(v)); } catch (er) { /* private window */ }
     draw();
   }));
+  $('#wl-ep-200').addEventListener('change', (e) => { try { if (e.target.checked) localStorage.setItem(EP200K, '1'); else localStorage.removeItem(EP200K); } catch (er) { /* private window */ } draw(); });
   $('#wl-ep-over').addEventListener('change', (e) => { try { if (e.target.value) localStorage.setItem(EPOVK, e.target.value); else localStorage.removeItem(EPOVK); } catch (er) { /* private window */ } draw(); });
   /* the 1-UPDAY boxes (Dec 25 2026): a number filters the rows at once; Save stores the rule for the evening scan */
   [['#wl-up-chg', UPK.chg, false], ['#wl-up-rv', UPK.rv, false], ['#wl-up-low', UPK.low52, true], ['#wl-up-hc', UPK.hc, true], ['#wl-up-adr', UPK.adr, false]].forEach(([q, k, zero]) => $(q).addEventListener('input', (e) => {
