@@ -79,71 +79,44 @@ alone.
 
 ## Status at the end of the session "Radar: downtrend watchlist, mirror of TREND for shorts (Dec 31)" (Thu Dec 31 2026 - Fri Jan 1 2027; session_01PkbDajNK7tgH9FnUkY96fP)
 
-- **Asked**: "i have wl for trend, i need exact same for downtrend.mirror of that ... then we will have buy points of those stocks
-  as a short, and short sell alerts"; then "i want those ema boucne fails only for ep/gob (mirror ones) ... everything else is
-  mirro of ep buys sell side.. and resistance zones,and brekaoutmirros", "plus chart patterns", "Build all of it"; then a
-  short alerts tab with EP / Gap and Patterns, the 9:20 and 9:31 gap alerts mirrored for gap-downs, a short watchlist with
-  its own sub-lists; "dont add anything else"; "no need 2 year check".
-- **LIVE (the user: "Go live"; Fri Jan 1 2027 about 5:45 PM ET, a holiday; main b036728, then scanner.yml lists_only=1,
-  81b5343): the short side.** Charts are turned upside down (a price p = K / p) and read by the buys' own code.
-  1. Watchlist > **SHORTS** (setups/downtrend.json, scanner/downtrend.py, a step of the evening scan): the mirror of TREND;
-     sub-lists GAP DOWN, GAP DOWN BASE, DOWN DAY, 50 EMA LOST, DOWN MOMENTUM. The x = picks.json removed_down.
-  2. (Replaced by part 3: the shorts are out of the buy side's alerts and boxes.)
-  3. radar/dnshort.py (run by radar/shorts.py since part 3): bounce fails at the 10 / 21 / 50 EMA and the gap zone, only the mirrored EP / GOB
-     names (row epm; the 50 EMA is an addition, no buy of this kind exists); resistance zone, bear flag, flat bottom,
-     descending triangle (3rd touch a heads-up) and the drop out of the consolidation, every DOWNTREND name. Keys dnr... =
-     READY, dns... = SHORT. The portal only, no phone.
-  4. **NEWS GAP DOWN** 9:20 (shorts.py find_newsdown, key newsdn) and **EARLY GAP DOWN** 9:31-9:34 (dnshort.early, key earlydn): any liquid
-     4%+ ADR stock; phone and portal, several in one check = one alert.
-- **LIVE, part 2 (the user: "My main thing is to have ep/gap mirror starts day where we catch new downtrend days...and watch them
-  after those and our short/sell points", "Add step 1 and 4..i dont really use portla for trad emanagement", "Go live"; Fri Jan 1
-  2027 about 7:35 PM ET; main f489a5b, then scanner.yml lists_only=1, 3a0b1ac): the cycle up to the entry.** No cover alerts.
-  5. SHORTS > **START DAYS** (downtrend.py starts_of, row sd): START DAYS mirrored on the user's saved numbers (4%+, 1.2x, 9-day
-     close, ADR 5%+, 20%), until the start fails; resistance / pattern / base low shorts also over the 200 SMA. Live **START DAY
-     DOWN** (dnshort.start, key startdn, the file's "sw"): Short > Start day, phone and portal. Dec 31 close: 42 names.
-  6. SHORTS > **SETUPS** (downtrend.py setups_of, row s3): 3-SETUPS mirrored; a break of its own short point = SHORT (key dnss3,
-     Short > Patterns, portal only). Dec 31 close: 90 names (46 Ready, 24 Setting up, 20 Triggered today).
-  Replay Dec 3-31: 53 START DAY DOWN alerts, 22 of the 31 start days that held at the close (7 of the 9 missed: the replay's
-  minute bars lack the auctions' volume). The 59 other alerts of Dec 31 12:52 PM: the same.
-- **Checked**: replay of Dec 3-31 on 1-minute bars (part 1): 325 shorts (about 16 a day, base low breaks not counted), each re-read on
-  the plain candles; 56% went 1R+, 58% stopped within 5 sessions (one month, no costs: no proof). GWRE Dec 8: 10 EMA 146.47,
-  short 144.45 at 11:00, stop 147.81. Dec 31 12:52 PM old code against new: the 46 other alerts the same; the other
-  Watchlist views and the log the same in a browser. **Not run**: a live session, --regress (no buy code changed), the 2-year check.
-- **Told to the user**: BLLN Dec 21 (an early example) gives no alert, it is no EP / GOB mirror name; biotech counts here, the EP
-  pullback buys leave it out; a short whose candle closed 30+ minutes ago is not sent.
-- **LIVE, part 3 (the user: "Fix all of them what you misisng ,i dont want you mess antyhing in this current alert and alert boxes..i
-  thought you are creating new tabs for alert for short,and their tabs", "Go live"; Fri Jan 1 2027 about 10:15 PM ET; main d8e2143,
-  then scanner.yml lists_only=1, 30e2565): the SHORT SIDE APART.** The rule from now on: nothing short goes into the buy side's
-  alerts, boxes, voice or files.
-  7. Alerts tab: **Buy alerts | Short alerts**. Buy = the page as it was before any shorts. Short = its own sub-tabs (Start day, EP /
-     Gap, Patterns), boxes, mute buttons, pop-ups and voice (docs/index.html, "SHORT ALERTS": SH_BOXES, runShorts, drawShorts).
-  8. Its own job **radar/shorts.py** (day.py shorts_once, after the buy side's has sent and published; its own quotes, fast.py
-     --shorts) and record, radar-data **shorts.json**. alerts.py and newsgap.py hold no short code any more.
-  9. New, the gap day itself (dnshort.gapday): GAP DOWN OUT OF BASE and its 3-minute low (dnsgb, dnsg3), POWER DOWN DAY / EPISODIC
-     PIVOT DOWN (dnspw, dnsep), GAP DAY RETEST (dnrgd, dnsgd); the base low moved to the job and waits for the 5-minute
-     opening range low (dnsbl); several pattern shorts in one check = one pop-up. The gap-down alerts got the gap-ups' words:
-     the 1-month word a ticker, RS / theme / rank, base low, 5% and 3-5% theme split. EARNINGS BREAKDOWN shows in both views.
-  Checked: before the shorts against the live page: every tab and every alert filter the same text but the SHORTS button and the two
-  new buttons; a played morning: the same buy pop-ups, voice and log. Replay Dec 3-31: 31 EP / power down alerts on 23 stock-days,
-  20 closed lower than the alert, -1.8% on average (one month, no costs: no proof).
-- **LIVE, part 4 (the user: "i did checked your short watchlsit its not really mirror of ep/gap one.. it has to show its added dates and
-  etc..it has to be mirror. ep/gap wl+start day", "Build on test branch", "Go live"; Fri Jan 1 2027 about 11:15 PM ET; main a174011,
-  then scanner.yml lists_only=1, 7dd1944): each buy list mirrored in its OWN table with its OWN days.** In the order a stock goes
-  through them: START DAYS DOWN (42), EP/GAP DOWN (89), GOB DOWN (21), DOWN DAY (119), POOL DOWN (302), SETUPS DOWN (90), TREND DOWN
-  (275 stacked) at the Dec 31 close. Was: one shared table, a stock with the day and reason of the first list it came on (MSTR
-  "Oct 30 down momentum", its gap day is Dec 3; BHF Dec 11, its gap day is Dec 7).
-  10. downtrend.json row "on" = {START, EP, GOB, DAY, POOL, SETUPS: that list's added day, why, day numbers} (downtrend.py lists_of,
-      day_of, nums_of), "support" = the Resistance column mirrored. What the alerts read did not change.
-  11. As on the buy side: a stock on EP/GAP DOWN is not shown on DOWN DAY / GOB DOWN, GOB DOWN 4%+ ADR only, every name of a list
-      shows (downtrend now or not); the two TREND boxes are on TREND DOWN only. The x takes a stock off that list only (picks.json
-      removed_shorts), on TREND DOWN off all (removed_down). The number boxes are view only (the lists use the user's saved buy
-      numbers, mirrored); separate saved numbers for shorts: offered, no answer.
-  Checked: 274 days on the real candles, 0 wrong; the buy lists and alerts the same. The part 3 replay in full: 32 EP / power down alerts
-  on 24 stock-days, 20 closed lower, -1.7% on average.
-- lists_only leaves the GOB rows without their Resistance column (the Launches step fills it): put back by hand, each time (parts 2, 3 and 4 too).
-- **Open / first to check**: Mon Jan 4 2027: the 9:20 and 9:31 gap-down alerts, the first START DAY DOWN / READY / SHORT, the voice lines, the run time
-  with up to 60 more charts a check. **Offered, no answer**: hide under $10 (23 of 270) and ADR under 4% (90 of 270), 1x+ volume on
-  base low breaks, a 3:45 PM resistance short, the shorts on the phone. **Test only**: nothing.
+- **Asked**: "i have wl for trend, i need exact same for downtrend.mirror of that ... then we will have buy points of those stocks as
+  a short, and short sell alerts"; "My main thing is to have ep/gap mirror starts day where we catch new downtrend days...and watch
+  them after those and our short/sell points"; "i dont really use portla for trad emanagement" (so no cover alerts).
+- **State: the whole SHORT SIDE is LIVE**, four go lives on Fri Jan 1 2027 (a holiday; main b036728, f489a5b, d8e2143, a174011, each
+  followed by scanner.yml lists_only=1; the Dec 31 close is loaded). It has not run in a live session yet. **Test only**: nothing.
+- **The user's rule for it**: "i dont want you mess antyhing in this current alert and alert boxes..i thought you are creating new tabs
+  for alert for short,and their tabs": nothing short goes into the buy side's alerts, boxes, voice, files or lists. alerts.py,
+  newsgap.py and the page's alert code are as they were before the shorts.
+- **How it is made**: every chart is turned upside down (a price p = K / p) and read by the buy side's own code and the user's saved
+  numbers. +4% = -3.8%, +5% = -4.8%, +25% = -20%, 30% over the 52-week low = 23% under the 52-week high.
+- **Watchlist > SHORTS** (scanner/downtrend.py, a step of the evening scan -> setups/downtrend.json): seven lists, each the mirror of one
+  buy list with its OWN day, reason and numbers ("it has to show its added dates and etc..it has to be mirror. ep/gap wl+start day";
+  MSTR gap day Dec 3, BHF Dec 7: both showed another list's date before), in the order a stock goes through them. Dec 31 close: START DAYS
+  DOWN 42, EP/GAP DOWN 89, GOB DOWN 21, DOWN DAY 119, POOL DOWN 302, SETUPS DOWN 90, TREND DOWN 275 (its two boxes: stacked, early).
+  - A stock on EP/GAP DOWN is not shown on DOWN DAY / GOB DOWN; GOB DOWN 4%+ ADR only; every name of a list shows, in a downtrend now or not.
+  - The x: off that list only until a newer day there (picks.json removed_shorts); on TREND DOWN off all (removed_down). Number boxes: view only.
+  - Data: row "on" = {START, EP, GOB, DAY, POOL, SETUPS}; "pl" = tomorrow's short points; "gap" and "sw" = watched for a gap / start day.
+- **Alerts tab > Short alerts** (next to Buy alerts): sub-tabs Start day, EP / Gap, Patterns; its own boxes, mute buttons, pop-ups and voice
+  (docs/index.html "SHORT ALERTS"). Its own job radar/shorts.py (day.py shorts_once, after the buy side's has sent and published) and
+  record, radar-data shorts.json. The rules: radar/dnshort.py. Keys dnr... = READY, dns... = SHORT.
+  - **EMA bounces that fail: only the EP / GOB mirror names** ("i want those ema boucne fails only for ep/gob (mirror ones)"): 10 / 21 / 50 EMA
+    (the 50 EMA has no buy twin: "same with 50 emas") and the gap zone. GWRE Dec 8: 10 EMA 146.47, short 144.45 at 11:00, stop 147.81.
+  - **Every name**: resistance zones and chart patterns ("everything else is mirro of ep buys sell side.. and resistance zones,and
+    brekaoutmirros", "plus chart patterns"); the base low needs the 5-minute opening range low too; several in one check = one pop-up.
+  - **The gap day**: NEWS GAP DOWN 9:20, EARLY GAP DOWN 9:31-9:34 (any liquid 4%+ ADR stock), GAP DOWN OUT OF BASE and its 3-minute low (BIRK
+    Dec 10: 26.38 at 9:34), POWER DOWN DAY / EPISODIC PIVOT DOWN (VSXY Dec 3: 77.88 at 9:35), the gap-day retest to 11:15 (COGT Dec 8).
+  - **START DAY DOWN**, live from 9:36. Phone: the gap-downs and START DAY DOWN only; every READY / SHORT is on the portal only.
+  - A short whose candle closed 30+ minutes ago is not sent. EARNINGS BREAKDOWN shows in both views, one pop-up.
+- **Checked** (replays of Dec 3-31 on 1-minute bars; one month, no costs: no proof): 325 pattern / bounce shorts, about 16 a day, 56% went
+  1R+, 58% stopped within 5 sessions; 32 EP / power down alerts on 24 stock-days, 20 closed lower, -1.7% on average; 53 START DAY DOWN, 22
+  of the 31 start days that held. 274 list days on the real candles: 0 wrong. The page before any shorts against the live one: every tab
+  and alert filter the same but the new buttons; a played morning: the same buy pop-ups, voice and log. The 2-year check: "no need".
+- **Told to the user**: BLLN Dec 21 (an early example) gives no alert, no EP / GOB mirror name; biotech counts here, the EP pullback buys leave
+  it out; the old 🔻 Shorts box was muted in their screenshot (the new boxes have their own mute, sound on).
+- **Watch out**: scanner.yml with lists_only=1 blanks the Resistance column of the GOB rows (the Launches step fills it): keep latest.json
+  before it and put the column back (done four times).
+- **Open / first to check**: Mon Jan 4 2027, the first live session: the 9:20 / 9:31 gap-downs, the first START DAY DOWN / READY / SHORT, the voice,
+  how many a day, the time the short check takes after the buy one (4 s in a test, up to 60 charts). **Offered, no answer**: in Open items.
   **No new agreed reads.**
 
 ## The user's ground rules
@@ -180,6 +153,7 @@ alone.
 | Desktop alerts | the portal (docs/index.html) while it is open: launches, breakouts, and every 3-SETUPS trigger |
 | 📈 Morning breakouts (portal only) | radar/alerts.py check_morning (any stock, 9:35-10:30 by default); the user's settings and + Filters: alerts/morning.json on main (Alerts tab, Save); the level ticks read setups/resistance.json (evening scan) and radar-data ath.json (ath.yml, Saturdays); replay: radar-tools `morning` |
 | Opening ranges (+ Filter "Above ORH" 1min / 2min / 5min) | radar/levels.py from day.py's live updates and minute reads, 9:31 on -> radar-data levels.json (stocks up 2%+) |
+| Short side: SHORTS lists + Short alerts (apart from the buy side, Jan 1 2027) | scanner/downtrend.py (a step of scanner.yml) → setups/downtrend.json; radar/shorts.py + radar/dnshort.py (day.py shorts_once, after the buy side's alerts) → radar-data shorts.json |
 | Parabolic shorts (list + alerts, 🔻 Shorts box) | scanner/parabolic.py (a step of scanner.yml, Alpaca, every US stock) → setups/parabolic.json; radar/alerts.py find_para on each list stock's 1-minute chart; the rule: radar/para.py; dry run: radar-tools `paradry` |
 | Themes, industry groups and LEADERS | radar/pipeline.py (the themes' own lists T, the co-movement test) with the hand lists radar/theme_adds.json (adds / keep / own = by business), radar/theme_lines.json (sub-themes), radar/industry_groups.json (business lines; keep_ranked), radar/share_classes.json (one company, one count), radar/bought_out.json (cash takeovers); the ranks, tiers and leader tags: scanner/launch.py group_rank → launch.json group_rank; the LEADERS list: the portal only (Watchlist tab) |
 | Data branch | `radar-data`: stocks.json, long_bars.json, probe_catalyst.json, alerts.json, gradelog.json |
@@ -387,8 +361,9 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
   noticed, not changed: DB Dec 22's own notes read as shares ["Radar: SHAZ pre-market news missing (Dec 30)", archive].
 - The boxes "EP day closed over" (21-day highest close / high) and "EP day closed over 200 SMA" on 1-EP/GAP (live Jan 1 2027): Mon Jan 4's
   evening scan has to write ep_day.high_21 and sma200 ["Radar: EP/GAP list 1-month high filter, IONW Dec 29 (Jan 1)", above].
-- The short side (live Jan 1 2027): first live session Mon Jan 4, and the six ideas offered with no answer yet (under $10, ADR under 4%,
-  volume on base low breaks, a bounce column, a 3:45 PM short, the phone) ["Radar: downtrend watchlist ... (Dec 31)", above].
+- The short side (live Jan 1 2027): first live session Mon Jan 4. Offered, no answer yet: hide stocks under $10 (23 of 270) and ADR under 4% (90 of
+  270), 1x+ volume on base low breaks, a 3:45 PM resistance short, the SHORT alerts on the phone, separate saved numbers for the short
+  lists. To fix one day: lists_only blanks GOB's Resistance column ["Radar: downtrend watchlist, mirror of TREND for shorts (Dec 31)", above].
 - The ASCENDING TRIANGLE BREAKOUT of a lower flat zone (live Dec 31 2026, NTSK Sep 14) and the locked zone / last-low rule at the top of
   the base (live Jan 1 2027, BB Dec 1 / Dec 17): first live alerts; both reach the list rows and DOWNTREND with the first full evening scan.
 - NOTED (the user, Dec 30 2026, QNT Dec 15 / 17: "thats non sense", "keep this noted"): the falling-range alert on a stock
