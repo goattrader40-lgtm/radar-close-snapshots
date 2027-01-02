@@ -60,21 +60,22 @@ alone.
   highest close. IONQ closed 32.05 under 36.72, so it has the tag UNDER 21D HIGH (a tag, not a rule: the user's Nov 21 choice).
 - **LIVE (the user: "yes do it i can have option to chose ep day closed over 21 day high/close", then "Go live"; Fri Jan 1 2027,
   evening ET): the box "EP day closed over" over the 1-EP/GAP table**: no filter (default) / 21-day highest close / 21-day
-  highest high (the wick). docs/index.html epOver, epRowOk, drawEpBar; kept in the browser (radar-ep-over). A view filter only:
+  highest high (the wick). Main ec6349e. docs/index.html epOver, epRowOk, drawEpBar; kept in the browser (radar-ep-over). A view filter only:
   the list's rule, alerts, 3-SETUPS, TREND and the Scan buttons are unchanged. New row field ep_day.high_21 (scanner/run.py
   ep_day); the 66 rows of the Dec 31 close got it by hand from long_bars (no scan run), the evening scan writes it from now on.
   Also: the Added picker's "All (n)" follows a box over the table. picks.yml not run: nothing in Launches reads this.
 - **Checked** (Dec 31 close, in a browser): 66 rows; highest close 54 (hides IONQ, MRNA, NET, ORKA, DNTH, SAIL, PD, NEO, ANF, ZS,
   FROG, CHYM), highest high 53 (also XE, Dec 21: 10.39 under 10.69); `--regress` the same output as main.
 - **LIVE (the user: "Build 200 SMA box", then "Go live"; Fri Jan 1 2027, evening ET): the tick box "EP day closed over 200 SMA"**
-  next to it (off by default; both apply together): the EP day's close against the 200 SMA of that day. docs/index.html ep200,
+  (main 1a4e13b) next to it (off by default; both apply together): the EP day's close against the 200 SMA of that day. docs/index.html ep200,
   ep200Ok (kept in the browser, radar-ep-200); new row field ep_day.sma200 (scanner/run.py details), put on the 66 rows by hand
   as above. A stock too new for a 200 SMA stays shown (XE, FRVO, QNT, HAWK, LFTO). A view filter only. Alone it shows 58 of 66 (hides
   IONQ, HSAI, WOLF, JBL, AVAV, TMDX, APP, WING), with the highest close 47, with the highest high 46.
 - **Answered, no change** ("or it has to close over 50 ema anyways?"): the EP day must close over the 50 EMA, except a gap of 8%+ that
   closes over its 21-day highest close (or a stock added by hand); the 200 SMA is not required. All 66 closed over the 50 EMA.
 - **Open / first to check**: Mon Jan 4 2027: the evening scan's rows carry ep_day.high_21 and sma200 (else the box says "without this
-  number"). **Test only**: nothing. **No new agreed reads.**
+  number"). On Fri Jan 1 (after the other sessions' scan runs) all 66 rows still had both. **Test only**: nothing. **No new
+  agreed reads** (tools/examples.txt and tools/expected_reads.txt untouched). radar-data long_bars.json now holds the 25 example stocks.
 
 ## Status at the end of the session "Radar: downtrend watchlist, mirror of TREND for shorts (Dec 31)" (Thu Dec 31 2026 - Fri Jan 1 2027; session_01PkbDajNK7tgH9FnUkY96fP)
 
@@ -474,6 +475,8 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 ## Open items: the to-do list for the next session (each needs the user's go)
 
+- The boxes "EP day closed over" (21-day highest close / high) and "EP day closed over 200 SMA" on 1-EP/GAP (live Jan 1 2027): Mon Jan 4's
+  evening scan has to write ep_day.high_21 and sma200 ["Radar: EP/GAP list 1-month high filter, IONW Dec 29 (Jan 1)", above].
 - The short side (live Jan 1 2027): first live session Mon Jan 4, and the six ideas offered with no answer yet (under $10, ADR under 4%,
   volume on base low breaks, a bounce column, a 3:45 PM short, the phone) ["Radar: downtrend watchlist ... (Dec 31)", above].
 - The ASCENDING TRIANGLE BREAKOUT of a lower flat zone (live Dec 31 2026, NTSK Sep 14) and the locked zone / last-low rule at the top of
