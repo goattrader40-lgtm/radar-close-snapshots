@@ -4200,72 +4200,88 @@ def flat_touches_near(a, i, top, look=45, tol=1.5, need=3):
 
 def flat_touches(a, i, top, look=45, tol=1.5, need=3):
     """the FLAT BASE: the base high as a ceiling the stock keeps coming back to (the user, Dec 1 2026: "both cohr and powl is
-    flat base", "cohrs 29th 11th and yesterdya was the touch same range high zone"). The user's rule, Dec 29 2026 (FRVO, LFTO,
-    QNT): "zone means highest close and highest high area", "zone needs to be formed then, 2 more touches in that zone
-    area", "it means 3 touches to the zone". The base = the last `look` sessions since the stock last traded through the
-    top (a high more than tol % over it). The ZONE = the base's highest close up to its highest high. A touch = a high that
-    reaches the zone; days in a row in it are one touch (its highest high); the way down through the zone, right after it
-    traded through the top, is no touch. `need`+ touches -> dict(n, lo, hi, since, dates, close_hi, lows, touch_today,
-    next_lows), else None: lo / hi = the lowest and highest touch high, dates = each touch's day, close_hi = the zone's
-    bottom, lows = the rising lows of an ascending triangle (below) or None, touch_today = day i is a touch day,
-    next_lows = the rising lows if the next session touches the zone. A tag for the breakout
-    alerts only: it changes no buy point, no pattern name and no list.
-    FRVO at the Dec 14 2026 close (buy point 13.20): zone 12.94 (Nov 11 close) - 13.28 (Nov 11 high); Nov 11, Dec 2-3 (13.20),
-    Dec 14 (13.09) = 3, broken Dec 15. LFTO Dec 11 (27.10): zone 26.88-27.49; Nov 27, Dec 2, Dec 9, Dec 11 = 4, broken Dec
-    14. QNT Dec 16 (62.61, the Dec 4 high): zone 56.15 (Dec 3 close) - 62.61; Dec 3-4, Dec 9 (56.68), Dec 15 (58.73) = 3,
-    broken Dec 18. (Until Dec 29 2026 a touch was a high within tol % of the top, on either side: FRVO 3, LFTO 3, QNT
-    none; COHR at the Nov 30 2026 close, top 245.73, and POWL, top 166.44, the user's Dec 1 examples, had 4 each)"""
+    flat base"; Dec 29 2026, FRVO, LFTO, QNT: "zone means highest close and highest high area", "it means 3 touches to the
+    zone"). The base = the last `look` sessions since the stock last traded through the top (a high more than tol % over it).
+    The user's rule since Jan 1 2027 (BB Dec 1 and Dec 17 2026):
+    - The 1st and the 2nd touch, with a real pullback between them (a low 1 ADR+ under the zone's bottom), form the ZONE: from
+      the highest close up to the 2nd touch, to the base's highest high. Its bottom is then LOCKED, later closes don't move it
+      (before, it was the highest close of the whole base: BB's Dec 16 close 11.44 lifted it over the Dec 8-9 touch, and the
+      Dec 17 breakout had no tag). It locks only once the base has traded within tol % of its top, so an old lower area
+      does not become the zone. Visits before that first real pullback are all the 1st touch.
+    - A touch = a high that reaches the zone; days in a row are one touch (its highest high); the way down through the zone,
+      right after it traded through the top, is no touch. From the 3rd on a visit counts with or without a real pullback
+      before it (QNT Dec 17 2026, the 4th).
+    - ASCENDING TRIANGLE = every counted low higher than the one before: the lowest low before the 1st touch, the low of each
+      real pullback between two touches, and of the one after the last touch (BB at the Nov 30 2026 close: 7.96, 7.99, then
+      7.71 on Nov 20: a lower low, a flat base and no triangle).
+    `need`+ touches -> dict(n, lo, hi, since, dates, close_hi, lows, touch_today, next_lows), else None: lo / hi = the lowest and
+    highest touch high, dates = each touch's day, close_hi = the zone's bottom, lows = the rising lows or None, touch_today =
+    day i is a touch day, next_lows = the same lows, read by the touch alert (radar/alerts.py find_flat_touch: the 3rd touch
+    on; the user, Dec 30 2026, QNT). A tag and a heads-up for the alerts only: no buy point, pattern name or list changes.
+    BB Dec 16 2026: 11.12-11.59; Dec 3, Dec 8-9, Dec 15-16; 10.19, 10.30. FRVO Dec 14: 12.94-13.28; Nov 11, Dec 2-3, Dec 14;
+    8.40, 11.28. LFTO Dec 11: 26.21-27.49; Nov 27, Dec 2, Dec 4, Dec 8-11; 22.99. QNT Dec 17: 56.15-62.61; Dec 3-4, Dec 9, Dec
+    15, Dec 17; 46.26, 47.78. COHR Nov 30: 239.59-247.36, 5 touches, lows not rising"""
     st = a.st
     lo = max(0, i - look + 1)
     r2 = lambda x: round(float(x), 2)
     through = [k for k in range(lo, i + 1) if float(st.h[k]) > top * (1 + tol / 100)]
     days = list(range(through[-1] + 1 if through else lo, i + 1))
-    runs, bot = [], None
-    while days:
-        bot = max(r2(st.c[k]) for k in days)
-        runs, cur = [], None
-        for k in days:
+
+    def visits(ds, bot):                                # the days in a row with a high in the zone
+        out, cur = [], None
+        for k in ds:
             if r2(st.h[k]) >= bot:
                 if cur is None:
                     cur = []
-                    runs.append(cur)
+                    out.append(cur)
                 cur.append(k)
             else:
                 cur = None
+        return out
+
+    def pullback(k0, k1, bot, adr):                     # the low between two bars (both left out), None when it is no real pullback
+        m = min((float(st.l[k]) for k in range(k0 + 1, k1)), default=None)
+        return m if m is not None and m <= bot * (1 - adr / 100) else None
+
+    runs, bot, lock = [], 0.0, None
+    while days:
+        bot, high, lock = 0.0, 0.0, None
+        for n, k in enumerate(days):                    # day by day, until the 2nd touch locks the bottom
+            bot, high = max(bot, r2(st.c[k])), max(high, float(st.h[k]))
+            if high < top / (1 + tol / 100) or r2(st.h[k]) < bot:
+                continue
+            v = visits(days[:n + 1], bot)
+            if any(pullback(x[-1], y[0], bot, _adr(st, k)) is not None for x, y in zip(v, v[1:])):
+                lock = k
+                break
+        runs = visits(days, bot)
         if through and runs and runs[0][0] == days[0]:   # still on its way down through the zone (COHR Oct 16-19 2026)
             days = days[len(runs[0]):]
             continue
         break
-    if len(runs) < need:
+    if not days or lock is None:                        # no zone formed yet
         return None
-    t = [max(r_, key=lambda k: float(st.h[k])) for r_ in runs]
-    # higher lows under the zone = an ASCENDING TRIANGLE (the user, Dec 29-30 2026: "engine would check low between two
-    # touches and if low in between them higher then before 1st touch it would count as higher low"; "intermittent touches
-    # wouldnt be higher low, bigger pics should be"): the lowest low between two touches counts only after a real pullback,
-    # 1 ADR+ under the zone's bottom (LFTO Dec 10 2026: 25.70 between the Dec 9 and Dec 11 touches, 0.6 ADR under 26.88,
-    # one day: not a swing low). Each counted low higher than the one before, the first one higher than the lowest low of
-    # the base before the 1st touch. FRVO 7.64 (Nov 5) -> 8.40 (Nov 25) -> 11.28 (Dec 8); LFTO -> 22.99 (Dec 1) -> 24.22
-    # (Dec 4); QNT -> 46.26 (Dec 7) -> 47.78 (Dec 11). lows = those lows when they rise, else None
-    need_low = bot * (1 - _adr(st, i) / 100)
-    lows = [min(float(st.l[k]) for k in range(days[0], runs[0][0]))] if runs[0][0] > days[0] else []
+    touches = [runs[0]]
+    for v in runs[1:]:                                  # the visits before the first real pullback are all the 1st touch
+        if len(touches) == 1 and pullback(touches[0][-1], v[0], bot, _adr(st, lock)) is None:
+            touches[0] = touches[0] + v
+        else:
+            touches.append(v)
+    if len(touches) < need:
+        return None
+    t = [max(v, key=lambda k: float(st.h[k])) for v in touches]
+    adr = _adr(st, i)
+    lows = [min(float(st.l[k]) for k in range(days[0], touches[0][0]))] if touches[0][0] > days[0] else []
     n0 = len(lows)
-    for r1, r2_ in zip(runs, runs[1:]):
-        if r2_[0] - r1[-1] > 1:
-            m = min(float(st.l[k]) for k in range(r1[-1] + 1, r2_[0]))
-            if m <= need_low:
-                lows.append(m)
-    rising = lambda x: len(x) - n0 >= 1 and len(x) >= 2 and all(b_ > a_ for a_, b_ in zip(x, x[1:]))
-    # tomorrow's touch (radar/alerts.py find_flat_touch: the alert from the 3rd touch on; the user, Dec 30 2026, QNT: "i
-    # want that alert starting from 3rd touch"): today no touch day -> the pullback since the last touch is its low
-    today = runs[-1][-1] == i
-    nxt = list(lows)
-    if not today:
-        m = min(float(st.l[k]) for k in range(runs[-1][-1] + 1, i + 1))
-        if m <= need_low:
-            nxt.append(m)
+    today = touches[-1][-1] == i
+    for k0, k1 in [(x[-1], y[0]) for x, y in zip(touches, touches[1:])] + ([] if today else [(touches[-1][-1], i + 1)]):
+        m = pullback(k0, k1, bot, adr)
+        if m is not None:
+            lows.append(m)
+    rising = len(lows) - n0 >= 1 and len(lows) >= 2 and all(y > x for x, y in zip(lows, lows[1:]))
+    lows = [fnum(x) for x in lows] if rising else None
     return dict(n=len(t), lo=fnum(min(float(st.h[k]) for k in t)), hi=fnum(max(float(st.h[k]) for k in t)), since=st.dates[t[0]],
-                dates=[st.dates[k] for k in t], close_hi=fnum(bot), lows=[fnum(x) for x in lows] if rising(lows) else None,
-                touch_today=bool(today), next_lows=[fnum(x) for x in nxt] if rising(nxt) else None)
+                dates=[st.dates[k] for k in t], close_hi=fnum(bot), lows=lows, touch_today=bool(today), next_lows=lows)
 
 
 def flat_shelf(a, i, level, look=45, tol=1.5, need=3):

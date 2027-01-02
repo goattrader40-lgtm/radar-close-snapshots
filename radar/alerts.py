@@ -1303,8 +1303,8 @@ def flat_text(r):
 
 def flat_name(r):
     """the title's words: "ASCENDING TRIANGLE, flat base, 3 touches" when the lows under the zone rise (gap_base_flat lows:
-    the lowest low between two touches after a real pullback, each higher than the one before; the user, Dec 29-30 2026,
-    FRVO / LFTO / QNT), else "FLAT BASE, 3 touches" """
+    the lows of the real pullbacks between the touches and after the last one, each higher than the one before; the user,
+    Dec 29-30 2026, FRVO / LFTO / QNT, and Jan 1 2027, BB Dec 1), else "FLAT BASE, 3 touches" """
     ft = r.get("gap_base_flat") or {}
     return ("ASCENDING TRIANGLE, flat base, " if ft.get("lows") else "FLAT BASE, ") + f"{ft.get('n')} touches"
 
@@ -1526,7 +1526,7 @@ BFLAG = {"date": None, "rows": {}}    # setups/bullflag.json (the evening scan, 
 def find_flat_touch(live, doc, now=None):
     """the 3RD (and every later) TOUCH of a flat zone, a heads-up before the breakout (the user, Dec 30 2026, QNT Dec 15 and
     Dec 17: "i want that alert starting from 3rd touch ... its ascending triangle"). The zone = the base's highest close
-    up to its highest high, with 2+ touches at the last close (flat_watch, scanner/launch.py flat_touches); the last
+    up to its 2nd touch (locked, Jan 1 2027) up to its highest high, with 2+ touches at the last close (flat_watch, scanner/launch.py flat_touches); the last
     session was no touch day (days in a row are one touch); now the price trades in the zone (at or over its bottom, at
     or under its top: over the top is the breakout, its own alerts). From 9:35, ADR 4%+, every stock the list breakouts
     read (gob_rows: Launches, 3-SETUPS, the list stocks). No volume and no opening range rule: a heads-up, once a day.

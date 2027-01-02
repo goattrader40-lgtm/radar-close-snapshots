@@ -199,7 +199,8 @@
      "close_high_21": 13.39,
      "faded": false,
      "under_21d": false,
-     "high_21": 13.62
+     "high_21": 13.62,
+     "sma200": 8.24
     },
     "support_low": 13.53,
     "pre_gap_close": 12.95,
@@ -258,7 +259,8 @@
      "close_high_21": 36.72,
      "faded": true,
      "under_21d": true,
-     "high_21": 38.19
+     "high_21": 38.19,
+     "sma200": 40.31
     },
     "support_low": 31.53,
     "pre_gap_close": 29.57,
@@ -328,7 +330,8 @@
      "close_high_21": 15.99,
      "faded": true,
      "under_21d": false,
-     "high_21": 16.19
+     "high_21": 16.19,
+     "sma200": 17.63
     },
     "support_low": 17.0,
     "pre_gap_close": 15.99,
@@ -397,7 +400,8 @@
      "close_high_21": 9.9,
      "faded": true,
      "under_21d": false,
-     "high_21": 10.69
+     "high_21": 10.69,
+     "sma200": null
     },
     "support_low": 9.99,
     "pre_gap_close": 9.51,
@@ -472,7 +476,8 @@
      "close_high_21": 52.63,
      "faded": false,
      "under_21d": false,
-     "high_21": 52.96
+     "high_21": 52.96,
+     "sma200": 50.49
     },
     "support_low": 51.11,
     "pre_gap_close": 49.42,
@@ -528,7 +533,8 @@
      "close_high_21": 258.39,
      "faded": true,
      "under_21d": true,
-     "high_21": 271.39
+     "high_21": 271.39,
+     "sma200": 117.49
     },
     "support_low": 239.25,
     "pre_gap_close": 220.83,
@@ -581,7 +587,8 @@
      "close_high_21": 23.15,
      "faded": false,
      "under_21d": false,
-     "high_21": 24.79
+     "high_21": 24.79,
+     "sma200": 30.86
     },
     "support_low": 26.1601,
     "pre_gap_close": 21.64,
@@ -654,7 +661,8 @@
      "close_high_21": 53.45,
      "faded": false,
      "under_21d": false,
-     "high_21": 54.65
+     "high_21": 54.65,
+     "sma200": 43.12
     },
     "support_low": 60.5,
     "pre_gap_close": 53.39,
@@ -710,7 +718,8 @@
      "close_high_21": 13.5,
      "faded": false,
      "under_21d": false,
-     "high_21": 13.62
+     "high_21": 13.62,
+     "sma200": null
     },
     "support_low": 14.79,
     "pre_gap_close": 13.5,
@@ -777,7 +786,8 @@
      "close_high_21": 258.54,
      "faded": false,
      "under_21d": false,
-     "high_21": 263.12
+     "high_21": 263.12,
+     "sma200": 306.58
     },
     "support_low": 266.72,
     "pre_gap_close": 237.56,
@@ -847,7 +857,8 @@
      "close_high_21": 384.01,
      "faded": false,
      "under_21d": true,
-     "high_21": 389.0
+     "high_21": 389.0,
+     "sma200": 268.35
     },
     "support_low": 313.37,
     "pre_gap_close": 311.54,
@@ -910,7 +921,8 @@
      "close_high_21": 20.05,
      "faded": false,
      "under_21d": false,
-     "high_21": 20.79
+     "high_21": 20.79,
+     "sma200": 16.55
     },
     "support_low": 21.43,
     "pre_gap_close": 19.58,
@@ -971,7 +983,8 @@
      "close_high_21": 109.55,
      "faded": true,
      "under_21d": true,
-     "high_21": 111.88
+     "high_21": 111.88,
+     "sma200": 79.43
     },
     "support_low": 103.0,
     "pre_gap_close": 94.07,
@@ -1027,7 +1040,8 @@
      "close_high_21": 126.96,
      "faded": false,
      "under_21d": false,
-     "high_21": 128.52
+     "high_21": 128.52,
+     "sma200": 161.51
     },
     "support_low": 121.05,
     "pre_gap_close": 104.64,
@@ -1103,7 +1117,8 @@
      "close_high_21": 23.15,
      "faded": false,
      "under_21d": false,
-     "high_21": 23.37
+     "high_21": 23.37,
+     "sma200": 22.33
     },
     "support_low": 24.4,
     "pre_gap_close": 20.57,
@@ -1171,7 +1186,8 @@
      "close_high_21": 101.25,
      "faded": false,
      "under_21d": true,
-     "high_21": 105.0
+     "high_21": 105.0,
+     "sma200": 90.39
     },
     "support_low": 88.12,
     "pre_gap_close": 81.09,
@@ -1231,7 +1247,8 @@
      "close_high_21": 64.11,
      "faded": false,
      "under_21d": false,
-     "high_21": 65.38
+     "high_21": 65.38,
+     "sma200": 48.06
     },
     "support_low": 63.16,
     "pre_gap_close": 48.99,
@@ -1288,7 +1305,8 @@
      "close_high_21": 204.57,
      "faded": true,
      "under_21d": false,
-     "high_21": 209.51
+     "high_21": 209.51,
+     "sma200": 209.0
     },
     "support_low": 251.0,
     "pre_gap_close": 142.59,
@@ -1356,7 +1374,8 @@
      "close_high_21": 30.18,
      "faded": false,
      "under_21d": false,
-     "high_21": 30.53
+     "high_21": 30.53,
+     "sma200": 21.52
     },
     "support_low": 32.17,
     "pre_gap_close": 28.75,
@@ -1409,7 +1428,8 @@
      "close_high_21": 27.46,
      "faded": false,
      "under_21d": true,
-     "high_21": 27.86
+     "high_21": 27.86,
+     "sma200": 16.83
     },
     "support_low": 24.405,
     "pre_gap_close": 23.34,
@@ -1468,7 +1488,8 @@
      "close_high_21": 59.74,
      "faded": true,
      "under_21d": false,
-     "high_21": 59.91
+     "high_21": 59.91,
+     "sma200": 50.02
     },
     "support_low": 61.66,
     "pre_gap_close": 59.74,
@@ -1539,7 +1560,8 @@
      "close_high_21": 81.1,
      "faded": true,
      "under_21d": false,
-     "high_21": 83.35
+     "high_21": 83.35,
+     "sma200": 57.97
     },
     "support_low": 86.21,
     "pre_gap_close": 76.72,
@@ -1592,7 +1614,8 @@
      "close_high_21": 17.0,
      "faded": true,
      "under_21d": true,
-     "high_21": 17.4
+     "high_21": 17.4,
+     "sma200": 10.89
     },
     "support_low": 15.48,
     "pre_gap_close": 14.69,
@@ -1646,7 +1669,8 @@
      "close_high_21": 26.58,
      "faded": false,
      "under_21d": false,
-     "high_21": 27.66
+     "high_21": 27.66,
+     "sma200": 18.84
     },
     "support_low": 28.65,
     "pre_gap_close": 26.58,
@@ -1710,7 +1734,8 @@
      "close_high_21": 269.11,
      "faded": false,
      "under_21d": false,
-     "high_21": 269.98
+     "high_21": 269.98,
+     "sma200": 209.77
     },
     "support_low": 271.0,
     "pre_gap_close": 259.67,
@@ -1765,7 +1790,8 @@
      "close_high_21": 333.29,
      "faded": false,
      "under_21d": false,
-     "high_21": 338.34
+     "high_21": 338.34,
+     "sma200": 368.89
     },
     "support_low": 355.0,
     "pre_gap_close": 331.72,
@@ -1825,7 +1851,8 @@
      "close_high_21": 147.84,
      "faded": false,
      "under_21d": false,
-     "high_21": 148.65
+     "high_21": 148.65,
+     "sma200": 134.21
     },
     "support_low": 158.335,
     "pre_gap_close": 147.84,
@@ -1884,7 +1911,8 @@
      "close_high_21": 122.77,
      "faded": true,
      "under_21d": false,
-     "high_21": 123.61
+     "high_21": 123.61,
+     "sma200": 118.41
     },
     "support_low": 138.0,
     "pre_gap_close": 121.92,
@@ -1937,7 +1965,8 @@
      "close_high_21": 28.64,
      "faded": false,
      "under_21d": false,
-     "high_21": 29.3
+     "high_21": 29.3,
+     "sma200": 14.42
     },
     "support_low": 31.51,
     "pre_gap_close": 28.32,
@@ -1996,7 +2025,8 @@
      "close_high_21": 404.58,
      "faded": false,
      "under_21d": false,
-     "high_21": 411.85
+     "high_21": 411.85,
+     "sma200": 290.36
     },
     "support_low": 444.9125,
     "pre_gap_close": 404.58,
@@ -2058,7 +2088,8 @@
      "close_high_21": 43.99,
      "faded": false,
      "under_21d": false,
-     "high_21": 44.85
+     "high_21": 44.85,
+     "sma200": null
     },
     "support_low": 46.9,
     "pre_gap_close": 43.99,
@@ -2116,7 +2147,8 @@
      "close_high_21": 17.6,
      "faded": true,
      "under_21d": true,
-     "high_21": 18.15
+     "high_21": 18.15,
+     "sma200": 13.19
     },
     "support_low": 16.625,
     "pre_gap_close": 16.34,
@@ -2171,7 +2203,8 @@
      "close_high_21": 17.84,
      "faded": false,
      "under_21d": false,
-     "high_21": 18.15
+     "high_21": 18.15,
+     "sma200": 16.0
     },
     "support_low": 16.3001,
     "pre_gap_close": 10.63,
@@ -2229,7 +2262,8 @@
      "close_high_21": 23.13,
      "faded": false,
      "under_21d": false,
-     "high_21": 23.37
+     "high_21": 23.37,
+     "sma200": 23.31
     },
     "support_low": 22.93,
     "pre_gap_close": 20.65,
@@ -2297,7 +2331,8 @@
      "close_high_21": 171.09,
      "faded": false,
      "under_21d": true,
-     "high_21": 172.0
+     "high_21": 172.0,
+     "sma200": 109.16
     },
     "support_low": 156.58,
     "pre_gap_close": 140.45,
@@ -2352,7 +2387,8 @@
      "close_high_21": 147.0,
      "faded": false,
      "under_21d": false,
-     "high_21": 148.54
+     "high_21": 148.54,
+     "sma200": 117.97
     },
     "support_low": 147.83,
     "pre_gap_close": 139.1,
@@ -2406,7 +2442,8 @@
      "close_high_21": 150.37,
      "faded": false,
      "under_21d": false,
-     "high_21": 161.49
+     "high_21": 161.49,
+     "sma200": 101.39
     },
     "support_low": 160.96,
     "pre_gap_close": 115.31,
@@ -2461,7 +2498,8 @@
      "close_high_21": 260.45,
      "faded": true,
      "under_21d": true,
-     "high_21": 267.87
+     "high_21": 267.87,
+     "sma200": 167.04
     },
     "support_low": 218.88,
     "pre_gap_close": 194.82,
@@ -2516,7 +2554,8 @@
      "close_high_21": 11.01,
      "faded": false,
      "under_21d": false,
-     "high_21": 11.05
+     "high_21": 11.05,
+     "sma200": 12.35
     },
     "support_low": 12.83,
     "pre_gap_close": 11.01,
@@ -2579,7 +2618,8 @@
      "close_high_21": 25.19,
      "faded": false,
      "under_21d": false,
-     "high_21": 25.83
+     "high_21": 25.83,
+     "sma200": 20.62
     },
     "support_low": 25.06,
     "pre_gap_close": 24.34,
@@ -2631,7 +2671,8 @@
      "close_high_21": 15.26,
      "faded": false,
      "under_21d": false,
-     "high_21": 15.79
+     "high_21": 15.79,
+     "sma200": null
     },
     "support_low": 16.06,
     "pre_gap_close": 14.67,
@@ -2695,7 +2736,8 @@
      "close_high_21": 18.71,
      "faded": false,
      "under_21d": false,
-     "high_21": 19.82
+     "high_21": 19.82,
+     "sma200": null
     },
     "support_low": 21.19,
     "pre_gap_close": 18.71,
@@ -2751,7 +2793,8 @@
      "close_high_21": 41.27,
      "faded": false,
      "under_21d": false,
-     "high_21": 41.71
+     "high_21": 41.71,
+     "sma200": 28.36
     },
     "support_low": 43.67,
     "pre_gap_close": 40.48,
@@ -2803,7 +2846,8 @@
      "close_high_21": 102.23,
      "faded": false,
      "under_21d": true,
-     "high_21": 103.4
+     "high_21": 103.4,
+     "sma200": 72.54
     },
     "support_low": 89.3172,
     "pre_gap_close": 74.62,
@@ -2866,7 +2910,8 @@
      "close_high_21": 79.14,
      "faded": false,
      "under_21d": false,
-     "high_21": 81.35
+     "high_21": 81.35,
+     "sma200": 92.8
     },
     "support_low": 76.5,
     "pre_gap_close": 68.98,
@@ -2934,7 +2979,8 @@
      "close_high_21": 11.75,
      "faded": false,
      "under_21d": false,
-     "high_21": 11.9
+     "high_21": 11.9,
+     "sma200": 10.84
     },
     "support_low": 11.9,
     "pre_gap_close": 10.48,
@@ -2992,7 +3038,8 @@
      "close_high_21": 281.29,
      "faded": false,
      "under_21d": false,
-     "high_21": 283.66
+     "high_21": 283.66,
+     "sma200": 409.96
     },
     "support_low": 338.88,
     "pre_gap_close": 271.75,
@@ -3066,7 +3113,8 @@
      "close_high_21": 30.46,
      "faded": true,
      "under_21d": true,
-     "high_21": 31.07
+     "high_21": 31.07,
+     "sma200": 23.84
     },
     "support_low": 29.6966,
     "pre_gap_close": 29.87,
@@ -3121,7 +3169,8 @@
      "close_high_21": 24.42,
      "faded": false,
      "under_21d": false,
-     "high_21": 24.61
+     "high_21": 24.61,
+     "sma200": 23.07
     },
     "support_low": 26.885,
     "pre_gap_close": 24.42,
@@ -3181,7 +3230,8 @@
      "close_high_21": 143.8,
      "faded": false,
      "under_21d": false,
-     "high_21": 145.89
+     "high_21": 145.89,
+     "sma200": 120.64
     },
     "support_low": 154.1,
     "pre_gap_close": 137.36,
@@ -3252,7 +3302,8 @@
      "close_high_21": 25.45,
      "faded": false,
      "under_21d": false,
-     "high_21": 25.86
+     "high_21": 25.86,
+     "sma200": 17.78
     },
     "support_low": 25.75,
     "pre_gap_close": 22.79,
@@ -3307,7 +3358,8 @@
      "close_high_21": 30.1,
      "faded": false,
      "under_21d": false,
-     "high_21": 30.74
+     "high_21": 30.74,
+     "sma200": 24.48
     },
     "support_low": 32.03,
     "pre_gap_close": 30.1,
@@ -3362,7 +3414,8 @@
      "close_high_21": 45.48,
      "faded": true,
      "under_21d": false,
-     "high_21": 45.98
+     "high_21": 45.98,
+     "sma200": 38.79
     },
     "support_low": 49.0,
     "pre_gap_close": 45.48,
@@ -3416,7 +3469,8 @@
      "close_high_21": 15.92,
      "faded": true,
      "under_21d": false,
-     "high_21": 16.23
+     "high_21": 16.23,
+     "sma200": 13.23
     },
     "support_low": 17.05,
     "pre_gap_close": 15.92,
@@ -3483,7 +3537,8 @@
      "close_high_21": 11.13,
      "faded": false,
      "under_21d": false,
-     "high_21": 11.42
+     "high_21": 11.42,
+     "sma200": 7.57
     },
     "support_low": 12.32,
     "pre_gap_close": 10.46,
@@ -3539,7 +3594,8 @@
      "close_high_21": 19.69,
      "faded": false,
      "under_21d": false,
-     "high_21": 20.24
+     "high_21": 20.24,
+     "sma200": 15.62
     },
     "support_low": 19.68,
     "pre_gap_close": 19.15,
@@ -3594,7 +3650,8 @@
      "close_high_21": 15.2,
      "faded": false,
      "under_21d": false,
-     "high_21": 15.23
+     "high_21": 15.23,
+     "sma200": 13.35
     },
     "support_low": 14.66,
     "pre_gap_close": 12.94,
@@ -3656,7 +3713,8 @@
      "close_high_21": 63.17,
      "faded": false,
      "under_21d": false,
-     "high_21": 64.51
+     "high_21": 64.51,
+     "sma200": 53.34
     },
     "support_low": 67.25,
     "pre_gap_close": 63.17,
@@ -3711,7 +3769,8 @@
      "close_high_21": 25.3,
      "faded": false,
      "under_21d": false,
-     "high_21": 26.21
+     "high_21": 26.21,
+     "sma200": 21.66
     },
     "support_low": 25.07,
     "pre_gap_close": 25.15,
@@ -3765,7 +3824,8 @@
      "close_high_21": 47.95,
      "faded": false,
      "under_21d": false,
-     "high_21": 48.65
+     "high_21": 48.65,
+     "sma200": 47.96
     },
     "support_low": 51.3,
     "pre_gap_close": 47.76,
@@ -3832,7 +3892,8 @@
      "close_high_21": 181.43,
      "faded": false,
      "under_21d": false,
-     "high_21": 187.94
+     "high_21": 187.94,
+     "sma200": 140.79
     },
     "support_low": 207.41,
     "pre_gap_close": 181.43,
@@ -3888,7 +3949,8 @@
      "close_high_21": 18.59,
      "faded": false,
      "under_21d": false,
-     "high_21": 18.75
+     "high_21": 18.75,
+     "sma200": 11.97
     },
     "support_low": 18.75,
     "pre_gap_close": 16.3,
@@ -3943,7 +4005,8 @@
      "close_high_21": 17.37,
      "faded": false,
      "under_21d": false,
-     "high_21": 17.45
+     "high_21": 17.45,
+     "sma200": 18.87
     },
     "support_low": 17.63,
     "pre_gap_close": 16.91,
@@ -3999,7 +4062,8 @@
      "close_high_21": 42.44,
      "faded": false,
      "under_21d": false,
-     "high_21": 43.79
+     "high_21": 43.79,
+     "sma200": 39.38
     },
     "support_low": 43.5,
     "pre_gap_close": 37.46,
@@ -4054,7 +4118,8 @@
      "close_high_21": 185.43,
      "faded": false,
      "under_21d": false,
-     "high_21": 190.56
+     "high_21": 190.56,
+     "sma200": 145.51
     },
     "support_low": 195.99,
     "pre_gap_close": 182.98,
@@ -4108,7 +4173,8 @@
      "close_high_21": 132.75,
      "faded": false,
      "under_21d": false,
-     "high_21": 136.32
+     "high_21": 136.32,
+     "sma200": 164.65
     },
     "support_low": 128.7,
     "pre_gap_close": 123.52,

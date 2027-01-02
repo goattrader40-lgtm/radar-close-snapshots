@@ -66,7 +66,14 @@ alone.
   Also: the Added picker's "All (n)" follows a box over the table. picks.yml not run: nothing in Launches reads this.
 - **Checked** (Dec 31 close, in a browser): 66 rows; highest close 54 (hides IONQ, MRNA, NET, ORKA, DNTH, SAIL, PD, NEO, ANF, ZS,
   FROG, CHYM), highest high 53 (also XE, Dec 21: 10.39 under 10.69); `--regress` the same output as main.
-- **Open / first to check**: Mon Jan 4 2027: the evening scan's rows carry ep_day.high_21 (else the box says "without this
+- **LIVE (the user: "Build 200 SMA box", then "Go live"; Fri Jan 1 2027, evening ET): the tick box "EP day closed over 200 SMA"**
+  next to it (off by default; both apply together): the EP day's close against the 200 SMA of that day. docs/index.html ep200,
+  ep200Ok (kept in the browser, radar-ep-200); new row field ep_day.sma200 (scanner/run.py details), put on the 66 rows by hand
+  as above. A stock too new for a 200 SMA stays shown (XE, FRVO, QNT, HAWK, LFTO). A view filter only. Alone it shows 58 of 66 (hides
+  IONQ, HSAI, WOLF, JBL, AVAV, TMDX, APP, WING), with the highest close 47, with the highest high 46.
+- **Answered, no change** ("or it has to close over 50 ema anyways?"): the EP day must close over the 50 EMA, except a gap of 8%+ that
+  closes over its 21-day highest close (or a stock added by hand); the 200 SMA is not required. All 66 closed over the 50 EMA.
+- **Open / first to check**: Mon Jan 4 2027: the evening scan's rows carry ep_day.high_21 and sma200 (else the box says "without this
   number"). **Test only**: nothing. **No new agreed reads.**
 
 ## Status at the end of the session "Radar: downtrend watchlist, mirror of TREND for shorts (Dec 31)" (Thu Dec 31 2026 - Fri Jan 1 2027; session_01PkbDajNK7tgH9FnUkY96fP)
@@ -87,14 +94,24 @@ alone.
      READY, dns... = SHORT; the base low's break is the page's own alert (dnt). The portal only, no phone.
   4. **NEWS GAP DOWN** 9:20 (newsgap.py find_newsdown, key newsdn) and **EARLY GAP DOWN** 9:31-9:34 (dnshort.early, key earlydn): any liquid
      4%+ ADR stock; phone and portal, several in one check = one alert.
-- **Checked**: replay of Dec 3-31 on 1-minute bars: 325 shorts (about 16 a day, base low breaks not counted), each re-read on
+- **LIVE, part 2 (the user: "My main thing is to have ep/gap mirror starts day where we catch new downtrend days...and watch them
+  after those and our short/sell points", "Add step 1 and 4..i dont really use portla for trad emanagement", "Go live"; Fri Jan 1
+  2027 about 7:35 PM ET; main f489a5b, then scanner.yml lists_only=1, 3a0b1ac): the cycle up to the entry.** No cover alerts.
+  5. SHORTS > **START DAYS** (downtrend.py starts_of, row sd): START DAYS mirrored on the user's saved numbers (4%+, 1.2x, 9-day
+     close, ADR 5%+, 20%), until the start fails; resistance / pattern / base low shorts also over the 200 SMA. Live **START DAY
+     DOWN** (dnshort.start, key startdn, the file's "sw"): Short > Start day, phone and portal. Dec 31 close: 42 names.
+  6. SHORTS > **SETUPS** (downtrend.py setups_of, row s3): 3-SETUPS mirrored; a break of its own short point = SHORT (key dnss3,
+     Short > Patterns, portal only). Dec 31 close: 90 names (46 Ready, 24 Setting up, 20 Triggered today).
+  Replay Dec 3-31: 53 START DAY DOWN alerts, 22 of the 31 start days that held at the close (7 of the 9 missed: the replay's
+  minute bars lack the auctions' volume). The 59 other alerts of Dec 31 12:52 PM: the same.
+- **Checked**: replay of Dec 3-31 on 1-minute bars (part 1): 325 shorts (about 16 a day, base low breaks not counted), each re-read on
   the plain candles; 56% went 1R+, 58% stopped within 5 sessions (one month, no costs: no proof). GWRE Dec 8: 10 EMA 146.47,
   short 144.45 at 11:00, stop 147.81. Dec 31 12:52 PM old code against new: the 46 other alerts the same; the other
   Watchlist views and the log the same in a browser. **Not run**: a live session, --regress (no buy code changed), the 2-year check.
 - **Told to the user**: BLLN Dec 21 (an early example) gives no alert, it is no EP / GOB mirror name; biotech counts here, the EP
   pullback buys leave it out; a short whose candle closed 30+ minutes ago is not sent.
-- lists_only leaves the GOB rows without their Resistance column (the Launches step fills it): put back by hand from ef44494.
-- **Open / first to check**: Mon Jan 4 2027: the 9:20 and 9:31 gap-down alerts, the first READY / SHORT, the voice lines, the run time
+- lists_only leaves the GOB rows without their Resistance column (the Launches step fills it): put back by hand, both times (part 2 too).
+- **Open / first to check**: Mon Jan 4 2027: the 9:20 and 9:31 gap-down alerts, the first START DAY DOWN / READY / SHORT, the voice lines, the run time
   with up to 60 more charts a check. **Offered, no answer**: hide under $10 (23 of 270) and ADR under 4% (90 of 270), 1x+ volume on
   base low breaks, a "Bounce short at" column, a 3:45 PM resistance short, the shorts on the phone. **Test only**: nothing.
   **No new agreed reads.**
@@ -113,7 +130,7 @@ alone.
   2-POOL 218 = 184 / 25 / 9; 1-UPDAY 28 = 21 / 4 / 3. A simulated live session: PWR pushed up 15% went from No to Yes.
 - **Open / first to check**: Mon Jan 4 2027: the filter in a real live session. **Test only**: nothing. **No new agreed reads.**
 
-## Status at the end of the session "Radar: NTSK Sep 14 ascending triangle check (Dec 31)" (Thu Dec 31 2026; session_01PkbDamXY3ugXDVnPvnJFgj)
+## Status at the end of the session "Radar: NTSK Sep 14 ascending triangle check (Dec 31)" (Thu Dec 31 2026 - Fri Jan 1 2027; session_01PkbDamXY3ugXDVnPvnJFgj)
 
 - **Asked**: "after our fix of ascnedint triangel and high zone flat area, would it ntsk alerted 14th september as a buy?" Answer:
   only "NTSK breakout: Base top" at about 11:16 AM at $16.59 (list stock: 1-UPDAY, 2-POOL), no triangle tag: the Dec 29 count
@@ -140,10 +157,26 @@ alone.
   breakouts on 1x+ volume, 0.6 a day (max 7), 61% closed over the zone; of 31 with 20 sessions after, 42% ran 10%+, 48%
   closed under the day's low within 5 sessions. The 2-year check was offered with the reason (a new buy point, a small
   sample); the user went live without it.
-- **Not changed, the user's call**: the same touch rule on the top-of-base zone (the Dec 29 count) would take away QNT's Dec 17 touch
-  (an agreed example) and make LFTO 3 touches instead of 4. No "3rd touch" heads-up for a lower zone (not asked).
+- **LIVE (the user's own rule, checked and read back first: "Go, build triangle rule", then "Go live"; Fri Jan 1 2027 evening ET; then
+  picks.yml): the TOP-OF-BASE triangle rule** (scanner/launch.py flat_touches: the FLAT BASE / ASCENDING TRIANGLE tag and the "3rd
+  touch" heads-up):
+  - "The 1st and 2nd touch, with a real pullback between them (1 ADR+ under the zone), form the zone. After that the zone is formed. Its
+    bottom is locked and does not move. Every low between touches must be higher than the one before ... The last low, between the last
+    touch and the breakout, counts too." The bottom = the highest close up to the 2nd touch, locked once the base traded within 1.5% of
+    its top.
+  - BB Dec 1: lows 7.96, 7.99, then 7.71 (Nov 20) = FLAT BASE, no triangle. BB Dec 17: triangle, 11.12-11.59, Dec 3, Dec 8-9, Dec 15-16,
+    lows 10.19, 10.30 (before: no tag). Still triangles: FRVO Dec 15, LFTO Dec 14 (zone now 26.21-27.49), QNT Dec 18 (56.15-62.61, now 4
+    touches). COHR Nov 30: 5 touches, 239.59-247.36. flat_shelf (NTSK) untouched.
+  - Kept, told: the low before the 1st touch is still the first of the lows (LFTO needs it: one real pullback only, 22.99); from the 3rd
+    touch on a visit counts without a real pullback (QNT Dec 17; it lets in weak ones, RBLX Nov 27); the 45-session window can still move
+    the bottom (65 day-to-day moves, 386 before).
+  - Counted (the three lists, about 60 sessions to Oct 23 2026, daily bars, no volume test): touch heads-ups 3.2 -> 2.3 a day, breakouts
+    tagged triangle 1.4 -> 1.7, FLAT BASE only 3.1 -> 4.5. `--regress` the same as main. No 2-year check (no buy point).
+  - The DOWNTREND short list reads the same function on flipped charts (told after the build, the user's "Go live" was for both): 3rd-touch
+    short heads-ups 15 -> 9 (Oct 23) and 16 -> 14 (Sep 25), flat tag 25 -> 30 and 18 -> 25; its rows and other short points the same.
+- No "3rd touch" heads-up for a lower zone (not asked).
 - **Open / first to check**: Mon Jan 4 2027: launch.json gob_watch and setups3 rows carry flat_shelf (they come from the evening scan,
-  not from picks.yml; the scheduled scan of Fri Jan 1, a holiday, should rebuild them, else Mon evening's does); the first
+  not from picks.yml; 0 of 250 had it on Fri Jan 1: Mon evening's scan brings both it and the new touch rule to them); the first
   live alert, that it lands in the Triangle tab, and its voice line (never heard; the page itself opened in a browser with no error).
 - **How the user wanted it told (this session)**: a column "The triangle you see" in the first answer confused them ("i thought thats what
   we fixed 2 days ago"); what worked: one table, FRVO (fixed) next to NTSK (not covered), and why.
@@ -414,8 +447,8 @@ double breakouts 117 (24% / 30%), 3rd try 32 (28% / 31%), flags 428 (21% / 39%; 
 
 - The short side (live Jan 1 2027): first live session Mon Jan 4, and the six ideas offered with no answer yet (under $10, ADR under 4%,
   volume on base low breaks, a bounce column, a 3:45 PM short, the phone) ["Radar: downtrend watchlist ... (Dec 31)", above].
-- The ASCENDING TRIANGLE BREAKOUT of a lower flat zone (live Dec 31 2026, NTSK Sep 14): first live alert, the flat_shelf
-  field on the list rows from Mon Jan 4, and whether the new touch rule also goes on the top-of-base zone (QNT Dec 17).
+- The ASCENDING TRIANGLE BREAKOUT of a lower flat zone (live Dec 31 2026, NTSK Sep 14) and the locked zone / last-low rule at the top of
+  the base (live Jan 1 2027, BB Dec 1 / Dec 17): first live alerts; both reach the list rows and DOWNTREND with the first full evening scan.
 - NOTED (the user, Dec 30 2026, QNT Dec 15 / 17: "thats non sense", "keep this noted"): the falling-range alert on a stock
   that has already left its range (the line through a swing high 4 sessions old); check the past alerts first, no go
   yet ["Radar: flat zone breakout, FRVO Dec 15 (Dec 29)", above].
