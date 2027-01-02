@@ -149,11 +149,12 @@ def live_once():
             files.append(hp)
         load_alert_state()
         r = sh(sys.executable, os.path.join(HERE, "alerts.py"), os.path.join(OUT, "live.json"), os.path.join(OUT, "launch.json"),
-               os.path.join(OUT, "alerts.json"), *premarket_args(), *codenews_args(), *morning_args(), *lists_args(), *resistance_args(), *events_args(), *epp_args(), *para_args(), *hve_args(), *bflag_args(), *down_args(), check=False)
+               os.path.join(OUT, "alerts.json"), *premarket_args(), *codenews_args(), *morning_args(), *lists_args(), *resistance_args(), *events_args(), *epp_args(), *para_args(), *hve_args(), *bflag_args(), check=False)
         log((r.stdout or r.stderr).strip()[-600:])
         if r.returncode == 0 and os.path.exists(os.path.join(OUT, "alerts.json")):
             files.append(os.path.join(OUT, "alerts.json"))
     sh(sys.executable, os.path.join(HERE, "publish.py"), "live " + now().strftime("%F %H:%M"), *files)
+    shorts_once(os.path.join(OUT, "live.json"))
     return True
 
 
@@ -168,6 +169,55 @@ def load_alert_state():
     st = data_file("alerts.json")
     if st:
         open(p, "w").write(st)
+
+
+def shorts_once(live_p, fast=False, pre=False):
+    """the SHORT side (radar/shorts.py; the user, Jan 2 2027: apart from the buy side's alerts and boxes): after the buy side's
+    alerts are sent and published, its own record radar-data shorts.json. Never at the cost of anything else: every error stops here"""
+    try:
+        p, dn = os.path.join(OUT, "shorts.json"), os.path.join(OUT, "downtrend.json")
+        txt = None if os.path.exists(dn) else main_file("setups/downtrend.json")
+        if txt:
+            open(dn, "w").write(txt)
+        if not os.path.exists(dn):
+            return
+        today = now().date().isoformat()
+        try:
+            st = json.load(open(p))
+        except Exception:
+            st = {}
+        if st.get("date") != today:                    # a fresh job after a handover: the branch's record of today
+            old = data_file("shorts.json")
+            st = json.loads(old) if old else {}
+            if st.get("date") == today:
+                json.dump(st, open(p, "w"))
+        args = [*premarket_args(), "--down", dn]
+        if pre:
+            r = sh(sys.executable, os.path.join(HERE, "shorts.py"), "--pre", live_p, os.path.join(OUT, "launch.json"), p, os.path.join(OUT, "codenews.json"),
+                   os.path.join(OUT, "pm_themes.json"), os.path.join(OUT, "pm_stocks.json"), *args, check=False)
+        else:
+            if fast:                                    # its own quotes: every stock watched for a gap down to 9:35, then the names already moving
+                d = json.load(open(dn))
+                syms = sorted(set(d.get("gap") or {}) | {r["symbol"] for r in d["rows"] if (r.get("pl") or {}).get("gb")}) if hm(now()) < (9, 35) else \
+                    sorted({k.split(":")[0] for k in st.get("sent") or [] if ":dn" in k} | set((st.get("dn") or {}).get("gapped") or []))
+                if not syms:
+                    return
+                json.dump(syms, open(os.path.join(OUT, "shorts_syms.json"), "w"))
+                live_p = os.path.join(OUT, "live_shorts.json")
+                r = sh(sys.executable, os.path.join(HERE, "fast.py"), *[os.path.join(OUT, f) for f in ("launch.json", "base_stocks.json", "base_volprofile.json", "sipcal.json")],
+                       live_p, "--shorts", os.path.join(OUT, "shorts_syms.json"), check=False)
+                if r.returncode:
+                    log("shorts, quotes:", (r.stderr or r.stdout).strip()[-200:])
+                    return
+            r = sh(sys.executable, os.path.join(HERE, "shorts.py"), live_p, os.path.join(OUT, "launch.json"), p, *(["--fast"] if fast else []), *codenews_args(), *args, check=False)
+        txt = (r.stdout or r.stderr).strip()
+        last = txt.splitlines()[-1] if txt else ""
+        if r.returncode or not last.startswith("shorts: 0 new") or "changed" in last:
+            log("shorts:", txt[-500:])
+        if r.returncode == 0 and os.path.exists(p) and (not last.startswith("shorts: 0 new") or "changed" in last):
+            sh(sys.executable, os.path.join(HERE, "publish.py"), "shorts " + now().strftime("%F %H:%M"), p)
+    except Exception as e:
+        log("shorts:", repr(e)[:300])
 
 
 def load_levels():
@@ -303,17 +353,6 @@ def para_args():
     return ["--para", p] if os.path.exists(p) else []
 
 
-def down_args():
-    """last night's DOWNTREND list (setups/downtrend.json on main, scanner/downtrend.py) for the DOWNTREND shorts (radar/
-    dnshort.py), as alerts.py / fast.py arguments; read once a job"""
-    p = os.path.join(OUT, "downtrend.json")
-    if not os.path.exists(p):
-        txt = main_file("setups/downtrend.json")
-        if txt:
-            open(p, "w").write(txt)
-    return ["--down", p] if os.path.exists(p) else []
-
-
 def events_args():
     """the bellwether events (radar/event.py -> radar-data events.json) for the alerts' "why" line, as alerts.py arguments"""
     try:                                       # the switch: off = the Event card only, the alerts are left exactly as they are
@@ -364,11 +403,12 @@ def newsgap_once():
     load_alert_state()
     r = sh(sys.executable, os.path.join(HERE, "newsgap.py"), os.path.join(OUT, "premarket_live.json"), os.path.join(OUT, "launch.json"),
            os.path.join(OUT, "alerts.json"), os.path.join(OUT, "codenews.json"), os.path.join(OUT, "pm_themes.json"),
-           os.path.join(OUT, "pm_stocks.json"), *premarket_args(), *down_args(), check=False)     # + Claude's 8:45 grading (Dec 3 2026)
+           os.path.join(OUT, "pm_stocks.json"), *premarket_args(), check=False)     # + Claude's 8:45 grading (Dec 3 2026)
     txt = (r.stdout or r.stderr).strip()
     log("news gap:", txt[-600:])
     if r.returncode == 0 and " 0 new" not in txt and "newsgap: no " not in txt and os.path.exists(os.path.join(OUT, "alerts.json")):
         sh(sys.executable, os.path.join(HERE, "publish.py"), "alerts " + now().strftime("%F %H:%M"), os.path.join(OUT, "alerts.json"))
+    shorts_once(os.path.join(OUT, "premarket_live.json"), pre=True)
 
 
 def fast_window(x):
@@ -384,17 +424,18 @@ def fast_once():
     out = os.path.join(OUT, "live_fast.json")
     load_opens()
     mo = morning_args()
-    r = sh(sys.executable, os.path.join(HERE, "fast.py"), *need[:3], os.path.join(OUT, "sipcal.json"), out, *mo, *lists_args(), *resistance_args(), *down_args(), check=False)   # mo: + the Earnings tab's rows (today's reporters, the earnings breakdown)
+    r = sh(sys.executable, os.path.join(HERE, "fast.py"), *need[:3], os.path.join(OUT, "sipcal.json"), out, *mo, *lists_args(), *resistance_args(), check=False)   # mo: + the Earnings tab's rows (today's reporters, the earnings breakdown)
     if r.returncode:
         log("fast:", (r.stderr or r.stdout).strip()[-300:])
         return
     sh(sys.executable, os.path.join(HERE, "livelog.py"), out, need[0], load_history(), os.path.join(OUT, "sipcal.json"), check=False)   # the morning record
     load_alert_state()
-    r = sh(sys.executable, os.path.join(HERE, "alerts.py"), out, need[0], os.path.join(OUT, "alerts.json"), "--fast", *premarket_args(), *codenews_args(), *mo, *lists_args(), *resistance_args(), *events_args(), *epp_args(), *para_args(), *hve_args(), *bflag_args(), *down_args(), check=False)
+    r = sh(sys.executable, os.path.join(HERE, "alerts.py"), out, need[0], os.path.join(OUT, "alerts.json"), "--fast", *premarket_args(), *codenews_args(), *mo, *lists_args(), *resistance_args(), *events_args(), *epp_args(), *para_args(), *hve_args(), *bflag_args(), check=False)
     txt = (r.stdout or r.stderr).strip()
     if r.returncode == 0 and " 0 new," not in txt:
         log("fast:", txt[-600:])
         sh(sys.executable, os.path.join(HERE, "publish.py"), "alerts " + now().strftime("%F %H:%M"), os.path.join(OUT, "alerts.json"))
+    shorts_once(None, fast=True)
 
 
 def movers_window(x):

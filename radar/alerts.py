@@ -142,7 +142,6 @@ subscribe to the topic in the NTFY_TOPIC secret.
 """
 import datetime, json, os, re, sys, urllib.parse, urllib.request, zoneinfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import dnshort  # noqa: E402  (the DOWNTREND shorts, Jan 1 2027)
 import epp  # noqa: E402  (the EP pullback rule, shared with the tests)
 import para  # noqa: E402  (the parabolic short rule, shared with the evening list and the tests)
 
@@ -189,8 +188,6 @@ def is_trigger(key, title=""):
         return "UNDERCUT" in (title or "")
     if kind == "hve950":                                 # the 9:50 check of an ON PACE alert: confirmed = loud, faded = quiet
         return " CONFIRMED" in (title or "")
-    if kind.startswith("dns"):                           # a DOWNTREND short (radar/dnshort.py; dnr... its READY line)
-        return True
     return kind in TRIGGERS
 
 
@@ -242,7 +239,7 @@ def group_moves(doc, state, alerts_now, now):
             if ":" in it.get("key", "") and not it["key"].startswith(("summary:", "grp:", "thm:")) and not it["key"].endswith((":mbo", ":mbo2", ":ebd", ":ebdr", ":ebdr2")) and ":mbo2back" not in it["key"] and ":ebdback" not in it["key"]]       # (a short is no group move)
     for key, title, t in past + [(a[0], a[1], f"{now:%H:%M}") for a in alerts_now]:
         sym = key.split(":")[0]
-        if key.split(":", 1)[-1].startswith(("para", "dns", "dnr", "newsdn", "earlydn", "startdn")):      # a parabolic short is no stock moving up with its group (nor a DOWNTREND short or a gap-down)
+        if key.split(":", 1)[-1].startswith("para"):      # a parabolic short is no stock moving up with its group
             continue
         if (_ADR.get(sym) or 0) < adr_floor(sym, GROUP_MIN_ADR):          # MD 3.73%, WAT 3.42%, BSY 3.20% on Nov 18 2026: not counted
             continue
@@ -1304,7 +1301,7 @@ def flat_text(r):
 def flat_name(r):
     """the title's words: "ASCENDING TRIANGLE, flat base, 3 touches" when the lows under the zone rise (gap_base_flat lows:
     the lows of the real pullbacks between the touches and after the last one, each higher than the one before; the user,
-    Dec 29-30 2026, FRVO / LFTO / QNT, and Jan 1 2027, BB Dec 1), else "FLAT BASE, 3 touches" """
+    Dec 29-30 2026, FRVO / LFTO / QNT, and Jan 2 2027, BB Dec 1), else "FLAT BASE, 3 touches" """
     ft = r.get("gap_base_flat") or {}
     return ("ASCENDING TRIANGLE, flat base, " if ft.get("lows") else "FLAT BASE, ") + f"{ft.get('n')} touches"
 
@@ -1526,7 +1523,7 @@ BFLAG = {"date": None, "rows": {}}    # setups/bullflag.json (the evening scan, 
 def find_flat_touch(live, doc, now=None):
     """the 3RD (and every later) TOUCH of a flat zone, a heads-up before the breakout (the user, Dec 30 2026, QNT Dec 15 and
     Dec 17: "i want that alert starting from 3rd touch ... its ascending triangle"). The zone = the base's highest close
-    up to its 2nd touch (locked, Jan 1 2027) up to its highest high, with 2+ touches at the last close (flat_watch, scanner/launch.py flat_touches); the last
+    up to its 2nd touch (locked, Jan 2 2027) up to its highest high, with 2+ touches at the last close (flat_watch, scanner/launch.py flat_touches); the last
     session was no touch day (days in a row are one touch); now the price trades in the zone (at or over its bottom, at
     or under its top: over the top is the breakout, its own alerts). From 9:35, ADR 4%+, every stock the list breakouts
     read (gob_rows: Launches, 3-SETUPS, the list stocks). No volume and no opening range rule: a heads-up, once a day.
@@ -1893,7 +1890,7 @@ def update_holding(state, found, live, doc, now):
     mins = lambda x: int(x[:2]) * 60 + int(x[3:5])
     for it in state.get("items", []):
         key = it.get("key", "")
-        if it.get("kind") != "trigger" or key in seen or key.startswith(("grp:", "thm:", "summary:")) or key.endswith((":mbo", ":mbo2", ":ebd", ":hve950")) or ":dns" in key \
+        if it.get("kind") != "trigger" or key in seen or key.startswith(("grp:", "thm:", "summary:")) or key.endswith((":mbo", ":mbo2", ":ebd", ":hve950")) \
                 or BACK_RE.match(key.split(":", 1)[-1]) or re.match(r"^ebdback\d{4}$", key.split(":", 1)[-1]):
             continue                                    # (the morning breakouts: morning_holding, on the user's settings; the
                                                         # earnings breakdowns: ebd_holding)
@@ -1991,7 +1988,7 @@ _RES = {"lv": None, "lists": None}       # main() / fast.py fill them: {sym: lev
 # the opening range the alert tests (the user, Nov 17 2026: "when i put it does 1min, if i put 2min it does 2 mins, if i put
 # 5min it does 5min"; alerts/morning.json "orh_min", 5 when not saved) and the first minute it is complete
 ORH_START = {1: (9, 31), 2: (9, 32), 3: (9, 33), 5: (9, 35)}     # 3: the user, Nov 18 2026
-PAGE_ONLY = ("mbo", "ebdback", "dns", "dnr")  # kinds shown on the portal only (no phone push): mbo, and mboback... / ebdback... (back in its box); dns / dnr, the DOWNTREND shorts (Jan 1 2027)
+PAGE_ONLY = ("mbo", "ebdback")  # kinds shown on the portal only (no phone push): mbo, and mboback... / ebdback... (back in its box)
 MORNING_FETCH = 80              # new stocks' levels (yesterday's high, the opening range) read a run, the biggest movers first
 MORNING_NEWS_BUDGET = 35        # seconds a run for the alerts' news
 # + Filter (the user, Nov 9 2026: "add filter to that part so I can add other filters as well, let's say above the 21-day
@@ -3633,11 +3630,6 @@ def main():
             BFLAG.update(date=d_.get("date"), rows=d_.get("rows") or {})
         except Exception as e:
             print(f"no bull flag list: {e!r}", file=sys.stderr)
-    if "--down" in sys.argv:                             # last night's DOWNTREND list (setups/downtrend.json), its short points
-        try:
-            dnshort.load(sys.argv[sys.argv.index("--down") + 1])
-        except Exception as e:
-            print(f"no DOWNTREND list: {e!r}", file=sys.stderr)
     if "--para" in sys.argv:                             # last night's parabolic shorts list (setups/parabolic.json)
         try:
             d_ = json.load(open(sys.argv[sys.argv.index("--para") + 1]))
@@ -3967,24 +3959,6 @@ def main():
         ebd, ebk = ebd_run(live, launch_p, doc, state, now, sent, S_all, E_all)
     except Exception as e:                          # never at the cost of the other alerts
         print(f"earnings breakdowns: {e!r}", file=sys.stderr)
-    # the DOWNTREND shorts (the user, Jan 1 2027; radar/dnshort.py): their own alerts too, apart from the caps and the group moves
-    dns = []
-    if early and today > str(dnshort.ROWS["date"] or "9"):      # the EARLY gap heads-ups, mirrored (the user, Jan 1 2027): one alert a check
-        try:
-            d0_ = datetime.date.fromisoformat(doc["date"])
-            dns = dnshort.early(live, doc, now, sent, datetime.datetime(d0_.year, d0_.month, d0_.day, 15, 30, tzinfo=NY).timestamp(), news_of, own_news,
-                                lambda s_: " · theme " + gtext(w_) if (w_ := (doc.get("watch") or {}).get(s_) or (doc.get("ep_watch") or {}).get(s_)) else "")
-        except Exception as e:                      # never at the cost of the other alerts
-            print(f"early gap-downs: {e!r}", file=sys.stderr)
-    if not early:
-        try:
-            dns = dnshort.find(live, now, sent, state, chart_bars_today, chart_bars_day, fast=fast)
-        except Exception as e:                      # never at the cost of the other alerts
-            print(f"DOWNTREND shorts: {e!r}", file=sys.stderr)
-        try:                                        # START DAY mirrored: the first strong day of a new downtrend
-            dns += dnshort.start(live, doc, now, sent, chart_bars_today)
-        except Exception as e:
-            print(f"start days down: {e!r}", file=sys.stderr)
     # triggers (the buys) always get their own alert, up to MAX_TRIGGERS a run; the heads-ups fill what is left of
     # MAX_PER_RUN and the rest are grouped into one alert that still names each one, its kind and price. Every alert's
     # full text is saved in alerts.json either way, so the portal's log shows each one (grouped ones without a pop-up)
@@ -4052,12 +4026,6 @@ def main():
                       " · ".join(a[1].replace(" BREAKOUT, NOT IN TREND", "") + " " + a[2].split(" · ")[0] for a in mb2), "high", ""), False))
     out_ += [(a, False) for a in mbk]
     out_ += [(a, False) for a in ebd + ebk]
-    if early and len(dns) > 1:                          # several gap-downs in one check: one alert names them, each has its line
-        out_ += [(a, True) for a in reversed(dns)]
-        out_.append(((f"summary:earlydn{now:%H%M}", f"EARLY GAPS DOWN ({len(dns)}): " + dnshort.tagged([(a[0].split(":")[0], a[1].rsplit("OPENED ", 1)[-1]) for a in dns]),
-                      "\n".join(a[1].replace(" EARLY GAP DOWN", "") for a in dns), "default", ""), False))
-    else:
-        out_ += [(a, False) for a in dns]
     # the event links (radar/event.py, the user Nov 17 2026: "reason of alert has to be clear explanation"): on the session that
     # reacts to a bellwether's report, an alert on a stock with a 1st-impact link to it (radar/bellwethers.json) ends with the
     # event, the stock's tie and the bellwether's own sentence about it; a GROUP MOVE of a linked theme with the theme's

@@ -50,6 +50,8 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "radar"))
+import epp  # noqa: E402
 import bullflag  # noqa: E402
 import launch  # noqa: E402
 import msf  # noqa: E402
@@ -312,6 +314,10 @@ def patterns_of(a, f, S):
     fl = f.get("gap_base_flat")
     if fl and fl.get("n"):
         out["flat"] = dict(n=fl["n"], level=P(max(fl["hi"], f["gap_base_level"])), edge=P(fl["close_hi"]), lower=bool(fl.get("lows")))
+    gl, v20 = f.get("gap_base_level"), st.v[i - 19:i + 1]      # GAP OUT OF BASE mirrored: its own minimums (launch.L gob_*), real $ volume
+    if gl and st.adr[i] >= launch.L["gob_min_adr"] and v20.mean() >= launch.L["gob_min_shares"] \
+            and float((st.R["c"][i - 19:i + 1] * v20).mean()) / 1e6 >= launch.L["gob_min_dv"]:
+        out["gb"] = dict(level=P(gl), pattern=s3_words(f.get("gap_base_pattern") or "Base top"))
     if str(f.get("pattern") or "").startswith("Pop") and f.get("buy_point"):
         out["pop"] = dict(level=P(f["buy_point"]))
     return out
@@ -425,21 +431,25 @@ def plays_of(rows, stocks, L, cfg, cal, gone, E):
 def gap_watch(D, cfg, last):
     """every liquid stock's levels for the gap-down heads-ups before and at the open (the user, Jan 1 2027: "i need early gp up
     (mirror for gapdowns),the one we get at 920 am ,and then othe oen we get at 931 am"): symbol -> [close, 50 EMA, 200 SMA, the
-    1-month lowest low, the 1-month lowest close, the 52-week high, ADR %, TradingView name, the base low (the lowest low of 20 sessions)]. Your Launches minimums: $10+,
-    700K+ shares and $20M+ a day, ADR 4%+"""
-    Q, S, out = launch.LIQ, cfg["standard"], {}
+    1-month lowest low, the 1-month lowest close, the 52-week high, ADR %, TradingView name, the base low (the lowest low of 20 sessions), the
+    unfilled gap-up areas of the last 21 sessions [[edge, far edge, day]] (epp.gap_windows mirrored: the gap day's retest)]. Your Launches minimums: $10+,
+    700K+ shares and $20M+ a day, ADR 4%+ (the highest 20-day ADR of the last 63 sessions; a $1T+ company 3.5%+)"""
+    Q, S, out, K = launch.LIQ, cfg["standard"], {}, 1e6
     for s, bs in D["bars"].items():
         mc = D["market_cap"].get(s, 0)
         if s == "SPY" or len(bs) < 60 or bs[-1][0] != last or not screens.mcap_ok(S, s, mc):
             continue
         a = np.array([b[1:6] for b in bs[-260:]], dtype=float)
         h, lo, c, v = a[:, 1], a[:, 2], a[:, 3], a[:, 4]
-        adr = 100 * (np.mean(h[-20:] / lo[-20:]) - 1)
-        if c[-1] < Q["min_price"] or v[-20:].mean() < Q["min_avg_vol_20d"] or (c * v)[-20:].mean() / 1e6 < Q["min_dollar_vol_20d_millions"] or adr < Q["min_adr"]:
+        day = 100 * (h / lo - 1)                                   # the ADR, and the highest of the last 63 sessions (launch.L adr_look: as the buy side's watch list)
+        adr, adr_hi = float(day[-20:].mean()), max(float(day[i - 20:i].mean()) for i in range(max(20, len(day) - 62), len(day) + 1))
+        if c[-1] < Q["min_price"] or v[-20:].mean() < Q["min_avg_vol_20d"] or (c * v)[-20:].mean() / 1e6 < Q["min_dollar_vol_20d_millions"] \
+                or adr_hi < (Q["big_min_adr"] if mc >= Q["big_mcap_b"] * 1e9 else Q["min_adr"]):
             continue
         full = np.array([b[4] for b in bs], dtype=float)
         out[s] = [round(float(x), 2) for x in (c[-1], ema(full, 50)[-1])] + [round(float(full[-200:].mean()), 2) if full.size >= 200 else None] \
-            + [round(float(x), 2) for x in (lo[-21:].min(), c[-21:].min(), h[-252:].max(), adr)] + [run.tv_symbol(s, D.get("exchange", {}).get(s)), round(float(lo[-20:].min()), 2)]
+            + [round(float(x), 2) for x in (lo[-21:].min(), c[-21:].min(), h[-252:].max(), adr)] + [run.tv_symbol(s, D.get("exchange", {}).get(s)), round(float(lo[-20:].min()), 2)] \
+            + [[[round(K / t, 2), round(K / b, 2), d] for t, b, d in epp.gap_windows(K / a[:, 0], K / lo, K / h, K / c, [b[0] for b in bs[-260:]], len(a) - 1)]]
     return out
 
 

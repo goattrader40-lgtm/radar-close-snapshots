@@ -18,10 +18,15 @@ The levels come from the evening (setups/downtrend.json row "pl", scanner/downtr
     s3   a SETUPS name (3-SETUPS mirrored) under its own short point
   START DAY DOWN (start(), key startdn; the user, Jan 1 2027: "starts day where we catch new downtrend days", "Add step 1 and 4"): the live
   START DAY alert mirrored, any liquid stock; a heads-up, phone and portal as START DAY.
-  the base low itself (the list's own short point) is the page's alert (docs/index.html dnAlerts), not read here.
+    bl   the base low itself (the list's own short point): under it AND under the 5-minute opening range low, from 9:35 (the user's
+         entry; the user, Jan 2 2027: "Fix all of them")
+  the gap day itself (gapday(); the user, Jan 2 2027), any liquid stock: pw / ep = POWER DAY / EPISODIC PIVOT mirrored, from 9:35;
+  gb / g3 = GAP OUT OF BASE and its 3-minute range break, SHORTS names, from 9:31; rgd / gd = the gap-day retest, until 11:15
 
+The job is radar/shorts.py: its own file (radar-data shorts.json) and its own view of the Alerts tab ("Short alerts"); the buy side's job,
+file and boxes do not know it (the user, Jan 2 2027: "i dont want you mess antyhing in this current alert and alert boxes").
 Keys: SYM:dnr<play> = READY, a heads-up (the level touched); SYM:dns<play> = SHORT, a trigger. One line for one stock a check:
-two levels failing together are one alert that names both. The portal only, no phone push (PAGE_ONLY in alerts.py).
+two levels failing together are one alert that names both. The portal only, no phone push.
 In its box (holding): an EMA / gap short while its stop is not reached; a zone or a pattern while under its level too."""
 import concurrent.futures
 import datetime
@@ -291,13 +296,18 @@ def patterns(r, q, orl):
     price, rv, op, sp, cl = q[0], q[4], q[5] if len(q) > 5 else None, r.get("short_point"), r["close"]
     adr = r.get("adr_pct") or 0
     st3 = r.get("s3") or {}
-    own = lambda lv: bool(sp and lv <= sp * (1 + SAME))                       # noqa: E731  the list's short point: the page's alert
+    own = lambda lv: bool(sp and lv <= sp * (1 + SAME))                       # noqa: E731  the list's short point: the base low alert
     vol = f" · vol {rv:.1f}x for the time of day" if rv is not None else ""
     days = lambda x: ", ".join("-".join(d_(y) for y in str(v).split("/")) for v in x)       # noqa: E731
     b = pl.get("bf")
     if b and b["s"] == "ready" and price < b["level"]:
         out.append((f"{sym}:dnsbf", "BEAR FLAG", f"${price:.2f} under yesterday's low ${b['level']:.2f} · flag: {b['n']} candles up from the low"
                     f" ${b['top']:.2f} ({d_(b['since'])}), volume {b['vol']:.2f}x" + vol, b["level"]))
+    if sp and cl > sp > price and rv is not None and not (b and b["s"] == "ready" and abs(b["level"] / sp - 1) < SAME):      # its bear flag names the same level
+        lo, fl = orl(), pl.get("flat")
+        if lo and price < lo:
+            out.append((f"{sym}:dnsbl", "BASE LOW" + (f" ({r['pattern']})" if r.get("pattern") else ""), f"${price:.2f} under ${sp:.2f} and the 5-min opening range low ${lo:.2f}"
+                        + (f" · flat base low, {fl['n']} touches of ${fl['level']:.2f}-${fl['edge']:.2f}" if fl else "") + vol + f" · {r.get('why') or ''}", sp))
     b = pl.get("ft")
     if b and adr >= MIN_ADR and not own(b["level"]) and cl >= b["level"] > price:
         out.append((f"{sym}:dnsft", "FLAT BOTTOM", f"${price:.2f} under the flat bottom ${b['level']:.2f}-${b['edge']:.2f}, {b['n']} tries: {days(b['days'])}" + vol, b["level"]))
@@ -410,7 +420,11 @@ def find(live, now, sent, state, bars_of, day_bars_of, fast=False):
                 b = [x for x in bars_of(s) if x[0] < 5]
                 box[s] = min((x[3] for x in b), default=None)
             return box[s]
-        new = [] if any(f"{sym}:dns{x}" in sent for x in ("bf", "ft", "tri", "pop", "s3")) else patterns(r, q, orl)      # one a day
+        if f"{sym}:dnsbl" in sent:
+            new = []
+        else:                                            # one pattern a day, and the base low after it
+            one = any(f"{sym}:dns{x}" in sent for x in ("bf", "ft", "tri", "pop", "s3"))
+            new = [a for a in patterns(r, q, orl) if a[0].endswith(":dnsbl") or not one]
         if new:
             key, what, text, lv = new[0]
             i = next((i for i, a in enumerate(out) if a[0].startswith(f"{sym}:dns")), None)
@@ -428,7 +442,111 @@ def find(live, now, sent, state, bars_of, day_bars_of, fast=False):
             out.append((f"{sym}:dnrw3", f"{sym} DESCENDING TRIANGLE: {nth} touch", f"${q[0]:.2f} in the flat low ${w['level']:.2f}-${w['edge']:.2f}"
                         f" ({', '.join(d_(x) for x in w['days'])}, today) · lower highs {', '.join(f'${v:.2f}' for v in w['highs'])} · the short is under ${w['level']:.2f}",
                         "default", r.get("tv") or sym))
-    holding(live, state, t)
+    return out
+
+
+def gapday(live, doc, now, sent, state, bars_of, H):
+    """the gap day itself, the buys' rules on the upside-down prices (a 5% gap up = 4.8% down). H: alerts.py's numbers and helpers.
+    POWER DOWN DAY / EPISODIC PIVOT DOWN (alerts.py find), GAP DOWN OUT OF BASE (find_gob), GAP DAY RETEST (find_gapday)"""
+    nowm = now.hour * 60 + now.minute - 570
+    if nowm < 1 or not (str(live.get("session") or "") > str(ROWS["date"])):
+        return []
+    R, memo, out, t = doc.get("rules") or {}, state.setdefault("dn", {}), [], f"{now:%H:%M}"
+    shorts, off, gapped = memo.setdefault("shorts", {}), memo.setdefault("off", {}), set(memo.get("gapped") or [])
+    lost, rows = state.setdefault("lost", {}), live["rows"]
+
+    def add(key, title, msg, tv, prio="high", **s):
+        out.append((key, title, msg, prio, tv))
+        if s:
+            shorts[key] = dict(dict(stop=None, level=None, at=t), **s)
+    low_of = lambda b, n: min((x[3] for x in b if x[0] < n), default=None)           # noqa: E731
+    for r in ROWS["rows"]:                                                             # GAP DOWN OUT OF BASE, 9:31 on
+        g, sym = (r.get("pl") or {}).get("gb"), r["symbol"]
+        q = rows.get(sym)
+        if not g or not watched(r) or not q or len(q) < 6 or not q[0] or not q[5] or q[4] is None:
+            continue
+        price, chg, rv, op, lv, k1, k3 = q[0], q[1], q[4], q[5], g["level"], f"{sym}:dnsgb", f"{sym}:dnsg3"
+        if not (r["close"] >= lv > op) or (r.get("ema50") and op >= r["ema50"]) or not gates(r, price, sma=False):
+            continue
+        gapped.add(sym)
+        for k in (k1, k3):                                                             # the 9:50 volume check: under 1x = out
+            s = shorts.get(k)
+            if s and 20 <= nowm <= 60 and not s.get("checked"):
+                s["checked"] = True
+                if rv < R.get("gob_rv", 1) and not s.get("out"):
+                    s["out"], lost[k] = True, {"at": t, "price": round(price, 2), "why": f"volume {rv:.1f}x at 9:50, under 1x: out"}
+        if price >= lv or (rv < R.get("gob_rv", 1) and nowm >= 20):
+            continue
+        w = ROWS["gap"].get(sym)
+        base = f"opened ${op:.2f}, {100 * (op / lv - 1):+.1f}% under its base low ${lv:.2f} ({g['pattern']})"
+        tail = f" · now ${price:.2f} ({chg:+.1f}%) · vol {rv:.1f}x for the time of day" + H["rank"](sym)
+        if k1 not in sent:
+            m1 = m1_low(op, w) if w else None
+            add(k1, f"{sym} GAP DOWN OUT OF BASE" + (f" · OPENED {m1[0]}" if m1 else ""), base + tail + (f" · {m1[1]}" if m1 else "")
+                + " · the entry: under the 3-minute opening range low, the stop its high; out at 9:50 if the volume pace isn't 1x", r.get("tv") or sym, level=lv)
+        if nowm >= 3 and k3 not in sent and rv >= R.get("gob_rv", 1):
+            b = [x for x in bars_of(sym) if x[0] < min(nowm, 3)]
+            lo, hi = low_of(b, 3), max((x[2] for x in b), default=None)
+            if lo and hi and price < lo:
+                add(k3, f"{sym} GAP DOWN OUT OF BASE: 3-min low broke ${price:.2f}", f"${price:.2f} under the 3-minute opening range low ${lo:.2f} · stop ${hi:.2f}, its high: risk"
+                    f" {100 * (hi / price - 1):.1f}% = {100 * (hi / price - 1) / (r.get('adr_pct') or 5):.1f} ADR · " + base + tail, r.get("tv") or sym, stop=hi, level=lv)
+    for sym, w in ROWS["gap"].items():
+        q = rows.get(sym)
+        if not q or len(q) < 6 or not q[0] or not q[5] or q[1] is None or q[1] <= -99:
+            continue
+        price, chg, rv, op, (c0, e50, s200, lo21, lc21, h52) = q[0], q[1], q[4], q[5], w[:6]
+        prev = price / (1 + chg / 100)
+        fg, fd = 100 * (prev / op - 1), 100 * (prev / price - 1)                       # the gap and the move, upside down
+        if fg < H["EP_GAP"]:
+            continue
+        gapped.add(sym)
+        if nowm < 5 or rv is None or price < H["EP_MIN_PRICE"] or rv < H["EP_RV"]:
+            continue
+        gap, kp, ke = 100 * (op / prev - 1), f"{sym}:dnspw", f"{sym}:dnsep"
+        if price < e50 and price < lc21 and price <= h52 / OVER_LOW and kp not in sent:
+            power = rv >= R.get("power_rv", 4) and fg >= R.get("power_gap", 8) and fd >= R.get("power_chg", 10)
+            orl = low_of(bars_of(sym), 3) if op >= lc21 and (power or ke not in sent) else None
+            if (power or ke not in sent) and (op < lc21 or (orl and price < orl)):
+                ern = q[6] if len(q) > 6 else None
+                earn = bool(ern and H["earn_from"] <= ern <= now.timestamp() + 3600)
+                nk, ntx, ntag = (None, "", "") if earn else H["news_of"](doc, sym)
+                m1t, m1d = m1_low(price, w)
+                was = [n for n, m in (("50 EMA", e50), ("200 SMA", s200)) if m and c0 > m and price < m]
+                add(kp if power else ke, f"{sym} " + ("POWER DOWN DAY" if power else "EPISODIC PIVOT DOWN") + (" on earnings" if earn else "") + f" · {m1t}",
+                    f"{chg:+.1f}% · gap {gap:+.1f}% · vol {rv:.1f}x for the time of day · ${price:.2f} under its 21-day closing low ${lc21:.2f}"
+                    + (f" (opened over it) and its 3-minute opening range low ${orl:.2f}" if op >= lc21 else "") + f" · {m1d}"
+                    + (f" · was over its {' & '.join(was)}, now under" if was else "") + H["rank"](sym)
+                    + (f" · {'news' if nk == 'own' else 'sector news'}{ntag}: {ntx}" if nk else "") + " · stop: the day's high", w[7], level=min(e50, lc21))
+        ks, kr, zs = f"{sym}:dnsgd", f"{sym}:dnrgd", None                              # the retest of the base it gapped out of, by 11:15
+        if nowm <= epp.GD_LAST_END + epp.GD_CANDLE and ks not in sent and f"{sym}:gd" not in off and op < e50 and op >= H["EP_MIN_PRICE"] and price <= h52 / OVER_LOW:
+            zs = epp.base_zone(F(op), F(lo21), F(lc21), [(F(a), F(b), d) for a, b, d in (w[9] if len(w) > 9 else [])], w[6])
+        if not zs or (kr not in sent and price < F(max(z[3] for z in zs)) / (1 + FETCH_PCT / 100)):
+            continue
+        b = [x for x in bars_of(sym) if x[0] < nowm]
+        x = epp.check_gapday5(flip(b), zs, F(prev), now_min=nowm) if b else None
+        if not x:
+            continue
+        zt = lambda z: f"its {z[2].replace('gap-down', 'gap-up')} zone ${K / z[0]:.2f}-${K / z[1]:.2f}"              # noqa: E731
+        if x["off"]:
+            off[f"{sym}:gd"] = "the gap filled"
+            if kr in sent:
+                lost[kr] = {"at": t, "price": round(price, 2), "why": f"the gap filled, over ${prev:.2f}"}
+        elif x["buy"] and nowm - x["buy"][0] <= LATE and price < K / x["buy"][2]:
+            end, px, st, start, _, _, z = x["buy"]
+            px, st = K / px, K / st
+            v = [y for y in b if y[0] < end]
+            vw = sum(y[5] * (y[2] + y[3] + y[4]) / 3 for y in v) / max(1, sum(y[5] for y in v))
+            add(ks, f"{sym} GAP DAY RETEST SHORT ${px:.2f}" + (" · OVER VWAP" if px >= vw else ""), f"the bounce failed: the {epp.hhmm(start)}-{epp.hhmm(end)} 5-minute candle closed ${px:.2f}"
+                f" under the candle before it and under {zt(z)} · opened ${op:.2f} (gap {gap:+.1f}%) · stop ${st:.2f}, today's high: risk {100 * (st / px - 1):.1f}%"
+                f" = {100 * (st / px - 1) / (w[6] or 5):.1f} ADR · VWAP ${vw:.2f}" + (": still OVER it (weaker)" if px >= vw else ": under it") + f" · vol {rv:.1f}x", w[7], stop=st)
+            if kr in sent:
+                lost[kr] = {"at": t, "price": round(price, 2), "why": "fired"}
+        elif x["touch"] and kr not in sent and nowm <= epp.GD_LAST_END:
+            m, hi, z = x["touch"]
+            add(kr, f"{sym} GAP DAY RETEST READY", f"bounced to {zt(z)} on the {epp.hhmm(m)} 5-minute candle (high ${K / hi:.2f}) · opened ${op:.2f} (gap {gap:+.1f}%) · now ${price:.2f}"
+                f" · the short: a 5-minute candle closing under the low of the one before it and under ${K / z[0]:.2f}, by {epp.hhmm(epp.GD_LAST_END)} · stop: today's high · off over"
+                f" yesterday's close ${prev:.2f}", w[7], "default")
+    memo["gapped"] = sorted(gapped)
     return out
 
 
