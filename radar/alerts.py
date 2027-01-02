@@ -3972,7 +3972,8 @@ def main():
     if early and today > str(dnshort.ROWS["date"] or "9"):      # the EARLY gap heads-ups, mirrored (the user, Jan 1 2027): one alert a check
         try:
             d0_ = datetime.date.fromisoformat(doc["date"])
-            dns = dnshort.early(live, doc, now, sent, datetime.datetime(d0_.year, d0_.month, d0_.day, 15, 30, tzinfo=NY).timestamp(), news_of, own_news)
+            dns = dnshort.early(live, doc, now, sent, datetime.datetime(d0_.year, d0_.month, d0_.day, 15, 30, tzinfo=NY).timestamp(), news_of, own_news,
+                                lambda s_: " · theme " + gtext(w_) if (w_ := (doc.get("watch") or {}).get(s_) or (doc.get("ep_watch") or {}).get(s_)) else "")
         except Exception as e:                      # never at the cost of the other alerts
             print(f"early gap-downs: {e!r}", file=sys.stderr)
     if not early:
@@ -4053,7 +4054,7 @@ def main():
     out_ += [(a, False) for a in ebd + ebk]
     if early and len(dns) > 1:                          # several gap-downs in one check: one alert names them, each has its line
         out_ += [(a, True) for a in reversed(dns)]
-        out_.append(((f"summary:earlydn{now:%H%M}", f"EARLY GAPS DOWN ({len(dns)}): " + dnshort.names([a[0].split(":")[0] for a in dns]),
+        out_.append(((f"summary:earlydn{now:%H%M}", f"EARLY GAPS DOWN ({len(dns)}): " + dnshort.tagged([(a[0].split(":")[0], a[1].rsplit("OPENED ", 1)[-1]) for a in dns]),
                       "\n".join(a[1].replace(" EARLY GAP DOWN", "") for a in dns), "default", ""), False))
     else:
         out_ += [(a, False) for a in dns]

@@ -210,10 +210,11 @@ def find_gapdown(pm_rows, doc, news, themes, sent=(), mcap=None):
 DN_ORDER = {"BELOW 1M LOW": 0, "BELOW 1M CLOSE": 1, "ABOVE 1M": 2}
 
 
-def find_newsdown(pm_rows, news, themes, sent=(), avg_vol=None, pm845=None):
+def find_newsdown(pm_rows, doc, news, themes, sent=(), avg_vol=None, pm845=None):
     """the NEWS GAP heads-up mirrored: [((key, title, msg, prio, tv), its line in the combined alert, low priority?)]: under the
     1-month low first, then the biggest gap"""
     avg_vol, pm845, out = avg_vol or {}, pm845 or {}, []
+    watch = {**(doc.get("ep_watch") or {}), **(doc.get("watch") or {})}        # its RS, theme, rank and place in it
     mem = {t["theme"]: (t.get("members") or "").split() for t in themes if t.get("theme")}
     for sym, w in dnshort.ROWS["gap"].items():
         q = pm_rows.get(sym)
@@ -228,33 +229,37 @@ def find_newsdown(pm_rows, news, themes, sent=(), avg_vol=None, pm845=None):
         last, chg, tag = q[0], q[1], " (8:45)" if r8 else ""
         sect, label = (r8[1] if r8 and r8[0] == "sector" else ""), str(row.get("catalyst") or "").strip()
         vp, cgr, r = vol_pct(q, avg_vol.get(sym)), code_grade(row), dnshort.on_list(sym)
-        (m1t, m1d), sp = dnshort.m1_low(last, w), r and r.get("short_point")
-        same = []
+        (m1t, m1d), rank = dnshort.m1_low(last, w), rank_rs(watch[sym]) if sym in watch else ""
+        same, d5, d3 = [], [], []
         for th, m in mem.items():
             got = sorted((pm_rows[x][1], x) for x in m if x != sym and pm_rows.get(x) and pm_rows[x][1] is not None and pm_rows[x][1] <= -SYMP_MIN) if sym in m else []
-            if got:
-                same.append(f"same theme {th}: down 3%+: " + ", ".join(f"{x} {c:+.1f}%" for c, x in got[:SYMP_MAX]))
+            if got:                                     # split as the gap-ups' (down 5%+, 3-5%)
+                big, small = [g for g in got if g[0] <= -SYMP_BIG], [g for g in got if g[0] > -SYMP_BIG]
+                d5 += [x for _, x in big if x not in d5]
+                d3 += [x for _, x in small if x not in d3]
+                f = lambda z: ", ".join(f"{x} {c:+.1f}%" for c, x in z[:SYMP_MAX]) + (f" and {len(z) - SYMP_MAX} more" if len(z) > SYMP_MAX else "")
+                same.append(f"same theme {th}: " + " · ".join(p for p in ((f"down 5%+: {f(big)}" if big else ""), (f"down 3-5%: {f(small)}" if small else "")) if p))
         what = f"news{tag}: {nw}" if nw else f"sector news{tag}: {sect}" if sect else "NO NEWS of its own found" + (f" ({label})" if label else "")
         low = bool(nw and chg > -LOW_GAP and vp is not None and vp < LOW_VOL)
         msg = (f"${last:.2f} ({chg:+.1f}%) pre-market" + (f" at {q[7]}" if len(q) > 7 and q[7] else "") + " · " + what + (f" · {cgr}" if cgr else "")
                + (f" · pre-market volume {q[3]:,.0f} shares = {vp:.0f}% of its average day" if vp is not None else "")
                + f" · {'under' if last < w[1] else 'over'} its 50 EMA ${w[1]:.2f}" + (f" · {'under' if last < w[2] else 'over'} its 200 SMA ${w[2]:.2f}" if w[2] else "")
-               + (" · on DOWNTREND" + (f", short point ${sp:.2f} " + ("broken" if last < sp else "not broken") if sp else "") if r else "")
-               + "".join(" · " + x for x in same) + (" · LOW PRIORITY: a small gap on almost no pre-market volume" if low else "") + f" · {m1d}"
+               + dnshort.base_words(last, w, r) + "".join(" · " + x for x in same) + (f" · theme {alerts.gtext(watch[sym])}" if rank else "") + (" · LOW PRIORITY: a small gap on almost no pre-market volume" if low else "") + f" · {m1d}"
                + " · before the open: its own alerts follow from 9:31")
         title = (f"{sym} NEWS GAP DOWN {chg:+.1f}% pre-market" if nw else f"{sym} SECTOR NEWS GAP DOWN {chg:+.1f}% pre-market" if sect
                  else f"{sym} GAP DOWN {chg:+.1f}% pre-market, NO NEWS") + f" · {m1t}"
-        brief = f"{sym} {chg:+.1f}% · {m1t}" + (f" · {cgr}" if cgr else "") + ": " + (what[:BRIEF_NEWS + 20].rstrip() + "..." if len(what) > BRIEF_NEWS + 23 else what)
-        out.append(((f"{sym}:newsdn", title, msg, "high", w[7]), brief, low, (low, DN_ORDER[m1t], chg)))
+        brief = f"{sym} {chg:+.1f}% · {m1t}" + rank + (f" · {cgr}" if cgr else "") + ": " + (what[:BRIEF_NEWS + 20].rstrip() + "..." if len(what) > BRIEF_NEWS + 23 else what) \
+            + (" · theme down 5%+: " + ", ".join(d5[:SYMP_MAX]) if d5 else "") + (" · theme down 3-5%: " + ", ".join(d3[:SYMP_MAX]) if d3 else "")
+        out.append(((f"{sym}:newsdn", title, msg, "high", w[7]), brief, low, (low, DN_ORDER[m1t], chg), m1t))
     out.sort(key=lambda x: x[3])
-    return [x[:3] for x in out]
+    return [x[:3] + (x[4],) for x in out]
 
 
 def batch_down(found, now):
     """one alert for the several gap-downs of one scan, as batch()"""
     sym = lambda x: x[0][0].split(":")[0]
     top, low = [x for x in found if not x[2]], [x for x in found if x[2]]
-    return (f"summary:newsdn{now:%H%M}", (f"NEWS GAPS DOWN ({len(top)}): " + dnshort.names([sym(x) for x in top]) + (f" + {len(low)} low priority" if low else "")) if top
+    return (f"summary:newsdn{now:%H%M}", (f"NEWS GAPS DOWN ({len(top)}): " + dnshort.tagged([(sym(x), x[3]) for x in top]) + (f" + {len(low)} low priority" if low else "")) if top
             else f"LOW-PRIORITY NEWS GAPS DOWN ({len(low)}): " + dnshort.names([sym(x) for x in low]),
             "\n".join(x[1] for x in top) + (("\n" if top else "") + "LOW PRIORITY (a small gap on almost no pre-market volume):\n" + "\n".join(x[1] for x in low) if low else ""),
             "high" if top else "default", "")
@@ -333,7 +338,7 @@ def main():
     if "--down" in sys.argv:
         try:
             dnshort.load(sys.argv[sys.argv.index("--down") + 1])
-            gdn = find_newsdown(pm.get("rows") or {}, alerts.code_news(cg), th, set(state["sent"]), avg, pm845)
+            gdn = find_newsdown(pm.get("rows") or {}, doc, alerts.code_news(cg), th, set(state["sent"]), avg, pm845)
         except Exception as e:                          # never at the cost of the gap-ups
             print(f"newsgap: no gap-downs: {e!r}", file=sys.stderr)
     many_dn = len(gdn) > 1 or any(x[2] for x in gdn)

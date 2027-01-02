@@ -425,7 +425,7 @@ def plays_of(rows, stocks, L, cfg, cal, gone, E):
 def gap_watch(D, cfg, last):
     """every liquid stock's levels for the gap-down heads-ups before and at the open (the user, Jan 1 2027: "i need early gp up
     (mirror for gapdowns),the one we get at 920 am ,and then othe oen we get at 931 am"): symbol -> [close, 50 EMA, 200 SMA, the
-    1-month lowest low, the 1-month lowest close, the 52-week high, ADR %, TradingView name]. Your Launches minimums: $10+,
+    1-month lowest low, the 1-month lowest close, the 52-week high, ADR %, TradingView name, the base low (the lowest low of 20 sessions)]. Your Launches minimums: $10+,
     700K+ shares and $20M+ a day, ADR 4%+"""
     Q, S, out = launch.LIQ, cfg["standard"], {}
     for s, bs in D["bars"].items():
@@ -439,7 +439,7 @@ def gap_watch(D, cfg, last):
             continue
         full = np.array([b[4] for b in bs], dtype=float)
         out[s] = [round(float(x), 2) for x in (c[-1], ema(full, 50)[-1])] + [round(float(full[-200:].mean()), 2) if full.size >= 200 else None] \
-            + [round(float(x), 2) for x in (lo[-21:].min(), c[-21:].min(), h[-252:].max(), adr)] + [run.tv_symbol(s, D.get("exchange", {}).get(s))]
+            + [round(float(x), 2) for x in (lo[-21:].min(), c[-21:].min(), h[-252:].max(), adr)] + [run.tv_symbol(s, D.get("exchange", {}).get(s)), round(float(lo[-20:].min()), 2)]
     return out
 
 

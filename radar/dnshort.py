@@ -64,6 +64,20 @@ def names(syms, n=12):
     return ", ".join(syms[:n]) + (f", +{len(syms) - n} more" if len(syms) > n else "")
 
 
+def tagged(items, n=12):
+    """a combined gap-down alert's title, as the gap-ups' NEWS GAPS: [(ticker, 1-month word)], under the 1-month low first, then under the
+    lowest close: "CRM BELOW 1M LOW, COIN BELOW 1M CLOSE, NOW" """
+    o = sorted(items, key=lambda x: {"BELOW 1M LOW": 0, "BELOW 1M CLOSE": 1}.get(x[1], 2))
+    return names([s + (" " + t if t.startswith("BELOW") else "") for s, t in o], n)
+
+
+def base_words(px, w, r):
+    """the base low broken or not, for every stock: the list's own short point, else the lowest low of 20 sessions"""
+    sp = (r or {}).get("short_point")
+    lv = sp or (w[8] if len(w) > 8 else None)
+    return ((" · on DOWNTREND" if r else "") + (f"{',' if r else ' ·'} {'short point' if sp else 'base low'} ${lv:.2f} " + ("broken" if px < lv else "not broken") if lv else ""))
+
+
 def m1_low(px, w):
     """(the title's 1-month word, its text): the gap-ups' ABOVE 1M HIGH / CLOSE, mirrored"""
     t = "BELOW 1M LOW" if px < w[3] else "BELOW 1M CLOSE" if px < w[4] else "ABOVE 1M"
@@ -122,7 +136,7 @@ def on_list(sym):
     return next((r for r in ROWS["rows"] if r["symbol"] == sym and watched(r)), None)
 
 
-def early(live, doc, now, sent, earn_from, news_of, own_news):
+def early(live, doc, now, sent, earn_from, news_of, own_news, rank=lambda sym: ""):
     """EARLY GAP DOWN, 9:31-9:34 every minute: radar/alerts.py find_early and find_early_lists, mirrored. A liquid stock (ROWS
     gap) opening 5%+ down: under its 50 EMA = an EP gap (10%+: a power-day gap); back under both the 50 EMA and the 200 SMA =
     a catalyst gap; still over its 50 EMA only with news of its own, or 8%+ down; a DOWNTREND name always when it trades under
@@ -149,13 +163,12 @@ def early(live, doc, now, sent, earn_from, news_of, own_news):
         earn = bool(ern and earn_from <= ern <= now.timestamp() + 3600)
         nk, ntx, ntag = (None, "", "") if earn else news_of(doc, sym)
         m1t, m1d = m1_low(op, w)
-        sp = r and r.get("short_point")
         out.append((f"{sym}:earlydn", f"{sym} EARLY GAP DOWN {gap:+.1f}%: {what}" + (" on earnings" if earn else " on news" if nk == "own" else
                     " (sector news, no earnings)" if nk == "sector" else " (no news found)") + f" · OPENED {m1t}",
                     f"gap {gap:+.1f}% · ${price:.2f} ({chg:+.1f}%)" + (f" · {'news' if nk == 'own' else 'sector news'}{ntag}: {ntx}" if nk else "")
                     + (f" · was over its {' & '.join(was)}, now under" if was and both else f" · {'under' if under else 'over'} its 50 EMA ${e50:.2f}")
-                    + (" · on DOWNTREND" + (f", short point ${sp:.2f} " + ("broken" if price < sp else "not broken") if sp else "") if r else "")
-                    + f" · {m1d}" + (f" · vol {rv:.1f}x so far (rough: the opening auction)" if rv else "")
+                    + (f" · {'under' if price < s200 else 'over'} its 200 SMA ${s200:.2f}" if s200 and not (was and both) else "")
+                    + base_words(price, w, r) + rank(sym) + f" · {m1d}" + (f" · vol {rv:.1f}x so far (rough: the opening auction)" if rv else "")
                     + " · a heads-up only: its SHORT alerts follow if it meets them", "default", w[7], gap))
     out.sort(key=lambda a: a[5])
     return [a[:5] for a in out]

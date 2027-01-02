@@ -6341,6 +6341,18 @@ defCalc('industry_perf', {
     const t = String(body || ''), rs = /· RS (\d+)/.exec(t), tg = /· (top leader|leader|follower|laggard) in it/.exec(t), th = /theme (★ Top |Strong )?([^#·]+?) #(\d+)\/\d+/.exec(t);
     return (rs ? ', R S ' + rs[1] : '') + (tg ? ', ' + tg[1] : '') + (th ? ', ' + (th[1] ? (th[1].includes('Top') ? 'top ' : 'strong ') : '') + 'theme ' + th[2].trim().replace(/&/g, 'and') + ', number ' + th[3] : '');
   };
+  /* several gap-downs in one alert, as the gap-ups' voice (the user, Jan 1 2027: "add misssitong parts"): "News gaps down. Below 1 month
+     low: C R M, N O W. Below 1 month close: C O I N. 2 others" */
+  const downSay = (head, list, low) => {
+    const G = { LOW: [], CLOSE: [] }; let n = 0;
+    String(list).split(', ').forEach((x) => { const m = /^\+(\d+) more$/.exec(x), t = /^(\S+) BELOW 1M (LOW|CLOSE)$/.exec(x); if (m) n += Number(m[1]); else if (t) G[t[2]].push(t[1].split('').join(' ')); else n += 1; });
+    const p = [head];
+    if (G.LOW.length) p.push('Below 1 month low: ' + G.LOW.join(', '));
+    if (G.CLOSE.length) p.push('Below 1 month close: ' + G.CLOSE.join(', '));
+    if (n) p.push(n + (G.LOW.length || G.CLOSE.length ? n === 1 ? ' other' : ' others' : n === 1 ? ' stock' : ' stocks') + ', over the 1 month levels');
+    if (low) p.push(low + ' low priority');
+    return p.join('. ');
+  };
   const newsGapSay = (b) => {
     /* several in one scan: one alert that names them all (the user: "all at once ... no need one by one") */
     const bm = /^NEWS GAPS \((\d+)\): (.+?)(?: \+ (\d+) low priority)?$/.exec(String(b.title || ''));
@@ -6360,7 +6372,7 @@ defCalc('industry_perf', {
     }
     /* the gap-downs (the user, Jan 1 2027): "News gaps down, 3: C R M, N O W, H U B S"; "News gap down, C R M, down 8.1 percent, below 1 month low" */
     const dm = /^(LOW-PRIORITY )?NEWS GAPS DOWN \((\d+)\): (.+?)(?: \+ (\d+) low priority)?$/.exec(String(b.title || ''));
-    if (dm) return (dm[1] ? 'Low priority news gaps down, ' : 'News gaps down, ') + dm[2] + ': ' + dm[3].split(', ').filter((x) => !/more$/.test(x)).slice(0, 8).map((x) => x.split('').join(' ')).join(', ') + (dm[4] ? '. ' + dm[4] + ' low priority' : '');
+    if (dm) return dm[1] ? 'Low priority news gaps down, ' + dm[2] : downSay('News gaps down', dm[3], dm[4]);
     const ds = / GAP DOWN -?([\d.]+)% pre-market/.exec(String(b.title || ''));
     if (ds && !/READ-THROUGH/.test(b.title)) return (/, NO NEWS/.test(b.title) ? 'Gap down, no news' : / SECTOR NEWS/.test(b.title) ? 'Sector news gap down' : 'News gap down') + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + ', down ' + ds[1] + ' percent' + m1Say(b.title);
     const none = /, NO NEWS$/.test(String(b.title || ''));
@@ -6489,7 +6501,7 @@ defCalc('industry_perf', {
     if (/^MORNING BREAKOUTS \(/.test(b.title)) { const m = /\((\d+)\)/.exec(b.title); return 'Morning breakouts, ' + (m ? m[1] : 'several') + ' stocks'; }   /* the batch (the user, Nov 9 2026) */
     { const tt = String(b.title || ''), sp = b.sym ? ', ' + b.sym.split('').join(' ') : '';       /* "Parabolic short, C A R, opening low broken" (Nov 28 2026) */
       /* the job's DOWNTREND shorts (radar/dnshort.py): "Downtrend short, C R M, 21 E M A and resistance, bounce failed" */
-      { const m = /^EARLY GAPS DOWN \((\d+)\): (.+)$/.exec(tt); if (m) return 'Early gaps down, ' + m[1] + ': ' + m[2].split(', ').filter((x) => !/more$/.test(x)).slice(0, 8).map((x) => x.split('').join(' ')).join(', '); }
+      { const m = /^EARLY GAPS DOWN \((\d+)\): (.+)$/.exec(tt); if (m) return downSay('Early gaps down', m[2]); }
       { const m = / EARLY GAP DOWN -?([\d.]+)%/.exec(tt); if (m) return 'Early gap down' + sp + ', ' + m[1] + ' percent' + m1Say(tt); }
       { const m = / DOWNTREND SHORT( READY)? - ([^$]+?)(?: \$[\d.,]+)?$/.exec(tt);
         if (m) return 'Downtrend short' + (m[1] ? ', ready' : '') + sp + ', ' + m[2].toLowerCase().replace(/\bema\b/g, 'E M A').replace(/ \+ /g, ' and ') + (!m[1] && /(EMA|GAP ZONE|RESISTANCE)$/.test(m[2]) ? ', bounce failed' : ''); }
@@ -6867,6 +6879,8 @@ defCalc('industry_perf', {
         if (BELLS) BELLS.push(b); else announce([b]);
       });
       flash(String(key).split(':')[0]);
+    } else if (/^summary:earlydn|:earlydn$/.test(String(key))) {      /* EARLY GAP DOWN: the heads-up's soft tick and the voice, the pop-up fades; quiet when 👀 is muted */
+      if (!MUTED.has('h')) safe('Sounds', () => { const b = { box: 'h', title: String(title || ''), sym: sum ? '' : tickerOfTitle(title), say: '', body: String(body || ''), key: String(key) }; if (BELLS) BELLS.push(b); else announce([b]); });
     } else if (!quiet && !sum) readyBell(title, body, key);
 
   };
@@ -7564,7 +7578,7 @@ defCalc('industry_perf', {
         const nwI = pick.findIndex((x) => /^((sector )?news( \(8:45\))?: |NO NEWS)/.test(x)), thI = pick.findIndex((x) => /^same theme /.test(x));
         const d0 = h('div', 'al-why');
         if (nwI >= 0) d0.append(h('div', '', pick[nwI].replace(/^news( \(8:45\))?: /, '').replace(/^sector news/, 'Sector news') + (pick[nwI + 1] && /^code (news|grade) /.test(pick[nwI + 1]) ? ' · ' + pick[nwI + 1] : '')));
-        if (thI >= 0) d0.append(h('div', 'al-weak', pick.slice(thI).filter((x) => /^(same theme |up \d)/.test(x)).join(' · ')));
+        if (thI >= 0) d0.append(h('div', 'al-weak', pick.slice(thI).filter((x) => /^(same theme |up \d|down \d)/.test(x)).join(' · ')));
         const rtS = pick.find((x) => /^read-through, /.test(x));     /* its news read through to other themes (radar/readthrough.py) */
         const nrS = pick.find((x) => /^news read: /.test(x));        /* what the news is (radar/newsread.py) */
         if (nrS) d0.append(h('div', 'al-weak', 'What the news is: ' + nrS.replace(/^news read: /, '')));
