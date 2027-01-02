@@ -87,12 +87,12 @@ alone.
   81b5343): the short side.** Charts are turned upside down (a price p = K / p) and read by the buys' own code.
   1. Watchlist > **SHORTS** (setups/downtrend.json, scanner/downtrend.py, a step of the evening scan): the mirror of TREND;
      sub-lists GAP DOWN, GAP DOWN BASE, DOWN DAY, 50 EMA LOST, DOWN MOMENTUM. The x = picks.json removed_down.
-  2. Alerts > Short: **EP / Gap** and **Patterns** (docs/index.html SHORT_T). READY lines in Heads-ups, SHORT in the Shorts box.
-  3. radar/dnshort.py (from alerts.py, --down): bounce fails at the 10 / 21 / 50 EMA and the gap zone, only the mirrored EP / GOB
+  2. (Replaced by part 3: the shorts are out of the buy side's alerts and boxes.)
+  3. radar/dnshort.py (run by radar/shorts.py since part 3): bounce fails at the 10 / 21 / 50 EMA and the gap zone, only the mirrored EP / GOB
      names (row epm; the 50 EMA is an addition, no buy of this kind exists); resistance zone, bear flag, flat bottom,
      descending triangle (3rd touch a heads-up) and the drop out of the consolidation, every DOWNTREND name. Keys dnr... =
-     READY, dns... = SHORT; the base low's break is the page's own alert (dnt). The portal only, no phone.
-  4. **NEWS GAP DOWN** 9:20 (newsgap.py find_newsdown, key newsdn) and **EARLY GAP DOWN** 9:31-9:34 (dnshort.early, key earlydn): any liquid
+     READY, dns... = SHORT. The portal only, no phone.
+  4. **NEWS GAP DOWN** 9:20 (shorts.py find_newsdown, key newsdn) and **EARLY GAP DOWN** 9:31-9:34 (dnshort.early, key earlydn): any liquid
      4%+ ADR stock; phone and portal, several in one check = one alert.
 - **LIVE, part 2 (the user: "My main thing is to have ep/gap mirror starts day where we catch new downtrend days...and watch them
   after those and our short/sell points", "Add step 1 and 4..i dont really use portla for trad emanagement", "Go live"; Fri Jan 1
@@ -110,7 +110,22 @@ alone.
   Watchlist views and the log the same in a browser. **Not run**: a live session, --regress (no buy code changed), the 2-year check.
 - **Told to the user**: BLLN Dec 21 (an early example) gives no alert, it is no EP / GOB mirror name; biotech counts here, the EP
   pullback buys leave it out; a short whose candle closed 30+ minutes ago is not sent.
-- lists_only leaves the GOB rows without their Resistance column (the Launches step fills it): put back by hand, both times (part 2 too).
+- **LIVE, part 3 (the user: "Fix all of them what you misisng ,i dont want you mess antyhing in this current alert and alert boxes..i
+  thought you are creating new tabs for alert for short,and their tabs", "Go live"; Fri Jan 1 2027 about 10:15 PM ET; main d8e2143,
+  then scanner.yml lists_only=1, 30e2565): the SHORT SIDE APART.** The rule from now on: nothing short goes into the buy side's
+  alerts, boxes, voice or files.
+  7. Alerts tab: **Buy alerts | Short alerts**. Buy = the page as it was before any shorts. Short = its own sub-tabs (Start day, EP /
+     Gap, Patterns), boxes, mute buttons, pop-ups and voice (docs/index.html, "SHORT ALERTS": SH_BOXES, runShorts, drawShorts).
+  8. Its own job **radar/shorts.py** (day.py shorts_once, after the buy side's has sent and published; its own quotes, fast.py
+     --shorts) and record, radar-data **shorts.json**. alerts.py and newsgap.py hold no short code any more.
+  9. New, the gap day itself (dnshort.gapday): GAP DOWN OUT OF BASE and its 3-minute low (dnsgb, dnsg3), POWER DOWN DAY / EPISODIC
+     PIVOT DOWN (dnspw, dnsep), GAP DAY RETEST (dnrgd, dnsgd); the base low moved to the job and waits for the 5-minute
+     opening range low (dnsbl); several pattern shorts in one check = one pop-up. The gap-down alerts got the gap-ups' words:
+     the 1-month word a ticker, RS / theme / rank, base low, 5% and 3-5% theme split. EARNINGS BREAKDOWN shows in both views.
+  Checked: before the shorts against the live page: every tab and every alert filter the same text but the SHORTS button and the two
+  new buttons; a played morning: the same buy pop-ups, voice and log. Replay Dec 3-31: 31 EP / power down alerts on 23 stock-days,
+  20 closed lower than the alert, -1.8% on average (one month, no costs: no proof).
+- lists_only leaves the GOB rows without their Resistance column (the Launches step fills it): put back by hand, each time (parts 2 and 3 too).
 - **Open / first to check**: Mon Jan 4 2027: the 9:20 and 9:31 gap-down alerts, the first START DAY DOWN / READY / SHORT, the voice lines, the run time
   with up to 60 more charts a check. **Offered, no answer**: hide under $10 (23 of 270) and ADR under 4% (90 of 270), 1x+ volume on
   base low breaks, a "Bounce short at" column, a 3:45 PM resistance short, the shorts on the phone. **Test only**: nothing.
