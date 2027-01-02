@@ -159,7 +159,7 @@ def row_of(name, sym, st, e, d, P):
     st_, td, tr = trend_info(R)
     pf = lambda n: f(100 * (R["c"][i] / R["c"][i - n] - 1), 0) if i >= n else None     # noqa: E731
     sec = "DOWN MOMENTUM" if name == "2-POOL" and e.get("section") == "Momentum" else SECTION[name]
-    return dict(symbol=sym, tv=x["tv"], close=f(R["c"][i]), chg_pct=f(100 * (R["c"][i] / R["c"][i - 1] - 1), 1),
+    return dict(symbol=sym, tv=x["tv"], grade=x["grade"], entries={q: back(v) for q, v in (x["entries"] or {}).items()}, close=f(R["c"][i]), chg_pct=f(100 * (R["c"][i] / R["c"][i - 1] - 1), 1),
                 pattern=NAMES.get(x["pattern"], x["pattern"]), short_point=sp,
                 to_short_point_pct=None if sp is None else f(100 * (sp / R["c"][i] - 1), 1),
                 base_bars=x["base_bars"], adr_pct=x["adr_pct"], rel_vol=x["rel_vol"], dollar_vol_30d_m=x["dollar_vol_30d_m"],
@@ -193,6 +193,60 @@ def lists_at(stocks, cfg, cal, last):
     for d in [x for x in cal if x <= last][-DAYS:]:
         run.step(state, d, stocks, cfg, cal, state["log"])
     return dict({n: state["lists"][n] for n in ORDER if n != run.GB}, **{run.GB: state.get("gap_base") or {}}), state["log"]
+
+
+def day_of(st, k):
+    """how a gap-down day ended, for the EP/GAP DOWN tags and boxes (run.py ep_day, mirrored, in the real prices): FADED = closed over its
+    open, or in the top half of its range; the lowest close and the lowest low of the 21 sessions before it; its 200 SMA that day"""
+    o, h, lo, c = (float(st.R[x][k]) for x in "ohlc")
+    a, s2 = max(0, k - 21), float(st.R["s200"][k])
+    pos = (c - lo) / (h - lo) if h > lo else 0.0
+    return dict(open=round(o, 2), close=round(c, 2), high=round(h, 2), low=round(lo, 2), range_pos=round(pos, 2), close_low_21=round(float(st.R["c"][a:k].min()), 2),
+                low_21=round(float(st.R["l"][a:k].min()), 2), sma200=None if np.isnan(s2) else round(s2, 2), faded=bool(c > o or pos > 0.5), over_21d=bool(c >= st.R["c"][a:k].min()))
+
+
+def nums_of(st, k):
+    """a day's own numbers, for the columns and the boxes of START DAYS DOWN and DOWN DAY: its move, gap, volume, close, the close against the
+    lowest close of the 21 sessions before it and the 200 SMA, how far under the 52-week high, how many sessions' lowest close, its ADR"""
+    c, o, h52, s2 = st.R["c"], st.R["o"], float(st.R["h"][max(0, k - 251):k + 1].max()), float(st.R["s200"][k])
+    pc = lambda a, b, n=1: None if not b or np.isnan(b) else round(float(100 * (a / b - 1)), n)       # noqa: E731
+    return dict(chg=pc(c[k], c[k - 1]), gap=pc(o[k], c[k - 1]), rv=round(float(st.relvol[k]), 1), close=round(float(c[k]), 2), vs_lc21=pc(c[k], c[max(0, k - 21):k].min()),
+                vs200=pc(c[k], s2, 0), under_h52=round(float(100 * (1 - c[k] / h52)), 1), lc_days=st.hc_days(k), adr=round(float(st.adr[k]), 1))
+
+
+def lists_of(st, L, sym):
+    """row["on"]: every mirrored list the stock is on, each with its OWN day and reason (the user, Jan 2 2027: "its not really mirror of ep/gap
+    one.. it has to show its added dates and etc..it has to be mirror. ep/gap wl+start day")"""
+    on = {}
+    for n, key in (("1-EP/GAP", "EP"), (run.GB, "GOB"), ("1-UPDAY", "DAY"), ("2-POOL", "POOL")):
+        e = L[n].get(sym)
+        if not e:
+            continue
+        x, k = dict(added=e["added"], why=why_of(n, st, e)), st.pos.get(e["added"])
+        if key in ("EP", "GOB") and k:
+            x["day"] = day_of(st, k)
+        elif key == "DAY" and k:
+            x.update(nums_of(st, k))
+        elif key == "POOL":
+            x["section"] = "DOWN MOMENTUM" if e.get("section") == "Momentum" else "50 EMA LOST"
+        on[key] = x
+    full = dict(on)                                      # what the alerts go by: a row hidden on one list keeps its shorts
+    if "EP" in on:                                       # as the buy side: a stock on 1-EP/GAP is not shown on 1-UPDAY or GOB (run.py write_outputs)
+        on.pop("DAY", None)
+        on.pop("GOB", None)
+    if "GOB" in on and st.adr[-1] < launch.adr_lim(st, "gob_min_adr"):       # GOB shows a stock only while its ADR is 4%+ (a $1T+ company 3.5%+)
+        on.pop("GOB")
+    return on, full
+
+
+LIST_NAME = {"GAP DOWN": "EP/GAP DOWN", "50 EMA LOST": "POOL DOWN"}      # a SETUPS name's source, by the short lists' names
+
+
+def supports_of(a):
+    """the Resistance column mirrored: the levels underneath a short still has to break, each a range, nearest first: [label, low, high, ...]
+    (launch.py resistance on the upside-down chart: the 1- to 52-week lows; "bs" = a broken resistance, now support)"""
+    k = a.st.k
+    return [[x[0], round(k / x[1], 2), round(k / x[2], 2), *x[3:]] for x in launch.resistance(a, a.st.c.size - 1)]
 
 
 STACKED = ("Down", "Turn down", "Rejected", "Resting")
@@ -395,16 +449,25 @@ def setups_of(A, L, last, prev):
     return out
 
 
+def left_on(r, gone):
+    """the lists a row is still on after your x's: gone = {"ALL": {symbol: day}} (TREND DOWN's x: off everything until a newer day) and {list:
+    {symbol: day}} (one list's x: off it until a newer day there)"""
+    s, al = r["symbol"], gone.get("ALL") or {}
+    if s in al and r["last_in"] <= al[s]:
+        return set()
+    return {k for k, x in dict(r["full"], **r["on"]).items() if not (s in (gone.get(k) or {}) and (x["added"] or "") <= gone[k][s])}
+
+
 def plays_of(rows, stocks, L, cfg, cal, gone, E):
     """row["pl"] of every stacked-down row (not the ones you took off with the x): tomorrow's short points"""
-    rows = [r for r in rows if (r["trend"] in STACKED or r.get("sd") or r.get("s3")) and not (r["symbol"] in gone and r["last_in"] <= gone[r["symbol"]])]
+    rows = [r for r in rows if (r["trend"] in STACKED or r.get("sd") or r.get("s3")) and left_on(r, gone)]
     A = {r["symbol"]: E.get(r["symbol"]) or arr(stocks[r["symbol"]], stocks[r["symbol"]].dates[0] > cal[5]) for r in rows}
     mine, ep = gap_plays(A, L, cal)
     for r in rows:
         s, a = r["symbol"], A[r["symbol"]]
         i, pl = a.st.c.size - 1, {}
         try:
-            if s in mine and r["trend"] in STACKED:
+            if s in mine and r["trend"] in STACKED and left_on(r, gone) & {"EP", "GOB"}:
                 r["epm"] = True                                       # a mirrored EP / GOB name
                 g, n0 = gap_of(a, ep[s]) if s in ep else (dict(ep=mine[s]), 1)
                 j = a.st.pos.get(g["ep"])
@@ -492,6 +555,7 @@ def make(D, cfg, last=None, gone=None, prev=()):
                 continue
             rows.append(r)
         r = by[s]
+        r.setdefault("on", {})
         if s in sd:
             k, R = sd[s], st.R
             r["lists"].append("START DAYS")
@@ -502,8 +566,25 @@ def make(D, cfg, last=None, gone=None, prev=()):
             r["lists"].append("SETUPS")
             r["s3"] = s3[s]
     for r in rows:
+        s, st = r["symbol"], stocks[r["symbol"]]
+        r["on"], r["full"] = lists_of(st, {n: ({} if n == "2-POOL" and r["close"] < cfg["standard"]["min_price"] else L[n]) for n in ORDER}, s)
+        if s in sd:
+            a, k = E[s], sd[s]
+            r["on"]["START"] = dict(nums_of(st, k), added=st.dates[k], why=r["sd"]["why"], rv=r["sd"]["rv"], under50=bool(st.R["c"][k] < st.R["e50"][k]),
+                                    **({"reclaim": True} if a.reclaim_start(k) and not a.start_day(k) else {}), **({"waited": True} if a.waited_start(k) and not a.start_day(k) else {}))
+        if s in s3:
+            x = s3[s]
+            src = "START DAYS DOWN" if x["src"] == "START DAYS" else LIST_NAME.get(x["src"], x["src"])
+            r["on"]["SETUPS"] = dict(x, added=x["since"], src=src, why=x["setup"] + (f" {x['level']:.2f}" + (f", {x['away']:.1f} ADR away" if x["sec"] != "Triggered today" else "") if x["level"] else "")
+                                     + f" (from {src} {x['since']})")
+        try:
+            r["support"] = supports_of(E.get(s) or arr(st, st.dates[0] > cal[5]))
+        except Exception as ex:
+            print("downtrend support:", s, repr(ex))
         r["last_in"] = max(r["added"] or "", (r.get("sd") or {}).get("day") or "")      # your x holds until a newer one
     plays_of(rows, stocks, L, cfg, cal, gone or {}, E)
+    for r in rows:
+        r.pop("full")
     return dict(date=last, made_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                 counts={n: len(L[n]) for n in ORDER}, rows=rows, gap=gap_watch(D, cfg, last), sw=sw), stocks
 
@@ -517,7 +598,8 @@ def main():
     cfg = json.load(open(os.path.join(HERE, "settings.json")))
     cfg["upday_rule"] = run.upday_rule_of(os.path.join(run.OUT, "picks.json"))      # your 1-UPDAY numbers, mirrored
     try:
-        gone = {s: v.get("added") or "" for s, v in (json.load(open(os.path.join(run.OUT, "picks.json"))).get("removed_down") or {}).items()}
+        pk = json.load(open(os.path.join(run.OUT, "picks.json")))
+        gone = {n: {s: v.get("added") or "" for s, v in x.items()} for n, x in dict(pk.get("removed_shorts") or {}, ALL=pk.get("removed_down") or {}).items()}
     except Exception:
         gone = {}
     try:                                                 # yesterday's SETUPS: a name on the list stays on 3-SETUPS' looser numbers
