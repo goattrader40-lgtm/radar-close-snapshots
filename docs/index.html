@@ -5024,7 +5024,8 @@ defCalc('industry_perf', {
   let DND = null, DNat = 0, DNbusy = false, DNerr = false;
   const DN_N = { Down: 5, 'Turn down': 4, Rejected: 3, Resting: 2 };
   const DN_CLS = { Down: 'd-down', 'Turn down': 't-neg', Rejected: 'd-rej', Resting: 't-rest' };
-  const DN_SECS = ['GAP DOWN', 'GAP DOWN BASE', 'DOWN DAY', '50 EMA LOST', 'DOWN MOMENTUM'];
+  const DN_OWN = ['START DAYS', 'SETUPS'];      /* START DAYS and 3-SETUPS mirrored (Jan 1 2027): every name of theirs, stacked down yet or not */
+  const DN_SECS = ['START DAYS', 'SETUPS', 'GAP DOWN', 'GAP DOWN BASE', 'DOWN DAY', '50 EMA LOST', 'DOWN MOMENTUM'];
   const DNVK = 'radar-downtrend-view', DNGONE = 'radar-downtrend-removed';
   const dnOn = (r, x) => (r.lists || [r.section]).includes(x);      /* a stock shows in every sub-list it is on */
   const dnLoad = () => {
@@ -5051,15 +5052,16 @@ defCalc('industry_perf', {
     const st = p > E21 || !(E10 < E21 && E21 < E50 && E50 < t[3]) ? '' : c > t[2] ? 'Rejected' : E5 < E10 && t[0] >= t[1] ? 'Turn down' : E10 < t[1] && E21 < t[2] ? 'Down' : 'Resting';
     return { st, d: st === r.trend ? r.trend_days + 1 : 1, early: !st && early(E, t[3], p), live: true, t: E.concat([t[3]]), p };
   };
-  const dnAll = () => { const g = dnGone(); return ((DND && DND.rows) || []).filter((r) => !(g[r.symbol] !== undefined && (r.added || '') <= g[r.symbol])); };
+  const dnIn = (r) => r.last_in || r.added || '';      /* the newest day that put it on SHORTS: your x holds until a newer one */
+  const dnAll = () => { const g = dnGone(); return ((DND && DND.rows) || []).filter((r) => !(g[r.symbol] !== undefined && dnIn(r) <= g[r.symbol])); };
   const dnRows = (view) => { const v = view || dnView(); return dnAll().filter((r) => { const x = dnOf(r); return !!x && ((v.full && !!DN_N[x.st]) || (v.early && x.early)); }); };
   const removeDown = async (r, btn) => {
     btn.disabled = true; btn.textContent = 'Removing…';
     try {
-      if (await savePick(r.symbol, pickedNow().has(r.symbol), { removeDown: r.added || '', keepPick: true })) {
+      if (await savePick(r.symbol, pickedNow().has(r.symbol), { removeDown: dnIn(r), keepPick: true })) {
         let g = {}; try { g = JSON.parse(localStorage.getItem(DNGONE) || '{}') || {}; } catch (e) { /* private window */ }
-        g[r.symbol] = r.added || ''; try { localStorage.setItem(DNGONE, JSON.stringify(g)); } catch (e) { /* private window */ }
-        toast(r.symbol + ' removed from DOWNTREND on every device: it comes back only on a new down day, gap down or 50 EMA loss.');
+        g[r.symbol] = dnIn(r); try { localStorage.setItem(DNGONE, JSON.stringify(g)); } catch (e) { /* private window */ }
+        toast(r.symbol + ' removed from DOWNTREND on every device: it comes back only on a new start day, down day, gap down or 50 EMA loss.');
       }
     } catch (e) { toast('Not saved: ' + e.message + '.'); }
     draw();
@@ -5072,45 +5074,49 @@ defCalc('industry_perf', {
     const out = [];
     dnAll().forEach((r) => {
       if (r.pl && r.pl.bf && r.pl.bf.s === 'ready' && r.short_point && Math.abs(r.pl.bf.level / r.short_point - 1) < 0.005) return;      /* the same level as its bear flag: the job's BEAR FLAG alert has it */
-      if (!DN_N[r.trend] || !r.short_point || !(r.close > r.short_point)) return;
+      if (!(DN_N[r.trend] || r.sd) || !r.short_point || !(r.close > r.short_point)) return;
       const q = LIVE.rows[r.symbol]; if (!q || !q[0] || q[4] === null || q[4] === undefined || !(q[0] < r.short_point)) return;
-      if (r.sma200 && !(q[0] < r.sma200)) return;
+      if (r.sma200 && !r.sd && !(q[0] < r.sma200)) return;      /* a START DAYS name can still be over its 200 SMA */
       if (r.high_52w && !(q[0] <= r.high_52w / 1.3)) return;
       out.push([r.symbol + ':dnt', r.symbol + ' DOWNTREND SHORT' + (r.pattern ? ' (' + r.pattern + ')' : ''),
-        fPrice(q[0]) + ' under ' + fPrice(r.short_point) + ' · ' + (q[1] > 0 ? '+' : '') + Number(q[1]).toFixed(1) + '% · vol ' + q[4].toFixed(1) + '× for the time of day · Trend ' + r.trend + ' ' + r.trend_days + 'd at the last close · ' + r.why, r.tv || r.symbol]);
+        fPrice(q[0]) + ' under ' + fPrice(r.short_point) + ' · ' + (q[1] > 0 ? '+' : '') + Number(q[1]).toFixed(1) + '% · vol ' + q[4].toFixed(1) + '× for the time of day' + (r.sd && !DN_N[r.trend] ? ' · start day down' : ' · Trend ' + r.trend + ' ' + r.trend_days + 'd at the last close') + ' · ' + r.why, r.tv || r.symbol]);
     });
     return out;
   };
-  const DN_KW = { dnt: 'base low', dns10: '10 EMA', dns21: '21 EMA', dns50: '50 EMA', dnsgr: 'gap zone', dnsrz: 'resistance', dnsbf: 'bear flag', dnsft: 'flat bottom', dnstri: 'triangle', dnspop: 'drop' };
+  const DN_KW = { dnt: 'base low', dns10: '10 EMA', dns21: '21 EMA', dns50: '50 EMA', dnsgr: 'gap zone', dnsrz: 'resistance', dnsbf: 'bear flag', dnsft: 'flat bottom', dnstri: 'triangle', dnspop: 'drop', dnss3: 'setup' };
   const drawDown = (symMap, lq) => {
     dnLoad();
     const T = $('#dn-table'), tb = T.querySelector('tbody'), v = dnView(); tb.replaceChildren();
     $('#dn-full').checked = v.full; $('#dn-early').checked = v.early;
     $('#dn-full-n').textContent = DND ? '(' + dnRows({ full: true, early: false }).length + ')' : '';
     $('#dn-early-n').textContent = DND ? '(' + dnRows({ full: false, early: true }).length + ')' : '';
-    const rsAll = ldocRS(), all = dnRows(v), sel = $('#dn-sec');
-    sel.replaceChildren(...[['', 'All', all.length]].concat(DN_SECS.map((x) => [x, x, all.filter((r) => dnOn(r, x)).length])).map(([k, t, n]) => { const b = h('button', '', t + ' ' + n); b.type = 'button'; b.dataset.v = k; b.setAttribute('aria-pressed', String(k === (S.dnsec || ''))); return b; }));
+    const own = (x) => dnAll().filter((r) => dnOn(r, x) && dnOf(r)), rsAll = ldocRS(), all = dnRows(v), SDV = S.dnsec === 'START DAYS', S3V = S.dnsec === 'SETUPS', sel = $('#dn-sec');
+    sel.replaceChildren(...[['', 'All', all.length]].concat(DN_SECS.map((x) => [x, x, (DN_OWN.includes(x) ? own(x) : all.filter((r) => dnOn(r, x))).length])).map(([k, t, n]) => { const b = h('button', '', t + ' ' + n); b.type = 'button'; b.dataset.v = k; b.setAttribute('aria-pressed', String(k === (S.dnsec || ''))); return b; }));
     const fired = new Map(), pl = loadDay('plost', '{}');
     loadDay('log', '[]').forEach((x) => { const m = /^🔔 (\d+:\d\d [AP]M)[^]*\u2063..([A-Z0-9.\-]+):(dnt|dns\w+)$/.exec(x); if (m && !fired.has(m[2])) fired.set(m[2], [m[1], m[3]]); });      /* the newest short of the day */
     const jl = (SRV && SRV.date === todayNY() && SRV.lost) || {};
-    const rows = all.filter((r) => (!S.dnsec || dnOn(r, S.dnsec)) && (!lq || r.symbol.includes(lq))).map((r) => {
+    const base = SDV || S3V ? own(S.dnsec) : all.filter((r) => !S.dnsec || dnOn(r, S.dnsec));
+    const rows = base.filter((r) => (!lq || r.symbol.includes(lq))).map((r) => {
       const m = symMap.get(r.symbol), x = dnOf(r), price = m && num(m.price) !== null ? num(m.price) : num(r.close), g = grBest(r.symbol), f = (e) => (price && e ? r2((price / e - 1) * 100) : null);
-      return Object.assign({}, r, { x, price, gr: g, grank: g ? g.pct : null, rs: rsAll[r.symbol] ?? null, trend_n: x.early ? 1500 : DN_N[x.st] * 1000 + Math.min(x.d || 0, 999), sp: num(r.short_point),
+      /* START DAYS: its day, why and how far since; SETUPS: its section, setup and its own short point */
+      if (SDV) r = Object.assign({}, r, { added: r.sd.day, why: r.sd.why, sect: p1(price ? r2((price / r.sd.close - 1) * 100) : r.sd.since, true) + ' since ' + fDate(r.sd.day).replace(/, \d{4}$/, ''), ordk: r.sd.day });
+      if (S3V) r = Object.assign({}, r, { short_point: r.s3.level, pattern: r.s3.setup, sect: r.s3.sec, ordk: ({ 'Triggered today': 3, Ready: 2 }[r.s3.sec] || 1) * 1000 - Math.abs(r.s3.away === null ? 99 : r.s3.away) });
+      return Object.assign({}, r, { x, price, gr: g, grank: g ? g.pct : null, rs: rsAll[r.symbol] ?? null, trend_n: x.early ? 1500 : (DN_N[x.st] || 0) * 1000 + Math.min(x.d || 0, 999), sp: num(r.short_point),
         away: num(r.short_point) && price ? r2((num(r.short_point) / price - 1) * 100) : null, chg_1d: m ? m.chg_1d : r.chg_pct, rel_vol: m ? m.rel_vol : r.rel_vol, themes: m ? m.themes : '', vs21: f(x.t[2]), vs50: f(x.t[3]) });
     });
-    sortRows(T, rows, { key: 'trend_n', dir: -1 }, ['symbol', 'section', 'pattern', 'why', 'added'], '');
+    sortRows(T, rows, { key: SDV || S3V ? 'ordk' : 'trend_n', dir: -1 }, ['symbol', 'section', 'pattern', 'why', 'added'].concat(SDV ? ['ordk'] : []), '');
     S.dnShown = rows;
     $('#dn-time').textContent = DND ? 'Scan of the ' + fDate(DND.date) + ' close' : '—';
-    $('#dn-note').textContent = !DND ? (DNerr ? 'No data yet: the evening scan writes it after the close.' : 'Loading…') : rows.length + ' of ' + all.length + ' names in DOWNTREND. The short: a break of the 5-minute opening range low, the stop over the day\'s high. Check the borrow before the open.';
+    $('#dn-note').textContent = !DND ? (DNerr ? 'No data yet: the evening scan writes it after the close.' : 'Loading…') : rows.length + ' of ' + base.length + ' names in SHORTS' + (S.dnsec ? ' > ' + S.dnsec : '') + (SDV ? ', the newest first: the strong day down through the 21 EMA after an uptrend, until the start fails' : S3V ? ': Triggered today, Ready (near its short point), Setting up' : '') + '. The short: a break of the 5-minute opening range low, the stop over the day\'s high. Check the borrow before the open.';
     if (DND && !rows.length) noRows(tb, 21, 'No names in this list' + (lq || S.dnsec ? ' match.' : ' right now.'));
     rows.forEach((r) => {
       const tr = h('tr'), key = tkCell(r.symbol, r.tv), rm = h('button', 'tgr-lite tgr-follow', '✕'), x = r.x;
       rm.type = 'button'; rm.title = 'Remove ' + r.symbol + ' from DOWNTREND (it comes back only on a new down day, gap down or 50 EMA loss)'; rm.setAttribute('aria-label', rm.title);
       rm.addEventListener('click', () => { if (confirm('Remove ' + r.symbol + ' from DOWNTREND?')) removeDown(r, rm); }); key.append(rm);
-      const td = h('td', 'nw'); td.append(h('span', 'tr-pill ' + (x.early ? 'd-early' : DN_CLS[x.st]), x.early ? 'Early' : x.st + ' ' + x.d + 'd'));
+      const td = h('td', 'nw'); td.append(h('span', 'tr-pill ' + (x.early ? 'd-early' : DN_CLS[x.st] || 't-rest'), x.early ? 'Early' : x.st ? x.st + ' ' + x.d + 'd' : 'Not stacked yet'));
       td.title = (x.live ? 'Live' : 'Last close') + ': price ' + fPrice(x.p) + ['5', '10', '21', '50'].map((n, i) => ' · ' + n + ' EMA ' + Number(x.t[i]).toFixed(2)).join('');
       const [at, fk] = fired.get(r.symbol) || [], lost = at && (fk === 'dnt' ? pl : jl)[r.symbol + ':' + fk];
-      tr.append(key, h('td', 'nw' + (at && !lost ? ' tgr-dn' : ''), at ? (lost ? '↑ Short ' + at + ', out' : '🔔 Short ' + at + ' · ' + DN_KW[fk]) : r.section), grStockCell(r.gr, r.symbol, false), h('td', 'num', num(r.rs) === null ? '—' : String(r.rs)), td,
+      tr.append(key, h('td', 'nw' + (at && !lost ? ' tgr-dn' : ''), at ? (lost ? '↑ Short ' + at + ', out' : '🔔 Short ' + at + ' · ' + DN_KW[fk]) : r.sect || r.section), grStockCell(r.gr, r.symbol, false), h('td', 'num', num(r.rs) === null ? '—' : String(r.rs)), td,
         h('td', 'c3 nw', r.why || ''), h('td', 'c2', r.pattern || ''), h('td', 'num', r.sp === null ? '—' : fPrice(r.sp)), h('td', 'num', p1(r.away, true)), h('td', 'num', fPrice(r.price)), pctCell(r.chg_1d, 0), h('td', 'num c2', fX(r.rel_vol)),
         h('td', 'num ' + tone(r.vs21), p1(r.vs21, true)), h('td', 'num ' + tone(r.vs50), p1(r.vs50, true)), h('td', 'num c3', p1(r.adr_pct)), h('td', 'num c3 ' + tone(r.perf_1m_pct), p1(r.perf_1m_pct, true)),
         h('td', 'num c3 ' + tone(r.perf_3m_pct), p1(r.perf_3m_pct, true)), h('td', 'num c3', p1(r.off_52w_high_pct)), h('td', 'num c3', fDv(r.dollar_vol_30d_m)), h('td', 'c2 nw', r.added ? fDate(r.added).replace(/, \d{4}$/, '') : '—'), chipCell(r.themes, 'theme', 'c2'));
@@ -5126,7 +5132,7 @@ defCalc('industry_perf', {
   $('#dn-dl').addEventListener('click', () => {
     const rows = S.dnShown || [];
     if (!rows.length) { toast('No rows to save.'); return; }
-    const txt = DN_SECS.filter((x) => rows.some((r) => r.section === x)).map((x) => '###' + x + '\n' + rows.filter((r) => r.section === x).map((r) => r.tv || r.symbol).join('\n')).join('\n') + '\n';
+    const txt = S.dnsec ? '###SHORTS ' + S.dnsec + '\n' + rows.map((r) => r.tv || r.symbol).join('\n') + '\n' : DN_SECS.filter((x) => rows.some((r) => r.section === x)).map((x) => '###' + x + '\n' + rows.filter((r) => r.section === x).map((r) => r.tv || r.symbol).join('\n')).join('\n') + '\n';
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain' })); a.download = 'DOWNTREND ' + todayNY() + '.txt';
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
@@ -6281,7 +6287,7 @@ defCalc('industry_perf', {
      TRIGGERS: the 21 EMA retest alone is a heads-up ("not a strong sign by itself"), with the breakout level under it
      (ema21bl) or after 2 closes under the 21 EMA (the undercut & reclaim) a trigger */
   const TRIGGERS = new Set(['power', 'catalyst', 'basebreak', 'launch', 'reversal', 'laggard', 'breakout', 'flattop', 'bflag', 'retest', 'reclaimbo2',
-    'ema50', 'push', 'pop', 'gapbase', 'gob1', 'gob3', 'gob5', 'confirm', 's3', 'trend', 'ep', 'ema21bl', 'pmclaude', 'pmcode', 'w200', 'w200close', 'mbo', 'mbo2', 'ema21hold', 'ema50hold', 'epb10', 'epb21', 'epbgr', 'gdb', 'ebd', 'ebdr', 'ebdr2', 'paras', 'parar', 'parac', 'parac2', 'parab', 'parab2', 'hve', 'newsgap', 'newsdn', 'dnt', 'dns10', 'dns21', 'dns50', 'dnsgr', 'dnsrz', 'dnsbf', 'dnsft', 'dnstri', 'dnspop']);      /* 🔻 the earnings breakdown and its READY line; the parabolic shorts: the short, its re-entry, the cover */
+    'ema50', 'push', 'pop', 'gapbase', 'gob1', 'gob3', 'gob5', 'confirm', 's3', 'trend', 'ep', 'ema21bl', 'pmclaude', 'pmcode', 'w200', 'w200close', 'mbo', 'mbo2', 'ema21hold', 'ema50hold', 'epb10', 'epb21', 'epbgr', 'gdb', 'ebd', 'ebdr', 'ebdr2', 'paras', 'parar', 'parac', 'parac2', 'parab', 'parab2', 'hve', 'newsgap', 'newsdn', 'dnt', 'dns10', 'dns21', 'dns50', 'dnsgr', 'dnsrz', 'dnsbf', 'dnsft', 'dnstri', 'dnspop', 'dnss3']);      /* 🔻 the earnings breakdown and its READY line; the parabolic shorts: the short, its re-entry, the cover */
   /* a ⚡ power day / EP or a 🎯 pattern breakout back in its box (the user, Nov 18 2026; radar/alerts.py BACK_RE): SYM:<kind>backHHMM */
   const BACKK = /^(power|ep|breakout|flattop|bflag|confirm|gapbase|gob1|gob3|gob5|basebreak|pop|s3|retest|reclaimbo2)back\d{4}$/;     /* retest, reclaimbo2: the 15-minute BUY back on (Dec 11 2026) */
   const isTrigger = (key, title) => { if (/^(grp|thm):/.test(String(key)) || /^★/.test(title || '') || BACKK.test(String(key).split(':')[1] || '')) return true;   /* a starred alert (Nov 4 2026) too */ const kind = String(key).split(':')[1] || ''; if (kind === 'hve950') return / CONFIRMED/.test(title || '');   /* the 9:50 check of an ON PACE FOR HVE alert: confirmed = loud, faded = quiet */ return kind === 'ema21' ? /UNDERCUT/.test(title || '') : kind === 'retest' ? (/ \+ /.test(title || '') || /RETEST BUY/.test(title || '')) /* with an EMA at the level (Nov 10 2026); alone a heads-up; the 15-minute RETEST BUY (Dec 4 2026) always a buy (the user, Dec 11 2026: LSCC 10:15, ZS 11:30 were heads-ups here) */ : /^mbo2?back/.test(kind) /* a morning breakout back on (Nov 17 2026) */ || /^ebdback/.test(kind) /* an earnings breakdown back on */ || TRIGGERS.has(kind); };
@@ -6290,7 +6296,7 @@ defCalc('industry_perf', {
     breakout: 'breakout', flattop: 'flat top breakout', ztouch: 'touch of the flat zone', bflag: 'bull flag breakout', touch: 'touched the buy point', confirm: 'breakout confirmed', power: 'power day', catalyst: 'catalyst gap', basebreak: 'base high cleared',
     launch: 'launch', reversal: 'reversal launch', laggard: 'laggard launch', reclaimbo: 'back over its breakout level', reclaimbo2: 'breakout undercut & reclaim',
     ema50back: 'back over the 50 EMA', ema50: '50 EMA undercut & reclaim', push: 'push', pop: 'pop', gapbase: 'gap out of base', gob1: 'gap out of base', gob3: 'gap out of base',
-    gob5: 'gap out of base', s3: '3-SETUPS trigger', trend: 'TREND trigger', dnt: 'downtrend short', dns10: 'bounce to the 10 EMA failed (short)', dns21: 'bounce to the 21 EMA failed (short)', dns50: 'bounce to the 50 EMA failed (short)', dnsgr: 'bounce to the gap zone failed (short)', dnsrz: 'bounce to resistance failed (short)', dnsbf: 'bear flag (short)', dnsft: 'flat bottom breakdown (short)', dnstri: 'descending triangle (short)', dnspop: 'drop out of the consolidation (short)', newsdn: 'news gap down', earlydn: 'early gap down', ep: 'episodic pivot', w200: 'W crossing the 200', w200now: 'W over the 200', w200close: 'W closed over the 200', early: 'early gap', near: 'gapping to the buy point', mbo: 'morning breakout', mbo2: 'breakout, not in trend', bolight: 'over the buy point on light volume', bowide: 'breakout, the day\'s low far',
+    gob5: 'gap out of base', s3: '3-SETUPS trigger', trend: 'TREND trigger', dnt: 'downtrend short', dns10: 'bounce to the 10 EMA failed (short)', dns21: 'bounce to the 21 EMA failed (short)', dns50: 'bounce to the 50 EMA failed (short)', dnsgr: 'bounce to the gap zone failed (short)', dnsrz: 'bounce to resistance failed (short)', dnsbf: 'bear flag (short)', dnsft: 'flat bottom breakdown (short)', dnstri: 'descending triangle (short)', dnspop: 'drop out of the consolidation (short)', dnss3: 'short setup trigger', startdn: 'start day down', newsdn: 'news gap down', earlydn: 'early gap down', ep: 'episodic pivot', w200: 'W crossing the 200', w200now: 'W over the 200', w200close: 'W closed over the 200', early: 'early gap', near: 'gapping to the buy point', mbo: 'morning breakout', mbo2: 'breakout, not in trend', bolight: 'over the buy point on light volume', bowide: 'breakout, the day\'s low far',
     ema21hold: '21 EMA hold (tight day)', ema50hold: '50 EMA hold (tight day)',
     epr10: 'EP pullback ready (10 EMA)', epb10: 'EP pullback buy (10 EMA)', hve: 'on pace for its highest volume ever', hve950: 'highest volume ever: the 9:50 check', epr21: 'EP pullback ready (21 EMA)', epb21: 'EP pullback buy (21 EMA)', eprgr: 'EP pullback ready (gap retest)', epbgr: 'EP pullback buy (gap retest)', gdr: 'gap-day retest ready', gdb: 'gap-day retest buy', ebd: 'earnings breakdown (short)', ebdr: 'earnings breakdown ready (short)', ebdr2: 'earnings breakdown ready (short)',
     parag: 'parabolic gap up (short watch)', paras: 'parabolic short', parar: 'parabolic short re-entry', parac: 'parabolic short: cover', parac2: 'parabolic short: cover', parab: 'blow-off short', parab2: 'blow-off short (2nd)' };
@@ -6463,7 +6469,7 @@ defCalc('industry_perf', {
       if (m) return (m[1] === 'EP gap' ? 'E P gap' : 'Power gap') + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + m1Say(b.title); }
     /* the 3rd (and later) touch of a flat zone (the user, Dec 30 2026, QNT: "i want that alert starting from 3rd touch"): "Ascending triangle, 3rd touch, Q N T" */
     { const m = isZoneTouch(b); if (m) return 'Ascending triangle, ' + m[2] + ' touch' + (b.sym ? ', ' + b.sym.split('').join(' ') : ''); }
-    if (isStart(b)) return 'Start day' + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + volSay(full);
+    if (isStart(b)) return (/ START DAY DOWN\b/.test(b.title) ? 'Start day down' : 'Start day') + (b.sym ? ', ' + b.sym.split('').join(' ') : '') + volSay(full);
     if (isNewsGap(b)) return newsGapSay(b);
     if (/ W (CROSSING THE 200|closed over its 200)/.test(b.title)) return 'W ' + (/CROSSING/.test(b.title) ? 'crossing' : 'closed over') + ' the two hundred, ' + (b.sym || '').split('').join(' ');
     { const r = epBuySay(b); if (r) return r; }
@@ -6868,8 +6874,8 @@ defCalc('industry_perf', {
   /* the Short tab's sub-tabs (the user, Jan 1 2027: "i would need short alerts tab..one for shorts patterns, and one for ep/gap tab in
      alerts"): gap = the mirrored EP / gap-down shorts, their READY lines and the gap-down heads-ups of 9:20 and 9:31; pat = the
      pattern breakdowns and the resistance zones. The earnings breakdowns and the parabolic shorts are under All */
-  const SHORT_T = (kind) => { const k = String(kind || ''); return /^(dn[rs](10|21|50|gr)|newsdn|earlydn)$/.test(k) ? 'gap' : /^(dnt|dn[rs]rz|dnrw3|dns(bf|ft|tri|pop))$/.test(k) ? 'pat' : ''; };
-  const SHORT_TABS = [['gap', 'EP / Gap'], ['pat', 'Patterns']];
+  const SHORT_T = (kind) => { const k = String(kind || ''); return k === 'startdn' ? 'start' : /^(dn[rs](10|21|50|gr)|newsdn|earlydn)$/.test(k) ? 'gap' : /^(dnt|dn[rs]rz|dnrw3|dns(bf|ft|tri|pop|s3))$/.test(k) ? 'pat' : ''; };
+  const SHORT_TABS = [['start', 'Start day'], ['gap', 'EP / Gap'], ['pat', 'Patterns']];
   const LAUNCH_KINDS = new Set(['power', 'catalyst', 'launch', 'stars', 'early', 'basebreak', 'reversal', 'ep']);
   const tabOfKey = (key, doc, launched) => {
     const [sym, kind0] = String(key).split(':'), on = (k) => !!doc && (doc[k] || []).some((r) => r.symbol === sym);
@@ -6902,7 +6908,7 @@ defCalc('industry_perf', {
     parag: 'd', paras: 'd', parar: 'd', parac: 'd', parac2: 'd', parab: 'd', parab2: 'd',     /* parabolic shorts: in 🔻 Shorts with the earnings breakdowns (the user, Nov 28 2026: "lets do shared box") */
     retest: 'b', ema21: 'b', ema21bl: 'b', reclaimbo: 'b', reclaimbo2: 'b', push: 'b', ema50: 'b', ema50back: 'b', touch: 'b', ema21hold: 'b', ema50hold: 'b', bolight: 'h', bowide: 'h',
     early: 'h', near: 'h', zone: 'h', ema21zone: 'h', tight: 'g', grp: 'g', eodheld: 'g', eodlost: 'g', pmclaude: 'm', pmcode: 'm', w200: 'l', w200now: 'h', w200close: 'g', mbo: 'o', mbo2: 'n', ebd: 'd', ebdr: 'd', ebdr2: 'd', dnt: 'd',
-    dns10: 'd', dns21: 'd', dns50: 'd', dnsgr: 'd', dnsrz: 'd', dnsbf: 'd', dnsft: 'd', dnstri: 'd', dnspop: 'd',      /* DOWNTREND shorts of the job (radar/dnshort.py); their READY lines and the gap-downs are heads-ups */
+    dns10: 'd', dns21: 'd', dns50: 'd', dnsgr: 'd', dnsrz: 'd', dnsbf: 'd', dnsft: 'd', dnstri: 'd', dnspop: 'd', dnss3: 'd', startdn: 'h',      /* DOWNTREND shorts of the job (radar/dnshort.py); their READY lines and the gap-downs are heads-ups */
     dnr10: 'h', dnr21: 'h', dnr50: 'h', dnrgr: 'h', dnrrz: 'h', dnrw3: 'h', newsdn: 'h', earlydn: 'h' };
   /* the buys of a 1-EP/GAP name go to ⚡ Episodic pivots (the user, Dec 11 2026: "any buys for ep wl names i want to be shown
      in ep box, and their appropriate sub groups", "1#agreed": moved, one alert one box; LSCC Dec 11 9:37 push and 10:15
@@ -6967,7 +6973,7 @@ defCalc('industry_perf', {
       const gm = loadDay('gm', '{}');
       const hm = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' });
       const addGm = (key, title, t) => { const sym = symOf(key); if (!(num(adrOfG.get(sym)) >= (num(capOfG.get(sym)) >= 1000 ? 3.5 : 4))) return;   /* only ADR 4%+ stocks count for a group move (the user, Nov 18 2026; radar/alerts.py GROUP_MIN_ADR); a $1T+ company 3.5%+ (Dec 19 2026, adr_floor; every $100B+ company Dec 12-19) */ (grpOf.get(sym) || []).forEach((g) => { gm[g] = gm[g] || []; if (!gm[g].some((x) => x[0] === sym)) gm[g].push([sym, kindWords(key, title), t]); }); };
-      ((SRV && SRV.date === todayNY() && SRV.items) || []).forEach((it) => { if (!/^(summary|grp|thm):/.test(it.key) && !/:(mbo2?(back\d*)?|ebd(r2?|back\d*)?)$/.test(it.key) && !/:(para|dn[rst]|newsdn|earlydn)/.test(it.key)) addGm(it.key, it.title, it.time); });   /* the morning breakouts aren't group moves, nor the 🔻 shorts */
+      ((SRV && SRV.date === todayNY() && SRV.items) || []).forEach((it) => { if (!/^(summary|grp|thm):/.test(it.key) && !/:(mbo2?(back\d*)?|ebd(r2?|back\d*)?)$/.test(it.key) && !/:(para|dn[rst]|newsdn|earlydn|startdn)/.test(it.key)) addGm(it.key, it.title, it.time); });   /* the morning breakouts aren't group moves, nor the 🔻 shorts */
       /* a theme and a group with the same stocks alerting are one move: the better-ranked one names it */
       const pctG = new Map(((ldocA && ldocA.group_rank && ldocA.group_rank.rows) || []).map((r) => [r.group, r.pct || 0]));
       const oneMove = (g) => { const ss = (gm[g] || []).map((x) => x[0]).sort().join(','); return !Object.keys(gm).some((h) => h !== g && (gm[h] || []).map((x) => x[0]).sort().join(',') === ss && ((pctG.get(h) || 0) > (pctG.get(g) || 0) || ((pctG.get(h) || 0) === (pctG.get(g) || 0) && h < g))); };
@@ -7666,7 +7672,7 @@ defCalc('industry_perf', {
             /* a 1-EP/GAP name's READY lines (Dec 14 2026) */
             zone: 'rdy', ema21zone: 'rdy', reclaimbo: 'rdy' };
           const PK = { breakout: 'bo', basebreak: 'bo', flattop: 'flat', ztouch: 'flat', bflag: 'bflag', confirm: 'conf', gapbase: 'gob', gob1: 'gob', gob3: 'gob', gob5: 'gob', gob950: 'gob', gob2x: 'gob', gobopen: 'gob', pop: 'pop', s3: 's3', trend: 'trend' };
-          const HK = { start: 'start', newsgap: 'news', rtdown: 'news', early: 'early', near: 'early', ema21zone: 'e21', zone: 'zone', reclaimbo: 'back', rangebo: 'range', gob950: 'gob', gob2x: 'gob', ebdr: 'short', ebdr2: 'short', parag: 'short', newsdn: 'gapdn', earlydn: 'gapdn', dnr10: 'short', dnr21: 'short', dnr50: 'short', dnrgr: 'short', dnrrz: 'short', dnrw3: 'short' };
+          const HK = { start: 'start', newsgap: 'news', rtdown: 'news', early: 'early', near: 'early', ema21zone: 'e21', zone: 'zone', reclaimbo: 'back', rangebo: 'range', gob950: 'gob', gob2x: 'gob', ebdr: 'short', ebdr2: 'short', parag: 'short', startdn: 'start', newsdn: 'gapdn', earlydn: 'gapdn', dnr10: 'short', dnr21: 'short', dnr50: 'short', dnrgr: 'short', dnrrz: 'short', dnrw3: 'short' };
           /* 🎯's first tab, Triangle (the user, Dec 31 2026: "its important trigger alert, i need to see somewhere important"): every ASCENDING TRIANGLE
              breakout, a lower flat zone's (NTSK Sep 14) and the base top's (FRVO Dec 15), their BACK ON lines too; a gap out of base keeps its tab */
           const isTri = (x) => /^(breakout|flattop)(back\d{4})?$/.test(lineKey(x).split(':')[1] || '') && / ASCENDING TRIANGLE( BREAKOUT)?, /.test(x.split(' — ')[0]);
