@@ -4202,7 +4202,7 @@ def flat_touches(a, i, top, look=45, tol=1.5, need=3):
     """the FLAT BASE: the base high as a ceiling the stock keeps coming back to (the user, Dec 1 2026: "both cohr and powl is
     flat base"; Dec 29 2026, FRVO, LFTO, QNT: "zone means highest close and highest high area", "it means 3 touches to the
     zone"). The base = the last `look` sessions since the stock last traded through the top (a high more than tol % over it).
-    The user's rule since Jan 2 2027 (BB Dec 1 and Dec 17 2026):
+    The user's rule since Jan 1 2027 (BB Dec 1 and Dec 17 2026):
     - The 1st and the 2nd touch, with a real pullback between them (a low 1 ADR+ under the zone's bottom), form the ZONE: from
       the highest close up to the 2nd touch, to the base's highest high. Its bottom is then LOCKED, later closes don't move it
       (before, it was the highest close of the whole base: BB's Dec 16 close 11.44 lifted it over the Dec 8-9 touch, and the
