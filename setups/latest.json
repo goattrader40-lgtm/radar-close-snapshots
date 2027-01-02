@@ -5890,7 +5890,7 @@
     "resistance": [
      [
       "1m",
-      211.02,
+      211.09,
       204.14
      ],
      [
@@ -14839,6 +14839,18 @@
     "twenty_day_high": 48.37,
     "days_since_20d_high": 19,
     "added": "2026-12-18",
+    "resistance": [
+     [
+      "1m",
+      48.37,
+      47.66
+     ],
+     [
+      "3m/6m/9m/52w",
+      48.37,
+      48.14
+     ]
+    ],
     "section": "Triggered today",
     "setup": "21 EMA retest",
     "setups": [],
@@ -14897,11 +14909,7 @@
        "2026-12-03"
       ],
       "close_hi": 48.14,
-      "lows": [
-       34.2,
-       44.45,
-       45.11
-      ],
+      "lows": null,
       "touch_today": false,
       "next_lows": null
      },
@@ -14916,31 +14924,16 @@
        "2026-12-03"
       ],
       "close_hi": 48.14,
-      "lows": [
-       34.2,
-       44.45,
-       45.11
-      ],
+      "lows": null,
       "touch_today": false,
       "next_lows": null
      },
+     "flat_shelf": null,
      "off_high_pct": 3.2,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m",
-      48.37,
-      47.66
-     ],
-     [
-      "3m/6m/9m/52w",
-      48.37,
-      48.14
-     ]
-    ]
+    }
    },
    {
     "symbol": "DUOL",
@@ -14973,6 +14966,18 @@
     "days_since_20d_high": 8,
     "flag_top": 182.0,
     "added": "2026-11-25",
+    "resistance": [
+     [
+      "1m/3m/6m/9m",
+      182.0,
+      177.41
+     ],
+     [
+      "52w",
+      192.92,
+      185.15
+     ]
+    ],
     "section": "Triggered today",
     "setup": "Retest held",
     "setups": [],
@@ -15025,23 +15030,12 @@
      "gap_base_ok": true,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 4.5,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m/3m/6m/9m",
-      182.0,
-      177.41
-     ],
-     [
-      "52w",
-      192.92,
-      185.15
-     ]
-    ]
+    }
    },
    {
     "symbol": "QNT",
@@ -15088,10 +15082,24 @@
      "range_pos": 0.9,
      "close_high_21": 43.99,
      "faded": false,
-     "under_21d": false
+     "under_21d": false,
+     "high_21": 44.85,
+     "sma200": null
     },
     "support_low": 46.9,
     "pre_gap_close": 43.99,
+    "resistance": [
+     [
+      "1m/3m",
+      68.87,
+      67.7
+     ],
+     [
+      "6m/9m/52w",
+      86.79,
+      83.17
+     ]
+    ],
     "section": "Triggered today",
     "setup": "Retest held",
     "setups": [],
@@ -15109,7 +15117,7 @@
      "adr_pct": 11.56,
      "buy_point": 63.83,
      "buy_point_top_date": null,
-     "day_open": 59.43,
+     "day_open": 59.45,
      "price": 57.79,
      "ema10": 59.23,
      "ema21": 55.37,
@@ -15127,14 +15135,14 @@
      "retest_away": true,
      "retest_level": 56.15,
      "retest_level_wick": 62.61,
-     "retest_need_low": 56.93,
+     "retest_need_low": 56.92,
      "retest_zone": [
       46.41,
       62.61
      ],
      "retest_from": "2026-12-18",
      "retest_tried": "2026-12-31",
-     "retest_low": 56.75,
+     "retest_low": 56.74,
      "retest_testing": true,
      "breakouts": 1,
      "sessions": 19,
@@ -15144,23 +15152,12 @@
      "gap_base_ok": true,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 16.1,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": true
-    },
-    "resistance": [
-     [
-      "1m/3m",
-      68.87,
-      67.7
-     ],
-     [
-      "6m/9m/52w",
-      86.79,
-      83.17
-     ]
-    ]
+    }
    },
    {
     "symbol": "LMND",
@@ -15222,6 +15219,7 @@
      "gap_base_ok": true,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 6.6,
      "flat_top": null,
      "retest_flat": false,
@@ -15291,11 +15289,25 @@
      "range_pos": 0.97,
      "close_high_21": 15.26,
      "faded": false,
-     "under_21d": false
+     "under_21d": false,
+     "high_21": 15.79,
+     "sma200": null
     },
     "support_low": 16.06,
     "pre_gap_close": 14.67,
     "out_of_correction": true,
+    "resistance": [
+     [
+      "6m",
+      25.71,
+      25.19
+     ],
+     [
+      "9m/52w",
+      35.73,
+      34.66
+     ]
+    ],
     "section": "Triggered today",
     "setup": "Retest held",
     "setups": [],
@@ -15348,23 +15360,12 @@
      "gap_base_ok": true,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 8.2,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "6m",
-      25.71,
-      25.19
-     ],
-     [
-      "9m/52w",
-      35.73,
-      34.66
-     ]
-    ]
+    }
    },
    {
     "symbol": "FTRE",
@@ -15394,6 +15395,13 @@
     "twenty_day_high": 23.71,
     "days_since_20d_high": 1,
     "added": "2026-12-16",
+    "resistance": [
+     [
+      "3m/6m/9m/52w",
+      26.16,
+      25.88
+     ]
+    ],
     "section": "Triggered today",
     "setup": "21 EMA retest",
     "setups": [],
@@ -15443,18 +15451,12 @@
      "gap_base_ok": false,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 7.7,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "3m/6m/9m/52w",
-      26.16,
-      25.88
-     ]
-    ]
+    }
    },
    {
     "symbol": "NEO",
@@ -15497,11 +15499,25 @@
      "range_pos": 0.36,
      "close_high_21": 17.6,
      "faded": true,
-     "under_21d": true
+     "under_21d": true,
+     "high_21": 18.15,
+     "sma200": 13.19
     },
     "support_low": 16.625,
     "pre_gap_close": 16.34,
     "out_of_correction": true,
+    "resistance": [
+     [
+      "3m",
+      20.15,
+      19.13
+     ],
+     [
+      "6m/9m/52w",
+      20.15,
+      19.91
+     ]
+    ],
     "section": "Triggered today",
     "setup": "Retest held",
     "setups": [],
@@ -15519,7 +15535,7 @@
      "adr_pct": 3.71,
      "buy_point": 19.19,
      "buy_point_top_date": "2026-12-21",
-     "day_open": 18.16,
+     "day_open": 18.19,
      "price": 17.96,
      "ema10": 18.18,
      "ema21": 17.87,
@@ -15532,7 +15548,7 @@
      "leg": 1,
      "pattern": "Base top",
      "flag_shape": null,
-     "push_level": 18.18,
+     "push_level": 18.19,
      "reclaim_level": null,
      "retest_away": null,
      "retest_level": 17.67,
@@ -15551,23 +15567,12 @@
      "gap_base_ok": false,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 6.4,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": true
-    },
-    "resistance": [
-     [
-      "3m",
-      20.15,
-      19.13
-     ],
-     [
-      "6m/9m/52w",
-      20.15,
-      19.91
-     ]
-    ]
+    }
    },
    {
     "symbol": "AGLT",
@@ -15607,6 +15612,18 @@
      "adr_pct": 15.5
     },
     "support_low": 8.77,
+    "resistance": [
+     [
+      "6m",
+      19.69,
+      17.86
+     ],
+     [
+      "9m/52w",
+      19.69,
+      19.1
+     ]
+    ],
     "section": "Triggered today",
     "setup": "Breakout undercut & reclaim",
     "setups": [],
@@ -15618,13 +15635,13 @@
     "base_day": 5,
     "base_depth_adr": 2.0,
     "tight_days": 0,
-    "vol_dryup": 1.67,
+    "vol_dryup": 1.68,
     "leg": 1,
     "live": {
      "adr_pct": 14.27,
      "buy_point": 18.27,
      "buy_point_top_date": "2026-12-24",
-     "day_open": 13.42,
+     "day_open": 13.49,
      "price": 13.97,
      "ema10": 14.07,
      "ema21": 12.62,
@@ -15653,29 +15670,18 @@
      "retest_testing": true,
      "breakouts": 1,
      "sessions": 9,
-     "vol_build": 1.85,
+     "vol_build": 1.86,
      "gap_base_level": 18.27,
      "gap_base_pattern": "Base top",
      "gap_base_ok": true,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 23.5,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "6m",
-      19.69,
-      17.86
-     ],
-     [
-      "9m/52w",
-      19.69,
-      19.1
-     ]
-    ]
+    }
    },
    {
     "symbol": "CHWY",
@@ -15723,11 +15729,25 @@
      "range_pos": 0.69,
      "close_high_21": 23.15,
      "faded": false,
-     "under_21d": false
+     "under_21d": false,
+     "high_21": 23.37,
+     "sma200": 22.33
     },
     "support_low": 24.4,
     "pre_gap_close": 20.57,
     "out_of_correction": true,
+    "resistance": [
+     [
+      "9m",
+      29.25,
+      28.86
+     ],
+     [
+      "52w",
+      34.85,
+      33.99
+     ]
+    ],
     "section": "Triggered today",
     "setup": "Retest held",
     "setups": [],
@@ -15789,30 +15809,16 @@
        "2026-12-21"
       ],
       "close_hi": 28.1,
-      "lows": [
-       19.16,
-       25.22
-      ],
+      "lows": null,
       "touch_today": false,
       "next_lows": null
      },
+     "flat_shelf": null,
      "off_high_pct": 9.9,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "9m",
-      29.25,
-      28.86
-     ],
-     [
-      "52w",
-      34.85,
-      33.99
-     ]
-    ]
+    }
    },
    {
     "symbol": "UPBD",
@@ -15855,11 +15861,14 @@
      "range_pos": 0.94,
      "close_high_21": 17.37,
      "faded": false,
-     "under_21d": false
+     "under_21d": false,
+     "high_21": 17.45,
+     "sma200": 18.87
     },
     "support_low": 17.63,
     "pre_gap_close": 16.91,
     "out_of_correction": true,
+    "resistance": [],
     "section": "Triggered today",
     "setup": "21 EMA retest",
     "setups": [],
@@ -15909,12 +15918,12 @@
      "gap_base_ok": true,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 11.7,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": []
+    }
    },
    {
     "symbol": "ACN",
@@ -15944,6 +15953,23 @@
     "twenty_day_high": 265.05,
     "days_since_20d_high": 18,
     "added": "2026-12-29",
+    "resistance": [
+     [
+      "1m",
+      265.05,
+      256.63
+     ],
+     [
+      "3m/6m/9m",
+      271.76,
+      265.16
+     ],
+     [
+      "52w",
+      291.09,
+      288.54
+     ]
+    ],
     "section": "Ready",
     "setup": "Pop out of the consolidation (in base)",
     "setups": [],
@@ -16006,28 +16032,12 @@
       "touch_today": false,
       "next_lows": null
      },
+     "flat_shelf": null,
      "off_high_pct": 0.2,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m",
-      265.05,
-      256.63
-     ],
-     [
-      "3m/6m/9m",
-      271.76,
-      265.16
-     ],
-     [
-      "52w",
-      291.09,
-      288.54
-     ]
-    ]
+    }
    },
    {
     "symbol": "GH",
@@ -16057,6 +16067,18 @@
     "twenty_day_high": 180.0,
     "days_since_20d_high": 7,
     "added": "2026-11-30",
+    "resistance": [
+     [
+      "1m",
+      180.0,
+      178.01
+     ],
+     [
+      "3m/6m/9m/52w",
+      191.05,
+      187.22
+     ]
+    ],
     "section": "Ready",
     "setup": "Pop out of the consolidation (in base)",
     "setups": [],
@@ -16105,44 +16127,13 @@
      "gap_base_pattern": "Inner base (last 20 days)",
      "gap_base_ok": false,
      "gap_base_flat": null,
-     "flat_watch": {
-      "n": 2,
-      "lo": 179.99,
-      "hi": 180.0,
-      "since": "2026-12-17",
-      "dates": [
-       "2026-12-17",
-       "2026-12-21"
-      ],
-      "close_hi": 178.01,
-      "lows": [
-       136.42,
-       170.12
-      ],
-      "touch_today": false,
-      "next_lows": [
-       136.42,
-       170.12,
-       170.76
-      ]
-     },
+     "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 3.1,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m",
-      180.0,
-      178.01
-     ],
-     [
-      "3m/6m/9m/52w",
-      191.05,
-      187.22
-     ]
-    ]
+    }
    },
    {
     "symbol": "NAVN",
@@ -16158,7 +16149,7 @@
     "base_bars": 16.0,
     "base_depth_pct": 15.4,
     "msf_score": 85,
-    "adr_pct": 4.95,
+    "adr_pct": 4.96,
     "rel_vol": 0.5,
     "dollar_vol_30d_m": 133.0,
     "perf_1m_pct": 10.0,
@@ -16188,10 +16179,19 @@
      "range_pos": 0.61,
      "close_high_21": 30.18,
      "faded": false,
-     "under_21d": false
+     "under_21d": false,
+     "high_21": 30.53,
+     "sma200": 21.52
     },
     "support_low": 32.17,
     "pre_gap_close": 28.75,
+    "resistance": [
+     [
+      "1m/3m/6m/9m/52w",
+      34.93,
+      34.04
+     ]
+    ],
     "section": "Ready",
     "setup": "Pop out of the consolidation (in base)",
     "setups": [],
@@ -16206,7 +16206,7 @@
     "vol_dryup": 0.75,
     "leg": 1,
     "live": {
-     "adr_pct": 4.95,
+     "adr_pct": 4.96,
      "buy_point": 32.23,
      "buy_point_top_date": null,
      "day_open": 31.69,
@@ -16255,7 +16255,8 @@
       "close_hi": 34.04,
       "lows": [
        23.74,
-       29.56
+       29.56,
+       31.3
       ],
       "touch_today": false,
       "next_lows": [
@@ -16264,18 +16265,12 @@
        31.3
       ]
      },
+     "flat_shelf": null,
      "off_high_pct": 7.7,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m/3m/6m/9m/52w",
-      34.93,
-      34.04
-     ]
-    ]
+    }
    },
    {
     "symbol": "RIVN",
@@ -16337,6 +16332,7 @@
      "gap_base_ok": true,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 8.9,
      "flat_top": null,
      "retest_flat": false,
@@ -16408,10 +16404,34 @@
      "range_pos": 0.66,
      "close_high_21": 132.75,
      "faded": false,
-     "under_21d": false
+     "under_21d": false,
+     "high_21": 136.32,
+     "sma200": 164.65
     },
     "support_low": 128.7,
     "pre_gap_close": 123.52,
+    "resistance": [
+     [
+      "1m",
+      170.54,
+      164.59
+     ],
+     [
+      "3m/6m",
+      179.09,
+      176.98
+     ],
+     [
+      "9m",
+      204.64,
+      199.03
+     ],
+     [
+      "52w",
+      302.8,
+      284.66
+     ]
+    ],
     "section": "Ready",
     "setup": "Pop out of the consolidation (in base)",
     "setups": [],
@@ -16480,33 +16500,12 @@
        148.67
       ]
      },
+     "flat_shelf": null,
      "off_high_pct": 9.9,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m",
-      170.54,
-      164.59
-     ],
-     [
-      "3m/6m",
-      179.09,
-      176.98
-     ],
-     [
-      "9m",
-      204.64,
-      199.03
-     ],
-     [
-      "52w",
-      302.8,
-      284.66
-     ]
-    ]
+    }
    },
    {
     "symbol": "U",
@@ -16539,6 +16538,13 @@
     "twenty_day_high": 56.21,
     "days_since_20d_high": 14,
     "added": "2026-12-18",
+    "resistance": [
+     [
+      "1m/3m/6m/9m/52w",
+      56.21,
+      54.15
+     ]
+    ],
     "section": "Ready",
     "setup": "Pop out of the consolidation (in base)",
     "setups": [],
@@ -16638,18 +16644,25 @@
        50.47
       ]
      },
+     "flat_shelf": {
+      "n": 3,
+      "top": 55.34,
+      "close_hi": 54.13,
+      "lows": [
+       45.5,
+       50.47
+      ],
+      "dates": [
+       "2026-12-14",
+       "2026-12-21",
+       "2026-12-28/2026-12-30"
+      ]
+     },
      "off_high_pct": 4.7,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m/3m/6m/9m/52w",
-      56.21,
-      54.15
-     ]
-    ]
+    }
    },
    {
     "symbol": "CRTO",
@@ -16665,7 +16678,7 @@
     "base_bars": 11.0,
     "base_depth_pct": 1.5,
     "msf_score": 90,
-    "adr_pct": 3.98,
+    "adr_pct": 3.99,
     "rel_vol": 0.5,
     "dollar_vol_30d_m": 53.0,
     "perf_1m_pct": 27.0,
@@ -16691,6 +16704,7 @@
      "adr_pct": 7.6
     },
     "support_low": 19.76,
+    "resistance": [],
     "section": "Ready",
     "setup": "Tight flag",
     "setups": [],
@@ -16705,7 +16719,7 @@
     "vol_dryup": 0.54,
     "leg": 1,
     "live": {
-     "adr_pct": 3.98,
+     "adr_pct": 3.99,
      "buy_point": 26.73,
      "buy_point_top_date": null,
      "day_open": 26.52,
@@ -16742,26 +16756,13 @@
      "gap_base_pattern": "Tight flag",
      "gap_base_ok": false,
      "gap_base_flat": null,
-     "flat_watch": {
-      "n": 2,
-      "lo": 26.7,
-      "hi": 26.73,
-      "since": "2026-12-16",
-      "dates": [
-       "2026-12-16",
-       "2026-12-24"
-      ],
-      "close_hi": 26.68,
-      "lows": null,
-      "touch_today": false,
-      "next_lows": null
-     },
+     "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 0.7,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": []
+    }
    },
    {
     "symbol": "APPN",
@@ -16777,7 +16778,7 @@
     "base_bars": 21.0,
     "base_depth_pct": 12.0,
     "msf_score": 100,
-    "adr_pct": 4.65,
+    "adr_pct": 4.66,
     "rel_vol": 0.8,
     "dollar_vol_30d_m": 47.0,
     "perf_1m_pct": 5.0,
@@ -16793,6 +16794,13 @@
     "twenty_day_high": 59.79,
     "days_since_20d_high": 1,
     "added": "2026-10-05",
+    "resistance": [
+     [
+      "1m/3m/6m/9m/52w",
+      59.79,
+      58.58
+     ]
+    ],
     "section": "Ready",
     "setup": "Base top",
     "setups": [],
@@ -16807,10 +16815,10 @@
     "vol_dryup": 0.73,
     "leg": 2,
     "live": {
-     "adr_pct": 4.65,
+     "adr_pct": 4.66,
      "buy_point": 58.76,
      "buy_point_top_date": "2026-12-04",
-     "day_open": 58.43,
+     "day_open": 58.49,
      "price": 58.13,
      "ema10": 57.09,
      "ema21": 56.12,
@@ -16842,18 +16850,12 @@
      "gap_base_ok": true,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 2.8,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m/3m/6m/9m/52w",
-      59.79,
-      58.58
-     ]
-    ]
+    }
    },
    {
     "symbol": "RBLX",
@@ -16897,10 +16899,33 @@
      "range_pos": 0.51,
      "close_high_21": 59.74,
      "faded": true,
-     "under_21d": false
+     "under_21d": false,
+     "high_21": 59.91,
+     "sma200": 50.02
     },
     "support_low": 61.66,
     "pre_gap_close": 59.74,
+    "resistance": [
+     [
+      "1m/3m/6m/9m",
+      80.12,
+      79.05
+     ],
+     [
+      "52w",
+      91.09,
+      87.28
+     ],
+     [
+      "bs",
+      125.21,
+      122.69,
+      "2025-08-25",
+      "2025-10-29",
+      "2025-10-30",
+      3
+     ]
+    ],
     "section": "Ready",
     "setup": "Base top",
     "setups": [],
@@ -16936,7 +16961,7 @@
      "retest_away": true,
      "retest_level": 59.74,
      "retest_level_wick": 59.91,
-     "retest_need_low": 74.47,
+     "retest_need_low": 74.46,
      "retest_zone": [
       55.53,
       60.44
@@ -16961,7 +16986,7 @@
        "2026-12-21",
        "2026-12-31"
       ],
-      "close_hi": 79.05,
+      "close_hi": 78.98,
       "lows": [
        41.36,
        74.86
@@ -16972,32 +16997,12 @@
        74.86
       ]
      },
+     "flat_shelf": null,
      "off_high_pct": 1.8,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m/3m/6m/9m",
-      80.12,
-      79.05
-     ],
-     [
-      "52w",
-      91.09,
-      87.28
-     ],
-     [
-      "bs",
-      125.21,
-      122.69,
-      "2025-08-25",
-      "2025-10-29",
-      "2025-10-30",
-      3
-     ]
-    ]
+    }
    },
    {
     "symbol": "PLTR",
@@ -17029,6 +17034,13 @@
     "twenty_day_high": 216.19,
     "days_since_20d_high": 1,
     "added": "2026-12-01",
+    "resistance": [
+     [
+      "1m/3m/6m/9m/52w",
+      216.19,
+      212.92
+     ]
+    ],
     "section": "Ready",
     "setup": "Base top",
     "setups": [],
@@ -17046,7 +17058,7 @@
      "adr_pct": 3.69,
      "buy_point": 212.94,
      "buy_point_top_date": "2026-10-12",
-     "day_open": 214.29,
+     "day_open": 214.31,
      "price": 210.54,
      "ema10": 204.56,
      "ema21": 195.68,
@@ -17078,18 +17090,12 @@
      "gap_base_ok": false,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 2.6,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m/3m/6m/9m/52w",
-      216.19,
-      212.92
-     ]
-    ]
+    }
    },
    {
     "symbol": "IOT",
@@ -17119,6 +17125,7 @@
     "twenty_day_high": 44.78,
     "days_since_20d_high": 1,
     "added": "2026-11-30",
+    "resistance": [],
     "section": "Ready",
     "setup": "Base top",
     "setups": [],
@@ -17167,13 +17174,32 @@
      "gap_base_pattern": "Base top",
      "gap_base_ok": true,
      "gap_base_flat": null,
-     "flat_watch": null,
+     "flat_watch": {
+      "n": 2,
+      "lo": 44.6,
+      "hi": 44.78,
+      "since": "2026-12-18",
+      "dates": [
+       "2026-12-18",
+       "2026-12-30"
+      ],
+      "close_hi": 44.55,
+      "lows": [
+       36.1,
+       42.15
+      ],
+      "touch_today": true,
+      "next_lows": [
+       36.1,
+       42.15
+      ]
+     },
+     "flat_shelf": null,
      "off_high_pct": 0.2,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": []
+    }
    },
    {
     "symbol": "QLYS",
@@ -17213,6 +17239,13 @@
      "adr_pct": 6.5
     },
     "support_low": 177.68,
+    "resistance": [
+     [
+      "1m/3m/6m/9m/52w",
+      263.6,
+      256.69
+     ]
+    ],
     "section": "Ready",
     "setup": "Base top",
     "setups": [],
@@ -17262,18 +17295,12 @@
      "gap_base_ok": true,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 4.8,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m/3m/6m/9m/52w",
-      263.6,
-      256.69
-     ]
-    ]
+    }
    },
    {
     "symbol": "GRND",
@@ -17306,6 +17333,13 @@
     "twenty_day_high": 18.92,
     "days_since_20d_high": 6,
     "added": "2026-11-27",
+    "resistance": [
+     [
+      "1m/3m/6m/9m/52w",
+      18.92,
+      18.68
+     ]
+    ],
     "section": "Ready",
     "setup": "Bull flag (trendline)",
     "setups": [],
@@ -17358,18 +17392,12 @@
      "gap_base_ok": false,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 8.1,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m/3m/6m/9m/52w",
-      18.92,
-      18.68
-     ]
-    ]
+    }
    },
    {
     "symbol": "KD",
@@ -17415,11 +17443,25 @@
      "range_pos": 0.65,
      "close_high_21": 15.2,
      "faded": false,
-     "under_21d": false
+     "under_21d": false,
+     "high_21": 15.23,
+     "sma200": 13.35
     },
     "support_low": 14.66,
     "pre_gap_close": 12.94,
     "out_of_correction": true,
+    "resistance": [
+     [
+      "1m/3m/6m/9m",
+      18.29,
+      17.65
+     ],
+     [
+      "52w",
+      27.74,
+      27.5
+     ]
+    ],
     "section": "Ready",
     "setup": "Tight days' high (2 days)",
     "setups": [],
@@ -17468,70 +17510,45 @@
      "gap_base_pattern": "Base top",
      "gap_base_ok": true,
      "gap_base_flat": {
-      "n": 3,
-      "lo": 17.85,
+      "n": 5,
+      "lo": 17.0,
       "hi": 18.29,
       "since": "2026-11-04",
       "dates": [
        "2026-11-04",
+       "2026-11-12",
+       "2026-11-27",
        "2026-12-07",
        "2026-12-21"
       ],
-      "close_hi": 17.65,
-      "lows": [
-       12.8,
-       15.04,
-       15.12
-      ],
-      "touch_today": false,
-      "next_lows": [
-       12.8,
-       15.04,
-       15.12,
-       16.75
-      ]
+      "close_hi": 16.84,
+      "lows": null,
+      "touch_today": true,
+      "next_lows": null
      },
      "flat_watch": {
-      "n": 3,
-      "lo": 17.85,
+      "n": 5,
+      "lo": 17.0,
       "hi": 18.29,
       "since": "2026-11-04",
       "dates": [
        "2026-11-04",
+       "2026-11-12",
+       "2026-11-27",
        "2026-12-07",
        "2026-12-21"
       ],
-      "close_hi": 17.65,
-      "lows": [
-       12.8,
-       15.04,
-       15.12
-      ],
-      "touch_today": false,
-      "next_lows": [
-       12.8,
-       15.04,
-       15.12,
-       16.75
-      ]
+      "close_hi": 16.84,
+      "lows": null,
+      "touch_today": true,
+      "next_lows": null
      },
+     "flat_shelf": null,
      "off_high_pct": 5.4,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m/3m/6m/9m",
-      18.29,
-      17.65
-     ],
-     [
-      "52w",
-      27.74,
-      27.5
-     ]
-    ]
+    }
    },
    {
     "symbol": "MPWR",
@@ -17563,6 +17580,23 @@
     "twenty_day_high": 1545.93,
     "days_since_20d_high": 8,
     "added": "2026-12-16",
+    "resistance": [
+     [
+      "1m/3m",
+      1545.93,
+      1539.97
+     ],
+     [
+      "6m",
+      1568.21,
+      1539.97
+     ],
+     [
+      "9m/52w",
+      1714.09,
+      1689.89
+     ]
+    ],
     "section": "Ready",
     "setup": "Bull pennant (trendline)",
     "setups": [],
@@ -17612,28 +17646,12 @@
      "gap_base_ok": true,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 10.5,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m/3m",
-      1545.93,
-      1539.97
-     ],
-     [
-      "6m",
-      1568.21,
-      1539.97
-     ],
-     [
-      "9m/52w",
-      1714.09,
-      1689.89
-     ]
-    ]
+    }
    },
    {
     "symbol": "BBNX",
@@ -17675,6 +17693,13 @@
      "adr_pct": 10.1
     },
     "support_low": 17.9475,
+    "resistance": [
+     [
+      "52w",
+      32.58,
+      31.99
+     ]
+    ],
     "section": "Ready",
     "setup": "Tight flag",
     "setups": [],
@@ -17692,7 +17717,7 @@
      "adr_pct": 7.3,
      "buy_point": 26.46,
      "buy_point_top_date": null,
-     "day_open": 25.26,
+     "day_open": 25.27,
      "price": 25.54,
      "ema10": 25.0,
      "ema21": 22.98,
@@ -17727,18 +17752,12 @@
      "gap_base_ok": true,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 3.5,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "52w",
-      32.58,
-      31.99
-     ]
-    ]
+    }
    },
    {
     "symbol": "ARQT",
@@ -17772,6 +17791,13 @@
     "days_since_20d_high": 6,
     "flag_top": 34.79,
     "added": "2026-11-24",
+    "resistance": [
+     [
+      "1m/3m/6m/9m/52w",
+      34.79,
+      34.01
+     ]
+    ],
     "section": "Ready",
     "setup": "Bull flag (trendline)",
     "setups": [],
@@ -17834,18 +17860,12 @@
       "touch_today": false,
       "next_lows": null
      },
+     "flat_shelf": null,
      "off_high_pct": 7.4,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m/3m/6m/9m/52w",
-      34.79,
-      34.01
-     ]
-    ]
+    }
    },
    {
     "symbol": "RLAY",
@@ -17892,10 +17912,19 @@
      "range_pos": 0.82,
      "close_high_21": 20.05,
      "faded": false,
-     "under_21d": false
+     "under_21d": false,
+     "high_21": 20.79,
+     "sma200": 16.55
     },
     "support_low": 21.43,
     "pre_gap_close": 19.58,
+    "resistance": [
+     [
+      "1m/3m/6m/9m/52w",
+      26.25,
+      25.95
+     ]
+    ],
     "section": "Ready",
     "setup": "Bull flag (trendline)",
     "setups": [],
@@ -17948,18 +17977,12 @@
      "gap_base_ok": true,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 5.8,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m/3m/6m/9m/52w",
-      26.25,
-      25.95
-     ]
-    ]
+    }
    },
    {
     "symbol": "CMPS",
@@ -17992,6 +18015,23 @@
     "twenty_day_high": 11.97,
     "days_since_20d_high": 4,
     "added": "2026-12-17",
+    "resistance": [
+     [
+      "1m",
+      11.97,
+      11.51
+     ],
+     [
+      "3m",
+      12.5,
+      12.28
+     ],
+     [
+      "6m/9m/52w",
+      15.87,
+      15.19
+     ]
+    ],
     "section": "Ready",
     "setup": "Bull flag (trendline)",
     "setups": [],
@@ -18009,7 +18049,7 @@
      "adr_pct": 6.62,
      "buy_point": 11.25,
      "buy_point_top_date": null,
-     "day_open": 11.13,
+     "day_open": 11.12,
      "price": 10.86,
      "ema10": 10.9,
      "ema21": 10.43,
@@ -18044,28 +18084,12 @@
      "gap_base_ok": true,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 9.3,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m",
-      11.97,
-      11.51
-     ],
-     [
-      "3m",
-      12.5,
-      12.28
-     ],
-     [
-      "6m/9m/52w",
-      15.87,
-      15.19
-     ]
-    ]
+    }
    },
    {
     "symbol": "JBL",
@@ -18112,11 +18136,35 @@
      "range_pos": 0.77,
      "close_high_21": 258.54,
      "faded": false,
-     "under_21d": false
+     "under_21d": false,
+     "high_21": 263.12,
+     "sma200": 306.58
     },
     "support_low": 266.72,
     "pre_gap_close": 237.56,
     "out_of_correction": true,
+    "resistance": [
+     [
+      "1m",
+      316.87,
+      312.96
+     ],
+     [
+      "3m",
+      319.6,
+      317.86
+     ],
+     [
+      "6m",
+      376.97,
+      370.36
+     ],
+     [
+      "9m/52w",
+      428.93,
+      385.63
+     ]
+    ],
     "section": "Ready",
     "setup": "Bull flag (trendline)",
     "setups": [],
@@ -18169,33 +18217,12 @@
      "gap_base_ok": false,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 9.5,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": true
-    },
-    "resistance": [
-     [
-      "1m",
-      316.87,
-      312.96
-     ],
-     [
-      "3m",
-      319.6,
-      317.86
-     ],
-     [
-      "6m",
-      376.97,
-      370.36
-     ],
-     [
-      "9m/52w",
-      428.93,
-      385.63
-     ]
-    ]
+    }
    },
    {
     "symbol": "ZS",
@@ -18241,11 +18268,20 @@
      "range_pos": 0.36,
      "close_high_21": 260.45,
      "faded": true,
-     "under_21d": true
+     "under_21d": true,
+     "high_21": 267.87,
+     "sma200": 167.04
     },
     "support_low": 218.88,
     "pre_gap_close": 194.82,
     "out_of_correction": true,
+    "resistance": [
+     [
+      "1m/3m/6m/9m/52w",
+      313.54,
+      304.39
+     ]
+    ],
     "section": "Ready",
     "setup": "Base top",
     "setups": [],
@@ -18263,7 +18299,7 @@
      "adr_pct": 4.85,
      "buy_point": 309.58,
      "buy_point_top_date": "2026-12-03",
-     "day_open": 305.57,
+     "day_open": 305.51,
      "price": 301.12,
      "ema10": 289.22,
      "ema21": 276.31,
@@ -18317,18 +18353,12 @@
        247.71
       ]
      },
+     "flat_shelf": null,
      "off_high_pct": 4.0,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": true
-    },
-    "resistance": [
-     [
-      "1m/3m/6m/9m/52w",
-      313.54,
-      304.39
-     ]
-    ]
+    }
    },
    {
     "symbol": "PRCH",
@@ -18373,11 +18403,14 @@
      "range_pos": 0.84,
      "close_high_21": 18.59,
      "faded": false,
-     "under_21d": false
+     "under_21d": false,
+     "high_21": 18.75,
+     "sma200": 11.97
     },
     "support_low": 18.75,
     "pre_gap_close": 16.3,
     "out_of_correction": true,
+    "resistance": [],
     "section": "Ready",
     "setup": "Base top",
     "setups": [],
@@ -18438,7 +18471,7 @@
        "2026-12-21",
        "2026-12-29"
       ],
-      "close_hi": 24.08,
+      "close_hi": 23.87,
       "lows": [
        16.14,
        21.73,
@@ -18461,7 +18494,7 @@
        "2026-12-21",
        "2026-12-29"
       ],
-      "close_hi": 24.08,
+      "close_hi": 23.87,
       "lows": [
        16.14,
        21.73,
@@ -18474,12 +18507,12 @@
        22.69
       ]
      },
+     "flat_shelf": null,
      "off_high_pct": 2.4,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": []
+    }
    },
    {
     "symbol": "CRWD",
@@ -18511,6 +18544,18 @@
     "twenty_day_high": 280.66,
     "days_since_20d_high": 1,
     "added": "2026-12-17",
+    "resistance": [
+     [
+      "1m",
+      280.66,
+      272.1
+     ],
+     [
+      "3m/6m/9m/52w",
+      286.99,
+      278.86
+     ]
+    ],
     "section": "Ready",
     "setup": "Base top",
     "setups": [],
@@ -18528,7 +18573,7 @@
      "adr_pct": 4.92,
      "buy_point": 278.37,
      "buy_point_top_date": "2026-12-03",
-     "day_open": 274.42,
+     "day_open": 274.12,
      "price": 269.57,
      "ema10": 259.26,
      "ema21": 251.55,
@@ -18568,7 +18613,7 @@
        "2026-12-03",
        "2026-12-30"
       ],
-      "close_hi": 272.1,
+      "close_hi": 271.62,
       "lows": [
        194.7,
        222.05
@@ -18589,7 +18634,7 @@
        "2026-12-03",
        "2026-12-30"
       ],
-      "close_hi": 272.1,
+      "close_hi": 271.62,
       "lows": [
        194.7,
        222.05
@@ -18600,23 +18645,12 @@
        222.05
       ]
      },
+     "flat_shelf": null,
      "off_high_pct": 4.0,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m",
-      280.66,
-      272.1
-     ],
-     [
-      "3m/6m/9m/52w",
-      286.99,
-      278.86
-     ]
-    ]
+    }
    },
    {
     "symbol": "CDW",
@@ -18648,6 +18682,7 @@
     "twenty_day_high": 191.35,
     "days_since_20d_high": 8,
     "added": "2026-11-13",
+    "resistance": [],
     "section": "Ready",
     "setup": "Base breakout",
     "setups": [],
@@ -18697,52 +18732,52 @@
      "gap_base_ok": false,
      "gap_base_flat": {
       "n": 3,
-      "lo": 189.74,
+      "lo": 188.86,
       "hi": 191.35,
-      "since": "2026-12-18",
+      "since": "2026-12-04",
       "dates": [
+       "2026-12-04",
        "2026-12-18",
-       "2026-12-28",
        "2026-12-30"
       ],
-      "close_hi": 189.61,
+      "close_hi": 186.1,
       "lows": [
        144.34,
-       181.21
+       165.0
       ],
-      "touch_today": false,
+      "touch_today": true,
       "next_lows": [
        144.34,
-       181.21
+       165.0
       ]
      },
      "flat_watch": {
       "n": 3,
-      "lo": 189.74,
+      "lo": 188.86,
       "hi": 191.35,
-      "since": "2026-12-18",
+      "since": "2026-12-04",
       "dates": [
+       "2026-12-04",
        "2026-12-18",
-       "2026-12-28",
        "2026-12-30"
       ],
-      "close_hi": 189.61,
+      "close_hi": 186.1,
       "lows": [
        144.34,
-       181.21
+       165.0
       ],
-      "touch_today": false,
+      "touch_today": true,
       "next_lows": [
        144.34,
-       181.21
+       165.0
       ]
      },
+     "flat_shelf": null,
      "off_high_pct": 2.3,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": []
+    }
    },
    {
     "symbol": "SHOP",
@@ -18786,6 +18821,13 @@
      "adr_pct": 5.4
     },
     "support_low": 146.625,
+    "resistance": [
+     [
+      "1m/3m/6m/9m/52w",
+      184.5,
+      179.99
+     ]
+    ],
     "section": "Ready",
     "setup": "Bull flag (trendline)",
     "setups": [],
@@ -18797,13 +18839,13 @@
     "base_day": 5,
     "base_depth_adr": 1.7,
     "tight_days": 0,
-    "vol_dryup": 0.51,
+    "vol_dryup": 0.52,
     "leg": 1,
     "live": {
      "adr_pct": 4.89,
      "buy_point": 177.72,
      "buy_point_top_date": null,
-     "day_open": 174.58,
+     "day_open": 174.32,
      "price": 172.11,
      "ema10": 172.51,
      "ema21": 165.71,
@@ -18837,35 +18879,13 @@
      "gap_base_pattern": "Base top",
      "gap_base_ok": true,
      "gap_base_flat": null,
-     "flat_watch": {
-      "n": 2,
-      "lo": 180.43,
-      "hi": 184.5,
-      "since": "2026-12-24",
-      "dates": [
-       "2026-12-24",
-       "2026-12-30"
-      ],
-      "close_hi": 179.99,
-      "lows": null,
-      "touch_today": false,
-      "next_lows": [
-       122.83,
-       169.3
-      ]
-     },
+     "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 6.7,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": true
-    },
-    "resistance": [
-     [
-      "1m/3m/6m/9m/52w",
-      184.5,
-      179.99
-     ]
-    ]
+    }
    },
    {
     "symbol": "ADPT",
@@ -18897,6 +18917,13 @@
     "twenty_day_high": 33.62,
     "days_since_20d_high": 9,
     "added": "2026-11-04",
+    "resistance": [
+     [
+      "1m/3m/6m/9m/52w",
+      33.62,
+      32.87
+     ]
+    ],
     "section": "Ready",
     "setup": "Bull flag (trendline)",
     "setups": [],
@@ -18949,18 +18976,12 @@
      "gap_base_ok": false,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 7.6,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m/3m/6m/9m/52w",
-      33.62,
-      32.87
-     ]
-    ]
+    }
    },
    {
     "symbol": "AMLX",
@@ -18993,6 +19014,18 @@
     "twenty_day_high": 35.06,
     "days_since_20d_high": 9,
     "added": "2026-11-24",
+    "resistance": [
+     [
+      "1m/3m",
+      35.06,
+      34.24
+     ],
+     [
+      "6m/9m/52w",
+      41.14,
+      39.66
+     ]
+    ],
     "section": "Ready",
     "setup": "Bull flag (trendline)",
     "setups": [],
@@ -19042,23 +19075,12 @@
      "gap_base_ok": true,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 10.5,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m/3m",
-      35.06,
-      34.24
-     ],
-     [
-      "6m/9m/52w",
-      41.14,
-      39.66
-     ]
-    ]
+    }
    },
    {
     "symbol": "FFIV",
@@ -19104,11 +19126,14 @@
      "range_pos": 0.83,
      "close_high_21": 333.29,
      "faded": false,
-     "under_21d": false
+     "under_21d": false,
+     "high_21": 338.34,
+     "sma200": 368.89
     },
     "support_low": 355.0,
     "pre_gap_close": 331.72,
     "out_of_correction": true,
+    "resistance": [],
     "section": "Ready",
     "setup": "Base top",
     "setups": [],
@@ -19160,26 +19185,13 @@
      "gap_base_pattern": "Base top",
      "gap_base_ok": true,
      "gap_base_flat": null,
-     "flat_watch": {
-      "n": 2,
-      "lo": 478.25,
-      "hi": 480.14,
-      "since": "2026-12-18",
-      "dates": [
-       "2026-12-18",
-       "2026-12-30"
-      ],
-      "close_hi": 466.28,
-      "lows": null,
-      "touch_today": true,
-      "next_lows": null
-     },
+     "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 2.9,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": []
+    }
    },
    {
     "symbol": "BSP",
@@ -19211,6 +19223,18 @@
     "twenty_day_high": 44.25,
     "days_since_20d_high": 8,
     "added": "2026-12-28",
+    "resistance": [
+     [
+      "1m",
+      45.13,
+      43.99
+     ],
+     [
+      "3m/6m/9m/52w",
+      59.5,
+      55.77
+     ]
+    ],
     "section": "Setting up",
     "setup": "21 EMA retest setup",
     "setups": [],
@@ -19260,23 +19284,12 @@
      "gap_base_ok": true,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 2.6,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m",
-      45.13,
-      43.99
-     ],
-     [
-      "3m/6m/9m/52w",
-      59.5,
-      55.77
-     ]
-    ]
+    }
    },
    {
     "symbol": "STX",
@@ -19287,8 +19300,8 @@
     "higher_high_low": true,
     "pullback_from_20d_high_pct": 10.8,
     "pattern": "Pop out of the consolidation (in base)",
-    "buy_point": 602.72,
-    "to_buy_point_pct": 0.5,
+    "buy_point": 602.0,
+    "to_buy_point_pct": 0.3,
     "base_bars": null,
     "base_depth_pct": null,
     "msf_score": 0,
@@ -19306,6 +19319,28 @@
     "twenty_day_high": 634.82,
     "days_since_20d_high": 9,
     "added": "2026-12-28",
+    "resistance": [
+     [
+      "1m",
+      634.82,
+      630.78
+     ],
+     [
+      "3m",
+      903.0,
+      887.09
+     ],
+     [
+      "6m",
+      1013.99,
+      994.79
+     ],
+     [
+      "9m/52w",
+      1145.0,
+      1094.04
+     ]
+    ],
     "section": "Setting up",
     "setup": "21 EMA retest setup",
     "setups": [],
@@ -19313,7 +19348,7 @@
     "last_hit": null,
     "why": "21 EMA retest setup: the 21 EMA 579.27, the close 0.7 ADR over it (from 2-POOL 2026-12-28)",
     "stage": "Consolidation, surfing the 10 & 21 EMA on dry volume (3 days), 41% under the top 1013.99",
-    "away_adr": 0.09,
+    "away_adr": 0.07,
     "base_day": 3,
     "base_depth_adr": 8.6,
     "tight_days": 0,
@@ -19321,9 +19356,9 @@
     "leg": 0,
     "live": {
      "adr_pct": 4.95,
-     "buy_point": 602.72,
+     "buy_point": 602.0,
      "buy_point_top_date": null,
-     "day_open": 602.72,
+     "day_open": 602.0,
      "price": 599.93,
      "ema10": 594.52,
      "ema21": 579.27,
@@ -19355,33 +19390,12 @@
      "gap_base_ok": true,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 2.8,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": true
-    },
-    "resistance": [
-     [
-      "1m",
-      634.82,
-      630.78
-     ],
-     [
-      "3m",
-      903.0,
-      887.09
-     ],
-     [
-      "6m",
-      1013.99,
-      994.79
-     ],
-     [
-      "9m/52w",
-      1145.0,
-      1094.04
-     ]
-    ]
+    }
    },
    {
     "symbol": "HPE",
@@ -19414,6 +19428,18 @@
     "days_since_20d_high": 4,
     "flag_top": 51.34,
     "added": "2026-12-23",
+    "resistance": [
+     [
+      "1m",
+      51.34,
+      50.92
+     ],
+     [
+      "3m/6m/9m/52w",
+      73.56,
+      73.46
+     ]
+    ],
     "section": "Setting up",
     "setup": "Bull flag forming",
     "setups": [],
@@ -19474,7 +19500,7 @@
        "2026-11-23",
        "2026-12-24"
       ],
-      "close_hi": 50.92,
+      "close_hi": 50.25,
       "lows": null,
       "touch_today": false,
       "next_lows": null
@@ -19489,28 +19515,17 @@
        "2026-11-23",
        "2026-12-24"
       ],
-      "close_hi": 50.92,
+      "close_hi": 50.25,
       "lows": null,
       "touch_today": false,
       "next_lows": null
      },
+     "flat_shelf": null,
      "off_high_pct": 5.2,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m",
-      51.34,
-      50.92
-     ],
-     [
-      "3m/6m/9m/52w",
-      73.56,
-      73.46
-     ]
-    ]
+    }
    },
    {
     "symbol": "PD",
@@ -19554,11 +19569,20 @@
      "range_pos": 0.03,
      "close_high_21": 17.0,
      "faded": true,
-     "under_21d": true
+     "under_21d": true,
+     "high_21": 17.4,
+     "sma200": 10.89
     },
     "support_low": 15.48,
     "pre_gap_close": 14.69,
     "out_of_correction": true,
+    "resistance": [
+     [
+      "3m/6m/9m/52w",
+      18.06,
+      17.95
+     ]
+    ],
     "section": "Setting up",
     "setup": "21 EMA retest setup",
     "setups": [],
@@ -19607,47 +19631,49 @@
      "gap_base_pattern": "Inner base (last 20 days)",
      "gap_base_ok": true,
      "gap_base_flat": {
-      "n": 3,
-      "lo": 17.49,
+      "n": 7,
+      "lo": 17.04,
       "hi": 17.7,
-      "since": "2026-12-04",
+      "since": "2026-11-04",
       "dates": [
+       "2026-11-04",
        "2026-12-04",
        "2026-12-09",
+       "2026-12-14",
+       "2026-12-21",
+       "2026-12-23",
        "2026-12-30"
       ],
-      "close_hi": 17.48,
+      "close_hi": 17.0,
       "lows": null,
-      "touch_today": false,
+      "touch_today": true,
       "next_lows": null
      },
      "flat_watch": {
-      "n": 3,
-      "lo": 17.49,
+      "n": 7,
+      "lo": 17.04,
       "hi": 17.7,
-      "since": "2026-12-04",
+      "since": "2026-11-04",
       "dates": [
+       "2026-11-04",
        "2026-12-04",
        "2026-12-09",
+       "2026-12-14",
+       "2026-12-21",
+       "2026-12-23",
        "2026-12-30"
       ],
-      "close_hi": 17.48,
+      "close_hi": 17.0,
       "lows": null,
-      "touch_today": false,
+      "touch_today": true,
       "next_lows": null
      },
+     "flat_shelf": null,
      "off_high_pct": 3.4,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "3m/6m/9m/52w",
-      18.06,
-      17.95
-     ]
-    ]
+    }
    },
    {
     "symbol": "DMRA",
@@ -19690,6 +19716,13 @@
      "adr_pct": 7.8
     },
     "support_low": 31.225,
+    "resistance": [
+     [
+      "1m/3m/6m/9m/52w",
+      36.0,
+      34.99
+     ]
+    ],
     "section": "Setting up",
     "setup": "Bull flag forming",
     "setups": [],
@@ -19725,7 +19758,7 @@
      "retest_away": true,
      "retest_level": 27.99,
      "retest_level_wick": 29.0,
-     "retest_need_low": 32.11,
+     "retest_need_low": 32.1,
      "retest_zone": [
       24.96,
       29.0
@@ -19742,18 +19775,12 @@
      "gap_base_ok": false,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 9.6,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m/3m/6m/9m/52w",
-      36.0,
-      34.99
-     ]
-    ]
+    }
    },
    {
     "symbol": "LIFE",
@@ -19795,6 +19822,13 @@
      "adr_pct": 7.3
     },
     "support_low": 33.99,
+    "resistance": [
+     [
+      "3m/6m/9m/52w",
+      49.98,
+      46.73
+     ]
+    ],
     "section": "Setting up",
     "setup": "21 EMA retest setup",
     "setups": [],
@@ -19812,7 +19846,7 @@
      "adr_pct": 5.81,
      "buy_point": 47.5,
      "buy_point_top_date": null,
-     "day_open": 45.33,
+     "day_open": 45.22,
      "price": 45.31,
      "ema10": 44.71,
      "ema21": 42.24,
@@ -19887,6 +19921,7 @@
        43.87
       ]
      },
+     "flat_shelf": null,
      "off_high_pct": 4.6,
      "flat_top": {
       "n": 3,
@@ -19904,14 +19939,7 @@
      },
      "retest_flat": false,
      "u200_ok": true
-    },
-    "resistance": [
-     [
-      "3m/6m/9m/52w",
-      49.98,
-      46.73
-     ]
-    ]
+    }
    },
    {
     "symbol": "SONO",
@@ -19944,6 +19972,13 @@
     "days_since_20d_high": 6,
     "flag_top": 21.0,
     "added": "2026-11-09",
+    "resistance": [
+     [
+      "1m/3m/6m/9m/52w",
+      21.0,
+      20.88
+     ]
+    ],
     "section": "Setting up",
     "setup": "Bull flag forming",
     "setups": [],
@@ -19953,7 +19988,7 @@
     "stage": "Below the 21 EMA \u00b7 back under its breakout level 19.84: the breakout didn't advance, the base is still valid \u00b7 RANGE STOCK: the close crossed the 50 EMA 10 times in the 60 sessions before the launch, not a clean trend",
     "away_adr": 0.88,
     "base_day": 7,
-    "base_depth_adr": 2.3,
+    "base_depth_adr": 2.2,
     "tight_days": 0,
     "vol_dryup": 0.67,
     "leg": 3,
@@ -19986,7 +20021,7 @@
      ],
      "retest_from": "2026-12-21",
      "retest_tried": "2026-12-30",
-     "retest_low": 19.02,
+     "retest_low": 19.03,
      "retest_testing": false,
      "breakouts": 3,
      "sessions": 36,
@@ -19995,19 +20030,32 @@
      "gap_base_pattern": "Base top",
      "gap_base_ok": true,
      "gap_base_flat": null,
-     "flat_watch": null,
+     "flat_watch": {
+      "n": 2,
+      "lo": 20.26,
+      "hi": 21.0,
+      "since": "2026-12-09",
+      "dates": [
+       "2026-12-09",
+       "2026-12-22"
+      ],
+      "close_hi": 19.84,
+      "lows": [
+       15.4,
+       17.82
+      ],
+      "touch_today": false,
+      "next_lows": [
+       15.4,
+       17.82
+      ]
+     },
+     "flat_shelf": null,
      "off_high_pct": 8.0,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m/3m/6m/9m/52w",
-      21.0,
-      20.88
-     ]
-    ]
+    }
    },
    {
     "symbol": "ILMN",
@@ -20037,6 +20085,13 @@
     "twenty_day_high": 241.14,
     "days_since_20d_high": 7,
     "added": "2026-12-16",
+    "resistance": [
+     [
+      "3m/6m/9m/52w",
+      309.35,
+      293.69
+     ]
+    ],
     "section": "Setting up",
     "setup": "21 EMA retest setup",
     "setups": [],
@@ -20055,7 +20110,7 @@
      "buy_point": 241.14,
      "buy_point_top_date": null,
      "day_open": 232.97,
-     "price": 232.51,
+     "price": 232.52,
      "ema10": 230.29,
      "ema21": 225.3,
      "ema50": 225.18,
@@ -20117,18 +20172,12 @@
       "touch_today": false,
       "next_lows": null
      },
+     "flat_shelf": null,
      "off_high_pct": 3.6,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": true
-    },
-    "resistance": [
-     [
-      "3m/6m/9m/52w",
-      309.35,
-      293.69
-     ]
-    ]
+    }
    },
    {
     "symbol": "FRVO",
@@ -20175,10 +20224,29 @@
      "range_pos": 0.78,
      "close_high_21": 13.5,
      "faded": false,
-     "under_21d": false
+     "under_21d": false,
+     "high_21": 13.62,
+     "sma200": null
     },
     "support_low": 14.79,
     "pre_gap_close": 13.5,
+    "resistance": [
+     [
+      "1m/3m",
+      18.58,
+      18.08
+     ],
+     [
+      "6m",
+      28.93,
+      27.9
+     ],
+     [
+      "9m/52w",
+      42.65,
+      42.5
+     ]
+    ],
     "section": "Setting up",
     "setup": "Bull flag forming",
     "setups": [],
@@ -20230,45 +20298,13 @@
      "gap_base_pattern": "Base top",
      "gap_base_ok": true,
      "gap_base_flat": null,
-     "flat_watch": {
-      "n": 2,
-      "lo": 18.13,
-      "hi": 18.58,
-      "since": "2026-12-17",
-      "dates": [
-       "2026-12-17",
-       "2026-12-24"
-      ],
-      "close_hi": 18.08,
-      "lows": [
-       7.64,
-       16.54
-      ],
-      "touch_today": false,
-      "next_lows": null
-     },
+     "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 11.8,
      "flat_top": null,
      "retest_flat": true,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m/3m",
-      18.58,
-      18.08
-     ],
-     [
-      "6m",
-      28.93,
-      27.9
-     ],
-     [
-      "9m/52w",
-      42.65,
-      42.5
-     ]
-    ]
+    }
    },
    {
     "symbol": "PRCT",
@@ -20301,6 +20337,13 @@
     "twenty_day_high": 31.7,
     "days_since_20d_high": 4,
     "added": "2026-11-13",
+    "resistance": [
+     [
+      "52w",
+      35.4,
+      34.71
+     ]
+    ],
     "section": "Setting up",
     "setup": "21 EMA retest setup",
     "setups": [],
@@ -20350,18 +20393,12 @@
      "gap_base_ok": false,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 5.0,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "52w",
-      35.4,
-      34.71
-     ]
-    ]
+    }
    },
    {
     "symbol": "FLEX",
@@ -20391,6 +20428,23 @@
     "twenty_day_high": 90.22,
     "days_since_20d_high": 7,
     "added": "2026-12-28",
+    "resistance": [
+     [
+      "3m",
+      121.84,
+      121.38
+     ],
+     [
+      "6m",
+      146.0,
+      139.94
+     ],
+     [
+      "9m/52w",
+      166.86,
+      162.07
+     ]
+    ],
     "section": "Setting up",
     "setup": "21 EMA retest setup",
     "setups": [],
@@ -20451,7 +20505,8 @@
       "close_hi": 88.81,
       "lows": [
        60.93,
-       82.75
+       82.75,
+       83.44
       ],
       "touch_today": false,
       "next_lows": [
@@ -20460,28 +20515,12 @@
        83.44
       ]
      },
+     "flat_shelf": null,
      "off_high_pct": 4.0,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": true
-    },
-    "resistance": [
-     [
-      "3m",
-      121.84,
-      121.38
-     ],
-     [
-      "6m",
-      146.0,
-      139.94
-     ],
-     [
-      "9m/52w",
-      166.86,
-      162.07
-     ]
-    ]
+    }
    },
    {
     "symbol": "AVEX",
@@ -20514,6 +20553,23 @@
     "twenty_day_high": 21.13,
     "days_since_20d_high": 6,
     "added": "2026-12-28",
+    "resistance": [
+     [
+      "1m/3m",
+      21.13,
+      21.1
+     ],
+     [
+      "6m",
+      23.62,
+      22.75
+     ],
+     [
+      "9m/52w",
+      42.34,
+      40.48
+     ]
+    ],
     "section": "Setting up",
     "setup": "Bull flag forming",
     "setups": [],
@@ -20563,28 +20619,12 @@
      "gap_base_ok": false,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 10.0,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m/3m",
-      21.13,
-      21.1
-     ],
-     [
-      "6m",
-      23.62,
-      22.75
-     ],
-     [
-      "9m/52w",
-      42.34,
-      40.48
-     ]
-    ]
+    }
    },
    {
     "symbol": "RELY",
@@ -20616,6 +20656,7 @@
     "twenty_day_high": 28.41,
     "days_since_20d_high": 4,
     "added": "2026-12-01",
+    "resistance": [],
     "section": "Setting up",
     "setup": "21 EMA retest setup",
     "setups": [],
@@ -20627,7 +20668,7 @@
     "base_day": 5,
     "base_depth_adr": 1.7,
     "tight_days": 0,
-    "vol_dryup": 1.05,
+    "vol_dryup": 1.06,
     "leg": 1,
     "live": {
      "adr_pct": 4.32,
@@ -20662,7 +20703,7 @@
      "retest_testing": false,
      "breakouts": 1,
      "sessions": 21,
-     "vol_build": 1.09,
+     "vol_build": 1.1,
      "gap_base_level": 28.41,
      "gap_base_pattern": "Base top",
      "gap_base_ok": true,
@@ -20681,12 +20722,12 @@
       "touch_today": false,
       "next_lows": null
      },
+     "flat_shelf": null,
      "off_high_pct": 5.0,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": []
+    }
    },
    {
     "symbol": "SUPN",
@@ -20747,23 +20788,8 @@
      "gap_base_pattern": "Base top",
      "gap_base_ok": false,
      "gap_base_flat": null,
-     "flat_watch": {
-      "n": 2,
-      "lo": 34.05,
-      "hi": 34.24,
-      "since": "2026-12-21",
-      "dates": [
-       "2026-12-21",
-       "2026-12-30"
-      ],
-      "close_hi": 33.99,
-      "lows": null,
-      "touch_today": false,
-      "next_lows": [
-       25.92,
-       32.16
-      ]
-     },
+     "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 4.7,
      "flat_top": null,
      "retest_flat": false,
@@ -20815,6 +20841,18 @@
     "twenty_day_high": 33.35,
     "days_since_20d_high": 4,
     "added": "2026-12-21",
+    "resistance": [
+     [
+      "3m",
+      34.27,
+      34.09
+     ],
+     [
+      "6m/9m/52w",
+      36.23,
+      35.48
+     ]
+    ],
     "section": "Setting up",
     "setup": "21 EMA retest setup",
     "setups": [],
@@ -20863,52 +20901,43 @@
      "gap_base_pattern": "Inner base (last 20 days)",
      "gap_base_ok": false,
      "gap_base_flat": {
-      "n": 3,
-      "lo": 33.12,
+      "n": 4,
+      "lo": 32.49,
       "hi": 33.5,
       "since": "2026-10-28",
       "dates": [
        "2026-10-28",
+       "2026-11-27",
        "2026-12-04",
        "2026-12-24"
       ],
-      "close_hi": 32.94,
+      "close_hi": 32.45,
       "lows": null,
       "touch_today": false,
       "next_lows": null
      },
      "flat_watch": {
-      "n": 3,
-      "lo": 33.12,
+      "n": 4,
+      "lo": 32.49,
       "hi": 33.5,
       "since": "2026-10-28",
       "dates": [
        "2026-10-28",
+       "2026-11-27",
        "2026-12-04",
        "2026-12-24"
       ],
-      "close_hi": 32.94,
+      "close_hi": 32.45,
       "lows": null,
       "touch_today": false,
       "next_lows": null
      },
+     "flat_shelf": null,
      "off_high_pct": 4.6,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "3m",
-      34.27,
-      34.09
-     ],
-     [
-      "6m/9m/52w",
-      36.23,
-      35.48
-     ]
-    ]
+    }
    },
    {
     "symbol": "LB",
@@ -20938,6 +20967,18 @@
     "twenty_day_high": 87.29,
     "days_since_20d_high": 17,
     "added": "2026-12-21",
+    "resistance": [
+     [
+      "3m",
+      89.7,
+      87.49
+     ],
+     [
+      "6m/9m/52w",
+      91.69,
+      89.71
+     ]
+    ],
     "section": "Setting up",
     "setup": "21 EMA retest setup",
     "setups": [],
@@ -20985,45 +21026,42 @@
      "gap_base_level": 87.29,
      "gap_base_pattern": "Base top",
      "gap_base_ok": true,
-     "gap_base_flat": null,
-     "flat_watch": {
-      "n": 2,
-      "lo": 86.89,
+     "gap_base_flat": {
+      "n": 3,
+      "lo": 84.27,
       "hi": 87.29,
-      "since": "2026-12-07",
+      "since": "2026-11-02",
       "dates": [
+       "2026-11-02",
        "2026-12-07",
        "2026-12-30"
       ],
-      "close_hi": 85.77,
-      "lows": [
-       61.24,
-       68.5
-      ],
-      "touch_today": false,
-      "next_lows": [
-       61.24,
-       68.5,
-       81.16
-      ]
+      "close_hi": 83.84,
+      "lows": null,
+      "touch_today": true,
+      "next_lows": null
      },
+     "flat_watch": {
+      "n": 3,
+      "lo": 84.27,
+      "hi": 87.29,
+      "since": "2026-11-02",
+      "dates": [
+       "2026-11-02",
+       "2026-12-07",
+       "2026-12-30"
+      ],
+      "close_hi": 83.84,
+      "lows": null,
+      "touch_today": true,
+      "next_lows": null
+     },
+     "flat_shelf": null,
      "off_high_pct": 5.7,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "3m",
-      89.7,
-      87.49
-     ],
-     [
-      "6m/9m/52w",
-      91.69,
-      89.71
-     ]
-    ]
+    }
    },
    {
     "symbol": "AVGO",
@@ -21055,6 +21093,18 @@
     "twenty_day_high": 405.65,
     "days_since_20d_high": 2,
     "added": "2026-12-18",
+    "resistance": [
+     [
+      "6m",
+      432.73,
+      427.76
+     ],
+     [
+      "9m/52w",
+      495.0,
+      481.57
+     ]
+    ],
     "section": "Setting up",
     "setup": "21 EMA retest setup",
     "setups": [],
@@ -21106,24 +21156,32 @@
      "gap_base_pattern": "Inner base (last 20 days)",
      "gap_base_ok": true,
      "gap_base_flat": null,
-     "flat_watch": null,
+     "flat_watch": {
+      "n": 2,
+      "lo": 403.0,
+      "hi": 405.65,
+      "since": "2026-12-21",
+      "dates": [
+       "2026-12-21",
+       "2026-12-29"
+      ],
+      "close_hi": 399.79,
+      "lows": [
+       278.0,
+       378.66
+      ],
+      "touch_today": false,
+      "next_lows": [
+       278.0,
+       378.66
+      ]
+     },
+     "flat_shelf": null,
      "off_high_pct": 4.6,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": true
-    },
-    "resistance": [
-     [
-      "6m",
-      432.73,
-      427.76
-     ],
-     [
-      "9m/52w",
-      495.0,
-      481.57
-     ]
-    ]
+    }
    },
    {
     "symbol": "LSCC",
@@ -21167,10 +21225,13 @@
      "range_pos": 0.34,
      "close_high_21": 122.77,
      "faded": true,
-     "under_21d": false
+     "under_21d": false,
+     "high_21": 123.61,
+     "sma200": 118.41
     },
     "support_low": 138.0,
     "pre_gap_close": 121.92,
+    "resistance": [],
     "section": "Setting up",
     "setup": "21 EMA retest setup",
     "setups": [],
@@ -21222,29 +21283,13 @@
      "gap_base_pattern": "Base top",
      "gap_base_ok": true,
      "gap_base_flat": null,
-     "flat_watch": {
-      "n": 2,
-      "lo": 190.57,
-      "hi": 190.79,
-      "since": "2026-12-21",
-      "dates": [
-       "2026-12-21",
-       "2026-12-23"
-      ],
-      "close_hi": 190.08,
-      "lows": null,
-      "touch_today": false,
-      "next_lows": [
-       89.99,
-       171.13
-      ]
-     },
+     "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 7.8,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": true
-    },
-    "resistance": []
+    }
    },
    {
     "symbol": "RMBS",
@@ -21277,6 +21322,23 @@
     "twenty_day_high": 98.91,
     "days_since_20d_high": 8,
     "added": "2026-12-28",
+    "resistance": [
+     [
+      "3m",
+      114.97,
+      114.09
+     ],
+     [
+      "6m",
+      122.32,
+      114.13
+     ],
+     [
+      "9m/52w",
+      174.1,
+      170.66
+     ]
+    ],
     "section": "Setting up",
     "setup": "21 EMA retest setup",
     "setups": [],
@@ -21294,7 +21356,7 @@
      "adr_pct": 4.81,
      "buy_point": 98.91,
      "buy_point_top_date": "2026-12-18",
-     "day_open": 91.61,
+     "day_open": 91.57,
      "price": 92.99,
      "ema10": 92.52,
      "ema21": 89.14,
@@ -21326,28 +21388,12 @@
      "gap_base_ok": true,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 2.5,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": true
-    },
-    "resistance": [
-     [
-      "3m",
-      114.97,
-      114.09
-     ],
-     [
-      "6m",
-      122.32,
-      114.13
-     ],
-     [
-      "9m/52w",
-      174.1,
-      170.66
-     ]
-    ]
+    }
    },
    {
     "symbol": "TVTX",
@@ -21382,6 +21428,18 @@
     "days_since_20d_high": 10,
     "flag_top": 61.62,
     "added": "2026-11-24",
+    "resistance": [
+     [
+      "1m/3m",
+      61.62,
+      60.29
+     ],
+     [
+      "6m/9m/52w",
+      68.73,
+      67.52
+     ]
+    ],
     "section": "Setting up",
     "setup": "Bull flag forming",
     "setups": [],
@@ -21393,7 +21451,7 @@
     "base_day": 25,
     "base_depth_adr": 2.6,
     "tight_days": 0,
-    "vol_dryup": 0.4,
+    "vol_dryup": 0.41,
     "leg": 1,
     "live": {
      "adr_pct": 3.32,
@@ -21431,23 +21489,12 @@
      "gap_base_ok": false,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 7.6,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m/3m",
-      61.62,
-      60.29
-     ],
-     [
-      "6m/9m/52w",
-      68.73,
-      67.52
-     ]
-    ]
+    }
    },
    {
     "symbol": "TXG",
@@ -21480,6 +21527,13 @@
     "twenty_day_high": 77.66,
     "days_since_20d_high": 9,
     "added": "2026-12-16",
+    "resistance": [
+     [
+      "3m/6m/9m/52w",
+      102.81,
+      97.74
+     ]
+    ],
     "section": "Setting up",
     "setup": "21 EMA retest setup",
     "setups": [],
@@ -21497,7 +21551,7 @@
      "adr_pct": 6.88,
      "buy_point": 77.66,
      "buy_point_top_date": "2026-12-17",
-     "day_open": 71.46,
+     "day_open": 71.82,
      "price": 70.56,
      "ema10": 69.99,
      "ema21": 67.43,
@@ -21551,18 +21605,12 @@
        67.24
       ]
      },
+     "flat_shelf": null,
      "off_high_pct": 9.1,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": true
-    },
-    "resistance": [
-     [
-      "3m/6m/9m/52w",
-      102.81,
-      97.74
-     ]
-    ]
+    }
    },
    {
     "symbol": "SEI",
@@ -21594,6 +21642,18 @@
     "twenty_day_high": 76.53,
     "days_since_20d_high": 19,
     "added": "2026-12-17",
+    "resistance": [
+     [
+      "3m/6m",
+      80.28,
+      79.7
+     ],
+     [
+      "9m/52w",
+      86.19,
+      82.88
+     ]
+    ],
     "section": "Setting up",
     "setup": "21 EMA retest setup",
     "setups": [],
@@ -21643,23 +21703,12 @@
      "gap_base_ok": true,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 4.4,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "3m/6m",
-      80.28,
-      79.7
-     ],
-     [
-      "9m/52w",
-      86.19,
-      82.88
-     ]
-    ]
+    }
    },
    {
     "symbol": "LFST",
@@ -21692,6 +21741,18 @@
     "twenty_day_high": 15.36,
     "days_since_20d_high": 6,
     "added": "2026-11-06",
+    "resistance": [
+     [
+      "1m",
+      15.36,
+      15.16
+     ],
+     [
+      "3m/6m/9m/52w",
+      15.66,
+      15.16
+     ]
+    ],
     "section": "Setting up",
     "setup": "Bull flag forming",
     "setups": [],
@@ -21703,7 +21764,7 @@
     "base_day": 37,
     "base_depth_adr": 2.6,
     "tight_days": 0,
-    "vol_dryup": 0.47,
+    "vol_dryup": 0.48,
     "leg": 1,
     "live": {
      "adr_pct": 3.63,
@@ -21735,45 +21796,18 @@
      "retest_testing": false,
      "breakouts": 0,
      "sessions": 37,
-     "vol_build": 0.47,
+     "vol_build": 0.48,
      "gap_base_level": 15.36,
      "gap_base_pattern": "Base top",
      "gap_base_ok": false,
      "gap_base_flat": null,
-     "flat_watch": {
-      "n": 2,
-      "lo": 15.24,
-      "hi": 15.36,
-      "since": "2026-12-22",
-      "dates": [
-       "2026-12-22",
-       "2026-12-24"
-      ],
-      "close_hi": 15.16,
-      "lows": null,
-      "touch_today": false,
-      "next_lows": [
-       11.7,
-       13.93
-      ]
-     },
+     "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 8.3,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m",
-      15.36,
-      15.16
-     ],
-     [
-      "3m/6m/9m/52w",
-      15.66,
-      15.16
-     ]
-    ]
+    }
    },
    {
     "symbol": "KMX",
@@ -21820,11 +21854,20 @@
      "range_pos": 0.72,
      "close_high_21": 52.63,
      "faded": false,
-     "under_21d": false
+     "under_21d": false,
+     "high_21": 52.96,
+     "sma200": 50.49
     },
     "support_low": 51.11,
     "pre_gap_close": 49.42,
     "out_of_correction": true,
+    "resistance": [
+     [
+      "6m/9m/52w",
+      65.28,
+      64.22
+     ]
+    ],
     "section": "Setting up",
     "setup": "21 EMA retest setup",
     "setups": [],
@@ -21886,25 +21929,16 @@
        "2026-12-29"
       ],
       "close_hi": 61.01,
-      "lows": [
-       47.65,
-       58.41
-      ],
+      "lows": null,
       "touch_today": false,
       "next_lows": null
      },
+     "flat_shelf": null,
      "off_high_pct": 6.7,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "6m/9m/52w",
-      65.28,
-      64.22
-     ]
-    ]
+    }
    },
    {
     "symbol": "AVAH",
@@ -21934,6 +21968,23 @@
     "twenty_day_high": 14.15,
     "days_since_20d_high": 2,
     "added": "2026-12-04",
+    "resistance": [
+     [
+      "1m",
+      14.15,
+      13.51
+     ],
+     [
+      "3m",
+      14.55,
+      14.23
+     ],
+     [
+      "6m/9m/52w",
+      14.71,
+      14.38
+     ]
+    ],
     "section": "Setting up",
     "setup": "Near the retest zone",
     "setups": [],
@@ -21951,7 +22002,7 @@
      "adr_pct": 3.97,
      "buy_point": 13.75,
      "buy_point_top_date": "2026-12-18",
-     "day_open": 13.28,
+     "day_open": 13.24,
      "price": 12.84,
      "ema10": 13.1,
      "ema21": 12.88,
@@ -21986,28 +22037,12 @@
      "gap_base_ok": false,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 9.3,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": true
-    },
-    "resistance": [
-     [
-      "1m",
-      14.15,
-      13.51
-     ],
-     [
-      "3m",
-      14.55,
-      14.23
-     ],
-     [
-      "6m/9m/52w",
-      14.71,
-      14.38
-     ]
-    ]
+    }
    },
    {
     "symbol": "CELH",
@@ -22037,6 +22072,23 @@
     "twenty_day_high": 37.2,
     "days_since_20d_high": 12,
     "added": "2026-12-04",
+    "resistance": [
+     [
+      "1m/3m/6m",
+      37.2,
+      36.01
+     ],
+     [
+      "9m",
+      37.4,
+      36.38
+     ],
+     [
+      "52w",
+      59.31,
+      56.69
+     ]
+    ],
     "section": "Setting up",
     "setup": "Bull flag forming",
     "setups": [],
@@ -22055,7 +22107,7 @@
      "buy_point": 34.91,
      "buy_point_top_date": null,
      "day_open": 32.47,
-     "price": 31.91,
+     "price": 31.92,
      "ema10": 33.53,
      "ema21": 33.51,
      "ema50": 32.36,
@@ -22098,35 +22150,16 @@
        "2026-12-18"
       ],
       "close_hi": 36.01,
-      "lows": [
-       27.58,
-       33.43
-      ],
+      "lows": null,
       "touch_today": false,
       "next_lows": null
      },
+     "flat_shelf": null,
      "off_high_pct": 14.2,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "1m/3m/6m",
-      37.2,
-      36.01
-     ],
-     [
-      "9m",
-      37.4,
-      36.38
-     ],
-     [
-      "52w",
-      59.31,
-      56.69
-     ]
-    ]
+    }
    },
    {
     "symbol": "EYE",
@@ -22185,6 +22218,7 @@
      "gap_base_ok": true,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 8.7,
      "flat_top": {
       "n": 3,
@@ -22265,11 +22299,14 @@
      "range_pos": 0.41,
      "close_high_21": 109.55,
      "faded": true,
-     "under_21d": true
+     "under_21d": true,
+     "high_21": 111.88,
+     "sma200": 79.43
     },
     "support_low": 103.0,
     "pre_gap_close": 94.07,
     "out_of_correction": true,
+    "resistance": [],
     "section": "Setting up",
     "setup": "Near the retest zone",
     "setups": [],
@@ -22321,29 +22358,13 @@
      "gap_base_pattern": "Base top",
      "gap_base_ok": true,
      "gap_base_flat": null,
-     "flat_watch": {
-      "n": 2,
-      "lo": 123.15,
-      "hi": 124.44,
-      "since": "2026-12-17",
-      "dates": [
-       "2026-12-17",
-       "2026-12-24"
-      ],
-      "close_hi": 121.75,
-      "lows": null,
-      "touch_today": false,
-      "next_lows": [
-       93.06,
-       109.95
-      ]
-     },
+     "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 10.2,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": true
-    },
-    "resistance": []
+    }
    },
    {
     "symbol": "ERAS",
@@ -22378,6 +22399,18 @@
     "twenty_day_high": 20.16,
     "days_since_20d_high": 4,
     "added": "2026-11-24",
+    "resistance": [
+     [
+      "6m",
+      21.6,
+      21.26
+     ],
+     [
+      "9m/52w",
+      24.28,
+      22.47
+     ]
+    ],
     "section": "Setting up",
     "setup": "21 EMA undercut & reclaim setup",
     "setups": [],
@@ -22425,41 +22458,58 @@
      "gap_base_level": 20.16,
      "gap_base_pattern": "Base top",
      "gap_base_ok": true,
-     "gap_base_flat": null,
-     "flat_watch": {
-      "n": 2,
-      "lo": 20.1,
+     "gap_base_flat": {
+      "n": 3,
+      "lo": 19.5,
       "hi": 20.16,
-      "since": "2026-12-17",
+      "since": "2026-12-04",
       "dates": [
+       "2026-12-04",
        "2026-12-17",
        "2026-12-24"
       ],
-      "close_hi": 19.64,
+      "close_hi": 19.21,
       "lows": [
        13.02,
-       18.14
+       17.09,
+       17.47
       ],
       "touch_today": false,
-      "next_lows": null
+      "next_lows": [
+       13.02,
+       17.09,
+       17.47
+      ]
      },
+     "flat_watch": {
+      "n": 3,
+      "lo": 19.5,
+      "hi": 20.16,
+      "since": "2026-12-04",
+      "dates": [
+       "2026-12-04",
+       "2026-12-17",
+       "2026-12-24"
+      ],
+      "close_hi": 19.21,
+      "lows": [
+       13.02,
+       17.09,
+       17.47
+      ],
+      "touch_today": false,
+      "next_lows": [
+       13.02,
+       17.09,
+       17.47
+      ]
+     },
+     "flat_shelf": null,
      "off_high_pct": 12.4,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "6m",
-      21.6,
-      21.26
-     ],
-     [
-      "9m/52w",
-      24.28,
-      22.47
-     ]
-    ]
+    }
    },
    {
     "symbol": "BE",
@@ -22491,6 +22541,23 @@
     "twenty_day_high": 234.15,
     "days_since_20d_high": 19,
     "added": "2026-12-28",
+    "resistance": [
+     [
+      "3m",
+      300.8,
+      295.78
+     ],
+     [
+      "6m",
+      305.41,
+      295.78
+     ],
+     [
+      "9m/52w",
+      351.28,
+      345.85
+     ]
+    ],
     "section": "Setting up",
     "setup": "21 EMA retest setup",
     "setups": [],
@@ -22549,35 +22616,35 @@
        "2026-12-03"
       ],
       "close_hi": 228.08,
-      "lows": null,
+      "lows": [
+       136.88,
+       170.91
+      ],
       "touch_today": false,
       "next_lows": [
        136.88,
        170.91
       ]
      },
+     "flat_shelf": {
+      "n": 3,
+      "top": 221.11,
+      "close_hi": 217.51,
+      "lows": [
+       170.91,
+       197.44
+      ],
+      "dates": [
+       "2026-12-04",
+       "2026-12-21",
+       "2026-12-23/2026-12-30"
+      ]
+     },
      "off_high_pct": 6.3,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": true
-    },
-    "resistance": [
-     [
-      "3m",
-      300.8,
-      295.78
-     ],
-     [
-      "6m",
-      305.41,
-      295.78
-     ],
-     [
-      "9m/52w",
-      351.28,
-      345.85
-     ]
-    ]
+    }
    },
    {
     "symbol": "BEAM",
@@ -22634,21 +22701,39 @@
      "gap_base_level": 29.52,
      "gap_base_pattern": "Inner base (last 20 days)",
      "gap_base_ok": true,
-     "gap_base_flat": null,
-     "flat_watch": {
-      "n": 2,
-      "lo": 29.52,
+     "gap_base_flat": {
+      "n": 4,
+      "lo": 29.15,
       "hi": 29.76,
       "since": "2026-10-29",
       "dates": [
        "2026-10-29",
-       "2026-12-09"
+       "2026-12-04",
+       "2026-12-09",
+       "2026-12-17"
       ],
-      "close_hi": 29.49,
+      "close_hi": 28.84,
       "lows": null,
       "touch_today": false,
       "next_lows": null
      },
+     "flat_watch": {
+      "n": 4,
+      "lo": 29.15,
+      "hi": 29.76,
+      "since": "2026-10-29",
+      "dates": [
+       "2026-10-29",
+       "2026-12-04",
+       "2026-12-09",
+       "2026-12-17"
+      ],
+      "close_hi": 28.84,
+      "lows": null,
+      "touch_today": false,
+      "next_lows": null
+     },
+     "flat_shelf": null,
      "off_high_pct": 10.4,
      "flat_top": null,
      "retest_flat": false,
@@ -22695,6 +22780,13 @@
     "twenty_day_high": 14.07,
     "days_since_20d_high": 1,
     "added": "2026-12-18",
+    "resistance": [
+     [
+      "52w",
+      15.35,
+      15.09
+     ]
+    ],
     "section": "Setting up",
     "setup": "21 EMA retest setup",
     "setups": [],
@@ -22738,37 +22830,18 @@
      "retest_testing": false,
      "breakouts": 0,
      "sessions": 8,
-     "vol_build": 0.7,
+     "vol_build": 0.71,
      "gap_base_level": 15.03,
      "gap_base_pattern": "Base top",
      "gap_base_ok": true,
      "gap_base_flat": null,
-     "flat_watch": {
-      "n": 2,
-      "lo": 14.46,
-      "hi": 15.03,
-      "since": "2026-10-29",
-      "dates": [
-       "2026-10-29",
-       "2026-11-02"
-      ],
-      "close_hi": 14.27,
-      "lows": null,
-      "touch_today": false,
-      "next_lows": null
-     },
+     "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 6.1,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": true
-    },
-    "resistance": [
-     [
-      "52w",
-      15.35,
-      15.09
-     ]
-    ]
+    }
    },
    {
     "symbol": "LQDA",
@@ -22798,6 +22871,13 @@
     "twenty_day_high": 69.4,
     "days_since_20d_high": 11,
     "added": "2026-11-20",
+    "resistance": [
+     [
+      "6m/9m/52w",
+      93.61,
+      91.03
+     ]
+    ],
     "section": "Setting up",
     "setup": "21 EMA undercut & reclaim setup",
     "setups": [],
@@ -22809,7 +22889,7 @@
     "base_day": 20,
     "base_depth_adr": 3.0,
     "tight_days": 0,
-    "vol_dryup": 0.75,
+    "vol_dryup": 0.76,
     "leg": 1,
     "live": {
      "adr_pct": 4.63,
@@ -22847,18 +22927,12 @@
      "gap_base_ok": true,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 11.0,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": [
-     [
-      "6m/9m/52w",
-      93.61,
-      91.03
-     ]
-    ]
+    }
    },
    {
     "symbol": "BRVE",
@@ -22874,7 +22948,7 @@
     "base_bars": 10.0,
     "base_depth_pct": 27.6,
     "msf_score": 70,
-    "adr_pct": 10.49,
+    "adr_pct": 10.5,
     "rel_vol": 0.4,
     "dollar_vol_30d_m": 21.0,
     "perf_1m_pct": 19.0,
@@ -22890,6 +22964,7 @@
     "twenty_day_high": 40.48,
     "days_since_20d_high": 9,
     "added": "2026-12-28",
+    "resistance": [],
     "section": "Setting up",
     "setup": "21 EMA undercut & reclaim setup",
     "setups": [],
@@ -22904,7 +22979,7 @@
     "vol_dryup": 0.63,
     "leg": 1,
     "live": {
-     "adr_pct": 10.49,
+     "adr_pct": 10.5,
      "buy_point": 40.48,
      "buy_point_top_date": "2026-12-17",
      "day_open": 30.58,
@@ -22942,12 +23017,12 @@
      "gap_base_ok": false,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 26.3,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": []
+    }
    },
    {
     "symbol": "MBX",
@@ -22991,11 +23066,14 @@
      "range_pos": 0.94,
      "close_high_21": 64.11,
      "faded": false,
-     "under_21d": false
+     "under_21d": false,
+     "high_21": 65.38,
+     "sma200": 48.06
     },
     "support_low": 63.16,
     "pre_gap_close": 48.99,
     "out_of_correction": true,
+    "resistance": [],
     "section": "Setting up",
     "setup": "Near the retest zone",
     "setups": [],
@@ -23031,7 +23109,7 @@
      "retest_away": true,
      "retest_level": 64.66,
      "retest_level_wick": 65.38,
-     "retest_need_low": 75.58,
+     "retest_need_low": 75.57,
      "retest_zone": [
       56.93,
       65.95
@@ -23047,29 +23125,13 @@
      "gap_base_pattern": "Base top",
      "gap_base_ok": true,
      "gap_base_flat": null,
-     "flat_watch": {
-      "n": 2,
-      "lo": 84.94,
-      "hi": 85.84,
-      "since": "2026-12-10",
-      "dates": [
-       "2026-12-10",
-       "2026-12-16"
-      ],
-      "close_hi": 83.49,
-      "lows": null,
-      "touch_today": false,
-      "next_lows": [
-       47.55,
-       63.3
-      ]
-     },
+     "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 26.2,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": false
-    },
-    "resistance": []
+    }
    },
    {
     "symbol": "SMMT",
@@ -23114,11 +23176,14 @@
      "range_pos": 0.96,
      "close_high_21": 17.84,
      "faded": false,
-     "under_21d": false
+     "under_21d": false,
+     "high_21": 18.15,
+     "sma200": 16.0
     },
     "support_low": 16.3001,
     "pre_gap_close": 10.63,
     "out_of_correction": true,
+    "resistance": [],
     "section": "Setting up",
     "setup": "21 EMA undercut & reclaim setup",
     "setups": [],
@@ -23168,12 +23233,12 @@
      "gap_base_ok": true,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 26.5,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": true
-    },
-    "resistance": []
+    }
    },
    {
     "symbol": "ANF",
@@ -23218,11 +23283,20 @@
      "range_pos": 0.53,
      "close_high_21": 171.09,
      "faded": false,
-     "under_21d": true
+     "under_21d": true,
+     "high_21": 172.0,
+     "sma200": 109.16
     },
     "support_low": 156.58,
     "pre_gap_close": 140.45,
     "out_of_correction": true,
+    "resistance": [
+     [
+      "1m/3m/6m/9m/52w",
+      197.51,
+      193.04
+     ]
+    ],
     "section": "Setting up",
     "setup": "21 EMA retest setup",
     "setups": [],
@@ -23272,18 +23346,12 @@
      "gap_base_ok": true,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 6.3,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": true
-    },
-    "resistance": [
-     [
-      "1m/3m/6m/9m/52w",
-      197.51,
-      193.04
-     ]
-    ]
+    }
    },
    {
     "symbol": "UTI",
@@ -23323,6 +23391,18 @@
      "adr_pct": 5.9
     },
     "support_low": 27.51,
+    "resistance": [
+     [
+      "1m/3m",
+      29.26,
+      28.79
+     ],
+     [
+      "6m/9m/52w",
+      51.34,
+      51.2
+     ]
+    ],
     "section": "Setting up",
     "setup": "After the breakout",
     "setups": [],
@@ -23375,23 +23455,12 @@
      "gap_base_ok": true,
      "gap_base_flat": null,
      "flat_watch": null,
+     "flat_shelf": null,
      "off_high_pct": 5.3,
      "flat_top": null,
      "retest_flat": false,
      "u200_ok": true
-    },
-    "resistance": [
-     [
-      "1m/3m",
-      29.26,
-      28.79
-     ],
-     [
-      "6m/9m/52w",
-      51.34,
-      51.2
-     ]
-    ]
+    }
    }
   ]
  },
