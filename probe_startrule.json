@@ -1,0 +1,1922 @@
+{
+ "saved_rule": {
+  "rv": 1.2,
+  "low52": 20,
+  "at": "2026-12-25T09:39:15"
+ },
+ "live_file_date": "2026-12-24",
+ "cases": {
+  "base": {
+   "run": "START DAYS numbers: volume 1.2 x, 20.0 % over the 52-week low, over the highest close of 0 sessions (0 = off), ADR the launch minimum , start day up 0 %+ (0 = off) ",
+   "date": "2026-12-24",
+   "start_days": 105,
+   "reclaim": 11,
+   "start_watch": 338,
+   "rules": {
+    "list_start_rv": 1.2,
+    "list_start_low52": 20.0,
+    "list_start_hc": 0,
+    "list_start_adr": null
+   },
+   "hc_days_under_rule": 0,
+   "adr_under_rule": 0,
+   "watch_with_level": 0,
+   "watch_sample": {
+    "AAOI": [
+     37.37,
+     51.66,
+     8.2,
+     0.0,
+     true,
+     0,
+     null,
+     true,
+     "NASDAQ:AAOI",
+     null,
+     null
+    ],
+    "AAP": [
+     39.34,
+     42.03,
+     4.2,
+     0.0,
+     true,
+     0,
+     null,
+     true,
+     "NYSE:AAP",
+     null,
+     null
+    ],
+    "ABCL": [
+     11.27,
+     11.39,
+     5.1,
+     0.0,
+     false,
+     4,
+     11.95,
+     true,
+     "NASDAQ:ABCL",
+     null,
+     null
+    ]
+   },
+   "vs_live_file": {
+    "start_days_same": true,
+    "launches_same": true,
+    "laggards_same": true,
+    "undercut_same": true,
+    "start_watch_same": true,
+    "setups3_same": true,
+    "only_live": [],
+    "only_branch": []
+   },
+   "hc_days_counts": {
+    "5": 100,
+    "10": 59,
+    "15": 42,
+    "21": 33,
+    "42": 5
+   },
+   "adr_tested_counts": {
+    "4": 105,
+    "5": 92,
+    "6": 65,
+    "8": 28
+   },
+   "hc21_vs_column": 104,
+   "rows_sample": [
+    {
+     "symbol": "ASST",
+     "date": "2026-12-24",
+     "date_hc_days": 15,
+     "date_vs_hc21_pct": -22.1,
+     "adr_pct": 9.1,
+     "date_adr_pct": 10.7,
+     "reclaim": false
+    },
+    {
+     "symbol": "MP",
+     "date": "2026-12-22",
+     "date_hc_days": 12,
+     "date_vs_hc21_pct": -2.4,
+     "adr_pct": 8.0,
+     "date_adr_pct": 7.4,
+     "reclaim": false
+    },
+    {
+     "symbol": "TREX",
+     "date": "2026-12-22",
+     "date_hc_days": 6,
+     "date_vs_hc21_pct": -5.6,
+     "adr_pct": 3.4,
+     "date_adr_pct": 4.8,
+     "reclaim": false
+    },
+    {
+     "symbol": "XE",
+     "date": "2026-12-21",
+     "date_hc_days": 24,
+     "date_vs_hc21_pct": 4.9,
+     "adr_pct": 8.6,
+     "date_adr_pct": 9.7,
+     "reclaim": false
+    },
+    {
+     "symbol": "CALX",
+     "date": "2026-12-21",
+     "date_hc_days": 33,
+     "date_vs_hc21_pct": 3.5,
+     "adr_pct": 4.4,
+     "date_adr_pct": 4.6,
+     "reclaim": false
+    },
+    {
+     "symbol": "RDDT",
+     "date": "2026-12-18",
+     "date_hc_days": 34,
+     "date_vs_hc21_pct": 7.3,
+     "adr_pct": 4.6,
+     "date_adr_pct": 6.4,
+     "reclaim": false
+    },
+    {
+     "symbol": "SUPN",
+     "date": "2026-12-18",
+     "date_hc_days": 32,
+     "date_vs_hc21_pct": 1.9,
+     "adr_pct": 4.0,
+     "date_adr_pct": 5.5,
+     "reclaim": false
+    },
+    {
+     "symbol": "NE",
+     "date": "2026-12-18",
+     "date_hc_days": 5,
+     "date_vs_hc21_pct": -5.1,
+     "adr_pct": 3.2,
+     "date_adr_pct": 4.7,
+     "reclaim": false
+    }
+   ]
+  },
+  "chg6": {
+   "run": "START DAYS numbers: volume 1.2 x, 20.0 % over the 52-week low, over the highest close of 0 sessions (0 = off), ADR the launch minimum , start day up 6.0 %+ (0 = off) ",
+   "date": "2026-12-24",
+   "start_days": 87,
+   "reclaim": 7,
+   "start_watch": 339,
+   "rules": {
+    "list_start_rv": 1.2,
+    "list_start_low52": 20.0,
+    "list_start_hc": 0,
+    "list_start_adr": null
+   },
+   "hc_days_under_rule": 0,
+   "adr_under_rule": 0,
+   "watch_with_level": 0,
+   "watch_sample": {
+    "AAOI": [
+     37.37,
+     51.66,
+     8.2,
+     0.0,
+     true,
+     0,
+     null,
+     true,
+     "NASDAQ:AAOI",
+     null,
+     null
+    ],
+    "AAP": [
+     39.34,
+     42.03,
+     4.2,
+     0.0,
+     true,
+     0,
+     null,
+     true,
+     "NYSE:AAP",
+     null,
+     null
+    ],
+    "ABCL": [
+     11.27,
+     11.39,
+     5.1,
+     0.0,
+     false,
+     4,
+     11.95,
+     true,
+     "NASDAQ:ABCL",
+     null,
+     null
+    ]
+   },
+   "left": {
+    "ADEA": [
+     "2026-12-11",
+     7,
+     6.6,
+     false
+    ],
+    "APH": [
+     "2026-12-17",
+     8,
+     5.4,
+     false
+    ],
+    "AVAH": [
+     "2026-12-04",
+     15,
+     5.7,
+     false
+    ],
+    "CHYM": [
+     "2026-11-04",
+     8,
+     6.1,
+     false
+    ],
+    "EEFT": [
+     "2026-12-18",
+     9,
+     4.1,
+     false
+    ],
+    "EXTR": [
+     "2026-11-06",
+     6,
+     5.3,
+     true
+    ],
+    "FIVN": [
+     "2026-12-18",
+     7,
+     6.8,
+     false
+    ],
+    "MDLN": [
+     "2026-11-23",
+     2,
+     4.7,
+     true
+    ],
+    "NE": [
+     "2026-12-18",
+     5,
+     4.7,
+     false
+    ],
+    "PANW": [
+     "2026-11-23",
+     1,
+     5.6,
+     true
+    ],
+    "PRGO": [
+     "2026-12-18",
+     7,
+     5.0,
+     false
+    ],
+    "RIG": [
+     "2026-12-18",
+     6,
+     5.5,
+     false
+    ],
+    "SHOP": [
+     "2026-12-07",
+     13,
+     6.0,
+     false
+    ],
+    "STNG": [
+     "2026-12-18",
+     5,
+     4.4,
+     false
+    ],
+    "SUPN": [
+     "2026-12-18",
+     32,
+     5.5,
+     false
+    ],
+    "TSLA": [
+     "2026-12-18",
+     9,
+     4.8,
+     false
+    ],
+    "TWST": [
+     "2026-12-17",
+     24,
+     12.4,
+     false
+    ],
+    "U": [
+     "2026-12-18",
+     4,
+     6.6,
+     true
+    ]
+   },
+   "came": {},
+   "other_day": {},
+   "launches_same_as_base": true,
+   "setups3_same_as_base": true,
+   "watch_left": [],
+   "watch_came": [
+    "RIG"
+   ]
+  },
+  "chg8": {
+   "run": "START DAYS numbers: volume 1.2 x, 20.0 % over the 52-week low, over the highest close of 0 sessions (0 = off), ADR the launch minimum , start day up 8.0 %+ (0 = off) ",
+   "date": "2026-12-24",
+   "start_days": 59,
+   "reclaim": 5,
+   "start_watch": 340,
+   "rules": {
+    "list_start_rv": 1.2,
+    "list_start_low52": 20.0,
+    "list_start_hc": 0,
+    "list_start_adr": null
+   },
+   "hc_days_under_rule": 0,
+   "adr_under_rule": 0,
+   "watch_with_level": 0,
+   "watch_sample": {
+    "AAOI": [
+     37.37,
+     51.66,
+     8.2,
+     0.0,
+     true,
+     0,
+     null,
+     true,
+     "NASDAQ:AAOI",
+     null,
+     null
+    ],
+    "AAP": [
+     39.34,
+     42.03,
+     4.2,
+     0.0,
+     true,
+     0,
+     null,
+     true,
+     "NYSE:AAP",
+     null,
+     null
+    ],
+    "ABCL": [
+     11.27,
+     11.39,
+     5.1,
+     0.0,
+     false,
+     4,
+     11.95,
+     true,
+     "NASDAQ:ABCL",
+     null,
+     null
+    ]
+   },
+   "left": {
+    "ADEA": [
+     "2026-12-11",
+     7,
+     6.6,
+     false
+    ],
+    "AFRM": [
+     "2026-12-11",
+     6,
+     6.0,
+     false
+    ],
+    "AMLX": [
+     "2026-11-24",
+     6,
+     7.8,
+     false
+    ],
+    "APH": [
+     "2026-12-17",
+     8,
+     5.4,
+     false
+    ],
+    "ASST": [
+     "2026-12-24",
+     15,
+     10.7,
+     false
+    ],
+    "AVAH": [
+     "2026-12-04",
+     15,
+     5.7,
+     false
+    ],
+    "BEAM": [
+     "2026-11-30",
+     11,
+     7.8,
+     false
+    ],
+    "CALX": [
+     "2026-12-21",
+     33,
+     4.6,
+     false
+    ],
+    "CHYM": [
+     "2026-11-04",
+     8,
+     6.1,
+     false
+    ],
+    "CORT": [
+     "2026-12-11",
+     5,
+     7.2,
+     false
+    ],
+    "DNLI": [
+     "2026-11-23",
+     9,
+     4.8,
+     false
+    ],
+    "DOCN": [
+     "2026-12-17",
+     22,
+     9.8,
+     false
+    ],
+    "EEFT": [
+     "2026-12-18",
+     9,
+     4.1,
+     false
+    ],
+    "ESI": [
+     "2026-12-17",
+     8,
+     4.7,
+     false
+    ],
+    "EXTR": [
+     "2026-11-06",
+     6,
+     5.3,
+     true
+    ],
+    "FIVN": [
+     "2026-12-18",
+     7,
+     6.8,
+     false
+    ],
+    "GGAL": [
+     "2026-12-15",
+     22,
+     5.7,
+     false
+    ],
+    "ILMN": [
+     "2026-12-16",
+     28,
+     6.1,
+     false
+    ],
+    "LGN": [
+     "2026-12-17",
+     33,
+     10.8,
+     false
+    ],
+    "LMND": [
+     "2026-12-18",
+     22,
+     7.4,
+     false
+    ],
+    "MDLN": [
+     "2026-11-23",
+     2,
+     4.7,
+     true
+    ],
+    "MPWR": [
+     "2026-12-16",
+     8,
+     7.7,
+     true
+    ],
+    "NE": [
+     "2026-12-18",
+     5,
+     4.7,
+     false
+    ],
+    "NESR": [
+     "2026-12-18",
+     23,
+     7.6,
+     false
+    ],
+    "NTAP": [
+     "2026-12-17",
+     30,
+     5.7,
+     false
+    ],
+    "ORCL": [
+     "2026-12-17",
+     22,
+     6.6,
+     false
+    ],
+    "PANW": [
+     "2026-11-23",
+     1,
+     5.6,
+     true
+    ],
+    "PINS": [
+     "2026-11-25",
+     13,
+     5.5,
+     false
+    ],
+    "PL": [
+     "2026-12-18",
+     23,
+     8.2,
+     false
+    ],
+    "PRGO": [
+     "2026-12-18",
+     7,
+     5.0,
+     false
+    ],
+    "PTEN": [
+     "2026-12-18",
+     6,
+     5.8,
+     false
+    ],
+    "PWR": [
+     "2026-12-17",
+     8,
+     5.4,
+     true
+    ],
+    "RDDT": [
+     "2026-12-18",
+     34,
+     6.4,
+     false
+    ],
+    "REAL": [
+     "2026-11-30",
+     6,
+     7.9,
+     false
+    ],
+    "RIG": [
+     "2026-12-18",
+     6,
+     5.5,
+     false
+    ],
+    "RIVN": [
+     "2026-12-18",
+     24,
+     5.7,
+     false
+    ],
+    "RVMD": [
+     "2026-11-24",
+     9,
+     5.5,
+     false
+    ],
+    "SHOP": [
+     "2026-12-07",
+     13,
+     6.0,
+     false
+    ],
+    "SPHR": [
+     "2026-11-06",
+     24,
+     6.1,
+     false
+    ],
+    "STNG": [
+     "2026-12-18",
+     5,
+     4.4,
+     false
+    ],
+    "SUPN": [
+     "2026-12-18",
+     32,
+     5.5,
+     false
+    ],
+    "TREX": [
+     "2026-12-22",
+     6,
+     4.8,
+     false
+    ],
+    "TSLA": [
+     "2026-12-18",
+     9,
+     4.8,
+     false
+    ],
+    "TWST": [
+     "2026-12-17",
+     24,
+     12.4,
+     false
+    ],
+    "U": [
+     "2026-12-18",
+     4,
+     6.6,
+     true
+    ],
+    "WGS": [
+     "2026-12-18",
+     6,
+     10.3,
+     false
+    ]
+   },
+   "came": {},
+   "other_day": {},
+   "launches_same_as_base": true,
+   "setups3_same_as_base": true,
+   "watch_left": [
+    "CIEN",
+    "PENN",
+    "STRL"
+   ],
+   "watch_came": [
+    "AEM",
+    "ASST",
+    "RIG",
+    "TREX",
+    "WGS"
+   ]
+  },
+  "hc10": {
+   "run": "START DAYS numbers: volume 1.2 x, 20.0 % over the 52-week low, over the highest close of 10 sessions (0 = off), ADR the launch minimum , start day up 0 %+ (0 = off) ",
+   "date": "2026-12-24",
+   "start_days": 61,
+   "reclaim": 4,
+   "start_watch": 344,
+   "rules": {
+    "list_start_rv": 1.2,
+    "list_start_low52": 20.0,
+    "list_start_hc": 10,
+    "list_start_adr": null
+   },
+   "hc_days_under_rule": 0,
+   "adr_under_rule": 0,
+   "watch_with_level": 344,
+   "watch_sample": {
+    "AAOI": [
+     37.37,
+     51.66,
+     8.2,
+     0.0,
+     true,
+     0,
+     null,
+     true,
+     "NASDAQ:AAOI",
+     null,
+     37.24
+    ],
+    "AAP": [
+     39.34,
+     42.03,
+     4.2,
+     0.0,
+     true,
+     0,
+     null,
+     true,
+     "NYSE:AAP",
+     null,
+     40.22
+    ],
+    "ABCL": [
+     11.27,
+     11.39,
+     5.1,
+     0.0,
+     false,
+     4,
+     11.95,
+     true,
+     "NASDAQ:ABCL",
+     null,
+     11.76
+    ]
+   },
+   "left": {
+    "AAON": [
+     "2026-11-10",
+     7,
+     7.7,
+     false
+    ],
+    "ADEA": [
+     "2026-12-11",
+     7,
+     6.6,
+     false
+    ],
+    "AFRM": [
+     "2026-12-11",
+     6,
+     6.0,
+     false
+    ],
+    "AMLX": [
+     "2026-11-24",
+     6,
+     7.8,
+     false
+    ],
+    "APH": [
+     "2026-12-17",
+     8,
+     5.4,
+     false
+    ],
+    "AYA": [
+     "2026-11-27",
+     8,
+     6.1,
+     false
+    ],
+    "BTG": [
+     "2026-11-27",
+     8,
+     4.9,
+     false
+    ],
+    "CHYM": [
+     "2026-11-04",
+     8,
+     6.1,
+     false
+    ],
+    "CLS": [
+     "2026-12-16",
+     8,
+     9.5,
+     false
+    ],
+    "CNH": [
+     "2026-11-25",
+     7,
+     5.2,
+     false
+    ],
+    "COHR": [
+     "2026-11-27",
+     9,
+     11.1,
+     false
+    ],
+    "CORT": [
+     "2026-12-11",
+     5,
+     7.2,
+     false
+    ],
+    "CRWD": [
+     "2026-11-30",
+     5,
+     6.7,
+     false
+    ],
+    "DNLI": [
+     "2026-11-23",
+     9,
+     4.8,
+     false
+    ],
+    "DYN": [
+     "2026-11-24",
+     8,
+     5.9,
+     false
+    ],
+    "EEFT": [
+     "2026-12-18",
+     9,
+     4.1,
+     false
+    ],
+    "ESI": [
+     "2026-12-17",
+     8,
+     4.7,
+     false
+    ],
+    "EXTR": [
+     "2026-11-06",
+     6,
+     5.3,
+     true
+    ],
+    "FIVN": [
+     "2026-12-18",
+     7,
+     6.8,
+     false
+    ],
+    "FLY": [
+     "2026-12-18",
+     7,
+     11.7,
+     false
+    ],
+    "GPCR": [
+     "2026-12-09",
+     3,
+     7.6,
+     false
+    ],
+    "MDLN": [
+     "2026-11-23",
+     2,
+     4.7,
+     true
+    ],
+    "MPWR": [
+     "2026-12-16",
+     8,
+     7.7,
+     true
+    ],
+    "MTZ": [
+     "2026-12-17",
+     9,
+     7.4,
+     true
+    ],
+    "MU": [
+     "2026-12-09",
+     3,
+     8.1,
+     false
+    ],
+    "NE": [
+     "2026-12-18",
+     5,
+     4.7,
+     false
+    ],
+    "ON": [
+     "2026-12-17",
+     9,
+     6.6,
+     false
+    ],
+    "PANW": [
+     "2026-11-23",
+     1,
+     5.6,
+     true
+    ],
+    "PRGO": [
+     "2026-12-18",
+     7,
+     5.0,
+     false
+    ],
+    "PTEN": [
+     "2026-12-18",
+     6,
+     5.8,
+     false
+    ],
+    "PWR": [
+     "2026-12-17",
+     8,
+     5.4,
+     true
+    ],
+    "QLYS": [
+     "2026-11-18",
+     6,
+     7.1,
+     false
+    ],
+    "REAL": [
+     "2026-11-30",
+     6,
+     7.9,
+     false
+    ],
+    "RIG": [
+     "2026-12-18",
+     6,
+     5.5,
+     false
+    ],
+    "RVMD": [
+     "2026-11-24",
+     9,
+     5.5,
+     false
+    ],
+    "SITM": [
+     "2026-12-11",
+     5,
+     10.1,
+     false
+    ],
+    "STM": [
+     "2026-12-16",
+     8,
+     5.2,
+     false
+    ],
+    "STNG": [
+     "2026-12-18",
+     5,
+     4.4,
+     false
+    ],
+    "TENB": [
+     "2026-11-18",
+     9,
+     7.2,
+     false
+    ],
+    "TREX": [
+     "2026-12-22",
+     6,
+     4.8,
+     false
+    ],
+    "TSEM": [
+     "2026-12-16",
+     8,
+     9.0,
+     false
+    ],
+    "TSLA": [
+     "2026-12-18",
+     9,
+     4.8,
+     false
+    ],
+    "U": [
+     "2026-12-18",
+     4,
+     6.6,
+     true
+    ],
+    "WGS": [
+     "2026-12-18",
+     6,
+     10.3,
+     false
+    ]
+   },
+   "came": {},
+   "other_day": {
+    "ARM": [
+     "2026-12-16",
+     [
+      "2026-12-17",
+      23,
+      7.8,
+      false
+     ]
+    ],
+    "WOLF": [
+     "2026-12-15",
+     [
+      "2026-12-17",
+      47,
+      11.1,
+      false
+     ]
+    ]
+   },
+   "launches_same_as_base": true,
+   "setups3_same_as_base": true,
+   "watch_left": [
+    "STRL"
+   ],
+   "watch_came": [
+    "AEM",
+    "CRDO",
+    "FLY",
+    "GPCR",
+    "RIG",
+    "TREX",
+    "WGS"
+   ]
+  },
+  "hc21": {
+   "run": "START DAYS numbers: volume 1.2 x, 20.0 % over the 52-week low, over the highest close of 21 sessions (0 = off), ADR the launch minimum , start day up 0 %+ (0 = off) ",
+   "date": "2026-12-24",
+   "start_days": 36,
+   "reclaim": 0,
+   "start_watch": 344,
+   "rules": {
+    "list_start_rv": 1.2,
+    "list_start_low52": 20.0,
+    "list_start_hc": 21,
+    "list_start_adr": null
+   },
+   "hc_days_under_rule": 0,
+   "adr_under_rule": 0,
+   "watch_with_level": 344,
+   "watch_sample": {
+    "AAL": [
+     12.35,
+     12.62,
+     3.5,
+     0.0,
+     true,
+     0,
+     null,
+     true,
+     "NASDAQ:AAL",
+     null,
+     12.92
+    ],
+    "AAOI": [
+     37.37,
+     51.66,
+     8.2,
+     0.0,
+     true,
+     0,
+     null,
+     true,
+     "NASDAQ:AAOI",
+     null,
+     43.8
+    ],
+    "AAP": [
+     39.34,
+     42.03,
+     4.2,
+     0.0,
+     true,
+     0,
+     null,
+     true,
+     "NYSE:AAP",
+     null,
+     46.25
+    ]
+   },
+   "left": {
+    "AAON": [
+     "2026-11-10",
+     7,
+     7.7,
+     false
+    ],
+    "ADEA": [
+     "2026-12-11",
+     7,
+     6.6,
+     false
+    ],
+    "AFRM": [
+     "2026-12-11",
+     6,
+     6.0,
+     false
+    ],
+    "AMLX": [
+     "2026-11-24",
+     6,
+     7.8,
+     false
+    ],
+    "ANF": [
+     "2026-11-24",
+     13,
+     5.3,
+     false
+    ],
+    "APH": [
+     "2026-12-17",
+     8,
+     5.4,
+     false
+    ],
+    "ASST": [
+     "2026-12-24",
+     15,
+     10.7,
+     false
+    ],
+    "ATEN": [
+     "2026-11-09",
+     18,
+     5.3,
+     false
+    ],
+    "AVAH": [
+     "2026-12-04",
+     15,
+     5.7,
+     false
+    ],
+    "AVGO": [
+     "2026-12-11",
+     15,
+     5.6,
+     false
+    ],
+    "AYA": [
+     "2026-11-27",
+     8,
+     6.1,
+     false
+    ],
+    "BE": [
+     "2026-11-30",
+     10,
+     10.5,
+     false
+    ],
+    "BEAM": [
+     "2026-11-30",
+     11,
+     7.8,
+     false
+    ],
+    "BTG": [
+     "2026-11-27",
+     8,
+     4.9,
+     false
+    ],
+    "CHYM": [
+     "2026-11-04",
+     8,
+     6.1,
+     false
+    ],
+    "CLF": [
+     "2026-12-18",
+     11,
+     7.4,
+     false
+    ],
+    "CLS": [
+     "2026-12-16",
+     8,
+     9.5,
+     false
+    ],
+    "CNH": [
+     "2026-11-25",
+     7,
+     5.2,
+     false
+    ],
+    "COHR": [
+     "2026-11-27",
+     9,
+     11.1,
+     false
+    ],
+    "CORT": [
+     "2026-12-11",
+     5,
+     7.2,
+     false
+    ],
+    "CRWD": [
+     "2026-11-30",
+     5,
+     6.7,
+     false
+    ],
+    "DNLI": [
+     "2026-11-23",
+     9,
+     4.8,
+     false
+    ],
+    "DYN": [
+     "2026-11-24",
+     8,
+     5.9,
+     false
+    ],
+    "EEFT": [
+     "2026-12-18",
+     9,
+     4.1,
+     false
+    ],
+    "ESI": [
+     "2026-12-17",
+     8,
+     4.7,
+     false
+    ],
+    "EXTR": [
+     "2026-11-06",
+     6,
+     5.3,
+     true
+    ],
+    "EYE": [
+     "2026-12-02",
+     10,
+     6.6,
+     false
+    ],
+    "FIVN": [
+     "2026-12-18",
+     7,
+     6.8,
+     false
+    ],
+    "FLY": [
+     "2026-12-18",
+     7,
+     11.7,
+     false
+    ],
+    "GEO": [
+     "2026-11-09",
+     17,
+     5.0,
+     false
+    ],
+    "GPCR": [
+     "2026-12-09",
+     3,
+     7.6,
+     false
+    ],
+    "ICHR": [
+     "2026-12-16",
+     15,
+     9.6,
+     false
+    ],
+    "LSCC": [
+     "2026-11-30",
+     10,
+     7.6,
+     true
+    ],
+    "LUNR": [
+     "2026-12-18",
+     10,
+     11.6,
+     false
+    ],
+    "MDLN": [
+     "2026-11-23",
+     2,
+     4.7,
+     true
+    ],
+    "MMED": [
+     "2026-11-24",
+     13,
+     6.0,
+     false
+    ],
+    "MP": [
+     "2026-12-22",
+     12,
+     7.4,
+     false
+    ],
+    "MPWR": [
+     "2026-12-16",
+     8,
+     7.7,
+     true
+    ],
+    "MTZ": [
+     "2026-12-17",
+     9,
+     7.4,
+     true
+    ],
+    "MU": [
+     "2026-12-09",
+     3,
+     8.1,
+     false
+    ],
+    "NE": [
+     "2026-12-18",
+     5,
+     4.7,
+     false
+    ],
+    "NEO": [
+     "2026-11-30",
+     10,
+     5.9,
+     false
+    ],
+    "OKLO": [
+     "2026-12-18",
+     10,
+     10.0,
+     false
+    ],
+    "ON": [
+     "2026-12-17",
+     9,
+     6.6,
+     false
+    ],
+    "ORKA": [
+     "2026-12-14",
+     10,
+     6.4,
+     true
+    ],
+    "PANW": [
+     "2026-11-23",
+     1,
+     5.6,
+     true
+    ],
+    "PINS": [
+     "2026-11-25",
+     13,
+     5.5,
+     false
+    ],
+    "PRGO": [
+     "2026-12-18",
+     7,
+     5.0,
+     false
+    ],
+    "PTEN": [
+     "2026-12-18",
+     6,
+     5.8,
+     false
+    ],
+    "PWR": [
+     "2026-12-17",
+     8,
+     5.4,
+     true
+    ],
+    "QLYS": [
+     "2026-11-18",
+     6,
+     7.1,
+     false
+    ],
+    "REAL": [
+     "2026-11-30",
+     6,
+     7.9,
+     false
+    ],
+    "RIG": [
+     "2026-12-18",
+     6,
+     5.5,
+     false
+    ],
+    "RIOT": [
+     "2026-11-06",
+     19,
+     10.6,
+     true
+    ],
+    "RVMD": [
+     "2026-11-24",
+     9,
+     5.5,
+     false
+    ],
+    "SEDG": [
+     "2026-12-18",
+     12,
+     9.3,
+     false
+    ],
+    "SHOP": [
+     "2026-12-07",
+     13,
+     6.0,
+     false
+    ],
+    "SITM": [
+     "2026-12-11",
+     5,
+     10.1,
+     false
+    ],
+    "STM": [
+     "2026-12-16",
+     8,
+     5.2,
+     false
+    ],
+    "STNG": [
+     "2026-12-18",
+     5,
+     4.4,
+     false
+    ],
+    "TENB": [
+     "2026-11-18",
+     9,
+     7.2,
+     false
+    ],
+    "TREX": [
+     "2026-12-22",
+     6,
+     4.8,
+     false
+    ],
+    "TSEM": [
+     "2026-12-16",
+     8,
+     9.0,
+     false
+    ],
+    "TSLA": [
+     "2026-12-18",
+     9,
+     4.8,
+     false
+    ],
+    "U": [
+     "2026-12-18",
+     4,
+     6.6,
+     true
+    ],
+    "VOYG": [
+     "2026-12-18",
+     20,
+     10.9,
+     false
+    ],
+    "VSH": [
+     "2026-12-17",
+     11,
+     8.6,
+     false
+    ],
+    "WGS": [
+     "2026-12-18",
+     6,
+     10.3,
+     false
+    ],
+    "ZS": [
+     "2026-11-23",
+     15,
+     6.5,
+     false
+    ]
+   },
+   "came": {},
+   "other_day": {
+    "APP": [
+     "2026-11-04",
+     [
+      "2026-11-05",
+      64,
+      4.9,
+      false
+     ]
+    ],
+    "ARM": [
+     "2026-12-16",
+     [
+      "2026-12-17",
+      23,
+      7.8,
+      false
+     ]
+    ],
+    "WOLF": [
+     "2026-12-15",
+     [
+      "2026-12-17",
+      47,
+      11.1,
+      false
+     ]
+    ]
+   },
+   "launches_same_as_base": true,
+   "setups3_same_as_base": true,
+   "watch_left": [
+    "QBTS",
+    "RGTI",
+    "SNPS",
+    "STRL"
+   ],
+   "watch_came": [
+    "AAL",
+    "AEM",
+    "ASST",
+    "CRDO",
+    "FLY",
+    "LUNR",
+    "OKLO",
+    "RIG",
+    "TREX",
+    "WGS"
+   ]
+  },
+  "adr5": {
+   "run": "START DAYS numbers: volume 1.2 x, 20.0 % over the 52-week low, over the highest close of 0 sessions (0 = off), ADR 5.0 , start day up 0 %+ (0 = off) ",
+   "date": "2026-12-24",
+   "start_days": 92,
+   "reclaim": 10,
+   "start_watch": 208,
+   "rules": {
+    "list_start_rv": 1.2,
+    "list_start_low52": 20.0,
+    "list_start_hc": 0,
+    "list_start_adr": 5.0
+   },
+   "hc_days_under_rule": 0,
+   "adr_under_rule": 1,
+   "watch_with_level": 0,
+   "watch_sample": {
+    "AAOI": [
+     37.37,
+     51.66,
+     8.2,
+     0.0,
+     true,
+     0,
+     null,
+     true,
+     "NASDAQ:AAOI",
+     null,
+     null
+    ],
+    "ABCL": [
+     11.27,
+     11.39,
+     5.1,
+     0.0,
+     false,
+     4,
+     11.95,
+     true,
+     "NASDAQ:ABCL",
+     null,
+     null
+    ],
+    "ABVX": [
+     78.33,
+     83.46,
+     4.8,
+     0.0,
+     true,
+     4,
+     81.34,
+     true,
+     "NASDAQ:ABVX",
+     null,
+     null
+    ]
+   },
+   "left": {
+    "BTG": [
+     "2026-11-27",
+     8,
+     4.9,
+     false
+    ],
+    "CALX": [
+     "2026-12-21",
+     33,
+     4.6,
+     false
+    ],
+    "CHWY": [
+     "2026-12-09",
+     159,
+     4.8,
+     false
+    ],
+    "DNLI": [
+     "2026-11-23",
+     9,
+     4.8,
+     false
+    ],
+    "EEFT": [
+     "2026-12-18",
+     9,
+     4.1,
+     false
+    ],
+    "ESI": [
+     "2026-12-17",
+     8,
+     4.7,
+     false
+    ],
+    "FFIV": [
+     "2026-12-03",
+     25,
+     4.7,
+     false
+    ],
+    "KMX": [
+     "2026-12-17",
+     31,
+     4.6,
+     false
+    ],
+    "MDLN": [
+     "2026-11-23",
+     2,
+     4.7,
+     true
+    ],
+    "NE": [
+     "2026-12-18",
+     5,
+     4.7,
+     false
+    ],
+    "PRGO": [
+     "2026-12-18",
+     7,
+     5.0,
+     false
+    ],
+    "STNG": [
+     "2026-12-18",
+     5,
+     4.4,
+     false
+    ],
+    "TREX": [
+     "2026-12-22",
+     6,
+     4.8,
+     false
+    ]
+   },
+   "came": {},
+   "other_day": {},
+   "launches_same_as_base": true,
+   "setups3_same_as_base": true,
+   "watch_left": [
+    "AAP",
+    "ACI",
+    "ACIW",
+    "ACN",
+    "ADSK",
+    "AGCO",
+    "AGI",
+    "ALB",
+    "ALGN",
+    "APA",
+    "APO",
+    "APTV",
+    "ARE",
+    "ASML",
+    "ASO",
+    "ATAT",
+    "AU",
+    "BBD",
+    "BBY",
+    "BFAM",
+    "BKNG",
+    "BURL",
+    "BXDC",
+    "CALM",
+    "CART",
+    "CDNS",
+    "CE",
+    "CG",
+    "CGAU",
+    "CHRD",
+    "CMC",
+    "CNM",
+    "CNR",
+    "CRC",
+    "CRGY",
+    "CRH",
+    "CRM",
+    "CSTM",
+    "CTSH",
+    "DAR"
+   ],
+   "watch_came": []
+  },
+  "adr3": {
+   "run": "START DAYS numbers: volume 1.2 x, 20.0 % over the 52-week low, over the highest close of 0 sessions (0 = off), ADR 3.0 , start day up 0 %+ (0 = off) ",
+   "date": "2026-12-24",
+   "start_days": 115,
+   "reclaim": 11,
+   "start_watch": 493,
+   "rules": {
+    "list_start_rv": 1.2,
+    "list_start_low52": 20.0,
+    "list_start_hc": 0,
+    "list_start_adr": 3.0
+   },
+   "hc_days_under_rule": 0,
+   "adr_under_rule": 0,
+   "watch_with_level": 0,
+   "watch_sample": {
+    "AA": [
+     36.07,
+     38.02,
+     3.0,
+     0.0,
+     true,
+     3,
+     36.85,
+     true,
+     "NYSE:AA",
+     null,
+     null
+    ],
+    "AAOI": [
+     37.37,
+     51.66,
+     8.2,
+     0.0,
+     true,
+     0,
+     null,
+     true,
+     "NASDAQ:AAOI",
+     null,
+     null
+    ],
+    "AAP": [
+     39.34,
+     42.03,
+     4.2,
+     0.0,
+     true,
+     0,
+     null,
+     true,
+     "NYSE:AAP",
+     null,
+     null
+    ]
+   },
+   "left": {},
+   "came": {
+    "CSCO": [
+     "2026-12-03",
+     24,
+     4.0,
+     false
+    ],
+    "IBM": [
+     "2026-11-25",
+     7,
+     3.1,
+     false
+    ],
+    "IMAX": [
+     "2026-12-03",
+     19,
+     4.0,
+     false
+    ],
+    "IRM": [
+     "2026-12-16",
+     18,
+     3.7,
+     false
+    ],
+    "JAN": [
+     "2026-11-03",
+     23,
+     3.5,
+     false
+    ],
+    "JAZZ": [
+     "2026-11-03",
+     18,
+     3.4,
+     false
+    ],
+    "KMI": [
+     "2026-12-18",
+     6,
+     3.1,
+     false
+    ],
+    "NUE": [
+     "2026-12-18",
+     9,
+     3.9,
+     false
+    ],
+    "PBI": [
+     "2026-12-18",
+     6,
+     3.1,
+     false
+    ],
+    "VNO": [
+     "2026-11-25",
+     9,
+     3.6,
+     false
+    ]
+   },
+   "other_day": {},
+   "launches_same_as_base": true,
+   "setups3_same_as_base": true,
+   "watch_left": [],
+   "watch_came": [
+    "AA",
+    "ADBE",
+    "ADM",
+    "APAM",
+    "AR",
+    "ASH",
+    "AVTR",
+    "B",
+    "BA",
+    "BABA",
+    "BEN",
+    "BG",
+    "BGC",
+    "BIDU",
+    "BMY",
+    "BNTX",
+    "BSY",
+    "BWA",
+    "BX",
+    "CAG",
+    "CARR",
+    "CF",
+    "CLX",
+    "CMI",
+    "COF",
+    "COLM",
+    "COO",
+    "CPB",
+    "CRBG",
+    "CROX",
+    "CVE",
+    "CVS",
+    "DD",
+    "DE",
+    "DHI",
+    "DLB",
+    "DOW",
+    "DVN",
+    "EBAY",
+    "EC"
+   ]
+  }
+ }
+}

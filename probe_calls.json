@@ -1,0 +1,288 @@
+{
+ "built_at": "2026-12-18T18:05:29-05:00",
+ "calls": {
+  "ORCL": {
+   "url": "https://finance.yahoo.com/quote/ORCL/earnings/ORCL-Q2-2027-earnings_call-749603.html",
+   "title": "Oracle Corporation (ORCL) Q2 FY2027 earnings call transcript",
+   "when": "Dec 14, 2026, 5:00 PM EST",
+   "day": "2026-12-14",
+   "n": 34033,
+   "turns": 49,
+   "demand": {
+    "side": "strong",
+    "strong": 2,
+    "weak": 0,
+    "what": "demand over supply",
+    "q": [
+     {
+      "text": "First, the market for compute continues to be very strong, with demand outpacing supply.",
+      "who": "Hilary Maxson \u00b7 CFO",
+      "what": "demand over supply"
+     },
+     {
+      "text": "I think we'd mentioned on the call that, look, demand continues to outpace supply, and we think that looks like the case for the foreseeable future.",
+      "who": "Hilary Maxson \u00b7 CFO",
+      "what": "demand over supply"
+     }
+    ],
+    "hits": [
+     {
+      "side": "strong",
+      "what": "demand over supply",
+      "text": "First, the market for compute continues to be very strong, with demand outpacing supply.",
+      "who": "Hilary Maxson"
+     },
+     {
+      "side": "strong",
+      "what": "demand over supply",
+      "text": "I think we'd mentioned on the call that, look, demand continues to outpace supply, and we think that looks like the case for the foreseeable future.",
+      "who": "Hilary Maxson"
+     }
+    ]
+   },
+   "themes": {
+    "AI Chips & CPUs": [
+     {
+      "text": "Our core compute and storage business, excluding GPU workloads, grew 63% year-over-year.",
+      "src": "earnings call",
+      "url": "https://finance.yahoo.com/quote/ORCL/earnings/ORCL-Q2-2027-earnings_call-749603.html"
+     },
+     {
+      "text": "Before the GPUs were even returned, we resold the cluster at a 12% premium to what Microsoft was paying us.",
+      "src": "earnings call",
+      "url": "https://finance.yahoo.com/quote/ORCL/earnings/ORCL-Q2-2027-earnings_call-749603.html"
+     }
+    ]
+   }
+  },
+  "MU": {
+   "url": "https://finance.yahoo.com/quote/MU/earnings/MU-Q1-2027-earnings_call-832670.html",
+   "title": "Micron Technology, Inc. (MU) Q1 FY2027 earnings call transcript",
+   "when": "Dec 17, 2026, 4:30 PM EST",
+   "day": "2026-12-17",
+   "n": 38979,
+   "turns": 54,
+   "demand": {
+    "side": "mixed",
+    "strong": 4,
+    "weak": 4,
+    "what": "sold out",
+    "q": [
+     {
+      "text": "We are sold out of HBM for calendar 2027, with pricing and volumes finalized.",
+      "who": "Sanjay Mehrotra \u00b7 CEO, Chairman, President",
+      "what": "sold out"
+     },
+     {
+      "text": "Despite certain factors impacting our demand outlook, industry fundamentals remain strong.",
+      "who": "Sanjay Mehrotra \u00b7 CEO, Chairman, President",
+      "what": "demand under pressure"
+     }
+    ],
+    "weak_what": "demand under pressure",
+    "hits": [
+     {
+      "side": "strong",
+      "what": "sold out",
+      "text": "We are sold out of HBM for calendar 2027, with pricing and volumes finalized.",
+      "who": "Sanjay Mehrotra"
+     },
+     {
+      "side": "strong",
+      "what": "demand over supply",
+      "text": "That's why we are saying that for 2027, for calendar 2027, industry demand exceeds supply.",
+      "who": "Sanjay Mehrotra"
+     },
+     {
+      "side": "strong",
+      "what": "sold out",
+      "text": "Our HBM is all sold out for calendar 2027, with pricing and volumes both already fixed.",
+      "who": "Sanjay Mehrotra"
+     },
+     {
+      "side": "strong",
+      "what": "demand over supply",
+      "text": "We see that 2027 and 2028 demand for both DRAM and NAND outpaces the supply.",
+      "who": "Sanjay Mehrotra"
+     },
+     {
+      "side": "weak",
+      "what": "demand under pressure",
+      "text": "Despite certain factors impacting our demand outlook, industry fundamentals remain strong.",
+      "who": "Sanjay Mehrotra"
+     },
+     {
+      "side": "weak",
+      "what": "softness",
+      "text": "Now turning to our market outlook, we are continuing to monitor factors like export control licensing, data center regulations and financing, and consumer market weakness, which have impacted our \u2026",
+      "who": "Sanjay Mehrotra"
+     },
+     {
+      "side": "weak",
+      "what": "softness",
+      "text": "As we have indicated that there are some impacts related to export controls, licensing requirements that are certainly part of near-term demand getting impacted, and certainly more so in NAND versus \u2026",
+      "who": "Sanjay Mehrotra"
+     },
+     {
+      "side": "weak",
+      "what": "softness",
+      "text": "In some of the China market, there is weakness in demand, particularly on the consumer side, and the impact of that is more on the NAND market, because as you can imagine, NAND tends to be more price \u2026",
+      "who": "Sanjay Mehrotra"
+     }
+    ]
+   },
+   "soft": [
+    {
+     "theme": "Memory & Storage",
+     "product": "NAND flash",
+     "stocks": [
+      "SNDK",
+      "SIMO",
+      "SKHY"
+     ],
+     "n": 2,
+     "text": "As we have indicated that there are some impacts related to export controls, licensing requirements that are certainly part of near-term demand getting impacted, and certainly more so in NAND versus DRAM. We have also highlighted that there are other factors \u2026",
+     "who": "Sanjay Mehrotra \u00b7 CEO, Chairman, President"
+    }
+   ],
+   "themes": {
+    "Memory & Storage": [
+     {
+      "text": "In both calendar 2026 and 2027, we expect year-over-year server unit growth in the high teens percentage range and strong content growth in both DRAM and NAND. In HBM, we expect the industry TAM to triple year-over-year in calendar 2027, approaching $200 billion.",
+      "src": "earnings call",
+      "url": "https://finance.yahoo.com/quote/MU/earnings/MU-Q1-2027-earnings_call-832670.html"
+     },
+     {
+      "text": "In calendar 2026, we expect total DRAM and NAND industry revenue to be approximately $1 trillion, which is projected to be more than 50% of the semiconductor industry.",
+      "src": "earnings call",
+      "url": "https://finance.yahoo.com/quote/MU/earnings/MU-Q1-2027-earnings_call-832670.html"
+     }
+    ]
+   },
+   "tight": {
+    "Memory & Storage": {
+     "text": "Bit shipments increased in the mid-single-digit percentage range, and prices increased approximately 10%, driven by tight DRAM industry conditions.",
+     "who": "Mark Murphy \u00b7 CFO"
+    }
+   }
+  },
+  "RH": {
+   "url": "https://finance.yahoo.com/quote/RH/earnings/RH-Q3-2027-earnings_call-749607.html",
+   "title": "RH (RH) Q3 FY2027 earnings call transcript",
+   "when": "Dec 10, 2026, 5:00 PM EST",
+   "day": "2026-12-10",
+   "n": 60523,
+   "turns": 149,
+   "demand": {
+    "side": "weak",
+    "strong": 0,
+    "weak": 4,
+    "what": "weak demand",
+    "q": [
+     {
+      "text": "Our slowdown in demand corresponded with mortgage rates rising from the mid-6% range in late August to the mid-7% range by mid-October, resulting in a sharp drop in mortgage purchase applications from flat in late August, down 10% in late September, and down \u2026",
+      "who": "Gary Friedman \u00b7 CEO, Chairman",
+      "what": "weak demand"
+     },
+     {
+      "text": "While we believe our product elevation and brand expansion strategies will mitigate the impact of the sharp and prudent to lower our expectations and adjust our priorities to reflect the realities of the current market.",
+      "who": "Gary Friedman \u00b7 CEO, Chairman",
+      "what": "outlook lowered"
+     }
+    ],
+    "hits": [
+     {
+      "side": "weak",
+      "what": "short of guidance",
+      "text": "Third quarter net revenues of $909 million increased 2.9% versus a year ago, falling short of the 5.5% midpoint of our guidance.",
+      "who": "Gary Friedman"
+     },
+     {
+      "side": "weak",
+      "what": "short of guidance",
+      "text": "Despite the revenue shortfall, adjusted EBITDA margin of 12.7% reached the low end of our outlook for the quarter.",
+      "who": "Gary Friedman"
+     },
+     {
+      "side": "weak",
+      "what": "weak demand",
+      "text": "Our slowdown in demand corresponded with mortgage rates rising from the mid-6% range in late August to the mid-7% range by mid-October, resulting in a sharp drop in mortgage purchase applications \u2026",
+      "who": "Gary Friedman"
+     },
+     {
+      "side": "weak",
+      "what": "outlook lowered",
+      "text": "While we believe our product elevation and brand expansion strategies will mitigate the impact of the sharp and prudent to lower our expectations and adjust our priorities to reflect the realities of \u2026",
+      "who": "Gary Friedman"
+     }
+    ]
+   },
+   "themes": {
+    "Homebuilders & Housing": [
+     {
+      "text": "When you think how long this housing market's been down or frozen, the average home sales per year is $5 million-$5.5 million, and we've been at $4.06 million for four straight years.",
+      "src": "earnings call",
+      "url": "https://finance.yahoo.com/quote/RH/earnings/RH-Q3-2027-earnings_call-749607.html"
+     },
+     {
+      "text": "It's the traditional and furniture art, the traditional and classic architecture is 60% of the luxury housing market, and it should be reflective of 50%-60% of the furniture that reflects in it.",
+      "src": "earnings call",
+      "url": "https://finance.yahoo.com/quote/RH/earnings/RH-Q3-2027-earnings_call-749607.html"
+     }
+    ]
+   }
+  },
+  "PL": {
+   "url": "https://finance.yahoo.com/quote/PL/earnings/PL-Q3-2027-earnings_call-744136.html",
+   "title": "Planet Labs PBC (PL) Q3 FY2027 earnings call transcript",
+   "when": "Dec 10, 2026, 5:00 PM EST",
+   "day": "2026-12-10",
+   "n": 47698,
+   "turns": 76,
+   "demand": {
+    "side": "mixed",
+    "strong": 0,
+    "weak": 1,
+    "what": "push-outs",
+    "q": [
+     {
+      "text": "Some quarters, you'll see those push out a month or two, and they'll fall into the subsequent quarter.",
+      "who": "Ashley Fieglein Johnson \u00b7 CFO, President",
+      "what": "push-outs"
+     }
+    ],
+    "hits": [
+     {
+      "side": "weak",
+      "what": "push-outs",
+      "text": "Some quarters, you'll see those push out a month or two, and they'll fall into the subsequent quarter.",
+      "who": "Ashley Fieglein Johnson"
+     }
+    ]
+   },
+   "themes": {
+    "Space": [
+     {
+      "text": "Planet has now successfully launched over 700 satellites on 41 launches across 10 rocket types.",
+      "src": "earnings call",
+      "url": "https://finance.yahoo.com/quote/PL/earnings/PL-Q3-2027-earnings_call-744136.html"
+     },
+     {
+      "text": "We successfully launched 21 satellites of four different kinds on two rockets, including our first 30 cm class Pelican and our first Suncatcher satellite for Google.",
+      "src": "earnings call",
+      "url": "https://finance.yahoo.com/quote/PL/earnings/PL-Q3-2027-earnings_call-744136.html"
+     }
+    ]
+   }
+  },
+  "BB": {
+   "url": "https://finance.yahoo.com/quote/BB/earnings/BB-Q3-2027-earnings_call-697666.html",
+   "title": "BlackBerry Limited (BB) Q3 FY2027 earnings call transcript",
+   "when": "Dec 17, 2026, 5:30 PM EST",
+   "day": "2026-12-17",
+   "n": 34614,
+   "turns": 59
+  }
+ },
+ "errors": []
+}

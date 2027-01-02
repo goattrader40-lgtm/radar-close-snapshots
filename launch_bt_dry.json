@@ -1,0 +1,1662 @@
+{
+ "made_at": "2026-12-28T17:24:42+00:00",
+ "first": "2025-10-17",
+ "last": "2026-12-24",
+ "rules": {
+  "off_200": 2,
+  "bo_adr": 0,
+  "bo_rv": 1,
+  "leg_adr": 1.25,
+  "flag_adr_min": 1.25,
+  "flag_adr_max": 4,
+  "min_sessions": 60,
+  "rest_days": 40,
+  "power_rv": 3,
+  "power_gap": 8,
+  "power_chg": 10,
+  "power_ext200": 1000000,
+  "aplus_gap": 6,
+  "leg_pause": 5,
+  "late_leg": 4,
+  "min_chg": 5,
+  "min_clpos": 0.5,
+  "min_rv": 1.5,
+  "max_ext200": 1000000,
+  "min_above_low52": 30,
+  "rv_big": 3,
+  "gap_big": 3,
+  "chg_big": 10,
+  "base_days": 20,
+  "near_high": 70,
+  "neglect_days": 40,
+  "neglect_depth": 25,
+  "follow_days": 120,
+  "dedupe_days": 20,
+  "ep_gap": 5,
+  "ep_watch_min_price": 7,
+  "watch_under200": 25,
+  "near_gap": 2,
+  "near_rv": 1.2,
+  "flag_run_adr": 4,
+  "flag_max_days": 22,
+  "flag_relax_rv": 1.3,
+  "flag_relax_drop": 0.5,
+  "flag_vol_avg": 1.1,
+  "try_adr": 0.2,
+  "max_run_pct": 0,
+  "pennant_low": 0.0,
+  "pennant_max_days": 15,
+  "pennant_drop_adr": 1.0,
+  "pennant_squeeze": 0.5,
+  "flag_legs": 1,
+  "flag_surf": 3,
+  "flag_down_days": 3,
+  "flag_days": 4,
+  "caution_pct": 0.5,
+  "tight_near": 0.85,
+  "tight_close_last": 0.5,
+  "inner_span": 20,
+  "inner_big": 20,
+  "inner_far": 25,
+  "base_spans": [
+   63,
+   21
+  ],
+  "attempt_top": 0,
+  "attempt_min_adr": 0.5,
+  "attempt_big": 1,
+  "retest_days": 20,
+  "retest_first": 1,
+  "flat_try_adr": 0.25,
+  "flat_need": 3,
+  "flat_look": 45,
+  "flat_zone_adr": 1.5,
+  "flat_join": 5,
+  "retest_need_ema": 0,
+  "bo_decisive": 0,
+  "catalyst_launch": 1,
+  "cat_rv": 2,
+  "reversal_launch": 1,
+  "rev_rv": 2,
+  "rev_chg": 8,
+  "off_days": 62,
+  "off_adr": 3.2,
+  "s3_ready_adr": 0.7,
+  "s3_min_adr": 4,
+  "s3_min_adr_big": 3.5,
+  "s3_start_u200": 1,
+  "s3_start_stay": 1,
+  "gob_min_adr": 4,
+  "gob_min_adr_big": 3.5,
+  "gob_min_shares": 600000,
+  "gob_min_dv": 30,
+  "gob_min_mcap": 700,
+  "gob_rv": 1,
+  "gob_rv20": 2,
+  "leg_decisive": 0.5,
+  "dry_max": 0.85,
+  "pop_tight": 0.8,
+  "tight_body": 0.5,
+  "rest_body": 0.5,
+  "lag_rv": 2,
+  "lag_under200": 60,
+  "no_entry_under200": 1,
+  "reclaim50_rising": 1,
+  "tight_base_bars": 5,
+  "tight_adv_closes": 4,
+  "attempt": 1,
+  "attempt_near": 1.5,
+  "attempt_pop_pct": 1,
+  "off50_closes": 2,
+  "ema_rising": 1,
+  "ema_rise_days": 1,
+  "ema_grace": 2,
+  "ema_grace_under": 5,
+  "range_min": 23,
+  "range_max": 90,
+  "range_depth": 8,
+  "range_after_launch": 5,
+  "hold_days": 10,
+  "off_failed_bo": 1,
+  "fail_days": 2,
+  "flag_fail_adr": 0.75,
+  "flag_twin": 0.05,
+  "base_look": 756,
+  "hl2": 1,
+  "hl2_drop": 2.5,
+  "hl2_gap": 5,
+  "hl2_bounce": 1.25,
+  "undercut_closes": 1,
+  "undercut21_closes": 2,
+  "range_day_adr": 1,
+  "range_gap": 2,
+  "start_adr": 1,
+  "start_pct": 4,
+  "start_pct_adr": 0.8,
+  "start_rv": 0.8,
+  "reset_rv": 1,
+  "start_gap": 5,
+  "start_look": 40,
+  "start_list_days": 0,
+  "start_off_adr": 1,
+  "start_from": "2026-11-01",
+  "start_look_fail": 80,
+  "start_late_adv": 2,
+  "start_late_adr": 1,
+  "start_stale_days": 43,
+  "first_day": 1,
+  "first_gap": 5,
+  "first_rv": 1.3,
+  "first_adr_nogap": 1.8,
+  "follow_thru": 1,
+  "climax_ext": 90,
+  "pop21": 1,
+  "pop21_gap": 2,
+  "start_down": 6,
+  "start_down_look": 10,
+  "start_first": 20,
+  "reclaim_rv": 1,
+  "red_adr": 1.5,
+  "red_look": 5,
+  "gap_keep": 0.5,
+  "adr_look": 63,
+  "stall": 1,
+  "stall_adr": 1,
+  "stall_pull": 1.5,
+  "stall_look": 5,
+  "churn": 1,
+  "churn_days": 10,
+  "churn_n": 2,
+  "reset": 1,
+  "reset_look": 60,
+  "reset_highs": 3,
+  "reset_range": 0.6,
+  "whip": 1,
+  "whip_n": 10,
+  "whip_look": 60,
+  "list_start_rv": 1.2,
+  "list_start_low52": 20.0,
+  "list_start_hc": 9,
+  "list_start_adr": 5.0,
+  "list_start_chg": 4.0
+ },
+ "entry": "open",
+ "all": {
+  "n": 2372,
+  "win_pct": 43.0,
+  "avg_exit_pct": 5.1,
+  "median_exit_pct": -0.1,
+  "avg_days": 10.0,
+  "ran_20pct": 30.0,
+  "ran_50pct": 6.0,
+  "avg_20d_pct": 5.4,
+  "best": [
+   [
+    237.3,
+    "MXL",
+    "2026-04-17"
+   ],
+   [
+    212.2,
+    "PENG",
+    "2026-04-02"
+   ],
+   [
+    187.0,
+    "DELL",
+    "2026-02-27"
+   ],
+   [
+    154.5,
+    "MRVL",
+    "2026-03-31"
+   ],
+   [
+    152.6,
+    "WOLF",
+    "2026-04-09"
+   ]
+  ]
+ },
+ "followers": {
+  "n": 68,
+  "win_pct": 34.0,
+  "avg_exit_pct": 4.1,
+  "median_exit_pct": -0.2,
+  "avg_days": 10.9,
+  "ran_20pct": 21.0,
+  "ran_50pct": 7.0,
+  "avg_20d_pct": 5.1,
+  "best": [
+   [
+    82.1,
+    "PENG",
+    "2026-05-05"
+   ],
+   [
+    51.8,
+    "CAKE",
+    "2026-06-11"
+   ],
+   [
+    41.4,
+    "LIFE",
+    "2026-08-06"
+   ],
+   [
+    27.6,
+    "ORKA",
+    "2026-04-02"
+   ],
+   [
+    25.2,
+    "BVN",
+    "2025-12-11"
+   ]
+  ]
+ },
+ "by_grade": {
+  "A+": {
+   "n": 120,
+   "win_pct": 42.0,
+   "avg_exit_pct": 10.5,
+   "median_exit_pct": -0.9,
+   "avg_days": 14.4,
+   "ran_20pct": 42.0,
+   "ran_50pct": 15.0,
+   "avg_20d_pct": 9.9,
+   "best": [
+    [
+     212.2,
+     "PENG",
+     "2026-04-02"
+    ],
+    [
+     187.0,
+     "DELL",
+     "2026-02-27"
+    ],
+    [
+     148.4,
+     "PACS",
+     "2025-11-19"
+    ],
+    [
+     119.0,
+     "QURE",
+     "2026-04-30"
+    ],
+    [
+     78.7,
+     "IONQ",
+     "2026-04-14"
+    ]
+   ]
+  },
+  "A": {
+   "n": 461,
+   "win_pct": 44.0,
+   "avg_exit_pct": 8.4,
+   "median_exit_pct": -0.3,
+   "avg_days": 13.6,
+   "ran_20pct": 43.0,
+   "ran_50pct": 12.0,
+   "avg_20d_pct": 9.4,
+   "best": [
+    [
+     237.3,
+     "MXL",
+     "2026-04-17"
+    ],
+    [
+     152.6,
+     "WOLF",
+     "2026-04-09"
+    ],
+    [
+     145.8,
+     "ANRO",
+     "2025-10-20"
+    ],
+    [
+     138.1,
+     "SNDK",
+     "2025-09-11"
+    ],
+    [
+     134.1,
+     "VSH",
+     "2026-04-16"
+    ]
+   ]
+  },
+  "B": {
+   "n": 900,
+   "win_pct": 39.0,
+   "avg_exit_pct": 4.2,
+   "median_exit_pct": -0.3,
+   "avg_days": 9.4,
+   "ran_20pct": 32.0,
+   "ran_50pct": 6.0,
+   "avg_20d_pct": 4.3,
+   "best": [
+    [
+     154.5,
+     "MRVL",
+     "2026-03-31"
+    ],
+    [
+     151.9,
+     "ALAB",
+     "2026-04-13"
+    ],
+    [
+     114.7,
+     "ASST",
+     "2026-08-19"
+    ],
+    [
+     97.5,
+     "INTC",
+     "2026-04-08"
+    ],
+    [
+     92.2,
+     "ON",
+     "2026-03-31"
+    ]
+   ]
+  },
+  "C": {
+   "n": 891,
+   "win_pct": 47.0,
+   "avg_exit_pct": 3.5,
+   "median_exit_pct": 0.0,
+   "avg_days": 8.1,
+   "ran_20pct": 20.0,
+   "ran_50pct": 2.0,
+   "avg_20d_pct": 3.7,
+   "best": [
+    [
+     120.3,
+     "VECO",
+     "2026-03-24"
+    ],
+    [
+     76.1,
+     "RVMD",
+     "2025-10-27"
+    ],
+    [
+     76.0,
+     "MBX",
+     "2026-06-15"
+    ],
+    [
+     64.8,
+     "APA",
+     "2026-01-08"
+    ],
+    [
+     59.1,
+     "ATRC",
+     "2026-07-24"
+    ]
+   ]
+  }
+ },
+ "trending_group": {
+  "n": 1882,
+  "win_pct": 40.0,
+  "avg_exit_pct": 4.7,
+  "median_exit_pct": -0.2,
+  "avg_days": 10.0,
+  "ran_20pct": 30.0,
+  "ran_50pct": 6.0,
+  "avg_20d_pct": 5.2,
+  "best": [
+   [
+    237.3,
+    "MXL",
+    "2026-04-17"
+   ],
+   [
+    212.2,
+    "PENG",
+    "2026-04-02"
+   ],
+   [
+    152.6,
+    "WOLF",
+    "2026-04-09"
+   ],
+   [
+    151.9,
+    "ALAB",
+    "2026-04-13"
+   ],
+   [
+    145.8,
+    "ANRO",
+    "2025-10-20"
+   ]
+  ]
+ },
+ "not_trending_at_launch": {
+  "n": 490,
+  "win_pct": 55.0,
+  "avg_exit_pct": 6.6,
+  "median_exit_pct": 1.6,
+  "avg_days": 10.1,
+  "ran_20pct": 31.0,
+  "ran_50pct": 7.0,
+  "avg_20d_pct": 5.9,
+  "best": [
+   [
+    187.0,
+    "DELL",
+    "2026-02-27"
+   ],
+   [
+    154.5,
+    "MRVL",
+    "2026-03-31"
+   ],
+   [
+    148.4,
+    "PACS",
+    "2025-11-19"
+   ],
+   [
+    119.0,
+    "QURE",
+    "2026-04-30"
+   ],
+   [
+    92.2,
+    "ON",
+    "2026-03-31"
+   ]
+  ]
+ },
+ "theme_within_10d": {
+  "n": 2273,
+  "win_pct": 43.0,
+  "avg_exit_pct": 5.2,
+  "median_exit_pct": -0.1,
+  "avg_days": 10.2,
+  "ran_20pct": 30.0,
+  "ran_50pct": 6.0,
+  "avg_20d_pct": 5.7,
+  "best": [
+   [
+    237.3,
+    "MXL",
+    "2026-04-17"
+   ],
+   [
+    212.2,
+    "PENG",
+    "2026-04-02"
+   ],
+   [
+    187.0,
+    "DELL",
+    "2026-02-27"
+   ],
+   [
+    154.5,
+    "MRVL",
+    "2026-03-31"
+   ],
+   [
+    152.6,
+    "WOLF",
+    "2026-04-09"
+   ]
+  ]
+ },
+ "lone_wolf_10d": {
+  "n": 99,
+  "win_pct": 41.0,
+  "avg_exit_pct": 1.4,
+  "median_exit_pct": -0.4,
+  "avg_days": 5.8,
+  "ran_20pct": 17.0,
+  "ran_50pct": 2.0,
+  "avg_20d_pct": -1.6,
+  "best": [
+   [
+    56.9,
+    "KOD",
+    "2026-09-28"
+   ],
+   [
+    23.3,
+    "CZR",
+    "2026-02-26"
+   ],
+   [
+    22.3,
+    "SHOP",
+    "2026-09-21"
+   ],
+   [
+    19.7,
+    "AMPX",
+    "2026-03-05"
+   ],
+   [
+    18.9,
+    "SKY",
+    "2025-11-05"
+   ]
+  ]
+ },
+ "by_grade_theme10": {
+  "A+ theme": {
+   "n": 111,
+   "win_pct": 41.0,
+   "avg_exit_pct": 10.9,
+   "median_exit_pct": -0.7,
+   "avg_days": 14.6,
+   "ran_20pct": 44.0,
+   "ran_50pct": 15.0,
+   "avg_20d_pct": 10.3,
+   "best": [
+    [
+     212.2,
+     "PENG",
+     "2026-04-02"
+    ],
+    [
+     187.0,
+     "DELL",
+     "2026-02-27"
+    ],
+    [
+     148.4,
+     "PACS",
+     "2025-11-19"
+    ],
+    [
+     119.0,
+     "QURE",
+     "2026-04-30"
+    ],
+    [
+     78.7,
+     "IONQ",
+     "2026-04-14"
+    ]
+   ]
+  },
+  "A+ lone wolf": {
+   "n": 9,
+   "win_pct": 44.0,
+   "avg_exit_pct": 6.0,
+   "median_exit_pct": -1.5,
+   "avg_days": 10.9,
+   "ran_20pct": 22.0,
+   "ran_50pct": 11.0,
+   "avg_20d_pct": 4.8,
+   "best": [
+    [
+     56.9,
+     "KOD",
+     "2026-09-28"
+    ],
+    [
+     18.9,
+     "APPN",
+     "2025-11-06"
+    ],
+    [
+     3.5,
+     "PENN",
+     "2026-02-26"
+    ],
+    [
+     1.2,
+     "ASO",
+     "2026-09-09"
+    ],
+    [
+     -1.5,
+     "KTB",
+     "2026-03-03"
+    ]
+   ]
+  },
+  "A theme": {
+   "n": 446,
+   "win_pct": 44.0,
+   "avg_exit_pct": 8.7,
+   "median_exit_pct": -0.3,
+   "avg_days": 13.8,
+   "ran_20pct": 44.0,
+   "ran_50pct": 13.0,
+   "avg_20d_pct": 9.7,
+   "best": [
+    [
+     237.3,
+     "MXL",
+     "2026-04-17"
+    ],
+    [
+     152.6,
+     "WOLF",
+     "2026-04-09"
+    ],
+    [
+     145.8,
+     "ANRO",
+     "2025-10-20"
+    ],
+    [
+     138.1,
+     "SNDK",
+     "2025-09-11"
+    ],
+    [
+     134.1,
+     "VSH",
+     "2026-04-16"
+    ]
+   ]
+  },
+  "A lone wolf": {
+   "n": 15,
+   "win_pct": 20.0,
+   "avg_exit_pct": -2.3,
+   "median_exit_pct": -3.3,
+   "avg_days": 7.1,
+   "ran_20pct": 13.0,
+   "ran_50pct": 0.0,
+   "avg_20d_pct": -1.2,
+   "best": [
+    [
+     19.7,
+     "AMPX",
+     "2026-03-05"
+    ],
+    [
+     7.5,
+     "NVAX",
+     "2026-10-05"
+    ],
+    [
+     5.1,
+     "CNH",
+     "2026-09-02"
+    ],
+    [
+     -0.4,
+     "DOCN",
+     "2026-01-26"
+    ],
+    [
+     -0.5,
+     "EXPE",
+     "2025-11-07"
+    ]
+   ]
+  },
+  "B theme": {
+   "n": 867,
+   "win_pct": 39.0,
+   "avg_exit_pct": 4.3,
+   "median_exit_pct": -0.3,
+   "avg_days": 9.5,
+   "ran_20pct": 32.0,
+   "ran_50pct": 6.0,
+   "avg_20d_pct": 4.6,
+   "best": [
+    [
+     154.5,
+     "MRVL",
+     "2026-03-31"
+    ],
+    [
+     151.9,
+     "ALAB",
+     "2026-04-13"
+    ],
+    [
+     114.7,
+     "ASST",
+     "2026-08-19"
+    ],
+    [
+     97.5,
+     "INTC",
+     "2026-04-08"
+    ],
+    [
+     92.2,
+     "ON",
+     "2026-03-31"
+    ]
+   ]
+  },
+  "B lone wolf": {
+   "n": 33,
+   "win_pct": 36.0,
+   "avg_exit_pct": 1.3,
+   "median_exit_pct": -0.5,
+   "avg_days": 5.9,
+   "ran_20pct": 24.0,
+   "ran_50pct": 0.0,
+   "avg_20d_pct": -3.8,
+   "best": [
+    [
+     23.3,
+     "CZR",
+     "2026-02-26"
+    ],
+    [
+     18.9,
+     "SKY",
+     "2025-11-05"
+    ],
+    [
+     14.4,
+     "AMD",
+     "2026-11-06"
+    ],
+    [
+     12.8,
+     "WRBY",
+     "2026-02-26"
+    ],
+    [
+     8.9,
+     "OCUL",
+     "2026-03-02"
+    ]
+   ]
+  },
+  "C theme": {
+   "n": 849,
+   "win_pct": 47.0,
+   "avg_exit_pct": 3.6,
+   "median_exit_pct": 0.0,
+   "avg_days": 8.3,
+   "ran_20pct": 20.0,
+   "ran_50pct": 2.0,
+   "avg_20d_pct": 3.9,
+   "best": [
+    [
+     120.3,
+     "VECO",
+     "2026-03-24"
+    ],
+    [
+     76.1,
+     "RVMD",
+     "2025-10-27"
+    ],
+    [
+     76.0,
+     "MBX",
+     "2026-06-15"
+    ],
+    [
+     64.8,
+     "APA",
+     "2026-01-08"
+    ],
+    [
+     59.1,
+     "ATRC",
+     "2026-07-24"
+    ]
+   ]
+  },
+  "C lone wolf": {
+   "n": 42,
+   "win_pct": 52.0,
+   "avg_exit_pct": 1.9,
+   "median_exit_pct": 0.4,
+   "avg_days": 4.1,
+   "ran_20pct": 12.0,
+   "ran_50pct": 2.0,
+   "avg_20d_pct": -1.4,
+   "best": [
+    [
+     22.3,
+     "SHOP",
+     "2026-09-21"
+    ],
+    [
+     14.9,
+     "AEHR",
+     "2026-07-14"
+    ],
+    [
+     11.8,
+     "BHVN",
+     "2026-09-17"
+    ],
+    [
+     10.2,
+     "FROG",
+     "2026-02-09"
+    ],
+    [
+     10.0,
+     "VSXY",
+     "2026-12-04"
+    ]
+   ]
+  }
+ },
+ "vol3": {
+  "n": 658,
+  "win_pct": 44.0,
+  "avg_exit_pct": 7.8,
+  "median_exit_pct": -0.4,
+  "avg_days": 13.0,
+  "ran_20pct": 41.0,
+  "ran_50pct": 12.0,
+  "avg_20d_pct": 8.2,
+  "best": [
+   [
+    237.3,
+    "MXL",
+    "2026-04-17"
+   ],
+   [
+    212.2,
+    "PENG",
+    "2026-04-02"
+   ],
+   [
+    187.0,
+    "DELL",
+    "2026-02-27"
+   ],
+   [
+    152.6,
+    "WOLF",
+    "2026-04-09"
+   ],
+   [
+    148.4,
+    "PACS",
+    "2025-11-19"
+   ]
+  ]
+ },
+ "vol_under3": {
+  "n": 1714,
+  "win_pct": 43.0,
+  "avg_exit_pct": 4.0,
+  "median_exit_pct": -0.1,
+  "avg_days": 8.8,
+  "ran_20pct": 26.0,
+  "ran_50pct": 4.0,
+  "avg_20d_pct": 4.2,
+  "best": [
+   [
+    154.5,
+    "MRVL",
+    "2026-03-31"
+   ],
+   [
+    151.9,
+    "ALAB",
+    "2026-04-13"
+   ],
+   [
+    138.1,
+    "SNDK",
+    "2025-09-11"
+   ],
+   [
+    120.3,
+    "VECO",
+    "2026-03-24"
+   ],
+   [
+    114.7,
+    "ASST",
+    "2026-08-19"
+   ]
+  ]
+ },
+ "base_breakout": {
+  "n": 1571,
+  "win_pct": 41.0,
+  "avg_exit_pct": 6.1,
+  "median_exit_pct": -0.2,
+  "avg_days": 11.8,
+  "ran_20pct": 35.0,
+  "ran_50pct": 8.0,
+  "avg_20d_pct": 6.3,
+  "best": [
+   [
+    237.3,
+    "MXL",
+    "2026-04-17"
+   ],
+   [
+    212.2,
+    "PENG",
+    "2026-04-02"
+   ],
+   [
+    187.0,
+    "DELL",
+    "2026-02-27"
+   ],
+   [
+    152.6,
+    "WOLF",
+    "2026-04-09"
+   ],
+   [
+    151.9,
+    "ALAB",
+    "2026-04-13"
+   ]
+  ]
+ },
+ "no_breakout": {
+  "n": 801,
+  "win_pct": 48.0,
+  "avg_exit_pct": 3.0,
+  "median_exit_pct": 0.0,
+  "avg_days": 6.4,
+  "ran_20pct": 20.0,
+  "ran_50pct": 2.0,
+  "avg_20d_pct": 3.4,
+  "best": [
+   [
+    154.5,
+    "MRVL",
+    "2026-03-31"
+   ],
+   [
+    92.2,
+    "ON",
+    "2026-03-31"
+   ],
+   [
+    64.8,
+    "APA",
+    "2026-01-08"
+   ],
+   [
+    59.1,
+    "ATRC",
+    "2026-07-24"
+   ],
+   [
+    58.7,
+    "CVI",
+    "2026-08-21"
+   ]
+  ]
+ },
+ "by_tier": {
+  "Top": {
+   "n": 292,
+   "win_pct": 36.0,
+   "avg_exit_pct": 6.6,
+   "median_exit_pct": -0.4,
+   "avg_days": 10.8,
+   "ran_20pct": 35.0,
+   "ran_50pct": 12.0,
+   "avg_20d_pct": 8.5,
+   "best": [
+    [
+     237.3,
+     "MXL",
+     "2026-04-17"
+    ],
+    [
+     138.1,
+     "SNDK",
+     "2025-09-11"
+    ],
+    [
+     95.8,
+     "SNDK",
+     "2026-01-06"
+    ],
+    [
+     85.7,
+     "RNG",
+     "2026-07-24"
+    ],
+    [
+     79.3,
+     "GPCR",
+     "2025-12-08"
+    ]
+   ]
+  },
+  "Strong": {
+   "n": 390,
+   "win_pct": 39.0,
+   "avg_exit_pct": 5.6,
+   "median_exit_pct": -0.2,
+   "avg_days": 10.2,
+   "ran_20pct": 33.0,
+   "ran_50pct": 6.0,
+   "avg_20d_pct": 6.2,
+   "best": [
+    [
+     152.6,
+     "WOLF",
+     "2026-04-09"
+    ],
+    [
+     151.9,
+     "ALAB",
+     "2026-04-13"
+    ],
+    [
+     145.8,
+     "ANRO",
+     "2025-10-20"
+    ],
+    [
+     134.1,
+     "VSH",
+     "2026-04-16"
+    ],
+    [
+     120.3,
+     "VECO",
+     "2026-03-24"
+    ]
+   ]
+  },
+  "other": {
+   "n": 1690,
+   "win_pct": 45.0,
+   "avg_exit_pct": 4.7,
+   "median_exit_pct": -0.0,
+   "avg_days": 9.8,
+   "ran_20pct": 28.0,
+   "ran_50pct": 5.0,
+   "avg_20d_pct": 4.6,
+   "best": [
+    [
+     212.2,
+     "PENG",
+     "2026-04-02"
+    ],
+    [
+     187.0,
+     "DELL",
+     "2026-02-27"
+    ],
+    [
+     154.5,
+     "MRVL",
+     "2026-03-31"
+    ],
+    [
+     148.4,
+     "PACS",
+     "2025-11-19"
+    ],
+    [
+     119.0,
+     "QURE",
+     "2026-04-30"
+    ]
+   ]
+  }
+ },
+ "by_grade_tier": {
+  "A+ Top": {
+   "n": 3,
+   "win_pct": 67.0,
+   "avg_exit_pct": 4.0,
+   "median_exit_pct": 2.8,
+   "avg_days": 11.3,
+   "ran_20pct": 67.0,
+   "ran_50pct": 0.0,
+   "avg_20d_pct": 23.6,
+   "best": [
+    [
+     9.5,
+     "TEM",
+     "2026-08-19"
+    ],
+    [
+     2.8,
+     "KD",
+     "2026-11-04"
+    ],
+    [
+     -0.2,
+     "TTD",
+     "2026-11-09"
+    ]
+   ]
+  },
+  "A+ Strong": {
+   "n": 6,
+   "win_pct": 50.0,
+   "avg_exit_pct": 7.7,
+   "median_exit_pct": 4.3,
+   "avg_days": 13.0,
+   "ran_20pct": 50.0,
+   "ran_50pct": 0.0,
+   "avg_20d_pct": 15.9,
+   "best": [
+    [
+     24.7,
+     "SRRK",
+     "2025-11-14"
+    ],
+    [
+     16.8,
+     "PLTR",
+     "2026-08-04"
+    ],
+    [
+     8.7,
+     "HRI",
+     "2026-10-27"
+    ],
+    [
+     -0.0,
+     "ARM",
+     "2026-03-25"
+    ],
+    [
+     -2.1,
+     "QCOM",
+     "2026-05-08"
+    ]
+   ]
+  },
+  "A+ other": {
+   "n": 111,
+   "win_pct": 41.0,
+   "avg_exit_pct": 10.9,
+   "median_exit_pct": -1.3,
+   "avg_days": 14.5,
+   "ran_20pct": 41.0,
+   "ran_50pct": 16.0,
+   "avg_20d_pct": 9.1,
+   "best": [
+    [
+     212.2,
+     "PENG",
+     "2026-04-02"
+    ],
+    [
+     187.0,
+     "DELL",
+     "2026-02-27"
+    ],
+    [
+     148.4,
+     "PACS",
+     "2025-11-19"
+    ],
+    [
+     119.0,
+     "QURE",
+     "2026-04-30"
+    ],
+    [
+     78.7,
+     "IONQ",
+     "2026-04-14"
+    ]
+   ]
+  },
+  "A Top": {
+   "n": 72,
+   "win_pct": 43.0,
+   "avg_exit_pct": 16.1,
+   "median_exit_pct": -0.4,
+   "avg_days": 15.3,
+   "ran_20pct": 49.0,
+   "ran_50pct": 24.0,
+   "avg_20d_pct": 19.7,
+   "best": [
+    [
+     237.3,
+     "MXL",
+     "2026-04-17"
+    ],
+    [
+     138.1,
+     "SNDK",
+     "2025-09-11"
+    ],
+    [
+     95.8,
+     "SNDK",
+     "2026-01-06"
+    ],
+    [
+     85.7,
+     "RNG",
+     "2026-07-24"
+    ],
+    [
+     79.3,
+     "GPCR",
+     "2025-12-08"
+    ]
+   ]
+  },
+  "A Strong": {
+   "n": 87,
+   "win_pct": 41.0,
+   "avg_exit_pct": 9.6,
+   "median_exit_pct": -0.4,
+   "avg_days": 13.6,
+   "ran_20pct": 43.0,
+   "ran_50pct": 13.0,
+   "avg_20d_pct": 10.9,
+   "best": [
+    [
+     152.6,
+     "WOLF",
+     "2026-04-09"
+    ],
+    [
+     145.8,
+     "ANRO",
+     "2025-10-20"
+    ],
+    [
+     134.1,
+     "VSH",
+     "2026-04-16"
+    ],
+    [
+     89.5,
+     "QMCO",
+     "2026-08-11"
+    ],
+    [
+     84.5,
+     "AEHR",
+     "2026-04-06"
+    ]
+   ]
+  },
+  "A other": {
+   "n": 302,
+   "win_pct": 44.0,
+   "avg_exit_pct": 6.2,
+   "median_exit_pct": -0.3,
+   "avg_days": 13.2,
+   "ran_20pct": 41.0,
+   "ran_50pct": 10.0,
+   "avg_20d_pct": 6.4,
+   "best": [
+    [
+     80.8,
+     "TNGX",
+     "2026-03-05"
+    ],
+    [
+     77.0,
+     "REPL",
+     "2026-10-28"
+    ],
+    [
+     74.7,
+     "MRNA",
+     "2026-08-19"
+    ],
+    [
+     71.0,
+     "FSLY",
+     "2026-02-12"
+    ],
+    [
+     61.5,
+     "LQDA",
+     "2026-05-11"
+    ]
+   ]
+  },
+  "B Top": {
+   "n": 135,
+   "win_pct": 27.0,
+   "avg_exit_pct": 2.8,
+   "median_exit_pct": -0.7,
+   "avg_days": 9.1,
+   "ran_20pct": 31.0,
+   "ran_50pct": 8.0,
+   "avg_20d_pct": 4.2,
+   "best": [
+    [
+     69.3,
+     "MU",
+     "2026-05-05"
+    ],
+    [
+     40.7,
+     "APPN",
+     "2026-10-15"
+    ],
+    [
+     34.9,
+     "BE",
+     "2026-04-14"
+    ],
+    [
+     33.3,
+     "CDNA",
+     "2026-09-24"
+    ],
+    [
+     33.0,
+     "DOCU",
+     "2026-08-13"
+    ]
+   ]
+  },
+  "B Strong": {
+   "n": 159,
+   "win_pct": 36.0,
+   "avg_exit_pct": 4.6,
+   "median_exit_pct": -0.3,
+   "avg_days": 10.2,
+   "ran_20pct": 36.0,
+   "ran_50pct": 5.0,
+   "avg_20d_pct": 7.2,
+   "best": [
+    [
+     151.9,
+     "ALAB",
+     "2026-04-13"
+    ],
+    [
+     49.2,
+     "CAI",
+     "2026-08-06"
+    ],
+    [
+     46.2,
+     "NTSK",
+     "2026-09-14"
+    ],
+    [
+     45.1,
+     "GFS",
+     "2026-04-17"
+    ],
+    [
+     43.3,
+     "UUUU",
+     "2026-01-02"
+    ]
+   ]
+  },
+  "B other": {
+   "n": 606,
+   "win_pct": 42.0,
+   "avg_exit_pct": 4.3,
+   "median_exit_pct": -0.2,
+   "avg_days": 9.3,
+   "ran_20pct": 31.0,
+   "ran_50pct": 5.0,
+   "avg_20d_pct": 3.5,
+   "best": [
+    [
+     154.5,
+     "MRVL",
+     "2026-03-31"
+    ],
+    [
+     114.7,
+     "ASST",
+     "2026-08-19"
+    ],
+    [
+     97.5,
+     "INTC",
+     "2026-04-08"
+    ],
+    [
+     92.2,
+     "ON",
+     "2026-03-31"
+    ],
+    [
+     70.7,
+     "PANW",
+     "2026-05-07"
+    ]
+   ]
+  },
+  "C Top": {
+   "n": 82,
+   "win_pct": 43.0,
+   "avg_exit_pct": 4.6,
+   "median_exit_pct": -0.0,
+   "avg_days": 9.7,
+   "ran_20pct": 28.0,
+   "ran_50pct": 7.0,
+   "avg_20d_pct": 4.9,
+   "best": [
+    [
+     58.7,
+     "CVI",
+     "2026-08-21"
+    ],
+    [
+     49.3,
+     "UCTT",
+     "2026-01-14"
+    ],
+    [
+     41.6,
+     "GLXY",
+     "2025-09-11"
+    ],
+    [
+     38.1,
+     "AA",
+     "2025-12-03"
+    ],
+    [
+     35.1,
+     "CENX",
+     "2025-12-19"
+    ]
+   ]
+  },
+  "C Strong": {
+   "n": 138,
+   "win_pct": 41.0,
+   "avg_exit_pct": 4.1,
+   "median_exit_pct": -0.1,
+   "avg_days": 8.0,
+   "ran_20pct": 22.0,
+   "ran_50pct": 3.0,
+   "avg_20d_pct": 1.4,
+   "best": [
+    [
+     120.3,
+     "VECO",
+     "2026-03-24"
+    ],
+    [
+     76.1,
+     "RVMD",
+     "2025-10-27"
+    ],
+    [
+     30.9,
+     "NSP",
+     "2026-06-26"
+    ],
+    [
+     26.7,
+     "UCTT",
+     "2026-03-31"
+    ],
+    [
+     23.7,
+     "ADPT",
+     "2025-11-19"
+    ]
+   ]
+  },
+  "C other": {
+   "n": 671,
+   "win_pct": 49.0,
+   "avg_exit_pct": 3.2,
+   "median_exit_pct": 0.0,
+   "avg_days": 7.9,
+   "ran_20pct": 18.0,
+   "ran_50pct": 2.0,
+   "avg_20d_pct": 4.0,
+   "best": [
+    [
+     76.0,
+     "MBX",
+     "2026-06-15"
+    ],
+    [
+     64.8,
+     "APA",
+     "2026-01-08"
+    ],
+    [
+     59.1,
+     "ATRC",
+     "2026-07-24"
+    ],
+    [
+     56.2,
+     "SPHR",
+     "2025-10-20"
+    ],
+    [
+     54.4,
+     "ILMN",
+     "2026-04-30"
+    ]
+   ]
+  }
+ },
+ "rs97": {
+  "n": 458,
+  "win_pct": 37.0,
+  "avg_exit_pct": 6.8,
+  "median_exit_pct": -0.5,
+  "avg_days": 11.9,
+  "ran_20pct": 39.0,
+  "ran_50pct": 13.0,
+  "avg_20d_pct": 6.8,
+  "best": [
+   [
+    148.4,
+    "PACS",
+    "2025-11-19"
+   ],
+   [
+    145.8,
+    "ANRO",
+    "2025-10-20"
+   ],
+   [
+    138.1,
+    "SNDK",
+    "2025-09-11"
+   ],
+   [
+    134.1,
+    "VSH",
+    "2026-04-16"
+   ],
+   [
+    97.5,
+    "INTC",
+    "2026-04-08"
+   ]
+  ]
+ },
+ "rs_under97": {
+  "n": 1914,
+  "win_pct": 45.0,
+  "avg_exit_pct": 4.6,
+  "median_exit_pct": -0.1,
+  "avg_days": 9.5,
+  "ran_20pct": 28.0,
+  "ran_50pct": 5.0,
+  "avg_20d_pct": 5.0,
+  "best": [
+   [
+    237.3,
+    "MXL",
+    "2026-04-17"
+   ],
+   [
+    212.2,
+    "PENG",
+    "2026-04-02"
+   ],
+   [
+    187.0,
+    "DELL",
+    "2026-02-27"
+   ],
+   [
+    154.5,
+    "MRVL",
+    "2026-03-31"
+   ],
+   [
+    152.6,
+    "WOLF",
+    "2026-04-09"
+   ]
+  ]
+ },
+ "rs97_top_strong": {
+  "n": 272,
+  "win_pct": 35.0,
+  "avg_exit_pct": 7.0,
+  "median_exit_pct": -0.6,
+  "avg_days": 11.5,
+  "ran_20pct": 38.0,
+  "ran_50pct": 14.0,
+  "avg_20d_pct": 7.6,
+  "best": [
+   [
+    145.8,
+    "ANRO",
+    "2025-10-20"
+   ],
+   [
+    138.1,
+    "SNDK",
+    "2025-09-11"
+   ],
+   [
+    134.1,
+    "VSH",
+    "2026-04-16"
+   ],
+   [
+    95.8,
+    "SNDK",
+    "2026-01-06"
+   ],
+   [
+    89.5,
+    "QMCO",
+    "2026-08-11"
+   ]
+  ]
+ }
+}

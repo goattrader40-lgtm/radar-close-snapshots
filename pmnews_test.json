@@ -1,0 +1,188 @@
+{
+"built_at": "2026-12-30T08:31:20-05:00",
+"day": "2026-12-30",
+"window": [
+"2026-12-29T16:00:00-05:00",
+"2026-12-30T08:33:00-05:00"
+],
+"news": {
+"SHAZ": {
+"news": "A",
+"catalyst": "Contract / agreement",
+"reason": "\u26a0 dilution, about 23% more shares. Sharon AI Signs US$920 Million GPU Contract for 10.6 MW Over 4.75 Years New contract averages US$18.2 million per MW annually. Sharon AI expects to use the US$2 ... ($920M = 79% of the market cap)",
+"flags": "dilution: 8-K; the new shares are sold above the last close: a warning, not an F",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/2068385/000149315226058705/ex99-1.htm",
+"https://www.sec.gov/Archives/edgar/data/2068385/000149315226058703/ex99-1.htm"
+],
+"inflection": "New business",
+"inflection_score": 7,
+"dil": {
+"shares": 8652334,
+"price": 38.14,
+"raised": 330000000,
+"warrant": 61.02,
+"vs_close": 25.0,
+"more_shares": 22.6,
+"above": true,
+"resale": false,
+"text": "8.65M new shares at $38.14 (25% above the $30.51 close) \u00b7 $330M \u00b7 about 23% more shares \u00b7 plus warrants at $61.02"
+},
+"direction": "up",
+"gap_pct": 10.49,
+"pm_last": 33.711,
+"dropped": "",
+"evidence": "filing",
+"headline": {
+"kind": "Deal / contract",
+"title": "Sharon AI Signs US$920 Million GPU Contract for 10.6 MW Over 4.75 Years",
+"source": "PR Newswire",
+"url": "https://finance.yahoo.com/technology/ai/articles/sharon-ai-signs-us-920-120000655.html",
+"at": "7:00 AM ET",
+"ts": "2026-12-30T07:00-05:00"
+}
+},
+"SPRY": {
+"news": "C",
+"catalyst": "Sector move: Biotechnology",
+"reason": "3 Biotechnology stocks gapping up 5%+ (BBIO, INDP); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 8.51,
+"pm_last": 4.08,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"BBIO": {
+"news": "C",
+"catalyst": "Sector move: Biotechnology",
+"reason": "3 Biotechnology stocks gapping up 5%+ (INDP, SPRY); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.79,
+"pm_last": 94.0567,
+"dropped": "ADR under 3%",
+"evidence": "none"
+},
+"ARLO": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -7.4,
+"pm_last": 13.5837,
+"dropped": "",
+"evidence": "none"
+},
+"KRC": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 7.12,
+"pm_last": 36.41,
+"dropped": "ADR under 3%",
+"evidence": "none"
+},
+"CRML": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 6.72,
+"pm_last": 4.4609,
+"dropped": "",
+"evidence": "none"
+},
+"BB": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No news since the last close, only routine filings (144)",
+"flags": "",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1070235/000195004726012703/"
+],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.95,
+"pm_last": 13.72,
+"dropped": "",
+"evidence": "none"
+},
+"EGY": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.87,
+"pm_last": 4.4713,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"NANO": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.58,
+"pm_last": 5.49,
+"dropped": "20-day average volume under 700K",
+"evidence": "none"
+},
+"OCS": {
+"news": "C",
+"catalyst": "No company news",
+"reason": "No SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "down",
+"gap_pct": -5.5,
+"pm_last": 7.56,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+},
+"INDP": {
+"news": "C",
+"catalyst": "Sector move: Biotechnology",
+"reason": "3 Biotechnology stocks gapping up 5%+ (BBIO, SPRY); no SEC filing or company release since the last close",
+"flags": "",
+"sources": [],
+"inflection": "None",
+"inflection_score": 0,
+"direction": "up",
+"gap_pct": 5.44,
+"pm_last": 3.1527,
+"dropped": "market cap under $0.7B",
+"evidence": "none"
+}
+}
+}

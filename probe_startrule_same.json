@@ -1,0 +1,40 @@
+{
+ "saved_rule": {
+  "rv": 1,
+  "low52": 20,
+  "at": "2026-12-23T21:02:56"
+ },
+ "live_file_date": "2026-12-24",
+ "cases": {},
+ "same_bars": {
+  "main_run": "START DAYS numbers: volume 1.0 x, 20.0 % over the 52-week low ",
+  "branch_run": "START DAYS numbers: volume 1.0 x, 20.0 % over the 52-week low, over the highest close of 0 sessions (0 = off), ADR the launch minimum ",
+  "identical": false,
+  "keys_that_differ": [
+   "group_rank"
+  ],
+  "counts": {
+   "launches": 174,
+   "laggards": 1,
+   "ema50_undercut": 3,
+   "start_days": 142,
+   "start_watch": 326,
+   "watch": 716
+  },
+  "group_rank": {
+   "main_vs_branch_differs_in": [
+    "rs",
+    "rs_week"
+   ],
+   "branch_vs_branch_again_differs_in": [
+    "rs",
+    "rs_week"
+   ],
+   "main_vs_branch_rows_same_set": true,
+   "rows_that_differ": [],
+   "branch_twice_identical_but_group_rank": [
+    "group_rank"
+   ]
+  }
+ }
+}

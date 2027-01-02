@@ -1,0 +1,612 @@
+{
+ "days": 13,
+ "entries": 1306,
+ "wire_items": 5,
+ "own_releases": 3,
+ "rows": [],
+ "contracts": [],
+ "errors": [],
+ "dilution": [
+  {
+   "date": "2026-11-09",
+   "symbol": "LFST",
+   "direction": "down",
+   "close": 13.770000457763672,
+   "logged": [
+    "B",
+    "Offering / dilution",
+    "B"
+   ],
+   "claude": null,
+   "papers": {
+    "0001193125-26-452650": "424B7 1 d183706d424b7.htm 424B7 424B7 Table of Contents Filed Pursuant to Rule 424(b)(7) Registration No. 333-279585 The information in this preliminary prospectus supplement is not complete and may be changed. This preliminary prospectus supplement is not an offer to sell these securities and is not soliciting an offer to buy these securities in any jurisdiction where the offer or sale is not permitted. Subject to Completion, Dated November 9, 2026 PRELIMINARY PROSPECTUS SUPPLEMENT (To Prospectus dated May 21, 2024) 45,000,000 Shares LifeStance Health Group, Inc. Common Stock The selling stockholders identified in this prospectus supplement are offering 45,000,000 shares of common stock, pa"
+   },
+   "news": "B",
+   "catalyst": "Offering / dilution",
+   "reason": "Filed since the close: 424B7. ",
+   "flags": "dilution: 424B7",
+   "dil": {
+    "shares": 45000000,
+    "price": 13.77,
+    "raised": 619650000,
+    "warrant": null,
+    "vs_close": -0.0,
+    "more_shares": 11.9,
+    "above": false,
+    "resale": true,
+    "text": "45.00M shares holders may resell, no new shares \u00b7 about 12% of the shares"
+   },
+   "also": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1845257/000119312526452650/"
+   ]
+  },
+  {
+   "date": "2026-11-12",
+   "symbol": "FA",
+   "direction": "up",
+   "close": 21.549999237060547,
+   "logged": [
+    "F",
+    "Dilution / warning",
+    "\u2014"
+   ],
+   "claude": "C",
+   "papers": {
+    "0001193125-26-452650": "424B7 1 d183706d424b7.htm 424B7 424B7 Table of Contents Filed Pursuant to Rule 424(b)(7) Registration No. 333-279585 The information in this preliminary prospectus supplement is not complete and may be changed. This preliminary prospectus supplement is not an offer to sell these securities and is not soliciting an offer to buy these securities in any jurisdiction where the offer or sale is not permitted. Subject to Completion, Dated November 9, 2026 PRELIMINARY PROSPECTUS SUPPLEMENT (To Prospectus dated May 21, 2024) 45,000,000 Shares LifeStance Health Group, Inc. Common Stock The selling stockholders identified in this prospectus supplement are offering 45,000,000 shares of common stock, pa",
+    "0001193125-26-457041": "424B7 1 d346902d424b7.htm 424B7 424B7 Filed Pursuant to Rule 424(b)(7) Registration No. 333-298190 Prospectus Supplement (To Prospectus dated August 10, 2026) 15,000,000 Shares FIRST ADVANTAGE CORPORATION Common Stock This is a public offering of 15,000,000 shares of common stock of First Advantage Corporation. The selling stockholder identified in this prospectus supplement is offering 15,000,000 shares of common stock. We are not selling any shares of common stock under this prospectus supplement and will not receive any proceeds from the sale of the shares by the selling stockholder. Our common stock is listed on the Nasdaq Global Select Market (\u201cNasdaq\u201d), under the symbol \u201cFA.\u201d On Novemb"
+   },
+   "news": "F",
+   "catalyst": "Dilution / warning",
+   "reason": "F by rule: dilution: 424B7",
+   "flags": "dilution: 424B7",
+   "dil": {
+    "shares": 15000000,
+    "price": null,
+    "raised": null,
+    "warrant": null,
+    "vs_close": null,
+    "more_shares": 8.7,
+    "above": false,
+    "resale": true,
+    "text": "15.00M shares holders may resell, no new shares \u00b7 about 9% of the shares"
+   },
+   "also": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1210677/000119312526457041/"
+   ]
+  },
+  {
+   "date": "2026-11-13",
+   "symbol": "VIR",
+   "direction": "down",
+   "close": 12.119999885559082,
+   "logged": [
+    "B",
+    "Offering / dilution",
+    "B"
+   ],
+   "claude": null,
+   "papers": {
+    "0001193125-26-452650": "424B7 1 d183706d424b7.htm 424B7 424B7 Table of Contents Filed Pursuant to Rule 424(b)(7) Registration No. 333-279585 The information in this preliminary prospectus supplement is not complete and may be changed. This preliminary prospectus supplement is not an offer to sell these securities and is not soliciting an offer to buy these securities in any jurisdiction where the offer or sale is not permitted. Subject to Completion, Dated November 9, 2026 PRELIMINARY PROSPECTUS SUPPLEMENT (To Prospectus dated May 21, 2024) 45,000,000 Shares LifeStance Health Group, Inc. Common Stock The selling stockholders identified in this prospectus supplement are offering 45,000,000 shares of common stock, pa",
+    "0001193125-26-457041": "424B7 1 d346902d424b7.htm 424B7 424B7 Filed Pursuant to Rule 424(b)(7) Registration No. 333-298190 Prospectus Supplement (To Prospectus dated August 10, 2026) 15,000,000 Shares FIRST ADVANTAGE CORPORATION Common Stock This is a public offering of 15,000,000 shares of common stock of First Advantage Corporation. The selling stockholder identified in this prospectus supplement is offering 15,000,000 shares of common stock. We are not selling any shares of common stock under this prospectus supplement and will not receive any proceeds from the sale of the shares by the selling stockholder. Our common stock is listed on the Nasdaq Global Select Market (\u201cNasdaq\u201d), under the symbol \u201cFA.\u201d On Novemb",
+    "0001193125-26-458462": "424B5 1 d178815d424b5.htm 424B5 424B5 Table of Contents Filed pursuant to Rule 424(b)(5) Registration No. 333-299995 The information in this preliminary prospectus supplement and the accompanying base prospectus is not complete and may be changed. A registration statement relating to these securities has become effective under the Securities Act of 1933, as amended. This preliminary prospectus supplement and the accompanying base prospectus are not an offer to sell these securities and are not soliciting an offer to buy these securities in any jurisdiction where the offer or sale is not permitted. Subject to Completion, dated November 12, 2026 PRELIMINARY PROSPECTUS SUPPLEMENT (To Prospectus"
+   },
+   "news": "B",
+   "catalyst": "Offering / dilution",
+   "reason": "Filed since the close: 424B5, S-3ASR. ",
+   "flags": "dilution: 424B5",
+   "dil": {
+    "shares": 9487422,
+    "price": null,
+    "raised": null,
+    "warrant": null,
+    "vs_close": null,
+    "more_shares": 5.6,
+    "above": false,
+    "resale": false,
+    "text": "9.49M new shares \u00b7 about 6% more shares \u00b7 sale price not found in the filing"
+   },
+   "also": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1706431/000119312526458278/",
+    "https://www.sec.gov/Archives/edgar/data/1706431/000119312526458462/"
+   ]
+  },
+  {
+   "date": "2026-11-18",
+   "symbol": "AAOI",
+   "direction": "down",
+   "close": 45.220001220703125,
+   "logged": [
+    "B",
+    "Offering / dilution",
+    "B"
+   ],
+   "claude": "B",
+   "papers": {
+    "0001193125-26-457041": "424B7 1 d346902d424b7.htm 424B7 424B7 Filed Pursuant to Rule 424(b)(7) Registration No. 333-298190 Prospectus Supplement (To Prospectus dated August 10, 2026) 15,000,000 Shares FIRST ADVANTAGE CORPORATION Common Stock This is a public offering of 15,000,000 shares of common stock of First Advantage Corporation. The selling stockholder identified in this prospectus supplement is offering 15,000,000 shares of common stock. We are not selling any shares of common stock under this prospectus supplement and will not receive any proceeds from the sale of the shares by the selling stockholder. Our common stock is listed on the Nasdaq Global Select Market (\u201cNasdaq\u201d), under the symbol \u201cFA.\u201d On Novemb",
+    "0001193125-26-458462": "424B5 1 d178815d424b5.htm 424B5 424B5 Table of Contents Filed pursuant to Rule 424(b)(5) Registration No. 333-299995 The information in this preliminary prospectus supplement and the accompanying base prospectus is not complete and may be changed. A registration statement relating to these securities has become effective under the Securities Act of 1933, as amended. This preliminary prospectus supplement and the accompanying base prospectus are not an offer to sell these securities and are not soliciting an offer to buy these securities in any jurisdiction where the offer or sale is not permitted. Subject to Completion, dated November 12, 2026 PRELIMINARY PROSPECTUS SUPPLEMENT (To Prospectus",
+    "0001104659-26-129051": "424B5 1 tm2629531-1_424b5.htm 424B5 tm2629531-1_424b5 - none - 3.0781394s Table of Contents Filed pursuant to Rule 424(b)(5)\u200b Registration No. 333-283905\u200b PROSPECTUS SUPPLEMENT (To Prospectus dated December 18, 2024) $5 50,000,000 Applied Optoelectronics, Inc. Common Stock \u200b We have entered into an Equity Distribution Agreement with Raymond James & Associates, Inc. (\u201cRaymond James\u201d) and Needham & Company, LLC (\u201cNeedham\u201d), or the sales agreement, relating to shares of our common stock offered by this prospectus supplement. In accordance with the terms of the sales agreement, we may offer and sell through this prospectus supplement shares of our common stock having an aggregate offering price "
+   },
+   "news": "B",
+   "catalyst": "Offering / dilution",
+   "reason": "Filed since the close: 424B5, 8-K 1.01,9.01. false 0001158114 0001158114 2026-11-17 2026-11-17 iso4217:USD xbrli:shares iso4217:USD xbrli:shares UNITED STATES SECURITIES AND EXCHANGE CO",
+   "flags": "dilution: 424B5",
+   "dil": {
+    "shares": 12178920,
+    "price": 45.16,
+    "raised": 550000000,
+    "warrant": null,
+    "vs_close": -0.1,
+    "more_shares": 13.0,
+    "above": false,
+    "resale": false,
+    "text": "12.18M new shares at about the $45.22 close \u00b7 $550M \u00b7 about 13% more shares"
+   },
+   "also": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1158114/000110465926129055/tm2629531d2_8k.htm"
+   ]
+  },
+  {
+   "date": "2026-11-19",
+   "symbol": "PANW",
+   "direction": "up",
+   "close": 339.9200134277344,
+   "logged": [
+    "F",
+    "Dilution / warning",
+    "\u2014"
+   ],
+   "claude": "A",
+   "papers": {
+    "0001193125-26-458462": "424B5 1 d178815d424b5.htm 424B5 424B5 Table of Contents Filed pursuant to Rule 424(b)(5) Registration No. 333-299995 The information in this preliminary prospectus supplement and the accompanying base prospectus is not complete and may be changed. A registration statement relating to these securities has become effective under the Securities Act of 1933, as amended. This preliminary prospectus supplement and the accompanying base prospectus are not an offer to sell these securities and are not soliciting an offer to buy these securities in any jurisdiction where the offer or sale is not permitted. Subject to Completion, dated November 12, 2026 PRELIMINARY PROSPECTUS SUPPLEMENT (To Prospectus",
+    "0001104659-26-129051": "424B5 1 tm2629531-1_424b5.htm 424B5 tm2629531-1_424b5 - none - 3.0781394s Table of Contents Filed pursuant to Rule 424(b)(5)\u200b Registration No. 333-283905\u200b PROSPECTUS SUPPLEMENT (To Prospectus dated December 18, 2024) $5 50,000,000 Applied Optoelectronics, Inc. Common Stock \u200b We have entered into an Equity Distribution Agreement with Raymond James & Associates, Inc. (\u201cRaymond James\u201d) and Needham & Company, LLC (\u201cNeedham\u201d), or the sales agreement, relating to shares of our common stock offered by this prospectus supplement. In accordance with the terms of the sales agreement, we may offer and sell through this prospectus supplement shares of our common stock having an aggregate offering price ",
+    "0001327567-26-000030": "panw-20261117 0001327567 false 0001327567 2026-11-17 2026-11-17 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 8-K CURRENT REPORT Pursuant to Section 13 or 15(d) of The Securities Exchange Act of 1934 Date of Report (Date of earliest event reported) November 17, 2026 _____________________ PALO ALTO NETWORKS, INC . (Exact name of registrant as specified in its charter) Delaware 001-35594 20-2530195 (State or other jurisdiction of incorporation) (Commission File Number) (IRS Employer Identification No.) 3000 Tannery Way Santa Clara , California 95054 (Address of principal executive offices) (Zip Code) ( 408 ) 753-4000 (Registrant\u2019s telephone number, including area"
+   },
+   "news": "F",
+   "catalyst": "Dilution / warning",
+   "reason": "F by rule: dilution: 8-K",
+   "flags": "dilution: 8-K",
+   "dil": {
+    "shares": null,
+    "price": null,
+    "raised": null,
+    "warrant": null,
+    "vs_close": null,
+    "more_shares": null,
+    "above": false,
+    "resale": false,
+    "text": "sale price not found in the filing"
+   },
+   "also": {
+    "kind": "Earnings",
+    "title": "Palo Alto Networks Reports Q1 Fiscal 2027 Earnings and Announces Acquisition of Applied Compute",
+    "source": "Fiscal.ai",
+    "url": "https://www.marketscreener.com/news/earnings-flash-panw-palo-alto-networks-inc-posts-q1-adjusted-eps-1-05-per-share-ce785edddc8ff322",
+    "at": "Nov 18 4:32 PM ET",
+    "ts": "2026-11-18T16:32-05:00"
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000030/ex991q127earningsrelease.htm"
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "symbol": "LFTO",
+   "direction": "down",
+   "close": 26.139999389648438,
+   "logged": [
+    "B",
+    "Offering / dilution",
+    "B"
+   ],
+   "claude": "B",
+   "papers": {
+    "0001104659-26-129051": "424B5 1 tm2629531-1_424b5.htm 424B5 tm2629531-1_424b5 - none - 3.0781394s Table of Contents Filed pursuant to Rule 424(b)(5)\u200b Registration No. 333-283905\u200b PROSPECTUS SUPPLEMENT (To Prospectus dated December 18, 2024) $5 50,000,000 Applied Optoelectronics, Inc. Common Stock \u200b We have entered into an Equity Distribution Agreement with Raymond James & Associates, Inc. (\u201cRaymond James\u201d) and Needham & Company, LLC (\u201cNeedham\u201d), or the sales agreement, relating to shares of our common stock offered by this prospectus supplement. In accordance with the terms of the sales agreement, we may offer and sell through this prospectus supplement shares of our common stock having an aggregate offering price ",
+    "0001327567-26-000030": "panw-20261117 0001327567 false 0001327567 2026-11-17 2026-11-17 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 8-K CURRENT REPORT Pursuant to Section 13 or 15(d) of The Securities Exchange Act of 1934 Date of Report (Date of earliest event reported) November 17, 2026 _____________________ PALO ALTO NETWORKS, INC . (Exact name of registrant as specified in its charter) Delaware 001-35594 20-2530195 (State or other jurisdiction of incorporation) (Commission File Number) (IRS Employer Identification No.) 3000 Tannery Way Santa Clara , California 95054 (Address of principal executive offices) (Zip Code) ( 408 ) 753-4000 (Registrant\u2019s telephone number, including area",
+    "0001193125-26-480878": "S-1 1 iron-20261130.htm S-1 S-1 Table of Contents As filed with the Securities and Exchange Commission on November 30, 2026. Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-1 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 Liftoff Mobile, Inc. (Exact Name of Registrant as Specified in its Charter) Delaware 7370 86-1817506 (State or other jurisdiction of incorporation or organization) (Primary Standard Industrial Classification Code Number) (I.R.S. Employer Identification No.) 900 Middlefield Road Redwood City, California 94063 (650) 319-7151 (Address, including zip code, and telephone number, including area code, of Registrant\u2019s pr"
+   },
+   "news": "B",
+   "catalyst": "Offering / dilution",
+   "reason": "Filed since the close: FWP, S-1. ",
+   "flags": "dilution: S-1",
+   "dil": {
+    "shares": 7000000,
+    "price": 26.14,
+    "raised": 182980000,
+    "warrant": null,
+    "vs_close": 0.0,
+    "more_shares": 4.1,
+    "above": false,
+    "resale": true,
+    "text": "7.00M shares holders may resell, no new shares \u00b7 about 4% of the shares"
+   },
+   "also": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1850351/000119312526480878/",
+    "https://www.sec.gov/Archives/edgar/data/1850351/000119312526480947/"
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "symbol": "ARXS",
+   "direction": "down",
+   "close": 55.65999984741211,
+   "logged": [
+    "B",
+    "Offering / dilution",
+    "B"
+   ],
+   "claude": null,
+   "papers": {
+    "0001193125-26-488910": "S-1 false 0002093536 http://fasb.org/srt/2026#ChiefExecutiveOfficerMember 30 Days 1 1 http://fasb.org/srt/2026#ChiefExecutiveOfficerMember 4.75 2028-12 3 3 2016 2017 2018 2019 2020 0002093536 arxs:DevelopedTechnologyMember 2024-12-31 0002093536 us-gaap:ValuationAllowanceOfDeferredTaxAssetsMember 2024-01-01 2024-12-31 0002093536 arxs:NotesPayableMember 2025-12-31 0002093536 arxs:TwoThousandTwentyFiveCreditAgreementMember 2025-02-26 2025-02-26 0002093536 us-gaap:CommonClassAMember 2026-04-16 2026-04-16 0002093536 arxs:ValueCreationBonusPlanMember 2025-12-31 0002093536 srt:MinimumMember arxs:TwoThousandTwentyFiveCreditAgreementMember 2025-02-26 2025-02-26 0002093536 arxs:TermLoanOnePointZeroMem",
+    "0000950103-26-018888": "424B3 1 dp258242_424b3-stock.htm FORM 424B3 Filed Pursuant to Rule 424(b)(3) Registration No. 333-299412 PROSPECTUS SUPPLEMENT NO. 3 (To Prospectus dated October 22, 2026) 13,351,964 Shares Class A Common Stock This Prospectus Supplement No. 3 supplements the prospectus dated October 22, 2026 (as supplemented to date, the \u201cProspectus\u201d), which forms a part of our Registration Statement on Form S-1 (Registration Statement No. 333-299412). The Prospectus and this prospectus supplement relate to the disposition from time to time of up to 13,351,964 shares of Arxis Class A common stock, par value $0.01 (\u201cClass A common stock\u201d), which are held or may be held by the selling stockholders named in th",
+    "0000950103-26-018889": "424B3 1 dp258243_424b3-launch.htm FORM 424B3 Filed Pursuant to Rule 424(b)(3) Registration No. 333-299412 PROSPECTUS SUPPLEMENT NO. 4 (To Prospectus dated October 22, 2026) 13,351,964 Shares Class A Common Stock This Prospectus Supplement No. 4 supplements the prospectus dated October 22, 2026 (as supplemented to date, the \u201cProspectus\u201d), which forms a part of our Registration Statement on Form S-1 (Registration Statement No. 333-299412). The Prospectus and this prospectus supplement relate to the disposition from time to time of up to 13,351,964 shares of Arxis Class A common stock, par value $0.01 (\u201cClass A common stock\u201d), which are held or may be held by the selling stockholders named in t"
+   },
+   "news": "B",
+   "catalyst": "Offering / dilution",
+   "reason": "Arxis Announces Stock Repurchase Program December 7, 2026 BLOOMFIELD, CONN.\u2014Arxis, Inc. (NASDAQ: ARXS) (the \u201cCompany\u201d), a leading designer and manufacturer of p ...",
+   "flags": "dilution: 424B3, S-1",
+   "dil": {
+    "shares": 3593244,
+    "price": 55.66,
+    "raised": 199999961,
+    "warrant": null,
+    "vs_close": 0.0,
+    "more_shares": 0.8,
+    "above": false,
+    "resale": false,
+    "text": "3.59M new shares at about the $55.66 close \u00b7 $200M \u00b7 under 1% more shares"
+   },
+   "also": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/2093536/000095010326018884/dp258233_ex9901.htm",
+    "https://www.sec.gov/Archives/edgar/data/2093536/000095010326018885/dp258231_ex9901.htm"
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "symbol": "MWH",
+   "direction": "down",
+   "close": 31.549999237060547,
+   "logged": [
+    "B",
+    "Offering / dilution",
+    "B"
+   ],
+   "claude": "",
+   "papers": {
+    "0000950103-26-018888": "424B3 1 dp258242_424b3-stock.htm FORM 424B3 Filed Pursuant to Rule 424(b)(3) Registration No. 333-299412 PROSPECTUS SUPPLEMENT NO. 3 (To Prospectus dated October 22, 2026) 13,351,964 Shares Class A Common Stock This Prospectus Supplement No. 3 supplements the prospectus dated October 22, 2026 (as supplemented to date, the \u201cProspectus\u201d), which forms a part of our Registration Statement on Form S-1 (Registration Statement No. 333-299412). The Prospectus and this prospectus supplement relate to the disposition from time to time of up to 13,351,964 shares of Arxis Class A common stock, par value $0.01 (\u201cClass A common stock\u201d), which are held or may be held by the selling stockholders named in th",
+    "0000950103-26-018889": "424B3 1 dp258243_424b3-launch.htm FORM 424B3 Filed Pursuant to Rule 424(b)(3) Registration No. 333-299412 PROSPECTUS SUPPLEMENT NO. 4 (To Prospectus dated October 22, 2026) 13,351,964 Shares Class A Common Stock This Prospectus Supplement No. 4 supplements the prospectus dated October 22, 2026 (as supplemented to date, the \u201cProspectus\u201d), which forms a part of our Registration Statement on Form S-1 (Registration Statement No. 333-299412). The Prospectus and this prospectus supplement relate to the disposition from time to time of up to 13,351,964 shares of Arxis Class A common stock, par value $0.01 (\u201cClass A common stock\u201d), which are held or may be held by the selling stockholders named in t",
+    "0001193125-26-488937": "S-1 1 d170170ds1.htm S-1 S-1 Table of Contents As filed with the Securities and Exchange Commission on December 7, 2026. Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-1 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 SOLV Energy, Inc. (Exact name of registrant as specified in its charter) Delaware 4931 33-4537250 (State or Other Jurisdiction of Incorporation or Organization) (Primary Standard Industrial Classification Code Number) (I.R.S. Employer Identification Number) 16680 West Bernardo Drive San Diego, CA 92127 (858) 251-4888 (Address, Including Zip Code, and Telephone Number, Including Area Code, of Registrant\u2019s Principal Ex"
+   },
+   "news": "B",
+   "catalyst": "Offering / dilution",
+   "reason": "Filed since the close: S-1. ",
+   "flags": "dilution: S-1",
+   "dil": {
+    "shares": 23575000,
+    "price": 25.0,
+    "raised": 589400000,
+    "warrant": null,
+    "vs_close": -20.8,
+    "more_shares": 11.6,
+    "above": false,
+    "resale": false,
+    "text": "23.57M new shares at $25.00 (21% below the $31.55 close) \u00b7 $589M \u00b7 about 12% more shares"
+   },
+   "also": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/2065636/000119312526488937/"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "symbol": "LTH",
+   "direction": "down",
+   "close": 49.439998626708984,
+   "logged": [
+    "B",
+    "Offering / dilution",
+    "B"
+   ],
+   "claude": "B",
+   "papers": {
+    "0000950103-26-018889": "424B3 1 dp258243_424b3-launch.htm FORM 424B3 Filed Pursuant to Rule 424(b)(3) Registration No. 333-299412 PROSPECTUS SUPPLEMENT NO. 4 (To Prospectus dated October 22, 2026) 13,351,964 Shares Class A Common Stock This Prospectus Supplement No. 4 supplements the prospectus dated October 22, 2026 (as supplemented to date, the \u201cProspectus\u201d), which forms a part of our Registration Statement on Form S-1 (Registration Statement No. 333-299412). The Prospectus and this prospectus supplement relate to the disposition from time to time of up to 13,351,964 shares of Arxis Class A common stock, par value $0.01 (\u201cClass A common stock\u201d), which are held or may be held by the selling stockholders named in t",
+    "0001193125-26-488937": "S-1 1 d170170ds1.htm S-1 S-1 Table of Contents As filed with the Securities and Exchange Commission on December 7, 2026. Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-1 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 SOLV Energy, Inc. (Exact name of registrant as specified in its charter) Delaware 4931 33-4537250 (State or Other Jurisdiction of Incorporation or Organization) (Primary Standard Industrial Classification Code Number) (I.R.S. Employer Identification Number) 16680 West Bernardo Drive San Diego, CA 92127 (858) 251-4888 (Address, Including Zip Code, and Telephone Number, Including Area Code, of Registrant\u2019s Principal Ex",
+    "0001193125-26-489923": "424B5 1 d561786d424b5.htm 424B5 424B5 Table of Contents Filed Pursuant to Rule 424(b)(5) Registration No. 333-281465 The information in this preliminary prospectus supplement is not complete and may be changed. This preliminary prospectus supplement and the accompanying prospectus are not an offer to sell these securities and we are not soliciting offers to buy these securities in any jurisdiction where the offer or sale is not permitted. Subject to completion, dated December 7, 2026 Preliminary Prospectus Supplement to Prospectus dated August 12, 2024 8,500,000 Shares Common Stock We are offering 8,500,000 shares of our common stock. Our common stock is listed on the New York Stock Exchange"
+   },
+   "news": "B",
+   "catalyst": "Offering / dilution",
+   "reason": "Filed since the close: 424B5. ",
+   "flags": "dilution: 424B5",
+   "dil": {
+    "shares": 8500000,
+    "price": null,
+    "raised": null,
+    "warrant": null,
+    "vs_close": null,
+    "more_shares": 3.6,
+    "above": false,
+    "resale": false,
+    "text": "8.50M new shares \u00b7 about 4% more shares \u00b7 sale price not found in the filing"
+   },
+   "also": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1869198/000119312526489923/"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "ATEN",
+   "direction": "down",
+   "close": 40.220001220703125,
+   "logged": [
+    "B",
+    "Offering / dilution",
+    "B"
+   ],
+   "claude": "B",
+   "papers": {
+    "0000950103-26-018889": "424B3 1 dp258243_424b3-launch.htm FORM 424B3 Filed Pursuant to Rule 424(b)(3) Registration No. 333-299412 PROSPECTUS SUPPLEMENT NO. 4 (To Prospectus dated October 22, 2026) 13,351,964 Shares Class A Common Stock This Prospectus Supplement No. 4 supplements the prospectus dated October 22, 2026 (as supplemented to date, the \u201cProspectus\u201d), which forms a part of our Registration Statement on Form S-1 (Registration Statement No. 333-299412). The Prospectus and this prospectus supplement relate to the disposition from time to time of up to 13,351,964 shares of Arxis Class A common stock, par value $0.01 (\u201cClass A common stock\u201d), which are held or may be held by the selling stockholders named in t",
+    "0001193125-26-488937": "S-1 1 d170170ds1.htm S-1 S-1 Table of Contents As filed with the Securities and Exchange Commission on December 7, 2026. Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-1 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 SOLV Energy, Inc. (Exact name of registrant as specified in its charter) Delaware 4931 33-4537250 (State or Other Jurisdiction of Incorporation or Organization) (Primary Standard Industrial Classification Code Number) (I.R.S. Employer Identification Number) 16680 West Bernardo Drive San Diego, CA 92127 (858) 251-4888 (Address, Including Zip Code, and Telephone Number, Including Area Code, of Registrant\u2019s Principal Ex",
+    "0001193125-26-489923": "424B5 1 d561786d424b5.htm 424B5 424B5 Table of Contents Filed Pursuant to Rule 424(b)(5) Registration No. 333-281465 The information in this preliminary prospectus supplement is not complete and may be changed. This preliminary prospectus supplement and the accompanying prospectus are not an offer to sell these securities and we are not soliciting offers to buy these securities in any jurisdiction where the offer or sale is not permitted. Subject to completion, dated December 7, 2026 Preliminary Prospectus Supplement to Prospectus dated August 12, 2024 8,500,000 Shares Common Stock We are offering 8,500,000 shares of our common stock. Our common stock is listed on the New York Stock Exchange"
+   },
+   "news": "C",
+   "catalyst": "Filing, not classified",
+   "reason": "Filed since the close: FWP. ",
+   "flags": "",
+   "dil": null,
+   "also": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1580808/000119312526491504/"
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "symbol": "GME",
+   "direction": "down",
+   "close": 25.229999542236328,
+   "logged": [
+    "B",
+    "Offering / dilution",
+    "B"
+   ],
+   "claude": null,
+   "papers": {
+    "0001193125-26-488937": "S-1 1 d170170ds1.htm S-1 S-1 Table of Contents As filed with the Securities and Exchange Commission on December 7, 2026. Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-1 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 SOLV Energy, Inc. (Exact name of registrant as specified in its charter) Delaware 4931 33-4537250 (State or Other Jurisdiction of Incorporation or Organization) (Primary Standard Industrial Classification Code Number) (I.R.S. Employer Identification Number) 16680 West Bernardo Drive San Diego, CA 92127 (858) 251-4888 (Address, Including Zip Code, and Telephone Number, Including Area Code, of Registrant\u2019s Principal Ex",
+    "0001193125-26-489923": "424B5 1 d561786d424b5.htm 424B5 424B5 Table of Contents Filed Pursuant to Rule 424(b)(5) Registration No. 333-281465 The information in this preliminary prospectus supplement is not complete and may be changed. This preliminary prospectus supplement and the accompanying prospectus are not an offer to sell these securities and we are not soliciting offers to buy these securities in any jurisdiction where the offer or sale is not permitted. Subject to completion, dated December 7, 2026 Preliminary Prospectus Supplement to Prospectus dated August 12, 2024 8,500,000 Shares Common Stock We are offering 8,500,000 shares of our common stock. Our common stock is listed on the New York Stock Exchange",
+    "0001193125-26-493254": "EX-FILING FEES S-3 424B5 EX-FILING FEES 333-290695 0001326380 GameStop Corp. N/A N/A 0001326380 2026-12-10 2026-12-10 0001326380 1 2026-12-10 2026-12-10 iso4217:USD xbrli:pure xbrli:shares Calculation of Filing Fee Tables S-3 GameStop Corp. Table 1: Newly Registered and Carry Forward Securities \u2610Not Applicable Security Type Security Class Title Fee Calculation or Carry Forward Rule Amount Registered Proposed Maximum Offering Price Per Unit Maximum Aggregate Offering Price Fee Rate Amount of Registration Fee Carry Forward Form Type Carry Forward File Number Carry Forward Initial Effective Date Filing Fee Previously Paid in Connection with Unsold Securities to be Carried Forward Newly Register"
+   },
+   "news": "B",
+   "catalyst": "Offering / dilution",
+   "reason": "Filed since the close: 424B5, 8-K 8.01,9.01. 8-K false 0001326380 0001326380 2026-12-10 2026-12-10 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 8-K Curre",
+   "flags": "dilution: 424B5",
+   "dil": {
+    "shares": null,
+    "price": null,
+    "raised": null,
+    "warrant": null,
+    "vs_close": null,
+    "more_shares": null,
+    "above": false,
+    "resale": false,
+    "text": "sale price not found in the filing"
+   },
+   "also": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1326380/000119312526493260/d86160d8k.htm"
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "KOD",
+   "direction": "up",
+   "close": 132.74000549316406,
+   "logged": [
+    "F",
+    "Dilution / warning",
+    "F"
+   ],
+   "claude": null,
+   "papers": {
+    "0001193125-26-488937": "S-1 1 d170170ds1.htm S-1 S-1 Table of Contents As filed with the Securities and Exchange Commission on December 7, 2026. Registration No. 333- UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM S-1 REGISTRATION STATEMENT UNDER THE SECURITIES ACT OF 1933 SOLV Energy, Inc. (Exact name of registrant as specified in its charter) Delaware 4931 33-4537250 (State or Other Jurisdiction of Incorporation or Organization) (Primary Standard Industrial Classification Code Number) (I.R.S. Employer Identification Number) 16680 West Bernardo Drive San Diego, CA 92127 (858) 251-4888 (Address, Including Zip Code, and Telephone Number, Including Area Code, of Registrant\u2019s Principal Ex",
+    "0001193125-26-489923": "424B5 1 d561786d424b5.htm 424B5 424B5 Table of Contents Filed Pursuant to Rule 424(b)(5) Registration No. 333-281465 The information in this preliminary prospectus supplement is not complete and may be changed. This preliminary prospectus supplement and the accompanying prospectus are not an offer to sell these securities and we are not soliciting offers to buy these securities in any jurisdiction where the offer or sale is not permitted. Subject to completion, dated December 7, 2026 Preliminary Prospectus Supplement to Prospectus dated August 12, 2024 8,500,000 Shares Common Stock We are offering 8,500,000 shares of our common stock. Our common stock is listed on the New York Stock Exchange",
+    "0001193125-26-493254": "EX-FILING FEES S-3 424B5 EX-FILING FEES 333-290695 0001326380 GameStop Corp. N/A N/A 0001326380 2026-12-10 2026-12-10 0001326380 1 2026-12-10 2026-12-10 iso4217:USD xbrli:pure xbrli:shares Calculation of Filing Fee Tables S-3 GameStop Corp. Table 1: Newly Registered and Carry Forward Securities \u2610Not Applicable Security Type Security Class Title Fee Calculation or Carry Forward Rule Amount Registered Proposed Maximum Offering Price Per Unit Maximum Aggregate Offering Price Fee Rate Amount of Registration Fee Carry Forward Form Type Carry Forward File Number Carry Forward Initial Effective Date Filing Fee Previously Paid in Connection with Unsold Securities to be Carried Forward Newly Register"
+   },
+   "news": "C",
+   "catalyst": "Offering (headline)",
+   "reason": "Kodiak Sciences Prices $438.3 Million Public Offering of Common Stock (Fiscal.ai Dec 17 7:32 AM ET)",
+   "flags": "headline only: no SEC filing on it yet",
+   "dil": null,
+   "also": null,
+   "sources": [
+    "https://www.marketscreener.com/news/kodiak-sciences-prices-438-3-million-stock-offering-ce7850dcd181f325"
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "symbol": "WOLF",
+   "direction": "up",
+   "close": 21.639999389648438,
+   "logged": [
+    "F",
+    "Dilution / warning",
+    "\u2014"
+   ],
+   "claude": null,
+   "papers": {
+    "0001193125-26-489923": "424B5 1 d561786d424b5.htm 424B5 424B5 Table of Contents Filed Pursuant to Rule 424(b)(5) Registration No. 333-281465 The information in this preliminary prospectus supplement is not complete and may be changed. This preliminary prospectus supplement and the accompanying prospectus are not an offer to sell these securities and we are not soliciting offers to buy these securities in any jurisdiction where the offer or sale is not permitted. Subject to completion, dated December 7, 2026 Preliminary Prospectus Supplement to Prospectus dated August 12, 2024 8,500,000 Shares Common Stock We are offering 8,500,000 shares of our common stock. Our common stock is listed on the New York Stock Exchange",
+    "0001193125-26-493254": "EX-FILING FEES S-3 424B5 EX-FILING FEES 333-290695 0001326380 GameStop Corp. N/A N/A 0001326380 2026-12-10 2026-12-10 0001326380 1 2026-12-10 2026-12-10 iso4217:USD xbrli:pure xbrli:shares Calculation of Filing Fee Tables S-3 GameStop Corp. Table 1: Newly Registered and Carry Forward Securities \u2610Not Applicable Security Type Security Class Title Fee Calculation or Carry Forward Rule Amount Registered Proposed Maximum Offering Price Per Unit Maximum Aggregate Offering Price Fee Rate Amount of Registration Fee Carry Forward Form Type Carry Forward File Number Carry Forward Initial Effective Date Filing Fee Previously Paid in Connection with Unsold Securities to be Carried Forward Newly Register",
+    "0001193125-26-500457": "8-K false 0000895419 0000895419 2026-12-16 2026-12-16 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 8-K CURRENT REPORT Pursuant to Section 13 OR 15(d) of The Securities Exchange Act of 1934 Date of Report (Date of Earliest Event Reported): December 16, 2026 WOLFSPEED, INC. (Exact name of registrant as specified in its charter) Delaware 001-40863 56-1572719 (State or other jurisdiction of incorporation) (Commission File Number) (I.R.S. Employer Identification Number) 4600 Silicon Drive Durham North Carolina 27703 (Address of principal executive offices) (Zip Code) (919) 407-5300 Registrant\u2019s telephone number, including area code N/A (Former name or former addres"
+   },
+   "news": "F",
+   "catalyst": "Dilution / warning",
+   "reason": "F by rule: dilution: 8-K",
+   "flags": "dilution: 8-K",
+   "dil": {
+    "shares": 5721299,
+    "price": null,
+    "raised": 200000000,
+    "warrant": null,
+    "vs_close": null,
+    "more_shares": 10.7,
+    "above": false,
+    "resale": false,
+    "text": "5.72M new shares \u00b7 $200M \u00b7 about 11% more shares \u00b7 sale price not found in the filing"
+   },
+   "also": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/895419/000119312526500457/d77365d8k.htm"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "symbol": "GRAL",
+   "direction": "down",
+   "close": 90.87000274658203,
+   "logged": [
+    "B",
+    "Offering / dilution",
+    "B"
+   ],
+   "claude": null,
+   "papers": {
+    "0001193125-26-493254": "EX-FILING FEES S-3 424B5 EX-FILING FEES 333-290695 0001326380 GameStop Corp. N/A N/A 0001326380 2026-12-10 2026-12-10 0001326380 1 2026-12-10 2026-12-10 iso4217:USD xbrli:pure xbrli:shares Calculation of Filing Fee Tables S-3 GameStop Corp. Table 1: Newly Registered and Carry Forward Securities \u2610Not Applicable Security Type Security Class Title Fee Calculation or Carry Forward Rule Amount Registered Proposed Maximum Offering Price Per Unit Maximum Aggregate Offering Price Fee Rate Amount of Registration Fee Carry Forward Form Type Carry Forward File Number Carry Forward Initial Effective Date Filing Fee Previously Paid in Connection with Unsold Securities to be Carried Forward Newly Register",
+    "0001193125-26-500457": "8-K false 0000895419 0000895419 2026-12-16 2026-12-16 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 8-K CURRENT REPORT Pursuant to Section 13 OR 15(d) of The Securities Exchange Act of 1934 Date of Report (Date of Earliest Event Reported): December 16, 2026 WOLFSPEED, INC. (Exact name of registrant as specified in its charter) Delaware 001-40863 56-1572719 (State or other jurisdiction of incorporation) (Commission File Number) (I.R.S. Employer Identification Number) 4600 Silicon Drive Durham North Carolina 27703 (Address of principal executive offices) (Zip Code) (919) 407-5300 Registrant\u2019s telephone number, including area code N/A (Former name or former addres",
+    "0001628280-26-080077": "424B5 1 grailinc-final424b5dec2026.htm 424B5 Document Filed Pursuant to Rule 424(b)(5) Registration No. 333-291503 PROSPECTUS SUPPLEMENT (To Prospectus dated November 13, 2025) GRAIL, Inc. 2,748,099 Shares of Common Stock Pre-Funded Warrants to Purchase 1,098,901 Shares of Common Stock We are offering 2,748,099 shares of our common stock, par value $0.001 per share, and, in lieu of common stock to certain investors that so choose, pre-funded warrants to purchase 1,098,901 shares of our common stock. The purchase price of each pre-funded warrant will equal the price per share at which shares of our common stock are being sold to the public in this offering, minus $0.001, multiplied by the num"
+   },
+   "news": "B",
+   "catalyst": "Offering / dilution",
+   "reason": "Filed since the close: 424B5. ",
+   "flags": "dilution: 424B5",
+   "dil": {
+    "shares": 2748099,
+    "price": 91.0,
+    "raised": 250077009,
+    "warrant": null,
+    "vs_close": 0.1,
+    "more_shares": 6.1,
+    "above": false,
+    "resale": false,
+    "text": "2.75M new shares at about the $90.87 close \u00b7 $250M \u00b7 about 6% more shares"
+   },
+   "also": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1699031/000162828026080077/"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "symbol": "DB",
+   "direction": "up",
+   "close": 31.950000762939453,
+   "logged": [
+    "F",
+    "Dilution / warning",
+    "\u2014"
+   ],
+   "claude": null,
+   "papers": {
+    "0001193125-26-500457": "8-K false 0000895419 0000895419 2026-12-16 2026-12-16 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 8-K CURRENT REPORT Pursuant to Section 13 OR 15(d) of The Securities Exchange Act of 1934 Date of Report (Date of Earliest Event Reported): December 16, 2026 WOLFSPEED, INC. (Exact name of registrant as specified in its charter) Delaware 001-40863 56-1572719 (State or other jurisdiction of incorporation) (Commission File Number) (I.R.S. Employer Identification Number) 4600 Silicon Drive Durham North Carolina 27703 (Address of principal executive offices) (Zip Code) (919) 407-5300 Registrant\u2019s telephone number, including area code N/A (Former name or former addres",
+    "0001628280-26-080077": "424B5 1 grailinc-final424b5dec2026.htm 424B5 Document Filed Pursuant to Rule 424(b)(5) Registration No. 333-291503 PROSPECTUS SUPPLEMENT (To Prospectus dated November 13, 2025) GRAIL, Inc. 2,748,099 Shares of Common Stock Pre-Funded Warrants to Purchase 1,098,901 Shares of Common Stock We are offering 2,748,099 shares of our common stock, par value $0.001 per share, and, in lieu of common stock to certain investors that so choose, pre-funded warrants to purchase 1,098,901 shares of our common stock. The purchase price of each pre-funded warrant will equal the price per share at which shares of our common stock are being sold to the public in this offering, minus $0.001, multiplied by the num",
+    "0000950103-26-019619": "424B2 1 dp258975_424b2-e594.htm FORM 424B2 Pricing Supplement No. E594 To prospectus supplement dated April 26, 2024 and prospectus dated April 26, 2024 Registration Statement No . 333-278331 Rule 424 ( b )( 2 ) The information in this preliminary pricing supplement is not complete and may be changed. This preliminary pricing supplement and the accompanying prospectus supplement and prospectus do not constitute an offer to sell nor do they seek an offer to buy the notes in any jurisdiction where the offer or sale is not permitted. Subject to Completion. Dated December 22, 2026 Deutsche Bank AG $ 5.75% Fixed Rate Senior Debt Funding Notes due January 12, 2034 General \u00b7 The notes pay interest "
+   },
+   "news": "F",
+   "catalyst": "Dilution / warning",
+   "reason": "F by rule: dilution: 424B2",
+   "flags": "dilution: 424B2",
+   "dil": {
+    "shares": null,
+    "price": null,
+    "raised": null,
+    "warrant": null,
+    "vs_close": null,
+    "more_shares": null,
+    "above": false,
+    "resale": false,
+    "text": "sale price not found in the filing"
+   },
+   "also": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1159508/000095010326019619/"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "symbol": "IONQ",
+   "direction": "up",
+   "close": 36.22999954223633,
+   "logged": [
+    "F",
+    "Dilution / warning",
+    "\u2014"
+   ],
+   "claude": null,
+   "papers": {
+    "0000950103-26-019619": "424B2 1 dp258975_424b2-e594.htm FORM 424B2 Pricing Supplement No. E594 To prospectus supplement dated April 26, 2024 and prospectus dated April 26, 2024 Registration Statement No . 333-278331 Rule 424 ( b )( 2 ) The information in this preliminary pricing supplement is not complete and may be changed. This preliminary pricing supplement and the accompanying prospectus supplement and prospectus do not constitute an offer to sell nor do they seek an offer to buy the notes in any jurisdiction where the offer or sale is not permitted. Subject to Completion. Dated December 22, 2026 Deutsche Bank AG $ 5.75% Fixed Rate Senior Debt Funding Notes due January 12, 2034 General \u00b7 The notes pay interest ",
+    "0001193125-26-506080": "8-K 0001824920 false 0001824920 2026-12-22 2026-12-22 UNITED STATES SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 FORM 8-K CURRENT REPORT Pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934 Date of Report (Date of earliest event reported): December 22, 2026 IonQ, Inc. (Exact name of Registrant as Specified in Its Charter) Delaware 001-39694 85-2992192 (State or Other Jurisdiction of Incorporation) (Commission File Number) (IRS Employer Identification No.) 4505 Campus Drive College Park , Maryland 20740 (Address of Principal Executive Offices) (Zip Code) Registrant\u2019s Telephone Number, Including Area Code: (301) 298-7997 Not Applicable (Former Name or Former Addr",
+    "0001193125-26-506084": "424B7 1 ionq-20261222.htm 424B7 424B7 Table of Contents Filed Pursuant to Rule 424(b)(7) Registration No. 333-285279 PROSPECTUS SUPPLEMENT (To Prospectus dated February 26, 2025) Up to 3,450,179 Shares Common Stock This prospectus supplement relates to the resale from time to time by the selling stockholder referenced in this prospectus supplement (the \u201cselling stockholder\u201d) of up to 3,450,179 shares of common stock, par value $0.0001 per share (the \u201ccommon stock\u201d), of IonQ, Inc. (\u201cIonQ,\u201d \u201cwe,\u201d \u201cour\u201d and \u201cus\u201d). We will not receive any proceeds from the sale of the shares of our common stock offered by this prospectus supplement. The selling stockholder may sell the shares on any national sec"
+   },
+   "news": "F",
+   "catalyst": "Dilution / warning",
+   "reason": "F by rule: dilution: 424B7, 8-K",
+   "flags": "dilution: 424B7, 8-K",
+   "dil": {
+    "shares": null,
+    "price": null,
+    "raised": null,
+    "warrant": null,
+    "vs_close": null,
+    "more_shares": null,
+    "above": false,
+    "resale": false,
+    "text": "sale price not found in the filing"
+   },
+   "also": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1824920/000119312526506080/ionq-20261222.htm"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "symbol": "SHAZ",
+   "direction": "up",
+   "close": 31.690000534057617,
+   "logged": [
+    "F",
+    "Dilution / warning",
+    "\u2014"
+   ],
+   "claude": null,
+   "papers": {
+    "0001493152-26-057665": "424B3 1 form424b3.htm 424B3 Filed Pursuant to Rule 424(b)(3) PROSPECTUS SUPPLEMENT NO. 9 (to Prospectus dated April 21, 2026) Registration No. 333-292798 PROSPECTUS SUPPLEMENT NO. 8 (to Prospectus dated June 11, 2026) Registration No. 333-296559 PROSPECTUS SUPPLEMENT NO. 4 (to Prospectus dated August 14, 2026) Registration No. 333-297885 PROSPECTUS SUPPLEMENT NO. 4 (to Prospectus dated August 21, 2026) Registration No. 333-298282 SHARONAI HOLDINGS INC. 5,302,072 Shares of Class A Ordinary Common Stock Up to 214,982 Shares of Class A Ordinary Common Stock Upon Exercise of Certain Private Warrants Up to 230,000 Shares of Common Stock Underlying Public Warrants $350,000,000 Principal Amount of ",
+    "0001493152-26-057668": "424B3 1 form424b3.htm 424B3 Filed Pursuant to Rule 424(b)(3) PROSPECTUS SUPPLEMENT NO. 9 (to Prospectus dated April 21, 2026) Registration No. 333-292798 PROSPECTUS SUPPLEMENT NO. 8 (to Prospectus dated June 11, 2026) Registration No. 333-296559 PROSPECTUS SUPPLEMENT NO. 4 (to Prospectus dated August 14, 2026) Registration No. 333-297885 PROSPECTUS SUPPLEMENT NO. 4 (to Prospectus dated August 21, 2026) Registration No. 333-298282 SHARONAI HOLDINGS INC. 5,302,072 Shares of Class A Ordinary Common Stock Up to 214,982 Shares of Class A Ordinary Common Stock Upon Exercise of Certain Private Warrants Up to 230,000 Shares of Common Stock Underlying Public Warrants $350,000,000 Principal Amount of ",
+    "0001493152-26-057666": "424B3 1 form424b3.htm 424B3 Filed Pursuant to Rule 424(b)(3) PROSPECTUS SUPPLEMENT NO. 9 (to Prospectus dated April 21, 2026) Registration No. 333-292798 PROSPECTUS SUPPLEMENT NO. 8 (to Prospectus dated June 11, 2026) Registration No. 333-296559 PROSPECTUS SUPPLEMENT NO. 4 (to Prospectus dated August 14, 2026) Registration No. 333-297885 PROSPECTUS SUPPLEMENT NO. 4 (to Prospectus dated August 21, 2026) Registration No. 333-298282 SHARONAI HOLDINGS INC. 5,302,072 Shares of Class A Ordinary Common Stock Up to 214,982 Shares of Class A Ordinary Common Stock Upon Exercise of Certain Private Warrants Up to 230,000 Shares of Common Stock Underlying Public Warrants $350,000,000 Principal Amount of "
+   },
+   "news": "F",
+   "catalyst": "Dilution / warning",
+   "reason": "F by rule: dilution: 424B3",
+   "flags": "dilution: 424B3",
+   "dil": {
+    "shares": 5302072,
+    "price": null,
+    "raised": null,
+    "warrant": null,
+    "vs_close": null,
+    "more_shares": 13.8,
+    "above": false,
+    "resale": false,
+    "text": "5.30M new shares \u00b7 about 14% more shares \u00b7 sale price not found in the filing"
+   },
+   "also": null,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/2068385/000149315226057667/",
+    "https://www.sec.gov/Archives/edgar/data/2068385/000149315226057665/",
+    "https://www.sec.gov/Archives/edgar/data/2068385/000149315226057668/"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "at": "2026-12-22T16:07:11Z",
+ "tries": [
+  {
+   "url": "calendar",
+   "kind": "curl http2 full headers",
+   "curl_exit": 0,
+   "result": "200 0.070323 0.082478 0.124911 0.125119 956 2",
+   "body": "{\"data\":{\"asOf\":\"Tue, Dec 22, 2026\",\"headers\":{\"time\":\"Time\",\"symbol\":\"Symbol\",\"name\":\"Company Name\",\"marketCap\":\"Market Cap\",\"fiscalQuarterEnding\":\"Fiscal Quar"
+  },
+  {
+   "url": "calendar",
+   "kind": "curl http1.1 full headers",
+   "curl_exit": 0,
+   "result": "200 0.011787 0.024611 0.047101 0.047209 956 1.1",
+   "body": "{\"data\":{\"asOf\":\"Tue, Dec 22, 2026\",\"headers\":{\"time\":\"Time\",\"symbol\":\"Symbol\",\"name\":\"Company Name\",\"marketCap\":\"Market Cap\",\"fiscalQuarterEnding\":\"Fiscal Quar"
+  },
+  {
+   "url": "calendar",
+   "kind": "curl http2 browser name only",
+   "curl_exit": 92,
+   "result": "000 0.016648 0.033434 0.000000 0.086870 0 0",
+   "body": "{\"data\":{\"asOf\":\"Tue, Dec 22, 2026\",\"headers\":{\"time\":\"Time\",\"symbol\":\"Symbol\",\"name\":\"Company Name\",\"marketCap\":\"Market Cap\",\"fiscalQuarterEnding\":\"Fiscal Quar"
+  },
+  {
+   "url": "calendar",
+   "kind": "curl http1.1 tls1.2",
+   "curl_exit": 28,
+   "result": "000 0.008862 0.027831 0.000000 20.001869 0 0",
+   "body": "{\"data\":{\"asOf\":\"Tue, Dec 22, 2026\",\"headers\":{\"time\":\"Time\",\"symbol\":\"Symbol\",\"name\":\"Company Name\",\"marketCap\":\"Market Cap\",\"fiscalQuarterEnding\":\"Fiscal Quar"
+  },
+  {
+   "url": "calendar",
+   "kind": "curl ipv4 http2",
+   "curl_exit": 0,
+   "result": "200 0.033699 0.046314 0.089526 0.089799 956 2",
+   "body": "{\"data\":{\"asOf\":\"Tue, Dec 22, 2026\",\"headers\":{\"time\":\"Time\",\"symbol\":\"Symbol\",\"name\":\"Company Name\",\"marketCap\":\"Market Cap\",\"fiscalQuarterEnding\":\"Fiscal Quar"
+  },
+  {
+   "url": "calendar",
+   "kind": "curl plain",
+   "curl_exit": 92,
+   "result": "000 0.025978 0.046637 0.000000 0.073702 0 0",
+   "body": "{\"data\":{\"asOf\":\"Tue, Dec 22, 2026\",\"headers\":{\"time\":\"Time\",\"symbol\":\"Symbol\",\"name\":\"Company Name\",\"marketCap\":\"Market Cap\",\"fiscalQuarterEnding\":\"Fiscal Quar"
+  },
+  {
+   "url": "calendar",
+   "kind": "python (as the jobs do)",
+   "result": "TimeoutError('The read operation timed out')",
+   "seconds": 20.1
+  },
+  {
+   "url": "list",
+   "kind": "curl http2 full headers",
+   "curl_exit": 0,
+   "result": "200 0.018107 0.030589 0.303452 0.317917 16845 2",
+   "body": "{\"data\":{\"asOf\":null,\"headers\":{\"symbol\":\"Symbol\",\"name\":\"Name\",\"lastsale\":\"Last Sale\",\"netchange\":\"Net Change\",\"pctchange\":\"% Change\",\"marketCap\":\"Market Cap\","
+  },
+  {
+   "url": "list",
+   "kind": "curl http1.1 full headers",
+   "curl_exit": 0,
+   "result": "200 0.010557 0.024417 0.047060 0.047937 16845 1.1",
+   "body": "{\"data\":{\"asOf\":null,\"headers\":{\"symbol\":\"Symbol\",\"name\":\"Name\",\"lastsale\":\"Last Sale\",\"netchange\":\"Net Change\",\"pctchange\":\"% Change\",\"marketCap\":\"Market Cap\","
+  },
+  {
+   "url": "list",
+   "kind": "curl http2 browser name only",
+   "curl_exit": 92,
+   "result": "000 0.012351 0.024162 0.000000 0.083648 0 0",
+   "body": "{\"data\":{\"asOf\":null,\"headers\":{\"symbol\":\"Symbol\",\"name\":\"Name\",\"lastsale\":\"Last Sale\",\"netchange\":\"Net Change\",\"pctchange\":\"% Change\",\"marketCap\":\"Market Cap\","
+  },
+  {
+   "url": "list",
+   "kind": "curl http1.1 tls1.2",
+   "curl_exit": 28,
+   "result": "000 0.018099 0.044165 0.000000 20.001544 0 0",
+   "body": "{\"data\":{\"asOf\":null,\"headers\":{\"symbol\":\"Symbol\",\"name\":\"Name\",\"lastsale\":\"Last Sale\",\"netchange\":\"Net Change\",\"pctchange\":\"% Change\",\"marketCap\":\"Market Cap\","
+  },
+  {
+   "url": "list",
+   "kind": "curl ipv4 http2",
+   "curl_exit": 0,
+   "result": "200 0.045549 0.057433 0.094972 0.096365 16845 2",
+   "body": "{\"data\":{\"asOf\":null,\"headers\":{\"symbol\":\"Symbol\",\"name\":\"Name\",\"lastsale\":\"Last Sale\",\"netchange\":\"Net Change\",\"pctchange\":\"% Change\",\"marketCap\":\"Market Cap\","
+  },
+  {
+   "url": "list",
+   "kind": "curl plain",
+   "curl_exit": 92,
+   "result": "000 0.040261 0.053279 0.000000 0.072652 0 0",
+   "body": "{\"data\":{\"asOf\":null,\"headers\":{\"symbol\":\"Symbol\",\"name\":\"Name\",\"lastsale\":\"Last Sale\",\"netchange\":\"Net Change\",\"pctchange\":\"% Change\",\"marketCap\":\"Market Cap\","
+  },
+  {
+   "url": "list",
+   "kind": "python (as the jobs do)",
+   "result": "TimeoutError('The read operation timed out')",
+   "seconds": 20.0
+  },
+  {
+   "url": "site",
+   "kind": "curl http2 full headers",
+   "curl_exit": 0,
+   "result": "200 0.094279 0.106713 0.213216 0.223971 35255 2",
+   "body": "<!DOCTYPE html>\n<html lang=\"en\" dir=\"ltr\" prefix=\"og: https://ogp.me/ns#\" class=\"nef-dark\">\n  <head>\n    <link rel=\"preconnect\" href=\"https://geolocation.onetru"
+  },
+  {
+   "url": "site",
+   "kind": "curl http1.1 full headers",
+   "curl_exit": 0,
+   "result": "200 0.020222 0.038931 0.194166 0.205094 35257 1.1",
+   "body": "<!DOCTYPE html>\n<html lang=\"en\" dir=\"ltr\" prefix=\"og: https://ogp.me/ns#\" class=\"nef-dark\">\n  <head>\n    <link rel=\"preconnect\" href=\"https://geolocation.onetru"
+  },
+  {
+   "url": "site",
+   "kind": "curl http2 browser name only",
+   "curl_exit": 92,
+   "result": "000 0.011793 0.023732 0.000000 0.066549 0 0",
+   "body": "<!DOCTYPE html>\n<html lang=\"en\" dir=\"ltr\" prefix=\"og: https://ogp.me/ns#\" class=\"nef-dark\">\n  <head>\n    <link rel=\"preconnect\" href=\"https://geolocation.onetru"
+  },
+  {
+   "url": "site",
+   "kind": "curl http1.1 tls1.2",
+   "curl_exit": 28,
+   "result": "000 0.009106 0.037933 0.000000 20.002070 0 0",
+   "body": "<!DOCTYPE html>\n<html lang=\"en\" dir=\"ltr\" prefix=\"og: https://ogp.me/ns#\" class=\"nef-dark\">\n  <head>\n    <link rel=\"preconnect\" href=\"https://geolocation.onetru"
+  },
+  {
+   "url": "site",
+   "kind": "curl ipv4 http2",
+   "curl_exit": 0,
+   "result": "200 0.059710 0.072057 1.350352 1.361163 35256 2",
+   "body": "<!DOCTYPE html>\n<html lang=\"en\" dir=\"ltr\" prefix=\"og: https://ogp.me/ns#\" class=\"nef-dark\">\n  <head>\n    <link rel=\"preconnect\" href=\"https://geolocation.onetru"
+  },
+  {
+   "url": "site",
+   "kind": "curl plain",
+   "curl_exit": 92,
+   "result": "000 0.018278 0.035793 0.000000 0.055394 0 0",
+   "body": "<!DOCTYPE html>\n<html lang=\"en\" dir=\"ltr\" prefix=\"og: https://ogp.me/ns#\" class=\"nef-dark\">\n  <head>\n    <link rel=\"preconnect\" href=\"https://geolocation.onetru"
+  },
+  {
+   "url": "site",
+   "kind": "python (as the jobs do)",
+   "result": "TimeoutError('The read operation timed out')",
+   "seconds": 20.0
+  }
+ ],
+ "runner_ip": "20.120.252.249"
+}
