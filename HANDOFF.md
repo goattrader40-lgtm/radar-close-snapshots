@@ -125,10 +125,24 @@ alone.
   Checked: before the shorts against the live page: every tab and every alert filter the same text but the SHORTS button and the two
   new buttons; a played morning: the same buy pop-ups, voice and log. Replay Dec 3-31: 31 EP / power down alerts on 23 stock-days,
   20 closed lower than the alert, -1.8% on average (one month, no costs: no proof).
-- lists_only leaves the GOB rows without their Resistance column (the Launches step fills it): put back by hand, each time (parts 2 and 3 too).
+- **LIVE, part 4 (the user: "i did checked your short watchlsit its not really mirror of ep/gap one.. it has to show its added dates and
+  etc..it has to be mirror. ep/gap wl+start day", "Build on test branch", "Go live"; Fri Jan 1 2027 about 11:15 PM ET; main a174011,
+  then scanner.yml lists_only=1, 7dd1944): each buy list mirrored in its OWN table with its OWN days.** In the order a stock goes
+  through them: START DAYS DOWN (42), EP/GAP DOWN (89), GOB DOWN (21), DOWN DAY (119), POOL DOWN (302), SETUPS DOWN (90), TREND DOWN
+  (275 stacked) at the Dec 31 close. Was: one shared table, a stock with the day and reason of the first list it came on (MSTR
+  "Oct 30 down momentum", its gap day is Dec 3; BHF Dec 11, its gap day is Dec 7).
+  10. downtrend.json row "on" = {START, EP, GOB, DAY, POOL, SETUPS: that list's added day, why, day numbers} (downtrend.py lists_of,
+      day_of, nums_of), "support" = the Resistance column mirrored. What the alerts read did not change.
+  11. As on the buy side: a stock on EP/GAP DOWN is not shown on DOWN DAY / GOB DOWN, GOB DOWN 4%+ ADR only, every name of a list
+      shows (downtrend now or not); the two TREND boxes are on TREND DOWN only. The x takes a stock off that list only (picks.json
+      removed_shorts), on TREND DOWN off all (removed_down). The number boxes are view only (the lists use the user's saved buy
+      numbers, mirrored); separate saved numbers for shorts: offered, no answer.
+  Checked: 274 days on the real candles, 0 wrong; the buy lists and alerts the same. The part 3 replay in full: 32 EP / power down alerts
+  on 24 stock-days, 20 closed lower, -1.7% on average.
+- lists_only leaves the GOB rows without their Resistance column (the Launches step fills it): put back by hand, each time (parts 2, 3 and 4 too).
 - **Open / first to check**: Mon Jan 4 2027: the 9:20 and 9:31 gap-down alerts, the first START DAY DOWN / READY / SHORT, the voice lines, the run time
   with up to 60 more charts a check. **Offered, no answer**: hide under $10 (23 of 270) and ADR under 4% (90 of 270), 1x+ volume on
-  base low breaks, a "Bounce short at" column, a 3:45 PM resistance short, the shorts on the phone. **Test only**: nothing.
+  base low breaks, a 3:45 PM resistance short, the shorts on the phone. **Test only**: nothing.
   **No new agreed reads.**
 
 ## Status at the end of the session "Radar: Watchlist 21 EMA vs 200 SMA filter (Jan 1)" (Fri Jan 1 2027; session_01PkbDamojNVH69mgv7S6YNg)
