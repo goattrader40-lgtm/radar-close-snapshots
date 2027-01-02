@@ -52,6 +52,23 @@ Claude starts asking again about agreed things or gets them wrong. The 8:45 AM g
 alone.
 
 
+## Status at the end of the session "Radar: EP/GAP list 1-month high filter, IONW Dec 29 (Jan 1)" (Fri Jan 1 2027; session_01PkbDanMMerwgLAUsQprdGF)
+
+- **Asked**: is there an option on 1-EP/GAP to show only the EPs whose EP day closed over the 21-day highest close or high ("i thoughts
+  thats stanart"), and why "IONW" (read as IONQ) Dec 29 2026 shows as an EP. Answer: no option, and no rule of the list: it asks for
+  a 5%+ gap, 2x+ and a close up 5%+ (IONQ: +8.2%, 2.1x, +8.4%); only a gap day closing under the 50 EMA must clear the 21-day
+  highest close. IONQ closed 32.05 under 36.72, so it has the tag UNDER 21D HIGH (a tag, not a rule: the user's Nov 21 choice).
+- **LIVE (the user: "yes do it i can have option to chose ep day closed over 21 day high/close", then "Go live"; Fri Jan 1 2027,
+  evening ET): the box "EP day closed over" over the 1-EP/GAP table**: no filter (default) / 21-day highest close / 21-day
+  highest high (the wick). docs/index.html epOver, epRowOk, drawEpBar; kept in the browser (radar-ep-over). A view filter only:
+  the list's rule, alerts, 3-SETUPS, TREND and the Scan buttons are unchanged. New row field ep_day.high_21 (scanner/run.py
+  ep_day); the 66 rows of the Dec 31 close got it by hand from long_bars (no scan run), the evening scan writes it from now on.
+  Also: the Added picker's "All (n)" follows a box over the table. picks.yml not run: nothing in Launches reads this.
+- **Checked** (Dec 31 close, in a browser): 66 rows; highest close 54 (hides IONQ, MRNA, NET, ORKA, DNTH, SAIL, PD, NEO, ANF, ZS,
+  FROG, CHYM), highest high 53 (also XE, Dec 21: 10.39 under 10.69); `--regress` the same output as main.
+- **Open / first to check**: Mon Jan 4 2027: the evening scan's rows carry ep_day.high_21 (else the box says "without this
+  number"). **Test only**: nothing. **No new agreed reads.**
+
 ## Status at the end of the session "Radar: downtrend watchlist, mirror of TREND for shorts (Dec 31)" (Thu Dec 31 2026 - Fri Jan 1 2027; session_01PkbDajNK7tgH9FnUkY96fP)
 
 - **Asked**: "i have wl for trend, i need exact same for downtrend.mirror of that ... then we will have buy points of those stocks
