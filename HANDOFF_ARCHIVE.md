@@ -6,6 +6,9 @@ and when something was decided. /wrapup adds newer sections at the top, under th
 
 ## Index (date · section)
 
+- Jan 1 2027 · Status at the end of the session "Radar: Watchlist 21 EMA vs 200 SMA filter (Jan 1)" (Fri Jan 1 2027; session_01PkbDamojNVH69mgv7S6YNg)
+- Jan 1 2027 · Status at the end of the session "Radar: NTSK Sep 14 ascending triangle check (Dec 31)" (Thu Dec 31 2026 - Fri Jan 1 2027; session_01PkbDamXY3ugXDVnPvnJFgj)
+- Dec 30 2026 · Status at the end of the session "Radar: SHAZ pre-market news missing (Dec 30)" (Wed Dec 30 2026; session_01PkbDanFBpH9EAsckg4uUfa)
 - Dec 29 2026 · Status at the end of the session "Radar: flat zone breakout, FRVO Dec 15 (Dec 29)" (Tue Dec 29 2026; session_01PkbDanFn3kzATJACFqPtaj)
 - Dec 29 2026 · Status at the end of the session "Radar: missing space stocks (Dec 29)" (Tue Dec 29 2026; session_01PkbDamepM6aXvm6xTEeq4E)
 - Dec 27 2026 · Status at the end of the session "Radar: LEADERS EMA filters (Dec 26)" (Sat Dec 26 - Sun Dec 27 2026; session_01PkbDakxSyeMBKwWSVRgTtf)
@@ -155,6 +158,101 @@ and when something was decided. /wrapup adds newer sections at the top, under th
 - Nov 1 2026 · Status at the end of the session before (Nov 1 2026, evening)
 - Nov 1 2026 · Tests run on Nov 1 2026 (test/pb1h)
 - Nov 8 2026 · Lines replaced in HANDOFF.md on Nov 8 2026 (the Session routine now says /start and /wrapup)
+
+## Status at the end of the session "Radar: Watchlist 21 EMA vs 200 SMA filter (Jan 1)" (Fri Jan 1 2027; session_01PkbDamojNVH69mgv7S6YNg)
+
+- **Asked** (on TREND, the + Filter "vs 200 SMA" open): "do we have option hear i can filter 21 ema wheter abvoe 200 sma or others or not?"
+  Answer: no. "vs 200 SMA" is the price, "EMA stack" has only the 50 EMA against the 200. Then: "ifwe dont have that
+  option 21 ema vs 200 sma build it now".
+- **LIVE (the user: "Go live"; Fri Jan 1 2027, main 66c9ce5): + Filter "21 EMA over 200 SMA": Yes / No**, also a column
+  (Over / Under): docs/index.html e21s200. Both averages move with the live price in the session; a stock without a 200
+  SMA (a new issue) is left out of both. Offered wherever the portal's + Filter is (Watchlist, LEADERS, Launches,
+  Gainers, Pre-market, Earnings), not in the morning breakout alert's own filters (MBO_X / alerts.py MORNING_X). A view
+  filter only: no list, alert, grade or Launches design reads it. Rules workbook: one line in the LEADERS row.
+- **Checked** (the Dec 31 close, against a separate calculation, none wrong or missing): TREND 153 = Yes 131, No 14, no 200 SMA 8;
+  2-POOL 218 = 184 / 25 / 9; 1-UPDAY 28 = 21 / 4 / 3. A simulated live session: PWR pushed up 15% went from No to Yes.
+- **Open / first to check**: Mon Jan 4 2027: the filter in a real live session. **Test only**: nothing. **No new agreed reads.**
+
+## Status at the end of the session "Radar: NTSK Sep 14 ascending triangle check (Dec 31)" (Thu Dec 31 2026 - Fri Jan 1 2027; session_01PkbDamXY3ugXDVnPvnJFgj)
+
+- **Asked**: "after our fix of ascnedint triangel and high zone flat area, would it ntsk alerted 14th september as a buy?" Answer:
+  only "NTSK breakout: Base top" at about 11:16 AM at $16.59 (list stock: 1-UPDAY, 2-POOL), no triangle tag: the Dec 29 count
+  reads the top of the base only, there the Aug 14 high $16.58 with 1 touch; the user's flat zone sat under it.
+- **LIVE (the user: "yes build it", then "go live"; Thu Dec 31 about 7:50 PM ET; main 9ccf192, then picks.yml): the ASCENDING
+  TRIANGLE BREAKOUT of a lower flat zone under an older, higher base high** (scanner/launch.py flat_shelf, a row field of
+  Launches, 3-SETUPS and the list stocks; radar/alerts.py find_flat_shelf, key flattop):
+  - the user's touches: "17/18th is 1st touch / 27-31st considered as 2nd touch, 3rd september 3rd touch, because between 3rd touch and
+    2nd touch needs to make bases higher low which happened on 2nd september, 4th touch on 10th". So a new touch needs a real
+    pullback (1 ADR+ under the zone's bottom: Claude's number, as on Dec 29) with a higher low; else the same touch. NTSK: zone
+    $15.37-$15.64, lows $13.14 (Aug 26), $13.26 (Sep 2), $13.31 (Sep 8);
+  - the alert: 3+ touches, over the zone and the 5-minute opening range high, 1x+ volume pace, ADR 4%+. NTSK Sep 14: 9:41 AM at
+    $15.70 (real minute bars; the volume pace is an estimate). The base top's own alert still comes later;
+  - where: 🎯 Pattern breakouts, tab "Triangle" (next point; a 1-EP/GAP name: ⚡, tab Breakout); a trigger: phone push, pop-up, voice
+    "Ascending triangle breakout, 4 touches, N T S K, volume 1.5 times". No list, status or buy point column changes.
+- **LIVE (the user: "its important trigger alert, i need to see somewhere important", "yes" to a tab of its own, then "Go live"; Thu Dec
+  31 evening ET; page only, docs/index.html isTri): 🎯 Pattern breakouts has a first tab "Triangle"**: every ASCENDING TRIANGLE
+  breakout, a lower flat zone's (NTSK Sep 14) and the base top's (FRVO Dec 15, before under "Breakout"). A gap out of base keeps
+  its tab; ⚡ has no such tab. Checked in a browser with made-up NTSK / FRVO / PTRN / LFTO lines, no page error.
+- **Checked live** (picks.yml, main 9c8532a): the 136 Launches rows kept every status and buy point; all carry flat_shelf; armed
+  for Mon Jan 4: U over $55.34, AMPL over $20.24 (HLF $18.42 too, but its ADR 3.3% is under the 4% minimum).
+- **Checked**: `--regress` the same output as main; 12 charts read (NTSK, TREX, HRMY right; PGY, NBIS, KNSA weaker: the first
+  touch is the drop from the high). On 1-EP/GAP, 1-UPDAY and 2-POOL, Jul 31 - Oct 23 2026 (60 sessions, daily bars): 38
+  breakouts on 1x+ volume, 0.6 a day (max 7), 61% closed over the zone; of 31 with 20 sessions after, 42% ran 10%+, 48%
+  closed under the day's low within 5 sessions. The 2-year check was offered with the reason (a new buy point, a small
+  sample); the user went live without it.
+- **LIVE (the user's own rule, checked and read back first: "Go, build triangle rule", then "Go live"; Fri Jan 1 2027 evening ET; then
+  picks.yml): the TOP-OF-BASE triangle rule** (scanner/launch.py flat_touches: the FLAT BASE / ASCENDING TRIANGLE tag and the "3rd
+  touch" heads-up):
+  - "The 1st and 2nd touch, with a real pullback between them (1 ADR+ under the zone), form the zone. After that the zone is formed. Its
+    bottom is locked and does not move. Every low between touches must be higher than the one before ... The last low, between the last
+    touch and the breakout, counts too." The bottom = the highest close up to the 2nd touch, locked once the base traded within 1.5% of
+    its top.
+  - BB Dec 1: lows 7.96, 7.99, then 7.71 (Nov 20) = FLAT BASE, no triangle. BB Dec 17: triangle, 11.12-11.59, Dec 3, Dec 8-9, Dec 15-16,
+    lows 10.19, 10.30 (before: no tag). Still triangles: FRVO Dec 15, LFTO Dec 14 (zone now 26.21-27.49), QNT Dec 18 (56.15-62.61, now 4
+    touches). COHR Nov 30: 5 touches, 239.59-247.36. flat_shelf (NTSK) untouched.
+  - Kept, told: the low before the 1st touch is still the first of the lows (LFTO needs it: one real pullback only, 22.99); from the 3rd
+    touch on a visit counts without a real pullback (QNT Dec 17; it lets in weak ones, RBLX Nov 27); the 45-session window can still move
+    the bottom (65 day-to-day moves, 386 before).
+  - Counted (the three lists, about 60 sessions to Oct 23 2026, daily bars, no volume test): touch heads-ups 3.2 -> 2.3 a day, breakouts
+    tagged triangle 1.4 -> 1.7, FLAT BASE only 3.1 -> 4.5. `--regress` the same as main. No 2-year check (no buy point).
+  - The DOWNTREND short list reads the same function on flipped charts (told after the build, the user's "Go live" was for both): 3rd-touch
+    short heads-ups 15 -> 9 (Oct 23) and 16 -> 14 (Sep 25), flat tag 25 -> 30 and 18 -> 25; its rows and other short points the same.
+- No "3rd touch" heads-up for a lower zone (not asked).
+- **Open / first to check**: Mon Jan 4 2027: launch.json gob_watch and setups3 rows carry flat_shelf (they come from the evening scan,
+  not from picks.yml; 0 of 250 had it on Fri Jan 1: Mon evening's scan brings both it and the new touch rule to them); the first
+  live alert, that it lands in the Triangle tab, and its voice line (never heard; the page itself opened in a browser with no error).
+- **How the user wanted it told (this session)**: a column "The triangle you see" in the first answer confused them ("i thought thats what
+  we fixed 2 days ago"); what worked: one table, FRVO (fixed) next to NTSK (not covered), and why.
+- **Read from the live data at the wrap-up** (the Dec 31 close): SATL, SPIR, TSAT, YSS are in Space and BE in both its themes; 16 waited
+  starts on START DAYS, UTI on 3-SETUPS (Setting up); the first live waited-start alerts: DDOG (turn Dec 15)
+  and SNAP (turn Dec 17) on Dec 30, PBF (turn Dec 18) on Dec 31; no ASCENDING TRIANGLE alert on either day.
+- **State at the wrap-up (Thu Dec 31 2026, evening ET, the market closed, Fri Jan 1 a holiday)**: the session branch
+  claude/wonderful-hopper-605p5g = main. **Test only**: nothing. **No new agreed reads**: the touch count is an alert's, not a Launches
+  status; tools/examples.txt (NTSK Sep 14 is in it) and tools/expected_reads.txt untouched.
+
+## Status at the end of the session "Radar: SHAZ pre-market news missing (Dec 30)" (Wed Dec 30 2026; session_01PkbDanFBpH9EAsckg4uUfa)
+
+- **Asked** (SHAZ +11.8% pre-market, the scanner's News column "Dilution / warning (code), F by rule: dilution: 8-K"): "it
+  had a news but our platfordm doesnt show" (its $920M GPU contract, 7:00 AM). Cause: a $330M share sale came out at the same
+  minute, its 8-K has item 3.02, and classify stopped at F; the contract headline was saved, never shown. Its own release was also
+  not matched: the listing says "SharonAI", the release "Sharon AI".
+- **LIVE (the user: "Agree with your proposal do it go live...but it should show how much its doing dilution"; Wed Dec 30
+  about 8:35 AM ET; built on the session branch claude/fervent-rubin-tinndc)**: radar/codegrade.py (dilution_terms,
+  also_news, classify, name_rx) and the News column (docs/index.html):
+  - the size on every offering row: new shares, price vs the last close, money raised, about how many % more shares, warrants
+    named (SHAZ: 8.65M at $38.14, 25% above the $30.51 close, $330M, about 23% more shares, warrants at $61.02);
+  - a gap-up whose new shares are sold ABOVE the last close is no F: its other news is graded, the dilution stays as a ⚠
+    (SHAZ: Contract / agreement, news A, 79% of the market cap); nothing else = "Share sale above the close", C. At / under the
+    close, or no sale price found: F as before;
+  - a dilution F also names the stock's other news ("Also: ...").
+- **Checked**: radar-tools `pmnews 2026-12-30T08:33` on the branch (SHAZ as above, from the real filings); `newsgrade dilution`
+  (new: only the offering rows of the code-grade log): the gap-up F's that replay stay F (FA, PANW, WOLF, DB, IONQ, SHAZ Dec
+  22); KOD Dec 17 and ATEN Dec 9 can't be replayed (their releases came from Yahoo, which keeps no history).
+- **Told**: with the A, SHAZ is still not eligible for a grade (35% under its 200 SMA at the close, the limit is 20%); the
+  contract replaces ones ended by the export rules (total contract value $8.9B, $9.6B in November).
+- **Open / first to check**: the 8:45-9:20 code grades of Dec 30 with the new rule. Noticed, not changed: DB Dec 22 read F
+  "dilution" on a 424B2 that is the bank's own notes (debt, offer_kind reads it as shares). PANW Nov 19: code F, Claude A
+  (results plus an acquisition, no sale price in the 8-K): it stays F, now with "Also: ... Reports Q1 ...".
 
 ## Status at the end of the session "Radar: flat zone breakout, FRVO Dec 15 (Dec 29)" (Tue Dec 29 2026; session_01PkbDanFn3kzATJACFqPtaj)
 
